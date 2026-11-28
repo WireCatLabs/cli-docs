@@ -18,24 +18,6 @@
     "until": "2027-01-15"
   },
   {
-    "tool": "max",
-    "key": "sync.run",
-    "why": "cli-base writes sync only when a CLI has one sync command (cli-base src/wcat/manifest.ts:327). The messenger has several, `messages sync` among them, so its manifest states none. Desktop's catalog keeps the messenger's sync.",
-    "until": "2027-01-15"
-  },
-  {
-    "tool": "max",
-    "key": "sync.last",
-    "why": "cli-base writes sync only when a CLI has one sync command (cli-base src/wcat/manifest.ts:327). The messenger has several, `messages sync` among them, so its manifest states none. Desktop's catalog keeps the messenger's sync.",
-    "until": "2027-01-15"
-  },
-  {
-    "tool": "max",
-    "key": "sync.lastShape",
-    "why": "cli-base writes sync only when a CLI has one sync command (cli-base src/wcat/manifest.ts:327). The messenger has several, `messages sync` among them, so its manifest states none. Desktop's catalog keeps the messenger's sync.",
-    "until": "2027-01-15"
-  },
-  {
     "tool": "wa",
     "key": "sync.last",
     "why": "cli-base writes sync only when a CLI has one sync command (cli-base src/wcat/manifest.ts:327). The messenger has several, `messages sync` among them, so its manifest states none. Desktop's catalog keeps the messenger's sync. WhatsApp's last sync is read from `server status`.",

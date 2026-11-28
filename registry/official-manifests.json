@@ -632,8 +632,8 @@
     }
   },
   "max": {
-    "version": "0.123.0",
-    "manifestSha256": "778735f810c8e66e676896cfed90db6453f70ff73e07a8a1257f85b554fb0974",
+    "version": "0.124.0",
+    "manifestSha256": "8365ebbec4658c28f9253bdc836e448c82267e37acda67e4860d17e2dc716fbe",
     "bin": "wcat-max",
     "bins": ["max", "wcat-max"],
     "desktop": {
@@ -651,7 +651,19 @@
       "setup": ["{profile}", "setup"],
       "signIn": {
         "gives": "Lets your agent read your MAX chats, and send messages when you allow it.",
-        "asks": "Your phone: scan a QR code in the MAX app, or sign in by SMS on web.max.ru."
+        "asks": "Your phone: scan a QR code in the MAX app, or sign in by SMS on web.max.ru.",
+        "methods": [
+          {
+            "id": "qr",
+            "label": "QR code",
+            "words": ["{profile}", "session", "start", "qr", "--json", "--answer-stdin"]
+          },
+          {
+            "id": "token",
+            "label": "Token",
+            "words": ["{profile}", "session", "start", "token", "--json", "--answer-stdin"]
+          }
+        ]
       },
       "skill": {
         "status": ["skill", "status", "--no-record", "--json"],
@@ -659,6 +671,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8766,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
         "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
         "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
@@ -666,7 +679,18 @@
         "config": ["mcp", "config", "--profiles", "all", "--no-record", "--json"]
       },
       "tasks": null,
-      "sync": null,
+      "sync": {
+        "run": ["{profile}", "messages", "sync", "--all", "--timeout", "120m", "--record", "--json"],
+        "last": ["runs", "list", "command:\"messages sync\" status:success", "--limit", "200", "--no-record", "--json"],
+        "lastShape": "runs",
+        "what": "messages",
+        "note": null,
+        "schedule": {
+          "every": "1h",
+          "choices": ["15m", "30m", "1h", "2h", "3h", "4h", "8h", "24h"],
+          "args": ["messages", "sync", "--all", "--timeout", "50m"]
+        }
+      },
       "storeInfo": null,
       "storeTables": null,
       "storeTableSizes": null,
