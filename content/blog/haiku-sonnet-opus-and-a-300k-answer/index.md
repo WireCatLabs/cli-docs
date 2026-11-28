@@ -48,7 +48,7 @@ By the way, in the first batch Sonnet came out more expensive than Opus ($2.17 a
 
 One question was failed by all 3 models, and in the earlier run by all 4 memory setups that got to the run. It's dated 31 December, and it asks whether it's fine to have a dinner on 16 December. The reference answers as if 16 December were still ahead. That's a broken question in the dataset, I kept it in the count, it takes a point from everyone equally.
 
-Our routine agent tests now run on Haiku. It answers no worse than Sonnet and costs 14 times less, plus a weaker model checks both the CLI and the host's protection more strictly. What answer quality says about protection against injections, this test doesn't show, that's a separate story with separate tests.
+Our routine agent tests now run on Haiku. On these 50 questions it shows no difference from Sonnet and costs 14 times less, plus a weaker model checks both the CLI and the host's protection more strictly. What answer quality says about protection against injections, this test doesn't show, that's a separate story with separate tests.
 
 ## How Haiku found a bug that Opus walked past
 
