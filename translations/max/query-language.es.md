@@ -65,10 +65,11 @@ Las palabras y frases sin campo buscan distintas formas de palabra. `--exact` se
 | `text` | palabras del mensaje (campo predeterminado) | `text:счёт` |
 | `exact` | Forma exacta de una palabra o frase | `exact:квартира`, `exact:"счёт оплачен"` |
 | `body` | todo el texto original, distinguiendo mayúsculas | `body:/.*счёт.*/` |
-| `from` | remitente por nombre, @username o id; `me` eres tú | `from:"Алиса Тестова"` |
+| `from` | remitente por nombre, @username o id; `me` eres tú; `*` y `?` sustituyen parte del nombre | `from:"Алиса Тестова"`, `from:Али*` |
 | `chat` | chat por título, @username o id | `chat:"Книжный клуб"` |
 | `date` | cuándo se envió | `date:today`, `date:7d`, `date:[2026-01-01 TO 2026-02-01}` |
 | `kind` | tipo de chat: `private`, `group`, `channel`, `saved`, `bot`, `service`, `unknown` | `kind:private` |
+| `muted` | `true` es un chat que silenciaste, mientras dure el silencio; `false` es cualquier otro. max lo sabe al iniciar sesión en MAX, por ejemplo con `chats list` | `muted:true` |
 | `has` | `attachment`, `link`, `file`, `photo`, `image`, `video`, `audio`, `voice`, `sticker`, `contact`, `location`, `poll` | `has:file` |
 | `topic` | un hilo de conversación; requiere un chat | `chat:"Книжный клуб" AND topic:42` |
 | `in` | qué cuentas: proveedor o `bots` | `in:bots` |
@@ -138,6 +139,10 @@ Un filtro preparado señala un candidato por su forma. No verifica una contrase�
 ## Palabras, comodines y expresiones regulares
 
 Antes de indexarlo y buscarlo, el texto se convierte a minúsculas y pierde los acentos; `ё` pasa a `е`, y `й` a `и`. Por eso coinciden algunas palabras distintas: `мой` también encuentra «мои». Las expresiones regulares y los comodines de `text:` se normalizan igual.
+
+`*часть*` encuentra una parte dentro de una palabra: `*договор*` encuentra tanto «Договор» como «субдоговором». Hacen falta tres letras seguidas. La parte se compara tal como está escrita, salvo mayúsculas y `ё`/`е`: `*кафе*` no encuentra «café». Escribe la letra tal como aparece en el texto o busca la palabra completa.
+
+En `from:` y `chat:`, un valor sin comillas con `*` o `?` es un patrón sobre nombres: `from:Али*` encuentra «Алиса» y «Алиса Тестова». Un patrón que no coincide con nadie es un error que indica los nombres más cercanos; un patrón que coincide con más de 50 nombres se rechaza con el motivo `query.too-large`.
 
 `text:/счёт/` coincide con la palabra completa «счёт», pero no con «счётом». `body:/счёт/` coincide solo con un mensaje cuyo texto completo es «счёт», distinguiendo mayúsculas; para encontrarla en cualquier posición, usa `body:/.*счёт.*/`, y para el comienzo de una frase, `body:/.*[Сс]чёт.*/`. Es la sintaxis de expresiones regulares de Lucene, sin lookaround, referencias inversas, anclas ni indicadores de JavaScript.
 

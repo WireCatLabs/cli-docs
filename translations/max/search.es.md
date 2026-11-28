@@ -66,7 +66,7 @@ max personal search conversations 'переезд на дачу'      # разг
 
 `search all` escribe para cada hallazgo que se trata de un mensaje (`msg:…`) o una nota (`note:…`). `max` no busca en el correo: ni `search messages` ni `search all`. En `search messages`, `NOT has:attachment`, `has:voice` y `has:file` en la consulta dejan solo texto, voz o archivos; `source:internal` y `source:file` en la consulta de `search notes` seleccionan notas de memo o de una carpeta. Si un campo no corresponde, por ejemplo `chat:`/`from:` para las notas, `search all` omite esa fuente y explica por qué.
 
-Las notas llegan al archivo mediante memo: `memo import`. Sin ellas, `search all` solo busca mensajes.
+Las notas llegan al archivo mediante memo: `memo sync --only notes`. Sin ellas, `search all` solo busca mensajes.
 
 Más adelante en esta página, busque mensajes, `max personal search messages`. Sin `--discover`, una búsqueda en un chat también solicita el servidor MAX ([a continuación](#поиск-на-сервере-max---backend)).
 
@@ -142,7 +142,9 @@ max personal search messages '(кафе OR библиотека) NOT шумно'
 max personal search messages 'квартир*'                   # все слова, которые начинаются на «квартир»
 ```
 
-Todas las palabras consecutivas de la consulta deben aparecer en el mensaje. La búsqueda reconoce formas de palabras: `квартира` encuentra «квартиру». Las comillas conservan el orden de las palabras, pero también permiten otras formas. Para buscar una forma exacta, usa `exact:квартира` o añade `--exact` para las palabras sin un campo explícito. Un `text:` explícito sigue buscando formas de palabras. No se distingue entre mayúsculas y minúsculas, marcas de acento, `ё` y `е`. Las erratas no se corrigen automáticamente. Las formas dependen de la configuración de idioma del archivo.
+Todas las palabras consecutivas de la consulta deben aparecer en el mensaje. La búsqueda reconoce formas de palabras: `квартира` encuentra «квартиру». Las comillas conservan el orden de las palabras, pero también permiten otras formas. Para buscar una forma exacta, usa `exact:квартира` o añade `--exact` para las palabras sin un campo explícito. Un `text:` explícito sigue buscando formas de palabras. No se distingue entre mayúsculas y minúsculas, marcas de acento, `ё` y `е`. Las formas dependen de la configuración de idioma del archivo.
+
+Las erratas en el texto escrito de los mensajes solo las corrige la [búsqueda en el archivo con `--discover`](#если-помните-вопрос-а-не-точные-слова), y solo para palabras simples sin comillas, campos ni comodines. Una palabra que no está en el archivo se compara con las palabras más cercanas que sí están: una letra de diferencia para una palabra de hasta cuatro letras, dos para una más larga. Los números no se corrigen. La respuesta nombra cada corrección, `ыстреча → встреча` en el terminal y `corrections` con `--json`, y un mensaje encontrado mediante una corrección tiene `match: "corrected"`. Las palabras conocidas salen de los mensajes guardados; `max personal store rebuild` vuelve a construir su lista. La búsqueda sin `--discover` no corrige erratas.
 
 Las palabras sin campo y `transcript:` también buscan en las transcripciones de voz guardadas, con formas de palabras y palabras individuales que el reconocimiento pudo distorsionar. `text:` busca solo texto escrito; `exact:` o `--exact` para palabras sin campo desactiva la búsqueda de otras formas y grafías distorsionadas.
 

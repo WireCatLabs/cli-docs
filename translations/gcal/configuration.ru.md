@@ -2,8 +2,9 @@
 title: "Настройки"
 ---
 
-Настройки хранятся в одном файле, `config.json`, в папке, которую показывает `gcal doctor`. У каждого профиля своя
-часть, а `defaults` действуют для всех профилей. Здесь описано, как смотреть и менять настройки.
+Решите, что агенту можно менять в вашем календаре и через какое приложение Google вы входите. Настройки хранятся в
+одном файле, `config.json`, в папке, которую показывает `gcal doctor`. У каждого профиля своя часть, а `defaults`
+действуют для всех профилей.
 
 ```sh
 gcal personal config show
@@ -54,8 +55,8 @@ gcal personal config set permissions.api.calendar.events.insert ask      # be as
 - Метод, который удаляет, например `calendar.events.delete` или `calendar.calendarList.delete`, — `ask`. В терминале
   `gcal` спрашивает перед обращением к Google; в скрипте добавьте `--yes`. Через MCP спросить некого, поэтому `ask`
   разрешает команде выполниться.
-- Предоставление доступа к календарю (`calendar.acl.insert`, `patch`, `update`, `delete`) — `ask`. Через MCP это
-  значит, что агент может открыть ваш календарь кому угодно без вопроса. Чтобы это запретить, задайте
+- Предоставление доступа к календарю (`calendar.acl.insert`, `patch`, `update`, `delete`) — `ask`. Поэтому через MCP, после `--grant
+  sharing`, агент открывает ваш календарь кому угодно, не спрашивая вас. Чтобы решать о каждом доступе самому, задайте
   `permissions.api.calendar.acl deny`.
 - Удаление целого календаря (`calendar.calendars.delete`) и передача его другому аккаунту
   (`calendar.calendars.transferOwnership`) — `deny`: ни то, ни другое нельзя отменить. Чтобы разрешить их, задайте
@@ -72,32 +73,56 @@ gcal personal config set permissions.api.calendar.events.insert ask      # be as
 - `events.delete.series`, удаление всех повторений повторяющегося события (`events delete --series`), — `deny`. Он
   нужен и изменению серии, чье новое правило `--repeat` заканчивает ее раньше (новый `COUNT` или более ранний `UNTIL`).
 
-Запись события подчиняется и ключу метода Google, который она вызывает, как только вы этот ключ зададите:
-`api.calendar.events.insert` для `create`, `api.calendar.events.patch` для `respond`, `api.calendar.events.patch` и
-`api.calendar.events.update` для `update` (переключение между событием со временем и событием на весь день отправляет
-событие целиком), `api.calendar.events.delete` для `delete`, `api.calendar.events.move` для `move`. Поэтому
-`permissions.api readonly` останавливает и запись событий, а `permissions.api.calendar.events.insert ask` заставляет
-`events create` спрашивать. Встроенное значение `ask` у `api.calendar.events.delete` действует только для команд
-`api`: `events delete` спрашивает по своему ключу. Один вопрос покрывает все ключи одной записи.
-
-Команды `api` подчиняются тем же ключам. Методу событий нужен еще и ключ команды `events`, которая делает ту же
-работу, даже для чтения: `events.list` для `calendar.events.list` и `instances`, `events.show` для `get`,
-`events.create` для `insert` и `quickAdd`, `events.import` для `import` (поэтому он спрашивает, как `events import`),
-`events.update` для `patch` и `update`, `events.delete` для `delete` и для изменения на `cancelled`, `events.move` для
-`move`. `gcal api show <method>` перечисляет их в `also_checks`. Методу, после которого Google рассылает письма участникам (`--send-updates`
-со значением кроме `none` или `--send-notifications true`), нужен еще и `events.notify`. Удалению события или его
-изменению на `cancelled` нужен еще и `events.delete.series`, если событие повторяется: чтобы это узнать, `gcal`
-сначала читает событие из Google. Предоставлению доступа к календарю (`calendar.acl.insert`, `patch`, `update`) нужен
-еще и `sharing.notify`, если вызов не передает `--send-notifications false` (`"sendNotifications": false` в
-`api call --params`); `gcal` никогда не добавляет его за вас. Отзыв доступа (`calendar.acl.delete`) писем не
-отправляет, поэтому дополнительный ключ ему не нужен. `--dry-run` выводит все ключи, которые проверяет вызов, с их
-уровнями, и ничего не вызывает.
+Чтобы остановить любые изменения в Google Календаре, задайте `permissions.api readonly`. Это останавливает и
+`events create`, `update`, `move`, `respond` и `delete`, потому что каждая из них вызывает метод Google. У каждой
+команды `events` есть и свой ключ, например `events.create`, а запись спрашивает вас один раз, даже если `ask` стоит
+у нескольких ее ключей.
 
 ```sh
 gcal personal config set permissions.events.notify allow     # let --notify mail attendees
 gcal personal config set permissions.sharing.notify allow    # let a share mail the person it is shared with
 gcal personal config set permissions.events.create ask       # be asked before each new event
 ```
+
+`--dry-run` выводит все ключи, которые проверяет вызов, с их уровнями, и ничего не вызывает.
+`gcal api show calendar.events.insert` перечисляет в `also_checks` ключи `events`, которые метод проверяет
+дополнительно.
+
+Команда `events` проверяет ключ каждого метода Google, который она вызывает, но только после того, как вы этот ключ
+зададите. Встроенное значение `ask` у `api.calendar.events.delete` действует только для команд `api`: `events delete`
+спрашивает по своему ключу, `events.delete`.
+
+| Команда `events` | Какие ключи методов Google она проверяет дополнительно |
+| --- | --- |
+| `create` | `api.calendar.events.insert` (`quickAdd` для `--text`) |
+| `update` | `api.calendar.events.patch`, а также `api.calendar.events.update`, когда переключение между событием со временем и событием на весь день отправляет событие целиком |
+| `respond` | `api.calendar.events.patch` |
+| `import` | `api.calendar.events.import` |
+| `delete` | `api.calendar.events.delete` |
+| `move` | `api.calendar.events.move` |
+
+Команда `api` проверяет ключ команды `events`, которая делает ту же работу, в том числе для чтения:
+
+| Метод Google | Какой ключ `events` он проверяет дополнительно |
+| --- | --- |
+| `calendar.events.list`, `instances` | `events.list` |
+| `calendar.events.get` | `events.show` |
+| `calendar.events.insert`, `quickAdd` | `events.create` |
+| `calendar.events.import` | `events.import`, поэтому он спрашивает, как `events import` |
+| `calendar.events.patch`, `update` | `events.update` |
+| `calendar.events.delete` и изменение на `cancelled` | `events.delete` |
+| `calendar.events.move` | `events.move` |
+
+Некоторым вызовам нужен еще один ключ:
+
+- Методу, после которого Google рассылает письма участникам (`--send-updates` со значением кроме `none` или
+  `--send-notifications true`), нужен еще и `events.notify`.
+- Удалению события или его изменению на `cancelled` нужен еще и `events.delete.series`, если событие повторяется:
+  чтобы это узнать, `gcal` сначала читает событие из Google.
+- Предоставлению доступа к календарю (`calendar.acl.insert`, `patch`, `update`) нужен еще и `sharing.notify`, если
+  вызов не передает `--send-notifications false` (`"sendNotifications": false` в `api call --params`); `gcal` никогда
+  не добавляет его за вас. Отзыв доступа (`calendar.acl.delete`) писем не отправляет, поэтому дополнительный ключ ему
+  не нужен.
 
 Более общий ключ может сделать эти значения по умолчанию только строже: при `permissions.api allow` и вопрос, и
 `deny` остаются. Чтобы изменить одно из них, задайте собственный ключ метода, например

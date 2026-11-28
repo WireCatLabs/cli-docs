@@ -2,15 +2,18 @@
 title: "ChatGPT o Claude en el navegador"
 ---
 
-Usa esta página cuando quieras que una aplicación de IA que funciona en el navegador o en el móvil, por ejemplo ChatGPT o Claude, lea tu Google Calendar a través de `gcal`. Esa aplicación no puede iniciar `gcal` en tu ordenador, así que le das una dirección de internet. Al final, la aplicación está conectada a `gcal` mediante una dirección HTTPS privada, solo puede hacer lo que permite tu perfil, y sabes cómo detenerla o retirarle el acceso.
+Pregunta a ChatGPT o Claude por tu calendario desde el navegador o el móvil, con tu propia copia del calendario en tu ordenador. Esa aplicación no puede iniciar `gcal` en tu ordenador, así que le das una dirección de internet. Al final, la aplicación está conectada a `gcal` mediante una dirección HTTPS privada, solo puede hacer lo que permite tu perfil, y sabes cómo detenerla o retirarle el acceso.
 
-Términos de esta página:
+La aplicación habla con `gcal` por MCP (Model Context Protocol), la forma estándar en que una aplicación de IA llama a herramientas externas. Para una aplicación en tu propio ordenador, como Claude Desktop, consulta en su lugar [agentes](./usage.md#agents). Un túnel da a tu ordenador la dirección pública, y un código de acceso de un solo uso de tu terminal garantiza que solo tú conectas una aplicación.
 
-- **MCP** (Model Context Protocol) es la forma estándar en que una aplicación de IA llama a herramientas externas. `gcal personal mcp serve` es el servidor MCP que viene con `gcal`; para una aplicación en tu propio ordenador, consulta [agentes](./usage.md#agents).
-- **Conexión remota** significa que la aplicación se conecta desde sus propios servidores, por internet, a la dirección que le das. Para ello, `gcal personal mcp serve --http` ofrece las mismas herramientas por HTTP en `127.0.0.1`.
-- **Túnel HTTPS** es un programa que da a un puerto de tu ordenador una dirección HTTPS pública. Esta página usa [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel); Cloudflare Tunnel también sirve. Para Funnel no necesitas comprar un dominio.
-- **URL pública** es esa dirección, por ejemplo `https://laptop.tail1234.ts.net`. Se la pasas a `gcal` con `--public-url`, y la aplicación la recibe con `/mcp` al final.
-- **Código de acceso** es un código de un solo uso que `gcal` muestra en tu terminal. La página de inicio de sesión de la aplicación lo pide, de modo que solo alguien que vea ese terminal puede conectar una aplicación.
+**En esta página:**
+
+1. [Antes de empezar](#before-you-start)
+2. [Inicia el túnel y el servidor](#start-the-tunnel-and-server)
+3. [Conecta la aplicación](#connect-the-app)
+4. [Permisos para este proceso del servidor](#permissions-for-this-server-process)
+5. [Detén el servidor o revoca el acceso](#stop-or-revoke-access)
+6. [Si no funciona](#if-it-does-not-work)
 
 ```text
 ChatGPT / Claude ──internet──▶ Tailscale Funnel ──▶ gcal personal mcp serve --http (login) ──▶ Google Calendar
@@ -25,17 +28,17 @@ Si tu conexión de Tailscale ya funciona, mantenla; no necesitas un segundo tún
 - **El ordenador que ejecuta `gcal` debe seguir encendido.** Para usarlo desde el móvil, ejecuta todo esto en un pequeño servidor siempre encendido e inicia sesión en Google allí.
 - **Comprueba que tu aplicación o espacio de trabajo permite conexiones MCP personalizadas.** La disponibilidad y los controles de administración dependen de la aplicación. Sigue la [guía de conexión de OpenAI](https://developers.openai.com/api/docs/guides/custom-mcp-server) o la [guía de conectores de Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) actuales.
 
-No todos los pasos de configuración se han probado en cada sistema operativo. Si un paso no funciona, [abre una incidencia](https://github.com/WireCatLabs/gcal-cli/issues).
+Si un paso no funciona, [abre una incidencia](https://github.com/WireCatLabs/gcal-cli/issues).
 
 ## Inicia el túnel y el servidor
 
 Primero instala `gcal` e inicia sesión en Google ([instalación](./installation.md)). Usa el mismo usuario del sistema operativo y el mismo perfil para la configuración y para el servidor MCP.
 
-Instala [Tailscale](https://tailscale.com/download), inicia sesión y activa [Funnel](https://tailscale.com/docs/features/tailscale-funnel): MagicDNS, los certificados HTTPS y el permiso de Funnel deben estar activados en tu tailnet (tu red de Tailscale). El primer comando de Funnel puede mostrar un enlace de aprobación.
+Inicia un túnel, un programa que da a un puerto de tu ordenador una dirección HTTPS pública. Estos pasos usan [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel), que no necesita un dominio propio; [Cloudflare Tunnel](#alternative-cloudflare-tunnel) también sirve. Instala [Tailscale](https://tailscale.com/download), inicia sesión y activa Funnel: MagicDNS, los certificados HTTPS y el permiso de Funnel deben estar activados en tu tailnet (tu red de Tailscale). El primer comando de Funnel puede mostrar un enlace de aprobación.
 
-Mantén abiertas dos ventanas de terminal. La primera ejecuta el túnel. Copia la dirección HTTPS que muestra en la segunda ventana, sin `/mcp`. Conserva un puerto público explícito como `:8443`.
+Mantén abiertas dos ventanas de terminal. La primera ejecuta el túnel. Copia la dirección HTTPS que muestra en la segunda ventana, sin `/mcp`: es la URL pública que pasas a `gcal` con `--public-url`. Conserva un puerto público explícito como `:8443`.
 
-El servidor escucha en `127.0.0.1:8765` (`--port` lo cambia) y muestra un código de acceso. Nunca necesita permisos de administrador; solo el túnel puede necesitarlos.
+`gcal personal mcp serve --http` ofrece las mismas herramientas que por la entrada y la salida estándar, pero por HTTP en `127.0.0.1:8765` (`--port` lo cambia), y muestra un código de acceso, un código de un solo uso que pide la página de inicio de sesión de la aplicación. Nunca necesita permisos de administrador; solo el túnel puede necesitarlos.
 
 En Linux, primera ventana:
 

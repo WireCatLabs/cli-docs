@@ -27,7 +27,7 @@ Pregunta si quiero conectar mi cuenta de Zoom o importar transcripciones que ya 
 Si elijo Zoom, ayúdame a usar mi aplicación o crear una y encontrar su Public Client ID.
 Yo aprobaré el acceso en el navegador; no me pidas tokens ni códigos de callback en este chat.
 Instala las instrucciones para mi agente, busca una reunión guardada y muestra un pasaje citado.
-Explica qué datos faltan. No crees ni cambies reuniones remotas.
+Explica qué datos faltan. No crees ni cambies reuniones en Zoom.
 ```
 
 El agente prepara la herramienta y comprueba resultados. Tú eliges la aplicación y la cuenta,
@@ -76,8 +76,7 @@ un agente que ya estuviera abierto si no ve el nuevo comando.
 
 ## Elige cómo conectar
 
-zm no incluye un client ID y no hay una app de WireCat disponible para otras cuentas de Zoom.
-Usa tu propia General app de Zoom o una app de equipo que un compañero haya compartido con tu cuenta.
+zm no tiene una app de Zoom propia. Usa tu propia General app de Zoom o una app de equipo que un compañero haya compartido con tu cuenta.
 
 | Tu punto de partida | Qué hacer |
 |---|---|
@@ -106,11 +105,11 @@ a la cuenta de su creador; el ID por sí solo no da acceso a reuniones de otra p
 
 ## Primer uso
 
-Sustituye `<public-client-id>` por el Public Client ID de la aplicación, sin los signos angulares.
-Ejecuta los comandos de uno en uno en una terminal normal. Déjala abierta mientras apruebas en el navegador:
+Ejecuta estos comandos de uno en uno en una terminal normal, con el Public Client ID de tu aplicación en lugar de
+`AbCdEf123456`. Deja la terminal abierta mientras apruebas en el navegador:
 
 ```sh
-zm config set zoom.client_id <public-client-id>
+zm config set zoom.client_id AbCdEf123456
 zm config set source api
 zm personal session start
 ```
@@ -118,10 +117,10 @@ zm personal session start
 1. Inicia sesión en la cuenta de Zoom cuyas reuniones organizadas quieres recuperar y revisa los permisos.
 2. Elige **Allow**. Zoom abre la página de respuesta de WireCat, que entrega la autorización
    a la herramienta que espera en este ordenador.
-3. Vuelve a la terminal. El éxito es `logged_in: true` seguido del indicador de la terminal.
+3. Vuelve a la terminal. El éxito es `signed_in: true` seguido del indicador de la terminal.
    Aprobar solo en el navegador no termina el acceso de la herramienta.
-4. Si sigue esperando, copia `code=…&state=…` o la URL completa de respuesta y pégala en
-   **esa misma terminal que espera**. Pulsa Enter. No la pegues en el chat del agente ni la
+4. Si sigue esperando, empieza de nuevo con `--answer-stdin`, copia la URL completa de respuesta después de
+   permitir el acceso y pégala en **esa misma terminal que espera**. Pulsa Enter. No la pegues en el chat del agente ni la
    ejecutes como comando. Tras el plazo de cinco minutos, inicia un nuevo intento.
 
 La primera palabra, `personal`, es el **perfil**: este acceso y sus reuniones guardadas. Recupera un periodo pequeño:
@@ -174,11 +173,11 @@ use MCP, sigue [MCP y skills](./mcp.md); los permisos del perfil limitan sus com
 
 ## Comprueba el primer resultado
 
-Usa un ID devuelto por la lista, sustituyendo `<meeting-id>` sin los signos angulares:
+Usa un ID devuelto por la lista en lugar de `1`:
 
 ```sh
-zm personal meetings show <meeting-id> --json
-zm personal meetings transcript <meeting-id> --json
+zm personal meetings show 1 --json
+zm personal meetings transcript 1 --json
 ```
 
 Debes ver la reunión guardada y las transcripciones que Zoom proporcionó o importaste. Una reunión
@@ -217,7 +216,7 @@ npm install -g @wirecat/zoom-cli
 zm --version
 ```
 
-Si iniciaste sesión por última vez con zm 0.34 o anterior, vuelve a ejecutar `zm <profile> session start`: ese acceso antiguo ya no se usa.
+Si `zm personal session status` muestra `state: missing` después de una actualización, vuelve a ejecutar `zm personal session start`.
 
 Para quitar el comando:
 

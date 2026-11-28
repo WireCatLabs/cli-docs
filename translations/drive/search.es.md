@@ -2,13 +2,23 @@
 title: "Encontrar un documento"
 ---
 
-Encuentra una decisión, un fragmento o un seguimiento entre los documentos importados. Esta
-guía explica cómo buscar palabras o significado, filtrar con etiquetas locales y leer evidencia
-sin abrir cada archivo de Google. La búsqueda usa la copia local; sincroniza para ver cambios recientes.
+Encuentra una decisión, un fragmento o un seguimiento en tus documentos importados sin abrir cada archivo de Google.
+Tú o tu agente buscáis por una palabra que recordáis o por el significado de una pregunta, y filtráis los resultados
+con vuestras propias etiquetas.
 
-El resultado es un fragmento indexado con su referencia, título y enlace original. La **búsqueda
-por palabras** compara términos; la **búsqueda por significado** usa embeddings locales para
-formulaciones relacionadas. Ninguna amplía el alcance importado ni descarga archivos de Google.
+Cada resultado es un fragmento con el título del documento y un enlace al original en Google. La búsqueda lee la
+copia de tu ordenador, así que funciona sin conexión; sincroniza antes cuando necesites los cambios más recientes. La
+búsqueda por palabras funciona enseguida. La búsqueda por significado necesita un modelo pequeño que se descarga una
+vez, y encuentra un fragmento aunque use otras palabras que tu pregunta.
+
+**En esta página:**
+
+1. [Elegir una búsqueda](#choose-a-search)
+2. [Qué resultado aparece primero](#which-result-comes-first)
+3. [Buscar por significado](#search-by-meaning)
+4. [Comprobar qué se buscó](#check-what-was-searched)
+5. [Reunir contexto de distintas fuentes](#gather-context-across-sources)
+6. [Buscar imágenes por lo que muestran](#search-images-by-what-they-show)
 
 ```text prompt
 Use drive CLI with profile personal to find the budget decision in my imported project documents.
@@ -22,7 +32,7 @@ Show the matching passage and original Google link. Tell me which selected sourc
 | Una palabra distintiva | `drive personal search 'budget' --exact --json` |
 | Una de dos cuestiones | `drive personal search 'budget OR launch' --exact --json` |
 | Un seguimiento etiquetado | `drive personal search 'budget AND tag:follow-up' --exact --json` |
-| La pregunta, no su formulación | Prepara embeddings locales y busca con una pregunta natural |
+| La pregunta, no su formulación | Prepara la [búsqueda por significado](#search-by-meaning) y haz la pregunta con palabras normales |
 | Una persona vinculada a la fuente | Usa `documents list person:PERSON_UID` y revisa las fuentes |
 
 Los metadatos están en detalles y listados; no son una API universal de búsqueda por campos.
@@ -60,8 +70,8 @@ coincidencias del texto.
 
 ## Buscar por significado
 
-Drive utiliza la caché compartida del componente de búsqueda local. Descarga el componente una vez
-(no necesita perfil ni inicio de sesión) y genera los vectores del texto importado:
+Descarga el modelo de búsqueda una vez y después crea el índice por significado del texto importado. La descarga no
+necesita perfil ni inicio de sesión, y todas las herramientas de WireCat de este ordenador comparten el modelo:
 
 ```sh
 drive models download e5-small
@@ -74,10 +84,9 @@ por significado solo documentos con la etiqueta `follow-up`, y `-tag:draft` excl
 por significado, así que una consulta solo de campos (`date>=30d`, `tag:follow-up`) lista los documentos que coinciden, los más
 recientes primero. `date:` lee la última edición del documento en Google Drive, la misma hora que un resultado muestra como `updated_at`.
 
-La descarga utiliza internet; la generación de vectores es local. Drive no descarga automáticamente
-un componente ausente. La generación procesa notas y documentos pendientes de toda la base
-compartida, incluidos otros perfiles; la búsqueda Drive sigue leyendo solo la cuenta Google
-seleccionada. La búsqueda por palabras funciona sin él. Cero resultados significa que
+La descarga utiliza internet; el índice se crea en tu ordenador. `drive` nunca descarga por sí solo un modelo que
+falta. El índice cubre las notas y documentos pendientes de toda la base compartida, incluidos otros perfiles, pero la
+búsqueda de `drive` sigue leyendo solo la cuenta Google seleccionada. La búsqueda por palabras funciona sin él. Cero resultados significa que
 no hubo coincidencias en lo importado, no que el documento no exista en Google Drive; antes de la primera
 importación, `not_imported` lo indica. Consulta [problemas de sincronización](./troubleshooting.md).
 
@@ -93,16 +102,19 @@ drive personal --offline documents show DOC_ID --json
 ```
 
 Lee el fragmento y metadatos guardados antes de interpretarlos como una decisión. Abre el enlace
-Google para comprobar la versión actual. Si aparece `meaning_skipped`, revisa la razón: la búsqueda
-semántica puede no haberse ejecutado. PDF escaneados, Slides, imágenes y otros formatos ilegibles
-no tienen texto; se encuentran por nombre y `not_read` indica la razón (es `null` en uno leído).
-Abre `url`, sin citar texto ausente. Consulta [formatos](./usage.md#which-document-types-are-searchable)
+Google para comprobar la versión actual. Si aparece `meaning_skipped`, revisa su explicación en lugar de suponer que
+la búsqueda por significado se ejecutó. Los PDF escaneados y las imágenes se leen por OCR, según `read_scans`, así que
+su texto se busca como cualquier otro. Las presentaciones de Slides, un escaneo de más de 20 páginas, un escaneo con
+`read_scans` en `off` y otro contenido no compatible no tienen texto, así que quedan fuera de la búsqueda por palabras
+y de la búsqueda por significado. Sus nombres se indexan: una palabra del nombre del archivo los encuentra, y el
+resultado tiene `not_read` con el motivo (es `null` para un archivo que `drive` leyó). Abre el `url` de ese resultado;
+no hay fragmento que citar. Consulta [formatos](./usage.md#which-document-types-are-searchable)
 y [recetas](./recipes.md#refresh-a-project-and-prepare-a-meeting-brief).
 
 ## Reunir contexto de distintas fuentes
 
 Para encontrar evidencia del proyecto en los documentos importados junto con otras fuentes elegidas,
-usa Memo con la misma base compartida. La [receta de Drive y Memo](./recipes.md#gather-project-context-with-memo)
+usa `wcat` con la misma base compartida. La [receta de Drive y `wcat`](./recipes.md#gather-project-context-with-wcat)
 explica cómo elegir carpetas, limitar la sincronización y seleccionar la fuente `drive:personal`.
 Leer un archivo Google mediante una aplicación conectada no basta para añadirlo a esa búsqueda local.
 Las coincidencias conservan las fechas y enlaces de sus fuentes; revisar las relaciones con el proyecto

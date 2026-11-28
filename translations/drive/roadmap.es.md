@@ -12,11 +12,23 @@ title: "Próximas mejoras"
 <a id="later" />
 
 
-Esta página enumera lo que está planeado para `drive` y aún no incluye. Léela antes de crear una solución alternativa para una función que falta: es posible que ya esté en camino. El orden es aproximado y puede cambiar. Para sugerir algo, abre una [incidencia en GitHub](https://github.com/WireCatLabs/drive-cli/issues).
+Mira aquí antes de crear una solución alternativa para algo que `drive` aún no hace: puede que ya esté planeado. El orden es aproximado y puede cambiar. Para sugerir algo, abre una [incidencia en GitHub](https://github.com/WireCatLabs/drive-cli/issues).
 
 ## Lo que funciona hoy
 
-`drive` importa las carpetas de Google Drive que elijas y guarda su texto en tu ordenador: Documentos y Hojas de cálculo de Google, PDF, docx, xlsx, CSV y Markdown. Puedes buscar por palabras y significado, leer sin conexión y añadir etiquetas, notas y recuerdos. También lee y edita rangos de Hojas de cálculo, gestiona archivos y sincroniza carpetas locales Markdown y CSV con Documentos y Hojas de cálculo en ambos sentidos, al ejecutar `mirrors sync` o mientras funciona `mirrors watch`; el front matter YAML al principio de un archivo Markdown espejado queda fuera del texto del Documento y se conserva tal cual en el archivo. Descarga archivos subidos, exporta documentos Google como PDF, DOCX, XLSX o CSV, y responde, resuelve y reabre comentarios. Su [servidor MCP remoto](./remote.md) conecta agentes del navegador y teléfono mediante tu túnel HTTPS, un código de acceso y los permisos del perfil. La [guía de espejos](./mirrors.md) explica la configuración y la resolución de conflictos. Todos los comandos están en la [referencia](./commands.md).
+- **Una copia local de las carpetas que elijas.** Los Documentos y Hojas de cálculo de Google y los archivos PDF, Word,
+  Excel, CSV y Markdown se guardan como texto en tu ordenador, y los escaneos se leen por OCR.
+- **Búsqueda y notas.** Busca por palabras o por significado, lee documentos sin conexión y añade etiquetas, notas y
+  recuerdos.
+- **Cambios en Google.** Lee y edita rangos de Hojas de cálculo de Google, gestiona archivos, descarga archivos
+  subidos, exporta documentos como PDF, DOCX, XLSX o CSV, y responde, resuelve y reabre comentarios.
+- **Espejos.** Las carpetas locales de Markdown y CSV se mantienen espejadas con Documentos y Hojas de cálculo de
+  Google, en ambos sentidos, al ejecutar `mirrors sync` o mientras funciona `mirrors watch`. Mira la
+  [guía de espejos](./mirrors.md).
+- **Agentes en un navegador o en un teléfono.** El [servidor MCP remoto](./remote.md) los conecta mediante tu túnel
+  HTTPS, con un inicio de sesión por código de acceso y los permisos del perfil.
+
+Todos los comandos están en la [referencia](./commands.md).
 
 ## Próximamente
 

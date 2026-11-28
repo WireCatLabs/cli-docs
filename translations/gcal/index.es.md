@@ -43,8 +43,9 @@ después de que lo permitas.
 - **`personal` es un nombre que eliges tú.** Identifica una cuenta de Google, y es la primera palabra de cada comando
   que lee o cambia una cuenta. Añade `work` más adelante. Ningún comando elige una cuenta por ti.
 - **En una terminal, borrar pregunta antes. Por MCP no.** MCP es la forma en que aplicaciones como Claude Desktop
-  llaman a una herramienta, y nadie está ahí para responder. Antes de conectarla, marca como "solo lectura" o
-  "rechazar" lo que un agente no debe hacer.
+  llaman a una herramienta, y nadie está ahí para responder. Lo mismo vale para compartir un calendario cuando
+  inicias sesión con `--grant sharing`. Antes de conectarla, marca como "solo lectura" o "rechazar" lo que un agente
+  no debe hacer.
 - **La copia abarca un año atrás y tres meses adelante.** Cada sincronización posterior pide a Google solo lo que
   cambió. La búsqueda propia de Google llega a eventos fuera de ese periodo.
 - **Al principio solo se sincronizan los calendarios de los que eres propietario.** `calendars list` muestra el resto,
@@ -86,13 +87,17 @@ Google Calendar de Claude).
 ## Qué puede hacer
 
 - **Leer:** eventos de todas las cuentas en una sola lista, los solapamientos, qué cambió desde una fecha, y un evento
-  con sus asistentes y sus archivos de Drive. [Uso](./usage.md)
+  con sus asistentes y sus archivos de Drive. [Leer tus eventos](./usage.md#read-your-events)
 - **Buscar un hueco y reservar:** horas libres y ocupadas, crear, mover y cancelar eventos, responder invitaciones,
-  añadir un enlace de Meet. [Uso](./usage.md)
-- **Buscar:** por palabras, por significado o con la búsqueda propia de Google. [Uso](./usage.md)
-- **Google Meet:** quién se unió y la transcripción, enlazadas al evento del calendario. [Uso](./usage.md)
+  añadir un enlace de Meet. [Cuándo están libres las personas](./usage.md#when-people-are-free),
+  [cambiar eventos](./usage.md#change-events)
+- **Buscar:** por palabras, por significado o con la búsqueda propia de Google.
+  [Buscar en todo a la vez](./usage.md#search-everything-at-once)
+- **Google Meet:** quién se unió y la transcripción, enlazadas al evento del calendario.
+  [Google Meet](./usage.md#google-meet), [llamadas de Google Meet](https://wirecat.dev/en/docs/google-meet)
 - **Suscripciones y archivos:** sigue un calendario de festivos u otro calendario `.ics`, y exporta eventos a un
-  archivo `.ics`. [Uso](./usage.md)
+  archivo `.ics`. [Seguir un feed de calendario](./usage.md#follow-a-calendar-feed),
+  [exportar e importar](./usage.md#export-and-import-icalendar-files)
 - **Desde cualquier sitio:** ChatGPT o Claude en el navegador o en el móvil, a través de tu propio túnel.
   [Conexión remota](./remote.md)
 
@@ -112,7 +117,7 @@ Google Calendar de Claude).
 Pega esto en el chat con tu agente:
 
 ```text prompt
-Instala gcal con npm install -g @wirecat/gcal-cli. Ayúdame a iniciar sesión en solo lectura con gcal personal session start, sincronizar y mostrar qué se solapa esta semana.
+Usa gcal CLI. Instálalo con npm install -g @wirecat/gcal-cli, ayúdame a iniciar sesión en solo lectura con gcal personal session start, sincronizar y mostrar qué se solapa esta semana.
 ```
 
 O en una terminal:
@@ -141,7 +146,7 @@ Puede que Google rechace el inicio de sesión a través de la aplicación de Wir
 | Tarea | Guía |
 |---|---|
 | Instalar e iniciar sesión | [Instalación](./installation.md) |
-| Leer, buscar y reservar | [Uso](./usage.md) |
+| Leer, buscar y reservar | [Uso diario](./usage.md) |
 | Usarlo desde ChatGPT o Claude en el navegador | [Conexión remota](./remote.md) |
 | Decidir qué puede hacer un agente | [Ajustes](./configuration.md) |
 | Un comando exacto | [Comandos](./commands.md) |

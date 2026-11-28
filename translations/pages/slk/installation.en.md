@@ -94,7 +94,7 @@ opens no keyring. It shows the version, where settings live, the profiles that e
 computer can read the settings.
 
 Give your terminal agent the tool's skill, the short guide to its commands. An app that connects to MCP servers uses
-the tool over MCP instead, as [use it](./usage.md#agents) shows.
+the tool over MCP instead, as [use it](./usage.md#connect-an-agent) shows.
 
 ```sh
 slk skill install

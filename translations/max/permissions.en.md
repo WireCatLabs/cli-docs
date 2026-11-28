@@ -18,7 +18,7 @@ Start with reading and allow changes as needed.
 |---|---|
 | `deny` | The action is forbidden, including reading. |
 | `readonly` | Reading is allowed; changes are forbidden. |
-| `ask` | Changes prompt for confirmation in the terminal. |
+| `ask` | Changes prompt for confirmation in the terminal. Over MCP they run without asking. |
 | `allow` | The action can run without another confirmation. |
 
 A denial means you need to check the action and settings. It does not indicate a connection problem. Do not ask the agent to remove the restriction just to finish the task.
@@ -35,7 +35,7 @@ Replace `work` with your profile name. To allow reading messages and forbid chan
 max work config set permissions.messages readonly
 ```
 
-A more specific key takes precedence: `permissions.messages.send ask` keeps the confirmation prompt before sending in the terminal and allows sending through MCP. To forbid sending, set this key to `readonly`. Check other exceptions with `config show`.
+A more specific key takes precedence: `permissions.messages.send ask` keeps the confirmation prompt before sending in the terminal. Over MCP there is no question, and the agent's send goes ahead. To forbid sending, set this key to `readonly`. Check other exceptions with `config show`.
 
 These permissions cover messages. Reactions and chat administration have separate keys. See the [permissions reference](./configuration-reference.md#права-доступа) for all keys and a read-only profile example.
 
@@ -54,7 +54,7 @@ The recipient list restricts the chats a profile can send to. The hourly limit h
 
 ## Temporarily change MCP server permissions
 
-Add `--permission messages.send=deny` when starting the server to forbid that process to send messages. Saved settings are unchanged. The flag only tightens permissions: a server with an override that would loosen the profile's level does not start. Through MCP, `ask` does not require a server confirmation form: the application manages its own confirmations and may allow a call without another prompt. To forbid changes, use `deny` or `readonly`. [Browser setup](./remote.md) explains the full connection process.
+Add `--permission messages.send=deny` when starting the server to forbid that process to send messages. Saved settings are unchanged. The flag only tightens permissions: a server with an override that would loosen the profile's level does not start. Over MCP, a change set to `ask` runs without asking you: nobody is at a terminal to answer, and the server shows no form. Only the agent app may still ask, if you leave its write tool unapproved there. To forbid changes, use `deny` or `readonly`. [Browser setup](./remote.md) explains the full connection process.
 
 ## Limitations and detailed rules
 

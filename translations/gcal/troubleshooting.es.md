@@ -2,8 +2,17 @@
 title: "Cuando algo falla"
 ---
 
-Empieza por el síntoma, haz la comprobación y vuelve a ejecutar el comando. Guarda el código de error y el nombre del
-perfil para una solicitud de soporte.
+Un inicio de sesión falló, falta un calendario o se rechazó un comando. La mayoría de los arreglos lleva un minuto:
+busca lo que ves, aplica el arreglo y vuelve a ejecutar tu comando. Si ahora responde sin error, el arreglo funcionó.
+
+**En esta página:**
+
+1. [Instalación y ajustes](#setup-and-settings)
+2. [Sincronización y eventos que faltan](#sync-and-missing-events)
+3. [Problemas al iniciar sesión](#sign-in-problems)
+4. [Si sigue sin funcionar](#if-it-still-does-not-work)
+
+## Instalación y ajustes
 
 | Síntoma | Qué hacer |
 | --- | --- |
@@ -15,6 +24,17 @@ perfil para una solicitud de soporte.
 | `profile.wrong-account` o `profile.same-account` | Cada cuenta de Google tiene un solo perfil. Usa el perfil que ya tiene esa cuenta, o un nombre de perfil nuevo para una cuenta nueva. |
 | `oauth.not-saved` | El archivo de sesión (`credentials.json` en la carpeta de configuración, que usan `--credential-storage file` y cualquier ejecución en la que falla el llavero) existe, pero no se puede leer como archivo de sesión. Apártalo e inicia sesión de nuevo. |
 | Se rechaza una escritura | Lo impiden los permisos del perfil o `GCAL_READ_ONLY`; consulta los [ajustes](./configuration.md#permissions). |
+
+## Sincronización y eventos que faltan
+
+| Síntoma | Qué hacer |
+| --- | --- |
+| Falta un calendario compartido contigo | Al principio solo se sincronizan los calendarios que son tuyos. Ejecuta `gcal personal calendars list`, busca el id del calendario y luego `gcal personal calendars sync 3` con ese id. El siguiente `sync` copia sus eventos. |
+| Falta un evento de hace más de un año o de más de tres meses por delante | La copia solo cubre ese periodo. Busca en el propio Google: `gcal personal search events --backend server quarterly review`. |
+| La sincronización responde `state: "partial"` | Una primera sincronización grande continúa a lo largo de varias ejecuciones. Ejecuta el comando con el que termina la respuesta, el mismo `sync`, hasta que el estado deje de ser `partial`. No se pierde nada entre ejecuciones. |
+| La sincronización responde `meta.complete: false` con un problema `sync.partial` | Un calendario o feed falló y los demás se guardaron. `hint` nombra los que fallaron. Vuelve a ejecutar `sync`; es seguro. |
+| `calendars busy` muestra a una persona en `unknown` | Su calendario no está compartido contigo ni con tu organización, así que Google no muestra cuándo está ocupada. Pídele que lo comparta, o reserva con los huecos de los demás. |
+| Un evento nuevo no aparece en `events list` | La lista lee la copia de tu ordenador. Ejecuta `gcal personal sync` y vuelve a listar. |
 
 ## Problemas al iniciar sesión
 
@@ -40,4 +60,8 @@ con ella. Una fila que dice «en el navegador» es la página de Google; los dem
 | "the Google Calendar API is turned off for this OAuth project" | El inicio de sesión funcionó, pero la API de Calendar del proyecto está desactivada. [Activa la API](https://console.cloud.google.com/apis/library/calendar-json.googleapis.com) en el proyecto de tu cliente, espera unos minutos y vuelve a ejecutar el comando. |
 | "Google sign-in was refused (HTTP 400); run gcal personal session start again" (`oauth.expired`) una semana después de iniciar sesión | Tu aplicación está en **Testing**, donde un inicio de sesión termina 7 días después del consentimiento ([nota de Google](https://developers.google.com/identity/protocols/oauth2#expiration)). Ejecuta `session start` de nuevo. Para evitarlo, publica la aplicación: consulta el [paso 4](./installation.md#4-audience). |
 
-Nunca pegues un token, una contraseña ni contenido privado en una solicitud de soporte.
+## Si sigue sin funcionar
+
+Ejecuta `gcal doctor` y guarda su respuesta, el código de error y el nombre del perfil, y luego
+[abre una incidencia](https://github.com/WireCatLabs/gcal-cli/issues). Nunca pegues un token, una contraseña ni
+contenido privado en una solicitud de soporte.

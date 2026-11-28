@@ -24,7 +24,9 @@ export function releaseNotesProblems(
   if (!entry || !/^\s*-\s+\S/m.test(entry)) problems.push(`changelog: ${number} needs substantive release notes`)
   // A tool without a roadmap page publishes no plans to keep in step with its releases.
   if (roadmap === undefined) return problems
-  if (!roadmap.trim() || !/^\s*-\s+\S/m.test(roadmap)) problems.push("roadmap: no planned work or explicit status")
+  // A roadmap with nothing left to plan says so in a sentence (mail v0.39.0: "Nothing else is planned yet.").
+  const explicitStatus = /^\s*-\s+\S/m.test(roadmap) || /\bnothing (?:else )?is planned\b/i.test(roadmap)
+  if (!roadmap.trim() || !explicitStatus) problems.push("roadmap: no planned work or explicit status")
   if (
     !review ||
     review.version !== version ||

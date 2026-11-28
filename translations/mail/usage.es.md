@@ -1,10 +1,30 @@
 ---
-title: "Uso"
+title: "Uso diario"
 ---
 
-Esta página explica cómo se construye un comando y cómo usa la herramienta un agente. Léela antes de tu primer comando.
-Las referencias, los ids y los cursores de sus ejemplos son inventados (`me%40example.com`, `5b0e1c2a@example.com`): usa
-los que den tu búsqueda, tu ejecución o tu lista.
+Guarda tu buzón en tu ordenador y deja que tu agente lo lea, lo ordene y lo responda. Conectas un buzón, lo mantienes
+al día con un temporizador y ves qué puede hacer tu agente con él: encontrar un correo, listar a quién debes una
+respuesta, ordenar el buzón con opción de deshacer y redactar respuestas que envías tú.
+
+Cada comando empieza por un perfil, un nombre que eliges para un buzón (`personal` en los ejemplos). Las referencias,
+los ids y los cursores de los ejemplos son inventados (`me%40example.com`, `5b0e1c2a@example.com`): usa los que den tu
+búsqueda, tu ejecución o tu lista.
+
+**En esta página:**
+
+1. [El perfil va primero](#the-profile-comes-first)
+2. [Conectar un buzón](#connect-a-mailbox)
+3. [Revisión: qué hay de nuevo, qué debes y qué esperas](#review-what-is-new-what-you-owe-what-waits)
+4. [Bandeja de entrada: el correo nuevo ordenado por un modelo de IA](#inbox-new-mail-sorted-by-an-ai-model)
+5. [Buscar en tu correo](#search-your-mail)
+6. [Exportar el correo](#export-mail)
+7. [Mirar antes de sincronizar y traer un archivo](#look-before-you-sync-and-bring-in-an-archive)
+8. [Ordenar el buzón](#organise-the-mailbox)
+9. [Borradores](#drafts)
+10. [Tus propias etiquetas](#your-own-tags)
+11. [Enviar, responder y reenviar](#send-reply-and-forward)
+12. [Agentes](#agents)
+13. [Salida para scripts](#output-for-scripts)
 
 ## El perfil va primero
 
@@ -81,31 +101,6 @@ muchas ejecuciones no reintenten a la vez. Después se reconecta. Comprueba que 
 carpeta igual, y continúa desde la petición fallida mientras lo permitan el presupuesto y el plazo. Si sigue fallando, la
 respuesta conserva el código propio del error de red como `cause_code`, y `mail runs show` lo muestra.
 
-## Salida para scripts
-
-Todo comando salvo `mcp serve` en stdin y stdout acepta `--json`, e imprime un único valor JSON en stdout. Los errores son JSON en stderr, con un código por el que
-bifurcar. La [referencia de comandos](./commands.md) lista los códigos.
-
-## Agentes
-
-`mail skill install` coloca la skill de la herramienta donde la buscan Claude Code, Codex, Gemini CLI y OpenClaw.
-`mail skill install --for hermes` añade además esa carpeta a los ajustes propios de Hermes Agent, así que un `skill install` sin más
-deja fuera a Hermes. `mail personal mcp serve` sirve los comandos del perfil por MCP, en stdin y stdout:
-
-```sh
-claude mcp add mail -- mail personal mcp serve
-```
-
-El servidor ofrece todos los comandos. `sync` escribe solo en el almacén local; las escrituras de `messages` y `folders`
-cambian el buzón. Los permisos del perfil deciden qué se ejecuta; consulta [los ajustes](./configuration.md#permissions).
-
-Para ChatGPT y Claude en el navegador,
-`mail personal mcp serve --http --public-url https://laptop.example.ts.net` sirve en `127.0.0.1` (puerto 8765, o
-`--port`) tras tu propio túnel. Una aplicación de navegador inicia sesión con un código de un solo uso que imprime el comando;
-`mail personal mcp revoke` termina todos los inicios de sesión. `mail personal mcp server start` ejecuta el mismo
-servidor en segundo plano, `mcp server status` muestra su puerto, el código de inicio de sesión y las aplicaciones conectadas,
-y `mcp server stop` lo termina.
-
 ## Revisión: qué hay de nuevo, qué debes y qué esperas
 
 `review` lee el correo que guardó sync y no pregunta nada al servidor. Usa las palabras de tg:
@@ -142,8 +137,8 @@ guardado ahora.
 ## Bandeja de entrada: el correo nuevo ordenado por un modelo de IA
 
 `inbox` envía los hilos que cambiaron desde su última ejecución al modelo de IA que elegiste, y pone cada uno en
-necesita respuesta, para leer o puede esperar, con un motivo de una línea. Llama al modelo por su API, sin agente, así
-que también sirve un Ollama local. El modelo se elige una vez para todas las herramientas de WireCat, en WireCat Desktop
+necesita respuesta, para leer o puede esperar, con un motivo de una línea. El correo va directo a ese modelo, sin ningún agente
+en medio, así que también sirve un Ollama local. El modelo se elige una vez para todas las herramientas de WireCat, en WireCat Desktop
 o con `memo models ai set`.
 
 ```sh
@@ -155,8 +150,8 @@ mail personal schedule command mail-inbox --every 1h -- inbox --yes   # sort new
 
 De cada hilo envía el asunto, los remitentes y sus 3 correos más nuevos sin el correo citado ni la firma, como mucho
 1500 caracteres cada uno. El correo enviado a muchos no se envía. Una ejecución envía como mucho 40 correos y unos
-60000 tokens (`--max-messages`, `--max-tokens`). Si el modelo está fuera de este ordenador, los ajustes de solo local y
-`memo models chats` deciden si el correo puede ir a él. Cuando piden preguntar antes, una ejecución en una terminal te
+60000 tokens (`--max-messages`, `--max-tokens`). Si el modelo está fuera de este ordenador, los ajustes `local only` y `memo models
+chats` deciden si el correo puede ir a él. Cuando piden preguntar antes, una ejecución en una terminal te
 pregunta, y una programada necesita `--yes`. A un agente se le rechaza: lee `review --new` y ordena el correo él mismo.
 Un hilo que respondiste sale de la lista en la siguiente ejecución. `review` también muestra el veredicto, como
 `email.inbox`.
@@ -175,10 +170,10 @@ mail personal conversations list emails_count>1                        # threads
 mail personal conversations show 'chat:email/me%40example.com/thread-1' # one thread, oldest first
 ```
 
-El lenguaje de consulta es el que usan todas las CLI de WireCat ([guía de búsqueda](https://github.com/WireCatLabs/cli-core/blob/main/docs/search/query-language.md)):
+El lenguaje de consulta es el que usan todas las CLI de WireCat ([guía de búsqueda](https://wirecat.dev/en/docs/search)):
 `from:`, `to:`, `cc:`, `subject:`, `mailbox:` o `label:`, `list:` (un List-Id o su dominio), `is:unread`,
 `has:attachment`, `filename:`, `content:` (el texto de los adjuntos), `size>` y `date:`. Cada comando lee solo el buzón
-de su perfil; [memo](https://github.com/WireCatLabs/cli-memo) busca en todos los buzones junto con tus mensajes y notas
+de su perfil; [memo](https://wirecat.dev/en/docs/memo/mail) busca en todos los buzones junto con tus mensajes y notas
 (`memo search mail`, `memo search all`). El almacén guarda texto, no el mensaje original, así que no hay código fuente
 en bruto que mostrar.
 
@@ -279,12 +274,13 @@ mail personal folders create Receipts                                  # also fo
 
 - **Primero una vista previa.** Un borrado, un cambio elegido con `--filter` y un cambio de más de 20 mensajes responden
   con lo que cambiaría y el mismo comando con `--yes` en `next`; nada cambia hasta entonces. `--dry-run` siempre solo
-  muestra la vista previa. La marca o el movimiento de un solo mensaje sigue adelante de inmediato.
+  muestra la vista previa. La marca o el movimiento de un solo mensaje sigue adelante de inmediato. Por MCP
+  basta el `--yes` de un agente, y no se pregunta a nadie ([Agentes](#agents)).
 - **Deshacer.** Cada cambio responde con un `run_id`. Antes de preguntar al servidor, la ejecución registra el lugar,
   las marcas y las etiquetas de Gmail de cada mensaje; `messages restore --run <id>` devuelve lo que sigue donde la
   ejecución lo dejó: de la papelera a su carpeta, un movimiento deshecho, una copia eliminada, las marcas como estaban.
   Cada escritura de una ejecución en el servidor aparece en `writes` con su `operation_id`, y `--write <id>` deshace
-  solo esa escritura. Las ejecuciones del antiguo `memo mail delete` también se restauran aquí. El correo con texto vuelve a la búsqueda
+  solo esa escritura. Las ejecuciones del antiguo comando de limpieza de memo también se restauran aquí. El correo con texto vuelve a la búsqueda
   con el siguiente `sync`; un sobre, al instante.
 - **Gmail.** Todo el correo está en All Mail y una carpeta es una etiqueta: `move --folder Work` añade la etiqueta `Work`
   y quita `Inbox`, `copy` solo la añade, `--folder archive` solo quita `Inbox`, y `delete` mueve el correo de All Mail a
@@ -382,3 +378,34 @@ mail personal drafts send 5b0e1c2a@example.com                                  
   --output-dir ./folder` los guarda, legibles solo por ti, con sus nombres sencillos; `attachments download 'msg:email/me%40example.com/thread-1/%3Cid%40example.com%3E' 2
   --output-dir ./folder` guarda solo el segundo. Los bytes vienen del
   servidor y nunca van al almacén. Un archivo existente se queda salvo con `--replace`.
+
+## Agentes
+
+`mail skill install` coloca la skill de la herramienta donde la buscan Claude Code, Codex, Gemini CLI y OpenClaw.
+`mail skill install --for hermes` añade además esa carpeta a los ajustes propios de Hermes Agent, así que un `skill install` sin más
+deja fuera a Hermes. `mail personal mcp serve` sirve los comandos del perfil por MCP, en stdin y stdout:
+
+```sh
+claude mcp add mail -- mail personal mcp serve
+```
+
+El servidor ofrece todos los comandos. `sync` escribe solo en el almacén local; las escrituras de `messages` y `folders`
+cambian el buzón. Los permisos del perfil deciden qué se ejecuta; consulta [los ajustes](./configuration.md#permissions).
+
+Por MCP nadie puede responder a una pregunta, así que un cambio en `ask` se ejecuta sin preguntarte. Un borrado o un
+cambio de muchos correos sigue siendo primero una vista previa, y se ejecuta en cuanto el agente lo repite con `--yes`.
+Para que un agente no borre correo, define `mail personal config set permissions.messages.delete deny` antes de
+conectarlo, o `permissions.messages readonly` para detener cualquier cambio. El correo a cualquiera que no seas tú
+sigue rechazado hasta que tú mismo abras `messages.send.others`.
+
+Para ChatGPT y Claude en el navegador,
+`mail personal mcp serve --http --public-url https://laptop.example.ts.net` sirve en `127.0.0.1` (puerto 8765, o
+`--port`) tras tu propio túnel. Una aplicación de navegador inicia sesión con un código de un solo uso que imprime el comando;
+`mail personal mcp revoke` termina todos los inicios de sesión. `mail personal mcp server start` ejecuta el mismo
+servidor en segundo plano, `mcp server status` muestra su puerto, el código de inicio de sesión y las aplicaciones conectadas,
+y `mcp server stop` lo termina.
+
+## Salida para scripts
+
+Todo comando salvo `mcp serve` en stdin y stdout acepta `--json`, e imprime un único valor JSON en stdout. Los errores son JSON en stderr, con un código por el que
+bifurcar. La [referencia de comandos](./commands.md) lista los códigos.

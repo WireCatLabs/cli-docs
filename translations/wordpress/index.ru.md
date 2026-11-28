@@ -151,4 +151,5 @@ wordpress blog posts list status:draft
 | Поменять настройку | [Настройки](./configuration.md) |
 | Что-то не работает | [Если что-то не работает](./troubleshooting.md) |
 | Что хранится и что отправляется | [Безопасность](./security.md) |
+| Чем wordpress отличается от других инструментов для WordPress | [Сравнение](https://wirecat.dev/en/docs/wordpress/compare) |
 | Что будет дальше | [Планы](./roadmap.md) |

@@ -51,7 +51,7 @@ respuesta. Funciona con Asterisk estándar, FreePBX, Issabel y VitalPBX, y no in
   transcripción en la nube es una opción que eliges para un perfil.
 - **Por MCP, "preguntar" deja pasar el comando.** MCP es la forma en que aplicaciones como Claude Desktop llaman a una
   herramienta, y nadie está ahí para responder una pregunta. Antes de conectarla, marca como "solo lectura" o
-  "rechazar" lo que un agente no debe hacer.
+  "rechazar" lo que un agente no debe hacer ([permisos](./permissions.md)).
 
 ## Cómo se ve
 
@@ -91,11 +91,11 @@ timbrado y las rutas (Frogman).
 - **Buscar y marcar:** por palabras o por significado, y una etiqueta en cada llamada que encuentra la búsqueda.
   [Úsalo](./usage.md)
 - **Agentes:** una skill para agentes con terminal, y un servidor MCP para Claude Desktop, Cursor y otras
-  aplicaciones. [Úsalo](./usage.md)
+  aplicaciones. [MCP](./mcp.md)
 
 ## Con tus otras herramientas de WireCat
 
-- **Memo** responde a preguntas sobre una persona a partir de llamadas, chats, correo y notas.
+- **`wcat`** responde a preguntas sobre una persona a partir de llamadas, chats, correo y notas.
 - **Las herramientas de CRM**, como `b24` de Bitrix24, traen contactos y negociaciones, así que las llamadas de
   un cliente aparecen junto a su negociación.
 - **WireCat Desktop** conecta la centralita con un formulario, mantiene la sincronización con un temporizador y
@@ -157,7 +157,9 @@ o por SFTP en lugar de archivos locales: [instalar y conectar](./installation.md
 | Instalar y conectar, en WireCat Desktop o en una terminal | [Instalar y conectar](./installation.md) |
 | Peticiones para tu agente, y una programación | [Úsalo](./usage.md) |
 | Cada comando y opción | [Comandos](./commands.md) |
-| Ajustes y permisos | [Ajustes](./configuration.md) |
+| Conectar una aplicación como Claude Desktop | [MCP](./mcp.md) |
+| Qué puede hacer un agente | [Permisos](./permissions.md) |
+| Todos los ajustes | [Ajustes](./configuration.md) |
 | Algo no funciona | [Cuando algo falla](./troubleshooting.md) |
 | Qué se guarda, y grabaciones y consentimiento | [Seguridad](./security.md) |
 | En qué se diferencia pbx de otras herramientas de Asterisk | [Comparativa con otras herramientas](./compare.md) |

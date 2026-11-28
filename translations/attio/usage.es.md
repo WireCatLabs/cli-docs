@@ -2,12 +2,9 @@
 title: "Úsalo"
 ---
 
-Encuentra una negociación, mira tu embudo o qué cambió durante la noche con un comando corto, el mismo que ejecuta tu
-agente. La API de Attio habla con ids de registros, slugs de atributos e ids de estados, y `attio` acepta en su lugar
-nombres de etapas y palabras normales.
-
-Encuentras las negociaciones de una etapa, las ganadas de la semana o el correo de una persona en una línea. Un agente
-hace lo mismo a partir de tu petición.
+Mira qué negociaciones están atascadas en una etapa, qué ganaste esta semana o el correo de una persona, con comandos
+que aceptan nombres de etapas y palabras normales tal como los muestra tu espacio de trabajo. Tu agente ejecuta los
+mismos comandos cuando se lo pides con tus propias palabras.
 
 Cada comando empieza con un perfil, el nombre que diste al inicio de sesión de un espacio de trabajo. `sync` copia tus
 negociaciones, y las personas y empresas que aparecen en ellas, en el almacén local de WireCat, donde las leen los
@@ -52,8 +49,11 @@ attio work store status        # how far each kind is, and how many are stored
 ```
 
 Attio no puede listar solo los registros que cambiaron desde un momento dado, así que cada sincronización vuelve a
-leer cada negociación y luego las personas y empresas que nombran. Una sincronización se detiene antes de su plazo o de `--max-pages`, y la siguiente
-sigue desde ahí. Los registros borrados en Attio salen de la copia.
+leer cada negociación y luego las personas y empresas que nombran. Una sincronización se detiene antes de su plazo o
+de `--max-pages`, y la siguiente sigue desde ahí. Los registros borrados en Attio salen de la copia. Cuando una
+sincronización marcaría como borradas más de la mitad de las negociaciones a la vez, no marca ninguna y dice
+cuántas son. Revisa los permisos del token en Attio y luego déjalas pasar tú en una terminal con
+`attio work sync --allow-deletions 12`, el número que imprimió la sincronización.
 
 Cada registro guarda solo sus valores actuales. Attio guarda el historial de cada atributo, y un valor que se
 sustituyó no se copia.
@@ -89,10 +89,10 @@ Si cambiaste el nombre de tu etapa de perdidas por otro, sus negociaciones cuent
 Con `activities` activado, cada sincronización copia también las notas y tareas de tu espacio de trabajo que cuelgan
 de las negociaciones, personas y empresas que guarda. `deals show` las muestra, primero las tareas abiertas, y
 `search all` encuentra una negociación por las palabras de sus notas. La clave del ajuste nombra el espacio de trabajo
-por su id, el `id` que imprime `session status --check --json`:
+por su id. Pon el `id` de tu espacio de trabajo de `attio work session status --check --json` en lugar del ejemplo:
 
 ```sh
-attio work config set crm.attio:<workspace id>.activities on
+attio work config set crm.attio:0f3c1a2b-0000-4000-8000-000000000000.activities on
 attio work sync
 attio work deals show deal:12
 ```
@@ -175,8 +175,8 @@ attio work fields list people --json
 ```
 
 `fields list` muestra los atributos que tu espacio de trabajo añadió a negociaciones, personas o empresas
-(`organizations`), con su tipo, tal como los guardó la última `sync`. Las opciones de un atributo de selección todavía
-no se listan. Los atributos propios de Attio quedan fuera.
+(`organizations`), con su tipo, tal como los guardó la última `sync`. Las opciones de un atributo de selección no
+se listan. Los atributos propios de Attio quedan fuera.
 
 ## Busca en todo
 

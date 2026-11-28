@@ -149,7 +149,7 @@ Qué mirar:
 
 - más de una identidad con el mismo nombre; un nombre por sí solo no prueba quién es
 - un participante no es quien habla en cada línea de esa reunión
-- para la misma persona en mensajes, correo y notas, usa memo guide person-brief
+- para la misma persona en mensajes, correo y notas, usa `wcat` guide person-brief
 
 Vincula un participante con una persona con `zm personal meetings link` (muestra una vista previa; `--yes` la aplica). El contexto solo sigue esos
 vínculos.

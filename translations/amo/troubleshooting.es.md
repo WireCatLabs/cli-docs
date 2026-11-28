@@ -2,10 +2,10 @@
 title: "Cuando algo falla"
 ---
 
-Haz que `amo` vuelva a funcionar a partir del mensaje que muestra. Un token que caducó, un perfil que falta en el
-comando y una cuenta de amoCRM que dejó de responder tienen cada uno su propio mensaje y su propia solución.
+Un comando se detuvo con un error, una sincronización no trajo tus negociaciones o el agente dice que no puede cambiar
+una negociación. La mayoría de estos casos se arreglan con un paso, y el mensaje de error nombra ese paso.
 
-Buscas tu síntoma en la tabla, haces la comprobación que indica y vuelves a ejecutar el comando. Si sigue fallando,
+Busca lo que ves en la tabla, haz la comprobación que indica y vuelve a ejecutar el comando. Si sigue fallando,
 tienes el código de error y el nombre del perfil listos para una petición de ayuda. Tu agente puede hacer lo mismo:
 cada error nombra su motivo, como `session.expired`, así que sabe qué pasó.
 
@@ -38,7 +38,8 @@ amo work store status              # how far each kind's sync is, and when it la
 | "not signed in" (`session.missing`) | Ejecuta `amo work setup`, o `amo work session start --host` con la dirección de la cuenta, como muestra [instala y conecta](./installation.md#sign-in-with-a-key). |
 | "amoCRM refused the token" (`session.expired`) | El token de larga duración caducó o se retiró, o `--host` nombra otra cuenta. Crea un token nuevo y vuelve a ejecutar `amo work session start` con la dirección de la cuenta, como muestra [instala y conecta](./installation.md#sign-in-with-a-key). |
 | El inicio de sesión en el navegador dejó de funcionar | `amo` no se usó durante más de 3 meses y el refresh token de amoCRM caducó. Vuelve a iniciar sesión, como muestra [inicia sesión con la integración](./installation.md#sign-in-through-the-integration). |
-| "another profile here already signs in to this account as this user" (`session.duplicate`) | Usa ese perfil, o quítalo con `amo <profile> account remove --keep-data` y vuelve a iniciar sesión. |
+| "another profile here already signs in to this account as this user" (`session.duplicate`) | Usa ese perfil, o quítalo, como en `amo office account remove --keep-data`, con el nombre de ese perfil en lugar de `office`, y vuelve a iniciar sesión. |
+| amoCRM dice «Первичная установка интеграции доступна только администраторам аккаунта» bajo «Разрешить» | Solo un administrador de la cuenta puede permitir el inicio de sesión con un clic. Pide a un administrador un token de larga duración, como muestra [si no eres administrador](./installation.md#if-you-are-not-an-administrator). |
 | La sincronización copia negociaciones de otra persona, o no todas las tuyas | Una sincronización copia las negociaciones del usuario que inició sesión, o de los usuarios que eligió un administrador. Busca los ids con `users list` y ponlos como muestra [qué negociaciones copia sync](./configuration.md#which-deals-sync-copies). |
 | Un contacto o una empresa no está en la copia | La copia solo guarda los clientes de tus negociaciones. Lee cualquier otro en directo con `people list` u `organizations list`. |
 | "the account has no API filter add-on" (`amo.filters-off`) | Una lista en directo de contactos o empresas solo filtra por responsable o por fecha con el complemento de pago de filtros de la API de amoCRM. Busca por palabras en su lugar, como `amo work people list "Anna"`. |

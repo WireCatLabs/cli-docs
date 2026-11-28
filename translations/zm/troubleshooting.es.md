@@ -2,18 +2,29 @@
 title: "Solución de problemas"
 ---
 
-Recupera un login bloqueado, datos ausentes o una operación de archivo fallida. Empieza por el síntoma,
-corrige su causa y repite la comprobación indicada. Conserva los archivos completados y comprueba
-un cambio remoto incierto antes de repetirlo.
+Vuelve a tus reuniones cuando el login se queda atascado después de aprobar en el navegador, falta una reunión o una
+transcripción, o una descarga se detuvo. Cada caso de aquí tiene una comprobación y una solución.
+
+Busca tu síntoma, haz la corrección más pequeña y repite la comprobación que indica. Conserva los archivos de grabación
+ya descargados y mira la reunión en Zoom antes de repetir un cambio cuyo resultado fue incierto.
+
+**En esta página:**
+
+1. [Acceso](#login)
+2. [Configuración](#configuration)
+3. [Respuestas de Zoom](#zoom-replies)
+4. [Reuniones o transcripciones ausentes](#missing-meetings-or-transcripts)
+5. [Archivos](#archives)
+6. [Un cambio de reunión puede no haberse aplicado](#remote-meeting-changes)
 
 ## Acceso
 
 ### Aprobé en el navegador, pero el terminal espera
 
-El navegador aprobó la app, pero el retorno no llegó al proceso. Deja abierto el terminal.
-Copia `code=…&state=…` o la URL completa en la página WireCat y pégalo en **el mismo terminal
-con `zm personal session start` activo**, pulsando Enter. Debe informar `logged_in: true` y devolver el indicador.
-Si caducó, inicia otro intento y usa su retorno; el antiguo no completa uno nuevo.
+El navegador aprobó la app, pero el retorno no llegó al proceso. Inicia otro login con
+`zm personal session start --answer-stdin`, aprueba de nuevo, copia la URL completa de retorno del navegador, pégala
+en **ese mismo terminal** y pulsa Enter. Debe informar `signed_in: true` y devolver el indicador.
+Un retorno de un intento anterior no completa uno nuevo.
 
 Un navegador en otro dispositivo o un terminal remoto puede impedir el retorno automático.
 [Sesiones](./sessions.md#finish-the-browser-callback) explica la finalización y el límite de cinco minutos.
@@ -28,15 +39,8 @@ comprueba que el terminal termine.
 
 ### El navegador no se abre
 
-Selecciona un navegador instalado explícitamente:
-
-```sh
-zm personal session start --browser firefox
-```
-
-En un terminal interactivo, abre tú la URL de autorización impresa por ese login y pega el retorno
-si hace falta. No reutilices una URL antigua. Sin entrada, el fallo del navegador termina pronto.
-Sin terminal la URL se imprime igualmente; `--no-input` y CI rechazan el login.
+El login siempre imprime su URL como `Open Zoom sign-in: …`. Abre esa URL en cualquier navegador de este equipo
+mientras el login espera. No reutilices una URL antigua. `--no-browser` omite el navegador y solo imprime la URL.
 
 ### La app no está disponible o necesita aprobación
 
@@ -49,8 +53,8 @@ Puedes importar VTT autorizados sin la API.
 
 El almacén de contraseñas del sistema está bloqueado, no se está ejecutando o no es accesible desde esta
 sesión (una máquina sin escritorio, el shell de un agente, `ssh`). El login funciona igual: guarda los tokens
-en `credentials.json` en la carpeta de configuración de zm, que solo tú puedes leer, y responde
-`credential_storage: "file"`. Para devolverlos, desbloquea el almacén y vuelve a ejecutar `session start` desde
+en `credentials.json` en la carpeta de configuración de zm, que solo tú puedes leer, y lo avisa
+una vez. Para devolverlos, desbloquea el almacén y vuelve a ejecutar `session start` desde
 una sesión de escritorio.
 
 ### Las órdenes terminan con "Zoom token request failed"
@@ -61,14 +65,15 @@ si llegó un nuevo token de actualización, si se guardó en el llavero, un tiem
 cancelación y el identificador del proceso. Nunca contiene el token. Dos registros cercanos con
 identificadores de proceso distintos sugieren dos órdenes actualizando a la vez. Léelos con
 `cat ~/.local/share/zoom-cli/runs/*/*/events.jsonl` y vuelve a ejecutar `zm personal session start`.
-Los registros de ejecuciones de más de 30 días se eliminan.
+Una ejecución correcta se guarda 7 días y una fallida 30
+([registro de ejecuciones](./configuration.md#run-log)).
 
 ### Falta un permiso necesario
 
 El error indica el nombre exacto. El dueño lo añade en **Scopes** y guarda; el usuario repite
 `zm personal session start`. Comprueba lo concedido con `zm personal session status --json` y repite la lectura. Los tokens
-emitidos no adquieren permisos automáticamente. Archivo, detalles, comprobación remota y cambios
-necesitan [permisos distintos](./zoom-app.md#add-archive-or-management-access).
+emitidos no adquieren permisos automáticamente. Archivo, detalles de reuniones de Zoom,
+comprobaciones de sesión con Zoom y cambios de reuniones necesitan [permisos distintos](./zoom-app.md#add-archive-or-management-access).
 
 ## Configuración
 
@@ -89,16 +94,16 @@ Al informar, conserva orden, código y permiso; excluye retornos OAuth, tokens y
 
 | Síntoma | Diagnóstico y reparación | Resultado |
 |---|---|---|
-| No hay perfil o la lista está vacía (código de salida 3, «no stored meetings for the selected profile») | Elige perfil e importa/descarga; leer no registra cuentas | `zm personal meetings list --json` muestra sus reuniones |
+| No hay perfil o la lista está vacía (código de salida 3, «no stored meetings for the selected profile») | Elige perfil e importa o sincroniza; leer no registra cuentas | `zm personal meetings list --json` muestra sus reuniones |
 | No hay reuniones recientes del anfitrión | Revisa usuario, API y fechas; usa un `--since-time` anterior | Compara fechas con ocurrencias esperadas |
-| Reunión sin texto | Revisa generación/retención y permisos; texto nunca guardado o expirado no se recrea | Abre texto tras estar disponible y descargar otra vez |
+| Reunión sin texto | Revisa generación/retención y permisos; una sincronización no puede recrear texto expirado o nunca guardado | Abre texto tras estar disponible y sincronizar otra vez |
 | Falta una reunión organizada por otra persona | Sync no la obtiene: la API de Zoom solo enumera reuniones que programaste. Pide el VTT al anfitrión e impórtalo con `meetings import` | Comprueba fecha, título y texto |
-| El texto llegó después | Repite `zm personal meetings sync --lookback-days 7` o un `--since-time` anterior | Abre el nuevo texto |
-| Fallo parcial de descarga | Corrige y repite; la ocurrencia fallida no avanza el cursor | Revisa recibo y lista |
+| El texto llegó después de la primera sincronización | Repite `zm personal meetings sync --lookback-days 7` o un `--since-time` anterior | Abre el nuevo texto |
+| Fallo parcial de sincronización | Corrige y repite; la ocurrencia fallida no avanza el cursor | Revisa recibo y lista |
 | Nombre/hora de archivo inválido | Usa `YYYY-MM-DD_HHMM_topic.vtt` y su zona; resuelve conflictos | Importación con fecha/título correctos |
 | Búsqueda vacía | Comprueba texto, perfil y cobertura del índice | Abre un pasaje conocido y comprueba su disponibilidad |
 
-Ejecuta descargas de una cuenta en serie. Consulta [ajustes de texto](./zoom-app.md#before-your-first-zm-meetings-sync),
+Ejecuta una sola sincronización a la vez por cuenta. Consulta [ajustes de texto](./zoom-app.md#before-your-first-zm-meetings-sync),
 [importación](./archive.md#downloaded-transcripts) y [cobertura](./search.md#start-with-a-question).
 
 ## Archivos
@@ -113,8 +118,10 @@ Ejecuta descargas de una cuenta en serie. Consulta [ajustes de texto](./zoom-app
 - **Descarga interrumpida:** repite con el mismo perfil/destino para continuación verificada compatible.
   El punto de control conserva progreso, no demuestra integridad; verifica los archivos terminados.
 
-## Cambios de reuniones remotas
+<a id="remote-meeting-changes" />
 
-El código de salida 14 indica una escritura enviada con resultado incierto. Lee la reunión remota o
-mira Zoom antes de repetir; no hay reintentos automáticos. Tras resolver el síntoma, repite la lectura
+## Un cambio de reunión puede no haberse aplicado
+
+El código de salida 14 indica una escritura enviada con resultado incierto. Mira la reunión en Zoom
+antes de repetir el cambio; la CLI nunca reintenta automáticamente las escrituras remotas. Tras resolver el síntoma, repite la lectura
 mínima pertinente y vuelve a [tu tarea](./usage.md).

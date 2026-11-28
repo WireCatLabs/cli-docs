@@ -2,23 +2,23 @@
 title: "Attio"
 ---
 
-Sabe en qué punto está cada negociación sin abrir Attio. `attio` da al agente de IA que ya usas, como Claude Code,
-Codex o Claude Desktop, una copia de tus negociaciones de Attio en tu ordenador, así que responde desde esa copia,
-también sin conexión. Busca personas y empresas en Attio cuando preguntas por ellas.
+Sabe en qué punto está cada negociación sin abrir Attio. El agente de IA que ya usas, como Claude Code, Codex o Claude
+Desktop, responde desde una copia de tus negociaciones de Attio en tu ordenador, también sin conexión. Busca personas y empresas en Attio cuando preguntas por ellas.
 
 Pregunta qué negociaciones están atascadas en una etapa, qué se ganó o se perdió esta semana o cómo está hoy tu
-embudo. El agente responde con la negociación, su importe, su empresa y su responsable. Necesitas un espacio de
-trabajo de Attio y un administrador que pueda crear un token de acceso.
+embudo. El agente responde con la negociación, su importe, su empresa y su responsable. Con las notas y las reuniones activadas, también
+encuentra la negociación en la que un cliente pidió un descuento en una llamada. Necesitas un espacio de trabajo de
+Attio y un administrador que pueda crear un token de acceso.
 
 **En esta página:**
 
 1. [Lo que obtienes](#what-you-get)
-2. [Lo que un recién llegado no adivinaría](#things-a-newcomer-would-not-guess)
-3. [Cómo se ve](#how-it-looks)
-4. [Por qué attio](#why-attio)
-5. [Qué puede hacer](#what-it-can-do)
-6. [Cómo funciona](#how-it-works)
-7. [Empieza en unos minutos](#start-in-a-few-minutes)
+2. [Empieza en unos minutos](#start-in-a-few-minutes)
+3. [Lo que un recién llegado no adivinaría](#things-a-newcomer-would-not-guess)
+4. [Cómo se ve](#how-it-looks)
+5. [Por qué attio](#why-attio)
+6. [Qué puede hacer](#what-it-can-do)
+7. [Cómo funciona](#how-it-works)
 8. [Límites](#limits)
 9. [Encuentra una guía para tu tarea](#find-a-guide-for-your-task)
 
@@ -26,6 +26,9 @@ trabajo de Attio y un administrador que pueda crear un token de acceso.
 
 - **La respuesta, no la búsqueda.** Pregunta por una negociación con tus propias palabras. El agente la encuentra con
   su etapa, su importe, su empresa y sus personas, leída de tu ordenador, sin ir haciendo clic por Attio.
+- **Lo que se dijo en una llamada.** Con el ajuste `activities` activado, la copia guarda también tus reuniones de
+  Attio con las transcripciones de sus llamadas grabadas. El agente encuentra una negociación por algo que un cliente
+  dijo en una llamada, aunque nadie lo apuntara ([cómo activarlo](./usage.md#notes-and-tasks-on-a-deal)).
 - **Tu embudo de un vistazo.** Cuántas negociaciones hay en cada etapa, su suma por moneda, cuántas pasaron a la
   siguiente etapa y tu proporción de ganadas.
 - **Qué cambió desde ayer.** Negociaciones creadas, movidas, ganadas y perdidas, como lista o como un resumen
@@ -37,6 +40,29 @@ trabajo de Attio y un administrador que pueda crear un token de acceso.
 - **Tu CRM junto a tus chats.** Una sola búsqueda encuentra una negociación junto a los mensajes, el correo y las
   reuniones sobre ella que las otras herramientas de WireCat guardan en tu ordenador.
 
+## Empieza en unos minutos
+
+En WireCat Desktop, instala Attio en la página **Herramientas** e inicia sesión en **Gestionar**, como
+muestra [la instalación](./installation.md#in-wirecat-desktop). O pega esto en tu
+agente:
+
+```text prompt
+Instala attio con npm install -g @wirecat/attio-cli. Ayúdame a crear un token de acceso de Attio y a ejecutar attio work session start para conectar mi espacio de trabajo, y luego sincroniza y muéstrame mis negociaciones abiertas.
+```
+
+O en una terminal:
+
+```sh
+npm install -g @wirecat/attio-cli
+attio skill install          # teaches Claude Code, Codex and Gemini CLI to use attio
+attio work session start     # paste the Attio access token when it asks
+attio work sync              # copy your deals and their people and companies
+attio work deals list status:open
+```
+
+Necesitas Node.js 22.16 o un 22.x posterior, o Node.js 24 o posterior. [Instala](./installation.md) muestra cómo
+crear el token.
+
 ## Lo que un recién llegado no adivinaría
 
 - **Un token de acceso es tu llave.** Attio deja entrar a un programa con un token que crea un administrador del
@@ -45,14 +71,14 @@ trabajo de Attio y un administrador que pueda crear un token de acceso.
 - **`work` es un nombre que eliges tú.** Nombra un espacio de trabajo de Attio, y es la primera palabra de cada
   comando. Ningún comando elige un espacio de trabajo por ti.
 - **Los comandos de negociaciones leen una copia, los de personas leen Attio.** `sync` copia las negociaciones del
-  espacio de trabajo y las personas y empresas que nombran, con las etapas del embudo de negociaciones. `deals`, `pipelines` y
-  `changes` responden desde esa copia. `people`, `organizations` y `users` preguntan a Attio cada vez, así que siempre
+  espacio de trabajo y las personas y empresas que nombran, con las etapas del embudo de negociaciones. `deals`,
+  `pipelines` y `changes` responden desde esa copia. `people`, `organizations` y `users` preguntan a Attio cada vez, así que siempre
   muestran los datos más nuevos y necesitan internet.
-- **Cada cambio te pregunta antes en una terminal.** `deals create`, `update`, `move`, `close` y `delete`,
-  `people create` y `update`, y `activities create` y `close` para notas y tareas, cambian Attio y guardan su
-  respuesta. En una terminal cada uno pregunta sí o no antes, y también cada escritura por `api`. Una negociación
-  nueva sin `--owner` es tuya. Las empresas van por `attio work api …`, que llega a cada operación de la API de Attio, hasta
-  donde lo permiten los ámbitos del token y tus [permisos](./permissions.md).
+- **Cada cambio te pregunta antes en una terminal.** Un comando que cambia Attio, como `deals move`, `people update`
+  o `activities create`, pregunta sí o no antes, y también cada escritura por `api`. Una negociación nueva sin
+  `--owner` es tuya. Las empresas van por `attio work api …`, que llega a cada operación de la API de Attio, hasta
+  donde lo permiten los ámbitos del token y tus [permisos](./permissions.md). Cada comando de escritura está en
+  [Comandos](./commands.md).
 - **Por MCP, "ask" sigue adelante.** MCP es la forma en que aplicaciones como Claude Desktop llaman a una herramienta,
   y ahí nadie está en una terminal para responder a una pregunta. Bloquea el grupo `api` antes de conectar una
   aplicación así: [MCP](./mcp.md).
@@ -113,29 +139,6 @@ Agent:  (runs attio work changes list change:won "at>=7d")
   hacer. [MCP](./mcp.md)
 - **Qué se guarda y qué va por la red.** [Seguridad](./security.md)
 
-## Empieza en unos minutos
-
-En WireCat Desktop, instala Attio en la página **Herramientas** e inicia sesión en **Gestionar**, como
-muestra [la instalación](./installation.md#in-wirecat-desktop). O pega esto en tu
-agente:
-
-```text prompt
-Instala attio con npm install -g @wirecat/attio-cli. Ayúdame a crear un token de acceso de Attio y a ejecutar attio work session start para conectar mi espacio de trabajo, y luego sincroniza y muéstrame mis negociaciones abiertas.
-```
-
-O en una terminal:
-
-```sh
-npm install -g @wirecat/attio-cli
-attio skill install          # teaches Claude Code, Codex and Gemini CLI to use attio
-attio work session start     # paste the Attio access token when it asks
-attio work sync              # copy your deals and their people and companies
-attio work deals list status:open
-```
-
-Necesitas Node.js 22.16 o un 22.x posterior, o Node.js 24 o posterior. [Instala](./installation.md) muestra cómo
-crear el token.
-
 ## Límites
 
 - Las empresas se leen, no se escriben: una empresa de Attio no tiene atributo de correo ni de teléfono que escribir.
@@ -161,3 +164,4 @@ crear el token.
 | Algo no funciona | [Cuando algo falla](./troubleshooting.md) |
 | Qué se guarda y qué se envía | [Seguridad](./security.md) |
 | Qué viene después | [Próximas mejoras](./roadmap.md) |
+| En qué se diferencia attio de otras herramientas de Attio | [Comparación](https://wirecat.dev/en/docs/attio/compare) |

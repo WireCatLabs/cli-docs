@@ -51,7 +51,7 @@ For future runs:
 max config set --defaults transcribe_model parakeet-v3
 ```
 
-Keep command groups distinct: `models audio` manages speech recognition; `models text` manages search components and API keys. The image setting `models.ocr` does not affect voice transcription.
+The image setting `models.ocr` does not affect voice transcription.
 
 ## Multiple messages
 

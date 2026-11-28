@@ -2,9 +2,19 @@
 title: "Seguridad"
 ---
 
-Elige los datos que puede leer el agente y dónde se procesan. Autorización Zoom, almacenamiento local
-y procesamiento IA tienen límites separados: autorizar la app no envía por sí solo texto a un servicio
-IA. Esta guía los explica antes de conectar o archivar.
+Decide qué puede leer y cambiar tu agente antes de conectarlo, y sabe adónde va el texto de tus reuniones. El acceso
+a Zoom, el almacenamiento en este equipo y el servicio de IA que lee una transcripción están separados: aprobar la
+app de Zoom no envía ninguna transcripción a un servicio de IA.
+
+Tu sesión de Zoom queda en el llavero del sistema, tus reuniones quedan en un archivo de este equipo y un agente
+recibe solo lo que permiten los permisos del perfil.
+
+**En esta página:**
+
+1. [Credenciales](#credentials)
+2. [Qué se envía por la red](#what-reaches-the-network)
+3. [Qué queda en disco](#what-stays-on-disk)
+4. [Qué pueden los agentes](#what-agents-can-do)
 
 ## Credenciales
 
@@ -25,7 +35,7 @@ IA. Esta guía los explica antes de conectar o archivar.
 
 ## Qué se envía por la red
 
-- API de Zoom para acceso, descargas, grabaciones y operaciones remotas. `--offline` rechaza la red.
+- API de Zoom para acceso, sincronización, grabaciones y cambios en reuniones de Zoom. `--offline` rechaza la red.
 - Un endpoint remoto de vectores, solo al indicar `--base-url` ([búsqueda por significado](./topic-search.md)).
 - Metadatos, ayuda, configuración y `recordings archive` funcionan sin conectar la cuenta.
 
@@ -50,13 +60,13 @@ IA. Esta guía los explica antes de conectar o archivar.
   Reinicia MCP tras cambiar o revocar selecciones. La preparación abre el almacén existente
   compatible en modo de solo lectura, sin migraciones ni mantenimiento del índice.
 - La transcripción local usa un componente instalado en el equipo y no descarga ninguno.
-- Cambios remotos, vínculos, transcripción, trabajos, generación explícita mediante `meetings embeddings` y recuperación primero muestran un plan
+- Cambios en reuniones de Zoom, vínculos, transcripción, trabajos, generación explícita mediante `meetings embeddings` y recuperación primero muestran un plan
   y requieren `--yes`; `--dry-run` prevalece donde está disponible. Las escrituras remotas no se reintentan.
 - La búsqueda de palabras actualiza su índice automáticamente. Con `--model` genera los vectores que
   faltan antes de ordenar; un `--base-url` remoto recibe pasajes de transcripción además de la consulta.
 - Proponer una tarea no la crea.
 - `ZM_READ_ONLY=1` deja que una ejecución lea y copie, sin cambiar nada, como `TG_READ_ONLY` en tg, max y wa.
-  Se rechaza con código 5 antes de conectar con nada, vistas previas incluidas: cambios remotos de reuniones,
+  Se rechaza con código 5 antes de conectar con nada, vistas previas incluidas: cambios en reuniones de Zoom,
   acceso, configuración, instalación del skill, importación, exportación, vínculos, transcripción, trabajos de
   archivo y recuperación de bloqueos, creación de vectores (`meetings embeddings`, búsqueda por significado con
   `--model`) y un servidor MCP cuyas consultas semánticas van a un `--base-url` remoto. Siguen funcionando: lecturas,
@@ -67,10 +77,10 @@ IA. Esta guía los explica antes de conectar o archivar.
   escriba, incluido uno añadido en una versión posterior, se rechaza. Actívalo para un agente que solo deba leer; `0` o un valor vacío
   lo desactivan.
 
-Una app IA puede enviar los resultados a su propio proveedor. Elige app y política por separado
+La app que ejecuta tu agente, como Claude Desktop, puede enviar los resultados que lee a su propio proveedor. Elige app y política por separado
 de la autorización Zoom. Un servicio remoto de vectores recibe texto y consultas solo cuando se
 selecciona explícitamente; la ejecución local queda en el equipo. Archivos y base siguen conteniendo
 datos sensibles aunque los manifiestos omitan tokens.
 
 Para retirar acceso Zoom, [revoca la autorización](./sessions.md#remove-access). Para controlar lo
-que solicita una app, elige [instrucciones CLI o conexión MCP](./mcp.md).
+que puede solicitar un agente, elige [instrucciones CLI o conexión MCP](./mcp.md).

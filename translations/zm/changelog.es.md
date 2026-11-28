@@ -4,6 +4,71 @@ title: "Historial de cambios"
 
 Las entradas nuevas están traducidas; el historial anterior conserva su inglés original. Los comandos y límites corresponden a las versiones indicadas.
 
+## 0.84.0 — 28.11.2026
+
+### Añadido
+
+- **WireCat Desktop puede ejecutar el servidor MCP de esta herramienta.** El manifiesto indica el puerto del servidor,
+  8752, así que Desktop inicia y detiene el servidor desde la página de la herramienta, como con las demás herramientas
+  de WireCat. Antes, Desktop no tenía puerto para él y no ofrecía servidor. Hace falta un Desktop que lea el puerto del
+  manifiesto.
+- **El manifiesto dice cómo Desktop inicia sesión y abre una llamada.** Un método de inicio de sesión, `Browser`:
+  `{profile} session start --json --answer-stdin`. Desktop abre una reunión de Zoom que enlaza con `meetings show` y
+  `meetings transcript`, encontrados por el nombre de proveedor `zoom`. Desktop mantiene su propia lista solo como
+  respaldo.
+- **Construido sobre cli-base 1.2.0** (era 1.0.0), que escribe el puerto y los métodos de inicio de sesión en el
+  manifiesto.
+
+### Corregido
+
+- El paquete de zoom-cli es más pequeño: ya no lleva su propia copia de cli-core. Construido sobre @wirecat/cli-core
+  3.0.0 y @wirecat/cli-base 2.1.0. Necesario para la versión 79 del almacén de WireCat (memo pasó a ser wcat).
+
+## 0.83.0 — 27.11.2026
+
+### Cambiado — puede romper la compatibilidad
+
+- **`zm session` es ahora el comando de sesión compartido de cli-core** (`oauthSessionCommand`, cli-core 2.0.0, era
+  1.0.0). zm lee los inicios de sesión que guardaba antes, así que nadie vuelve a iniciar sesión: la entrada
+  `oauth:zoom:<profile>` y la entrada más antigua `<client id>:<profile>` bajo el servicio propio de la carpeta de
+  configuración, que la primera lectura copia. Las respuestas toman la forma que da cada CLI de WireCat con inicio de
+  sesión en el navegador. Atención a estos campos:
+  - `session start` responde `signed_in` (era `logged_in`), con `user_id`, `email` y `display_name` de Zoom.
+    `credential_storage` desaparece. `--browser <program>` desaparece: `--no-browser` imprime la URL en su lugar.
+  - `session start` comprueba la cuenta en `/users/me` de Zoom antes de guardar el inicio de sesión. Una app sin el
+    permiso opcional `user:read:user` sigue iniciando sesión. Un fallo de red en ese paso hace fallar el inicio de
+    sesión.
+  - Un navegador que no arranca ya no termina `session start`: imprime `Open Zoom sign-in: <url>` y espera.
+    `--no-input` y CI no abren navegador y esperan igual. Para pegar la dirección en la que termina el navegador,
+    empieza con `--answer-stdin`. Ya no existe la petición de pegar en una terminal sin esa opción.
+  - `session status` da `expires_at` como hora ISO (era `expiresAt` en milisegundos) y `state` `saved` o `missing`.
+    `configured`, `zoom_user` y los estados `expired`, `verified` y `not_configured` desaparecen. Con `--check` el
+    usuario de Zoom está en `user_id`, `email` y `display_name`.
+  - Las filas de `session list` son `profile`, `signed_in` y `state` (`saved`, `missing` o `unknown`). `expires_at`,
+    `scopes` y los estados `expired` y `not_configured` desaparecen.
+  - `session end` responde `removed`, y `why` cuando el inicio de sesión se queda (era `meetings: "retained"`).
+  - Una ejecución con carpetas movidas (`ZM_CONFIG_DIR`, un `HOME` temporal) ya no renueva un token de acceso
+    caducado: Zoom sustituye el token de renovación en cada renovación, y el inicio de sesión del propio propietario se
+    quedaría con uno muerto. Falla con `authentication_error` (`oauth.moved-rotating`). Ejecuta el comando en la
+    ejecución normal.
+  - El registro de ejecuciones anota una renovación de token como `oauth.token` de cli-core (era
+    `zoom.token.exchange`).
+- **`zm complete` es el autocompletado compartido de cli-core.** `zm complete zsh` imprime el script que hay que cargar,
+  y una shell pregunta con `zm complete -- <words>`. La respuesta JSON desaparece.
+- **El paquete ya no exporta `login` ni `LoginOptions`.** `TokenManager` lee solo el inicio de sesión de un perfil,
+  después de `forProfile`. `storedIn`, `storageOf` y `exchange` desaparecen.
+- **zm funciona sobre cli-core 2.0, que pasa el almacén compartido a la versión 78** la primera vez que zm lo abre.
+  Después, solo lo abren las herramientas sobre cli-core 2.0. Los agentes son `agent` y los bots remitentes `bot:` en el
+  almacén. Atención: actualiza cada CLI de WireCat instalada a su versión sobre cli-core 2.0, y detén `serve`, `mcp` y
+  cada sincronización mientras el almacén migra.
+  Consulta [el historial de cambios de cli-core](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+
+### Corregido
+
+- **Una transcripción se lee hasta 100 MiB, no 10 MiB**, desde Zoom y desde una carpeta descargada. La decisión del
+  propietario del 27.11.2026 subió esos límites unas diez veces. El límite sigue impidiendo que una página de inicio de sesión
+  enviada en lugar de una transcripción se guarde como tal.
+
 ## 0.82.0 — 25.11.2026
 
 ### Cambiado — puede romper la compatibilidad

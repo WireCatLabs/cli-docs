@@ -1,37 +1,62 @@
 ---
-title: "Uso"
+title: "Trabaja con tus reuniones"
 ---
 
-Lee una reunión guardada, abre su transcripción y exporta lo necesario. Esta guía ayuda a elegir
-la orden y saber si lee datos locales, contacta con Zoom o modifica algo. Si todavía no hay reuniones,
-empieza por [instalar y conectar](./installation.md).
+Mira lo que pasó en las llamadas de la semana pasada y prepárate para la siguiente. Tu agente lee las reuniones
+guardadas en este equipo: quién habló y cuánto, qué dice cada resumen, qué enlaces compartió la gente en el chat y qué
+hablaste la última vez con las personas de la próxima llamada.
 
-## Lee tu primera reunión
+Casi todo esto lee solo la copia guardada y no necesita internet. Preparar una llamada y encontrar una serie también
+piden a Zoom la agenda. En una terminal, un cambio en una reunión de Zoom espera tu sí; a un agente conectado por MCP
+no se le pregunta, así que define antes sus [permisos](./configuration.md#permissions).
+Si todavía no has sincronizado ni importado reuniones, empieza por [instalar y conectar](./installation.md).
+
+**En esta página:**
+
+1. [Revisa la última semana](#review-the-last-week)
+2. [Prepara una próxima reunión](#prepare-for-an-upcoming-meeting)
+3. [Cuenta quién habla y cuánto](#count-who-talks-and-how-much)
+4. [Encuentra enlaces compartidos en el chat](#find-links-shared-in-meeting-chat)
+5. [Lee y exporta una reunión](#read-your-first-meeting)
+6. [Incluye mensajes, correo y documentos elegidos](#include-selected-messages-mail-and-documents)
+7. [Elige datos locales o remotos](#choose-local-or-remote-data)
+8. [Referencia: qué devuelve la preparación](#reference-what-preparation-returns)
+9. [Comandos](#commands)
+10. [Salida para scripts y agentes](#output-for-scripts-and-agents)
+11. [Plazos y cancelación](#deadlines-and-cancellation)
+12. [Consulta el progreso](#inspect-sync-progress)
+
+<a id="review-the-last-week" />
+
+## Revisa la última semana
 
 ```sh
-zm personal meetings list --json
-zm personal meetings show <meeting-id> --json
-zm personal meetings transcript <meeting-id> --json
-zm personal meetings summary <meeting-id> --json
+zm personal review --json
+zm personal review --since-time 30d --project RES --json
 ```
 
-Sustituye `<meeting-id>` por un ID de la lista. Comprueba la fecha y el título antes de usar el texto.
-Si falta el resumen o la transcripción, esa parte no se obtuvo; no significa que no se habló.
-La lectura usa el perfil local elegido y no descarga datos nuevos de Zoom. La [guía del archivo](./archive.md)
-explica cómo recuperar periodos o importar archivos.
+`review` enumera las reuniones desde una fecha, de la más reciente a la más antigua: los últimos siete días
+si no indicas `--since-time`, hasta `--limit` resultados (50 por defecto, máximo 200). Cada reunión incluye
+su último resumen y próximos pasos, proyectos confirmados, líneas y palabras de la transcripción y las
+tres personas con más tiempo de palabra. `missing` cuenta las reuniones sin resumen —Zoom solo lo crea
+cuando AI Companion resumió la reunión; las transcripciones importadas no lo tienen— y las transcripciones
+con menos de 50 palabras. En estas últimas, una búsqueda vacía puede significar que no se grabó el texto.
+Admite los mismos filtros que `stats meetings`.
 
-Para obtener una copia portable del contenido disponible:
+## Prepara una próxima reunión
 
-```sh
-zm personal meetings export <meeting-id> --format markdown --json
+Tienes una próxima llamada en Zoom y quieres tener a mano la conversación anterior. Pide al agente:
+
+```text prompt
+Prepárame para la próxima llamada de Research Example en Zoom. Identifica primero la serie correcta.
+Muestra la próxima hora, pasajes citados de llamadas anteriores, vínculos confirmados al proyecto,
+decisiones guardadas, notas sobre llamadas anteriores y personas/proyectos vinculados, y tareas con origen directo en esas reuniones. Si encajan varias series,
+muestra candidatas. Indica qué falta o no está confirmado. No cambies nada.
 ```
-
-Lee el resultado antes de guardarlo en un archivo. MCP devuelve exportaciones como texto, pero no
-escribe archivos. [Búsqueda y fuentes](./search.md) conserva referencias exactas para citar pasajes.
 
 <a id="find-a-scheduled-meeting-series" />
 
-## Encontrar una serie programada
+### Encontrar una serie programada
 
 Si conoces el tema de la próxima llamada pero no su ID de serie, pide al agente que busque
 candidatas. Lee las reuniones programadas de la cuenta de Zoom elegida, sin importar
@@ -57,19 +82,10 @@ lee una página con hasta 100 candidatas y 64 KiB de lectura/salida por defecto.
 y `--bytes` permiten límites hasta 1 MiB; una página demasiado grande se rechaza entera, sin
 omitir series silenciosamente. Requiere `meeting:read:list_meetings` y red; `--offline` rechaza
 antes de leer credenciales. Elige un ID del proveedor y sigue con
-[la preparación](#prepare-for-an-upcoming-meeting) para verificar la próxima ocurrencia y reunir
+[el contexto de la llamada](#prepare-the-calls-context) para verificar la próxima ocurrencia y reunir
 contexto. El ID local de una reunión guardada es distinto.
 
-## Prepara una próxima reunión
-
-Tienes una próxima llamada en Zoom y quieres tener a mano la conversación anterior. Pide al agente:
-
-```text prompt
-Prepárame para la próxima llamada de Research Example en Zoom. Identifica primero la serie correcta.
-Muestra la próxima hora, pasajes citados de llamadas anteriores, vínculos confirmados al proyecto,
-decisiones guardadas, notas sobre llamadas anteriores y personas/proyectos vinculados, y tareas con origen directo en esas reuniones. Si encajan varias series,
-muestra candidatas. Indica qué falta o no está confirmado. No cambies nada.
-```
+### Prepara el contexto de la llamada
 
 Usa el ID de serie del propio Zoom que aparece en [la agenda](#find-a-scheduled-meeting-series), con dígitos
 sin espacios, en lugar del ID interno de `meetings list`. En el terminal:
@@ -80,46 +96,9 @@ zm personal meetings prepare 123456789 --json
 
 La orden lee la serie elegida en Zoom y la une al historial del perfil local seleccionado.
 Necesita el permiso opcional `meeting:read:meeting` en [la aplicación Zoom](./zoom-app.md#add-archive-or-management-access).
-No descarga transcripciones ausentes, cambia permisos ni inicia sesión. La ventana predeterminada
+No sincroniza transcripciones ausentes, cambia permisos ni inicia sesión. La ventana predeterminada
 mira siete días hacia delante y treinta hacia atrás, con un máximo de cinco reuniones anteriores,
 cinco reuniones relacionadas y diez pasajes citados por reunión.
-
-Comprueba `item.upcoming.candidate` y `verified_next`: una hora candidata puede ser útil aunque
-no demuestre que es la próxima reunión. La fecha inicial de una serie recurrente no lo demuestra.
-`meetings` conserva referencias a reuniones, pasajes y huellas de contenido, nombres observados
-con vínculos existentes a personas, proyectos confirmados, hechos aceptados sobre la reunión y
-tareas de origen directo. La asistencia anterior no predice quién acudirá a la próxima llamada.
-
-`related.items` añade reuniones fuera de la serie mediante vínculos existentes a personas o proyectos
-confirmados compartidos con el historial incluido. Cada una conserva referencia, citas e indicadores
-`shared_person`/`shared_project`; `related.anchors` muestra las llamadas anteriores que establecen
-esas conexiones. La búsqueda se limita al perfil y periodo elegidos, usa vínculos actuales y excluye
-asociaciones propuestas a proyectos. Coincidir nombres o palabras nunca crea un vínculo.
-
-`knowledge.items` añade hechos aceptados sobre personas vinculadas explícitamente y proyectos
-globales confirmados, incluidas decisiones registradas fuera de estas reuniones. Cada uno conserva
-referencia `fact:`, referencias al sujeto/proyecto, fecha de actualización e indicadores
-`shared_person`/`shared_project`. Usa las llamadas anteriores incluidas como anclas y excluye hechos
-propuestos, revocados, eliminados o actualizados después del inicio de la preparación. La referencia
-permite recuperar el registro completo y su evidencia mediante Memo antes de usarlo. Esta sección
-contiene hechos aceptados; `knowledge.coverage` conserva `fact_evidence: not-revalidated`
-y `other_sources: not-queried`.
-Si se piden fuentes explícitamente, `other_sources: see-communications` señala su cobertura separada.
-
-`notes.items` añade notas y anotaciones escritas por el dueño sobre las llamadas anteriores incluidas,
-las personas vinculadas explícitamente a ellas y los proyectos globales confirmados. Cada una incluye
-referencia `note:`, título/texto, revisión, fecha de actualización y una referencia a la reunión/persona/proyecto
-que la relaciona. Son comentarios guardados, separados de los hechos aceptados. Usa revisiones actuales
-y vínculos confirmados. Una nota sobre una reunión debe enlazar una llamada incluida de este perfil;
-compartir un proyecto no basta para incluir notas de otras reuniones. Excluye notas eliminadas, notas
-de bots, personas/proyectos limitados a una cuenta y revisiones actualizadas después del inicio de la
-preparación. Recupera la nota por su referencia en Memo para ver todas sus asociaciones.
-
-Comprueba `notes.coverage.has_more` y `notes.coverage.output_limited` para saber si hay notas adicionales u omitidas.
-`source_evidence: not-revalidated` indica que no se han vuelto a comprobar sus fuentes;
-`other_sources: not-queried` deja fuera de la cobertura los documentos importados, el correo y los
-mensajes, salvo que los pidas explícitamente. Entonces `other_sources: see-communications` señala
-su cobertura separada; esos pasajes no se convierten en notas del dueño. Seleccionar `--json=notes.items.ref` conserva esa cobertura junto a las referencias.
 
 Si sabes qué proyecto existente quieres investigar, pide al agente que lo seleccione por su nombre,
 clave o alias guardado. Por ejemplo:
@@ -142,40 +121,72 @@ incluidas llamadas sin vínculo al proyecto. Una coincidencia es una candidata p
 demuestra que una reunión pertenezca al proyecto. Un pasaje puede coincidir con varios nombres,
 lo que no aporta corroboración adicional.
 
-Se incluyen como máximo cuatro páginas de búsqueda. Una página vacía puede llevar a un alias con
-coincidencias. Si aparece `project_evidence.continuation`, usa su proyecto, consulta fijada, límite
-y presupuesto de lectura con `meetings projects evidence`; pasa el cursor cuando no sea null.
-Un cursor null significa empezar sin `--cursor`. Así continúas la búsqueda guardada sin volver a
-leer la agenda próxima de Zoom. Revisa la indexación pendiente y la cobertura desconocida aunque
-las páginas estén vacías. Los cambios de vocabulario o ámbito invalidan el cursor; reinicia la
-búsqueda del proyecto elegido en vez de inventar otro cursor.
-
-Si aparece la próxima hora sin reuniones anteriores, descarga el periodo pertinente mediante la
+Si aparece la próxima hora sin reuniones anteriores, sincroniza el periodo pertinente mediante la
 API de Zoom para guardar sus vínculos exactos a la serie. Un archivo de transcripción importado
 puede carecer de ese ID del proveedor. La preparación no une llamadas por títulos o nombres parecidos.
 
-La cobertura distingue historial ausente, reuniones sin fecha, filas adicionales y límites de salida.
-No se conoce si el archivo incluye todo el historial. Los documentos, el correo y los mensajes
-no se consultan salvo que pidas fuentes configuradas explícitamente. Los proyectos no elegidos
-quedan sin consultar; sin reuniones anteriores
-utilizables, tampoco se consulta el historial relacionado. La evidencia de los hechos guardados
-no se vuelve a comprobar. Usa [búsqueda y fuentes](./search.md) para investigar esas lagunas.
-La preparación no genera un resumen, acepta hallazgos ni crea tareas.
+## Cuenta quién habla y cuánto
 
-Para una ventana fija, usa tiempos ISO con zona en `--since-time`, `--before-time` y
-`--history-since-time`. `--meetings` limita por separado el historial de la serie y el relacionado;
-`--cues` y `--context-limit` acotan el contexto. `--max-read-bytes` acota cada lectura y `--bytes`
-el elemento completo. Las fuentes de la serie tienen prioridad; `related.has_more` y
-`related.output_limited` indican contexto relacionado adicional u omitido.
-Los hechos aceptados tienen indicadores independientes `knowledge.coverage.has_more` y `knowledge.coverage.output_limited`;
-se devuelven hasta veinte (o un `--context-limit` menor), cediendo bytes a las fuentes de reuniones.
-Las páginas opcionales de coincidencias del proyecto ceden espacio primero, antes que notas, hechos aceptados y fuentes de reuniones.
-Cada una de las cuatro páginas como máximo lee vocabulario y palabras por separado, con
-`--max-read-bytes` para cada lectura; estos límites no acotan el escaneo y ordenación en la base.
-Las notas tienen sus propios indicadores de más filas y límites de salida, con hasta veinte entradas
-(o un `--context-limit` menor). Usan el espacio restante tras los hechos aceptados y las fuentes de
-reuniones. Pueden quedar filas fuera del límite. Las fuentes omitidas dan `meta.complete=false`: revisa sus referencias antes de
-usar el informe. Si la cobertura señala un recorte, aumenta el límite correspondiente.
+```sh
+zm personal stats meetings show --since-time 30d --json
+zm personal stats meetings top --project RES --limit 5 --json
+zm personal stats meetings history --by week --since-time 90d --json
+```
+
+`stats meetings history` cuenta las reuniones, sus minutos y las reuniones con transcripción por día, semana (su
+lunes) o serie, solo a partir de las reuniones. Una reunión sin fin cuenta como reunión pero no suma minutos. Con
+`--by series` la serie con más reuniones va primero, y todas las reuniones fuera de una serie comparten una fila
+`no-series`.
+
+`show` da las reuniones, líneas, palabras y tiempo de palabra de la selección, por semana (las semanas empiezan el
+lunes en `--timezone`, por defecto la zona del ordenador), con los diez oradores que más hablaron. `top` enumera los
+oradores por tiempo de palabra, con sus líneas, palabras, reuniones y parte de la conversación. Ambos admiten
+`--since-time`, `--until-time`, `--event-id`, `--project` y `--topic-name`, interpretados como los lee `search meetings`.
+
+Un orador es la persona a la que está vinculado un participante; si no, el participante; si no, el nombre que da la
+transcripción. Una línea sin orador cuenta como `unknown`. El tiempo de palabra es la duración de cada línea, así que
+dos personas que hablan a la vez cuentan las dos. Una reunión con la transcripción de Zoom y una local cuenta solo la
+de Zoom (la más antigua); las reuniones sin transcripción no se cuentan. Solo se leen números: no se muestra texto de
+la transcripción.
+
+<a id="find-links-shared-in-meeting-chat" />
+
+## Encuentra enlaces compartidos en el chat
+
+```sh
+zm personal mentions list started_at>=30d --json
+```
+
+`meetings sync` conserva el chat que Zoom guarda con una grabación en la nube si el acceso incluye
+`cloud_recording:read:list_recording_files`. `mentions list` muestra sus enlaces, de más a menos compartidos,
+con quién los compartió, en qué reuniones, cuándo y el archivo de Google que identifica un enlace de Docs,
+Sheets o Drive. Elimina parámetros de seguimiento como `utm_source`, para contar una misma página una sola
+vez. Sin grabación en la nube no hay un chat de reunión que recuperar.
+
+<a id="read-your-first-meeting" />
+
+## Lee y exporta una reunión
+
+```sh
+zm personal meetings list --json
+zm personal meetings show 1 --json
+zm personal meetings transcript 1 --json
+zm personal meetings summary 1 --json
+```
+
+Usa un ID de la lista en lugar de `1`. Comprueba la fecha y el título antes de usar el texto.
+Si falta el resumen o la transcripción, esa parte no se obtuvo; no significa que no se habló.
+La lectura usa el perfil local elegido y no descarga datos nuevos de Zoom. La [guía del archivo](./archive.md)
+explica cómo recuperar periodos o importar archivos.
+
+Para obtener una copia portable del contenido disponible:
+
+```sh
+zm personal meetings export 1 --format markdown --json
+```
+
+Lee el resultado antes de guardarlo en un archivo. MCP devuelve exportaciones como texto, pero no
+escribe archivos. [Búsqueda y fuentes](./search.md) conserva referencias exactas para citar pasajes.
 
 ## Incluye mensajes, correo y documentos elegidos
 
@@ -222,61 +233,6 @@ no migra una versión antigua del esquema, no importa registros ausentes ni guar
 Si faltan índices, ejecuta por separado la importación o indexación del programa de origen.
 Si el esquema es demasiado antiguo, actualízalo normalmente antes de repetir la preparación.
 
-## Cuenta quién habla y cuánto
-
-```sh
-zm personal stats meetings show --since-time 30d --json
-zm personal stats meetings top --project RES --limit 5 --json
-zm personal stats meetings history --by week --since-time 90d --json
-```
-
-`stats meetings history` cuenta las reuniones, sus minutos y las reuniones con transcripción por día, semana (su
-lunes) o serie, solo a partir de las reuniones. Una reunión sin fin cuenta como reunión pero no suma minutos. Con
-`--by series` la serie con más reuniones va primero, y todas las reuniones fuera de una serie comparten una fila
-`no-series`.
-
-`show` da las reuniones, líneas, palabras y tiempo de palabra de la selección, por semana (las semanas empiezan el
-lunes en `--timezone`, por defecto la zona del ordenador), con los diez oradores que más hablaron. `top` enumera los
-oradores por tiempo de palabra, con sus líneas, palabras, reuniones y parte de la conversación. Ambos admiten
-`--since-time`, `--until-time`, `--event-id`, `--project` y `--topic-name`, interpretados como los lee `search meetings`.
-
-Un orador es la persona a la que está vinculado un participante; si no, el participante; si no, el nombre que da la
-transcripción. Una línea sin orador cuenta como `unknown`. El tiempo de palabra es la duración de cada línea, así que
-dos personas que hablan a la vez cuentan las dos. Una reunión con la transcripción de Zoom y una local cuenta solo la
-de Zoom (la más antigua); las reuniones sin transcripción no se cuentan. Solo se leen números: no se muestra texto de
-la transcripción.
-
-<a id="review-the-last-week" />
-
-## Revisa la última semana
-
-```sh
-zm personal review --json
-zm personal review --since-time 30d --project RES --json
-```
-
-`review` enumera las reuniones desde una fecha, de la más reciente a la más antigua: los últimos siete días
-si no indicas `--since-time`, hasta `--limit` resultados (50 por defecto, máximo 200). Cada reunión incluye
-su último resumen y próximos pasos, proyectos confirmados, líneas y palabras de la transcripción y las
-tres personas con más tiempo de palabra. `missing` cuenta las reuniones sin resumen —Zoom solo lo crea
-cuando AI Companion resumió la reunión; las transcripciones importadas no lo tienen— y las transcripciones
-con menos de 50 palabras. En estas últimas, una búsqueda vacía puede significar que no se grabó el texto.
-Admite los mismos filtros que `stats meetings`.
-
-<a id="find-links-shared-in-meeting-chat" />
-
-## Encuentra enlaces compartidos en el chat
-
-```sh
-zm personal mentions list started_at>=30d --json
-```
-
-`meetings sync` conserva el chat que Zoom guarda con una grabación en la nube si el acceso incluye
-`cloud_recording:read:list_recording_files`. `mentions list` muestra sus enlaces, de más a menos compartidos,
-con quién los compartió, en qué reuniones, cuándo y el archivo de Google que identifica un enlace de Docs,
-Sheets o Drive. Elimina parámetros de seguimiento como `utm_source`, para contar una misma página una sola
-vez. Sin grabación en la nube no hay un chat de reunión que recuperar.
-
 ## Elige datos locales o remotos
 
 | Necesidad | Familia de órdenes | Dónde trabaja |
@@ -291,13 +247,86 @@ vez. Sin grabación en la nube no hay un chat de reunión que recuperar.
 Una lectura local correcta no demuestra que Zoom conserve el mismo contenido. Descargar un archivo
 no importa su transcripción en la base hasta que solicites la importación del archivo.
 
+## Referencia: qué devuelve la preparación
+
+`meetings prepare` responde con la próxima hora, las llamadas anteriores y lo que está vinculado a ellas. Estos
+campos dicen cuánto se puede confiar en cada parte.
+
+Comprueba `item.upcoming.candidate` y `verified_next`: una hora candidata puede ser útil aunque
+no demuestre que es la próxima reunión. La fecha inicial de una serie recurrente no lo demuestra.
+`meetings` conserva referencias a reuniones, pasajes y huellas de contenido, nombres observados
+con vínculos existentes a personas, proyectos confirmados, hechos aceptados sobre la reunión y
+tareas de origen directo. La asistencia anterior no predice quién acudirá a la próxima llamada.
+
+`related.items` añade reuniones fuera de la serie mediante vínculos existentes a personas o proyectos
+confirmados compartidos con el historial incluido. Cada una conserva referencia, citas e indicadores
+`shared_person`/`shared_project`; `related.anchors` muestra las llamadas anteriores que establecen
+esas conexiones. La búsqueda se limita al perfil y periodo elegidos, usa vínculos actuales y excluye
+asociaciones propuestas a proyectos. Coincidir nombres o palabras nunca crea un vínculo.
+
+`knowledge.items` añade hechos aceptados sobre personas vinculadas explícitamente y proyectos
+globales confirmados, incluidas decisiones registradas fuera de estas reuniones. Cada uno conserva
+referencia `fact:`, referencias al sujeto/proyecto, fecha de actualización e indicadores
+`shared_person`/`shared_project`. Usa las llamadas anteriores incluidas como anclas y excluye hechos
+propuestos, revocados, eliminados o actualizados después del inicio de la preparación. La referencia
+permite recuperar el registro completo y su evidencia mediante `wcat` antes de usarlo. Esta sección
+contiene hechos aceptados; `knowledge.coverage` conserva `fact_evidence: not-revalidated`
+y `other_sources: not-queried`.
+Si se piden fuentes explícitamente, `other_sources: see-communications` señala su cobertura separada.
+
+`notes.items` añade notas y anotaciones escritas por el dueño sobre las llamadas anteriores incluidas,
+las personas vinculadas explícitamente a ellas y los proyectos globales confirmados. Cada una incluye
+referencia `note:`, título/texto, revisión, fecha de actualización y una referencia a la reunión/persona/proyecto
+que la relaciona. Son comentarios guardados, separados de los hechos aceptados. Usa revisiones actuales
+y vínculos confirmados. Una nota sobre una reunión debe enlazar una llamada incluida de este perfil;
+compartir un proyecto no basta para incluir notas de otras reuniones. Excluye notas eliminadas, notas
+de bots, personas/proyectos limitados a una cuenta y revisiones actualizadas después del inicio de la
+preparación. Recupera la nota por su referencia en `wcat` para ver todas sus asociaciones.
+
+Comprueba `notes.coverage.has_more` y `notes.coverage.output_limited` para saber si hay notas adicionales u omitidas.
+`source_evidence: not-revalidated` indica que no se han vuelto a comprobar sus fuentes;
+`other_sources: not-queried` deja fuera de la cobertura los documentos importados, el correo y los
+mensajes, salvo que los pidas explícitamente. Entonces `other_sources: see-communications` señala
+su cobertura separada; esos pasajes no se convierten en notas del dueño. Seleccionar `--json=notes.items.ref` conserva esa cobertura junto a las referencias.
+
+Con `--project`, se incluyen como máximo cuatro páginas de búsqueda. Una página vacía puede llevar a un alias con
+coincidencias. Si aparece `project_evidence.continuation`, usa su proyecto, consulta fijada, límite
+y presupuesto de lectura con `meetings projects evidence`; pasa el cursor cuando no sea null.
+Un cursor null significa empezar sin `--cursor`. Así continúas la búsqueda guardada sin volver a
+leer la agenda próxima de Zoom. Revisa la indexación pendiente y la cobertura desconocida aunque
+las páginas estén vacías. Los cambios de vocabulario o ámbito invalidan el cursor; reinicia la
+búsqueda del proyecto elegido en vez de inventar otro cursor.
+
+La cobertura distingue historial ausente, reuniones sin fecha, filas adicionales y límites de salida.
+No se conoce si el archivo incluye todo el historial. Los documentos, el correo y los mensajes
+no se consultan salvo que pidas fuentes configuradas explícitamente. Los proyectos no elegidos
+quedan sin consultar; sin reuniones anteriores
+utilizables, tampoco se consulta el historial relacionado. La evidencia de los hechos guardados
+no se vuelve a comprobar. Usa [búsqueda y fuentes](./search.md) para investigar esas lagunas.
+La preparación no genera un resumen, acepta hallazgos ni crea tareas.
+
+Para una ventana fija, usa tiempos ISO con zona en `--since-time`, `--before-time` y
+`--history-since-time`. `--meetings` limita por separado el historial de la serie y el relacionado;
+`--cues` y `--context-limit` acotan el contexto. `--max-read-bytes` acota cada lectura y `--bytes`
+el elemento completo. Las fuentes de la serie tienen prioridad; `related.has_more` y
+`related.output_limited` indican contexto relacionado adicional u omitido.
+Los hechos aceptados tienen indicadores independientes `knowledge.coverage.has_more` y `knowledge.coverage.output_limited`;
+se devuelven hasta veinte (o un `--context-limit` menor), cediendo bytes a las fuentes de reuniones.
+Las páginas opcionales de coincidencias del proyecto ceden espacio primero, antes que notas, hechos aceptados y fuentes de reuniones.
+Cada una de las cuatro páginas como máximo lee vocabulario y palabras por separado, con
+`--max-read-bytes` para cada lectura; estos límites no acotan el escaneo y ordenación en la base.
+Las notas tienen sus propios indicadores de más filas y límites de salida, con hasta veinte entradas
+(o un `--context-limit` menor). Usan el espacio restante tras los hechos aceptados y las fuentes de
+reuniones. Pueden quedar filas fuera del límite. Las fuentes omitidas dan `meta.complete=false`: revisa sus referencias antes de
+usar el informe. Si la cobertura señala un recorte, aumenta el límite correspondiente.
+
 ## Comandos
 
 | Comando | Función |
 |---|---|
 | `config show` | mostrar configuración local |
 | `config set <key> <value>` | configurar cliente público u origen de archivos |
-| `session start [--browser <program>]` | autorizar acceso en el navegador |
+| `session start [--no-browser]` | autorizar acceso en el navegador |
 | `commands --json` | descubrir argumentos, opciones y ejemplos |
 | `complete -- <words...>` | responder a autocompletado |
 | `doctor` | inspeccionar la instalación: versión, rutas, problemas de configuración, perfiles, almacén; sin almacén de contraseñas, login ni red |
@@ -374,9 +403,9 @@ lo que encontraría para ellas, y `--yes` lo guarda.
 `{"type":"end","complete":true,"page":...}`. Las listas vacías también emiten el registro end.
 Cada informe permanece en un registro item; cada confirmación continua tiene su propio registro end.
 Lee `complete` e `issues` opcional en el registro end. Usa `--json` cuando necesites `next`,
-`missing` y los metadatos de ejecución de la respuesta completa. La lista de comandos usa el
-contrato compartido 3 con declaraciones separadas `effects.remote` y `effects.local`; ayuda,
-versión y autocompletado mantienen sus protocolos.
+`missing` y los metadatos de ejecución de la respuesta completa. `zm commands --json` describe
+cada comando y dice si llega a Zoom (`effects.remote`) o cambia datos locales (`effects.local`). La ayuda,
+la versión y el autocompletado mantienen sus propios formatos.
 
 Una fuente omitida deja `meta.complete` en false y añade un problema de esa fuente; `search all` explica
 el motivo por stderr. Acepta resultados parciales y termina con código cero: revisa `meta.issues` antes de

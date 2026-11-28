@@ -25,181 +25,6 @@
     }
   },
   {
-    "tool": "max",
-    "slug": "usage",
-    "reason": "MAX v0.23 client.ts forwards scheduledFor to the send guard; send-guards.test.ts confirms future-send hour accounting. Restrictions are checked at queuing, capacity belongs to the scheduled hour. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/usage.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "ru": [
-        {
-          "before": "- Защиты отправки (только чтение, список получателей, лимит в час) считают сообщение сейчас,\n  в момент постановки в очередь.",
-          "after": "- Режим только чтения и список получателей проверяются при постановке в очередь. Часовой лимит тоже проверяется тогда, но сообщение учитывается в том часу, на который запланирована отправка."
-        }
-      ],
-      "en": [
-        {
-          "before": "- Send safeguards (read-only, recipients, hourly limit) are checked when queuing.",
-          "after": "- Read-only mode and allowed recipients are checked when queuing. The hourly limit is checked then too, but the message counts in the hour scheduled for sending."
-        }
-      ],
-      "es": [
-        {
-          "before": "- Las protecciones de envío (solo lectura, lista de destinatarios, límite por hora) cuentan el mensaje ahora, en el momento de hacer cola.",
-          "after": "- El modo de solo lectura y los destinatarios permitidos se comprueban al añadirlo a la cola. También se comprueba el límite por hora, pero el mensaje cuenta en la hora programada para el envío."
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
-    "slug": "sessions",
-    "reason": "Define session/token/device in everyday terms, establish signed-in phone prerequisites and provide an explicit QR scan/verification sequence, checked against official MAX help and session.ts. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/sessions.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "en": [
-        {
-          "before": "```sh\nmax personal session start qr\n```",
-          "after": "```sh\nmax personal session start qr\n```\n\n1. Keep the QR code visible on your computer, in the terminal or browser window opened by the command.\n2. Open MAX on your phone and select the account you want to connect.\n3. Go to **Settings → Devices** and open its QR login scanner. Labels can vary by app version.\n4. Scan the computer’s QR code using the scanner inside MAX and confirm the connection if asked.\n5. If MAX asks for an additional account password, enter it at the terminal prompt; input is hidden.\n6. Wait for the command to finish successfully, then run `max personal account show` to verify the account and `max personal chats list --limit 5` to read a few chats.\n\n[Official MAX login instructions](https://help.max.ru/help/account/dostup_k_prophilyu/kak_voiti_v_prophil_max_esli_on_uzhe_est)."
-        }
-      ],
-      "ru": [
-        {
-          "before": "```sh\nmax personal session start qr\n```",
-          "after": "```sh\nmax personal session start qr\n```\n\n1. Оставьте QR-код видимым на компьютере — в терминале или в окне браузера, которое открыла команда.\n2. На телефоне откройте MAX и выберите аккаунт, который хотите подключить.\n3. Перейдите в **Настройки → Устройства** и откройте сканер для входа по QR. Названия пунктов могут отличаться в вашей версии приложения.\n4. Отсканируйте QR на компьютере сканером внутри MAX и подтвердите подключение, если появится запрос.\n5. Если MAX запрашивает дополнительный пароль аккаунта, введите его по запросу терминала; символы не отображаются.\n6. Дождитесь успешного завершения команды. Проверьте аккаунт через `max personal account show`, затем прочитайте несколько чатов через `max personal chats list --limit 5`.\n\n[Официальная инструкция входа MAX](https://help.max.ru/help/account/dostup_k_prophilyu/kak_voiti_v_prophil_max_esli_on_uzhe_est)."
-        }
-      ],
-      "es": [
-        {
-          "before": "```sh\nmax personal session start qr\n```",
-          "after": "```sh\nmax personal session start qr\n```\n\n1. Mantén visible el QR en el ordenador, en la terminal o en la ventana del navegador abierta por el comando.\n2. Abre MAX en el teléfono y selecciona la cuenta que quieres conectar.\n3. Ve a **Ajustes → Dispositivos** y abre el escáner de acceso por QR. Los nombres pueden variar según la versión.\n4. Escanea el QR del ordenador desde MAX y confirma la conexión si se solicita.\n5. Si MAX pide una contraseña adicional de la cuenta, introdúcela en la terminal; los caracteres se ocultan.\n6. Espera a que termine el comando, comprueba la cuenta con `max personal account show` y lee algunos chats con `max personal chats list --limit 5`.\n\n[Instrucciones oficiales de MAX](https://help.max.ru/help/account/dostup_k_prophilyu/kak_voiti_v_prophil_max_esli_on_uzhe_est)."
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
-    "slug": "usage",
-    "reason": "Distinguish syntax templates from executable commands and link first-login terminology to explicit full commands and the step-by-step login guide. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/usage.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "en": [
-        {
-          "before": "```sh\nmax [профиль] [опции] <ресурс> <действие> [аргументы]\n```",
-          "after": "The following is a syntax template, not a command to copy. Replace placeholders with the values shown in the examples below.\n\n```text\nmax [профиль] [опции] <ресурс> <действие> [аргументы]\n```"
-        }
-      ],
-      "ru": [
-        {
-          "before": "```sh\nmax [профиль] [опции] <ресурс> <действие> [аргументы]\n```",
-          "after": "Ниже схема команды, а не команда для копирования. Вместо обозначений в скобках подставляют значения, как в примерах ниже.\n\n```text\nmax [профиль] [опции] <ресурс> <действие> [аргументы]\n```"
-        }
-      ],
-      "es": [
-        {
-          "before": "```sh\nmax [профиль] [опции] <ресурс> <действие> [аргументы]\n```",
-          "after": "Esto es una plantilla de sintaxis, no un comando para copiar. Sustituye los marcadores por los valores de los ejemplos siguientes.\n\n```text\nmax [профиль] [опции] <ресурс> <действие> [аргументы]\n```"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
-    "slug": "sessions",
-    "reason": "When saved authorization fails, give an explicit QR login command: bare session start imports a token and would confuse a first-time reader. No token lifetime is invented. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/sessions.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "en": [
-        {
-          "before": "\nThe token's lifetime is unknown: MAX does not report it. It continues working after the web.max.ru tab is closed. When MAX stops accepting it, log in again with `max personal session start`.\n\n`max` does not limit logins, but counts them for each profile. `max personal doctor` shows the count.\n\n",
-          "after": "\nMAX does not report a fixed token expiration time, so the CLI cannot promise a number of days. Closing the web.max.ru tab does not end the authorization. If MAX rejects the saved token, reconnect by QR:\n\n```sh\nmax personal session start qr\n```\n\nFor a work profile, use `max work session start qr`. Then run `max personal account show` (or `max work account show`) to verify the account. The bare `max personal session start` command imports an existing token rather than displaying a QR code. `max personal doctor` shows the login count for the profile.\n\n"
-        }
-      ],
-      "ru": [
-        {
-          "before": "\nСрок жизни токена неизвестен: MAX его не сообщает. Токен продолжает работать и после того, как\nвкладка web.max.ru закрыта. Когда MAX перестаёт его принимать, войдите заново:\n`max personal session start`.\n\n`max` не ограничивает число входов, но считает их для каждого профиля; счётчик показывает\n`max personal doctor`.\n\n",
-          "after": "\nMAX не сообщает фиксированный срок истечения токена, поэтому CLI не может обещать конкретное число дней. Закрытие вкладки web.max.ru не завершает авторизацию. Если MAX перестал принимать сохранённый токен, подключитесь заново по QR:\n\n```sh\nmax personal session start qr\n```\n\nДля рабочего профиля используйте `max work session start qr`. Затем проверьте аккаунт командой `max personal account show` или `max work account show`. Команда `max personal session start` без способа импортирует существующий токен, а не показывает QR-код. Число входов для профиля показывает `max personal doctor`.\n\n"
-        }
-      ],
-      "es": [
-        {
-          "before": "\nSu duración es desconocida: MAX no la comunica. Sigue funcionando después de cerrar la pestaña de web.max.ru. Cuando MAX deje de aceptarlo, vuelve a iniciar sesión con `max personal session start`.\n\n`max` no limita el número de accesos, pero los cuenta por perfil; `max personal doctor` muestra el contador.\n\n",
-          "after": "\nMAX no informa de una fecha fija de caducidad del token; el CLI no puede prometer un número de días. Cerrar web.max.ru no termina la autorización. Si MAX rechaza el token guardado, vuelve a conectar por QR:\n\n```sh\nmax personal session start qr\n```\n\nPara el perfil laboral, usa `max work session start qr`. Comprueba después la cuenta con `max personal account show` o `max work account show`. El comando `max personal session start` sin método importa un token existente en lugar de mostrar un QR. `max personal doctor` muestra el número de accesos del perfil.\n\n"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
-    "slug": "usage",
-    "reason": "Shell ! inverts command status inside then; capture the original failure in else. Same proven correction as TG; raw translation code remains intact until post-validation application. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/usage.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "en": [
-        {
-          "before": "if ! max personal messages send 0 \"текст\" --json > /dev/null; then\n  case $? in\n    14) echo \"могло уйти, повторять только с тем же --operation-id\" ;;\n    4)  echo \"нужен max personal setup\" ;;\n  esac\nfi",
-          "after": "if max personal messages send 0 \"текст\" --json > /dev/null; then\n  :\nelse\n  send_status=$?\n  case \"$send_status\" in\n    14) echo \"могло уйти, повторять только с тем же --operation-id\" ;;\n    4)  echo \"нужен max personal setup\" ;;\n  esac\nfi"
-        }
-      ],
-      "ru": [
-        {
-          "before": "if ! max personal messages send 0 \"текст\" --json > /dev/null; then\n  case $? in\n    14) echo \"могло уйти, повторять только с тем же --operation-id\" ;;\n    4)  echo \"нужен max personal setup\" ;;\n  esac\nfi",
-          "after": "if max personal messages send 0 \"текст\" --json > /dev/null; then\n  :\nelse\n  send_status=$?\n  case \"$send_status\" in\n    14) echo \"могло уйти, повторять только с тем же --operation-id\" ;;\n    4)  echo \"нужен max personal setup\" ;;\n  esac\nfi"
-        }
-      ],
-      "es": [
-        {
-          "before": "if ! max personal messages send 0 \"текст\" --json > /dev/null; then\n  case $? in\n    14) echo \"могло уйти, повторять только с тем же --operation-id\" ;;\n    4)  echo \"нужен max personal setup\" ;;\n  esac\nfi",
-          "after": "if max personal messages send 0 \"текст\" --json > /dev/null; then\n  :\nelse\n  send_status=$?\n  case \"$send_status\" in\n    14) echo \"могло уйти, повторять только с тем же --operation-id\" ;;\n    4)  echo \"нужен max personal setup\" ;;\n  esac\nfi"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
-    "slug": "usage",
-    "reason": "Use harness-neutral first-run commands. setup asks for the agent in an interactive terminal; preserve explicit option documentation and machine-mode behavior. Requested by owner 2026-10-04; checked against setup option/selectAgent implementations. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/usage.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "en": [
-        {
-          "before": "\nmax personal setup --agent codex  # QR-вход и навык агента\n",
-          "after": "\nmax personal setup  # QR-вход и навык агента\n"
-        }
-      ],
-      "ru": [
-        {
-          "before": "\nmax personal setup --agent codex  # QR-вход и навык агента\n",
-          "after": "\nmax personal setup  # QR-вход и навык агента\n"
-        }
-      ],
-      "es": [
-        {
-          "before": "\nmax personal setup --agent codex  # QR-вход и навык агента\n",
-          "after": "\nmax personal setup  # QR-вход и навык агента\n"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
-    "slug": "sessions",
-    "reason": "Use harness-neutral first-run commands. setup asks for the agent in an interactive terminal; preserve explicit option documentation and machine-mode behavior. Requested by owner 2026-10-04; checked against setup option/selectAgent implementations. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/sessions.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "en": [
-        {
-          "before": "\n`max personal setup --agent codex` checks local directories, guides you through QR login, checks your account and up to five chats, and installs the agent skill. Agent choices: `codex`, `cursor`, `claude`, `gemini`, `all`, `none`. Without a parameter, an interactive terminal asks you; machine mode skips skill installation. `max skill show` is available before login.\n",
-          "after": "\n`max personal setup` checks local directories, guides you through QR login, checks your account and up to five chats, and installs the agent skill. Agent choices: `codex`, `cursor`, `claude`, `gemini`, `all`, `none`. Without a parameter, an interactive terminal asks you; machine mode skips skill installation. `max skill show` is available before login.\n"
-        }
-      ],
-      "ru": [
-        {
-          "before": "\n`max personal setup --agent codex` проверяет локальные каталоги, проводит через QR-вход, проверяет\n",
-          "after": "\n`max personal setup` проверяет локальные каталоги, проводит через QR-вход, проверяет\n"
-        }
-      ],
-      "es": [
-        {
-          "before": "\n`max personal setup --agent codex` comprueba los directorios locales, guía el acceso con QR, comprueba la cuenta y hasta cinco chats e instala el skill del agente. Opciones: `codex`, `cursor`, `claude`, `gemini`, `all`, `none`. Sin opción pregunta en el terminal; en modo máquina omite el skill. `max skill show` se puede leer antes de iniciar sesión.\n",
-          "after": "\n`max personal setup` comprueba los directorios locales, guía el acceso con QR, comprueba la cuenta y hasta cinco chats e instala el skill del agente. Opciones: `codex`, `cursor`, `claude`, `gemini`, `all`, `none`. Sin opción pregunta en el terminal; en modo máquina omite el skill. `max skill show` se puede leer antes de iniciar sesión.\n"
-        }
-      ]
-    }
-  },
-  {
     "tool": "tg",
     "slug": "commands",
     "reason": "Preserve the pinned native Bot API reference with an explicit localized language notice and semantic English language boundary. Owner preference question 2026-10-04; default keeps the generated schema original while translating the bot guide and surrounding documentation.",
@@ -328,56 +153,6 @@
   },
   {
     "tool": "max",
-    "slug": "people",
-    "reason": "Owner approved replacing verdict-like account labels with signals/limits. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/people.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "en": [
-        {
-          "before": "## Bot, fake account or spammer: `contacts check`",
-          "after": "## Check account signals and their limits: `contacts check`"
-        }
-      ],
-      "ru": [
-        {
-          "before": "## Бот, фейк или спамер: `contacts check`",
-          "after": "## Проверить признаки аккаунта и их ограничения: `contacts check`"
-        }
-      ],
-      "es": [
-        {
-          "before": "## Bot, cuenta falsa o spam: `contacts check`",
-          "after": "## Comprobar señales de la cuenta y sus límites: `contacts check`"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
-    "slug": "mcp",
-    "reason": "Explain catalogue coverage and link exact command syntax beside the full MCP tool list. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/mcp.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "en": [
-        {
-          "before": "## Tools\n",
-          "after": "## Tools\n\n**Command coverage.** These tools give the agent access to most everyday command-line operations: messages, chats, contacts, attachments, conversation analysis and statistics. The search tool returns available commands with their argument schemas and effects; availability follows provider support and profile permissions. Use the [complete command reference](./commands.md) for syntax and parameters. Execute the command path offered by the catalogue through the read or write tool; account login and interactive installation are performed in the terminal.\n"
-        }
-      ],
-      "ru": [
-        {
-          "before": "## Инструменты\n",
-          "after": "## Инструменты\n\n**Покрытие команд.** Эти инструменты дают агенту доступ к большинству повседневных операций командной строки: сообщениям, чатам, контактам, вложениям, анализу обсуждений и статистике. Инструмент поиска возвращает доступные команды с параметрами и последствиями; набор определяется поддержкой мессенджера и правами профиля. Точный синтаксис и параметры — в [полном справочнике команд](./commands.md). Выполняйте команду, предложенную каталогом, через инструмент чтения или изменения; вход в аккаунт и интерактивная установка выполняются в терминале.\n"
-        }
-      ],
-      "es": [
-        {
-          "before": "## Herramientas\n",
-          "after": "## Herramientas\n\n**Cobertura de comandos.** Estas herramientas cubren la mayoría de operaciones habituales: mensajes, chats, contactos, adjuntos, conversaciones y estadísticas. La búsqueda devuelve comandos disponibles con parámetros y efectos según el mensajero y los permisos. Consulta sintaxis y parámetros en la [referencia completa](./commands.md). Ejecuta la ruta ofrecida por el catálogo mediante lectura o escritura; acceso a la cuenta e instalación interactiva se realizan en el terminal.\n"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
     "slug": "changelog",
     "reason": "The source placeholders <слова>, <состояние>, <операция>, <профиль>, <чат>, <ключ> and <путь> are Russian; English and Spanish readers get placeholders in their language. Command tokens are unchanged.",
     "replacements": {
@@ -453,138 +228,6 @@
   },
   {
     "tool": "max",
-    "slug": "usage",
-    "reason": "Released v0.41.0 source review: Read src/adapter/max-adapter.ts:453–455; isImage branch precedes asFile check, videos check asFile !== true. Shared CLI forwards asFile from dist/cli/messenger/messages-send-command.js:68. Contract flag description broad; owning generator needs clarification but runtime contract not changed. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/usage.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "ru": [
-        {
-          "before": "С `--file` `.jpg .jpeg .png .webp .gif` уходят фотографией, `.mp4 .mov .webm .mkv` — видео,\nостальное — файлом. С `--as-file` файл из `--file` уходит файлом, видео тоже. `--photo` берёт только\n`.jpg .png .webp`. В сообщении одно вложение из `--file` и одно из `--photo`; **видео и файл — только\nсами по себе**, и команда откажет до загрузки. Текст необязателен. Если загрузка не удалась, ничего\nне отправлено. Несколько файлов в одном сообщении `max` сейчас не отправляет. `--no-preview` в MAX\nне работает: собственный клиент MAX так не умеет, и команда откажет.",
-          "after": "С `--file` `.jpg .jpeg .png .webp .gif` уходят фотографией, `.mp4 .mov .webm .mkv` — видео,\nостальное — файлом. С `--as-file` видео из `--file` уходит файлом; изображения всё равно уходят фотографиями. `--photo` берёт только\n`.jpg .png .webp`. В сообщении одно вложение из `--file` и одно из `--photo`; **видео и файл — только\nсами по себе**, и команда откажет до загрузки. Текст необязателен. Если загрузка не удалась, ничего\nне отправлено. Несколько файлов в одном сообщении `max` сейчас не отправляет. `--no-preview` в MAX\nне работает: собственный клиент MAX так не умеет, и команда откажет."
-        }
-      ],
-      "en": [
-        {
-          "before": "With `--file`, `.jpg .jpeg .png .webp .gif` are sent as photos, `.mp4 .mov .webm .mkv` as videos, and everything else as files. With `--as-file`, the `--file` attachment is sent as a file, including videos. `--photo` accepts only `.jpg .png .webp`. A message can contain one `--file` attachment and one `--photo` attachment; **videos and files must be sent alone**, and the command rejects invalid combinations before uploading. Text is optional. If upload fails, nothing is sent. `max` does not currently send multiple files in one message. `--no-preview` is unavailable in MAX: its own client cannot do this, and the command rejects it.",
-          "after": "With `--file`, `.jpg .jpeg .png .webp .gif` are sent as photos, `.mp4 .mov .webm .mkv` as videos, and everything else as files. With `--as-file`, videos from `--file` are sent as downloadable files; images are still sent as photos. `--photo` accepts only `.jpg .png .webp`. A message can contain one `--file` attachment and one `--photo` attachment; **videos and files must be sent alone**, and the command rejects invalid combinations before uploading. Text is optional. If upload fails, nothing is sent. `max` does not currently send multiple files in one message. `--no-preview` is unavailable in MAX: its own client cannot do this, and the command rejects it."
-        }
-      ],
-      "es": [
-        {
-          "before": "Con `--file`, `.jpg .jpeg .png .webp .gif` se envían como fotos; `.mp4 .mov .webm .mkv`, como vídeos; el resto, como archivos. `--as-file` envía el adjunto de `--file` como archivo, incluidos vídeos. `--photo` solo acepta `.jpg .png .webp`. Un mensaje puede incluir un adjunto de `--file` y uno de `--photo`, pero **vídeos y archivos van solos**: una combinación incompatible falla antes de cargar. El texto es opcional. Si falla la carga, no se envía nada. `max` todavía no envía varios archivos por mensaje. MAX no admite `--no-preview` y el comando lo rechaza.",
-          "after": "Con `--file`, `.jpg .jpeg .png .webp .gif` se envían como fotos; `.mp4 .mov .webm .mkv`, como vídeos; el resto, como archivos. Con `--as-file`, los vídeos de `--file` se envían como archivos; las imágenes siguen enviándose como fotos. `--photo` solo acepta `.jpg .png .webp`. Un mensaje puede incluir un adjunto de `--file` y uno de `--photo`, pero **vídeos y archivos van solos**: una combinación incompatible falla antes de cargar. El texto es opcional. Si falla la carga, no se envía nada. `max` todavía no envía varios archivos por mensaje. MAX no admite `--no-preview` y el comando lo rechaza."
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
-    "slug": "usage",
-    "reason": "Released v0.41.0 source review: Read src/commands/messages.ts:28–29 forced history:store; read src/commands/message-link.test.ts returns url:null/access:unavailable/reason:unsupported_provider and asserts never wire. No test executed. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/usage.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "ru": [
-        {
-          "before": "`max personal messages link <chat> <message>` или `max personal messages link <msg:locator>` возвращает\n`{ locator, url, access, reason }`. Личный MAX сначала проверяет сообщение в локальном архиве\nи возвращает locator; формат нативной ссылки пока не подтверждён. С `--offline` подключения нет.\nLocator другой учётной записи отклоняется. `messages links` — другая команда: она объясняет связи\nразговоров ([поиск по темам](./topic-search.md)).",
-          "after": "`max personal messages link <chat> <message>` или `max personal messages link <msg:locator>` возвращает\n`{ locator, url, access, reason }`. Личный MAX сначала проверяет сообщение в локальном архиве\nи возвращает locator без нативной ссылки. Команда читает только архив и не подключается к MAX даже без `--offline`.\nLocator другой учётной записи отклоняется. `messages links` — другая команда: она объясняет связи\nразговоров ([поиск по темам](./topic-search.md))."
-        }
-      ],
-      "en": [
-        {
-          "before": "`max personal messages link <chat> <message>` or `max personal messages link <msg:locator>` returns `{ locator, url, access, reason }`. Personal MAX first checks the message in the local archive and returns a locator; The native link format has not yet been confirmed. There is no connection with `--offline`. The other account's Locator is rejected. `messages links` is another command: it explains the connections of conversations ([search by topic](./topic-search.md)).",
-          "after": "`max personal messages link <chat> <message>` or `max personal messages link <msg:locator>` returns `{ locator, url, access, reason }`. Personal MAX checks the message in the local archive and returns a locator without a native URL. This command reads only the archive and never connects to MAX, even without `--offline`. The other account's Locator is rejected. `messages links` is another command: it explains the connections of conversations ([search by topic](./topic-search.md))."
-        }
-      ],
-      "es": [
-        {
-          "before": "`max personal messages link <chat> <message>` o `max personal messages link <msg:locator>` devuelve `{ locator, url, access, reason }`. Personal MAX primero verifica el mensaje en el archivo local y devuelve un localizador; El formato del enlace nativo aún no se ha confirmado. No hay conexión con `--offline`. Se rechaza el localizador de la otra cuenta. `messages links` es otro comando: explica las conexiones de las conversaciones ([buscar por temas](./topic-search.md)).",
-          "after": "`max personal messages link <chat> <message>` o `max personal messages link <msg:locator>` devuelve `{ locator, url, access, reason }`. En una cuenta personal de MAX, el comando comprueba el mensaje en el archivo local y devuelve su localizador sin una URL nativa. Solo lee el archivo local y no se conecta a MAX, incluso sin `--offline`. Se rechaza el localizador de la otra cuenta. `messages links` es otro comando: explica las conexiones de las conversaciones ([buscar por temas](./topic-search.md))."
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
-    "slug": "usage",
-    "reason": "Released v0.41.0 source review: Read src/scheduled.test.ts lost scheduled send emitted once, outcome_unknown references queue; reject silent; read src/spec/operations/messages.ts:129 measured scheduled protocol. Dedup assumption is irrelevant to supported nonretry contract; remove author research status without asserting platform dedup. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en replacements into translations/max/usage.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en text back.",
-    "replacements": {
-      "ru": [
-        {
-          "before": " Схлопывает ли MAX повтор отложенного, не проверено.",
-          "after": ""
-        }
-      ],
-      "en": [
-        {
-          "before": " Scheduled-send deduplication has not been verified.",
-          "after": ""
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
-    "slug": "remote",
-    "reason": "Public instructions explain supported setup and recovery; author OS-verification history belongs in the review record. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/remote.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "en": [
-        {
-          "before": "The steps for each operating system have not all been tested on that system. If a step fails, [open an issue](https://github.com/WireCatLabs/max-cli/issues).",
-          "after": "If a setup step fails, [open an issue](https://github.com/WireCatLabs/max-cli/issues)."
-        }
-      ],
-      "ru": [
-        {
-          "before": "Шаги для каждой ОС проверены не на всех системах. Если шаг не работает,\n[откройте issue](https://github.com/WireCatLabs/max-cli/issues).",
-          "after": "Если шаг настройки не работает, [откройте issue](https://github.com/WireCatLabs/max-cli/issues)."
-        }
-      ],
-      "es": [
-        {
-          "before": "Los pasos para cada sistema operativo no se han probado en todos los sistemas. Si el paso no funciona, [abra el problema](https://github.com/WireCatLabs/max-cli/issues).",
-          "after": "Si falla un paso de configuración, [abre una incidencia](https://github.com/WireCatLabs/max-cli/issues)."
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
-    "slug": "usage",
-    "reason": "Released scheduled tests confirm outcome_unknown with no automatic retry; remove obsolete deduplication research caveat.",
-    "replacements": {
-      "es": [
-        {
-          "before": " No se ha probado si MAX colapsa la repetición diferida.",
-          "after": ""
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
-    "slug": "mcp",
-    "reason": "Since MAX 0.73.0 the MCP catalogue includes unavailable commands (cli-core 0.412.0 mcp/server.js passes includeUnavailable: true), and mcp/surface.js registers max_write whenever the catalogue holds a writing command. The tool is therefore always present; a blocked write reports its availability and is refused on call. The native table still says max_write is absent when no write is permitted. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/mcp.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "ru": [
-        {
-          "before": "| `max_write` | Выполнить найденную команду записи; его нет, если профиль не разрешает ни одной |",
-          "after": "| `max_write` | Выполнить найденную команду записи; запрещённая правами команда видна в поиске как недоступная и при вызове получает отказ |"
-        }
-      ],
-      "en": [
-        {
-          "before": "| `max_write` | Run a discovered write command; absent if no writes are permitted |",
-          "after": "| `max_write` | Run a discovered write command; a write the profile blocks is listed as unavailable and refused when called |"
-        }
-      ],
-      "es": [
-        {
-          "before": "| `max_write` | Ejecutar el comando de escritura encontrado; no aparece si el perfil no permite ninguno |",
-          "after": "| `max_write` | Ejecutar el comando de escritura encontrado; un comando que el perfil bloquea aparece como no disponible y se rechaza al llamarlo |"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
     "slug": "rankings",
     "reason": "Keep historical incoming links and current released cross-links at the corresponding task section.",
     "replacements": {
@@ -611,57 +254,6 @@
         {
           "before": "\n## Antigüedad de los recuentos\n",
           "after": "\n<a id=\"check-and-refresh-counters\" />\n\n## Antigüedad de los recuentos\n"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
-    "slug": "attachments",
-    "reason": "Bare relative guide URL is not normalized by the site link mapper; make its guide-relative path explicit. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/attachments.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "en": [
-        {
-          "before": "](usage.md)",
-          "after": "](./usage.md)"
-        }
-      ],
-      "ru": [
-        {
-          "before": "](usage.md)",
-          "after": "](./usage.md)"
-        }
-      ],
-      "es": [
-        {
-          "before": "](usage.md)",
-          "after": "](./usage.md)"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
-    "slug": "troubleshooting",
-    "source": "https://github.com/WireCatLabs/cli-messaging/blob/v0.217.1/src/services/messages.ts#L427-L433",
-    "reason": "Reviewed portal correction: discovery is archive-only even for one named chat; the released native troubleshooting sentence still needs this qualification. Native usage already incorporates it. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/troubleshooting.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "ru": [
-        {
-          "before": "Поиск по всем чатам читает локальный архив; поиск слов в одном названном чате спрашивает ещё и сервер MAX.",
-          "after": "Поиск по всем чатам читает локальный архив; поиск слов в одном названном чате без `--discover` спрашивает ещё и сервер MAX."
-        }
-      ],
-      "en": [
-        {
-          "before": "Search all chats reads the local archive; searching for words in one named chat also asks the MAX server.",
-          "after": "Searching all chats reads the local archive; without `--discover`, searching for words in one named chat also asks the MAX server."
-        }
-      ],
-      "es": [
-        {
-          "before": "Buscar todos los chats lee el archivo local; La búsqueda de palabras en un chat con nombre también solicita al servidor MAX.",
-          "after": "La búsqueda en todos los chats lee el archivo local; sin `--discover`, la búsqueda de palabras en un chat concreto también consulta el servidor MAX."
         }
       ]
     }
@@ -733,31 +325,6 @@
         {
           "before": "próximo cli-core)",
           "after": "cli-core 0.287.0)"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
-    "slug": "search",
-    "reason": "Memo 0.41.0 has no top-level import; notes come in through memo sync --only notes. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/search.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "ru": [
-        {
-          "before": "`memo import`",
-          "after": "`memo sync --only notes`"
-        }
-      ],
-      "en": [
-        {
-          "before": "`memo import`",
-          "after": "`memo sync --only notes`"
-        }
-      ],
-      "es": [
-        {
-          "before": "`memo import`",
-          "after": "`memo sync --only notes`"
         }
       ]
     }
@@ -854,95 +421,6 @@
   },
   {
     "tool": "max",
-    "slug": "security",
-    "source": "https://github.com/WireCatLabs/max-cli/blob/v0.72.0/CHANGELOG.md",
-    "reason": "MAX v0.72.0 command contract uses join-request confirm/reject. Native shorthand and comments retain decline/accept. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/security.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "en": [
-        {
-          "before": "chats requests confirm|decline",
-          "after": "chats requests confirm|reject"
-        }
-      ],
-      "ru": [
-        {
-          "before": "chats requests confirm|decline",
-          "after": "chats requests confirm|reject"
-        }
-      ],
-      "es": [
-        {
-          "before": "chats requests confirm|decline",
-          "after": "chats requests confirm|reject"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
-    "slug": "usage",
-    "source": "https://github.com/WireCatLabs/max-cli/blob/v0.72.0/CHANGELOG.md",
-    "reason": "MAX v0.72.0 command contract uses join-request confirm/reject. Native shorthand and comments retain decline/accept. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/usage.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "en": [
-        {
-          "before": "впустить; decline — отказать",
-          "after": "впустить; reject — отказать"
-        }
-      ],
-      "ru": [
-        {
-          "before": "впустить; decline — отказать",
-          "after": "впустить; reject — отказать"
-        }
-      ],
-      "es": [
-        {
-          "before": "впустить; decline — отказать",
-          "after": "впустить; reject — отказать"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
-    "slug": "usage",
-    "reason": "MAX v0.74.0 (since 0.73.0) answers every join request with `chats requests confirm|reject <chat> --all` (cli-core admin-commands.js, services/admin.js answerAllRequests); only --link is refused, because MAX does not report a request's link (max-cli client/chat-writes.js). The command is `requests confirm`, not `requests accept`. The native usage guide still says --all is refused. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/usage.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "ru": [
-        {
-          "before": "Ответить сразу всем (`--all`) и отобрать заявки по ссылке (`--link`) в MAX\nнельзя — команда откажет.",
-          "after": "Ответить сразу всем можно через `--all`; отобрать заявки по ссылке (`--link`)\nнельзя: MAX не сообщает, по какой ссылке пришла заявка."
-        },
-        {
-          "before": "`create`, `members add` и `requests accept` считаются",
-          "after": "`create`, `members add` и `requests confirm` считаются"
-        }
-      ],
-      "en": [
-        {
-          "before": "You cannot reply to everyone at once (`--all`) and select applications using the link (`--link`) in MAX - the command will refuse.",
-          "after": "You can answer every request at once with `--all`; selecting requests by invite link (`--link`) is not available, because MAX does not report which link a request came through."
-        },
-        {
-          "before": "`create`, `members add` and `requests accept` count",
-          "after": "`create`, `members add` and `requests confirm` count"
-        }
-      ],
-      "es": [
-        {
-          "before": "No puede responder a todos a la vez (`--all`) y seleccionar aplicaciones usando el enlace (`--link`) en MAX; el comando se negará.",
-          "after": "Puedes responder a todas las solicitudes a la vez con `--all`; no se pueden seleccionar por enlace de invitación (`--link`), porque MAX no indica por qué enlace llegó cada solicitud."
-        },
-        {
-          "before": "y `requests accept` cuentan",
-          "after": "y `requests confirm` cuentan"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
     "slug": "commands",
     "source": "https://github.com/WireCatLabs/max-cli/blob/v0.72.0/CHANGELOG.md",
     "reason": "Repair native generated empty-default backticks spanning two table rows; flags and behavior remain unchanged.",
@@ -968,82 +446,6 @@
     }
   },
   {
-    "tool": "max",
-    "slug": "roadmap",
-    "source": "https://github.com/WireCatLabs/max-cli/blob/v0.72.0/CHANGELOG.md",
-    "reason": "Verified attachment archives shipped in v0.71.0 and service-event skipping in v0.72.0; keep actual future features separate. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/roadmap.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "en": [
-        {
-          "before": "## In progress\n\n- **Attachment archives.** Download attachments to a folder, verify each file and check the archive offline.",
-          "after": "## Attachment archives are available\n\nVerified attachment archives, offline integrity checks, explicitly enabled daily Linux copying and moving older images are available now; see [independent file copies](./archive.md#независимые-копии-файлов)."
-        }
-      ],
-      "es": [
-        {
-          "before": "## En desarrollo\n\n- **Archivos de adjuntos.** Descargar adjuntos a una carpeta, verificar cada archivo y comprobar el archivo sin conexión.",
-          "after": "## Archivos de adjuntos disponibles\n\nYa están disponibles los archivos de adjuntos verificados, las comprobaciones sin red, las copias diarias de Linux habilitadas explícitamente y el traslado de imágenes antiguas; consulta [copias independientes](./archive.md#независимые-копии-файлов)."
-        }
-      ],
-      "ru": [
-        {
-          "before": "## Сейчас в работе\n\n- **Архив вложений.** Скачать вложения в папку с проверкой каждого файла и проверять архив без сети.",
-          "after": "## Архив вложений доступен\n\nПроверяемый архив вложений, проверка без сети, ежедневное копирование в Linux с явным включением и перенос старых изображений уже доступны: [независимые копии файлов](./archive.md#независимые-копии-файлов)."
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
-    "slug": "cli-contract",
-    "reason": "Commands have one name and no aliases: drop the note that names the removed messages/chats/tasks stats paths. The stats commands above are the only paths. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/cli-contract.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "ru": [
-        {
-          "before": "Старых путей `messages stats`, `chats stats` и `tasks stats` больше нет, псевдонимов для них тоже\nнет. Если в настройках были права для этих путей, перепишите их на новые пути. ",
-          "after": ""
-        }
-      ],
-      "en": [
-        {
-          "before": "The old paths `messages stats`, `chats stats` and `tasks stats` no longer exist, including aliases. If settings grant permissions for them, rewrite those permissions to the new paths. ",
-          "after": ""
-        }
-      ],
-      "es": [
-        {
-          "before": "Las antiguas rutas `messages stats`, `chats stats` y `tasks stats` ya no existen y tampoco existen alias para ellas. Si la configuración tenía permisos para estas rutas, reescríbalos con las rutas nuevas. ",
-          "after": ""
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
-    "slug": "audio-recognition",
-    "reason": "The models audio and models text groups were removed; max v0.74.0 has one models group (list, download, keys). Drop the sentence that tells readers to keep the removed groups apart. The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/audio-recognition.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "replacements": {
-      "ru": [
-        {
-          "before": "Не путайте группы команд. `models audio` — модели речи. `models text` — модели для поиска и\nключи API, это другое. ",
-          "after": ""
-        }
-      ],
-      "en": [
-        {
-          "before": "Keep command groups distinct: `models audio` manages speech recognition; `models text` manages search components and API keys. ",
-          "after": ""
-        }
-      ],
-      "es": [
-        {
-          "before": "No confundas los grupos: `models audio` son modelos de voz; `models text` son modelos de búsqueda y claves de API. ",
-          "after": ""
-        }
-      ]
-    }
-  },
-  {
     "tool": "tg",
     "slug": "people",
     "source": "https://github.com/WireCatLabs/tg-cli/blob/v0.90.0/docs/people.md",
@@ -1059,82 +461,6 @@
         {
           "before": "## Tus propios nombres y notas: `contacts aliases`, `contacts notes`",
           "after": "<a id=\"your-own-names-and-notes-contacts-alias-contacts-notes\" />\n\n## Tus propios nombres y notas: `contacts aliases`, `contacts notes`"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "mail",
-    "slug": "index",
-    "source": "https://github.com/WireCatLabs/mail-cli/blob/main/docs/index.md",
-    "reason": "The overview page's sidebar label is its title. mail's overview is titled with the command name; the other tools' overview pages carry the product name. Drop this once the release's own heading is Mail.",
-    "replacements": {
-      "en": [
-        {
-          "before": "title: \"mail\"",
-          "after": "title: \"Mail\""
-        }
-      ]
-    }
-  },
-  {
-    "tool": "mail",
-    "slug": "usage",
-    "reason": "mail v0.10.0 docs/usage.md names memo's old `memo mail delete` in code, which the checker reads as an unknown subcommand; the prose names it without code. The en text is also in WireCatLabs/mail-cli#199 (2026-11-23). At the next pin bump, move this entry's es/ru replacements into translations/mail/usage.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old es/ru text back.",
-    "replacements": {
-      "en": [
-        {
-          "before": "The runs of `memo mail delete` restore here",
-          "after": "The runs of memo's old cleanup command restore here"
-        }
-      ],
-      "ru": [
-        {
-          "before": "Запуски старого `memo mail delete` восстанавливаются здесь",
-          "after": "Запуски старой команды очистки memo восстанавливаются здесь"
-        }
-      ],
-      "es": [
-        {
-          "before": "Las ejecuciones del antiguo `memo mail delete` también",
-          "after": "Las ejecuciones del antiguo comando de limpieza de memo también"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "mail",
-    "slug": "oauth-google",
-    "reason": "mail v0.10.0 docs/oauth-google.md writes the example project name `mail for me` as code, which the checker reads as a command with an unknown subcommand; quote it as a name instead. The en text is also in WireCatLabs/mail-cli#199 (2026-11-23). At the next pin bump, move this entry's es/ru replacements into translations/mail/oauth-google.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old es/ru text back.",
-    "replacements": {
-      "en": [
-        {
-          "before": "for example, `mail for me`,",
-          "after": "for example, \"mail for me\","
-        },
-        {
-          "before": "app name (`mail for me`)",
-          "after": "app name (\"mail for me\")"
-        }
-      ],
-      "ru": [
-        {
-          "before": "например `mail for me`,",
-          "after": "например «mail for me»,"
-        },
-        {
-          "before": "приложения (`mail for me`)",
-          "after": "приложения («mail for me»)"
-        }
-      ],
-      "es": [
-        {
-          "before": "por ejemplo `mail for me`,",
-          "after": "por ejemplo «mail for me»,"
-        },
-        {
-          "before": "aplicación (`mail for me`)",
-          "after": "aplicación («mail for me»)"
         }
       ]
     }
@@ -1210,157 +536,20 @@
     "replacements": {
       "en": [
         {
-          "before": "https://github.com/WireCatLabs/asterisk-cli/blob/v0.11.0/docs/asterisk.md#files-on-the-pbx-over-sftp",
+          "before": "https://github.com/WireCatLabs/asterisk-cli/blob/v0.13.0/docs/asterisk.md#files-on-the-pbx-over-sftp",
           "after": "./installation.md#files-on-the-pbx-over-sftp"
         }
       ],
       "ru": [
         {
-          "before": "https://github.com/WireCatLabs/asterisk-cli/blob/v0.11.0/docs/asterisk.md#files-on-the-pbx-over-sftp",
+          "before": "https://github.com/WireCatLabs/asterisk-cli/blob/v0.13.0/docs/asterisk.md#files-on-the-pbx-over-sftp",
           "after": "./installation.md#files-on-the-pbx-over-sftp"
         }
       ],
       "es": [
         {
-          "before": "https://github.com/WireCatLabs/asterisk-cli/blob/v0.11.0/docs/asterisk.md#files-on-the-pbx-over-sftp",
+          "before": "https://github.com/WireCatLabs/asterisk-cli/blob/v0.13.0/docs/asterisk.md#files-on-the-pbx-over-sftp",
           "after": "./installation.md#files-on-the-pbx-over-sftp"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
-    "slug": "permissions",
-    "reason": "Docs follow-up 2026-11-23. Owner's decision NEED-2899 B (SEC-207): every permissions page says plainly that over MCP a write set to ask runs without asking (cli-base standards WC-MCP-7; cli-core src/mcp/mcp.test.ts). The ru text is also in WireCatLabs/max-cli#990 (2026-11-23). At the next pin bump, move this entry's en/es replacements into translations/max/permissions.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old en/es text back.",
-    "phase": "before-translation",
-    "replacements": {
-      "ru": [
-        {
-          "before": "| `ask` | Изменение спрашивает в терминале. |",
-          "after": "| `ask` | Изменение сначала спрашивает в терминале. Через MCP оно выполняется без вопроса. |"
-        },
-        {
-          "before": "`permissions.messages.send ask` сохранит вопрос перед отправкой\nв терминале и разрешит её через MCP.",
-          "after": "`permissions.messages.send ask` сохранит вопрос перед отправкой\nв терминале. Через MCP вопроса не будет, и агент отправит сообщение сразу."
-        },
-        {
-          "before": "Через MCP уровень `ask` не требует формы сервера:\nприложение управляет своими подтверждениями и может разрешить вызов без нового вопроса.",
-          "after": "Через MCP изменение с уровнем `ask` выполняется без\nвопроса: у терминала никого нет, и сервер не показывает форму. Спросить вас может только само приложение агента,\nесли вы не разрешили в нём инструмент записи заранее."
-        }
-      ],
-      "en": [
-        {
-          "before": "| `ask` | Changes prompt for confirmation in the terminal. |",
-          "after": "| `ask` | Changes prompt for confirmation in the terminal. Over MCP they run without asking. |"
-        },
-        {
-          "before": "`permissions.messages.send ask` keeps the confirmation prompt before sending in the terminal and allows sending through MCP.",
-          "after": "`permissions.messages.send ask` keeps the confirmation prompt before sending in the terminal. Over MCP there is no question, and the agent's send goes ahead."
-        },
-        {
-          "before": "Through MCP, `ask` does not require a server confirmation form: the application manages its own confirmations and may allow a call without another prompt.",
-          "after": "Over MCP, a change set to `ask` runs without asking you: nobody is at a terminal to answer, and the server shows no form. Only the agent app may still ask, if you leave its write tool unapproved there."
-        }
-      ],
-      "es": [
-        {
-          "before": "| `ask` | Los cambios piden confirmación en el terminal. |",
-          "after": "| `ask` | Los cambios piden confirmación en el terminal. Por MCP se ejecutan sin preguntar. |"
-        },
-        {
-          "before": "`permissions.messages.send ask` mantiene la confirmación antes de enviar en el terminal y permite enviar mediante MCP.",
-          "after": "`permissions.messages.send ask` mantiene la confirmación antes de enviar en el terminal. Por MCP no hay pregunta, y el envío del agente sigue adelante."
-        },
-        {
-          "before": "Mediante MCP, `ask` no exige un formulario de confirmación del servidor: la aplicación gestiona sus propias confirmaciones y puede permitir una llamada sin volver a preguntar.",
-          "after": "Por MCP, un cambio en `ask` se ejecuta sin preguntarte: nadie está en un terminal para responder y el servidor no muestra ningún formulario. Solo la aplicación del agente puede preguntarte, si no apruebas antes su herramienta de escritura."
-        }
-      ]
-    }
-  },
-  {
-    "tool": "attio",
-    "slug": "index",
-    "reason": "attio 0.8.0 copies Attio meetings with the transcripts of their recorded calls (CHANGELOG 0.8.0, docs/usage.md \"Notes and tasks on a deal\"), but the upstream opening and \"What you get\" do not say what the reader gains from it. At the next attio pin bump, ask attio-cli to carry the en text, move this entry's es/ru replacements into translations/attio/index.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old es/ru text back.",
-    "replacements": {
-      "en": [
-        {
-          "before": "answers with the deal, its amount, its company and its owner. You need an Attio workspace",
-          "after": "answers with the deal, its amount, its company and its owner. With notes and meetings turned on, it also finds the\ndeal where a client asked for a discount on a call. You need an Attio workspace"
-        },
-        {
-          "before": "  company and people, read from your computer, with no clicking through Attio.\n",
-          "after": "  company and people, read from your computer, with no clicking through Attio.\n- **What was said on a call.** With the `activities` setting on, the copy also holds your Attio meetings with the\n  transcripts of their recorded calls. The agent finds a deal by something a client said on a call, even when nobody\n  wrote it down ([turn it on](./usage.md#notes-and-tasks-on-a-deal)).\n"
-        }
-      ],
-      "ru": [
-        {
-          "before": "ее суммой, компанией и ответственным. Нужно пространство Attio",
-          "after": "ее суммой, компанией и ответственным. С включенными заметками и встречами он найдет и сделку, в которой\nклиент попросил скидку на звонке. Нужно пространство Attio"
-        },
-        {
-          "before": "  прочитав ее с вашего компьютера, без переходов по Attio.\n",
-          "after": "  прочитав ее с вашего компьютера, без переходов по Attio.\n- **Что сказали на звонке.** С включенной настройкой `activities` в копии лежат и ваши встречи Attio с\n  расшифровками их записанных звонков. Агент найдет сделку по словам клиента на звонке, даже если их никто не записал\n  ([как включить](./usage.md#notes-and-tasks-on-a-deal)).\n"
-        }
-      ],
-      "es": [
-        {
-          "before": "su importe, su empresa y su responsable. Necesitas un espacio de",
-          "after": "su importe, su empresa y su responsable. Con las notas y las reuniones activadas, también encuentra la\nnegociación en la que un cliente pidió un descuento en una llamada. Necesitas un espacio de"
-        },
-        {
-          "before": "  su etapa, su importe, su empresa y sus personas, leída de tu ordenador, sin ir haciendo clic por Attio.\n",
-          "after": "  su etapa, su importe, su empresa y sus personas, leída de tu ordenador, sin ir haciendo clic por Attio.\n- **Lo que se dijo en una llamada.** Con el ajuste `activities` activado, la copia guarda también tus reuniones de\n  Attio con las transcripciones de sus llamadas grabadas. El agente encuentra una negociación por algo que un cliente\n  dijo en una llamada, aunque nadie lo apuntara ([cómo activarlo](./usage.md#notes-and-tasks-on-a-deal)).\n"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "attio",
-    "slug": "installation",
-    "reason": "attio 0.7.0 moves the shared store to version 73, which only tools on cli-core 1.0 open (CHANGELOG 0.7.0: upgrade every WireCat CLI on this computer together). The upstream install steps do not say so. At the next attio pin bump, ask attio-cli to carry the en text, move this entry's es/ru replacements into translations/attio/installation.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old es/ru text back.",
-    "replacements": {
-      "en": [
-        {
-          "before": "Install `attio` once on each computer where you or an agent use it.",
-          "after": "Install `attio` once on each computer where you or an agent use it. If other WireCat tools are on this computer,\nupdate them together with `attio`. Once `attio` has opened the shared store, older tools cannot open it."
-        }
-      ],
-      "ru": [
-        {
-          "before": "Установите `attio` один раз на каждом компьютере, где с ним работаете вы или агент.",
-          "after": "Установите `attio` один раз на каждом компьютере, где с ним работаете вы или агент. Если на этом компьютере есть\nдругие инструменты WireCat, обновите их вместе с `attio`. Когда `attio` откроет общее хранилище, старые инструменты\nего уже не откроют."
-        }
-      ],
-      "es": [
-        {
-          "before": "Instala `attio` una vez en cada ordenador donde lo uses tú o un agente.",
-          "after": "Instala `attio` una vez en cada ordenador donde lo uses tú o un agente. Si hay otras herramientas de WireCat en\neste ordenador, actualízalas junto con `attio`. Cuando `attio` abre el almacén compartido, las herramientas antiguas\nya no pueden abrirlo."
-        }
-      ]
-    }
-  },
-  {
-    "tool": "attio",
-    "slug": "usage",
-    "reason": "attio 0.7.0 holds a sync that would mark most of a kind deleted and adds `sync --allow-deletions <count>` (CHANGELOG 0.7.0, cli-core 1.0.0 dist/crm/sync.js: more than half of a kind of at least 10 stored). The upstream Sync section does not say what to do when it happens. At the next attio pin bump, ask attio-cli to carry the en text, move this entry's es/ru replacements into translations/attio/usage.<lang>.md and refresh sources.json, then drop the entry; dropping it alone brings the old es/ru text back.",
-    "replacements": {
-      "en": [
-        {
-          "before": "Records deleted in Attio leave the copy.",
-          "after": "Records deleted in Attio leave the copy. When a sync\nwould mark more than half of the deals deleted at once, it marks none and says how many. Check the token's rights in\nAttio, then let them through yourself in a terminal with `attio work sync --allow-deletions 12`, the number the sync\nprinted."
-        }
-      ],
-      "ru": [
-        {
-          "before": "Записи, удаленные в Attio, уходят из копии.",
-          "after": "Записи, удаленные в Attio, уходят из копии. Если\nсинхронизация за раз отметила бы удаленными больше половины сделок, она не отмечает ни одной и говорит, сколько их.\nПроверьте права токена в Attio, а потом пропустите их сами в терминале командой\n`attio work sync --allow-deletions 12` с тем числом, которое напечатала синхронизация."
-        }
-      ],
-      "es": [
-        {
-          "before": "Los registros borrados en Attio salen de la copia.",
-          "after": "Los registros borrados en Attio salen de la copia. Cuando\nuna sincronización marcaría como borradas más de la mitad de las negociaciones a la vez, no marca ninguna y dice\ncuántas son. Revisa los permisos del token en Attio y luego déjalas pasar tú en una terminal con\n`attio work sync --allow-deletions 12`, el número que imprimió la sincronización."
         }
       ]
     }
@@ -1391,146 +580,6 @@
     }
   },
   {
-    "tool": "ydisk",
-    "slug": "usage",
-    "phase": "before-translation",
-    "reason": "Docs review 2026-11-26. ydisk has no `ai set` command: the ydisk command contract at its pinned release has no `models ai` group, and the docs check reported `ydisk ai set` as an unknown command. The model OCR uses is the one shared WireCat AI model, kept in the shared config (cli-core src/cli/ai-model-command.ts, `models ai`), which `memo models ai set` chooses. Its option for pictures is `--allow-remote`, not `--images`. Retire once ydisk's own docs name a command it has.",
-    "replacements": {
-      "en": [
-        {
-          "before": "The model chosen with `ydisk ai set`",
-          "after": "The model chosen with `memo models ai set`"
-        },
-        {
-          "before": "`ydisk ai set` with that provider, and pictures allowed (`ydisk ai set --images`)",
-          "after": "`memo models ai set` with that provider, and pictures allowed (`--allow-remote`)"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "drive",
-    "slug": "usage",
-    "phase": "before-translation",
-    "reason": "Docs review 2026-11-26. drive has no `ai set` command: the drive command contract at its pinned release has no `models ai` group, and the docs check reported `drive ai set` as an unknown command. The model OCR uses is the one shared WireCat AI model, kept in the shared config (cli-core src/cli/ai-model-command.ts, `models ai`), which `memo models ai set` chooses. Its option for pictures is `--allow-remote`, not `--images`. Retire once drive's own docs name a command it has.",
-    "replacements": {
-      "en": [
-        {
-          "before": "The model chosen with `drive ai set`",
-          "after": "The model chosen with `memo models ai set`"
-        },
-        {
-          "before": "`drive ai set` with that provider, and pictures allowed (`drive ai set --images`)",
-          "after": "`memo models ai set` with that provider, and pictures allowed (`--allow-remote`)"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "ydisk",
-    "slug": "index",
-    "source": "https://github.com/WireCatLabs/ydisk-cli/blob/v0.9.0/docs/index.md",
-    "reason": "Docs review 2026-11-26 (MD-301). The bullet says the tool asks before it deletes, overwrites or shares, but over MCP the `ask` level runs the change without a question (ydisk configuration.md, mcp.md, mirrors.md say so). Retire once ydisk-cli's index says it.",
-    "replacements": {
-      "en": [
-        {
-          "before": "- **Safe to give to an agent.** At a terminal the tool asks before it deletes, overwrites or makes a public link. For\n  an agent you can turn each of those off, or allow reading only.",
-          "after": "- **You decide what an agent may change.** At a terminal the tool asks before it deletes, overwrites or makes a\n  public link. Over MCP nobody can answer, so an agent does these without asking until you set them to `deny` or\n  allow reading only. See [connect your agent](./mcp.md#decide-what-the-agent-may-change)."
-        }
-      ],
-      "ru": [
-        {
-          "before": "- **Агенту можно доверить.** В терминале инструмент спрашивает перед удалением, перезаписью и созданием публичной\n  ссылки. Для агента каждый такой вопрос можно отключить или разрешить только чтение.",
-          "after": "- **Что агенту можно менять, решаете вы.** В терминале инструмент спрашивает перед удалением, перезаписью и\n  созданием публичной ссылки. По MCP ответить некому, поэтому агент делает это без вопроса, пока вы не поставите\n  `deny` или не разрешите только чтение. См. [подключение агента](./mcp.md#decide-what-the-agent-may-change)."
-        }
-      ],
-      "es": [
-        {
-          "before": "- **Seguro para dárselo a un agente.** En un terminal, la herramienta pregunta antes de borrar, sobrescribir o crear\n  un enlace público. Para un agente puedes desactivar cada una de esas preguntas o permitir solo la lectura.",
-          "after": "- **Tú decides qué puede cambiar un agente.** En una terminal la herramienta pregunta antes de borrar, sobrescribir\n  o crear un enlace público. Por MCP nadie puede responder, así que un agente lo hace sin preguntar hasta que lo fijes\n  en `deny` o permitas solo la lectura. Mira [conexión del agente](./mcp.md#decide-what-the-agent-may-change)."
-        }
-      ]
-    }
-  },
-  {
-    "tool": "ydisk",
-    "slug": "recipes",
-    "source": "https://github.com/WireCatLabs/ydisk-cli/blob/v0.9.0/docs/recipes.md",
-    "reason": "Docs review 2026-11-26 (MD-301). \"Over MCP it follows the files.share permission\" hides that the default `ask` makes the link without a question over MCP. Retire once ydisk-cli's recipes say it.",
-    "replacements": {
-      "en": [
-        {
-          "before": "Anyone who has a public link can open the file. At a terminal the tool asks first. Over MCP it follows the\n`files.share` permission, see [connect your agent](./mcp.md#decide-what-the-agent-may-change).",
-          "after": "Anyone who has a public link can open the file. At a terminal the tool asks first. Over MCP the link is made without\nasking unless `files.share` is `deny`, see [connect your agent](./mcp.md#decide-what-the-agent-may-change)."
-        }
-      ],
-      "ru": [
-        {
-          "before": "Файл откроет любой, у кого есть публичная ссылка. В терминале инструмент сначала спрашивает. Через MCP он учитывает\nразрешение `files.share`, см. [подключение агента](./mcp.md#decide-what-the-agent-may-change).",
-          "after": "Файл откроет любой, у кого есть публичная ссылка. В терминале инструмент сначала спрашивает. Через MCP ссылка\nсоздается без вопроса, если `files.share` не стоит в `deny`, см. [подключение агента](./mcp.md#decide-what-the-agent-may-change)."
-        }
-      ],
-      "es": [
-        {
-          "before": "Cualquiera que tenga un enlace público puede abrir el archivo. En un terminal la herramienta pregunta antes. Por MCP\nsigue el permiso `files.share`, mira [conexión del agente](./mcp.md#decide-what-the-agent-may-change).",
-          "after": "Cualquiera que tenga un enlace público puede abrir el archivo. En una terminal la herramienta pregunta antes. Por MCP\nel enlace se crea sin preguntar salvo que `files.share` sea `deny`, mira [conexión del agente](./mcp.md#decide-what-the-agent-may-change)."
-        }
-      ]
-    }
-  },
-  {
-    "tool": "ydisk",
-    "slug": "configuration",
-    "source": "https://github.com/WireCatLabs/ydisk-cli/blob/v0.9.0/docs/configuration.md",
-    "reason": "Docs review 2026-11-26 (MD-300). ydisk has no `ai set` command (its command contract has no `models ai` group); the OCR model is the shared WireCat AI model that `memo models ai set` chooses, as the usage correction says. Retire once ydisk's own docs name a command it has.",
-    "replacements": {
-      "en": [
-        {
-          "before": "at the model chosen with `ai set`, and cost per page",
-          "after": "at the model chosen with `memo models ai set`, and cost per page"
-        }
-      ],
-      "ru": [
-        {
-          "before": "модели, выбранной через `ai set`,",
-          "after": "модели, выбранной через `memo models ai set`,"
-        }
-      ],
-      "es": [
-        {
-          "before": "al modelo elegido con `ai set`,",
-          "after": "al modelo elegido con `memo models ai set`,"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "ydisk",
-    "slug": "mirrors",
-    "source": "https://github.com/WireCatLabs/ydisk-cli/blob/v0.9.0/docs/mirrors.md",
-    "reason": "Docs review 2026-11-26 (MD-303). The sentence announces two things and three bullets follow (Free space, Size, Time). Retire once ydisk-cli fixes it.",
-    "replacements": {
-      "en": [
-        {
-          "before": "Two things matter more on a big Disk:",
-          "after": "On a big Disk, watch three things:"
-        }
-      ],
-      "ru": [
-        {
-          "before": "На большом Диске важнее две вещи:",
-          "after": "На большом Диске следите за тремя вещами:"
-        }
-      ],
-      "es": [
-        {
-          "before": "En un Disk\ngrande pesan más dos cosas:",
-          "after": "En un Disk\ngrande, vigila tres cosas:"
-        }
-      ]
-    }
-  },
-  {
     "tool": "max",
     "slug": "sessions",
     "reason": "The site's Russian pages write «е» (2026-11-26), so the max installation heading «Куда все ложится» now has the anchor #куда-все-ложится. max-cli's Russian source still links #куда-всё-ложится; the page keeps an alias for HTML, but the Markdown copy for agents drops aliases. Drop this entry when max-cli writes the link without «ё».",
@@ -1544,53 +593,149 @@
     }
   },
   {
-    "tool": "hubspot",
-    "slug": "index",
-    "source": "https://github.com/WireCatLabs/hubspot-cli/blob/v0.8.0/docs/index.md",
-    "reason": "Docs review 2026-11-26 (CR-7). The limits say notes and tasks are written through `api`, but `activities create comment|task` and `activities close` exist since 0.6.0 (usage, changelog). Only tickets lack a command. Retire once hubspot-cli's index says it.",
+    "tool": "zm",
+    "slug": "search",
+    "reason": "zm links wcat pages (memo is now wcat in cli-memo 1.0), which the site publishes only after cli-docs#790 moves memo's pin. Until then each link opens the matching memo page, so the site has no broken link. Drop this entry when the wcat pages are on the site.",
     "replacements": {
       "en": [
         {
-          "before": "- Tickets, notes and tasks are written through `api`, and tickets are not copied.",
-          "after": "- Tickets have no command of their own: write them through `api`, such as `api tickets-create`. Tickets are not copied."
+          "before": "](https://wirecat.dev/en/docs/wcat/usage)",
+          "after": "](https://wirecat.dev/en/docs/memo/usage)"
+        },
+        {
+          "before": "](https://wirecat.dev/en/docs/wcat/commands#wcat-projects-meetings-link)",
+          "after": "](https://wirecat.dev/en/docs/memo/commands#memo-projects-meetings-link)"
+        },
+        {
+          "before": "](https://wirecat.dev/en/docs/wcat/tags)",
+          "after": "](https://wirecat.dev/en/docs/memo/tags)"
         }
       ],
       "ru": [
         {
-          "before": "- Тикеты, заметки и задачи записываются через `api`, а тикеты не копируются.",
-          "after": "- У тикетов нет своей команды: их пишут через `api`, например `api tickets-create`. Тикеты не копируются."
+          "before": "](https://wirecat.dev/en/docs/wcat/usage)",
+          "after": "](https://wirecat.dev/en/docs/memo/usage)"
+        },
+        {
+          "before": "](https://wirecat.dev/en/docs/wcat/commands#wcat-projects-meetings-link)",
+          "after": "](https://wirecat.dev/en/docs/memo/commands#memo-projects-meetings-link)"
+        },
+        {
+          "before": "](https://wirecat.dev/en/docs/wcat/tags)",
+          "after": "](https://wirecat.dev/en/docs/memo/tags)"
         }
       ],
       "es": [
         {
-          "before": "- Los tickets, las notas y las tareas se escriben con `api`, y los tickets no se copian.",
-          "after": "- Los tickets no tienen comando propio: se escriben con `api`, como `api tickets-create`. Los tickets no se copian."
+          "before": "](https://wirecat.dev/en/docs/wcat/usage)",
+          "after": "](https://wirecat.dev/en/docs/memo/usage)"
+        },
+        {
+          "before": "](https://wirecat.dev/en/docs/wcat/commands#wcat-projects-meetings-link)",
+          "after": "](https://wirecat.dev/en/docs/memo/commands#memo-projects-meetings-link)"
+        },
+        {
+          "before": "](https://wirecat.dev/en/docs/wcat/tags)",
+          "after": "](https://wirecat.dev/en/docs/memo/tags)"
         }
       ]
     }
   },
   {
-    "tool": "mail",
-    "slug": "oauth-google",
-    "source": "https://github.com/WireCatLabs/mail-cli/blob/v0.37.0/docs/oauth-google.md",
-    "reason": "Docs review 2026-11-26 (MD-3). The page calls Google sign-in the recommended way into Gmail, while the roadmap says it has not been tried on a real Google account and the default for Gmail is still the app password. Neutral wording until mail-cli decides. Retire once mail-cli's page changes.",
+    "tool": "zm",
+    "slug": "roadmap",
+    "reason": "zm links wcat pages (memo is now wcat in cli-memo 1.0), which the site publishes only after cli-docs#790 moves memo's pin. Until then each link opens the matching memo page, so the site has no broken link. Drop this entry when the wcat pages are on the site.",
     "replacements": {
       "en": [
         {
-          "before": "Signing in with Google (OAuth) is the recommended way into Gmail.",
-          "after": "You can sign in to Gmail with Google (OAuth) instead of an app password."
+          "before": "](https://wirecat.dev/en/docs/wcat/memories#meeting-findings)",
+          "after": "](https://wirecat.dev/en/docs/memo/memories#meeting-findings)"
         }
       ],
       "ru": [
         {
-          "before": "Вход через Google (OAuth) это рекомендуемый способ подключить Gmail.",
-          "after": "В Gmail можно войти через Google (OAuth) вместо пароля приложения."
+          "before": "](https://wirecat.dev/en/docs/wcat/memories#meeting-findings)",
+          "after": "](https://wirecat.dev/en/docs/memo/memories#meeting-findings)"
         }
       ],
       "es": [
         {
-          "before": "Iniciar sesión con Google (OAuth) es la forma recomendada de entrar en Gmail.",
-          "after": "Puedes entrar en Gmail con Google (OAuth) en lugar de una contraseña de aplicación."
+          "before": "](https://wirecat.dev/en/docs/wcat/memories#meeting-findings)",
+          "after": "](https://wirecat.dev/en/docs/memo/memories#meeting-findings)"
+        }
+      ]
+    }
+  },
+  {
+    "tool": "ydisk",
+    "slug": "search",
+    "reason": "ydisk links wcat pages (memo is now wcat in cli-memo 1.0), which the site publishes only after cli-docs#790 moves memo's pin. Until then each link opens the matching memo page, so the site has no broken link. Drop this entry when the wcat pages are on the site.",
+    "replacements": {
+      "en": [
+        {
+          "before": "as\n[`wcat`](https://wirecat.dev/en/docs/wcat)",
+          "after": "as\n[`wcat`](https://wirecat.dev/en/docs/memo)"
+        },
+        {
+          "before": "th [`wcat`](https://wirecat.dev/en/docs/wcat)",
+          "after": "th [`wcat`](https://wirecat.dev/en/docs/memo)"
+        }
+      ],
+      "ru": [
+        {
+          "before": "ер [`wcat`](https://wirecat.dev/en/docs/wcat)",
+          "after": "ер [`wcat`](https://wirecat.dev/en/docs/memo)"
+        },
+        {
+          "before": " С [`wcat`](https://wirecat.dev/en/docs/wcat)",
+          "after": " С [`wcat`](https://wirecat.dev/en/docs/memo)"
+        }
+      ],
+      "es": [
+        {
+          "before": "mo [`wcat`](https://wirecat.dev/en/docs/wcat)",
+          "after": "mo [`wcat`](https://wirecat.dev/en/docs/memo)"
+        },
+        {
+          "before": "on\n[`wcat`](https://wirecat.dev/en/docs/wcat)",
+          "after": "on\n[`wcat`](https://wirecat.dev/en/docs/memo)"
+        }
+      ]
+    }
+  },
+  {
+    "tool": "drive",
+    "slug": "recipes",
+    "reason": "drive links wcat pages (memo is now wcat in cli-memo 1.0), which the site publishes only after cli-docs#790 moves memo's pin. Until then each link opens the matching memo page, so the site has no broken link. Drop this entry when the wcat pages are on the site.",
+    "replacements": {
+      "en": [
+        {
+          "before": "](https://wirecat.dev/en/docs/wcat/installation)",
+          "after": "](https://wirecat.dev/en/docs/memo/installation)"
+        },
+        {
+          "before": "](https://wirecat.dev/en/docs/wcat/recipes)",
+          "after": "](https://wirecat.dev/en/docs/memo/recipes)"
+        }
+      ],
+      "ru": [
+        {
+          "before": "](https://wirecat.dev/en/docs/wcat/installation)",
+          "after": "](https://wirecat.dev/en/docs/memo/installation)"
+        },
+        {
+          "before": "](https://wirecat.dev/en/docs/wcat/recipes)",
+          "after": "](https://wirecat.dev/en/docs/memo/recipes)"
+        }
+      ],
+      "es": [
+        {
+          "before": "](https://wirecat.dev/en/docs/wcat/installation)",
+          "after": "](https://wirecat.dev/en/docs/memo/installation)"
+        },
+        {
+          "before": "](https://wirecat.dev/en/docs/wcat/recipes)",
+          "after": "](https://wirecat.dev/en/docs/memo/recipes)"
         }
       ]
     }

@@ -5,9 +5,9 @@ title: "Instalar y conectar"
 Encuentra cualquier llamada que grabó tu centralita y lee lo que se dijo en ella, sin escuchar la grabación.
 Asterisk escribe una línea sobre cada llamada en su registro de llamadas y guarda cada grabación como un archivo de
 sonido. Pero no le da a tu agente de IA ninguna forma de leerlos. Los servicios que convierten grabaciones en texto
-suelen enviarlas a la nube. `pbx` es una herramienta de línea de comandos de WireCat. Lee el registro de llamadas y
-las grabaciones donde Asterisk las guarda, y no cambia nada en la centralita. Convierte las grabaciones en texto en tu
-ordenador. La transcripción en la nube la activas tú, perfil por perfil. Un perfil es el nombre que das a la conexión
+suelen enviarlas a la nube. Con `pbx`, una herramienta de línea de comandos de WireCat, lees el registro de llamadas
+y las grabaciones donde Asterisk las guarda, no cambias nada en la centralita y obtienes las grabaciones como texto en
+tu ordenador. La transcripción en la nube la activas tú, perfil por perfil. Un perfil es el nombre que das a la conexión
 con una centralita.
 
 Cuando está conectado, puedes preguntar a tu agente quién llamó por un pedido la semana pasada y qué se acordó.
@@ -15,7 +15,7 @@ Encontrarás todas las llamadas de un número. Verás las llamadas de una person
 del CRM.
 
 `pbx` guarda cada llamada en el almacén local de WireCat, en tu ordenador. Allí la encuentra la búsqueda de cada
-herramienta de WireCat, junto con el resto de tus datos. También la encuentra Memo: con él, un agente pregunta por una
+herramienta de WireCat, junto con el resto de tus datos. También la encuentra `wcat`: con él, un agente pregunta por una
 persona en llamadas, chats y correo a la vez. Conecta `pbx` una vez por centralita. Necesita permiso
 de lectura sobre el registro de llamadas: sobre el archivo, o sobre la base de datos con un usuario que solo puede
 leer. Si quieres el texto de las llamadas, necesita también permiso de lectura sobre la carpeta de grabaciones.
@@ -24,50 +24,23 @@ WireCat Desktop y `pbx office setup` en una terminal hacen las mismas preguntas.
 
 **En esta página:**
 
-1. [Cómo guarda Asterisk las llamadas](#how-asterisk-keeps-calls)
-2. [Qué necesitas](#what-you-need)
-3. [Instalar](#install)
-4. [Conectar en WireCat Desktop](#connect-in-wirecat-desktop)
-5. [Conectar desde la terminal](#connect-from-the-terminal)
+1. [Qué necesitas](#what-you-need)
+2. [Instalar](#install)
+3. [Conectar en WireCat Desktop](#connect-in-wirecat-desktop)
+4. [Conectar desde la terminal](#connect-from-the-terminal)
+5. [Cómo guarda Asterisk las llamadas](#how-asterisk-keeps-calls)
 6. [Números, direcciones y personas](#numbers-directions-and-people)
 7. [Importa el historial y mantenlo al día](#import-the-history-then-keep-it-current)
 8. [Transcribir](#transcribe)
 9. [Busca las llamadas junto con todo lo demás](#search-the-calls-with-everything-else)
 10. [Quitar una centralita](#remove-a-phone-system)
 
-<a id="how-asterisk-keeps-calls"></a>
-
-## Cómo guarda Asterisk las llamadas
-
-Asterisk es una centralita (PBX): los números de teléfono de la empresa y los teléfonos de sus empleados funcionan a
-través de ella. FreePBX, Issabel y VitalPBX son Asterisk con un panel de administración web. Guardan las llamadas de
-la misma forma.
-
-- **Extensiones.** El teléfono de cada empleado tiene un número interno corto, como `101`. Un grupo de timbrado
-  (`600`) hace sonar varios teléfonos a la vez. Una cola (`700`) mantiene a quien llama en espera hasta que alguien
-  queda libre.
-- **Registros de llamadas (CDR).** Cuando termina una llamada, Asterisk escribe un registro de ella: quién llamó a
-  quién, cuándo, cuánto duró y si alguien contestó. Estos registros se llaman CDR (call detail records). Van al
-  archivo `Master.csv`, a una tabla de base de datos o a los dos. FreePBX los guarda en su base de datos MySQL
-  `asteriskcdrdb`.
-- **Una llamada, varios registros.** Un grupo de timbrado escribe un registro por cada teléfono que hizo sonar. Una
-  transferencia escribe uno por cada tramo. `pbx` los vuelve a unir en una sola llamada y dice cómo terminó:
-  contestada, buzón de voz, ocupado o no contestada. También dice quién contestó, cuánto esperó quien llamó y cuánto
-  habló.
-- **Grabaciones.** Cuando la grabación está activa, Asterisk guarda un archivo de sonido por llamada, normalmente en
-  `/var/spool/asterisk/monitor`. `pbx` encuentra el archivo de cada llamada por su nombre y lo enlaza con la llamada.
-  Nunca copia, mueve ni cambia el archivo.
-
-`pbx` solo lee. No hace falta cambiar el plan de marcación (las reglas que dirigen las llamadas). No hace falta una
-cuenta de Asterisk Manager Interface (AMI) o REST Interface (ARI): son las interfaces con las que los programas
-controlan Asterisk. No se instala nada en la centralita.
-
 <a id="what-you-need"></a>
 
 ## Qué necesitas
 
-- **Asterisk 1.8 o posterior**, o un sistema basado en él: FreePBX, Issabel, VitalPBX. Los campos de los registros son
-  los de la [especificación del CDR](https://docs.asterisk.org/Configuration/Reporting/Call-Detail-Records-CDR/CDR-Specification/).
+- **Asterisk 1.8 o posterior**, o un sistema basado en él: FreePBX, Issabel, VitalPBX. Asterisk escribe un registro de
+  llamada (CDR) cuando termina cada llamada, y sus campos son los de la [especificación del CDR](https://docs.asterisk.org/Configuration/Reporting/Call-Detail-Records-CDR/CDR-Specification/).
 - **Los registros de llamadas**, que se puedan leer desde el ordenador donde funciona `pbx`:
 
   | Tienes | Registros en | Necesitas |
@@ -371,6 +344,33 @@ es este: la de la base de datos, la del usuario SSH y la del usuario SFTP. Una c
 archivo se sigue leyendo desde donde se quedó. Una contraseña incorrecta, una clave cambiada o un archivo que falta
 no se reintentan.
 
+<a id="how-asterisk-keeps-calls"></a>
+
+## Cómo guarda Asterisk las llamadas
+
+Asterisk es una centralita (PBX): los números de teléfono de la empresa y los teléfonos de sus empleados funcionan a
+través de ella. FreePBX, Issabel y VitalPBX son Asterisk con un panel de administración web. Guardan las llamadas de
+la misma forma.
+
+- **Extensiones.** El teléfono de cada empleado tiene un número interno corto, como `101`. Un grupo de timbrado
+  (`600`) hace sonar varios teléfonos a la vez. Una cola (`700`) mantiene a quien llama en espera hasta que alguien
+  queda libre.
+- **Registros de llamadas (CDR).** Cuando termina una llamada, Asterisk escribe un registro de ella: quién llamó a
+  quién, cuándo, cuánto duró y si alguien contestó. Estos registros se llaman CDR (call detail records). Van al
+  archivo `Master.csv`, a una tabla de base de datos o a los dos. FreePBX los guarda en su base de datos MySQL
+  `asteriskcdrdb`.
+- **Una llamada, varios registros.** Un grupo de timbrado escribe un registro por cada teléfono que hizo sonar. Una
+  transferencia escribe uno por cada tramo. `pbx` los vuelve a unir en una sola llamada y dice cómo terminó:
+  contestada, buzón de voz, ocupado o no contestada. También dice quién contestó, cuánto esperó quien llamó y cuánto
+  habló.
+- **Grabaciones.** Cuando la grabación está activa, Asterisk guarda un archivo de sonido por llamada, normalmente en
+  `/var/spool/asterisk/monitor`. `pbx` encuentra el archivo de cada llamada por su nombre y lo enlaza con la llamada.
+  Nunca copia, mueve ni cambia el archivo.
+
+`pbx` solo lee. No hace falta cambiar el plan de marcación (las reglas que dirigen las llamadas). No hace falta una
+cuenta de Asterisk Manager Interface (AMI) o REST Interface (ARI): son las interfaces con las que los programas
+controlan Asterisk. No se instala nada en la centralita.
+
 <a id="numbers-directions-and-people"></a>
 
 ## Números, direcciones y personas
@@ -459,7 +459,7 @@ en la centralita se copia por SFTP a un archivo temporal que solo tú puedes lee
 la grabación, y después se borra.
 
 Una grabación puede durar hasta una hora. Un archivo WAV, GSM o M4A puede tener cualquier tamaño. Un archivo MP3, Ogg
-o FLAC puede tener hasta 64 MB, que es más de una hora con la calidad telefónica habitual. Si una llamada no se puede
+o FLAC puede tener hasta 640 MB, mucho más que una hora con la calidad telefónica habitual. Si una llamada no se puede
 transcribir, `pbx` la muestra con el motivo y sigue con las demás. WAV, GSM y M4A necesitan `ffmpeg`.
 
 Cada línea de una transcripción puede decir quién habló. Tu plan de marcación graba los dos lados de una llamada en
@@ -510,7 +510,7 @@ personas que participan; consulta [seguridad](./security.md#recordings-and-conse
 
 ## Busca las llamadas junto con todo lo demás
 
-Las llamadas están en el almacén de WireCat que lee cada herramienta de WireCat. Un agente con `memo` pregunta por una
+Las llamadas están en el almacén de WireCat que lee cada herramienta de WireCat. Un agente con `wcat` pregunta por una
 persona en llamadas, chats y correo a la vez. `search all` en cualquier CLI de WireCat busca en todo junto. Siguiente
 paso: [úsalo](./usage.md), cómo se construyen los comandos y cómo lee un agente las llamadas.
 

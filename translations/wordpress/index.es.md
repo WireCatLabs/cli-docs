@@ -154,4 +154,5 @@ crear la contraseña.
 | Cambiar un ajuste | [Ajustes](./configuration.md) |
 | Algo no funciona | [Cuando algo falla](./troubleshooting.md) |
 | Qué se guarda y qué se envía | [Seguridad](./security.md) |
+| En qué se diferencia wordpress de otras herramientas de WordPress | [Comparación](https://wirecat.dev/en/docs/wordpress/compare) |
 | Qué viene después | [Hoja de ruta](./roadmap.md) |

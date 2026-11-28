@@ -4,6 +4,45 @@ title: "Historial de cambios"
 
 Cambios notables de `@wirecat/slack-cli`. Una sección por versión, la más nueva primero.
 
+## 0.5.0 — 28.11.2026
+
+### Añadido
+
+- **WireCat Desktop lee de slk lo que necesita para slk.** El manifiesto (`slk --wcat-describe`) ahora indica el
+  puerto del servidor MCP (8755) y la forma de iniciar sesión (el User OAuth Token, escrito en stdin). La lista propia
+  de Desktop queda solo como respaldo. Desde cli-base 1.2.0 (antes 1.0.0).
+
+### Corregido
+
+- **La documentación dice qué puede cambiar un agente por MCP y cómo impedirlo.** La configuración lista las claves de
+  escritura y su valor por defecto `ask`, y muestra `permissions.messages.send deny` y `mcp serve --permission`. Úsalo
+  cubre la bandeja de entrada, los hilos, la búsqueda y las respuestas; la página de problemas añade los errores de
+  Slack (un token de bot, la aprobación del administrador, `chat.not-joined`, `missing` en la bandeja de entrada).
+- **El paquete de slack es más pequeño: ya no lleva su propia copia de cli-core.** Basado en @wirecat/cli-core 3.0.0
+  y @wirecat/cli-base 2.1.0. Necesario para la versión 79 del almacén de WireCat (memo pasó a ser wcat).
+
+## 0.4.0 — 27.11.2026
+
+### Cambios — pueden romper scripts
+
+- **cli-core 2.0.0 (versión 78 del almacén).** Todos los CLI de WireCat pasan a cli-core 2.0 el mismo día, porque
+  comparten un almacén. En cuanto una versión 2.0 abre el almacén, una versión 1.x de cualquier CLI de WireCat lo
+  rechaza, así que actualízalos todos a la vez. En la salida JSON, un agente ahora es `"agent"` (`agent:<id>`) donde
+  antes era `"bot"`, y un bot remitente es `bot:<id>` donde antes era `sender-bot:<id>`. Antes de la actualización se
+  hace una copia del almacén.
+- **`slk account list` ya no existe: usa `slk session list`**, que lista los mismos perfiles y las cuentas con sesión
+  iniciada. cli-core quitó el `account list` común de los mensajeros. La primera pantalla de ayuda remite a
+  `slk session list`.
+- **`session list` y `session status` ya no son herramientas MCP.** El servidor MCP ya nombra cada perfil, y si tiene
+  la sesión iniciada, en el campo `profile` de cada herramienta.
+
+### Corregido
+
+- **`messages sync` ya no pierde una respuesta enviada mientras lee un historial largo.** La siguiente sincronización
+  pide las respuestas de los hilos desde un momento anterior a la lectura de ese historial. Qué hilos vuelve a leer una
+  sincronización es ahora un paso común de cli-core, así que funciona igual en todos los mensajeros de WireCat.
+  [DESIGN.md](https://github.com/WireCatLabs/slack-cli/blob/v0.5.0/docs/dev/DESIGN.md) tiene los detalles.
+
 ## 0.3.0 — 25.11.2026
 
 ### Añadido
@@ -96,7 +135,7 @@ Cambios notables de `@wirecat/slack-cli`. Una sección por versión, la más nue
 - **`setup` y el README enlazan a la creación de la app de Slack con el manifiesto ya rellenado.** Un clic abre
   **Create New App** con los permisos de slk. Pegar `docs/slack-app-manifest.json` a mano sigue funcionando.
 - **Inicia sesión con tu propia app de Slack: `slk <profile> session start`.** Crea una app en tu espacio de trabajo
-  a partir del [manifiesto](https://github.com/WireCatLabs/slack-cli/blob/v0.3.0/docs/slack-app-manifest.json), instálala y pega su User OAuth Token (`xoxp-`) en la
+  a partir del [manifiesto](https://github.com/WireCatLabs/slack-cli/blob/v0.5.0/docs/slack-app-manifest.json), instálala y pega su User OAuth Token (`xoxp-`) en la
   pregunta oculta o por stdin. slack lo comprueba con `auth.test` de Slack y lo guarda en el llavero del sistema, con
   el espacio de trabajo y la persona a la que pertenece. Un token de bot (`xoxb-`) y uno rotativo (`xoxe.`) se
   rechazan antes de enviar nada, porque slack lee como tú y no puede renovar un token que dura 12 horas.
@@ -113,7 +152,7 @@ Cambios notables de `@wirecat/slack-cli`. Una sección por versión, la más nue
   Cualquier otro borrado pide `slack.delete`. Once GET que envían, comparten o publican (`views publish`,
   `files remote-share` …) cuentan como escrituras: un perfil de solo lectura los rechaza, y nunca se envían dos veces.
   Los 15 métodos que solo aceptan un formulario y los cuatro que responden con un token o un enlace secreto quedan
-  fuera, cada uno con su motivo en `slk api show` y en [cobertura de la API](https://github.com/WireCatLabs/slack-cli/blob/v0.3.0/docs/dev/API_COVERAGE.md).
+  fuera, cada uno con su motivo en `slk api show` y en [cobertura de la API](https://github.com/WireCatLabs/slack-cli/blob/v0.5.0/docs/dev/API_COVERAGE.md).
 
 ### Cambios — pueden romper llamadas
 

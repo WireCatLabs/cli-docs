@@ -9,7 +9,7 @@
       "ru": "MAX в терминале: боты через официальный Bot API и ваш личный аккаунт.",
       "es": "MAX Messenger desde la terminal: bots con la Bot API oficial y tu cuenta personal."
     },
-    "docsRef": "v0.111.0"
+    "docsRef": "v0.123.0"
   },
   {
     "name": "tg",
@@ -21,7 +21,7 @@
       "ru": "Клиент Telegram для терминала и ИИ-агентов, с вашим собственным аккаунтом.",
       "es": "Un cliente de Telegram para la terminal y para agentes de IA, con tu propia cuenta."
     },
-    "docsRef": "v0.137.0"
+    "docsRef": "v0.138.0"
   },
   {
     "name": "wa",
@@ -29,7 +29,7 @@
     "repo": "WireCatLabs/whatsapp-cli",
     "package": "@wirecat/whatsapp-cli",
     "lang": "en",
-    "docsRef": "v0.48.0",
+    "docsRef": "v0.49.0",
     "summary": {
       "en": "Your WhatsApp chats, files and group context from the terminal and through your AI agent.",
       "ru": "Ваши чаты WhatsApp, файлы и контекст групп — в терминале и через ИИ-агента.",
@@ -42,7 +42,7 @@
     "repo": "WireCatLabs/slack-cli",
     "package": "@wirecat/slack-cli",
     "lang": "en",
-    "docsRef": "v0.3.0",
+    "docsRef": "v0.5.0",
     "summary": {
       "en": "Your Slack channels, DMs and threads for your AI agent: it reads and searches them as you, with a Slack app of your own.",
       "ru": "Каналы, личные сообщения и ветки Slack для вашего ИИ-агента: он читает и ищет их от вашего имени, через ваше собственное приложение Slack.",
@@ -55,7 +55,7 @@
     "repo": "WireCatLabs/drive-cli",
     "package": "@wirecat/drive-cli",
     "lang": "en",
-    "docsRef": "v0.79.0",
+    "docsRef": "v0.81.0",
     "summary": {
       "en": "Import selected Google folders, search documents locally and keep tags, notes and source-backed memories.",
       "ru": "Импортируйте выбранные папки Google, ищите документы локально и сохраняйте теги, заметки и записи памяти с источниками.",
@@ -68,7 +68,7 @@
     "repo": "WireCatLabs/ydisk-cli",
     "package": "@wirecat/yandex-disk-cli",
     "lang": "en",
-    "docsRef": "v0.9.0",
+    "docsRef": "v0.11.0",
     "summary": {
       "en": "Search the text of your Yandex Disk folders on your computer, and let your AI agent read, edit, file and share documents there.",
       "ru": "Ищите по тексту папок Яндекс Диска на своём компьютере и поручайте ИИ-агенту читать, править, раскладывать и отправлять документы.",
@@ -81,7 +81,7 @@
     "repo": "WireCatLabs/notion-cli",
     "package": "@wirecat/notion-cli",
     "lang": "en",
-    "docsRef": "v0.10.0",
+    "docsRef": "v0.11.0",
     "summary": {
       "en": "Keep your Notion pages and databases on your computer, search them offline and give your AI agent the context.",
       "ru": "Храните страницы и базы данных Notion на своём компьютере, ищите по ним без интернета и давайте ИИ-агенту контекст.",
@@ -94,7 +94,7 @@
     "repo": "WireCatLabs/gcal-cli",
     "package": "@wirecat/gcal-cli",
     "lang": "en",
-    "docsRef": "v0.36.0",
+    "docsRef": "v0.38.0",
     "summary": {
       "en": "Keep your Google Calendar on your computer, search meetings offline and know who the attendees are in your other chats.",
       "ru": "Храните Google Календарь на своём компьютере, ищите встречи без интернета и узнавайте участников из других ваших чатов.",
@@ -107,7 +107,7 @@
     "repo": "WireCatLabs/mail-cli",
     "package": "@wirecat/mail-cli",
     "lang": "en",
-    "docsRef": "v0.37.0",
+    "docsRef": "v0.39.0",
     "summary": {
       "en": "Sync your mailbox over IMAP into the shared WireCat store, search it offline, and organise it on the server (flags, moves, Trash with undo, folders), keep drafts, and send mail over SMTP.",
       "ru": "Синхронизируйте почтовый ящик по IMAP в общее хранилище WireCat, ищите по нему без интернета и наводите порядок на сервере: флаги, перемещение, корзина с отменой, папки, храните черновики и отправляйте письма по SMTP.",
@@ -120,7 +120,7 @@
     "repo": "WireCatLabs/zoom-cli",
     "package": "@wirecat/zoom-cli",
     "lang": "en",
-    "docsRef": "v0.82.0",
+    "docsRef": "v0.84.0",
     "summary": {
       "en": "Keep Zoom transcripts and recordings, search meeting evidence and give your agent context for the next call.",
       "ru": "Сохраняйте расшифровки и записи Zoom, ищите обсуждения и давайте агенту контекст для следующего созвона.",
@@ -147,7 +147,7 @@
     "repo": "WireCatLabs/bitrix24-cli",
     "package": "@wirecat/bitrix24-cli",
     "lang": "en",
-    "docsRef": "v0.28.0",
+    "docsRef": "v0.29.0",
     "tier": "extra",
     "category": "crm",
     "summary": {
@@ -162,7 +162,7 @@
     "repo": "WireCatLabs/amo-cli",
     "package": "@wirecat/amo-cli",
     "lang": "en",
-    "docsRef": "v0.5.0",
+    "docsRef": "v0.7.0",
     "tier": "extra",
     "category": "crm",
     "summary": {
@@ -177,7 +177,7 @@
     "repo": "WireCatLabs/attio-cli",
     "package": "@wirecat/attio-cli",
     "lang": "en",
-    "docsRef": "v0.8.0",
+    "docsRef": "v0.10.0",
     "tier": "extra",
     "category": "crm",
     "summary": {
@@ -192,7 +192,7 @@
     "repo": "WireCatLabs/hubspot-cli",
     "package": "@wirecat/hubspot-cli",
     "lang": "en",
-    "docsRef": "v0.8.0",
+    "docsRef": "v0.10.0",
     "tier": "extra",
     "category": "crm",
     "summary": {
@@ -207,7 +207,7 @@
     "repo": "WireCatLabs/asterisk-cli",
     "package": "@wirecat/asterisk-cli",
     "lang": "en",
-    "docsRef": "v0.11.0",
+    "docsRef": "v0.13.0",
     "tier": "extra",
     "category": "calls",
     "summary": {
@@ -222,7 +222,7 @@
     "repo": "WireCatLabs/wordpress-cli",
     "package": "@wirecat/wordpress-cli",
     "lang": "en",
-    "docsRef": "v0.4.0",
+    "docsRef": "v0.6.0",
     "category": "content",
     "summary": {
       "en": "Read and write your self-hosted WordPress site from the terminal or your AI agent: posts, pages, tags and drafts, with a local copy to search offline.",
@@ -236,7 +236,7 @@
     "repo": "WireCatLabs/linear-cli",
     "package": "@wirecat/linear-cli",
     "lang": "en",
-    "docsRef": "v0.5.0",
+    "docsRef": "v0.7.0",
     "category": "tracker",
     "summary": {
       "en": "Your Linear issues, projects and comments on your computer, so your AI agent reads them offline, turns an issue into your task and calls any operation of the Linear API.",

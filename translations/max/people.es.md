@@ -125,7 +125,7 @@ max personal contacts context 20000002 --chat "Книжный клуб" --sync-f
 - `more: true` indica que hay mensajes más antiguos que los incluidos por el límite; `complete: false` indica que el archivo local no contiene el chat desde el principio.
 - Un mensaje de voz incluye `transcript` cuando se ha transcrito.
 
-## Bot, cuenta falsa o spam: `contacts check`
+## Comprobar señales de la cuenta y sus límites: `contacts check`
 
 ```sh
 max personal contacts check 20000002

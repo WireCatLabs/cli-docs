@@ -2,8 +2,8 @@
 title: "Próximas mejoras"
 ---
 
-Esta página reúne lo que está previsto para `mail` y todavía no tiene. Léela antes de montar una solución alternativa
-para algo que falta: puede que ya esté en camino. El orden es aproximado y puede cambiar. Para proponer algo, abre una
+Mira aquí antes de montar una solución alternativa para algo que falta: puede que ya funcione o que esté en camino.
+Ves lo que `mail` hace hoy, lo que viene después y lo que no está previsto. Para proponer algo, abre una
 [issue en GitHub](https://github.com/WireCatLabs/mail-cli/issues).
 
 ## Qué funciona hoy
@@ -42,8 +42,7 @@ comandos están en la [referencia de comandos](./commands.md).
 
 ## Siguiente
 
-- **Una prueba en vivo de Gmail con OAuth.** El inicio de sesión está construido y aún no se ha probado con una cuenta
-  real de Google.
+Todavía no hay nada más previsto.
 
 ## No previsto
 

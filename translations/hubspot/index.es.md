@@ -2,9 +2,9 @@
 title: "HubSpot"
 ---
 
-Sabe en qué punto está cada negociación y qué cambió en tu CRM durante la noche, sin abrir HubSpot. `hubspot` da al
-agente de IA que ya usas, como Claude Code o Codex, una copia de tus negociaciones, contactos y empresas de HubSpot en
-tu ordenador, así que responde desde esa copia, también sin conexión. También crea, mueve y cierra negociaciones por
+Ves en qué punto está cada negociación y qué cambió en tu CRM durante la noche, sin abrir HubSpot. El agente de IA que
+ya usas, como Claude Code o Codex, responde desde una copia de tus negociaciones, contactos y empresas de HubSpot en tu
+ordenador, también sin conexión. También crea, mueve y cierra negociaciones por
 ti, hasta donde lo permitas.
 
 Pregunta qué negociaciones esperan en "Contract sent" y por cuánto, qué se movió desde ayer o cuántas negociaciones del
@@ -144,7 +144,7 @@ Necesitas Node.js 22.16 o una versión 22.x posterior, o Node.js 24 o posterior.
 - Los contactos, las empresas y los propietarios se leen de HubSpot cada vez, así que necesitan internet. La copia
   guarda los contactos y las empresas de tus negociaciones.
 - Los leads necesitan Sales Hub Professional o Enterprise.
-- Los tickets, las notas y las tareas se escriben con `api`, y los tickets no se copian.
+- Los tickets no tienen comando propio: se escriben con `api`, como `api tickets-create`. Los tickets no se copian.
 - HubSpot no marca una escritura repetida como repetición. Una escritura que perdió su respuesta puede haberse hecho,
   así que revisa el registro antes de enviarla otra vez.
 

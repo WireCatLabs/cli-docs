@@ -13,15 +13,17 @@ de Google Meet: nada más. La tabla está en [iniciar sesión en Google](./usage
 Los nombres de los participantes de Google Meet y las transcripciones los escriben otras personas. `gcal` los marca como
 no fiables para un agente, y guarda los archivos de Drive que hizo Google solo por su id: nunca los descarga.
 
-Un agente conectado con `gcal <profile> mcp serve` puede cambiar quién ve tu calendario sin preguntarte. Tras
-`--grant sharing` puede compartir un calendario con cualquier dirección, hacerlo público o quitarle el acceso a alguien.
-También puede llamar al método que cede un calendario a otra cuenta; ese solo funciona para un administrador de Google
-Workspace, y solo si la sesión tiene un permiso que `gcal` no pide. Por MCP no hay nadie que responda a una pregunta,
-así que `ask` deja que todo esto se ejecute. Un agente no puede hacer que Google envíe un correo a la persona con quien
-comparte: eso necesita `sharing.notify`, que está en `deny`. Aun así puede compartir sin avisar, con
-`--send-notifications false`. Para reservarte la compartición, ejecuta
-`gcal personal config set permissions.api.calendar.acl deny`, o inicia sesión sin `--grant sharing`. Vaciar un
-calendario nunca se ofrece a un agente.
+Tras `--grant sharing`, un agente por MCP comparte tu calendario sin preguntarte, salvo que
+`permissions.api.calendar.acl` esté en `deny`. Compartir está en `ask` por defecto, y por MCP no hay nadie que
+responda a la pregunta, así que `ask` deja que se ejecute. Un agente conectado con `gcal personal mcp serve` puede
+entonces compartir un calendario con cualquier dirección, hacerlo público o quitarle el acceso a alguien. Un agente no
+puede hacer que Google envíe un correo a la persona con quien comparte: eso necesita `sharing.notify`, que está en
+`deny`. Aun así puede compartir sin avisar, con `--send-notifications false`. Para decidir tú cada compartición,
+ejecuta `gcal personal config set permissions.api.calendar.acl deny`, o inicia sesión sin `--grant sharing`.
+
+Ceder un calendario a otra cuenta y borrar un calendario entero están en `deny` hasta que los permitas. Ceder uno,
+además, solo funciona para un administrador de Google Workspace, y solo si la sesión tiene un permiso que `gcal` no
+pide. Vaciar un calendario nunca se ofrece a un agente.
 
 `events remind -- <program>` ejecuta un programa tuyo en este equipo, una vez por cada reunión que empieza pronto.
 Está en `deny` hasta que ejecutes `gcal personal config set permissions.events.remind.hook allow`; `--yes` no lo

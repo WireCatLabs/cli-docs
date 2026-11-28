@@ -2,14 +2,12 @@
 title: "Úsalo"
 ---
 
-Has [conectado tu Asterisk](./installation.md), y las llamadas están en el almacén local de WireCat. Esta página muestra
-qué trabajo diario con las llamadas puede pasar un equipo a un agente de IA.
+Pasa a tu agente el trabajo diario con las llamadas: prepararte para devolver una llamada, encontrar las llamadas que
+nadie devolvió o tener el informe de la semana. Cada tarea tiene una petición que puedes copiar, y el agente cita la
+llamada en la que se basa cada respuesta.
 
-El agente puede prepararte para devolver una llamada, encontrar las llamadas que nadie contestó y hacer el informe de
-la semana. Cada tarea tiene una petición que puedes copiar y enviar a tu agente.
-
-El agente saca las respuestas del almacén local y muestra la llamada en la que se basa cada una.
-[Con un horario](#run-it-on-a-schedule) muestra cómo hacer que este trabajo ocurra cada día sin ti.
+Las llamadas están en el almacén de WireCat en cuanto hayas [conectado tu Asterisk](./installation.md). Para ejecutar
+una tarea cada día, mira [con un horario](#run-it-on-a-schedule).
 
 **En esta página:**
 
@@ -40,7 +38,7 @@ varios registros para una llamada. Tú la ves como una sola llamada, con:
 
 - **Las personas:** quien llama, el empleado que hizo la llamada y cada uno que contestó. Los empleados se nombran a
   partir del identificador de llamada (el nombre que la centralita muestra al llamar) de las llamadas que hacen.
-  `memo context` y WireCat Desktop muestran en cada llamada su dirección, el empleado y el número de quien llama.
+  `wcat context` y WireCat Desktop muestran en cada llamada su dirección, el empleado y el número de quien llama.
 - **La misma persona en todas partes:** si el móvil de quien llama está en tu CRM o en tus chats, es la misma persona
   allí. Así sus llamadas están junto a sus negocios, mensajes y correo. Un fijo solo se propone como coincidencia,
   porque mucha gente comparte un mismo número de oficina.
@@ -60,7 +58,7 @@ herramienta conectada.
 que escribió en chats o por correo:
 
 ```text prompt
-Usa pbx CLI y memo. ¿Por qué nos llamó +7 916 123-45-67 este mes, qué le prometimos y nos escribió por algún otro
+Usa pbx CLI y wcat. ¿Por qué nos llamó +7 916 123-45-67 este mes, qué le prometimos y nos escribió por algún otro
 sitio? Cita las llamadas y los mensajes en los que te basas.
 ```
 
@@ -158,7 +156,7 @@ pbx office search meetings "delivery" --tag refund
 ```
 
 Una segunda ejecución etiqueta solo las llamadas nuevas desde la primera, y la respuesta lista lo que cambió. Una
-etiqueta se queda aunque la llamada se vuelva a transcribir. Memo y las demás herramientas de WireCat ven las mismas
+etiqueta se queda aunque la llamada se vuelva a transcribir. `wcat` y las demás herramientas de WireCat ven las mismas
 etiquetas. `tags remove refund --meeting 42` quita una etiqueta.
 
 ```text prompt
@@ -230,12 +228,6 @@ añade esa carpeta a los ajustes de Hermes Agent. Un `skill install` sin más de
 claude mcp add pbx -- pbx office mcp serve
 ```
 
-El servidor ofrece todos los comandos salvo `session start` y `session end`. Los permisos del perfil deciden qué se
-ejecuta; consulta los [ajustes](./configuration.md#permissions). El texto de una llamada (una transcripción, el nombre
-de quien llama, un número) llega al agente marcado como datos no fiables. Así las palabras dichas en una llamada no
-pueden dar instrucciones al agente.
-
-Para ChatGPT y Claude en el navegador,
-`pbx office mcp serve --http --public-url https://laptop.example.ts.net` escucha en `127.0.0.1` (puerto 8765, o
-`--port`) detrás de tu propio túnel. Una aplicación del navegador inicia sesión con un código de un solo uso que
-imprime el comando. `pbx office mcp revoke` cierra todas las sesiones.
+Los [permisos](./permissions.md) del perfil deciden qué se ejecuta. Las palabras dichas en una llamada llegan al agente
+como datos no fiables, así que no pueden darle instrucciones. Los otros clientes, las herramientas que ofrece el
+servidor y ChatGPT o Claude en el navegador están en [MCP](./mcp.md).

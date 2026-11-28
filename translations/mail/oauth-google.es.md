@@ -2,7 +2,7 @@
 title: "Gmail con inicio de sesión de Google"
 ---
 
-Iniciar sesión con Google (OAuth) es la forma recomendada de entrar en Gmail. Un perfil nuevo inicia sesión con la
+Puedes entrar en Gmail con Google (OAuth) en lugar de una contraseña de aplicación. Un perfil nuevo inicia sesión con la
 aplicación de Google de WireCat, sin crear nada antes:
 
 ```sh
@@ -29,12 +29,22 @@ Un inicio de sesión de Gmail con OAuth usa la aplicación de Google de WireCat,
 primera coincidencia: `--client-file <Desktop client JSON>`, luego `MAIL_GOOGLE_CLIENT_ID` (con
 `MAIL_GOOGLE_CLIENT_SECRET`), luego el ajuste `google_client_id` del perfil (su secreto sigue viniendo de
 `MAIL_GOOGLE_CLIENT_SECRET`) y, por último, la aplicación de WireCat. `mail doctor` muestra cuál usa un perfil en
-`oauth_client`. Para crear tu propia aplicación (unos 20 minutos, sin coste), sigue los pasos de abajo.
+`oauth_client`. Para crear tu propia aplicación (unos 20 minutos, sin coste), sigue estos pasos.
+
+**En esta página:**
+
+1. [Un proyecto de Google Cloud solo para el correo](#1-a-google-cloud-project-just-for-mail)
+2. [Pantalla de consentimiento](#2-consent-screen)
+3. [Permiso](#3-permission)
+4. [Publica la aplicación (Production), sin verificación](#4-publish-the-app-production-without-verification)
+5. [Cliente de escritorio](#5-desktop-client)
+6. [Inicia sesión](#6-sign-in)
+7. [Cerrar sesión](#signing-out)
 
 ## 1. Un proyecto de Google Cloud solo para el correo
 
 Abre [Google Cloud Console](https://console.cloud.google.com/) y elige **New Project** (Proyecto nuevo) en el selector
-de proyectos. Ponle un nombre, por ejemplo `mail for me`, y mantenlo seleccionado en todos los pasos siguientes.
+de proyectos. Ponle un nombre, por ejemplo «mail for me», y mantenlo seleccionado en todos los pasos siguientes.
 
 Usa un proyecto nuevo aunque ya tengas uno para `drive` o `gcal`. Cuando se revoca un inicio de sesión, Google quita
 todos los permisos concedidos a ese proyecto, para cada aplicación que contenga
@@ -44,7 +54,7 @@ compartido cerraría también la sesión de `drive` y de `gcal`.
 ## 2. Pantalla de consentimiento
 
 Abre **☰ → Google Auth platform → Branding** ([enlace directo](https://console.cloud.google.com/auth/branding)) y elige
-**Get Started**. Indica un nombre de aplicación (`mail for me`), tu dirección como correo de asistencia y de contacto, y
+**Get Started**. Indica un nombre de aplicación («mail for me»), tu dirección como correo de asistencia y de contacto, y
 el público **External** (o **Internal** para una cuenta de Workspace que solo usas tú). Créala.
 
 ## 3. Permiso
@@ -58,7 +68,8 @@ Abre **Google Auth platform → Data Access** ([enlace directo](https://console.
 La página de Google no dice si hay que activar la API de Gmail solo para IMAP. Si el inicio de sesión funciona y luego
 `session status --check` falla, activa la
 [API de Gmail](https://console.cloud.google.com/apis/library/gmail.googleapis.com) en este proyecto e inténtalo de
-nuevo.
+nuevo. `sync` también lee tus direcciones «send as» a través de la API de Gmail. Con la API desactivada, `sync`
+informa de `send_as.unread`, y solo `aliases` y los remitentes de tu correo enviado cuentan como tuyos.
 
 ## 4. Publica la aplicación (Production), sin verificación
 

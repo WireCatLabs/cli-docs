@@ -63,10 +63,11 @@ Unqualified words and phrases match word forms. `--exact` selects exact forms fo
 | `text` | message words (the default field) | `text:счёт` |
 | `exact` | Exact word or phrase form | `exact:квартира`, `exact:"счёт оплачен"` |
 | `body` | the whole original text, case-sensitive | `body:/.*счёт.*/` |
-| `from` | sender by name, @username or id; `me` means you | `from:"Алиса Тестова"` |
+| `from` | sender by name, @username or id; `me` means you; `*` and `?` stand for part of a name | `from:"Алиса Тестова"`, `from:Али*` |
 | `chat` | chat by title, @username or id | `chat:"Книжный клуб"` |
 | `date` | when sent | `date:today`, `date:7d`, `date:[2026-01-01 TO 2026-02-01}` |
 | `kind` | chat kind: `private`, `group`, `channel`, `saved`, `bot`, `service`, `unknown` | `kind:private` |
+| `muted` | `true` is a chat you muted, while the mute lasts; `false` is any other. max learns this when it logs in to MAX, for example on `chats list` | `muted:true` |
 | `has` | `attachment`, `link`, `file`, `photo`, `image`, `video`, `audio`, `voice`, `sticker`, `contact`, `location`, `poll` | `has:file` |
 | `topic` | one discussion thread; needs one chat | `chat:"Книжный клуб" AND topic:42` |
 | `in` | which accounts: provider or `bots` | `in:bots` |
@@ -143,6 +144,10 @@ moment the query runs. An exact time is quoted, with seconds and an offset:
 ## Words, wildcards and regular expressions
 
 Before indexing and searching, text is converted to lower case and loses accents; `ё` becomes `е`, and `й` becomes `и`. Some different words therefore match: `мой` also finds «мои». Regex and wildcards on `text:` are normalized the same way.
+
+`*часть*` finds a part inside a word: `*договор*` finds both «Договор» and «субдоговором». It needs three letters in a row. The part is compared as written, except for case and `ё`/`е`: `*кафе*` does not find «café». Write the letter as it appears in the text, or search for the whole word.
+
+In `from:` and `chat:`, an unquoted value with `*` or `?` is a pattern over names: `from:Али*` finds «Алиса» and «Алиса Тестова». A pattern that matches nobody is an error that lists the closest names; a pattern that matches more than 50 names is refused with the reason `query.too-large`.
 
 `text:/счёт/` matches the whole word «счёт», but not «счётом». `body:/счёт/` matches only a message whose entire text is «счёт», case-sensitive; to find it anywhere, use `body:/.*счёт.*/`, and for the start of a sentence, `body:/.*[Сс]чёт.*/`. This is Lucene regular-expression syntax, without lookaround, backreferences, anchors or JavaScript flags.
 

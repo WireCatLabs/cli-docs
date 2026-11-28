@@ -9,24 +9,24 @@ Si hay un conflicto, lo muestra antes de elegir entre los cambios.
 
 ## Cuándo basta un archivo Markdown en Drive
 
-Documentos de Google ya abre archivos `.md` directamente: las personas los leen y editan en Documentos, y el
+Documentos de Google abre archivos `.md` directamente: las personas los leen y editan en Documentos, y el
 archivo sigue siendo Markdown. Pon el archivo en Drive con `drive personal files upload` o con la aplicación de
 escritorio de Google, y `drive personal sync` lo lee como cualquier otro documento. No hace falta un espejo
 cuando editan las personas y el archivo puede cambiar como lo escribe Documentos.
 
 Usa un espejo cuando:
 
-- un programa, o tú desde un editor local, sigue cambiando un documento mientras otras personas lo editan
+- Un programa, o tú desde un editor local, sigue cambiando un documento mientras otras personas lo editan
   también en Google. Google solo permite a los programas cambiar un archivo Markdown sustituyéndolo entero,
-  mientras que el Documento de Google de un espejo acepta ediciones pequeñas junto a las suyas;
-- los comentarios deben quedar fuera del archivo. Documentos escribe cada comentario dentro del propio
+  mientras que el Documento de Google de un espejo acepta ediciones pequeñas junto a las suyas.
+- Los comentarios deben quedar fuera del archivo. Documentos escribe cada comentario dentro del propio
   archivo `.md`, con el nombre y el texto de quien comenta, así que viaja adonde vaya el archivo, también a
-  un repositorio git;
-- un archivo CSV debe convertirse en una Hoja de cálculo.
+  un repositorio git.
+- Un archivo CSV debe convertirse en una Hoja de cálculo.
 
 Las pruebas en que se basa esto están en cli-testing:
 [qué pueden hacer los programas con el archivo](https://github.com/WireCatLabs/cli-testing/tree/main/performance/documents/native-markdown)
-y [qué escribe en él una edición en Documentos](https://github.com/WireCatLabs/cli-testing/blob/main/performance/documents/drive-push/README.md#google-docs-own-markdown-editing-2026-10-23).
+y [qué escribe en él una edición en Documentos](https://github.com/WireCatLabs/cli-testing/blob/main/performance/documents/drive-push/README.md).
 
 ## Conectar una carpeta
 
@@ -51,7 +51,7 @@ Pasa un ID a `status` o `sync` para elegir un espejo; omítelo para todos los de
 
 ## Sincronizar en ambos sentidos
 
-Tras editar, ejecuta de nuevo `mirrors sync`. Para Markdown, Drive compara bloques con la última
+Tras editar, ejecuta de nuevo `mirrors sync`. Para Markdown, `drive` compara bloques con la última
 sincronización: puede combinar cambios en partes distintas, y el texto intacto conserva sus comentarios
 de Google. Las ediciones de celdas de Google pueden volver a CSV o TSV. Los cambios locales de XLSX
 se envían a Hojas de cálculo, pero las ediciones de Google no se escriben de vuelta en XLSX.

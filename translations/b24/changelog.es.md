@@ -4,6 +4,22 @@ title: "Historial de cambios"
 
 Cambios destacados de `@wirecat/bitrix24-cli`. Una sección por versión, de la más reciente a la más antigua.
 
+## 0.29.0 — 28.11.2026
+
+### Cambios — pueden romper scripts
+
+- **b24 se basa en cli-core 2.0.0.** La primera ejecución pasa el almacén a la versión 78, y desde entonces solo lo
+  abren las herramientas con cli-core 2.0: actualiza todos los CLI de WireCat y WireCat Desktop de este ordenador el
+  mismo día, con `serve`, `mcp` y las sincronizaciones detenidos. La migración guarda primero una copia para revertir.
+  En la salida JSON, el `type` de un autor agente (`author`, `created_by`, `confirmed_by`, `decided_by`) es `"agent"`
+  donde antes era `"bot"`.
+- La primera pantalla de ayuda nombra `b24 session list`.
+- **Las filas de `session list` tienen `state`**: `saved`, `missing` o `unknown`, como en los demás CLI de WireCat. Un
+  perfil cuyo inicio de sesión no se puede leer sigue con `signed_in: null` y conserva su `error`.
+- **`session start --credential-storage` con otro valor** dice qué valor recibió:
+  `--credential-storage takes keyring or file; got <value>`.
+- El plazo de cada petición a Bitrix24 y de la petición del token es el `timeLimit` de cli-core, no una copia suya.
+
 ## 0.28.0 — 25.11.2026
 
 ### Añadido
@@ -476,13 +492,13 @@ Cambios destacados de `@wirecat/bitrix24-cli`. Una sección por versión, de la 
 
 ### Corregido
 
-- **El inicio rápido copia negociaciones.** El [README](https://github.com/WireCatLabs/bitrix24-cli/blob/v0.28.0/README.md)
+- **El inicio rápido copia negociaciones.** El [README](https://github.com/WireCatLabs/bitrix24-cli/blob/v0.29.0/README.md)
   ahora elige de quién copiar negociaciones y prospectos antes del primer `sync`, que hasta entonces no copia nada.
   Ya no dice que un administrador copia todo el CRM, dice que por MCP un borrado con `ask` se ejecuta, y nombra
   `wcat-b24` para cuando se encuentra primero el comando `b24` de otro paquete.
   [Solución de problemas](./troubleshooting.md) incluye el error "no CRM user is chosen".
 - **Por MCP, `ask` no detiene una escritura.** El
-  [README](https://github.com/WireCatLabs/bitrix24-cli/blob/v0.28.0/README.md), [seguridad](./security.md) y la
+  [README](https://github.com/WireCatLabs/bitrix24-cli/blob/v0.29.0/README.md), [seguridad](./security.md) y la
   primera pantalla recomendaban poner `deals.move` en `ask` frente a los robots del portal, pero eso solo detiene un
   movimiento en una terminal. Por MCP nadie responde, así que la escritura sigue adelante. Ahora dicen que se ponga
   `readonly` o `deny`, o que se active la aprobación en el cliente del agente.

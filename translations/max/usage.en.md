@@ -16,7 +16,9 @@ Terms used below:
 
 Each command performs one task, prints its result and exits. Only [`max personal serve`](./archive.md#новые-сообщения-сразу-max-serve-и-max-watch) keeps a MAX connection open. The first command needing MAX starts it in the background; it stops after 15 minutes without use.
 
-```sh
+The following is a syntax template, not a command to copy. Replace placeholders with the values shown in the examples below.
+
+```text
 max [профиль] [опции] <ресурс> <действие> [аргументы]
 ```
 
@@ -65,7 +67,7 @@ The above result is fictitious. Ask to see the original messages before relying 
 ## Getting started
 
 ```sh
-max personal setup --agent codex  # QR-вход и навык агента
+max personal setup  # QR-вход и навык агента
 ```
 
 ```sh
@@ -106,7 +108,7 @@ max personal account show --hide-phone   # без номера
 ```
 
 ```sh
-max account list                # все профили на этом компьютере и аккаунт каждого; в MAX не обращается
+max session list                # все профили на этом компьютере и аккаунт каждого; в MAX не обращается
 ```
 
 ```sh
@@ -205,7 +207,7 @@ In the feed, what you are looking for is marked `◀`, in JSON - `"anchor": true
 
 ### Message link
 
-`max personal messages link <chat> <message>` or `max personal messages link <msg:locator>` returns `{ locator, url, access, reason }`. Personal MAX first checks the message in the local archive and returns a locator; The native link format has not yet been confirmed. There is no connection with `--offline`. The other account's Locator is rejected. `messages links` is another command: it explains the connections of conversations ([search by topic](./topic-search.md)).
+`max personal messages link <chat> <message>` or `max personal messages link <msg:locator>` returns `{ locator, url, access, reason }`. Personal MAX checks the message in the local archive and returns a locator without a native URL. This command reads only the archive and never connects to MAX, even without `--offline`. The other account's Locator is rejected. `messages links` is another command: it explains the connections of conversations ([search by topic](./topic-search.md)).
 
 ### What's waiting for an answer?
 
@@ -536,7 +538,7 @@ max personal stats charts synthetic-group --chart-kind messages --by day --timez
 
 The JSON is `{item}` with the chart description; when the image is saved, it also has `file` with path and size. The image is written only to a new file, without overwriting. A missing date remains a gap and incomplete data is noted in the description and image. `membership` requires online chat events and is not available with `--offline`. Via MCP `max_read` (`command: "stats charts"`) returns JSON from local storage, without connecting and writing files; `format: "png"` adds a PNG and JSON image with `chart` and size `image`. Entries and exits are not available in it. Reading is subject to permission `messages`. `--jsonl` and stdout image are not available.
 
-![Graph on fictitious data](https://raw.githubusercontent.com/WireCatLabs/max-cli/v0.111.0/docs/images/stats-charts.png)
+![Graph on fictitious data](https://raw.githubusercontent.com/WireCatLabs/max-cli/v0.123.0/docs/images/stats-charts.png)
 
 Message and author rankings: [metrics, scores and evidence](./rankings.md).
 
@@ -599,8 +601,8 @@ The message waits **on MAX's server** and sends even if your computer is off. MA
 - Response: `{item: {operation_id, message, scheduled_for}}`, containing the queued message and time;
   the `messages.scheduled` step in `next` shows the queue. **Its ID changes when sent.**
 - `--silent` is unsupported: MAX always sends scheduled messages with notifications.
-- Send safeguards (read-only, recipients, hourly limit) are checked when queuing.
-- Missing responses are not retried. `outcome_unknown` advises checking the queue; `--operation-id` cannot be combined with `--at-time`. Scheduled-send deduplication has not been verified.
+- Read-only mode and allowed recipients are checked when queuing. The hourly limit is checked then too, but the message counts in the hour scheduled for sending.
+- Missing responses are not retried. `outcome_unknown` advises checking the queue; `--operation-id` cannot be combined with `--at-time`.
 - **Cancel or edit in the MAX app.** `max` does not issue cancellation.
 
 ### Photos, video, files and voice messages
@@ -633,7 +635,7 @@ max personal stickers list                                    # наборы с�
 max personal messages send 0 --sticker 51                     # стикер, один, без текста
 ```
 
-With `--file`, `.jpg .jpeg .png .webp .gif` are sent as photos, `.mp4 .mov .webm .mkv` as videos, and everything else as files. With `--as-file`, the `--file` attachment is sent as a file, including videos. `--photo` accepts only `.jpg .png .webp`. A message can contain one `--file` attachment and one `--photo` attachment; **videos and files must be sent alone**, and the command rejects invalid combinations before uploading. Text is optional. If upload fails, nothing is sent. `max` does not currently send multiple files in one message. `--no-preview` is unavailable in MAX: its own client cannot do this, and the command rejects it.
+With `--file`, `.jpg .jpeg .png .webp .gif` are sent as photos, `.mp4 .mov .webm .mkv` as videos, and everything else as files. With `--as-file`, videos from `--file` are sent as downloadable files; images are still sent as photos. `--photo` accepts only `.jpg .png .webp`. A message can contain one `--file` attachment and one `--photo` attachment; **videos and files must be sent alone**, and the command rejects invalid combinations before uploading. Text is optional. If upload fails, nothing is sent. `max` does not currently send multiple files in one message. `--no-preview` is unavailable in MAX: its own client cannot do this, and the command rejects it.
 
 `--voice` sends a voice message with duration and waveform, like a phone recording. It must be sent alone, without text, file or photo. Use Ogg Opus, the format MAX records; convert other audio first:
 
@@ -838,6 +840,8 @@ max personal chats clear "Поход" --allow-dangerous   # удалить вс�
 max personal chats delete "Поход" --allow-dangerous  # удалить чат у себя; у остальных он останется
 ```
 
+`chats clear` and `chats delete` are not offered to an MCP application: you run them yourself in the terminal.
+
 ```sh
 max personal calls list                              # звонки, новые сверху
 ```
@@ -983,7 +987,7 @@ max personal chats requests list "Канал"                  # кто прос
 ```
 
 ```sh
-max personal chats requests confirm "Канал" 20000002        # впустить; decline — отказать
+max personal chats requests confirm "Канал" 20000002        # впустить; reject — отказать
 ```
 
 ```sh
@@ -996,7 +1000,7 @@ max personal chats events "Поход" 'time>=2026-09-01'         # с 1 сен�
 
 **Other people see** joining, leaving, adding members and renaming. `inspect`, `link show`, `events`, `members list` and `requests list` only read.
 
-**Requests to join** are available from a channel where approval is enabled; the closed group does not have them. Then `chats join` only sends the request and `requested: true` responds, and the channel will appear in the list when the admin accepts it. `requests list` shows who is asking, but not when: MAX does not report this (`requested_at: null`). You cannot reply to everyone at once (`--all`) and select applications using the link (`--link`) in MAX - the command will refuse. Actions go through the same checks as sending: a read-only profile will be rejected, a list of recipients will only be allowed into their chats, and an action without names or links will be included in the sending log. `create`, `members add` and `requests accept` count towards the limit of sendings per hour, one per person - they receive a message. Rejecting an application does not consume this limit. If the recipient list is enabled, you can only call people if you have a private chat with everyone on the list. Nothing is repeated on failure: repeat `create` - second group.
+**Requests to join** are available from a channel where approval is enabled; the closed group does not have them. Then `chats join` only sends the request and `requested: true` responds, and the channel will appear in the list when the admin accepts it. `requests list` shows who is asking, but not when: MAX does not report this (`requested_at: null`). You can answer every request at once with `--all`; selecting requests by invite link (`--link`) is not available, because MAX does not report which link a request came through. Actions go through the same checks as sending: a read-only profile will be rejected, a list of recipients will only be allowed into their chats, and an action without names or links will be included in the sending log. `create`, `members add` and `requests confirm` count towards the limit of sendings per hour, one per person - they receive a message. Rejecting an application does not consume this limit. If the recipient list is enabled, you can only call people if you have a private chat with everyone on the list. Nothing is repeated on failure: repeat `create` - second group.
 
 Group changes return `{item}` with `operation_id` in JSON. `create`, `join`, `update` and `link reset` put the chat record in `chat`; `leave` returns `chat_id`. Adding members returns `{operation_id, chat_id, added, not_added}`; removing them returns `{operation_id, chat_id, removed}`. After a successful MAX response, `not_added` is empty: MAX does not provide a separate list of partial failures; refusing to add a person returns an error. `admins` commands return `person_id`; `admins add` also returns `rights` without duplicates. `link show` retains `{chat_id, title, link}`.
 
@@ -1111,8 +1115,11 @@ Partial reads or downloads can return JSON with exit code `0`: inspect `missing`
 You need to branch according to the return code, and not according to the text: the text changes, the code does not. The entire table is in the [command reference](./commands.md), and the most common: `4` - no session, `6` - not found, `9` - timeout, `14` - outcome unknown.
 
 ```sh
-if ! max personal messages send 0 "текст" --json > /dev/null; then
-  case $? in
+if max personal messages send 0 "текст" --json > /dev/null; then
+  :
+else
+  send_status=$?
+  case "$send_status" in
     14) echo "могло уйти, повторять только с тем же --operation-id" ;;
     4)  echo "нужен max personal setup" ;;
   esac
@@ -1121,7 +1128,7 @@ fi
 
 ## Connect an AI agent
 
-An AI agent with terminal access, such as Claude Code, Codex or Gemini CLI, reads the `max` skill for rules and pitfalls beyond `--help`. `max personal setup` installs it; `max skill install` also does so (`--for claude`, `agents` or default `all`). Locations are `~/.claude/skills/max-cli/` for Claude Code and `~/.agents/skills/max-cli/` for Codex/Gemini CLI. `max skill show` prints the same instructions. After updating `max`, run `max skill install` again: if the skill is missing or older than `max`, the agent sees one line about it on stderr once a day. Turn the hint off with `max config set skill_hint false --defaults`. How agents find skills: [Codex](https://learn.chatgpt.com/docs/build-skills), [Gemini CLI](https://geminicli.com/docs/cli/skills/).
+An AI agent with terminal access, such as Claude Code, Codex or Gemini CLI, reads the `max` skill for rules and pitfalls beyond `--help`. `max personal setup` installs it; `max skill install` also does so (`--for claude`, `agents` or default `all`). It writes SKILL.md and the `references/` folder to `~/.claude/skills/max-cli/` for Claude Code and `~/.agents/skills/max-cli/` for Codex/Gemini CLI. `max skill show` prints SKILL.md, and `max skill show <имя>` prints one file from `references/` (`max skill show search`). After updating `max`, run `max skill install` again: if the skill is missing or older than `max`, the agent sees one line about it on stderr once a day. Turn the hint off with `max config set skill_hint false --defaults`. How agents find skills: [Codex](https://learn.chatgpt.com/docs/build-skills), [Gemini CLI](https://geminicli.com/docs/cli/skills/).
 
 An agent without a terminal (for example, Claude Desktop or Cursor) connects via MCP: [MCP server](./mcp.md).
 

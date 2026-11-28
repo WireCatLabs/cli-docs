@@ -26,6 +26,17 @@ it("accepts unchanged plans only with a matching review and rejects edited plans
     expect.stringContaining("changed since review"),
   ])
 })
+it("accepts a roadmap that says plainly nothing is planned, and rejects one with no plans or status", () => {
+  const changelog = "## 1.2.0\n\n- Released capability\n"
+  const done = "# Roadmap\n\n## Next\n\nNothing else is planned yet.\n"
+  expect(
+    releaseNotesProblems("v1.2.0", changelog, done, { ...review, roadmapSha256: roadmapFingerprint(done) }),
+  ).toEqual([])
+  const empty = "# Roadmap\n\nWhat works today.\n"
+  expect(
+    releaseNotesProblems("v1.2.0", changelog, empty, { ...review, roadmapSha256: roadmapFingerprint(empty) }),
+  ).toEqual(["roadmap: no planned work or explicit status"])
+})
 it("checks only the changelog of a tool that publishes no roadmap", () => {
   expect(releaseNotesProblems("v1.2.0", "## 1.2.0\n\n- Released capability\n", undefined)).toEqual([])
   expect(releaseNotesProblems("v1.3.0", "## 1.2.0\n\n- Released capability\n", undefined)).not.toContainEqual(

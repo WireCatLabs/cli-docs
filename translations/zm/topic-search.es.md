@@ -2,10 +2,17 @@
 title: "Búsqueda por significado"
 ---
 
-Encuentra discusiones aunque usen palabras distintas de tu pregunta. La búsqueda por significado
-compara representaciones numéricas del texto, embeddings, producidas por el componente elegido.
-Necesita texto guardado y un modelo local instalado o servicio remoto explícito. Si no está configurado,
-usa [búsqueda de palabras](./search.md) inmediatamente.
+Encuentra una discusión aunque use palabras distintas de tu pregunta. La búsqueda por significado compara
+embeddings, listas de números que un modelo crea a partir del texto, así que una pregunta puede encontrar un pasaje
+que dice lo mismo con otras palabras. Necesita transcripciones guardadas y un modelo local que hayas instalado o un
+servicio remoto que indiques. Sin ninguno, usa [búsqueda de palabras](./search.md) enseguida.
+
+**En esta página:**
+
+1. [Elige dónde procesar el texto](#choose-where-text-is-processed)
+2. [Buscar por significado](#search-by-meaning)
+3. [Generar vectores](#generating-vectors)
+4. [Buscar](#searching)
 
 ## Elige dónde procesar el texto
 
@@ -30,7 +37,7 @@ zm personal search meetings "example plan" --model example-model --base-url http
 Antes de leer, la búsqueda vuelve a dividir las transcripciones actuales en pasajes y genera
 vectores para los que aún no tienen uno del componente elegido. La primera búsqueda tarda más
 en un almacén grande y, con un servicio remoto, le envía esos pasajes. Continúa mediante
-`--cursor <next_cursor>`: las páginas continúan una misma clasificación.
+`--cursor` y el campo `page.next_cursor` de la respuesta: las páginas continúan una misma clasificación.
 
 Para preparar vectores de antemano, revisa el plan y procésalos por lotes:
 

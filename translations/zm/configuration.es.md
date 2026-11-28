@@ -2,9 +2,21 @@
 title: "Configuración"
 ---
 
-Cambia app, fuente o perfil y comprueba los ajustes antes de descargar o iniciar el agente.
-La configuración pública elige app y rutas; los tokens quedan en el almacén del sistema.
-Esta referencia enumera claves aceptadas y valores predeterminados.
+Apunta `zm` a tu app de Zoom o a una carpeta de transcripciones, decide qué puede hacer cada perfil y su agente,
+y deja el registro de ejecuciones tan corto como quieras. Todos los ajustes de aquí son públicos: el archivo nombra
+la app y las carpetas, mientras que tu sesión queda en el llavero del sistema.
+
+Define un valor con `zm config set`, compruébalo con `zm config show`, y `zm doctor` te avisa cuando un valor está mal.
+
+**En esta página:**
+
+1. [Ajustes](#settings)
+2. [Problemas en el archivo](#problems-in-the-file)
+3. [Encontrar el archivo de configuración](#find-the-configuration-file)
+4. [Permisos](#permissions)
+5. [Registro de ejecuciones](#run-log)
+6. [Variables de entorno](#environment-variables)
+7. [Elige fuentes para la preparación](#select-communications-for-preparation)
 
 ## Ajustes
 
@@ -22,7 +34,7 @@ ajuste que quitó. El ID de cliente, la carpeta de archivos y la zona horaria no
 |---|---|
 | `zoom.client_id` | Public Client ID de [app existente o nueva](./zoom-app.md); sin valor inicial. El inicio de sesión por API lo necesita, o `ZM_ZOOM_CLIENT_ID` o `--client-id` ([qué app](#which-zoom-app-zm-uses)) |
 | `source` | Fuente de `meetings sync` y `watch`: `api` predeterminada o `files` |
-| `files.folder` | Carpeta para obtención/observación de archivos; sin valor inicial |
+| `files.folder` | Carpeta de transcripciones para sincronizar u observar desde archivos; sin valor inicial |
 | `context.sources` | Array JSON de cuentas de mensajes/correo o carpetas de documentos elegidas para este perfil; vacío por defecto ([configuración abajo](#select-communications-for-preparation)) |
 | `files.timezone` | Zona IANA de nombres, por ejemplo `Europe/Madrid`; sin valor: la zona de este ordenador |
 | `record` | `false` guarda solo las ejecuciones fallidas en el [registro de ejecuciones](#run-log); sin valor o `true`: cada ejecución |
@@ -37,14 +49,14 @@ se hizo, así que tras cambiar el ID de cliente ejecuta de nuevo `zm <profile> s
 
 ### Qué app de Zoom usa zm
 
-WireCat aún no tiene una app de Zoom, así que traes la tuya ([crea una](./zoom-app.md)). zm toma la primera de estas
+zm no tiene una app de Zoom propia, así que traes la tuya ([crea una](./zoom-app.md)). zm toma la primera de estas
 que indique una:
 
 1. `zm <profile> session start --client-id <id>`. Un inicio de sesión correcto guarda el ID como `zoom.client_id`,
    para que los comandos siguientes encuentren la sesión que creó;
 2. la variable de entorno `ZM_ZOOM_CLIENT_ID`;
 3. el ajuste `zoom.client_id`;
-4. la app de WireCat, vacía por ahora.
+4. la app de WireCat, que no está definida.
 
 `zm doctor --json` muestra la elección en `oauth_client`: `{ "client": "own", "source": "env" }` o `"config"`, y sin
 ninguna `{ "client": null, "source": null, "reason": "WireCat has no Zoom app yet; …" }`. La sesión se guarda en el
@@ -148,7 +160,7 @@ el id que acepta `runs show`.
 | `ZM_CACHE_DIR` | cambia el directorio de caché |
 | `ZM_READ_ONLY` | `1` rechaza los cambios en Zoom, el acceso, los ajustes y lo que hayas añadido, con código 5; la lectura y la sincronización desde Zoom siguen funcionando ([seguridad](./security.md#what-agents-can-do)) |
 | `WIRECAT_STATE_DIR` | mueve la carpeta WireCat que comparten todas las CLI de WireCat: la base y los modelos de voz |
-| `MESSAGING_STORE` | ruta explícita de la base compartida para importar, descargar, observar y leer mediante CLI o MCP |
+| `MESSAGING_STORE` | ruta explícita de la base compartida para importar, sincronizar, observar y leer mediante CLI o MCP |
 | `OPENAI_API_KEY` | para un endpoint OpenAI elegido explícitamente ([búsqueda por significado](./topic-search.md)) |
 
 Los directorios siguen la convención de plataforma. La base predeterminada es `wirecat.db`
@@ -169,7 +181,7 @@ zm research config set context.sources '[{"id":"project-notes","kind":"document"
 zm config show
 ```
 
-El ejemplo usa un ID de carpeta inventado. Ejecuta `memo folders list` y sustituye el ID de la
+El ejemplo usa un ID de carpeta inventado. Ejecuta `files folders list` y sustituye el ID de la
 carpeta que elijas y su proveedor: `local` para una carpeta normal, `obsidian` para una bóveda de Obsidian.
 `notes:5` resuelve su identidad guardada; no crea ni importa una carpeta.
 Una fuente de documentos selecciona una carpeta; una de mensajes, una cuenta de mensajería; una

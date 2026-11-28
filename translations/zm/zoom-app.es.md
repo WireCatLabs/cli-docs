@@ -2,16 +2,24 @@
 title: "Conectar una app de Zoom"
 ---
 
-Una app de Zoom define los permisos que puede solicitar un programa. Conecta una existente a `zm`
-o crea una administrada por el usuario. Obtendrás el Public Client ID, ajustes de retorno y permisos
-para el login del navegador. Registrarla no añade un bot a las reuniones ni crea grabaciones. No se descarga un archivo de credenciales ni se crea otro cliente OAuth fuera de la app: activa Public Client OAuth dentro y copia el ID.
+Conecta `zm` a tu cuenta de Zoom mediante una app de Zoom tuya o de tu equipo. Zoom solo entrega reuniones a una app
+que la cuenta aprobó, así que este paso único es lo que deja a tu agente leer tus reuniones. ¿Ya tienes archivos de
+transcripción? Puedes [importarlos](./installation.md#import-without-a-zoom-app) sin una app.
 
-`zm app` muestra los valores de abajo como una lista breve de comprobación (`zm app --json` para un programa).
+Al final tienes el Public Client ID de la app, su dirección de retorno y sus permisos, listos para el primer inicio de
+sesión. No hay que descargar un archivo de credenciales ni crear otro cliente OAuth: activas Public Client OAuth dentro
+de la app y copias el ID que muestra. La app no añade ningún bot a tus reuniones y no graba nada por sí misma.
+`zm app` muestra los mismos valores como una lista breve de comprobación (`zm app --json` para un programa).
 
-Elige cómo conectar:
+**En esta página:**
 
-- [Usa una app que ya creaste](#use-an-app-you-already-created)
-- [Crea tu propia app](#create-your-own-app)
+1. [Usa una app que ya creaste](#use-an-app-you-already-created)
+2. [Crea tu propia app](#create-your-own-app)
+3. [Crear desde el manifiesto](#create-it-from-the-manifest)
+4. [Permisos para reuniones del anfitrión](#permissions-for-hosted-meetings)
+5. [Añadir archivo o gestión](#add-archive-or-management-access)
+6. [Antes del primer `zm meetings sync`](#before-your-first-zm-meetings-sync)
+7. [Cuenta gestionada por tu empresa](#if-your-company-manages-your-zoom-account)
 
 ## Usa una app que ya creaste
 
@@ -25,20 +33,19 @@ Elige cómo conectar:
 5. Configura el ID e inicia otro login:
 
 ```sh
-zm config set zoom.client_id <public-client-id>
+zm config set zoom.client_id AbCdEf123456
 zm config set source api
 zm personal session start
 ```
 
-Sustituye el valor sin los signos angulares. Entra como el usuario cuyas reuniones quieres, revisa
-los permisos y aprueba. Espera `logged_in: true` en el terminal. Si sigue esperando después de aprobar,
+Usa tu propio Public Client ID en lugar de `AbCdEf123456`. Entra como el usuario cuyas reuniones quieres, revisa
+los permisos y aprueba. Espera `signed_in: true` en el terminal. Si sigue esperando después de aprobar,
 [completa el retorno](./sessions.md#finish-the-browser-callback).
 
-zm no incluye un client ID. Hasta que la app del propietario supere la revisión de Zoom Marketplace,
-no hay ninguna app de WireCat disponible para otras cuentas de Zoom. Esa app está en Development y
-solo funciona para la cuenta de su creador. `zm doctor --json` lo indica en `oauth_client` hasta que configures una.
+zm no tiene una app de Zoom propia: usa tu propia General app o una app de equipo. `zm doctor --json` muestra cuál
+está definida en `oauth_client`.
 
-En lugar del ajuste, puedes pasar el ID una vez con `zm personal session start --client-id <public-client-id>`
+En lugar del ajuste, puedes pasar el ID una vez con `zm personal session start --client-id AbCdEf123456`
 (un inicio de sesión correcto lo guarda como `zoom.client_id`) o fijar `ZM_ZOOM_CLIENT_ID`, que tiene prioridad sobre
 el ajuste. Consulta [qué app usa zm](./configuration.md#which-zoom-app-zm-uses).
 
@@ -129,9 +136,9 @@ emitidos no ganan permisos automáticamente. Comprueba lo realmente concedido co
 | `meeting:read:meeting` | Ver detalles remotos y preparar una serie elegida con contexto guardado |
 | `meeting:read:invitation` | Leer invitación |
 | `meeting:read:past_meeting` | Volver a leer desde Zoom una reunión ya celebrada con `meetings show` |
-| `meeting:write:meeting` | Crear reunión |
-| `meeting:update:meeting` | Actualizar reunión |
-| `meeting:delete:meeting` | Cancelar reunión |
+| `meeting:write:meeting` | Crear una reunión en Zoom |
+| `meeting:update:meeting` | Actualizar una reunión en Zoom |
+| `meeting:delete:meeting` | Cancelar una reunión en Zoom |
 | `team_chat:read:list_contacts` | Listar tus contactos de la empresa y externos con `contacts list` |
 | `team_chat:read:contact` | Mostrar un contacto y sus teléfonos con `contacts show` |
 | `agentic_search:read:search` | Buscar en directo en chat, documentos y reuniones con `zm personal zoom search` |
@@ -160,5 +167,5 @@ La API lee reuniones del anfitrión autenticado. Si solo asististe, pide el text
 ## Cuenta gestionada por tu empresa
 
 Pide al administrador creación/instalación y los permisos necesarios. Si no se autoriza la API,
-puedes importar archivos permitidos sin app. Tras conectar, [descarga un primer periodo](./installation.md#first-run)
+puedes importar archivos permitidos sin app. Tras conectar, [sincroniza tu primera semana](./installation.md#first-run)
 y comprueba qué reuniones y textos llegaron.

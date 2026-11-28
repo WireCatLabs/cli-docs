@@ -2,10 +2,11 @@
 title: "Seguridad"
 ---
 
-Da tu CRM a un agente de IA sin entregarle el token ni los teléfonos de tus clientes. El token actúa con los permisos
-de un administrador, así que `amo` lo guarda donde ninguna salida, ningún registro y ningún agente pueden leerlo.
+Da tu CRM a un agente de IA sin entregarle tu inicio de sesión ni los teléfonos de tus clientes. Un inicio de sesión
+actúa con los permisos de un administrador, venga de un clic o de un token, así que `amo` lo guarda donde ninguna
+salida, ningún registro y ningún agente pueden leerlo.
 
-Tu agente trabaja con tus negociaciones y nunca ve el token. Cada ejecución se registra con los secretos y los números
+Tu agente trabaja con tus negociaciones y nunca ve el inicio de sesión. Cada ejecución se registra con los secretos y los números
 de teléfono ocultos, así que después puedes comprobar qué hizo un agente.
 
 El llavero, los permisos, MCP y los registros funcionan igual en todas las herramientas de WireCat, como describe la

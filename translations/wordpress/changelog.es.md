@@ -4,6 +4,35 @@ title: "Historial de cambios"
 
 Cambios destacados en `@wirecat/wordpress-cli`. Una sección por versión, la más nueva primero.
 
+## 0.6.0 — 28.11.2026
+
+### Añadido
+
+- **WireCat Desktop lee el puerto MCP del propio wordpress.** El manifiesto (`wordpress --wcat-describe`) ahora nombra
+  el puerto MCP fijo 8756. Desktop lo lee de la herramienta y guarda su propia lista solo como respaldo. Basado en
+  cli-base 1.2.0.
+
+### Corregido
+
+- El paquete de wordpress es más pequeño: ya no lleva su propia copia de cli-core. Basado en @wirecat/cli-core 3.0.0 y
+  @wirecat/cli-base 2.1.1. Necesario para la versión 79 del almacén de WireCat (memo pasó a ser wcat).
+
+## 0.5.0 — 27.11.2026
+
+### Cambios — pueden romper scripts
+
+- **cli-core 2.0.0 (versión 78 del almacén).** Todos los CLI de WireCat pasan a cli-core 2.0 el mismo día, porque
+  comparten un almacén. En cuanto una versión con 2.0 abre el almacén, una versión 1.x de cualquier CLI de WireCat lo
+  rechaza, así que actualízalos todos a la vez. En la salida JSON un agente es ahora `"agent"` (`agent:<id>`) donde
+  era `"bot"`, y un bot remitente es `bot:<id>` donde era `sender-bot:<id>`. Antes de la actualización se hace una
+  copia del almacén.
+
+### Corregido
+
+- **`session status` y `session list` son ahora comandos propios de cli-core**, así que la instantánea de MCP
+  `contracts/mcp-catalogue.json` ya no los lista como propios de este CLI. La primera pantalla de ayuda apunta a
+  `wordpress session list`.
+
 ## 0.4.0 — 26.11.2026
 
 ### Cambios — pueden romper scripts

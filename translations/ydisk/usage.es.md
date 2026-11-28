@@ -56,10 +56,10 @@ ydisk personal status
 `sync` descarga los archivos nuevos o cuyo contenido cambió desde la última sincronización y lee su texto. Un archivo
 movido dentro de las carpetas elegidas conserva sus etiquetas y notas.
 
-Un archivo que la sincronización ya no encuentra en el Disk sale de las listas y de la búsqueda, pero su texto se
-queda en la copia, marcado como ya no visible. El Disk no le dice a la sincronización si el archivo se borró, se movió
-fuera o se perdió con un recurso compartido, así que la sincronización nunca lo trata como borrado. Cuando el archivo
-vuelve a aparecer, regresa tal como estaba.
+Cuando la sincronización ya no encuentra un archivo en el Disk, el archivo sale de las listas y de los resultados de
+búsqueda, pero su texto se queda en la copia, marcado como ya no visible. El Disk no dice si el archivo se borró, se
+movió fuera de las carpetas elegidas o se perdió cuando alguien dejó de compartirlo, así que la sincronización nunca
+lo trata como borrado. Cuando el archivo vuelve a aparecer, regresa tal como estaba.
 
 Una sincronización lee hasta 200 archivos (`--limit`) y lista hasta unas 10 000 entradas, y luego guarda dónde se
 detuvo. Una carpeta grande necesita varias ejecuciones: ejecuta `sync` otra vez hasta que `status` no muestre trabajo
@@ -78,7 +78,7 @@ de nuevo con su ruta nueva.
 | --- | --- |
 | PDF con capa de texto, Word `.docx` y `.doc`, Excel `.xlsx`, PowerPoint `.pptx`, OpenDocument `.odt`, `.ods` y `.odp`, RTF, HTML, EPUB, CSV, TSV, texto plano, Markdown | El texto, el nombre, la ruta, el tamaño y las fechas |
 | Un PDF escaneado (sin capa de texto), una imagen JPEG, PNG o WebP | El texto leído por OCR, según diga `read_scans`: en tu ordenador por defecto. Un escaneo de más de 20 páginas, una imagen de más de 25 MB, o cualquiera de ellos con `read_scans` en `off`: el nombre, la ruta y las fechas. Consulta [escaneos e imágenes](#scans-and-pictures) |
-| Cualquier otro archivo, y cualquier archivo de más de 50 MB | El nombre, la ruta y las fechas |
+| Cualquier otro archivo, y cualquier archivo de más de 10 GB (`MESSAGING_ATTACHMENT_MAX_MIB` fija otro límite) | El nombre, la ruta y las fechas |
 
 `status` lista cada archivo guardado solo por su nombre, con el motivo. Los archivos siguen en el Disk. La copia guarda
 su texto. Las horas se guardan y se muestran en UTC.
@@ -91,7 +91,7 @@ del perfil elige quién lo lee:
 | `read_scans` | Quién lee el texto | Qué necesita |
 | --- | --- | --- |
 | `local` (por defecto) | El programa `tesseract` en tu ordenador, en ruso e inglés. Nada sale del ordenador y no se descarga nada | `tesseract` instalado, por ejemplo `sudo apt install tesseract-ocr tesseract-ocr-rus` en Debian o Ubuntu, `brew install tesseract tesseract-lang` en macOS |
-| `anthropic` u `openai` | El modelo elegido con `memo models ai set`, en la dirección propia de ese proveedor. Cada página se envía al proveedor como imagen, y el proveedor cobra cada página | `memo models ai set` con ese proveedor, e imágenes permitidas (`--allow-remote`) |
+| `anthropic` u `openai` | El modelo elegido con `memo models ai set`, el único modelo de IA que comparten todas las herramientas de WireCat, en la dirección propia de ese proveedor. Cada página se envía al proveedor como imagen, y el proveedor cobra cada página | `memo models ai set anthropic --allow-remote` (u `openai`), para que las imágenes puedan ir a ese modelo |
 | `off` | Nadie | Los escaneos y las imágenes se guardan solo por su nombre |
 
 `ydisk personal config set read_scans '"anthropic"'` cambia un perfil. De un archivo se leen hasta 20 páginas, y una
@@ -145,7 +145,7 @@ ydisk personal files move /Documents/old.pdf --folder /Archive
 ydisk personal files create /Projects/2026
 ydisk personal files delete /Documents/old.pdf
 ydisk personal files restore trash:/old.pdf
-ydisk personal files update /Notes/plan.md --text "# Plan" --expected-fingerprint <sha256>
+ydisk personal files update /Notes/plan.md --text "# Plan" --expected-fingerprint 9f86d081…
 ydisk personal files sheets show /Work/budget.xlsx "Sheet1!A1:C10"
 ydisk personal files documents show /Work/report.docx
 ydisk personal files history /Notes/plan.md
@@ -159,7 +159,7 @@ ydisk personal files unpublish /Documents/plan.pdf
 - `files show` y `files list` dan el `md5` y el `sha256` de cada archivo, para que un agente sepa si un archivo cambió
   desde que lo leyó. `files download` da el `sha256` solo junto al texto completo del archivo: un texto cortado, o el
   texto extraído de un PDF, un .docx o un .xlsx, tiene `sha256: null`, así que el agente no tiene huella con la que
-  escribirlo de vuelta.
+  escribirlo de vuelta. En los comandos de esta página, `9f86d081…` representa ese `sha256`.
 - `files delete` mueve un archivo a la papelera del Disk y `files restore` lo devuelve por su ruta en la papelera.
 - `files publish` crea un enlace público que puede abrir cualquiera que lo tenga. `files unpublish` lo cierra.
 - `--replace` en una subida, una copia o un movimiento sobrescribe un archivo que ya está en esa ruta.
@@ -209,7 +209,7 @@ documento. `sheets update` escribe un texto como texto, aunque empiece por `=`, 
 `--replace`. `documents update` rechaza un párrafo con un cambio controlado, un campo, una imagen, un comentario, un
 enlace o una nota al pie, y dice por qué. `sheets create` y `documents create` escriben solo un archivo nuevo y
 rechazan una ruta que ya existe. Responden el `sha256` que `update` toma después. Cada edición de un archivo existente
-pregunta igual que `files.delete`. `files history` lista lo que
+pregunta antes, bajo el permiso `files.delete`. `files history` lista lo que
 reemplazaron las ediciones de este perfil, la más reciente al final; cada `version` es el sha256 del contenido
 reemplazado, y `available` dice si aún se guarda. Consulta
 [edita un archivo con tu agente](./recipes.md#edit-a-file-with-your-agent).

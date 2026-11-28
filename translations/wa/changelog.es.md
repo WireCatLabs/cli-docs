@@ -5,6 +5,17 @@ title: "Historial de cambios"
 Cambios destacados de `@wirecat/whatsapp-cli`. Una sección por versión, la más reciente primero. Las versiones siguen
 el [versionado semántico](https://semver.org), así que antes de `1.0.0` la interfaz de comandos aún puede cambiar.
 
+## 0.49.0 — 27.11.2026
+
+### Cambios — pueden romper scripts
+
+- **wa se construye sobre cli-core 2.0.0.** El almacén pasa a la versión 78 al abrirse por primera vez, y las
+  herramientas con cli-core 1.x rechazan el almacén migrado. Antes de ejecutar esta versión, actualiza cada CLI de
+  WireCat instalado a su versión con cli-core 2.0. La migración escribe primero una copia para revertir.
+- **Un agente de IA se llama `agent:<id>`, y un bot remitente, `bot:<id>`.** En la salida JSON del almacén, el tipo de
+  un agente es `agent`, no `bot` (`author`, `created_by`, `confirmed_by`, `decided_by`). El antiguo `sender-bot:<id>`
+  se sigue leyendo como `bot:<id>`. Los bots de WhatsApp y los comandos `bot` no cambian.
+
 ## 0.48.0 — 26.11.2026
 
 ### Novedades

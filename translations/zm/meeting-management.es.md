@@ -15,7 +15,7 @@ zm personal meetings invitation 123456789 --json
 El id es el número de reunión de Zoom. La invitación necesita el permiso `meeting:read:invitation` de
 [la guía de la app](./zoom-app.md#add-archive-or-management-access). Para encontrar una serie próxima, usa
 [`meetings scheduled`](./usage.md#find-a-scheduled-meeting-series) y luego
-[`meetings prepare <series-id>`](./usage.md#prepare-for-an-upcoming-meeting) para su contexto guardado.
+[`meetings prepare`](./usage.md#prepare-for-an-upcoming-meeting) para su contexto guardado.
 
 ## Crear, actualizar o cancelar
 

@@ -74,8 +74,8 @@ ydisk personal files publish /Documents/Flat/lease-2026.pdf
 ydisk personal files unpublish /Documents/Flat/lease-2026.pdf
 ```
 
-Файл откроет любой, у кого есть публичная ссылка. В терминале инструмент сначала спрашивает. Через MCP он учитывает
-разрешение `files.share`, см. [подключение агента](./mcp.md#decide-what-the-agent-may-change).
+Файл откроет любой, у кого есть публичная ссылка. В терминале инструмент сначала спрашивает. Через MCP ссылка
+создается без вопроса, если `files.share` не стоит в `deny`, см. [подключение агента](./mcp.md#decide-what-the-agent-may-change).
 
 ## Положите на Диск отчет, который написал агент
 
@@ -94,7 +94,8 @@ ydisk personal files upload ./summary.md --folder /Reports
 
 Агент читает файл, правит его и записывает обратно с тем `sha256`, который прочитал. Если кто-то за это время
 изменил файл, запись отклоняется и ничего не загружается: агент читает файл заново и повторяет правку. То, что
-заменила каждая правка, сохраняется на этом компьютере.
+заменила каждая правка, сохраняется на этом компьютере. В командах здесь `9f86d081…` обозначает настоящий `sha256`,
+которым отвечает скачивание или `show`.
 
 Заметка в Markdown:
 
@@ -105,10 +106,11 @@ Use ydisk CLI with profile personal. In /Notes/plan.md on my Disk, tick "send th
 
 ```sh
 ydisk personal files download /Notes/plan.md --json
-ydisk personal files update /Notes/plan.md --expected-fingerprint <sha256 from the download> < plan.md
+ydisk personal files update /Notes/plan.md --expected-fingerprint 9f86d081… < plan.md
 ```
 
-Скачивание отвечает всем текстом и его `sha256`. У текста, обрезанного на 200 000 символах, `sha256` нет, поэтому
+Скачивание отвечает всем текстом и его `sha256`. Обновление читает исправленный текст из stdin, здесь из
+локального файла `plan.md`. У текста, обрезанного на 200 000 символах, `sha256` нет, поэтому
 записать его обратно нельзя.
 
 Таблица:
@@ -119,7 +121,7 @@ Use ydisk CLI with profile personal. In /Work/budget.xlsx, set the March rent to
 
 ```sh
 ydisk personal files sheets show /Work/budget.xlsx "Sheet1!A1:D20" --json
-ydisk personal files sheets update /Work/budget.xlsx "Sheet1!B3:C3" --values '[[1300, "paid"]]' --expected-fingerprint <sha256>
+ydisk personal files sheets update /Work/budget.xlsx "Sheet1!B3:C3" --values '[[1300, "paid"]]' --expected-fingerprint 9f86d081…
 ```
 
 Меняются только эти ячейки. Форматирование, другие листы и формулы остаются. Ячейка с формулой отклоняется, если
@@ -134,17 +136,18 @@ Use ydisk CLI with profile personal. In /Work/letter.docx, replace the second pa
 
 ```sh
 ydisk personal files documents show /Work/letter.docx --json
-ydisk personal files documents update /Work/letter.docx --payload '[{"index": 1, "text": "The pond opens on Monday."}, {"insert_after": 5, "text": "Kind regards, Anna"}]' --expected-fingerprint <sha256>
+ydisk personal files documents update /Work/letter.docx --payload '[{"index": 1, "text": "The pond opens on Monday."}, {"insert_after": 5, "text": "Kind regards, Anna"}]' --expected-fingerprint 9f86d081…
 ```
 
 Абзацы сохраняют свой стиль. Абзац с исправлением в режиме рецензирования, картинкой, комментарием или ссылкой
 отклоняется с указанием причины, чтобы агент мог сказать вам об этом.
 
-Чтобы отменить правку:
+Чтобы отменить правку, возьмите из `files history` нужную `version` (здесь `5d41402a…`) и `sha256`, который у
+файла сейчас:
 
 ```sh
 ydisk personal files history /Work/letter.docx
-ydisk personal files restore /Work/letter.docx <version> --expected-fingerprint <sha256 the file has now>
+ydisk personal files restore /Work/letter.docx 5d41402a… --expected-fingerprint 9f86d081…
 ```
 
 ## Отмените удаление

@@ -2,7 +2,72 @@
 title: "Úsalo"
 ---
 
-Esta página explica cómo se forma un comando y cómo usa la herramienta un agente. Léela antes de tu primer comando.
+Pregunta a tu agente qué te perdiste en Slack, qué decidió un hilo, o pídele que responda a alguien, y ve cada comando
+que ejecuta. Cada comando empieza con el nombre del perfil del espacio de trabajo, así que nada se lee ni se envía en
+el espacio equivocado.
+
+**En esta página:**
+
+1. [Ponte al día con lo que te perdiste](#catch-up-on-what-you-missed)
+2. [Lee un hilo entero](#read-a-whole-thread)
+3. [Encuentra un mensaje](#find-a-message)
+4. [Responde, edita o reacciona](#reply-edit-or-react)
+5. [Primero el perfil](#the-profile-comes-first)
+6. [Conecta un agente](#connect-an-agent)
+7. [Salida para scripts](#output-for-scripts)
+
+## Ponte al día con lo que te perdiste
+
+```sh
+slk personal inbox
+```
+
+Recibes los mensajes sin leer de otras personas en tus mensajes directos y de grupo, y las respuestas nuevas en los
+hilos que sigues. En los canales, recibes los mensajes que te mencionan a ti o a un grupo de usuarios al que
+perteneces. Para ver todos los mensajes sin leer de un canal, nómbralo una vez:
+
+```sh
+slk personal config set inbox_channels "#general, #dev"
+```
+
+`inbox --new` muestra solo lo que llegó desde el último `inbox --new`, cada mensaje una vez, lo que encaja con una
+ejecución programada. La bandeja de entrada se detiene tras unos 15 segundos. Cuando no pudo leer todos los chats en
+ese tiempo, su respuesta lista en `missing` lo que dejó fuera y por qué. Mira [Cuando algo falla](./troubleshooting.md).
+
+## Lee un hilo entero
+
+```sh
+slk personal messages list "#general" topic:1732791234.123456
+```
+
+Recibes el primer mensaje del hilo y luego cada respuesta, de la más antigua a la más nueva. El número después de
+`topic:` es el id del primer mensaje, que `messages list "#general"` e `inbox` muestran para cada mensaje.
+
+## Encuentra un mensaje
+
+```sh
+slk personal search messages "invoice"
+```
+
+La búsqueda se hace a la vez en la búsqueda propia de Slack y en la copia de tu ordenador.
+`slk personal messages sync "#general"` guarda el historial de un canal en esa copia, con las respuestas nuevas de los
+hilos de hasta 14 días de antigüedad.
+
+## Responde, edita o reacciona
+
+```sh
+slk personal messages send "#general" "Ship it" --reply-to 1732791234.123456
+slk personal reactions add "#general" 1732791234.123456 eyes
+```
+
+`--reply-to` responde en el hilo; añade `--also-to-channel` para mostrar la respuesta también en el canal.
+`messages edit` cambia un mensaje que enviaste, y `messages delete --for-everyone` lo borra para todos, porque Slack
+no tiene borrado solo para ti. En una terminal, cada uno de estos te pregunta antes. A un agente conectado por MCP no
+se le pregunta, así que envía, edita y reacciona enseguida, y nunca se le permite borrar. Decide qué puede hacer en los
+[ajustes](./configuration.md#permissions) antes de conectarlo.
+
+Un envío que no obtuvo respuesta de Slack termina con el código 14 y nunca se vuelve a enviar por sí solo. Lee el chat
+antes de repetirlo.
 
 ## Primero el perfil
 
@@ -15,13 +80,7 @@ slk personal config show
 `SLACK_PROFILE=personal` hace lo mismo para una sesión de la terminal. Nunca se da un perfil por supuesto, ni
 siquiera el único: un comando sin perfil se detiene con el código de salida 2 y muestra los perfiles de este ordenador.
 
-## Salida para scripts
-
-Todos los comandos, salvo `mcp serve` sobre stdin y stdout, aceptan `--json` e imprimen un solo valor JSON en stdout.
-Los errores salen en JSON por stderr, con un código para decidir qué hacer. La
-[referencia de comandos](./commands.md) enumera los códigos.
-
-## Agentes
+## Conecta un agente
 
 `slk skill install` pone la skill de la herramienta donde la buscan Claude Code, Codex, Gemini CLI y OpenClaw.
 `slk skill install --for hermes` además añade esa carpeta a los ajustes de Hermes Agent, así que un simple
@@ -41,3 +100,9 @@ Para ChatGPT y Claude en el navegador,
 imprime el comando. `slk personal mcp revoke` termina todas las sesiones. `slk personal mcp server start`
 ejecuta el mismo servidor en segundo plano, `mcp server status` muestra su puerto, el código de inicio de sesión y las
 aplicaciones conectadas, y `mcp server stop` lo detiene.
+
+## Salida para scripts
+
+Todos los comandos, salvo `mcp serve` sobre stdin y stdout, aceptan `--json` e imprimen un solo valor JSON en stdout.
+Los errores salen en JSON por stderr, con un código para decidir qué hacer. La
+[referencia de comandos](./commands.md) enumera los códigos.

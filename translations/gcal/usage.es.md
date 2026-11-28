@@ -1,8 +1,31 @@
 ---
-title: "Uso"
+title: "Uso diario"
 ---
 
-Esta página explica cómo se construye un comando y cómo usa la herramienta un agente. Léela antes de tu primer comando.
+Guarda tus calendarios en tu ordenador y deja que tu agente lea, busque y reserve por ti. Aquí inicias sesión,
+mantienes la copia al día y ves qué podéis hacer con ella tú y tu agente: ver tu semana en todas las cuentas,
+encontrar un hueco que convenga a todos, preparar una reunión, guardar tus llamadas de Google Meet y cambiar eventos
+sin enviar correo a nadie por accidente.
+
+Cada comando empieza por un perfil, un nombre que eliges para una cuenta de Google (`personal` en esta página). Los
+números e ids de eventos de los ejemplos son inventados: usa los que te da tu propio `events list`.
+
+**En esta página:**
+
+1. [El perfil va primero](#the-profile-comes-first)
+2. [Iniciar sesión en Google](#sign-in-to-google)
+3. [Sincronizar tus calendarios](#sync-your-calendars)
+4. [Seguir un feed de calendario](#follow-a-calendar-feed)
+5. [Leer tus eventos](#read-your-events)
+6. [Preparar una reunión](#prepare-for-a-meeting)
+7. [Google Meet](#google-meet)
+8. [Recibir un aviso antes de una reunión](#get-reminded-before-a-meeting)
+9. [Exportar e importar archivos iCalendar](#export-and-import-icalendar-files)
+10. [Cuándo están libres las personas](#when-people-are-free)
+11. [Llamar a la API de Google Calendar](#call-the-google-calendar-api)
+12. [Cambiar eventos](#change-events)
+13. [Salida para scripts](#output-for-scripts)
+14. [Agentes](#agents)
 
 ## El perfil va primero
 
@@ -66,17 +89,18 @@ gcal personal session end               # forget the sign-in on this computer
 gcal session list                       # every profile here, and whether each holds a sign-in
 ```
 
-`session status` da la dirección de correo de la cuenta, los permisos que concedió Google (`scopes`, y `grants` con
-las palabras de `--grant`), `state`: `saved` o `missing`, y `credential_storage`: `keyring` o `file`. Con `--check`,
-`verified: true` significa que Google acaba de aceptar la sesión. `session end` borra la sesión de donde está
-guardada; conserva qué cuenta es la del perfil y los datos de tus calendarios guardados. En una ejecución con carpetas
-movidas borra solo el inicio de sesión propio de esa ejecución: la respuesta dice entonces `kept: "keyring"`, porque
-la ejecución sigue leyendo tu inicio de sesión habitual, y `session status` lo sigue mostrando. `session list` no recibe
-perfil ni elige ninguno: muestra los perfiles que aparecen en los ajustes o que iniciaron sesión alguna vez, cada uno
-con `signed_in`, `account` y `credential_storage`. Lee el llavero, nunca la red.
+`session status` da los permisos que concedió Google (`scopes`), cuándo caduca el token de acceso (`expires_at`) y
+`state`: `saved` o `missing`. Con `--check`, pregunta a Google y añade la dirección de correo de la cuenta y `grants`,
+los permisos con las palabras de `--grant`; `verified: true` significa que Google acaba de aceptar la sesión.
+`session end` borra la sesión de donde está guardada; conserva qué cuenta es la del perfil y los datos de tus
+calendarios guardados. En una ejecución con carpetas movidas borra solo el inicio de sesión propio de esa ejecución: la
+respuesta dice entonces `ended: false` y `why`, porque la ejecución sigue leyendo tu inicio de sesión habitual, y
+`session status` lo sigue mostrando. `session list` no recibe perfil ni elige ninguno: muestra los perfiles que
+aparecen en los ajustes o que iniciaron sesión alguna vez, cada uno con `signed_in` y `state`. Lee el llavero, nunca
+la red.
 
 En un ordenador donde el llavero no funciona, como un servidor sin escritorio, `session start` guarda la sesión
-en un archivo por sí solo, lo avisa una vez en stderr y responde `credential_storage: "file"`. Nunca pregunta. El
+en un archivo por sí solo y lo avisa una vez en stderr. Nunca pregunta. El
 archivo es `credentials.json` en la carpeta de configuración de `gcal`, legible solo por ti. `gcal doctor` muestra su ruta y
 los perfiles que contiene. También puedes elegir el archivo directamente, aunque el llavero es más seguro y no lo
 recomendamos:
@@ -277,7 +301,7 @@ sincronizaciones de las otras herramientas). `--only` se queda con algunos tipos
 
 Las transcripciones de reuniones, como las que guarda `zm`, solo se leen cuando `--source` nombra una cuenta de
 reuniones, por ejemplo `--source gcal,zoom`. Sin eso, la respuesta dice en `meta.issues` que no se buscó en `meetings`,
-y `meta.complete` es `false`. El correo no se lee: lo busca `memo search mail`, y `--only mail` lo dice. Cuando
+y `meta.complete` es `false`. El correo no se lee: lo busca `wcat search mail`, y `--only mail` lo dice. Cuando
 `GCAL_PROFILE_LOCK` está definido, `search all` lee solo el calendario de ese perfil y rechaza `--source`. Cada
 resultado indica en `untrusted` los campos que escribió otra persona: el texto y el remitente de un mensaje, el título
 de un evento.
@@ -323,6 +347,8 @@ muestran cómo un agente convierte esto y `events list` en un informe de reunió
 
 Cada llamada de Google Meet tiene una hora, así que `gcal` guarda tus llamadas junto a tu calendario. No hay una
 herramienta aparte para Google Meet. Inicia sesión antes con `--grant meetings`.
+[Llamadas de Google Meet](https://wirecat.dev/en/docs/google-meet) muestra cómo guardar las transcripciones y
+buscarlas junto con tus otras notas.
 
 ```sh
 gcal personal session start --grant meetings
@@ -335,8 +361,8 @@ gcal personal search all "budget"                    # transcripts beside events
 
 - **Qué es una llamada.** Google guarda un registro de cada llamada en una sala. `gcal` la guarda como reunión: cuándo
   empezó y terminó, quién se unió, la transcripción y los archivos de Drive que hizo Google: el documento de la
-  transcripción, la grabación y las notas de Gemini, por su id de archivo de Drive. drive-cli lee esos archivos; `gcal`
-  no pide ningún permiso de Drive.
+  transcripción, la grabación y las notas de Gemini, por su id de archivo de Drive. La herramienta `drive` lee esos
+  archivos; `gcal` no pide ningún acceso a Drive.
 - **Enlazada al evento.** Una llamada se une a su evento del calendario por el enlace de la sala
   (`meet.google.com/abc-defg-hij`). Meet no da título a una llamada, así que lo lleva el evento.
 - **En vivo y guardada a la vez.** `meetings list` y `meetings show` preguntan a Google y guardan lo que devuelve, y
@@ -376,8 +402,8 @@ gcal personal meetings update spaces/jQCFfuBOdN5z --setting moderation=true
 - `--setting access_type=open|trusted|restricted`: quién entra sin pedir permiso.
 - `--setting moderation|auto_recording|auto_transcription|auto_smart_notes=true|false`: controles del anfitrión, y lo
   que Google graba, transcribe y anota en cada llamada de la sala.
-- Las dos preguntan antes; `--yes` responde por un script. El `meeting.id` de la respuesta es el id de la sala para
-  `meetings update`, y `meeting.join_url` su enlace. Google deja que `gcal` cambie solo las salas que creó.
+- En una terminal las dos preguntan antes, y por MCP se ejecutan sin preguntar; `--yes` responde por un script. El
+  `meeting.id` de la respuesta es el id de la sala para `meetings update`, y `meeting.join_url` su enlace. Google deja que `gcal` cambie solo las salas que creó.
 
 ## Recibir un aviso antes de una reunión
 
@@ -597,14 +623,13 @@ evento conserva su UID. Google no envía correo a nadie por un evento importado.
 gcal personal events import Team planning.ics
 ```
 
-- Pregunta antes, porque una importación escribe un archivo entero de eventos; `--yes` responde por un script, y
-  `--dry-run` la muestra sin enviar nada. Su clave es `events.import` (consulta los [permisos](./configuration.md#permissions)).
+- En una terminal pregunta antes, porque una importación escribe un archivo entero de eventos. Por MCP se ejecuta sin
+  preguntar. `--yes` responde por un script, y `--dry-run` la muestra sin enviar nada. Su clave es `events.import` (consulta los [permisos](./configuration.md#permissions)).
 - Una hora con zona horaria (`TZID`) conserva esa zona; una hora sin zona se lee en la tuya. Una zona que Google no
   conoce, como `W. Europe Standard Time` de Outlook, se omite con su motivo, igual que una repetición modificada de un
   evento periódico (`RECURRENCE-ID`) y un evento sin UID. La respuesta los lista bajo `skipped`.
 - Como mucho 500 eventos y 10 MB en un archivo. Si Google rechaza un evento a medias, el error nombra los UID
-  importados antes. Repetir la importación vuelve a enviar cada evento con su UID; la referencia de Google no dice qué
-  hace con un UID que el calendario ya tiene.
+  importados antes. Importa cada archivo una sola vez: una segunda ejecución vuelve a enviar cada evento.
 
 ## Cuándo están libres las personas
 
@@ -663,7 +688,8 @@ Un perfil con sesión iniciada sin `--grant write` solo lee:
 - `calendars.transferOwnership` necesita además un administrador de Google Workspace con el privilegio Manage
   Calendars y `--use-admin-access true`. Solo mueve un calendario secundario entre usuarios de una misma organización.
 - Un método que cambia datos y es fácil de deshacer, como `events.insert` o `events.patch`, se ejecuta sin preguntar.
-  Un método que borra, y compartir un calendario, preguntan antes; `--yes` responde por un script. `calendars.clear`
+  En una terminal, un método que borra, y compartir un calendario, preguntan antes; por MCP se ejecutan sin preguntar.
+  `--yes` responde por un script. `calendars.clear`
   (todos los eventos del calendario principal), `calendars.delete` y `calendars.transferOwnership` se rechazan hasta
   que los permitas en los [permisos](./configuration.md#permissions) del perfil.
 - No se ofrecen las notificaciones de cambios de Google (`watch` y `channels.stop`). Necesitan una dirección web
@@ -672,8 +698,7 @@ Un perfil con sesión iniciada sin `--grant write` solo lee:
 ## Cambiar eventos
 
 Tras `session start --grant write`, `events create | update | delete | move | respond | import` cambian Google Calendar
-y el almacén a la vez. Un calendario se indica por su id de `calendars list`, como `3` abajo, o por su nombre. Son las escrituras de calendario comunes
-de cli-core; se llega a Google con los mismos métodos generados que usa `gcal api`.
+y el almacén a la vez. Un calendario se indica por su id de `calendars list`, como `3` abajo, o por su nombre.
 
 ```sh
 gcal personal events create 3 --title "Planning" --start-time 2026-11-02T10:00 --end-time 2026-11-02T11:00
@@ -693,7 +718,8 @@ gcal personal events delete event:42 --no-notify
 gcal personal events delete event:42 --following --no-notify
 ```
 
-- Crear, cambiar, mover y responder se hacen sin preguntar. Un borrado pregunta antes; `--yes` responde por un script.
+- Crear, cambiar, mover y responder se hacen sin preguntar. En una terminal un borrado pregunta antes; por MCP se
+  ejecuta sin preguntar. `--yes` responde por un script.
   `--dry-run` muestra cualquier escritura sin hacerla. Para que también pregunte por las demás, pon sus claves en `ask`
   (consulta los [permisos](./configuration.md#permissions)).
 - Si hay asistentes además de ti, indica si Google les envía un correo: `--notify` o `--no-notify`. `--notify` se
@@ -708,7 +734,7 @@ gcal personal events delete event:42 --following --no-notify
 - `update --following` termina la serie justo antes del caso y empieza ahí una serie nueva con tu cambio, conservando
   a los asistentes. Una serie que termina tras un número de veces (`COUNT`) necesita `--repeat` para la parte nueva. Si
   falla terminar la serie antigua, el error indica el id de la serie nueva; repite con `--operation-id <id>`.
-  `delete --following` solo termina la serie y, como todo borrado, pregunta antes.
+  `delete --following` solo termina la serie y, como todo borrado, pregunta antes en una terminal.
 - `move --to-calendar <id>` mueve un evento, con su id, a otro calendario de la misma cuenta en el que puedas
   escribir. Un caso se mueve solo con toda su serie (`--series`). Google solo mueve eventos normales, no tiempo de
   concentración, fuera de la oficina, lugar de trabajo ni cumpleaños.
@@ -761,8 +787,9 @@ gcal personal mcp check                             # start it once, as the agen
 [paso a paso](./remote.md). `mcp config` imprime la entrada para cualquier otro cliente. `gcal guide agent-access` lo explica paso a paso.
 
 El servidor ofrece todos los comandos, también los que escriben. Los permisos del perfil deciden qué se ejecuta;
-consulta los [ajustes](./configuration.md#permissions). Eso incluye compartir un calendario (`acl`): un agente puede hacerlo
-sin preguntar. Borrar un calendario entero (`calendars.delete`) y cederlo a otra cuenta
+consulta los [ajustes](./configuration.md#permissions). Tras `--grant sharing`, un agente por MCP comparte un calendario sin
+preguntarte, salvo que `permissions.api.calendar.acl` esté en `deny`: compartir está en `ask` por defecto, y por MCP no
+hay nadie que responda, así que `ask` deja que se ejecute. Borrar un calendario entero (`calendars.delete`) y cederlo a otra cuenta
 (`calendars.transferOwnership`) están denegados hasta que los permitas. Hay dos comandos que nunca se
 ofrecen a un agente: `api call` y `calendars.clear`, que vacía un calendario. Esos los ejecutas tú, en una terminal.
 Tampoco los comandos que configuran el inicio de sesión y la conexión con el agente: `session start` y `session end`,

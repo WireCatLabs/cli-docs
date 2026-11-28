@@ -51,7 +51,7 @@ No se conecta a ningún lado y muestra de qué depende cada comando: versión y 
 max personal doctor --online
 ```
 
-`--online` también inicia sesión en MAX una vez, lee un chat e inicia el servidor MCP. No envía nada y no marca nada como leído. La entrada cuenta para el límite MAX de las entradas, por lo que si hay un error, no se repite ([como se muestra en `max personal doctor`](./diagnostics.md#проверить-установку-max-personal-doctor)).
+`--online` también inicia sesión en MAX una vez e inicia el servidor MCP. No envía nada y no marca nada como leído. La entrada cuenta para el límite MAX de las entradas, por lo que si hay un error, no se repite ([como se muestra en `max personal doctor`](./diagnostics.md#проверить-установку-max-personal-doctor)).
 
 ## Instalación
 
@@ -179,9 +179,9 @@ Para ID utiliza `id<…`: contiene el tiempo sin necesitar lectura previa.
 
 Código `2`: `--at-time` acepta hora local o retraso en minutos, horas o días, no segundos. Entre un minuto y un año.
 
-### «--timeout takes a duration with a unit — 30s, 2m or 500ms»
+### «--timeout takes a duration with a unit — 500ms, 30s, 2m, 4h or 1d»
 
-Código `2`: `--timeout`, `MAX_TIMEOUT` aceptan `ms`, `s`, `m`. Dos horas se expresan como `120m`.
+Código `2`: `--timeout` y `MAX_TIMEOUT` aceptan `ms`, `s`, `m`, `h` o `d`. Un número sin unidad se rechaza.
 
 ### «--all and --page ask for different things; use one or the other»
 
@@ -294,7 +294,7 @@ Código `6`. `--offline` utiliza solo el archivo local y este perfil todavía no
 
 ### `search messages` no encuentra nada
 
-Buscar todos los chats lee el archivo local; La búsqueda de palabras en un chat con nombre también solicita al servidor MAX. Una respuesta vacía no prueba que no haya mensaje. Consulte `coverage.next` en la respuesta de `--json`: ejecute el comando sugerido solo después de que el propietario esté de acuerdo, luego busque nuevamente. `max personal messages sync <чат>` descarga un chat; `max personal messages sync --all --background`, todos a la vez, y lo inicia el propio propietario ([historial de descargas](./archive.md#скачать-историю), [preparar archivo para buscar](./search.md#сначала-подготовьте-архив)).
+La búsqueda en todos los chats lee el archivo local; sin `--discover`, la búsqueda de palabras en un chat concreto también consulta el servidor MAX. Una respuesta vacía no prueba que no haya mensaje. Consulte `coverage.next` en la respuesta de `--json`: ejecute el comando sugerido solo después de que el propietario esté de acuerdo, luego busque nuevamente. `max personal messages sync <чат>` descarga un chat; `max personal messages sync --all --background`, todos a la vez, y lo inicia el propio propietario ([historial de descargas](./archive.md#скачать-историю), [preparar archivo para buscar](./search.md#сначала-подготовьте-архив)).
 
 ### Lista de chat vacía
 
@@ -321,7 +321,7 @@ El motivo lo mostrará `max personal server logs`. El motivo habitual del servic
 
 ```sh
 max personal doctor reports show          # что попадёт в отчёт и чего в нём не будет
-max personal doctor reports create   # записать отчёт в файл и показать, как его отправить
+max personal doctor reports create   # записать отчёт в файл и назвать, куда его приложить
 ```
 
 `create` escribe el archivo `max-report-<время>.json` en el directorio actual (derechos `0600`). Contiene la versión, entorno y sistema, lo mismo que muestra `max personal doctor`, la última ejecución que terminó en error y las últimas 20 acciones de registro. No contiene mensajes de texto, nombres de chat, nombres, números de teléfono ni tokens. Los números de chat y mensaje se reemplazan con etiquetas: dentro de un informe, la etiqueta de un chat es la misma, pero en el siguiente informe es diferente. Cada ejecución, también la fallida, se guarda sola, incluso sin `--record` ([registro de ejecuciones](./diagnostics.md#каждый-запуск-сохраняется-сам)). Sobre otra ejecución: `--run <id>`, los números mostrados por `max personal runs list`.

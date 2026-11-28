@@ -98,9 +98,8 @@ Para cambiar archivos, usa `ydisk personal files …` o un [espejo](./mirrors.md
 
 - La lista de una carpeta se guarda 10 segundos, así que un gestor de archivos que mira una carpeta muchas veces
   pregunta al Disk una sola vez. Un archivo cambiado en el Disk aparece después de eso.
-- Abrir un archivo lo lee del Disk. Un reproductor de vídeo o un visor que salta por un archivo pide partes de él; la
-  documentación de Yandex no dice si sus enlaces de descarga sirven partes, así que un salto puede leer el archivo
-  desde el principio.
+- Abrir un archivo lo lee del Disk. Un reproductor de vídeo o un visor que salta por un archivo grande puede esperar
+  mientras el archivo se lee desde el principio.
 - Una carpeta con más de 10 000 elementos muestra los primeros 10 000, ordenados por nombre, y el comando avisa.
 - Cada listado cuenta contra el mismo ritmo que los demás comandos de `ydisk` del perfil. Cuando Yandex pide ir más
   despacio, el gestor de archivos recibe «service unavailable» un momento, y el comando sigue en marcha.

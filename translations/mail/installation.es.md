@@ -23,6 +23,7 @@ Después conecta un buzón. Tú eliges el nombre del perfil, la primera palabra 
 ```sh
 mail personal session start --address me@example.com
 mail personal account check
+mail personal sync              # the last 30 days
 ```
 
 ## Buscar en tu correo
@@ -33,7 +34,7 @@ Tras `sync`, el correo está en el almacén común, y `mail` busca en él:
 mail personal search messages invoice
 ```
 
-Las palabras de la consulta están en [el uso](./usage.md#search-your-mail). [memo](https://github.com/WireCatLabs/cli-memo) busca
-en todos los buzones junto con tus mensajes y notas.
+Las palabras de la consulta están en [Buscar en tu correo](./usage.md#search-your-mail).
+[Memo](https://wirecat.dev/en/docs/memo/mail) busca en todos los buzones junto con tus mensajes y notas.
 
-Siguiente: [úsalo](./usage.md).
+Siguiente: [uso diario](./usage.md).

@@ -2,12 +2,9 @@
 title: "Úsalo"
 ---
 
-Encuentra una entrada, escribe un borrador o prográmalo con un comando corto, el mismo que ejecuta tu agente. La API
-de WordPress habla con ids numéricos, marcado de bloques sin procesar y códigos de estado, y `wordpress` te da en su
-lugar Markdown y palabras de estado sencillas.
-
-Encuentras las entradas del mes pasado, un borrador olvidado o el texto de una página en una línea. Un agente hace lo
-mismo a partir de tu petición.
+Encuentra las entradas del mes pasado, termina un borrador olvidado o prográmalo para el lunes por la mañana, con
+comandos que aceptan Markdown y palabras sencillas como `draft` en lugar de marcado de bloques. Tu agente ejecuta los
+mismos comandos cuando se lo pides con tus propias palabras.
 
 Cada comando empieza con un perfil, el nombre que diste al inicio de sesión de un sitio. `sync` copia tus entradas y
 páginas en el almacén local de WireCat, donde las encuentran los comandos de lectura. Necesitas un perfil con la sesión
@@ -68,7 +65,7 @@ Inicia sesión como Administrador para tener una copia completa.
 Una sincronización que marcaría como borrada la mayor parte de la copia de una vez no marca nada y dice por qué:
 WordPress listó muchas menos entradas de las que tiene la copia, casi siempre porque el inicio de sesión perdió
 permisos. Comprueba primero el inicio de sesión. Si las entradas de verdad ya no están, ejecuta
-`wordpress blog sync --allow-deletions <count>` con el número que da el mensaje. `--rescan` vuelve a listarlo todo,
+`wordpress blog sync --allow-deletions 40`, con el número que da el mensaje en lugar de 40. `--rescan` vuelve a listarlo todo,
 pero no levanta esta retención. Solo tú puedes pasar `--allow-deletions`: a un cliente MCP no se le ofrece.
 
 ## Lee entradas y páginas

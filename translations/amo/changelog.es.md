@@ -4,6 +4,41 @@ title: "Historial de cambios"
 
 Cambios destacados en `@wirecat/amo-cli`. Una sección por versión, la más nueva primero.
 
+## 0.7.0 — 28.11.2026
+
+### Añadido
+
+- **WireCat Desktop lee el inicio de sesión y el puerto MCP de amo del propio amo.** El manifiesto
+  (`amo --wcat-describe`) ahora nombra el puerto del servidor MCP, 8761, y el inicio de sesión que ejecuta Desktop:
+  un token de larga duración, escrito por stdin. Basado en `@wirecat/cli-base` 1.2.0.
+
+### Corregido
+
+- `amo guide` pone el perfil de ejemplo `work` en cada paso, así que un paso funciona tal como lo copias. El escenario
+  de la primera sincronización nombra el inicio de sesión con un clic junto al token.
+- Las guías dicen que un administrador de amoCRM inicia sesión con un clic, y que la lista de compañeros cuyas
+  negociaciones copia una sincronización sustituye a la tuya.
+- El paquete de amo es más pequeño: ya no lleva su propia copia de cli-core. Basado en @wirecat/cli-core 3.0.0 y
+  @wirecat/cli-base 2.1.1. Necesario para la versión 79 del almacén de WireCat (memo pasó a ser wcat).
+
+## 0.6.0 — 27.11.2026
+
+### Cambios — pueden romper scripts
+
+- **amo se basa en cli-core 2.0.0.** Tras su primera ejecución el almacén está en la versión 78, y solo lo abren las
+  herramientas con cli-core 2.0: actualiza a la vez todos los CLI de WireCat y WireCat Desktop de este ordenador, y
+  detén `serve`, `mcp` y las sincronizaciones mientras migra. La migración guarda antes una copia para revertir. En
+  `--json`, un agente que escribió la tarea o la nota de una negociación es `type: "agent"` donde era `"bot"`, y la
+  referencia de un bot remitente es `bot:<id>` donde era `sender-bot:<id>`.
+
+### Corregido
+
+- **Un almacén que tiene otro proceso da `store.busy`, no un fallo** (`@wirecat/cli-core` 1.3.0). Cuando una
+  sincronización programada de un perfil mantenía el bloqueo de escritura, una segunda ejecución fallaba con el error
+  crudo de SQLite `database is locked`, como un bug. Ahora responde `conflict` (código de salida 15) con el motivo
+  `store.busy`.
+- La primera pantalla de ayuda nombra `amo session list` (cli-core 1.3.0).
+
 ## 0.5.0 — 25.11.2026
 
 ### Añadido

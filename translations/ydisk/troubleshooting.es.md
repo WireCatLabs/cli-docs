@@ -36,15 +36,24 @@ ydisk personal doctor --online
 | "no such item, or this token cannot see it", código de salida 6 | Comprueba la ruta con `files list --folder` en su carpeta superior. Una ruta del Disk empieza por `/`, como en `/Documents/plan.pdf`. |
 | "asked to slow down", código de salida 8 | Yandex recibió demasiadas peticiones de esta cuenta. Espera un minuto y vuelve a ejecutar el comando. |
 | Una sincronización se detiene antes del final | Una sincronización lee hasta 200 archivos. Ejecuta `sync` otra vez hasta que `status` no muestre trabajo pendiente. |
+| Una sincronización de espejo se detiene con `mirror.no-space` | El disco quedaría demasiado lleno. Libera espacio, o deja fuera carpetas grandes con `mirrors update 1a2b3c4d --ignore Photos`. Mira [todo el Disk](./mirrors.md#the-whole-disk). |
+| Una sincronización de espejo se detiene antes de muchos borrados o reemplazos | Revisa la lista con `mirrors preview 1a2b3c4d` y después ejecuta el comando que da el error (`--allow-deletions`, `--allow-replacements`). Mira [muchos cambios a la vez](./mirrors.md#many-changes-at-once). |
+| Una sincronización de espejo termina con conflictos | `mirrors conflicts list` los muestra, y `mirrors conflicts resolve` resuelve cada uno. Mira [un archivo cambiado en los dos lados](./mirrors.md#a-file-changed-on-both-sides). |
+| Una sincronización de espejo se detiene con `confirmation_required` y nombra `--repin` | La carpeta del Disk o la carpeta local se reemplazó por otra. Cuando sepas que la carpeta nueva es la correcta, ejecuta `mirrors sync 1a2b3c4d --repin`. Mira [una carpeta que se reemplazó](./mirrors.md#a-folder-that-was-replaced). |
+| Código de salida 7 en un script o en `mirrors watch` | Un cambio necesitaba tu confirmación y no había terminal para preguntar. Añade `--yes`, o permite ese permiso para el perfil ([ajustes](./configuration.md#permissions)). |
 | Faltan los documentos de una carpeta elegida | La carpeta se renombró o se movió en el Disk. Añádela de nuevo con su ruta nueva con `folders add`. |
 | La búsqueda no encuentra un archivo que sabes que está | Mira [cuando la búsqueda no encuentra nada](./search.md#when-search-finds-nothing). |
-| Un PDF o una imagen se encuentra por el nombre pero no por su texto | Pesa más de 50 MB, es un escaneo de más de 20 páginas, o es un escaneo que el OCR no leyó: `read_scans` está en `off`, o no está instalado `tesseract` para el `local` por defecto (`sudo apt install tesseract-ocr tesseract-ocr-rus`). `status` lista esos archivos con el motivo. Consulta [escaneos e imágenes](./usage.md#scans-and-pictures). |
+| Un PDF o una imagen se encuentra por el nombre pero no por su texto | Pesa más de 10 GB (`MESSAGING_ATTACHMENT_MAX_MIB` lo sube), es un escaneo de más de 20 páginas, o es un escaneo que el OCR no leyó: `read_scans` está en `off`, o no está instalado `tesseract` para el `local` por defecto (`sudo apt install tesseract-ocr tesseract-ocr-rus`). `status` lista esos archivos con el motivo. Consulta [escaneos e imágenes](./usage.md#scans-and-pictures). |
 | Una subida falla porque el Disk está lleno | Libera espacio en el Disk o vacía su papelera. Reintentar no sirve hasta que haya sitio. |
 | Se rechaza una subida grande | Yandex limita el tamaño de un archivo según el plan: 1 GB sin un plan de Yandex 360, más con uno ([límites de Yandex](https://yandex.ru/support/yandex-360/customers/disk/web/ru/uploading)). |
 | Un cambio terminó con "outcome_unknown", código de salida 14 | Yandex falló durante el cambio, así que puede que se hiciera o puede que no. Comprueba con `files show` antes de volver a ejecutarlo. |
-| Un agente cambió un archivo que no querías que cambiara | Por MCP el nivel ask deja que un comando se ejecute. Deniega `files.delete` y `files.share`, o define `YDISK_READ_ONLY=1`. Mira [la conexión del agente](./mcp.md#decide-what-the-agent-may-change). Un archivo borrado está en la papelera del Disk: `files restore`. El contenido anterior de un archivo editado se guarda aquí: `files history` y después `files restore <path> <version>`. |
-| El archivo de ajustes no se lee | `doctor` lista cada problema del archivo en `config.issues`. Ejecuta el `config unset` que da cada uno, `config repair`, o corrige el archivo a mano. |
+| Un agente cambió un archivo que no querías que cambiara | Por MCP el nivel ask deja que un comando se ejecute. Deniega `files.delete` y `files.share`, o define `YDISK_READ_ONLY=1`. Mira [la conexión del agente](./mcp.md#decide-what-the-agent-may-change). Un archivo borrado está en la papelera del Disk: `files restore`. El contenido anterior de un archivo editado se guarda aquí: `files history` y después `files restore` con la ruta del archivo y la `version` que quieres recuperar. Mira [edita un archivo con tu agente](./recipes.md#edit-a-file-with-your-agent). |
+| El archivo de ajustes no se puede leer | `doctor` lista cada problema del archivo en `config.issues`. Ejecuta el `config unset` que da cada uno, `config repair`, o corrige el archivo a mano. |
 | `doctor` lista `files.problems` | Otros usuarios del ordenador pueden leer `config.json` o entrar en su carpeta. Ejecuta cada `chmod` que `doctor` imprime después de "to make it private:". |
+
+Para comprobar el arreglo, ejecuta el comando otra vez: termina sin error, y `ydisk personal status` (o
+`ydisk personal mirrors status` para un espejo) no muestra ningún problema. Si el error sigue ahí, mira
+[si sigue fallando](#if-it-still-fails).
 
 ## Códigos de salida
 

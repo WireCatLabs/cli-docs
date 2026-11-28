@@ -9,8 +9,13 @@ contactos, empresas, embudos, leads, actividades y propietarios. Esta página lo
 que permiten a un agente de IA leer y cambiar el CRM de HubSpot, para que veas cuál encaja con tu tarea. Las marcas de
 `hubspot` salen de su versión actual, sus comandos y su código, revisados el 18 de noviembre de 2026, y se revisan de
 nuevo en cada versión. Las marcas de las otras herramientas salen de su propia documentación y su código, enlazados en
-la tabla, revisados el 18 de noviembre de 2026. No se inició sesión en ninguna ni se probó nada en vivo, y una
-herramienta puede hacer más de lo que dicen sus páginas.
+la tabla, revisados el 18 de noviembre de 2026. Estas marcas no se probaron en vivo, y una herramienta
+puede hacer más de lo que dicen sus páginas. Una
+[prueba de agentes](https://github.com/WireCatLabs/cli-testing/blob/main/performance/crm/hubspot-agents/README.md) del
+24 de noviembre de 2026 hizo que un agente respondiera a las preguntas de un vendedor con `hubspot`, el Agent CLI de
+HubSpot y HubSpot MCP en dos cuentas inventadas. Sus respuestas puntuaron dentro del ruido de una sola ejecución. En la
+cuenta grande (610 negociaciones, 2850 notas), el agente con `hubspot` usó alrededor de un tercio de las llamadas a
+herramientas del Agent CLI y la mitad de su coste.
 
 Las herramientas:
 

@@ -4,6 +4,165 @@ title: "Historial de cambios"
 
 Cambios destacados de `@wirecat/max-cli`, con una sección por versión, recientes primero. Se utiliza [versionado semántico](https://semver.org/lang/ru/); antes de `1.0.0`, la interfaz de comandos todavía puede cambiar.
 
+## 0.123.0 — 27.11.2026
+
+### Cambios que pueden romper scripts
+
+- **`max doctor` es ahora la comprobación común de cli-core**, como en tg y wa, y se eliminó la copia propia de max de 400 líneas. Para un script que lee `max doctor --json`:
+  - lo que solo sabe MAX (`token`, `keyring`, `session`, `profiles`, `bot`, `paths`, `client`, `install`, `native`, `speech`) está ahora en `item.max`, no en la raíz de `item`;
+  - `store`, `config`, `files` y `runs` siguen en la raíz, en la forma común de cli-core;
+  - `--online` ya no lee un chat. El inicio de sesión se comprueba con el `item.online` común, y el servidor MCP y el token del bot, en `item.online.checks`. Una comprobación fallida es un campo de la respuesta, con código de salida `0` (antes era `provider_error`).
+  Los consejos (cliente web desactualizado, llavero movido, pausa de inicio de sesión, el bot, `PATH`) se imprimen debajo de la respuesta, como antes. WireCat Desktop lee el token de `item.max` a partir de la versión que incluye wirecat-desktop#488.
+
+## 0.122.0 — 27.11.2026
+
+### Cambios que pueden romper scripts
+
+- **max funciona sobre cli-core 2.0** (cli-core 2.0.0, antes 1.3.0, y cli-base 1.1.0, antes 1.0.0). Al abrirlo por primera vez, cli-core 2.0 pasa el almacén común de mensajes a la versión 78: un agente es ahora `agent` y `agent:<id>`, y un bot remitente es `bot:<id>` (antes `sender-bot:<id>`). En JSON, un autor o participante que es un agente se llama `"agent"`, no `"bot"`. Después del cambio, las herramientas sobre cli-core 1.x no abren el almacén, así que hay que actualizar todos los CLI de WireCat y WireCat Desktop el mismo día, con `serve`, `mcp` y las sincronizaciones detenidos. Detalles en los [cambios de cli-core](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+
+### Corregido
+
+- **Un mensaje de voz se lee y se transcribe hasta 320 MiB, no hasta 32 MiB.** Lo decidió el propietario el 27.11.2026: esos límites se subieron unas diez veces. El mensaje de voz se sigue guardando entero en memoria. El límite general de un adjunto sigue en 4 GB, como en el propio MAX.
+
+## 0.121.0 — 26.11.2026
+
+### Corregido
+
+- **El límite de tiempo de las solicitudes y del comando entero viene ahora de cli-core** (`timeLimit`, `withTimeLimit`, `withDeadline`), no de una copia propia en max. El comportamiento es el mismo: el temporizador se detiene en cuanto termina el trabajo.
+
+## 0.120.0 — 26.11.2026
+
+### Novedades
+
+- **`max <профиль> session status` dice si el perfil tiene la sesión iniciada y con qué cuenta**, solo con los datos de este ordenador. Con `--check` pregunta a MAX si la sesión funciona, y no muestra el número de teléfono (está en `account show`). Desde cli-core 1.3.0 (antes 1.0.0).
+
+### Cambios que pueden romper scripts
+
+- **Los perfiles de este ordenador los muestra ahora `max session list`, y se eliminó `max account list`** (WC-ACCT-12, WC-CMD-8). La respuesta es la misma, la consulta también (`profile:`, `current:`), y no hace falta perfil. El nombre antiguo ya no existe: un script que llama a `max account list` debe llamar a `max session list`. `account show`, `account update`, `account sessions` y los demás comandos `account` se mantienen.
+- **El almacén pasa a la versión 77** al abrirlo por primera vez (cli-core 1.1.0 y 1.2.0). Como cualquier migración del almacén, solo va hacia delante.
+
+### Corregido
+
+- **max se presenta como el cliente web de MAX de la versión actual** (26.11.11, Chrome 158). MAX rechaza un cliente de una versión que ya no admite.
+
+## 0.119.0 — 25.11.2026
+
+### Cambios que pueden romper scripts
+
+- **`max` está compilado sobre cli-core 0.714.0 y cli-base 0.125.0** (antes 0.681.0 y 0.106.0). Lo más visible:
+  - Si el llavero del sistema no responde, el comando lo dice (`keyring.unreachable`) y explica cómo arreglarlo. Antes respondía que no habías iniciado sesión, aunque el token estaba en el llavero. El inicio de sesión (`session start`, `setup`) sigue guardando entonces el token en un archivo privado, como antes, y `max serve` y una ejecución por temporizador lo tratan como un fallo temporal y lo intentan más tarde.
+  - `mcp serve --profiles all` arranca también en un ordenador sin perfil: muestra las herramientas, y cada llamada responde cómo crear el primer perfil.
+  - Se añadieron `messages scheduled cancel|edit|send`. MAX todavía no los admite, y los comandos responden que este mensajero no puede hacerlo.
+- **La entrada del MCP Registry pregunta qué perfiles servir.** Antes arrancaba `mcp serve --profiles all`, y un cliente que instalaba el servidor desde el registro recibía todas las cuentas del ordenador, aunque el propietario no las había elegido. Ahora `--profiles` es un argumento obligatorio con el ejemplo `personal`: el cliente pide un perfil, una lista separada por comas o `all`. Por qué: un CLI nunca elige una cuenta por el propietario ([WC-MCP-9](https://github.com/WireCatLabs/cli-base/blob/main/docs/standards/mcp.md#wc-mcp-9--a-server-serves-the-profiles-it-is-told-with-one-connection-for-each)). Ten en cuenta: un cliente configurado con la entrada antigua mantiene `--profiles all` hasta que se configure de nuevo; un servidor añadido a mano o con `mcp config` no cambia.
+- **`max` está compilado sobre cli-core 1.0.0 y cli-base 1.0.0.** Al abrirlo por primera vez, el almacén pasa a la versión 73: un número de registro nunca se asigna dos veces, y después solo las herramientas sobre cli-core 1.0 pueden abrir el almacén. Actualiza todos los CLI de WireCat instalados antes de ejecutar esta versión. Antes del cambio se escribe una copia para volver atrás. Sin ella, el cambio no empieza.
+- **Una llamada por MCP que nombra un lugar prohibido responde `permission_error`**, no `validation_error`. Antes de cada llamada por MCP, cada opción y argumento con un archivo o carpeta local se comprueba por su ruta real: una llamada no puede nombrar la carpeta de claves, la carpeta de una herramienta de WireCat ni el almacén. La ejecución en la terminal no cambia.
+- **`schedule exec` ya no está disponible por MCP.** Solo ejecuta un archivo de programación de su propia carpeta de programaciones. Un agente ejecuta una programación guardada con `schedule run <name>`.
+
+## 0.118.0 — 17.11.2026
+
+### Corregido
+
+- **Un reintento de envío ya no va a la vez que el primer intento.** El comando y `max serve` esperaban la respuesta de MAX igual, 30 segundos cada uno. Si MAX respondía justo al límite de ese plazo, el comando llegaba a enviar el mensaje otra vez mientras el servidor todavía esperaba la respuesta al primero. Ahora el comando espera al servidor 5 segundos más: primero llega la respuesta del servidor, y el reintento sale solo después del primer intento. Tampoco antes había una segunda copia en los casos comprobados: MAX reconoce un reintento por el mismo número de envío y no crea el mensaje de nuevo. Pero nadie había comprobado dos solicitudes así enviadas a la vez.
+
+## 0.117.0 — 16.11.2026
+
+### Novedades
+
+- **La habilidad para agentes es casi ocho veces más corta**: `SKILL.md` ocupa unos 9 KB en lugar de 71 KB, es decir, unos 2200 tokens en cada turno del agente en lugar de 17 000. Conserva el perfil, las tareas principales, los límites y la forma de la salida. El resto (búsqueda, envío, el bot, MCP, adjuntos, estadísticas y demás) está en `skills/max-cli/references/`, y `SKILL.md` dice cuándo leer cada archivo. No se perdió ninguna regla.
+- **`max skill install` instala toda la carpeta de la habilidad**, junto con `references/`, y `max skill show <имя>` imprime uno de sus archivos (`max skill show search`), para un agente que leyó la habilidad sin la carpeta.
+
+### Cambios que pueden romper scripts
+
+- **`max` está compilado sobre cli-core 0.681.0 y cli-base 0.106.0** (antes 0.674.0 y 0.103.0). Detalles en el [historial de cambios de cli-base](https://github.com/WireCatLabs/cli-base/blob/main/CHANGELOG.md).
+
+### Corregido
+
+- **La habilidad llamaba a las solicitudes para unirse a un canal `requests accept` y `requests decline`**, pero los comandos se llaman `chats requests confirm` y `chats requests reject`.
+
+## 0.116.0 — 16.11.2026
+
+### Novedades
+
+- **El paquete contiene `contracts/wirecat.json`**: WireCat Desktop muestra `max` con sus comandos, permisos y textos de inicio de sesión incluso antes de instalarlo, y `max --wcat-describe` responde en el segundo formato con el hash de este archivo. La lista de direcciones a las que se conecta `max` todavía no está declarada, y Desktop lo indica.
+
+### Cambios que pueden romper scripts
+
+- **`max` está compilado sobre cli-core 0.674.0** (antes 0.665.0) y cli-base 0.103.0 (antes 0.101.0). El almacén común pasa a la versión 67, así que actualiza también las demás herramientas de WireCat que trabajan con él. Detalles en el [historial de cambios de cli-core](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+- **`projects evidence` y `projects status` aceptan `--purposes`** en lugar de `--purpose` (cli-core 0.674.0). El nombre antiguo está oculto y funciona una versión más.
+- **Un comando sin el perfil que necesita responde con el motivo `profile.missing`** (cli-core 0.674.0), así que un script lo reconoce por el motivo, no por el texto.
+
+### Corregido
+
+- **Una opción que un agente adivinó para buscar o leer mensajes responde con una forma que funciona** (cli-core 0.672.0). `--since`, `--before` y similares en `search messages` indican dónde poner la fecha, y `--chat` en `messages list`, que el chat va como primer argumento.
+
+## 0.115.0 — 15.11.2026
+
+### Cambios que pueden romper scripts
+
+- **Un agente ya no puede borrar un chat ni vaciar su historial por MCP** (cli-core 0.664.0; ahora sobre 0.665.0, antes 0.662.0). Por MCP, el nivel `ask` pasaba sin pregunta, y un agente podía borrar un chat entero de tu cuenta de MAX sin preguntarte. `chats delete` y `chats clear` quedan ahora solo en la línea de comandos, donde `ask` sigue preguntando.
+- **Las listas sin `--limit` muestran el `defaults.limit` configurado** (20 si no está definido), así que `metadata sync` y `tags rebuild` toman 20 en lugar de 50 (cli-core 0.663.0).
+- **`models chats show|set allowed|ask|denied`** decide si el texto de los chats se puede enviar a un modelo fuera de este ordenador (cli-core 0.664.0). Con `denied`, los comandos `conversations embed` y `conversations links rebuild --analyze` se niegan con ese modelo incluso con `--yes`. Solo el propietario puede relajar la regla.
+
+### Corregido
+
+- **Todas las opciones de tiempo leen una misma gramática** (cli-core 0.663.0): ISO con o sin segundos y zona, una fecha sin hora, `today`, `yesterday`, `30m`, `2h`, `7d`.
+- **`tasks scan`, `conversations embed` y `conversations links rebuild` aceptan `yes` por MCP** (cli-core 0.663.0 y 0.664.0), así que un agente ya no se detiene en la vista previa.
+- **`search conversations` responde a una pregunta larga sobre un almacén grande**: si la parte por palabras no llegó a tiempo, la parte por significado responde igualmente (cli-core 0.664.0).
+
+## 0.114.0 — 14.11.2026
+
+### Cambios que pueden romper scripts
+
+- **El nivel `readonly` ya no detiene la sincronización** (cli-core 0.662.0, antes 0.659.0). Los comandos que solo traen datos de MAX al almacén local (`sync`, `messages sync`, `contacts sync`, `metadata sync`, `store gaps repair`, `--sync-first`) funcionan con `readonly`; `deny` sigue prohibiéndolos. Los comandos que escriben archivos del propietario o se conectan a otro servicio siguen detenidos por `readonly`. Si un perfil dependía de `readonly` para no sincronizar, pon la clave en `deny`.
+- **Las fechas en las consultas de listas se leen en la zona horaria del ordenador** (cli-core 0.661.0). `today` y una fecha sin hora en `tasks list`, `chats list` y otras listas empezaban en UTC; ahora empiezan a la medianoche local, como en la búsqueda.
+- **La herramienta MCP `messages_photo` acepta `attachment`, empezando por 1** (cli-core 0.661.0), como `attachments_show`. Antes aceptaba `index` desde 0.
+- **La búsqueda en el servidor ya no envía a una persona de `to:` o `cc:` como remitente** (cli-core 0.660.0); el almacén sigue filtrando por ellos.
+
+## 0.113.0 — 14.11.2026
+
+### Cambios que pueden romper scripts
+
+- **Borrar mensajes ya no pregunta, y las reglas de respuesta automática activadas envían** (cli-core 0.659.0, antes 0.656.0). `messages delete`, `bot messages delete` y `bot comments delete` borran sin preguntar y sin `--allow-dangerous`; si quieres la pregunta, pon `messages.delete: ask` en el perfil. `replies.send` es ahora `allow`, y `serve` envía las respuestas de las reglas que activaste; una regla nueva se sigue creando desactivada, y `replies.send: deny` detiene todas las respuestas automáticas. Detalles en el [historial de cambios de cli-core](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+
+### Corregido
+
+- **Una configuración común con un error pequeño se corrige al leerla.** `~/.config/WireCat/config.json` con marca de orden de bytes (BOM), un comentario, una coma de más o una coma que falta entre dos líneas se corrige en el sitio, y el archivo anterior queda al lado como `config.json.bak-<время>`. Para los demás errores, el mensaje indica la línea, la columna y la corrección probable.
+
+## 0.112.0 — 13.11.2026
+
+### Novedades
+
+- **`doctor reports create` da un enlace listo para una incidencia nueva** en `issue_url` y en la pista. El título y el texto de la incidencia solo llevan la versión, el sistema y el código de error de la ejecución fallida; el archivo del informe se queda en el ordenador hasta que lo adjuntes tú.
+- **`contacts context` y `contacts prepare` nombran las llamadas grabadas de la persona** en `meetings[]`.
+- **La primera pantalla de `max --help` nombra `pbx`**, la herramienta de WireCat para llamadas de Asterisk.
+
+### Cambios que pueden romper scripts
+
+- **Compilado sobre cli-core 0.647.0** (antes 0.642.0). Detalles en el [historial de cambios de cli-core](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+- **`doctor reports` se describe igual que en los demás CLI de WireCat.** El grupo no cambia nada, y su descripción breve y la de `doctor report` coinciden con las comunes.
+- **Una huella desactualizada del proyecto de reunión es ahora `conflict`, no `configuration_error`** (motivo `meeting-project.stale`). Un script que comprueba el código de error pasa a `conflict`.
+- **Compilado sobre cli-core 0.651.0** (antes 0.647.0). Detalles en el [historial de cambios de cli-core](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+- **`stats tasks show` ya no tiene `--chat`:** el chat se nombra en la consulta, `-- chat:"Работа"`.
+- **`store reset` ya no se ofrece por MCP:** necesita el `--yes` común, que una llamada de un agente no pasa.
+- **`doctor reports` es ahora común a todos los CLI de WireCat.** El texto está en inglés, como en los demás CLI. `create` ya no imprime un enlace listo para una incidencia nueva ni pasos en ruso: nombra el archivo y la dirección donde adjuntarlo (`send_to`). `create` no sobrescribe un archivo existente, sino que se niega con el motivo `doctor.report-exists`.
+- **En `--help` y en la [lista de comandos](./commands.md), la línea Returns aparece solo en los comandos con una respuesta descrita.**
+- **Compilado sobre cli-core 0.656.0** (antes 0.651.0). Detalles en el [historial de cambios de cli-core](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+
+### Corregido
+
+- **Un error en `MAX_PROFILE` también enumera los perfiles de este ordenador** (`profile.unknown`), como un error en la primera palabra del comando.
+- **max sabe qué chats silenciaste.** MAX lo comunica al iniciar sesión, y `chats list` guarda `muted` y `muted_until` en el almacén. Ahora `muted:true` en una consulta encuentra los chats silenciados, y `messages sync --all` los omite sin `--with-muted`, como en los demás mensajeros de WireCat.
+- **`config set` acepta los ajustes comunes de WireCat.** `picture_search`, `history_dialog_days`, `history_group_days`, `history_group_members_max`, `history_muted`, `keep_store_runs_for_days` y `record_input "failed"` se rechazaban como «no es un ajuste de max», aunque max los lee, y la [búsqueda](./search.md) y la [referencia de ajustes](./configuration-reference.md) aconsejan definirlos. El modelo de voz se sigue definiendo con `transcribe_model`.
+- **`--timeout` y `MAX_TIMEOUT` entienden horas y días:** `--timeout 6h`, `1d`. Antes solo había `ms`, `s` y `m`, y el ejemplo `--timeout 6h` del [archivo](./archive.md) se rechazaba.
+- **Un rechazo `confirmation_required` nombra la clave de permiso** en `details.permission`, como en los demás CLI de WireCat.
+- **El [lenguaje de consultas](./query-language.md) describe ahora `*часть*`, `from:Имя*` y el campo `muted:`.**
+- **Una configuración común que no se puede leer ya no deja max en solo lectura.** Una configuración de WireCat (`~/.config/WireCat/config.json`) con marca de orden de bytes (BOM), JSON roto, una carpeta en lugar de un archivo o una forma antigua de la sección `setup` limitaba todos los perfiles a lectura, y el servidor MCP ocultaba `messages sync`. Ahora solo lo limita tu propia respuesta «solo lectura», e incluso entonces `messages sync` está disponible por MCP: solo lee el mensajero al almacén local (cli-core 0.656.0).
+
+### Seguridad
+
+- **`account remove` en una ejecución donde solo se movió la carpeta de ajustes (`MAX_CONFIG_DIR`) ya no toca tu sesión real de MAX.** Se queda en la lista `kept` con un motivo.
+- **Una respuesta de la Bot API que redirige a otro servidor se rechaza.** Las solicitudes `max <profile> bot …` van solo a la dirección de la Bot API; una redirección a otro servidor es un `configuration_error` con el motivo `network.host-undeclared`, y la solicitud no se envía allí.
+
 ## 0.111.0 — 12.11.2026
 
 ### Novedades
@@ -2434,7 +2593,7 @@ Los comandos siguen una misma regla: primero el objeto y después la acción. Lo
 
 ### Novedades
 
-- **`max bot` usa el Bot API oficial.** `max bot auth set` valida y guarda el token separado de la cuenta personal. Perfil primero: `max рабочий bot me`. `max bot me` muestra el bot; `max bot api <операция>` ejecuta las 33 operaciones con parámetros y cuerpo JSON, generadas desde la [especificación oficial](https://github.com/WireCatLabs/max-cli/blob/v0.111.0/docs/dev/bot-api-coverage.md). IDs mayores que 2^53 son cadenas para conservar dígitos; los scripts deben tratarlos así.
+- **`max bot` usa el Bot API oficial.** `max bot auth set` valida y guarda el token separado de la cuenta personal. Perfil primero: `max рабочий bot me`. `max bot me` muestra el bot; `max bot api <операция>` ejecuta las 33 operaciones con parámetros y cuerpo JSON, generadas desde la [especificación oficial](https://github.com/WireCatLabs/max-cli/blob/v0.123.0/docs/dev/bot-api-coverage.md). IDs mayores que 2^53 son cadenas para conservar dígitos; los scripts deben tratarlos así.
 - **Comandos prácticos para bots.** `max <имя> bot messages send <чат> <текст>` envía a un chat por número, a una persona como `user:<номер>` o por el título de un chat que el bot ya ha visto; también hay `edit`, `delete`, `list` y `get`. `max <имя> bot chats list` muestra los chats que ha visto el bot; también están `chats get|pin|unpin|leave|action`. `max bot list` muestra todos los nombres con un token de bot.
   Por qué «que ha visto»: MAX no ofrece una lista de chats del bot, por lo que `max` los recuerda por su cuenta.
 - **Destinatarios y registro del bot.** `max <имя> bot recipients add|list|remove|off`, `max <имя> bot sends list`. Se comprueban todas las escrituras, incluidas `bot api`. Aún no hay límite por hora; llega en 0.17.0. Consulta [Bots](./bot.md).

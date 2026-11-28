@@ -63,7 +63,7 @@ No aparecen secretos: el archivo no dispone de campos para guardarlos.
 
 ## Archivo
 
-`~/.config/max-cli/config.json` en Linux; rutas en otros sistemas - en [guía de configuración](./configuration.md#где-лежит-файл). El primer comando que lee la configuración, por ejemplo `config show`, `account list` o `chats list`, lo crea con `limit`, `keep_runs_for_days`, `sends_per_hour`, `update_check` y `skill_hint` en `defaults`. El archivo se crea y `max personal config set` lo escribe con permisos `0600`; su carpeta, con `0700`. `max personal doctor` nombra en `files.problems` el archivo o la carpeta que otros usuarios pueden leer e imprime el `chmod` que lo corrige. `max personal doctor` solo lee el archivo: si no existe, responde `config.found: false` y no lo crea.
+`~/.config/max-cli/config.json` en Linux; rutas en otros sistemas - en [guía de configuración](./configuration.md#где-лежит-файл). El primer comando que lee la configuración, por ejemplo `config show`, `session list` o `chats list`, lo crea con `limit`, `keep_runs_for_days`, `sends_per_hour`, `update_check` y `skill_hint` en `defaults`. El archivo se crea y `max personal config set` lo escribe con permisos `0600`; su carpeta, con `0700`. `max personal doctor` nombra en `files.problems` el archivo o la carpeta que otros usuarios pueden leer e imprime el `chmod` que lo corrige. `max personal doctor` solo lee el archivo: si no existe, responde `config.found: false` y no lo crea.
 
 Los nombres de los ajustes se escriben en snake_case: `sends_per_hour`, `keep_runs_for_days`, `models.<назначение>.base_url`.
 
@@ -99,11 +99,14 @@ Los nombres de los ajustes se escriben en snake_case: `sends_per_hour`, `keep_ru
 | `history_dialog_days` |cuántos días atrás lee `messages sync` un chat personal, de 1 a 1095| `messages sync --full-history` | `1095` |
 | `history_group_days` |cuántos días atrás lee `messages sync` un grupo, de 1 a 1095| `messages sync --full-history` | `365` |
 | `history_group_members_max` |`messages sync` no lee el historial de un grupo con más personas que este número; `store status` muestra lo que se omitió. Los mensajes nuevos de `serve` se guardan siempre| `messages sync --full-history` | `50` |
+| `history_muted` | si `messages sync --all` lee también los chats silenciados; sin el campo se omiten | `messages sync --all --with-muted` | `false` |
+| `picture_search` | buscar imágenes por lo que muestran, con un modelo en este ordenador (`max images embed`, `search`); el modelo se descarga aparte: `max images models download clip-b32` | — | `false` |
 | `search_reranker` | con qué modelo `search messages --discover` reordena los primeros 50 resultados: `mmarco`, `bge-reranker-v2-m3` u `off`. Solo actúa cuando el modelo está descargado (`max personal models download mmarco`); no se descarga solo | — | `mmarco` |
 | `record` | si se registran las ejecuciones correctas; las fallidas se registran también con `false` ([diagnóstico](./diagnostics.md)) | `--record`, `--no-record` | `true` |
-| `record_input` | si el registro de ejecución guarda la línea de comandos tal como la escribiste; `false` oculta lo escrito, los secretos se ocultan siempre ([diagnóstico](./diagnostics.md#что-вы-набрали)) | — | `true` |
+| `record_input` | si el registro de ejecución guarda la línea de comandos tal como la escribiste; `false` oculta lo escrito, `failed` lo guarda solo en las ejecuciones fallidas, los secretos se ocultan siempre ([diagnóstico](./diagnostics.md#что-вы-набрали)) | — | `true` |
 | `keep_runs_for_days` | cuántos días se guardan los registros de ejecuciones fallidas | — | `30` |
 | `keep_successful_runs_for_days` | cuántos días se guardan los registros de ejecuciones correctas | — | `7` |
+| `keep_store_runs_for_days` | cuántos días se guardan los registros de ejecuciones correctas que cambiaron el almacén, incluso con `record: false` | — | `3` |
 | `runs_size_limit_mb` | cuántos megabytes puede ocupar la carpeta de ejecuciones; al superarlo se borran primero las correctas más antiguas | — | `200` |
 | `permissions` |niveles de derechos para recursos y comandos: `deny`, `readonly`, `ask`, `allow`; la clave más precisa tiene prioridad ([abajo](#права-доступа))|—; `--yes` y `--allow-dangerous` solo responden a `ask`, `deny` no eliminan|todo `allow`, excepto: eliminación, terminación de otras sesiones y algunos cambios irreversibles más - `ask`; respuestas automáticas `replies.send` – `deny`|
 | `sends_per_hour` |cuántos mensajes puede enviar un perfil en una hora, junto con reenvíos, ediciones, pines con notificaciones, mensajes eliminados, personas agregadas a grupos y solicitudes aceptadas de membresía; over - falla con código `8`. **El límite de bot** se establece solo en la sección `bot`; sin él el bot no está limitado ([enviar protección](./security.md#защита-от-отправки-не-туда))| — |`30`, el bot no lo tiene|
@@ -124,7 +127,7 @@ Los nombres de los ajustes se escriben en snake_case: `sends_per_hour`, `keep_ru
 
 ⚠ **`timeout_ms` y `--timeout` son distintos.** `timeout_ms` limita la espera de **una respuesta** de MAX. `--timeout` limita **todo el comando**. Una lectura incluye conexión, INIT, LOGIN, resolución del nombre del chat y la propia petición, por lo que su duración puede ser varias veces `timeout_ms`.
 
-Los formatos difieren deliberadamente: `timeout_ms` es un número de milisegundos en el archivo; `--timeout` exige una unidad (`30s`, `2m`, `500ms`). `--timeout 30` se rechaza para evitar confundir segundos y milisegundos, con errores de hasta treinta veces.
+Los formatos difieren deliberadamente: `timeout_ms` es un número de milisegundos en el archivo; `--timeout` exige una unidad (`30s`, `2m`, `6h`, `500ms`). `--timeout 30` se rechaza para evitar confundir segundos y milisegundos, con errores de hasta treinta veces.
 
 No hay campo para `--timeout`: el presupuesto corresponde a una ejecución, no a una preferencia duradera.
 
@@ -258,11 +261,12 @@ El área de "perfil" incluye `defaults`, `profiles.<имя>`, `personal.defaults
 
 |Llave|Tipo o valor válido|Región|
 |---|---|---|
-| `limit`, `timeout_ms`, `keep_runs_for_days`, `sends_per_hour` |entero ≥ 1|perfil|
+| `limit`, `timeout_ms`, `keep_runs_for_days`, `keep_successful_runs_for_days`, `keep_store_runs_for_days`, `runs_size_limit_mb`, `sends_per_hour` |entero ≥ 1|perfil|
 | `requests_per_minute` |entero ≥ 0|perfil|
 | `history_dialog_days`, `history_group_days` |entero de 1 a 1095|perfil|
 | `history_group_members_max` |entero ≥ 1|perfil|
-| `color`, `record`, `record_input` | boolean |perfil|
+| `color`, `record`, `history_muted`, `picture_search` | boolean |perfil|
+| `record_input` | boolean o `failed` |perfil|
 | `sender_colors`, `search_catch_up`, `serve` | boolean |cuenta personal|
 | `search_reranker` | `mmarco`, `bge-reranker-v2-m3`, `off` |perfil|
 | `permissions` |objeto de rutas y niveles de comando `deny`, `readonly`, `ask`, `allow`|perfil|

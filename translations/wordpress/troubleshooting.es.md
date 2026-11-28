@@ -2,29 +2,59 @@
 title: "Cuando algo falla"
 ---
 
-Haz que `wordpress` vuelva a funcionar a partir del síntoma que ves. La mayoría de los fallos vienen de la contraseña
-de aplicación, de tu rol en WordPress o de los permisos del perfil, y cada uno tiene una comprobación que nombra la
-causa.
+Un comando se detuvo con un error, una sincronización no trajo tus entradas o el agente dice que no puede publicar. La
+mayoría de estos casos se arreglan con un paso, y el mensaje de error nombra ese paso.
 
-Buscas tu síntoma en la tabla, haces la comprobación que indica y vuelves a ejecutar el comando. Si sigue fallando,
-tienes el código de error y el nombre del perfil listos para una petición de ayuda.
+Busca lo que ves en la lista y haz lo que dice. Si el problema sigue, escríbenos con el código de error y el comando
+que ejecutaste.
 
 **En esta página:**
 
-1. [Primeras comprobaciones](#first-checks)
-2. [Síntomas y qué hacer](#symptoms-and-what-to-do)
-3. [Pide ayuda](#ask-for-help)
+1. [Qué pasó](#what-happened)
+2. [Cómo arreglarlo](#how-to-fix-it)
+3. [Comprueba que funciona](#check-that-it-works)
+4. [Pide ayuda](#ask-for-help)
+5. [Síntomas y códigos de error](#symptoms-and-error-codes)
 
-## Primeras comprobaciones
+## Qué pasó
 
-En los ejemplos, `blog` es el perfil, un nombre que elegiste para un sitio.
+- **El inicio de sesión dejó de funcionar.** La contraseña de aplicación se revocó o se escribió mal, o pertenece a
+  otro usuario.
+- **Tu rol en WordPress no lo permite.** Un Autor o un Colaborador no puede listar páginas, y un Colaborador no puede
+  publicar.
+- **El perfil no lo permite.** Tú, o un ajuste por defecto, pusisteis esta escritura en "solo lectura" o "rechazar".
+- **La copia está desactualizada.** La entrada cambió en el sitio después de la última sincronización.
+- **La sincronización se retuvo.** WordPress listó muchas menos entradas de las que tiene tu copia, así que no se marcó
+  nada como borrado.
+
+## Cómo arreglarlo
+
+1. Lee el mensaje. Nombra el paso, como el `sync` que ejecutar o el `chmod` que escribir.
+2. Ejecuta `wordpress blog session status --check`. Pregunta a tu sitio de quién es la contraseña, o muestra por qué el
+   sitio la rechazó. `blog` es el perfil, un nombre que elegiste para un sitio. Si se rechaza la contraseña, crea una
+   nueva ([cómo](./installation.md#make-an-application-password-in-wordpress)) y vuelve a iniciar sesión.
+3. Ejecuta `wordpress blog sync`, mira la entrada otra vez y vuelve a intentar el comando.
+4. Si se rechaza una escritura, busca en [permisos](./permissions.md) la línea que la permite.
+5. Si una sincronización se retuvo, comprueba primero el inicio de sesión. Si las entradas de verdad ya no están,
+   ejecuta el `sync --allow-deletions` que imprime el mensaje. [Sincronizar](./usage.md#sync) explica la retención.
+6. Busca el síntoma o el código exacto en la [tabla](#symptoms-and-error-codes).
+
+## Comprueba que funciona
 
 ```sh
 wordpress doctor                         # the version, the settings, the profiles, without the network
 wordpress blog session status --check    # asks your site whose password it is
 ```
 
-## Síntomas y qué hacer
+Luego vuelve a ejecutar el comando que falló. Está arreglado cuando termina sin error.
+
+## Pide ayuda
+
+Pregunta en [Discord](https://discord.gg/DebENqbRrJ), o abre un
+[issue](https://github.com/WireCatLabs/wordpress-cli/issues) con el código de error, el nombre del perfil y el
+comando. Nunca pegues una contraseña, un token ni contenido privado en una petición de ayuda.
+
+## Síntomas y códigos de error
 
 | Síntoma | Qué hacer |
 | --- | --- |
@@ -37,8 +67,9 @@ wordpress blog session status --check    # asks your site whose password it is
 | No hay sección **Contraseñas de aplicación** en tu perfil | El sitio necesita WordPress 5.7 o posterior con https, y un plugin o el alojamiento puede desactivar la sección. Pregunta al administrador del sitio. |
 | Una dirección de WordPress.com | Los sitios de WordPress.com no son compatibles, solo WordPress autoalojado. |
 | `posts list` está vacío | Ejecuta antes `wordpress blog sync`. Las entradas se leen de la copia que crea. |
-| `sync` nombra huecos, o faltan páginas | Un inicio de sesión de Autor o Colaborador no puede listar páginas y obtiene solo sus propias entradas, y un Colaborador solo sus borradores y sus entradas pendientes de revisión. Solo un Administrador obtiene todos los usuarios con su correo; los demás roles obtienen los autores con entradas publicadas. Inicia sesión como Administrador para una copia completa, o como Editor para todas las entradas y páginas. |
+| `sync` nombra huecos, o faltan páginas | Un inicio de sesión de Autor o Colaborador no puede listar páginas y obtiene solo sus propias entradas. Un Colaborador obtiene solo sus borradores y sus entradas pendientes de revisión. Solo un Administrador obtiene todos los usuarios con su correo, y los demás roles obtienen los autores con entradas publicadas. Inicia sesión como Administrador para una copia completa, o como Editor para todas las entradas y páginas. |
 | Falta en la copia un cambio del sitio | Ejecuta `sync`. Si la entrada no es tuya y entras como Autor o Colaborador, mira la fila anterior. |
+| `sync` no marca nada como borrado e imprime `--allow-deletions` | WordPress listó muchas menos entradas de las que tiene la copia, casi siempre porque el inicio de sesión perdió permisos. Comprueba el inicio de sesión. Si las entradas de verdad ya no están, ejecuta el `sync --allow-deletions` que imprime. Consulta [sincronizar](./usage.md#sync). |
 | `content.conflict` | La entrada cambió en el sitio desde la última sincronización. Ejecuta `sync`, mira la entrada de nuevo y vuelve a intentarlo. |
 | `content.lossy-body` | La entrada tiene galerías, columnas, contenido incrustado o iframes que Markdown no puede conservar. Cambia solo su título, extracto, etiquetas o estado, o añade `--replace-body` para escribir el cuerpo de todos modos y aplanarlos. Consulta [cuando una escritura se detiene](./usage.md#when-a-write-stops). |
 | `content.schedule-past` | `--at-time` debe estar en el futuro. |
@@ -51,9 +82,3 @@ wordpress blog session status --check    # asks your site whose password it is
 | `doctor` muestra `files.problems` | Otros usuarios del ordenador pueden leer `config.json` o entrar en su carpeta. Ejecuta cada `chmod` que imprime `doctor` después de "to make it private:". `doctor` nunca cambia por sí mismo el modo de un archivo. |
 | "the OS keyring did not answer" | El ordenador no tiene ningún llavero en marcha. Inicia sesión con `--credential-storage file`. |
 | Una escritura se rechaza | Los permisos del perfil o `WCWP_READ_ONLY` la detienen. Consulta los [permisos](./permissions.md). |
-
-## Pide ayuda
-
-Pregunta en [Discord](https://discord.gg/DebENqbRrJ), o abre un
-[issue](https://github.com/WireCatLabs/wordpress-cli/issues) con el código de error, el nombre del perfil y el
-comando. Nunca pegues una contraseña, un token ni contenido privado en una petición de ayuda.

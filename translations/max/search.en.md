@@ -62,7 +62,7 @@ max personal search conversations 'переезд на дачу'      # разг
 
 `search all` labels each match as a message (`msg:…`) or note (`note:…`). `max` does not search mail: neither `search messages` nor `search all` does. In `search messages`, `NOT has:attachment`, `has:voice` and `has:file` in the query keep only text, voice messages or files; `source:internal` and `source:file` in the `search notes` query select memo or folder notes. When a field does not apply, for example `chat:`/`from:` for notes, `search all` skips that source and explains why.
 
-Notes are archived via memo: `memo import`. Without them, `search all` only looks for messages.
+Notes are archived via memo: `memo sync --only notes`. Without them, `search all` only looks for messages.
 
 The rest of this page covers `max personal search messages`. Without `--discover`, searches within one chat can also query the MAX server ([below](#поиск-на-сервере-max---backend)).
 
@@ -139,7 +139,9 @@ max personal search messages '(кафе OR библиотека) NOT шумно'
 max personal search messages 'квартир*'                   # все слова, которые начинаются на «квартир»
 ```
 
-All adjacent query words must appear in the message. Search matches word forms: `квартира` finds «квартиру». Quotes preserve word order but also allow other forms. For an exact form, use `exact:квартира` or add `--exact` for words without an explicit field. An explicit `text:` still matches word forms. Case, stress marks, `ё` and `е` are treated alike. Typos in written message text are not corrected automatically. Word forms depend on the archive language settings.
+All adjacent query words must appear in the message. Search matches word forms: `квартира` finds «квартиру». Quotes preserve word order but also allow other forms. For an exact form, use `exact:квартира` or add `--exact` for words without an explicit field. An explicit `text:` still matches word forms. Case, stress marks, `ё` and `е` are treated alike. Word forms depend on the archive language settings.
+
+Typos in written message text are corrected only by [archive search with `--discover`](#если-помните-вопрос-а-не-точные-слова), and only for plain words without quotes, fields or wildcards. A word that is not in the archive is compared with the closest words that are: one letter of difference for a word of up to four letters, two for a longer word. Numbers are not corrected. The answer names each correction, `ыстреча → встреча` in the terminal and `corrections` with `--json`, and a message found through a correction has `match: "corrected"`. Known words come from saved messages; `max personal store rebuild` builds their list again. Search without `--discover` does not correct typos.
 
 Words without a field and `transcript:` also search saved voice transcripts, matching word forms and individual words that speech recognition may have distorted. `text:` searches written messages only; `exact:` or `--exact` for unfielded words disables matching other forms and distorted spellings.
 

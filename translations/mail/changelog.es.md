@@ -4,6 +4,56 @@ title: "Historial de cambios"
 
 Cambios destacados de `@wirecat/mail-cli`. Una sección por versión, de la más reciente a la más antigua.
 
+## 0.39.0 — 28.11.2026
+
+### Añadido
+
+- **WireCat Desktop puede ejecutar el servidor MCP de esta herramienta.** El manifiesto nombra el puerto del
+  servidor, 8753, así que Desktop arranca y detiene el servidor desde la página de la herramienta, como con las demás
+  herramientas WireCat. Antes, Desktop no tenía un puerto para él y no ofrecía servidor. Hace falta un Desktop que lea
+  el puerto del manifiesto.
+- **El manifiesto dice cómo inicia sesión Desktop y cada cuánto sincroniza.** Tres métodos de inicio de sesión, como
+  los tiene la propia lista de Desktop: Microsoft, Gmail y otro servidor de correo, cada uno
+  `{profile} session start --json --answer-stdin` con `--address`. Gmail acepta además `--client-file` y
+  `--method oauth`, y Microsoft nombra el ajuste `microsoft_client_id`. El temporizador de sincronización empieza
+  cada 5 minutos, con opciones de 5 minutos a 24 horas. Desktop mantiene su propia lista solo como respaldo.
+- **Construido sobre cli-base 1.2.0** (antes 1.0.0), que escribe en el manifiesto el puerto, los métodos de inicio de
+  sesión y el temporizador.
+
+### Corregido
+
+- **Los pasos del buzón que muestra `session start` son más sencillos.** Ya no dicen lo que la página de ayuda de un
+  proveedor omite, y el paso de Microsoft 365 nombra directamente su servidor IMAP.
+- **Las guías dicen claramente qué puede hacer un agente por MCP.** Un cambio en `ask` se ejecuta sin preguntar en
+  cuanto el agente pasa `--yes`; `deny` o `readonly` lo detienen. Lo dicen la guía principal, los ajustes, la página de
+  seguridad y la de solución de problemas, y la página de solución de problemas ahora se agrupa por lo que salió mal.
+- **Las ejecuciones de limpieza antiguas de memo se leen desde la carpeta de wcat.** memo es ahora `wcat`, y su
+  carpeta de estado pasa de `cli-memo` a `wcat`. mail-cli lee allí `mail-trash`. Cuando solo existe el antiguo
+  `cli-memo/mail-trash`, mail-cli lo mueve primero. Cuando existen los dos, no se fusiona nada: avisa una vez y lee el
+  nuevo.
+- mail ya no lleva su propia copia de cli-core: construido sobre @wirecat/cli-core 3.0.0 y @wirecat/cli-base 2.1.0,
+  necesarios para la versión 79 del almacén de WireCat.
+
+## 0.38.0 — 27.11.2026
+
+### Añadido
+
+- **Las direcciones «send as» de Gmail cuentan como tuyas.** Un perfil de Gmail con sesión iniciada con Google lee su
+  lista «send as» en cada `sync` (`users.settings.sendAs.list`, dentro del ámbito `https://mail.google.com/` que el
+  inicio de sesión ya pide) y cuenta como tuya cada dirección que Gmail aceptó, junto a `aliases`. Cuando Gmail no
+  responde, se usa la última lista leída, y `sync` dice por qué en `send_as.unread`. Un perfil con contraseña de
+  aplicación no lee ninguna lista: define allí `aliases` ([ajustes](./configuration.md)).
+
+### Cambiado — puede romper a quien llama
+
+- **mail se construye sobre cli-core 2.0.0.** El almacén pasa a la versión 78 la primera vez que se abre, y a partir
+  de ahí solo lo abren las herramientas con cli-core 2.0: una herramienta 1.x lo rechaza con `configuration_error`.
+  Actualiza cada WireCat CLI instalado y WireCat Desktop el mismo día, y detén `serve`, `mcp` y las sincronizaciones
+  antes de la primera ejecución. La migración escribe primero una copia para revertir y no se ejecuta sin ella.
+- **Un agente es `agent`, un bot remitente es `bot:<id>`.** En la salida JSON, el `type` de un autor o de quien decide
+  y de cada par de actores dice `"agent"` donde decía `"bot"`. La referencia de un bot remitente dice `bot:<id>` donde
+  decía `sender-bot:<id>`. Un `sender-bot:<id>` que pases se sigue leyendo como `bot:<id>`.
+
 ## 0.37.0 — 25.11.2026
 
 ### Añadido

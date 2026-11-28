@@ -8,9 +8,9 @@ Estas funciones están previstas y aún no están disponibles en `max`. Consulta
 
 Cuentas personales y bots: lectura, búsqueda en el archivo local, envío, grupos y canales, contactos, tareas, transcripción de voz y un servidor MCP para agentes. Consulta [todos los comandos](./commands.md) y los flujos de trabajo de [recetas](./recipes.md).
 
-## En desarrollo
+## Archivos de adjuntos disponibles
 
-- **Archivos de adjuntos.** Descargar adjuntos a una carpeta, verificar cada archivo y comprobar el archivo sin conexión.
+Ya están disponibles los archivos de adjuntos verificados, las comprobaciones sin red, las copias diarias de Linux habilitadas explícitamente y el traslado de imágenes antiguas; consulta [copias independientes](./archive.md#независимые-копии-файлов).
 
 ## Más adelante
 

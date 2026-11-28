@@ -2,8 +2,9 @@
 title: "Ajustes"
 ---
 
-Los ajustes viven en un solo archivo, `config.json`, en la carpeta que muestra `mail doctor`. Cada perfil tiene su propia parte,
-y `defaults` se aplica a todos los perfiles. Esta página explica cómo verlos y cambiarlos.
+Decide hasta dónde lee `mail` hacia atrás, qué direcciones son tuyas y qué puede cambiar un agente. Los ajustes viven
+en un solo archivo, `config.json`, en la carpeta que muestra `mail doctor`. Cada perfil tiene su propia parte, y
+`defaults` se aplica a todos los perfiles. `config` los muestra y los cambia:
 
 ```sh
 mail personal config show
@@ -27,6 +28,13 @@ correo de la carpeta Enviados es tuyo sea cual sea la dirección de la que sali�
 direcciones en el almacén; fija `aliases` para una dirección que aún no tiene correo en Enviados. El correo guardado
 antes se marca en el siguiente `sync`. El almacén conserva una dirección una vez que es tuya: `config unset aliases` no
 la retira.
+
+Un perfil de Gmail con sesión iniciada con Google también lee en cada `sync` la lista «send as» de Gmail
+([Gmail API](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.settings.sendAs/list)), y cada
+dirección que Gmail aceptó allí es tuya, igual que un alias. El ámbito `https://mail.google.com/` del inicio de sesión
+lo permite; tu propia aplicación de Google necesita la Gmail API activada (consulta
+[Gmail con OAuth](./oauth-google.md)). Cuando Gmail no responde, `sync` usa la última lista que leyó y dice por qué en
+`send_as.unread`. Un perfil con contraseña de aplicación no puede leer la lista: nombra esas direcciones en `aliases`.
 
 `read_attachments` (por defecto `true`) y `max_attachment_mb` (por defecto 10) deciden si `sync` lee el texto de los adjuntos en el
 índice de búsqueda y el archivo más grande que lee. No se guarda ningún archivo. `sync --no-attachments`, `--attachments` y
@@ -58,7 +66,9 @@ aplicación inicias sesión, y `permissions.messages.send.others`, que permite a
 ## Permisos
 
 `permissions` decide qué puede hacer un comando para este perfil: `allow`, `ask`, `readonly` o `deny`, por cada clave
-de permiso. Por MCP no hay nadie a quien preguntar, así que `ask` deja ejecutar el comando. `MAIL_READ_ONLY=1` rechaza toda escritura, diga lo que diga
+de permiso. Por MCP no hay nadie a quien preguntar, así que `ask` deja ejecutar el comando: solo `deny` o
+`readonly` detienen a un agente. El correo a otras personas es la única excepción, descrita en el envío.
+`MAIL_READ_ONLY=1` rechaza toda escritura, diga lo que diga
 `permissions`, salvo una: `rules add --sender` o `--list-id` con `--do envelope`, para un remitente o una lista que aún
 no tiene regla, que ejecuta la revisión programada del correo en memo. Queda registrada con `source: agent`
 (`rules list source:agent`). Una regla reemplazada, `--domain`, `--filter`, `--kind`, cualquier otra acción y una
