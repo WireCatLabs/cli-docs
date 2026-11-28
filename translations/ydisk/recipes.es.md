@@ -74,8 +74,8 @@ ydisk personal files publish /Documents/Flat/lease-2026.pdf
 ydisk personal files unpublish /Documents/Flat/lease-2026.pdf
 ```
 
-Cualquiera que tenga un enlace público puede abrir el archivo. En un terminal la herramienta pregunta antes. Por MCP
-sigue el permiso `files.share`, mira [conexión del agente](./mcp.md#decide-what-the-agent-may-change).
+Cualquiera que tenga un enlace público puede abrir el archivo. En una terminal la herramienta pregunta antes. Por MCP
+el enlace se crea sin preguntar salvo que `files.share` sea `deny`, mira [conexión del agente](./mcp.md#decide-what-the-agent-may-change).
 
 ## Pon en el Disk un informe que escribió el agente
 
@@ -94,7 +94,8 @@ agente no puede enviarlos al Disk por error.
 
 El agente lee el archivo, lo edita y lo escribe de vuelta con el `sha256` que leyó. Si alguien cambió el archivo
 mientras tanto, la escritura se rechaza y no se sube nada: el agente lo lee otra vez y repite la edición. Lo que
-reemplazó cada edición se guarda en este ordenador.
+reemplazó cada edición se guarda en este ordenador. En los comandos de aquí, `9f86d081…` representa el `sha256` real
+que da la descarga o `show`.
 
 Una nota de Markdown:
 
@@ -105,10 +106,11 @@ Use ydisk CLI with profile personal. In /Notes/plan.md on my Disk, tick "send th
 
 ```sh
 ydisk personal files download /Notes/plan.md --json
-ydisk personal files update /Notes/plan.md --expected-fingerprint <sha256 from the download> < plan.md
+ydisk personal files update /Notes/plan.md --expected-fingerprint 9f86d081… < plan.md
 ```
 
-La descarga da el texto completo y su `sha256`. Un texto cortado a los 200 000 caracteres no tiene `sha256`, así que
+La descarga da el texto completo y su `sha256`. La actualización lee el texto editado por stdin, aquí desde el
+archivo local `plan.md`. Un texto cortado a los 200 000 caracteres no tiene `sha256`, así que
 nunca se puede escribir de vuelta.
 
 Una hoja de cálculo:
@@ -119,7 +121,7 @@ Use ydisk CLI with profile personal. In /Work/budget.xlsx, set the March rent to
 
 ```sh
 ydisk personal files sheets show /Work/budget.xlsx "Sheet1!A1:D20" --json
-ydisk personal files sheets update /Work/budget.xlsx "Sheet1!B3:C3" --values '[[1300, "paid"]]' --expected-fingerprint <sha256>
+ydisk personal files sheets update /Work/budget.xlsx "Sheet1!B3:C3" --values '[[1300, "paid"]]' --expected-fingerprint 9f86d081…
 ```
 
 Solo cambian esas celdas; el formato, las otras hojas y las fórmulas se mantienen. Una celda con fórmula se rechaza salvo
@@ -134,17 +136,18 @@ Use ydisk CLI with profile personal. In /Work/letter.docx, replace the second pa
 
 ```sh
 ydisk personal files documents show /Work/letter.docx --json
-ydisk personal files documents update /Work/letter.docx --payload '[{"index": 1, "text": "The pond opens on Monday."}, {"insert_after": 5, "text": "Kind regards, Anna"}]' --expected-fingerprint <sha256>
+ydisk personal files documents update /Work/letter.docx --payload '[{"index": 1, "text": "The pond opens on Monday."}, {"insert_after": 5, "text": "Kind regards, Anna"}]' --expected-fingerprint 9f86d081…
 ```
 
 Los párrafos conservan su estilo. Un párrafo con un cambio controlado, una imagen, un comentario o un enlace se rechaza
 con el motivo, para que el agente te lo diga.
 
-Para deshacer una edición:
+Para deshacer una edición, toma de `files history` la `version` que quieres recuperar (aquí `5d41402a…`) y el
+`sha256` que tiene ahora el archivo:
 
 ```sh
 ydisk personal files history /Work/letter.docx
-ydisk personal files restore /Work/letter.docx <version> --expected-fingerprint <sha256 the file has now>
+ydisk personal files restore /Work/letter.docx 5d41402a… --expected-fingerprint 9f86d081…
 ```
 
 ## Deshaz un borrado

@@ -2,10 +2,22 @@
 title: "MCP y skills"
 ---
 
-Permite al agente leer reuniones guardadas y responder con fuentes. Elige instrucciones para
-un agente de terminal o MCP para una app que ejecuta herramientas locales. Una skill es un archivo
-de instrucciones; MCP es su protocolo. Ninguno inicia sesión ni descarga reuniones.
-[Importa o descarga al menos una](./installation.md#first-run) antes de preguntar por su texto.
+Pregunta a tu agente qué se decidió en la llamada de la semana pasada y recibe la respuesta con las líneas de la
+transcripción que la respaldan. Tu agente lee las reuniones guardadas en este equipo a través de `zm`, así que cita las
+propias reuniones y no su memoria.
+
+Un agente con terminal, como Claude Code o Codex, recibe una skill: un archivo de instrucciones que le dice qué
+comandos de `zm` ejecutar. Una app que ejecuta tu agente, como Claude Desktop, se conecta por MCP, el protocolo que
+usa para llamar a herramientas locales. Ninguna conexión inicia sesión ni descarga reuniones, así que
+[sincroniza o importa al menos una reunión](./installation.md#first-run) antes de preguntar por una transcripción.
+
+**En esta página:**
+
+1. [Elige la conexión](#choose-the-connection)
+2. [La skill del agente](#the-agent-skill)
+3. [El servidor MCP](#the-mcp-server)
+4. [Prueba la conexión](#try-the-connection)
+5. [Fuentes elegidas para preparar una reunión](#selected-communications-in-meeting-preparation)
 
 ## Elige la conexión
 
@@ -13,7 +25,7 @@ de instrucciones; MCP es su protocolo. Ninguno inicia sesión ni descarga reunio
 |---|---|---|
 | Codex o Gemini CLI en este equipo | `zm skill install --for agents` | Instrucciones para órdenes CLI |
 | Claude Code en este equipo | `zm skill install --for claude` | Sus instrucciones CLI |
-| App local compatible con MCP | Añadir entrada del servidor y reiniciar | Los mismos comandos, como tres herramientas |
+| Una app que ejecuta tu agente y habla MCP, como Claude Desktop | Añadir entrada del servidor y reiniciar | Los mismos comandos, como tres herramientas |
 
 Ambos llegan a los mismos comandos, con los mismos [permisos](./configuration.md#permissions) del perfil.
 
@@ -82,7 +94,7 @@ que no nombra ningún comando. `zm personal mcp config` y `zm personal mcp add` 
 
 ### Apps de navegador por HTTP
 
-`zm personal mcp serve --http --public-url https://<name>.ts.net` sirve en `127.0.0.1` para apps de IA en un
+`zm personal mcp serve --http --public-url https://zoom-laptop.example.ts.net` sirve en `127.0.0.1` para apps de agentes en un
 navegador, detrás de tu propio túnel; `--port` cambia el puerto local (8765 por defecto). Las escrituras siguen los
 permisos del perfil, igual que por stdio. Una app de navegador inicia sesión una vez con un código que el servidor
 imprime en stderr (`mcp server status` lo vuelve a mostrar); su acceso dura una hora y su renovación 30 días.
@@ -92,7 +104,7 @@ servidor en segundo plano, y `--profiles` funciona con todos ellos.
 ### Varios perfiles desde un servidor
 
 `zm mcp serve --profiles work,personal` sirve los perfiles que nombra desde un servidor, y `zm mcp serve --profiles
-all` sirve todos los perfiles de este equipo, así que una app de IA necesita una sola entrada de Zoom, no una por
+all` sirve todos los perfiles de este equipo, así que una app necesita una sola entrada de Zoom, no una por
 perfil. Cada herramienta pide entonces un `profile` obligatorio, y se indica al agente que pregunte si no nombraste
 ninguno. Una llamada se ejecuta en el propio `zm <profile> mcp serve` de ese perfil, con sus permisos. El servidor
 nombra en stderr los perfiles que sirve al iniciar.
@@ -119,7 +131,7 @@ Lista las reuniones guardadas. Abre la última y muestra fecha, texto disponible
 ```
 
 Compara la reunión con `zm personal meetings list --json` en el terminal. Si hay herramientas pero no datos,
-comprueba perfil/ruta e importa o descarga. Un chat web no ejecuta esta orden local sin una conexión compatible
+comprueba perfil/ruta y sincroniza o importa datos. Un chat web no ejecuta esta orden local sin una conexión compatible
 al equipo.
 
 ## Fuentes elegidas para preparar una reunión

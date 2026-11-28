@@ -2,17 +2,16 @@
 title: "Úsalo"
 ---
 
-Encuentra una negociación, muévela o mira qué cambió durante la noche con un comando corto, el mismo que ejecuta tu
-agente. La API de amoCRM habla con ids de embudos, de etapas y de campos, y `amo` acepta en su lugar nombres de etapas
-y etiquetas de campos.
+Mira qué negociaciones están en una etapa, mueve una o lee qué cambió durante la noche, con comandos que aceptan los
+nombres de etapas y las etiquetas de campos tal como los muestra tu cuenta. Tu agente ejecuta los mismos comandos
+cuando se lo pides con tus propias palabras.
 
-Tu agente te dice qué negociaciones están en una etapa, cómo va el embudo este mes y qué tareas están vencidas. Mueve
-una negociación, la cierra con el motivo o actualiza un cliente cuando se lo pides, y cada mañana puede enviarte un
-resumen de lo que cambió.
+Te dice cómo va el embudo este mes y qué tareas están vencidas. Cierra una negociación con el motivo o actualiza un
+cliente cuando se lo pides, y cada mañana puede enviarte un resumen de lo que cambió.
 
 Cada comando empieza con un perfil, el nombre que diste a la cuenta. `sync` copia tus negociaciones y sus clientes en
 el almacén local de WireCat en tu ordenador, y la mayoría de las lecturas responden desde ahí, también sin conexión.
-Esta página da por hecho que el perfil ha iniciado sesión, como muestra [instala y conecta](./installation.md).
+Antes, el perfil tiene que iniciar sesión, como muestra [instala y conecta](./installation.md).
 
 **En esta página:**
 
@@ -39,15 +38,16 @@ amo work config show
 
 ## Inicia sesión
 
-Crea la integración privada de la cuenta e inicia sesión en el perfil como muestra [instala y conecta](./installation.md),
-con un token o con la integración en el navegador. `amo work session status --check` muestra la cuenta y el usuario
+Inicia sesión en el perfil como muestra [instala y conecta](./installation.md). Un administrador de una cuenta de
+amoCRM inicia sesión con un clic en el navegador. Kommo, y los usuarios que no son administradores, usan un token de
+larga duración de la integración privada de la cuenta. `amo work session status --check` muestra la cuenta y el usuario
 con los que actúa un perfil.
 
 ## La primera sincronización
 
 `sync` copia en el almacén local los embudos, las negociaciones asignadas a ti y solo los contactos y empresas de esas
-negociaciones. Un administrador puede elegir compañeros cuyas negociaciones también copia, como muestran los
-[ajustes](./configuration.md#which-deals-sync-copies). Después, comandos como `deals list` leen esa copia sin
+negociaciones. Un administrador puede elegir de quién copia las negociaciones. La lista sustituye a la tuya, así que
+incluye tu propio id ([ajustes](./configuration.md#which-deals-sync-copies)). Después, comandos como `deals list` leen esa copia sin
 conexión:
 
 ```sh
@@ -100,8 +100,7 @@ Una etapa se nombra por su nombre en el embudo. `close` marca una negociación c
 propio CRM, con el motivo. `--field` pone uno de los campos propios de la cuenta por su etiqueta, tal como los imprime
 `amo work fields list deals`. El cargo de un contacto también es uno de esos campos. Cada cambio responde con un
 `operation_id`, y `--dry-run` muestra lo que haría y los permisos que comprueba, sin enviar nada. amoCRM no tiene
-ninguna llamada que borre una negociación, así que ciérrala como perdida. Los archivos de negociaciones y contactos
-todavía no están soportados.
+ninguna llamada que borre una negociación, así que ciérrala como perdida.
 
 Cuando se pierde la respuesta a una escritura, el error dice `outcome_unknown` y `amo` no la vuelve a enviar. Puede que
 amoCRM haya hecho el cambio, así que ejecuta `sync`, mira la negociación con `deals show` y vuelve a escribir solo si el

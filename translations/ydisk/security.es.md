@@ -18,7 +18,7 @@ WireCat, como el llavero, los permisos, MCP y lo que nunca llega a un registro, 
 
 | Qué | Dónde | Cómo quitarlo |
 | --- | --- | --- |
-| El token de Yandex | El llavero del sistema, o un archivo privado donde no lo hay | `ydisk personal session end`. El token sigue siendo válido en Yandex hasta que lo revoques ([abajo](#revoke-the-token-at-yandex)) |
+| El token de Yandex | El llavero del sistema, o un archivo privado donde no lo hay | `ydisk personal session end`. El token sigue siendo válido en Yandex hasta que lo revoques ([cómo revocarlo](#revoke-the-token-at-yandex)) |
 | El texto de los archivos de las carpetas elegidas, con sus nombres, rutas, tamaños, fechas y sumas MD5 | El almacén local, `wirecat.db`, compartido con las demás herramientas de WireCat | `folders remove` con el id de la carpeta de `folders list`, y luego `sync` |
 | Tus etiquetas, notas y recuerdos sobre documentos | El almacén local | `tags remove`, `notes remove` |
 | El par de carpetas de cada espejo, su última sincronización y las versiones que una sincronización reemplazó o borró aquí | `profiles/<profile>/mirrors.json` y `profiles/<profile>/mirrors/` en la carpeta de estado, legibles solo por ti | `mirrors remove <id>` olvida el par; las versiones se quedan hasta que caducan ([espejos](./mirrors.md#earlier-versions-of-a-file)) |
@@ -43,8 +43,8 @@ el token pueden haberse filtrado.
 `ydisk` guarda sus ajustes en `config.json` y su estado en las carpetas que muestra `ydisk doctor`. Habla con un solo
 servicio, la API de Yandex Disk en `cloud-api.yandex.net`. `session start` guarda el token OAuth de Yandex en el
 llavero del sistema, o en un archivo privado donde no funciona ningún llavero. El token va solo en la cabecera
-Authorization de una petición a `cloud-api.yandex.net`, nunca en una dirección, una respuesta, un registro de ejecución
-ni el diario de envíos. Las descargas y las subidas van al enlace que da Yandex (`downloader.disk.yandex.ru`,
+Authorization de una petición a `cloud-api.yandex.net`, nunca en una dirección, una respuesta ni un registro de
+ejecución. Las descargas y las subidas van al enlace que da Yandex (`downloader.disk.yandex.ru`,
 `*.disk.yandex.net`, `*.storage.yandex.net`) sin el token, y esos enlaces nunca se imprimen.
 
 Además de a Yandex, `ydisk` pregunta una vez al día al registro de npm si hay una versión más nueva, salvo que
@@ -69,20 +69,9 @@ de sesión que da, en la carpeta de estado, legible solo por ti. `ydisk personal
 ## Registros de ejecución
 
 Un registro de ejecución guarda la línea de comandos tal como la escribiste, así que `ydisk runs show` te dice qué se
-ejecutó. Aun así, un secreto se guarda como `[redacted]`: una opción con nombre de token o contraseña, una contraseña
-en un enlace, una cadena larga y opaca. Un número de teléfono se sustituye por `[redacted]` dentro de la palabra que
-escribiste, texto de mensajes incluido: uno escrito con su "+" y el prefijo del país, o de 11 a 15 dígitos seguidos,
-así que un id largo de esa longitud también se oculta. Para no guardar ninguna de las palabras que escribes, ejecuta
-`ydisk personal config set record_input false`.
-
-Un secreto también se detecta por su aspecto, en un registro de ejecución y en un mensaje de error guardado: un token
-en un formato conocido (GitHub, OpenAI, Slack, AWS, Stripe, npm y similares), una credencial `Bearer`, una cadena de
-aspecto aleatorio de 20 o más caracteres y una serie de aspecto aleatorio de 20 o más caracteres hexadecimales en
-minúscula, como una clave hexadecimal o un hash completo de commit. El valor que sigue al nombre de un secreto también
-se oculta, ya vaya tras `=`, `:` o un espacio: `password=`, `API_TOKEN=`, `password hunter2`, `pin 1234`. Algunos
-secretos parecen palabras normales y se quedan: un valor solo de letras tras un nombre de secreto y un espacio (`pin this message` se queda), una clave hexadecimal en mayúsculas, un hash corto de commit o un UUID, una contraseña corta
-escrita sin un nombre de secreto delante, y un secreto dentro de un enlace o una ruta de archivo salvo que tenga un
-formato conocido o vaya tras un nombre de secreto.
+ejecutó. Aun así, un secreto se guarda como `[redacted]`, según las reglas que comparten todas las herramientas de WireCat,
+en la [página de seguridad común](https://wirecat.dev/en/docs/security). Para no guardar ninguna de las palabras que
+escribes, ejecuta `ydisk personal config set record_input false`.
 
 ## Permisos de archivos
 

@@ -2,11 +2,22 @@
 title: "Cuando algo falla"
 ---
 
-¿Un comando no arranca, no llegan las llamadas, las horas están desplazadas o una llamada no se transcribe? Busca tu
-síntoma en la tabla. Al lado está qué comprobar y cómo arreglarlo. Después, repite el comando que falló.
+Haz que vuelvan a llegar tus llamadas a partir del mensaje que muestra `pbx`. Las horas desplazadas, una base de
+datos que rechaza al usuario y una llamada sin grabación tienen cada una su propio mensaje y su propio arreglo.
 
-Si no se arregla, escribe a soporte. Guarda para la consulta el código de error, el motivo del mensaje y el nombre del
-perfil. Un perfil es el nombre que das a la conexión con la centralita.
+Busca tu síntoma en la tabla, haz la comprobación que indica y repite el comando. Si sigue fallando, ya tienes el
+código de error y el nombre del perfil para una consulta de soporte. Un perfil es el nombre que das a la conexión con
+la centralita. Tu agente puede hacer lo mismo: cada error nombra su motivo, como `db.refused`, así que sabe qué pasó.
+
+`pbx doctor` muestra qué está configurado sin la red ni el llavero, y `pbx office session status --check` comprueba
+la conexión con los registros de llamadas.
+
+**En esta página:**
+
+1. [Síntomas y qué hacer](#symptoms-and-what-to-do)
+2. [Pedir ayuda](#asking-for-help)
+
+## Síntomas y qué hacer
 
 | Síntoma | Qué hacer |
 | --- | --- |
@@ -27,8 +38,14 @@ perfil. Un perfil es el nombre que das a la conexión con la centralita.
 | Una llamada no tiene grabación | Revisa `recordings_path` y luego `recordings_pattern`. Un archivo modificado en los últimos dos minutos se deja para la siguiente sincronización. |
 | `model.not-downloaded` | Ejecuta `pbx models download gigaam-v3`, o descarga el modelo que nombra el mensaje. |
 | Una llamada WAV, GSM o M4A no se transcribe | Instala `ffmpeg`, un programa para trabajar con audio. |
-| Una grabación aparece como demasiado larga | Una grabación de más de una hora no se transcribe. Tampoco un archivo MP3, Ogg o FLAC de más de 64 MB. |
+| Una grabación aparece como demasiado larga | Una grabación de más de una hora no se transcribe. Tampoco un archivo MP3, Ogg o FLAC de más de 640 MB. |
 | `search meetings --model` o `meetings embed` dice que falta el modelo | Ejecuta `pbx models download embeddinggemma`, o descarga el modelo que nombraste. |
 | El archivo de ajustes no se lee | `doctor` lista cada problema del archivo en `config.issues`. Ejecuta el `config unset` que indica cada uno. |
+
+## Pedir ayuda
+
+Guarda el código de error y el nombre del perfil. `pbx doctor reports create` escribe un informe del problema en un
+archivo y dice adónde enviarlo. Pregunta en [Discord](https://discord.gg/DebENqbRrJ) o abre una incidencia en el
+[repositorio de asterisk-cli](https://github.com/WireCatLabs/asterisk-cli/issues).
 
 Nunca pegues una contraseña, una grabación o una transcripción en una consulta de soporte.

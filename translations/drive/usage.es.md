@@ -2,14 +2,31 @@
 title: "Importar y organizar"
 ---
 
-Convierte las carpetas elegidas de Google en una copia local que tu agente pueda buscar y leer
-sin volver a Drive para cada pregunta. Esta guía muestra cómo elegir el alcance, comprobar lo
-guardado, actualizarlo y exportar un documento cuando otra herramienta lo necesita. Los ejemplos
-usan el perfil `personal`; sustitúyelo por el nombre de tu perfil conectado.
+Guarda en tu ordenador las carpetas de Google que elijas, para que tu agente las busque y las lea sin volver a Google
+en cada pregunta. Eliges qué copiar, compruebas lo guardado, lo mantienes al día y exportas un documento cuando otra
+herramienta lo necesita como archivo.
 
-**Sincronizar** descarga contenido compatible y actualiza su índice local. Una **copia guardada**
-conserva contenido y metadatos de esa sincronización. Una **exportación** es un archivo adicional
-que solicitas; no hace falta para buscar.
+Una sincronización descarga el texto de las carpetas elegidas y actualiza el índice de búsqueda. La copia guardada de
+cada documento, su instantánea, es lo que usan la búsqueda y las lecturas sin conexión; una exportación es un archivo
+adicional que pides, y la búsqueda no lo necesita. Los ejemplos usan el perfil `personal`, el nombre corto que diste a
+la cuenta de Google.
+
+**En esta página:**
+
+1. [Elegir la operación adecuada](#choose-the-right-operation)
+2. [Qué tipos de documentos se pueden buscar](#which-document-types-are-searchable)
+3. [Escaneos e imágenes](#scans-and-pictures)
+4. [Transcripciones de Meet y notas de Gemini](#meet-transcripts-and-gemini-notes)
+5. [Importar y comprobar cobertura](#import-a-folder-and-check-coverage)
+6. [Leer contenido y metadatos sin conexión](#read-content-and-metadata-offline)
+7. [Explorar y organizar el catálogo local](#browse-and-organize-the-local-catalog)
+8. [Mantener el índice actualizado](#keep-the-index-current)
+9. [Disco: indexar sin un directorio de exportaciones](#disk-use-index-without-an-export-directory)
+10. [Añadir etiquetas y notas](#add-tags-and-notes)
+11. [Descargar o convertir un archivo de Google](#download-or-convert-a-file-from-google)
+12. [Editar un archivo guardado en Google Drive](#edit-a-file-stored-in-google-drive)
+13. [Exportar o dejar de importar](#export-or-stop-importing)
+14. [Salida estructurada](#use-structured-output)
 
 ## Elegir la operación adecuada
 
@@ -17,7 +34,7 @@ que solicitas; no hace falta para buscar.
 | --- | --- | --- | --- |
 | Examinar antes de importar | `drive personal files list --parent FOLDER_ID` | Google, al momento | No importa documentos |
 | Leer un Google Doc ahora | `drive personal documents get DOC_ID` | Google, al momento | No importa; imprime JSON Docs |
-| Guardar en memoria un documento de Drive fuera de las carpetas sincronizadas | `drive documents add DOC_URL --profiles work,personal` | Google, con el primer perfil nombrado que lo abra | Su texto, como fuente añadida a mano. No se vuelve a sincronizar |
+| Añadir a la búsqueda un documento fuera de las carpetas elegidas | `drive documents add DOC_URL --profiles work,personal` | Google, con el primer perfil nombrado que lo abra | Su texto, como fuente añadida a mano. No se vuelve a sincronizar |
 | Mantener una carpeta buscable | `drive personal folders add FOLDER_ID`, luego `drive personal sync` | Carpeta Google y descendientes | Índice, copias y punto de sincronización |
 | Leer una fuente importada | `drive personal documents show DOC_ID` | Copia local | Nada nuevo |
 | Dar Markdown a otra herramienta | `drive personal documents export DOC_ID --output ./decision.md` | Copia local | El archivo solicitado |
@@ -48,14 +65,14 @@ incluye en la búsqueda local. La búsqueda necesita importar; exportar es opcio
 | Google Sheet | Exporta el libro como `.xlsx` y lee cada hoja | Cada hoja es un encabezado; filas como `Row 2: Column: value`, usando la primera fila textual como nombres de columnas |
 | PDF, Word (`.docx`, `.doc`), Excel (`.xlsx`), PowerPoint (`.pptx`), OpenDocument (`.odt`, `.ods`, `.odp`), RTF, HTML, EPUB, CSV o TSV subidos | Descarga y lee texto | Texto de documentos y diapositivas, cada hoja Excel y filas CSV. Un archivo omitido antes por un tipo no admitido se lee en el siguiente sync |
 | PDF escaneado sin capa de texto, imagen JPEG, PNG o WebP | Lee el texto por OCR según `read_scans`, en este equipo por defecto. Un archivo de más de 20 páginas o una imagen de más de 25 MB se guarda por nombre con la razón | Texto buscable y exportable. Con `read_scans` en `off`, buscable solo por nombre. Consulta [escaneos e imágenes](#scans-and-pictures) |
-| Imágenes con `picture_search` activado | Guarda el nombre, descarga hasta 25 MB si Google lo permite, calcula un vector y no conserva el archivo | Encuentra el contenido en `pictures`; consulta [buscar imágenes](./search.md#search-images-by-what-they-show) |
+| Imágenes con `picture_search` activado | Guarda el nombre, descarga hasta 250 MB si Google lo permite, calcula un vector y no conserva el archivo | Encuentra el contenido en `pictures`; consulta [buscar imágenes](./search.md#search-images-by-what-they-show) |
 | Slides, `.ppt`, `.xlsm`, otras imágenes (TIFF, HEIC, con `picture_search` desactivado), audio, vídeo, JSON o código | Guarda el nombre con la razón | Sin extracción ni transcripción. Buscable por nombre |
 | Acceso directo Drive | Omite | No sigue el destino |
 | Descarga restringida por Google | Guarda el nombre con la razón | Los metadatos no garantizan acceso al contenido; buscable por nombre |
 
 `drive personal config set picture_search true` activa imágenes para un perfil
 (consulta [configuración](./configuration.md)). El siguiente `drive personal sync` descarga
-imágenes y cuenta las procesadas en `pictures`. `pictures_too_large` cuenta las mayores de 25 MB,
+imágenes y cuenta las procesadas en `pictures`. `pictures_too_large` cuenta las mayores de 250 MB,
 que siguen solo por nombre. `pictures_skipped` indica que falta el modelo: el resto del sync termina
 y otro sync procesa las imágenes cuando el modelo está preparado.
 
@@ -67,7 +84,7 @@ Un sync lee por OCR el texto de un PDF escaneado (sin capa de texto) y de una im
 | `read_scans` | Quién lee el texto | Qué necesita |
 | --- | --- | --- |
 | `local` (predeterminado) | El programa `tesseract` en este equipo, en ruso e inglés. Nada sale del equipo y no se descarga nada | `tesseract` instalado, por ejemplo `sudo apt install tesseract-ocr tesseract-ocr-rus` en Debian o Ubuntu, `brew install tesseract tesseract-lang` en macOS |
-| `anthropic` u `openai` | El modelo elegido con `memo models ai set`, en la dirección propia de ese proveedor. Cada página se envía al proveedor como imagen, y el proveedor cobra cada página | `memo models ai set` con ese proveedor e imágenes permitidas (`--allow-remote`) |
+| `anthropic` u `openai` | El modelo elegido con `wcat models ai set`, en la dirección propia de ese proveedor. Cada página se envía al proveedor como imagen, y el proveedor cobra cada página | `memo models ai set` con ese proveedor e imágenes permitidas (`--allow-remote`) |
 | `off` | Nadie | Los escaneos y las imágenes se guardan solo por nombre |
 
 `drive personal config set read_scans '"anthropic"'` cambia un perfil. De un archivo se leen hasta 20 páginas, y un
@@ -96,20 +113,20 @@ El ajuste `transcripts` del perfil decide qué hace sync con ellos. No se import
 
 `drive personal config set transcripts '"include"'` lo activa. Drive no guarda ninguna marca de que un documento venga
 de Meet, así que decide el nombre. `transcript_words` sustituye las palabras (`drive personal config set transcript_words
-'["Transcript","Notes by Gemini"]'`). Las formas en ruso y español son los nombres de Google tal como se conocen y aún
-no se han visto en un Drive real. Una transcripción que también guardó una herramienta de reuniones aparece una vez en
+'["Transcript","Notes by Gemini"]'`). Si tus transcripciones tienen otros nombres, define
+`transcript_words`. Una transcripción que también guardó una herramienta de reuniones aparece una vez en
 la búsqueda de WireCat, como la reunión.
 
 Markdown/TXT se reconoce por MIME textual o sufijos `.md`, `.markdown`, `.txt`. Google exporta
-hasta 10 MB: una Sheet mayor se omite con esa razón. Los archivos de más de 50 MB se omiten antes
-de descargarse, igual que el texto de 2 000 000 caracteres o más (reduce el límite con
+hasta 10 MB: una Sheet mayor se omite con esa razón. Los archivos de más de 10 GB se omiten antes
+de descargarse (`MESSAGING_ATTACHMENT_MAX_MIB` fija otro límite, en MiB), igual que el texto de 2 000 000 caracteres o más (reduce el límite con
 [`max_text_chars`](./configuration.md#saved-settings)). Los archivos omitidos por una versión anterior
 solo por formato se leen en el siguiente sync. Renombrar no convierte un binario en texto.
 Docs incluye cuerpo, tablas y notas al pie; excluye encabezados, pies, comentarios, imágenes y
 sugerencias. Texto de búsqueda y Markdown Google son representaciones distintas: comprueba
 la exportación si importan formato o pestañas. Revisa cada fuente omitida.
 
-Un archivo ilegible se guarda con nombre, tipo, tamaño, propietarios y enlace, sin texto.
+Un archivo que `drive` no puede leer se guarda igualmente con nombre, tipo, tamaño, propietarios y enlace, sin texto.
 `drive personal sync` los cuenta en `names_only` y muestra la razón en `skipped`. `search` los encuentra
 por nombre; `not_read` indica la razón, así que abre `url` en vez de citar texto ausente.
 La búsqueda por significado los ignora. Salen del índice al borrarse, moverse fuera del alcance
@@ -153,9 +170,9 @@ termina en una carpeta padre compartida que no puedes ver.
 agrupa documentos por cuenta; moverlos en Google conserva su referencia local. Los nombres
 repetidos son seguros: selecciona la fuente por ID.
 
-Los mismos documentos importados sirven para [reunir evidencia del proyecto con Memo](./recipes.md#gather-project-context-with-memo).
+Los mismos documentos importados sirven para [reunir evidencia del proyecto con `wcat`](./recipes.md#gather-project-context-with-wcat).
 Sincroniza primero las carpetas elegidas: consultar un archivo mediante una aplicación conectada
-no lo guarda en Memo. Usa la misma base compartida en ambas herramientas y selecciona
+no lo guarda en `wcat`. Usa la misma base compartida en ambas herramientas y selecciona
 explícitamente el perfil Drive importado.
 
 ## Leer contenido y metadatos sin conexión
@@ -215,7 +232,7 @@ drive personal relationships add FOLDER_ID project:PROJECT_ID --kind related-to 
 drive personal documents context FOLDER_ID --offline --json
 ```
 
-Usa ID o URL de Google y referencias de proyecto de la misma base local. Las etiquetas, notas y relaciones reutilizan los registros compartidos. Las etiquetas de carpeta no pasan a los hijos ni cambian etiquetas o permisos Google. Renombrar o mover conserva la referencia. Las fuentes fuera del alcance seleccionado salen del catálogo activo; la reconciliación de metadatos conserva su identidad y anotaciones. Las tareas normales de eliminación de contenido siguen quitando texto y etiquetas de documento según las reglas del índice.
+Usa ID o URL de Google y referencias de proyecto de la misma base local. Las etiquetas, notas y relaciones son las mismas que cada herramienta de WireCat lee del almacén. Las etiquetas de una carpeta no pasan a los archivos que contiene, y no cambian etiquetas ni permisos de Google. Un archivo renombrado o movido conserva su referencia. Una fuente fuera de las carpetas elegidas sale del catálogo, pero conserva sus etiquetas y notas. Cuando el texto de una fuente se quita del índice, sus etiquetas de documento se van con él.
 
 El catálogo de cada cuenta está aislado, con metadatos y salida del árbol limitados. Un alcance de cualquier tamaño
 se completa en varios sync.
@@ -248,10 +265,9 @@ La sincronización normal no crea una carpeta de descargas para el usuario. Guar
 - una copia JSON con metadatos/pestañas y otra Markdown por documento;
 - ascendencia de carpetas, puntos de sincronización y tareas pendientes en el estado.
 
-Las copias permiten leer sin conexión, exportar y consultar evidencia de recuerdos. Se conservan:
-no existe modo descargar→indexar→descartar ni limpieza automática de copias. Borrarlas manualmente
-rompe esas funciones aunque quede texto buscable. Para evitar duplicados, lee/busca la caché y
-exporta solo los documentos necesarios para otra herramienta.
+La sincronización conserva estas copias: las necesitan las lecturas locales, la exportación a Markdown y los
+recuerdos. No las borres a mano; la búsqueda seguiría encontrando el texto, pero las lecturas y las exportaciones
+fallarían. Para ahorrar espacio, exporta solo los documentos que otra herramienta necesita.
 
 La base predeterminada se comparte con las demás herramientas WireCat. `DRIVE_STATE_DIR` controla copias
 y puntos de sincronización; `MESSAGING_STORE` elige la base. `DRIVE_CACHE_DIR` no reubica las copias.
@@ -293,10 +309,10 @@ drive personal files export SHEET_ID --format csv --output ./sheet.csv
 `download` guarda los bytes de un archivo subido. `export` pide a Google convertir un documento
 nativo: elige un formato compatible con su tipo — PDF o DOCX para Documentos, XLSX o CSV para Hojas
 de cálculo. CSV exporta solo la primera hoja. Google limita las exportaciones nativas a 10 MB;
-Drive limita cada descarga a 50 MB. Ninguno importa el archivo al buscador ni lo cambia en Google.
-Google Vids necesita el flujo API de larga duración y no admite estos comandos simplificados.
+un archivo subido se guarda sea cual sea su tamaño. Ninguno importa el archivo al buscador ni lo cambia en Google.
+Google Vids necesita el flujo API de larga duración, y estos comandos no lo admiten.
 
-Un archivo existente, incluido un enlace simbólico, se rechaza antes de descargar. Usa `--overwrite`
+Un archivo existente, incluido un enlace simbólico, se rechaza antes de descargar. Usa `--replace`
 para sustituirlo. El resultado contiene el ID y el número de bytes, sin nombre del documento ni ruta
 local. Ambos escriben un archivo local, así que `--read-only` y `DRIVE_READ_ONLY=1` los rechazan; `--dry-run` muestra el plan
 sin descargar. El comando existente `documents export --output PATH` escribe una copia Markdown
@@ -362,8 +378,8 @@ drive personal sync --json
 
 Exportar rechaza sobrescribir. Quitar una raíz reconcilia las copias administradas y registros
 indexados en la siguiente sincronización; las fuentes cubiertas por otra raíz permanecen.
-Los originales Google y exportaciones independientes no cambian. Reconciliar fuentes no garantiza
-reducir el archivo SQLite ni borrar cada nota creada por separado.
+Tus archivos de Google y tus propias exportaciones se quedan. El archivo de la base no se hace más pequeño por sí
+solo, y las notas que creaste por separado se quedan.
 
 Comprueba que listado y búsqueda coinciden con el alcance elegido. Sigue con
 [búsqueda](./search.md) o [recetas completas](./recipes.md).

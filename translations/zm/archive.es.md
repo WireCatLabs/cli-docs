@@ -2,10 +2,26 @@
 title: "Archivo local"
 ---
 
-Mantén el texto consultable y copia las grabaciones antes de que Zoom las elimine por retención.
-Elige obtener reuniones del anfitrión, importar una transcripción o archivar audio/vídeo en la nube.
-El texto de la base y los medios de una carpeta son copias distintas; una copia de vídeo no se vuelve
-consultable automáticamente en la base.
+Mantén cada reunión consultable en tu equipo y conserva las propias grabaciones después de que Zoom las borre. Zoom
+guarda las grabaciones y transcripciones en la nube solo mientras lo permite la retención de la cuenta, así que una
+copia aquí es lo que deja a tu agente leer las llamadas del año pasado.
+
+Tú eliges qué conservar: el texto de las reuniones que organizas, los archivos de transcripción que ya tienes o el
+audio y el vídeo. El texto de las reuniones entra en el almacén local, donde la búsqueda lo encuentra. Una copia de
+grabaciones es una carpeta de archivos y solo se puede buscar después de importar sus transcripciones.
+
+**En esta página:**
+
+1. [Elige qué conservar](#choose-what-to-keep)
+2. [Dónde se guardan las reuniones](#where-meetings-are-stored)
+3. [Sincroniza las reuniones que organizas](#pull-hosted-meetings)
+4. [Transcripciones descargadas](#downloaded-transcripts)
+5. [Observar nuevas reuniones](#watch-for-new-meetings)
+6. [Archivar grabaciones en la nube](#archive-cloud-recordings)
+7. [Bloqueos y recuperación](#locks-and-recovery)
+8. [Copias diarias](#daily-backups)
+9. [Leer e importar transcripciones archivadas](#read-and-import-archived-transcripts)
+10. [Transcribir audio local](#transcribe-local-audio)
 
 ## Elige qué conservar
 
@@ -22,34 +38,35 @@ obtención repetida o copia diaria.
 
 ## Dónde se guardan las reuniones
 
-Acceso, grabaciones y comandos remotos funcionan sin la base de reuniones. Importación, descarga,
-seguimiento y lectura usan el adaptador SQLite publicado: abre conexiones al necesitarlas y las
-cierra antes del resultado. `MESSAGING_STORE` elige la base compartida. Modelo, exportación y procesamiento
-vienen de `@wirecat/cli-core/meetings`.
+Las reuniones sincronizadas e importadas van a `wirecat.db`, el almacén local que comparten las demás herramientas
+de WireCat, así que una sola búsqueda cubre tus reuniones, chats y correo. `MESSAGING_STORE` apunta zm a otro archivo.
+Un `messages.db` antiguo y sus archivos `-wal` y `-shm` se quedan donde están. El acceso, las descargas de grabaciones
+y los cambios en reuniones de Zoom no usan el almacén. Las grabaciones se descargan en la carpeta que indicas y no se
+pueden buscar hasta que [las importes](#read-and-import-archived-transcripts).
 
-La base es `wirecat.db`. Abrirla conserva los archivos antiguos `messages.db` y sus archivos
-`-wal` y `-shm`. Gestiona su conservación aparte de importar o leer reuniones.
+Elige un [perfil local](./sessions.md#select-a-local-profile) antes de importar o sincronizar.
 
-Elige un [perfil local](./sessions.md#select-a-local-profile) antes de importar o descargar.
+<a id="pull-hosted-meetings" />
 
-## Descargar reuniones organizadas
+## Sincroniza las reuniones que organizas
 
-Selecciona la API, descarga un periodo reciente y comprueba el resultado:
+Selecciona la API, sincroniza un periodo reciente y comprueba el resultado:
 
 ```sh
 zm config set source api
 zm personal meetings sync --lookback-days 7
 zm personal meetings list --json
-zm personal meetings transcript <meeting-id> --json
+zm personal meetings transcript 1 --json
 ```
 
-Usa un ID de la lista. `zm personal meetings sync` obtiene reuniones del anfitrión y participantes, transcripciones
+Usa un ID de la lista en lugar de `1`. `zm personal meetings sync` obtiene reuniones del anfitrión y participantes, transcripciones
  y resúmenes disponibles. No crea texto ausente. Comprueba [generación y retención](./zoom-app.md#before-your-first-zm-meetings-sync)
 si falta la transcripción.
 
 `meetings sync --lookback-days 7` revisa siete días; `meetings sync --since-time 2026-10-01` recupera transcripciones tardías
-anteriores. El cursor no garantiza esa revisión. Serializa descargas de una cuenta para evitar
-crear eventos simultáneos. Una reunión fallida no cambia el cursor y se puede reintentar.
+anteriores. El cursor no garantiza esa revisión. Ejecuta una sola sincronización a la vez para la misma cuenta,
+para que dos sincronizaciones no creen los mismos eventos. Una reunión fallida no cambia el cursor y la siguiente
+sincronización puede reintentarla.
 
 ## Transcripciones descargadas
 
@@ -110,12 +127,12 @@ bloqueada detiene esa entrega y no empieza otro ciclo.
 
 ```sh
 zm personal recordings list --since-time 2026-10-01 --until-time 2026-10-10 --json
-zm personal recordings show <zoom-occurrence-uuid> --json
-zm personal recordings download <zoom-occurrence-uuid> --output-dir ./zoom-archive --json
+zm personal recordings show aBcD1234EfGh5678IjKl9w== --json
+zm personal recordings download aBcD1234EfGh5678IjKl9w== --output-dir ./zoom-archive --json
 zm personal recordings archive check ./zoom-archive --offline --json
 ```
 
-Sustituye `<zoom-occurrence-uuid>` por el UUID devuelto en la lista, no un ID local o número de reunión
+Usa un UUID de la lista de grabaciones en lugar del inventado, no un ID local o número de reunión
 Zoom. El recibo identifica archivos guardados y no disponibles. La verificación compara archivos con
 su manifiesto; no demuestra que Zoom tuviera todas las grabaciones. Si la lista está vacía, comprueba
 datos, cuenta anfitriona, disponibilidad y permisos antes de ampliar el periodo. Sin `--until-time` la lista termina
@@ -176,8 +193,8 @@ Elige destino absoluto y zona del temporizador:
 ```sh
 zm personal recordings schedule create --name daily --output-dir /home/AliceExample/zoom-archive --since-time 2026-01-01 --at 03:15 --timezone Europe/Madrid --json
 zm personal recordings schedule list --offline --json
-zm personal recordings schedule run <schedule-id> --jsonl
-zm personal recordings schedule disable <schedule-id> --yes --json
+zm personal recordings schedule run daily --jsonl
+zm personal recordings schedule disable daily --yes --json
 ```
 
 Primero se muestra un plan. `--yes` instala un temporizador de usuario systemd en Linux; `--dry-run`
@@ -212,11 +229,10 @@ zm personal recordings archive import ./zoom-archive --offline --jsonl
 
 Verifica todos los VTT antes de abrir la base. Límites: 8 MiB por archivo, 64 MiB totales;
 `--max-bytes` y `--max-total-bytes` los cambian. Elige `--uuid` o `--file-ids`. Añade cada reunión
-atómicamente por UUID original, conservando otras transcripciones, resúmenes, participantes y cursor.
+atómicamente por UUID original, conservando otras transcripciones, resúmenes, participantes y cursor de sincronización.
 Correcciones retienen revisiones; hashes idénticos son idempotentes. Sin inicio conocido solo se
-añade a una reunión existente. Confirma reuniones disponibles o indica las ausentes. Si hay recibos
-exactos, muestra creación, inserciones, repeticiones y sustituciones de la misma transacción;
-los adaptadores antiguos no inventan cifras. Adiciones anteriores pueden quedar guardadas si falla otra.
+añade a una reunión existente. Los recibos confirman reuniones disponibles o indican las ausentes,
+y también pueden contar las reuniones creadas y las transcripciones insertadas, repetidas y sustituidas. Adiciones anteriores pueden quedar guardadas si falla otra.
 
 ## Transcribir audio local
 

@@ -4,6 +4,30 @@ title: "Historial de cambios"
 
 Cambios destacados en `@wirecat/attio-cli`. Una sección por versión, la más nueva primero.
 
+## 0.10.0 — 28.11.2026
+
+### Añadido
+
+- **WireCat Desktop lee el puerto MCP de attio del propio attio.** El manifiesto (`attio --wcat-describe`) ahora
+  nombra el puerto del servidor MCP, 8759.
+
+### Corregido
+
+- **El paquete de attio es más pequeño: ya no lleva su propia copia de cli-core.** Basado en `@wirecat/cli-core` 3.0.0
+  y `@wirecat/cli-base` 2.1.0. Necesario para la versión 79 del almacén de WireCat (`memo` pasó a ser `wcat`).
+
+## 0.9.0 — 27.11.2026
+
+### Cambiado — puede romper a quien llama
+
+- **attio se basa en cli-core 2.0.0.** Tras su primera ejecución el almacén compartido está en la versión 78, y solo lo
+  abren las herramientas con cli-core 2.0: actualiza a la vez todos los CLI de WireCat de este ordenador. En el
+  almacén, los agentes de IA son ahora `agent:<id>` con el tipo `agent` (antes `bot:<id>` y `bot`), y los bots
+  remitentes son `bot:<id>` (antes `sender-bot:<id>`). La migración guarda antes una copia para revertir.
+- **`session status` y `session list` son ahora comandos propios de cli-core.** Funcionan como antes. La instantánea
+  de MCP `contracts/mcp-catalogue.json` ya no los lista como propios de este CLI, y `attio --help` ahora lista
+  `session list`.
+
 ## 0.8.0 (25.11.2026)
 
 ### Añadido

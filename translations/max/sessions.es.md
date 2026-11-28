@@ -21,7 +21,7 @@ No confunda `max personal session` y `max personal account sessions`. `max perso
 
 ## Primer inicio
 
-`max personal setup --agent codex` comprueba los directorios locales, guía el acceso con QR, comprueba la cuenta y hasta cinco chats e instala el skill del agente. Opciones: `codex`, `cursor`, `claude`, `gemini`, `all`, `none`. Sin opción pregunta en el terminal; en modo máquina omite el skill. `max skill show` se puede leer antes de iniciar sesión.
+`max personal setup` comprueba los directorios locales, guía el acceso con QR, comprueba la cuenta y hasta cinco chats e instala el skill del agente. Opciones: `codex`, `cursor`, `claude`, `gemini`, `all`, `none`. Sin opción pregunta en el terminal; en modo máquina omite el skill. `max skill show` se puede leer antes de iniciar sesión.
 
 Tarda unos cinco minutos. La historia se descarga por separado luego de seleccionar el chat y el volumen; La instalación no inicia el servicio en segundo plano. Al reiniciar se comprueba la sesión existente. `--method token|qr|qr-chrome|sms` selecciona el nuevo método de entrada; de forma predeterminada, la configuración toma `qr`. `qr-chrome` y `sms` requieren una persona en la terminal local. Sin terminal, `qr` imprime el código QR como texto: el agente lo pega en el chat y el propietario lo escanea desde la pantalla (consulte [Acceso a través de un agente](#вход-через-агента)). No pase el token como argumento. Si se interrumpe la configuración, repita la configuración. Si el token ha caducado, ejecute explícitamente `max personal session start qr`; Si el llavero es inaccesible, primero corrija el entorno de acuerdo con las indicaciones.
 
@@ -56,6 +56,15 @@ o usar una shell.
 ```sh
 max personal session start qr
 ```
+
+1. Mantén visible el QR en el ordenador, en la terminal o en la ventana del navegador abierta por el comando.
+2. Abre MAX en el teléfono y selecciona la cuenta que quieres conectar.
+3. Ve a **Ajustes → Dispositivos** y abre el escáner de acceso por QR. Los nombres pueden variar según la versión.
+4. Escanea el QR del ordenador desde MAX y confirma la conexión si se solicita.
+5. Si MAX pide una contraseña adicional de la cuenta, introdúcela en la terminal; los caracteres se ocultan.
+6. Espera a que termine el comando, comprueba la cuenta con `max personal account show` y lee algunos chats con `max personal chats list --limit 5`.
+
+[Instrucciones oficiales de MAX](https://help.max.ru/help/account/dostup_k_prophilyu/kak_voiti_v_prophil_max_esli_on_uzhe_est).
 
 **`qr-chrome` y `sms` son los métodos más conservadores.** El acceso lo realiza web.max.ru en un navegador real: MAX ve su propio cliente web. Se utiliza un perfil temporal separado del tuyo. Cuando termina el acceso, se cierra la ventana y se elimina el perfil, también al pulsar Ctrl-C. Cerrar la ventana no termina la sesión: es como cerrar una pestaña. El navegador se detecta automáticamente; puedes elegir otro con `MAX_BROWSER`. Los navegadores instalados por snap no sirven porque tienen su propio directorio `/tmp`.
 
@@ -92,7 +101,7 @@ MAX_TOKEN="$(cat /path/to/token)" max personal chats list --json
 
 ```sh
 max personal account show             # под кем выполнен вход: id, имя, последние четыре цифры телефона
-max account list             # все профили на этом компьютере и аккаунт каждого
+max session list             # все профили на этом компьютере и аккаунт каждого
 max personal account sessions list    # все устройства и приложения, вошедшие в аккаунт; ничего не завершает
 max personal session end              # выйти из MAX и забыть токен на этой машине
 ```
@@ -113,9 +122,13 @@ Una ejecución con carpetas movidas (`MAX_CONFIG_DIR` y las variables relacionad
 
 ## ¿Cuánto dura una sesión?
 
-Su duración es desconocida: MAX no la comunica. Sigue funcionando después de cerrar la pestaña de web.max.ru. Cuando MAX deje de aceptarlo, vuelve a iniciar sesión con `max personal session start`.
+MAX no informa de una fecha fija de caducidad del token; el CLI no puede prometer un número de días. Cerrar web.max.ru no termina la autorización. Si MAX rechaza el token guardado, vuelve a conectar por QR:
 
-`max` no limita el número de accesos, pero los cuenta por perfil; `max personal doctor` muestra el contador.
+```sh
+max personal session start qr
+```
+
+Para el perfil laboral, usa `max work session start qr`. Comprueba después la cuenta con `max personal account show` o `max work account show`. El comando `max personal session start` sin método importa un token existente en lugar de mostrar un QR. `max personal doctor` muestra el número de accesos del perfil.
 
 ## Perfiles
 
@@ -135,7 +148,7 @@ Orden, gana la primera coincidencia: primera palabra, `MAX_PROFILE`. Si no hay n
 ✗ name a profile: `max <profile> …` — profiles here: personal (or set MAX_PROFILE)
 ```
 
-En un ordenador sin perfiles, el mensaje indica cómo crear el primero: `max personal setup`. Sin perfil solo funcionan los comandos que no necesitan una cuenta: `--help`, `--version`, `commands`, `skill show`, `account list`, `config show`.
+En un ordenador sin perfiles, el mensaje indica cómo crear el primero: `max personal setup`. Sin perfil solo funcionan los comandos que no necesitan una cuenta: `--help`, `--version`, `commands`, `skill show`, `session list`, `config show`.
 
 Si la primera palabra no es un comando y tampoco aparece otro después, el programa explica lo ocurrido en lugar de limitarse a mostrar la ayuda:
 

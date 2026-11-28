@@ -2,9 +2,9 @@
 title: "Permisos"
 ---
 
-Deja que un agente de IA trabaje en tu CRM a través de `amo` y conserva la última palabra sobre lo que cambia. El token
-lleva los permisos del administrador que lo creó, así que sin tus propios límites un agente podría hacer mucho de lo
-que puede hacer ese administrador.
+Deja que un agente de IA trabaje en tu CRM a través de `amo` y conserva la última palabra sobre lo que cambia. Un inicio
+de sesión actúa con los permisos de una persona de la cuenta: el administrador que inició sesión, o el que creó el
+token. Sin tus propios límites, un agente podría hacer mucho de lo que puede hacer esa persona.
 
 Para cada perfil, el nombre que diste al inicio de sesión de una cuenta, decides qué puede solo leer un agente, qué te
 pregunta antes y qué sigue adelante. Puedes impedir que un agente mueva o cierre negociaciones, y sabes qué

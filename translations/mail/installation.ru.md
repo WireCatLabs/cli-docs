@@ -23,6 +23,7 @@ mail doctor
 ```sh
 mail personal session start --address me@example.com
 mail personal account check
+mail personal sync              # the last 30 days
 ```
 
 ## Поиск по почте
@@ -33,7 +34,8 @@ mail personal account check
 mail personal search messages invoice
 ```
 
-Слова запроса описаны в [работе с инструментом](./usage.md#search-your-mail). [memo](https://github.com/WireCatLabs/cli-memo)
-ищет сразу по всем почтовым ящикам вместе с вашими сообщениями и заметками.
+Слова запроса описаны в разделе [Поиск по почте](./usage.md#search-your-mail).
+[Memo](https://wirecat.dev/en/docs/memo/mail) ищет сразу по всем почтовым ящикам вместе с вашими сообщениями и
+заметками.
 
-Дальше: [работа с инструментом](./usage.md).
+Дальше: [повседневная работа](./usage.md).

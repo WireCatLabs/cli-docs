@@ -2,7 +2,7 @@
 title: "MCP server"
 ---
 
-Use this page to connect your MAX account to an agent application without terminal access, such as Claude Desktop or Cursor chat, or to let the application request approval before actions. You will learn to connect the account, choose what your agent may do, and use ready-made requests and chat mentions.
+Use this page if you want an AI application without a terminal, such as Claude Desktop or Cursor chat, to work with your MAX account. You also need it if you want the application itself, not `max`, to ask you before each action. After reading it, you will connect the application to your account, choose what the agent may do, and use ready-made requests and chat mentions.
 
 Terms used below:
 
@@ -115,7 +115,7 @@ Archive writes, server control, model downloads and report creation are also ava
 
 A denial does not hide a command: the full `tools_search` list returns its name and availability, and a search by task also shows its arguments and answer schema. A blocked command has `availability: { available: false, reason, permission }`. An allowed command has `availability: { available: true }`. Availability follows the current settings, and every call checks permissions again. With a profile named, CLI help and the command catalogue show availability too.
 
-Only commands that need a terminal or a long-running process stay outside MCP:
+Commands that need a terminal or a long-running process, and the owner's decisions, stay outside MCP:
 
 | Commands | Why |
 | --- | --- |
@@ -124,15 +124,23 @@ Only commands that need a terminal or a long-running process stay outside MCP:
 | `serve`, `watch`, `mcp`, `bot watch`, `bot mcp` | run until stopped; an agent call must finish |
 | `bot auth` | a person enters the token |
 | `account remove` | signing out of the account and removing the profile is the owner's decision, not the agent's |
+| `chats delete`, `chats clear` | they delete a chat or its history in the account: over MCP the `ask` level would pass without a question, while in the terminal it asks |
+| `models chats set` | only the owner may loosen the rule for sending chat text to an external model |
+| `store reset` | it needs the global `--yes`, and a call over MCP does not pass it |
+| `schedule exec` | it runs a schedule file by its path, while the agent runs a saved schedule with `schedule run <имя>` |
 | `bot uploads put` | reads a file from your computer |
+| `schedule exec` | it runs a schedule file on a timer; the agent runs a saved schedule with `schedule run <name>` |
+| `images read` | it hands a picture to your agent in the terminal (Claude Code or Codex): an agent over MCP reads the file by `local_path` itself |
 
 ## Tools
+
+**Command coverage.** These tools give the agent access to most everyday command-line operations: messages, chats, contacts, attachments, conversation analysis and statistics. The search tool returns available commands with their argument schemas and effects; availability follows provider support and profile permissions. Use the [complete command reference](./commands.md) for syntax and parameters. Execute the command path offered by the catalogue through the read or write tool; account login and interactive installation are performed in the terminal.
 
 | Tool | Purpose |
 | --- | --- |
 | `max_tools_search` | Find a command, its arguments and write status |
 | `max_read` | Run a discovered read command |
-| `max_write` | Run a discovered write command; absent if no writes are permitted |
+| `max_write` | Run a discovered write command; a write the profile blocks is listed as unavailable and refused when called |
 
 Both execution tools accept `{command, arguments}`. Use the command path returned by tool search:
 

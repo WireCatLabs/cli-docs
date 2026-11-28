@@ -44,7 +44,7 @@ max personal doctor
 max personal doctor --online
 ```
 
-`--online` also logs into MAX once, reads one chat and starts the MCP server. Doesn't send anything and doesn't mark anything as read. login counts towards the MAX limit on logins, so if there is an error it is not repeated ([as shown by `max personal doctor`](./diagnostics.md#проверить-установку-max-personal-doctor)).
+`--online` also logs into MAX once and starts the MCP server. Doesn't send anything and doesn't mark anything as read. login counts towards the MAX limit on logins, so if there is an error it is not repeated ([as shown by `max personal doctor`](./diagnostics.md#проверить-установку-max-personal-doctor)).
 
 ## Installation
 
@@ -173,9 +173,9 @@ For a message ID, use `id<…`: the time is encoded in the ID, without needing a
 
 Code `2`: `--at-time` accepts local time or a delay in minutes, hours or days, not seconds. The minimum is one minute from now; the maximum is one year.
 
-### "--timeout takes a duration with a unit — 30s, 2m or 500ms"
+### "--timeout takes a duration with a unit — 500ms, 30s, 2m, 4h or 1d"
 
-Code `2`: `--timeout` and `MAX_TIMEOUT` accept `ms`, `s` or `m`. Hours are unsupported; use `120m` for two hours.
+Code `2`: `--timeout` and `MAX_TIMEOUT` accept `ms`, `s`, `m`, `h` or `d`. A number without a unit is rejected.
 
 ### “--all and --page ask for different things; use one or the other"
 
@@ -288,7 +288,7 @@ Code `6`. `--offline` uses only the local copy, and this profile has not yet ret
 
 ### `search messages` doesn't find anything
 
-Search all chats reads the local archive; searching for words in one named chat also asks the MAX server. An empty response does not prove that there is no message. Check `coverage.next` in the answer `--json`: run the suggested command only after the owner agrees, then search again. `max personal messages sync <чат>` downloads one chat; `max personal messages sync --all --background` downloads every chat at once, and the owner starts it ([download history](./archive.md#скачать-историю), [prepare archive for search](./search.md#сначала-подготовьте-архив)).
+Searching all chats reads the local archive; without `--discover`, searching for words in one named chat also asks the MAX server. An empty response does not prove that there is no message. Check `coverage.next` in the answer `--json`: run the suggested command only after the owner agrees, then search again. `max personal messages sync <чат>` downloads one chat; `max personal messages sync --all --background` downloads every chat at once, and the owner starts it ([download history](./archive.md#скачать-историю), [prepare archive for search](./search.md#сначала-подготовьте-архив)).
 
 ### Empty chat list
 
@@ -315,7 +315,7 @@ The reason will be shown by `max personal server logs`. The usual reason for the
 
 ```sh
 max personal doctor reports show          # что попадёт в отчёт и чего в нём не будет
-max personal doctor reports create   # записать отчёт в файл и показать, как его отправить
+max personal doctor reports create   # записать отчёт в файл и назвать, куда его приложить
 ```
 
 `create` writes `max-report-<время>.json` in the current directory with permissions `0600`. It contains version, runtime/system, doctor results, the latest failed run and the latest 20 write actions. It excludes message text, chat/person names, phone numbers and tokens. Chat/message ids become consistent labels within the report but different labels in another report. Every run, failed ones included, is saved automatically without `--record` ([run records](./diagnostics.md#каждый-запуск-сохраняется-сам)). Select another run with `--run <id>`; `max personal runs list` shows ids.

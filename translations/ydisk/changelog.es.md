@@ -4,6 +4,35 @@ title: "Historial de cambios"
 
 Cambios notables en `@wirecat/yandex-disk-cli`. Una sección por versión, las más nuevas arriba.
 
+## 0.11.0 — 28.11.2026
+
+### Añadido
+
+- **WireCat Desktop lee el puerto MCP y el inicio de sesión del propio ydisk.** El manifiesto (`ydisk --wcat-describe`)
+  ahora indica el puerto MCP fijo 8760 y el inicio de sesión con token OAuth, que se pasa por stdin. Desktop los lee
+  de la herramienta y conserva su propia lista solo como respaldo. Construido sobre cli-base 1.2.0.
+
+### Corregido
+
+- El paquete de ydisk es más pequeño: ya no lleva su propia copia de cli-core. Construido sobre @wirecat/cli-core 3.0.0
+  y @wirecat/cli-base 2.1.1. Hace falta para la versión 79 del almacén de WireCat (memo pasó a ser wcat).
+
+## 0.10.0 — 27.11.2026
+
+### Cambiado — puede romper llamadas
+
+- **Sobre cli-core 2.0.0.** En la salida JSON, un agente es `agent:<id>` y un bot remitente `bot:<id>`, y el almacén
+  compartido pasa a la versión 78 la primera vez que se abre. Actualiza todos los CLI de WireCat y WireCat Desktop el
+  mismo día: después, un CLI sobre cli-core 1.x rechaza el almacén.
+
+### Corregido
+
+- **Una sincronización y `files read` leen un archivo de hasta 10 GB, no de 50 MB.** Un PDF o documento más grande se
+  guardaba solo por su nombre ("file is larger than 50 MB"). El límite es el presupuesto común de archivos de cli-core:
+  `MESSAGING_ATTACHMENT_MAX_MIB` fija otro, en MiB ([uso](./usage.md)). Un archivo guardado solo por nombre por su
+  tamaño se lee en la siguiente sincronización. Un archivo se lee entero en memoria, así que uno grande necesita esa
+  misma memoria libre.
+
 ## 0.9.0 — 26.11.2026
 
 ### Añadido

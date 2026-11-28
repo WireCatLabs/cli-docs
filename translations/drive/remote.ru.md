@@ -2,15 +2,18 @@
 title: "ChatGPT, Codex или Claude в браузере"
 ---
 
-Подключите приложение ИИ в браузере или на телефоне — например ChatGPT, Codex web или Claude — к своим документам Google Drive. Такое приложение не может запустить `drive` на вашем компьютере: ему нужен интернет-адрес. По этому руководству вы подключите приложение через отдельный HTTPS-адрес, ограничите его правами профиля и узнаете, как остановить подключение или отозвать доступ.
+Спрашивайте ChatGPT, Codex web или Claude в браузере или на телефоне о своих документах Google Drive. Приложение ищет и читает ваши документы через `drive` на вашем компьютере и может делать только то, что разрешает ваш профиль. Остановить его или отозвать доступ можно в любой момент.
 
-Термины в этом руководстве:
+Такое приложение не может запустить `drive` на вашем компьютере, поэтому вы даете ему интернет-адрес. Оно подключается по MCP (Model Context Protocol), стандарту, по которому приложение ИИ вызывает внешние инструменты. `drive personal mcp serve --http` — это MCP-сервер; он слушает `127.0.0.1`. Доступ к нему открывает HTTPS-туннель, программа, которая дает порту вашего компьютера публичный HTTPS-адрес. Здесь используется [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel), которому не нужен собственный домен; подойдет и Cloudflare Tunnel. Этот публичный адрес, например `https://laptop.tail1234.ts.net`, вы передаете `drive` через `--public-url`, а приложение получает его с `/mcp` в конце. Страница входа приложения запрашивает одноразовый код доступа, который `drive` выводит в терминале, поэтому подключить приложение может только человек, который видит этот терминал. Для приложений на своем компьютере см. [локальный MCP-клиент](./recipes.md#use-a-local-mcp-client).
 
-- **MCP** (Model Context Protocol) — стандарт, по которому приложение ИИ вызывает внешние инструменты. `drive personal mcp serve` запускает MCP-сервер `drive`; для приложений на своем компьютере см. [локальный MCP-клиент](./recipes.md#use-a-local-mcp-client).
-- **Удаленное подключение** означает, что приложение обращается со своих серверов через интернет к указанному вами адресу. Для этого `drive personal mcp serve --http` предоставляет те же инструменты по HTTP на `127.0.0.1`.
-- **HTTPS-туннель** — программа, которая дает порту вашего компьютера публичный HTTPS-адрес. Здесь используется [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel); подойдет и Cloudflare Tunnel. Для Funnel не нужно покупать домен.
-- **Публичный URL** — этот адрес, например `https://laptop.tail1234.ts.net`. Вы передаете его `drive` через `--public-url`, а приложению — с `/mcp` в конце.
-- **Код доступа** — одноразовый код, который `drive` выводит в терминале. Страница входа приложения запрашивает этот код, поэтому подключить приложение может только человек, который видит терминал.
+**На этой странице:**
+
+1. [Перед началом](#before-you-start)
+2. [Запустите туннель и сервер](#start-the-tunnel-and-server)
+3. [Подключите приложение](#connect-the-app)
+4. [Права для этого процесса сервера](#permissions-for-this-server-process)
+5. [Остановите сервер или отзовите доступ](#stop-or-revoke-access)
+6. [Если не работает](#if-it-does-not-work)
 
 ```text
 ChatGPT / Claude ──internet──▶ Tailscale Funnel ──▶ drive personal mcp serve --http (login) ──▶ Google Drive
@@ -24,8 +27,6 @@ ChatGPT / Claude ──internet──▶ Tailscale Funnel ──▶ drive person
 - **Права профиля определяют, что приложение может менять.** `deny` и `readonly` блокируют запись; `ask` и `allow` выполняют запись через MCP, не спрашивая вас. Спросить может только само приложение, и это зависит от его настроек. Вход Google и права на файлы проверяются отдельно: для записи также нужно повторно подключиться с `--grant write` ([сценарии](./recipes.md), [настройки](./configuration.md), [безопасность](./security.md)).
 - **Компьютер с `drive` должен оставаться включенным.** Для работы с телефона можно запустить сервер на постоянно включенном компьютере и подключить свой аккаунт Google там.
 - **Проверьте, разрешены ли в приложении или рабочем пространстве пользовательские подключения MCP.** Доступность и ограничения администратора зависят от приложения. Следуйте актуальному [руководству OpenAI](https://developers.openai.com/api/docs/guides/custom-mcp-server) или [руководству Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
-
-Не все шаги настройки проверены на каждой операционной системе. Если шаг не работает, [создайте задачу](https://github.com/WireCatLabs/drive-cli/issues).
 
 ## Запустите туннель и сервер
 
@@ -58,11 +59,11 @@ TAILSCALE_BE_CLI=1 /Applications/Tailscale.app/Contents/MacOS/Tailscale funnel 8
 Второе окно запустите от обычного пользователя, без `sudo` (в Windows используйте `drive.cmd`):
 
 ```sh
-drive personal mcp serve --http --port 8765 --public-url https://<device>.<network>.ts.net
+drive personal mcp serve --http --port 8765 --public-url https://laptop.tail1234.ts.net
 ```
 
 Чтобы запустить `drive` рядом с `tg` или `max`, задайте каждому серверу отдельные локальный и публичный HTTPS-порты. Например, второй Funnel с `--https=8443 8766` и `drive personal mcp serve --http --port 8766
---public-url https://<device>.<network>.ts.net:8443`. Funnel поддерживает публичные порты `443`, `8443` и `10000` ([справочник Funnel](https://tailscale.com/docs/reference/tailscale-cli/funnel)).
+--public-url https://laptop.tail1234.ts.net:8443`. Funnel поддерживает публичные порты `443`, `8443` и `10000` ([справочник Funnel](https://tailscale.com/docs/reference/tailscale-cli/funnel)).
 
 ### Вариант: Cloudflare Tunnel
 
@@ -77,7 +78,7 @@ drive personal mcp serve --http --port 8765 --public-url https://mcp.example.com
 Чтобы сервер продолжал работать после закрытия окна, запустите его в фоне. Он ответит, как только начнет слушать, и покажет адрес коннектора и код доступа:
 
 ```sh
-drive personal mcp server start --port 8765 --public-url https://<device>.<network>.ts.net
+drive personal mcp server start --port 8765 --public-url https://laptop.tail1234.ts.net
 drive personal mcp server status   # running, port, connector address, the current login code, apps logged in
 drive personal mcp server stop     # stops only a server that `mcp server start` started
 ```
@@ -88,7 +89,7 @@ drive personal mcp server stop     # stops only a server that `mcp server start`
 
 ## Подключите приложение
 
-Адрес для приложения — адрес туннеля с `/mcp` в конце, например `https://<device>.<network>.ts.net/mcp`. Добавьте его как удаленный MCP-коннектор:
+Адрес для приложения — адрес туннеля с `/mcp` в конце, например `https://laptop.tail1234.ts.net/mcp`. Добавьте его как удаленный MCP-коннектор:
 
 - **ChatGPT или Codex web:** откройте **Plugins**, выберите **+ Add custom MCP server** и создайте плагин с адресом `/mcp` и OAuth по [руководству OpenAI](https://developers.openai.com/api/docs/guides/custom-mcp-server). Выберите динамическую регистрацию клиента (DCR), если она предлагается, затем установите плагин для использования в разговоре.
 - **Claude:** добавьте пользовательский коннектор с этим адресом по [руководству Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
@@ -118,7 +119,7 @@ drive mcp revoke --profiles all --json
 
 ## Если не работает
 
-- **Приложение не подключается:** откройте в браузере `https://<device>.<network>.ts.net/.well-known/oauth-protected-resource/mcp`. Должен появиться небольшой JSON. Если его нет, Funnel не работает, не разрешен в вашей сети Tailscale или направлен на другой порт.
+- **Приложение не подключается:** откройте в браузере `https://laptop.tail1234.ts.net/.well-known/oauth-protected-resource/mcp`. Должен появиться небольшой JSON. Если его нет, Funnel не работает, не разрешен в вашей сети Tailscale или направлен на другой порт.
 - **Страница входа сообщает "Too many wrong codes":** подождите 30 секунд, затем введите новый код из терминала или из `drive personal mcp server status`. Если коды вводили не вы, кто-то нашел ваш адрес: рассмотрите смену имени устройства в Tailscale.
 - **"port 8765 is in use":** порт занят другим сервером; задайте другой через `--port` и направьте туннель на него.
 - **Чтение работает, запись — нет:** проверьте права профиля, переопределения `--permission` и разрешение Google на запись. `deny` и `readonly` блокируют запись независимо от подтверждения приложения.

@@ -62,7 +62,7 @@ ydisk personal mirrors sync
 
 La sincronización lee todo el Disk con la lista plana de archivos de Yandex, más o menos una petición por cada mil
 archivos. Un espejo de todo el Disk funciona como cualquier otro: todo lo de esta página vale para él. En un Disk
-grande pesan más dos cosas:
+grande, vigila tres cosas:
 
 - **Espacio libre.** Cada sincronización, de cualquier espejo, suma primero lo que va a descargar y las versiones
   anteriores que va a guardar. Se detiene con `mirror.no-space` cuando eso dejaría demasiado poco libre en la unidad
@@ -76,8 +76,8 @@ grande pesan más dos cosas:
   espejo muestra cuántos archivos del Disk listó esta ejecución (`files`), si la lista está completa, si siguió desde
   una ejecución anterior (`resumed`) y cuántos archivos han listado todas las ejecuciones hasta ahora (`so_far`). Los
   archivos listados hasta ahora se sincronizan enseguida; un borrado espera a que todo el Disk esté listado. Una lista
-  cortada no borra nada: los archivos del Disk a los que aún no llegó solo se cuentan, en `unlisted`. Un punto de
-  partida guardado más de 7 días hace que la lista empiece de nuevo.
+  cortada no borra nada: los archivos del Disk a los que aún no llegó solo se cuentan, en `unlisted`. Si la siguiente
+  ejecución llega más de 7 días después, la lista empieza desde el principio.
 
 ## Deja carpetas fuera
 
@@ -209,8 +209,8 @@ ydisk personal mirrors sync 1a2b3c4d --allow-deletions 40 --allow-replacements 1
 
 `--allow-deletions` permite hasta ese número de borrados y `--allow-replacements` hasta ese número de reemplazos, para
 esa ejecución. `--replace` permite cualquier número de reemplazos. Una fusión cuenta como reemplazo. Cada archivo
-reemplazado se guarda antes como versión. Con más de un espejo, los dos necesitan el id del
-espejo, así que una aprobación nunca cubre otro espejo. Un espejo detenido no frena a los demás: se sincronizan como
+reemplazado se guarda antes como versión. Con más de un espejo, `--allow-deletions` y `--allow-replacements` necesitan el
+id del espejo, así que una aprobación nunca cubre otro espejo. Un espejo detenido no frena a los demás: se sincronizan como
 siempre. `mirrors watch` vuelve a informar de la parada en cada ciclo que sincroniza el espejo, hasta que permitas la
 ejecución o devuelvas los archivos.
 
@@ -254,8 +254,11 @@ sentidos.
 
 ```sh
 ydisk personal mirrors versions list 1a2b3c4d notes/plan.md
-ydisk personal mirrors versions restore 1a2b3c4d notes/plan.md <sha256>
+ydisk personal mirrors versions restore 1a2b3c4d notes/plan.md 9f86d081…
 ```
+
+Pasa a `versions restore` el hash del contenido que quieres recuperar, tal como lo muestra `versions list`; aquí lo
+representa `9f86d081…`.
 
 `versions list` muestra cada cambio, del más antiguo al más nuevo: cuándo, en qué sentido, el hash del contenido antes
 (`old`) y después (`new`), y de qué lado venía el contenido antiguo (`from`: `local`, o `remote` para el Disk). Una

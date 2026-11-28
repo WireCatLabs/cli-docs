@@ -192,7 +192,9 @@ Sin `--online` imprime, **sin conectarse a MAX**, de qué depende cualquier coma
 
 Para un bot, `max <имя> doctor` indica de dónde viene el token, cuántos chats ha visto y dónde están sus archivos: estado, caché, registros, archivo del bot, registro de envíos y almacén común de mensajes. No muestra el token.
 
-**`--online`**: una entrada, un chat de la lista, luego el servidor MCP se inicia cuando el cliente lo inicia y responde con una lista de herramientas. No envía nada y no marca nada como leído. La entrada cuenta para el límite MAX de entradas, por lo que si hay un error no se repetirá. Si alguna pieza falla, el código de retorno no es `0`. Si el perfil tiene un token de bot, `--online` también pregunta a la API del bot de quién es el token e imprime el nombre y la identificación del bot. Si no hay token personal, no se realiza el ingreso a MAX.
+`max doctor` es la comprobación común de cli-core, como en tg y wa. En la respuesta `--json`, lo que solo sabe MAX (token, llavero, inicios de sesión, perfiles, bot, cliente web, instalación, modelo de voz) está en `item.max`, y el almacén, los ajustes y los permisos de archivos están en los campos comunes `item.store`, `item.config` y `item.files`. Los consejos sobre qué hacer se imprimen debajo de la respuesta y no entran en el JSON.
+
+**`--online`**: un inicio de sesión en MAX; luego el servidor MCP se inicia como lo inicia el cliente y responde con la lista de herramientas. No envía nada y no marca nada como leído. El inicio de sesión cuenta para el límite de inicios de MAX, por lo que si hay un error no se repite. Si el perfil tiene un token de bot, `--online` también pregunta a la API de bots de quién es el token e imprime el nombre y el id del bot. El resultado del inicio de sesión está en `item.online`, y las demás comprobaciones, en `item.online.checks`. Una comprobación fallida es un campo de la respuesta; el código de retorno sigue siendo `0`.
 
 ## Informe de problemas
 
@@ -203,7 +205,7 @@ max personal doctor reports create --run <id>   # об этом запуске
 
 Si no se puede leer la configuración, ejecuta primero `max doctor --json`. En `config.issues` enumera cada error del archivo: el tipo, la clave, la línea y la columna si el JSON no es válido, y el comando `config unset` que quita la clave. Los valores de los ajustes no aparecen en la respuesta. Aunque el archivo tenga errores, `doctor` responde y termina con el código `0`. En `files.problems` nombra el archivo de ajustes y su carpeta si otros usuarios pueden leerlos, y en stderr imprime el `chmod` que lo corrige. Crear un archivo de informe requiere comprobar los permisos de escritura, así que corrige antes el ajuste inválido.
 
-El comando escribe un archivo JSON (lo que muestra y ejecuta `max personal doctor`) e imprime un enlace al nuevo problema en [github.com/WireCatLabs/max-cli/issues](https://github.com/WireCatLabs/max-cli/issues). Leal archivo antes de enviarlo. No contiene textos de mensajes y los números de chats y mensajes se reemplazan por etiquetas. ¿Qué más contiene? En la sección [cómo informar un problema](./troubleshooting.md#как-сообщить-о-проблеме).
+El comando escribe un archivo JSON (lo que muestra y ejecuta `max personal doctor`) e indica dónde adjuntarlo: un nuevo problema en [github.com/WireCatLabs/max-cli/issues](https://github.com/WireCatLabs/max-cli/issues). No sobrescribe un archivo existente. Lee el archivo antes de enviarlo. No contiene textos de mensajes y los números de chats y mensajes se reemplazan por etiquetas. ¿Qué más contiene? En la sección [cómo informar un problema](./troubleshooting.md#как-сообщить-о-проблеме).
 
 Si no se realiza ningún inicio fallido, vuelva a ejecutar el comando fallido: el error persistirá.
 

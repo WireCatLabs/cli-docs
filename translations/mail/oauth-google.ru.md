@@ -2,7 +2,7 @@
 title: "Gmail со входом через Google"
 ---
 
-Вход через Google (OAuth) это рекомендуемый способ подключить Gmail. Новый профиль входит через приложение Google от
+В Gmail можно войти через Google (OAuth) вместо пароля приложения. Новый профиль входит через приложение Google от
 WireCat, и заранее ничего создавать не нужно:
 
 ```sh
@@ -29,12 +29,22 @@ Workspace может отключить пароли приложений. Он 
 `--client-file <Desktop client JSON>`, затем `MAIL_GOOGLE_CLIENT_ID` (вместе с `MAIL_GOOGLE_CLIENT_SECRET`), затем
 настройка профиля `google_client_id` (ее секрет по-прежнему берется из `MAIL_GOOGLE_CLIENT_SECRET`), затем приложение
 WireCat. `mail doctor` показывает, какое из них использует профиль, в поле `oauth_client`. Чтобы создать свое
-приложение (около 20 минут, бесплатно), выполните шаги ниже.
+приложение (около 20 минут, бесплатно), выполните эти шаги.
+
+**На этой странице:**
+
+1. [Проект Google Cloud только для почты](#1-a-google-cloud-project-just-for-mail)
+2. [Экран согласия](#2-consent-screen)
+3. [Разрешение](#3-permission)
+4. [Опубликуйте приложение (Production) без проверки](#4-publish-the-app-production-without-verification)
+5. [Клиент для компьютера](#5-desktop-client)
+6. [Вход](#6-sign-in)
+7. [Выход](#signing-out)
 
 ## 1. Проект Google Cloud только для почты
 
 Откройте [Google Cloud Console](https://console.cloud.google.com/) и выберите **New Project** (Создать проект) в
-селекторе проектов. Дайте ему имя, например `mail for me`, и держите его выбранным на всех шагах ниже.
+селекторе проектов. Дайте ему имя, например «mail for me», и держите его выбранным на всех шагах ниже.
 
 Создайте новый проект, даже если у вас уже есть проект для `drive` или `gcal`. Когда вход отзывают, Google снимает все
 разрешения, выданные этому проекту, для каждого приложения в нем
@@ -44,7 +54,7 @@ WireCat. `mail doctor` показывает, какое из них исполь
 ## 2. Экран согласия
 
 Откройте **☰ → Google Auth platform → Branding** ([прямая ссылка](https://console.cloud.google.com/auth/branding)) и
-выберите **Get Started**. Укажите название приложения (`mail for me`), свой адрес как контактный адрес для поддержки и
+выберите **Get Started**. Укажите название приложения («mail for me»), свой адрес как контактный адрес для поддержки и
 связи и аудиторию **External** (или **Internal** для аккаунта Workspace, которым пользуетесь только вы). Создайте его.
 
 ## 3. Разрешение
@@ -57,7 +67,9 @@ WireCat. `mail doctor` показывает, какое из них исполь
 
 Страница Google не говорит, нужно ли включать Gmail API только для IMAP. Если вход проходит, а затем
 `session status --check` завершается ошибкой, включите
-[Gmail API](https://console.cloud.google.com/apis/library/gmail.googleapis.com) в этом проекте и повторите попытку.
+[Gmail API](https://console.cloud.google.com/apis/library/gmail.googleapis.com) в этом проекте и повторите попытку. `sync`
+также читает ваши адреса «send as» через Gmail API. Если API выключен, `sync` сообщает `send_as.unread`, и вашими
+считаются только `aliases` и отправители писем из папки «Отправленные».
 
 ## 4. Опубликуйте приложение (Production) без проверки
 

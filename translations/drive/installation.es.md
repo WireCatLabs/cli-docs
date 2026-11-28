@@ -2,23 +2,32 @@
 title: "Instalar y conectar"
 ---
 
-Configura Drive en el ordenador donde tú o tu agente de IA lo usaréis. Al terminar, tendrás la
-cuenta Google conectada y una carpeta pequeña guardada localmente para buscar sus documentos.
-Drive es una herramienta de línea de comandos: puedes ejecutarla en una terminal o dejar que
-lo haga tu agente.
+Busca en tus documentos de Google Drive desde tu ordenador, o deja que lo haga tu agente de IA, en unos minutos. Al
+terminar, tendrás tu cuenta de Google conectada y una carpeta pequeña guardada en tu ordenador, lista para buscar.
 
-Sigue tres pasos: [instalar Drive](#install-the-tool), [conectar Google](#connect-your-account)
-y [importar y buscar en una carpeta](#check-your-first-result). ¿Ya está instalado? Empieza en el paso 2.
-¿Ya has iniciado sesión? Empieza en el paso 3.
+`drive` es una herramienta de línea de comandos: la ejecutas en una terminal, o la ejecuta un agente por ti. Son tres
+pasos: instalar `drive`, conectar Google y después importar y buscar en una carpeta. ¿Ya está instalado? Empieza en
+el paso 2. ¿Ya has iniciado sesión? Empieza en el paso 3.
 
 Necesitas una cuenta Google con acceso a la carpeta y un ordenador con Windows, macOS o Linux.
 Usa el mismo ordenador para instalar, iniciar sesión en el navegador y ejecutar los comandos del
 agente. El agente que ayude con la configuración necesita acceso a su terminal.
 
+**En esta página:**
+
+1. [Instalar `drive`](#install-the-tool)
+2. [Conectar tu cuenta](#connect-your-account)
+3. [Importar y buscar en una carpeta](#check-your-first-result)
+4. [Reparar la conexión](#connection-repairs)
+5. [Opcional: tu propia app Google](#prepare-google-sign-in)
+6. [Otras opciones de instalación](#other-installation-options)
+7. [Actualizar](#update)
+8. [Desinstalar o quitar una cuenta](#uninstall)
+
 <a id="install-the-tool"></a>
 <a id="install-yourself-or-ask-an-agent"></a>
 
-## 1. Instalar Drive
+## 1. Instalar `drive`
 
 **Elige una de las dos opciones de abajo.** Ambas instalan la misma herramienta; cuando funcione,
 sigue con el paso 2. Instalar el paquete no inicia sesión en Google ni descarga archivos.
@@ -49,7 +58,7 @@ npm --version
 
 Necesitas **Node.js 22.16+ dentro de 22.x, o Node.js 24+**. Si falta un comando o Node.js es más
 antiguo, [instala Node.js](https://nodejs.org/en/download), reabre la terminal y comprueba de nuevo.
-Node.js ejecuta Drive; npm descarga e instala su paquete.
+Node.js ejecuta `drive`; npm descarga e instala su paquete.
 
 Instala el paquete y compruébalo:
 
@@ -94,8 +103,7 @@ drive personal session start
 
 ### Si Google rechaza el acceso
 
-Hacer pública para Drive una aplicación Google compartida es complejo, así que Google puede rechazar el acceso
-con la aplicación de WireCat o detenerlo con una pantalla de aviso. Si ocurre, usa
+Google puede rechazar el acceso con la aplicación de WireCat o detenerlo con una pantalla de aviso. Si ocurre, usa
 [tu propia aplicación Google](#prepare-google-sign-in): lleva unos minutos y no cuesta nada.
 
 Si Google muestra «Google hasn't verified this app» para tu propia aplicación, es lo esperado: es tu propia
@@ -136,11 +144,14 @@ conozcas. Así es más fácil comprobar la importación y la búsqueda antes de 
 Iniciar sesión no importa todo tu Drive.
 
 1. **Elige la carpeta.** Ábrela en Google Drive y copia su URL de la barra de direcciones.
-   Sustituye el ejemplo de abajo por tu URL y ejecuta:
+   Sustituye el ejemplo por tu URL y ejecuta:
 
    ```sh
    drive personal folders add https://drive.google.com/drive/folders/FOLDER_ID
    ```
+
+   Para elegirla sin el navegador, `drive personal folders browse` lista tus carpetas nivel a nivel, y `--parent` con
+   el id de una carpeta lista las carpetas que contiene. Pasa el id que quieras a `folders add`.
 
 2. **Importa la carpeta elegida y sus subcarpetas.** Ejecuta estos comandos en orden:
 
@@ -209,10 +220,10 @@ Busca cada API, abre su página y pulsa **Enable**. Comprueba **Enabled APIs & s
 | [Google Drive API](https://console.cloud.google.com/apis/library/drive.googleapis.com) | Carpetas, archivos, exportación, comentarios, revisiones y permisos | Siempre |
 | [Google Docs API](https://console.cloud.google.com/apis/library/docs.googleapis.com) | Leer todas las pestañas y crear/editar Docs nativos | Siempre |
 | [Google Sheets API](https://console.cloud.google.com/apis/library/sheets.googleapis.com) | Leer pestañas/rangos actuales y actualizar celdas/fórmulas | Comandos Sheets opcionales; no hace falta para importar mediante XLSX |
-| [Google Drive Activity API](https://console.cloud.google.com/apis/library/driveactivity.googleapis.com) | Historial de actores y actividad | Opcional `--grant activity`; habilítala para todas las funciones de la app compartida |
+| [Google Drive Activity API](https://console.cloud.google.com/apis/library/driveactivity.googleapis.com) | Historial de actores y actividad | Opcional `--grant activity` |
 
 Habilitar una API la hace disponible para el proyecto; no concede acceso a ningún usuario.
-Sheets utiliza los permisos existentes de Drive para lectura/escritura. El conector actual no utiliza las APIs Slides, People ni Gmail.
+Sheets utiliza los permisos existentes de Drive para lectura/escritura. `drive` no utiliza las APIs Slides, People ni Gmail.
 
 ### 2. Configurar la pantalla de consentimiento: Branding
 
@@ -236,8 +247,7 @@ explica Branding, Audience y Data Access.
 Abre **Google Auth platform → Audience**
 ([enlace directo](https://console.cloud.google.com/auth/audience)). Para una app External en
 Testing, pulsa **Test users → Add users**, introduce la cuenta que conectarás y guarda.
-Testing basta para la primera prueba. Publicar para usuarios generales es otra tarea del propietario.
-Los permisos de Testing suelen caducar a los siete días; vuelve a conectar cuando Google lo pida.
+Testing basta para tu propio uso. Los permisos de Testing suelen caducar a los siete días; vuelve a conectar cuando Google lo pida.
 
 ### 4. Declarar los permisos
 
@@ -253,9 +263,9 @@ utiliza el campo de introducción manual de scopes.
 | `https://www.googleapis.com/auth/drive.activity.readonly` | Historial opcional con `--grant activity` |
 | `https://www.googleapis.com/auth/drive.apps.readonly` | Metadatos de aplicaciones Drive instaladas con `--grant apps` |
 
-Para una prueba personal de lectura basta el primer scope. La app compartida debe declarar también
-los permisos opcionales que ofrecerá; el CLI solo los solicita con sus opciones. Los métodos
-actuales aceptan estos permisos Drive y no necesitan un scope Docs separado. Elegir carpetas
+Para un uso de solo lectura basta el primer scope. Declara un scope opcional solo si vas a usar su opción; el CLI lo
+solicita solo cuando pasas esa opción. No hace falta un scope Docs separado: las operaciones de Docs aceptan estos
+permisos Drive. Elegir carpetas
 limita la importación local; el permiso Google de lectura cubre el Drive de la cuenta.
 Consulta los [scopes de Drive](https://developers.google.com/workspace/drive/api/guides/api-specific-auth)
 y los [scopes de Docs](https://developers.google.com/workspace/docs/api/auth).
@@ -321,9 +331,6 @@ bun add -g @wirecat/drive-cli
 Después comprueba `drive --version` y `drive --help` y sigue con el paso 2. Para consultar la
 ayuda sin una instalación global, usa `npx @wirecat/drive-cli --help`; los pasos anteriores suponen una instalación global.
 
-La [guía oficial de instalación del repositorio](https://github.com/WireCatLabs/drive-cli/blob/main/docs/installation.md)
-es la fuente de estas instrucciones.
-
 ## Actualizar
 
 Para actualizar una instalación existente con el gestor de paquetes que la instaló:
@@ -337,7 +344,11 @@ drive upgrade
 
 ## Desinstalar
 
-Cierra primero la sesión de cada perfil para que su token salga del almacén de credenciales:
+Para quitar una cuenta y conservar las demás, ejecuta `drive personal account remove --keep-data`: sus documentos se
+pueden seguir buscando. `--delete-data` también los borra. El comando cierra la sesión del perfil y después olvida
+sus ajustes y su inicio de sesión guardado. Añade `--dry-run` para ver qué quitaría.
+
+Para quitar `drive`, cierra primero la sesión de cada perfil para que su token salga del almacén de credenciales:
 
 ```sh
 drive personal session end
@@ -345,6 +356,6 @@ npm uninstall -g @wirecat/drive-cli   # or pnpm remove -g, or bun remove -g
 rm -rf ~/.config/drive-cli ~/.local/share/drive-cli   # settings, snapshots and checkpoints (Linux paths)
 ```
 
-La base compartida se conserva. Memo, Telegram y MAX también la usan, y guarda los documentos importados con tus
+La base compartida se conserva. `wcat`, Telegram y MAX también la usan, y guarda los documentos importados con tus
 etiquetas y notas. Borra `~/.local/share/WireCat/` solo si ninguna otra herramienta la usa. En macOS y Windows las
 carpetas se indican en [dónde están los archivos](./configuration.md#where-the-files-live).

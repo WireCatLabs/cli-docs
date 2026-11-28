@@ -4,7 +4,7 @@ title: "Servidor MCP"
 
 <a id="los-permisos-del-perfil-controlan-las-herramientas" />
 
-Esta página te ayuda a conectar una aplicación de IA sin terminal, como Claude Desktop o Cursor Chat, a tu cuenta MAX. Aprenderás a conectarla, elegir los permisos del agente y usar peticiones preparadas y referencias a chats.
+Esta página sirve si quieres que una aplicación de IA sin terminal, como Claude Desktop o el chat de Cursor, trabaje con tu cuenta MAX. También sirve si quieres que sea la propia aplicación, y no `max`, la que te pregunte antes de cada acción. Después de leerla, conectarás la aplicación a tu cuenta, elegirás qué puede hacer el agente y usarás peticiones preparadas y referencias a chats.
 
 Primero algunos términos:
 
@@ -117,7 +117,7 @@ Las escrituras en el archivo, el control del servidor, las descargas de modelos 
 
 Una denegación no oculta el comando: la lista completa de `tools_search` devuelve su nombre y su disponibilidad, y una búsqueda por tarea también muestra los argumentos y el esquema de respuesta. Un comando bloqueado tiene `availability: { available: false, reason, permission }`. Un comando permitido tiene `availability: { available: true }`. La disponibilidad sigue los ajustes actuales y cada llamada vuelve a comprobar los permisos. Con un perfil indicado, la ayuda de la CLI y el catálogo de comandos también muestran la disponibilidad.
 
-Fuera de MCP solo quedan los comandos que necesitan un terminal o un proceso persistente:
+Fuera de MCP quedan los comandos que necesitan un terminal o un proceso persistente, y las decisiones del propietario:
 
 | Comandos | Motivo |
 | --- | --- |
@@ -126,15 +126,23 @@ Fuera de MCP solo quedan los comandos que necesitan un terminal o un proceso per
 | `serve`, `watch`, `mcp`, `bot watch`, `bot mcp` | funcionan hasta detenerlos; una llamada del agente debe terminar |
 | `bot auth` | una persona introduce el token |
 | `account remove` | cerrar la sesión de la cuenta y eliminar el perfil lo decide el propietario, no el agente |
+| `chats delete`, `chats clear` | borran un chat o su historial en la cuenta: por MCP el nivel `ask` pasaría sin preguntar, y en el terminal sí pregunta |
+| `models chats set` | solo el propietario puede relajar la regla de envío del texto de los chats a un modelo externo |
+| `store reset` | necesita el `--yes` global, y una llamada por MCP no lo pasa |
+| `schedule exec` | ejecuta un archivo de programación por su ruta, y el agente ejecuta una programación guardada con `schedule run <имя>` |
 | `bot uploads put` | lee un archivo de tu equipo |
+| `schedule exec` | ejecuta un archivo de programación con un temporizador; el agente ejecuta una programación guardada con `schedule run <name>` |
+| `images read` | entrega una imagen a tu agente en el terminal (Claude Code o Codex): un agente por MCP lee el archivo por `local_path` por sí mismo |
 
 ## Herramientas
+
+**Cobertura de comandos.** Estas herramientas cubren la mayoría de operaciones habituales: mensajes, chats, contactos, adjuntos, conversaciones y estadísticas. La búsqueda devuelve comandos disponibles con parámetros y efectos según el mensajero y los permisos. Consulta sintaxis y parámetros en la [referencia completa](./commands.md). Ejecuta la ruta ofrecida por el catálogo mediante lectura o escritura; acceso a la cuenta e instalación interactiva se realizan en el terminal.
 
 | Herramienta | Para qué |
 |---|---|
 | `max_tools_search` | Encontrar un comando, sus argumentos y si escribe |
 | `max_read` | Ejecutar el comando de lectura encontrado |
-| `max_write` | Ejecutar el comando de escritura encontrado; no aparece si el perfil no permite ninguno |
+| `max_write` | Ejecutar el comando de escritura encontrado; un comando que el perfil bloquea aparece como no disponible y se rechaza al llamarlo |
 
 Ambas herramientas de ejecución aceptan `{command, arguments}`. Tome la ruta del comando de la respuesta de búsqueda:
 

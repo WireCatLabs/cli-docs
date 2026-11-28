@@ -3,18 +3,16 @@ title: "Instala y conecta"
 ---
 
 Conecta tu cuenta de amoCRM o Kommo una vez, y desde entonces tu agente de IA puede leer y actualizar tus
-negociaciones. El CRM guarda tus negociaciones, contactos y empresas en la nube. Un administrador de amoCRM deja entrar a `amo` con un
-clic en el navegador, sin una integración propia. Kommo, y los usuarios que no son administradores, pegan una clave de
-una integración privada que crea un administrador.
+negociaciones. Un administrador de una cuenta de amoCRM inicia sesión con un clic en el navegador y no copia nada.
+Kommo, y los usuarios que no son administradores, pegan una clave de una integración privada que crea un
+administrador.
 
 Después tu agente te dice qué negociaciones están abiertas, pasa una negociación a la siguiente etapa o encuentra a
 un cliente, desde una terminal o por MCP, hasta donde lo permiten los permisos que pongas. Tú ejecutas los mismos
 comandos, o desde un script.
 
 `amo` es una herramienta de línea de comandos de WireCat, un programa que tú o tu agente ejecutáis por su nombre. Lo
-conectas una vez por cuenta, y `amo work setup` hace cada pregunta por turno. Un administrador de una cuenta de
-amoCRM inicia sesión con un clic en el navegador y no copia nada. Un token que pegas también funciona, y es el camino
-para Kommo y para los usuarios que no son administradores. ¿No eres administrador? Pide una clave a uno, como muestra
+conectas una vez por cuenta, y `amo work setup` hace cada pregunta por turno. ¿No eres administrador? Pide una clave a uno, como muestra
 [si no eres administrador](#if-you-are-not-an-administrator).
 
 **En esta página:**
@@ -50,7 +48,7 @@ leer los ajustes.
 ## Inicia sesión con amoCRM
 
 Un clic en el navegador, sin nada que copiar. Funciona con cuentas de amoCRM en `<subdomain>.amocrm.ru`. Las cuentas de
-Kommo inician sesión con una clave por ahora.
+Kommo inician sesión con una clave.
 
 ```sh
 amo work session start --host https://example.amocrm.ru --one-click
@@ -200,8 +198,7 @@ el último paso.
 
 ## Conecta en WireCat Desktop
 
-[WireCat Desktop](https://wirecat.dev/en/docs/desktop) instala `amo` desde su página Herramientas, a partir de la
-versión 0.7.1. Su ventana hace las mismas preguntas que `amo work setup`, porque las describe el propio `amo`, y
+[WireCat Desktop](https://wirecat.dev/en/docs/desktop) instala `amo` desde su página Herramientas. Su ventana hace las mismas preguntas que `amo work setup`, porque las describe el propio `amo`, y
 comprueba el token igual antes de guardar nada. **Entrar con amoCRM** muestra un enlace que abrir en el
 navegador, y la ventana espera hasta que permitas el acceso. Un inicio de sesión con una integración propia es el
 comando de **Avanzado: entrar con la integración** en el último paso.

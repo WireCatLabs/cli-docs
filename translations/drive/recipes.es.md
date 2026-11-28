@@ -15,7 +15,7 @@ archivo de Google. [Importación y almacenamiento](./usage.md) explica la copia 
 | --- | --- | --- | --- |
 | Importar o actualizar un proyecto | Sí | Índice y copias | No |
 | Preparar un informe con la copia guardada | No | No | No |
-| Reunir contexto de un proyecto con Memo | La sincronización usa Google; la recopilación lee la copia guardada | Índice y copias durante la sincronización | No |
+| Reunir contexto de un proyecto con `wcat` | La sincronización usa Google; la recopilación lee la copia guardada | Índice y copias durante la sincronización | No |
 | Explorar y organizar el árbol guardado | No | Etiquetas/notas cuando se solicitan | No |
 | Añadir etiquetas, notas o vínculos | No | Sí | No |
 | Proponer recuerdos con IA | Envía texto local al proveedor configurado | Solo con `--yes` o confirmación | No |
@@ -68,17 +68,17 @@ de Google cuando necesites la versión actual. El resumen no cubre fuentes
 incompatibles o sin importar. `documents get` lee un Doc accesible directamente de Google sin
 importarlo; imprime JSON Docs y no lo añade a la búsqueda.
 
-## Reunir contexto de un proyecto con Memo
+## Reunir contexto de un proyecto con `wcat`
 
 Usa este flujo cuando la información del proyecto está repartida entre documentos de Drive y otras
-fuentes que tu agente puede leer con Memo. Drive conserva los documentos elegidos localmente;
-Memo busca evidencia del proyecto con referencias en ese material guardado. Ambas herramientas
+fuentes que tu agente puede leer con `wcat`. `drive` conserva los documentos elegidos localmente;
+`wcat` busca evidencia del proyecto con referencias en ese material guardado. Ambas herramientas
 deben usar la misma base WireCat. Conecta primero el perfil Drive con
 [la guía de instalación](./installation.md) e instala
-[Memo](https://wirecat.dev/en/docs/memo/installation) si todavía no está disponible.
+[`wcat`](https://wirecat.dev/en/docs/wcat/installation) si todavía no está disponible.
 
 ```text prompt
-Usa el perfil Drive personal y Memo para reunir contexto de Cobalt Orchard. Primero muestra las
+Usa drive CLI con el perfil personal, y wcat, para reunir contexto de Cobalt Orchard. Primero muestra las
 carpetas Drive seleccionadas y déjame elegir una carpeta concreta del proyecto. Sincronízala,
 informa de archivos omitidos o trabajo pendiente y reúne evidencia de ese perfil Drive de los
 últimos 60 días. Muestra enlaces originales, fechas de las fuentes y lagunas de cobertura.
@@ -94,14 +94,14 @@ drive personal folders add FOLDER_ID
 drive personal sync --limit 50 --json
 drive personal status --json
 drive personal documents list --json
-memo projects list --json
-memo projects evidence COB --source drive:personal --json
+wcat projects list --json
+wcat projects evidence COB --source drive:personal --json
 ```
 
-Sustituye `COB` por la clave, nombre o alias de un proyecto existente de `memo projects list`.
-También puedes buscar un nombre nuevo sin crear el proyecto. Si tu perfil Drive tiene otro nombre,
+Sustituye `COB` por la clave, nombre o alias de un proyecto existente de `wcat projects list`.
+También puedes buscar un nombre nuevo sin crear el proyecto. Si tu perfil de `drive` tiene otro nombre,
 sustituye `personal` en los comandos de ambas herramientas. Una sincronización correcta registra
-el perfil para seleccionar fuentes locales; `drive:personal` indica a Memo qué cuenta importada leer.
+el perfil para seleccionar fuentes locales; `drive:personal` indica a `wcat` qué cuenta importada leer.
 
 `--limit 50` limita las lecturas de contenido de esa ejecución; no limita el descubrimiento recursivo
 a 50 entradas. Las raíces ya seleccionadas siguen incluidas. Revisa primero `folders list` y después
@@ -109,17 +109,17 @@ el resultado de sincronización y `status` para ver trabajo pendiente o archivos
 sincronización para continuar el trabajo guardado. Un lote terminado no demuestra que se hayan
 leído todos los tipos de archivo.
 
-Memo busca los últimos 60 días por defecto. Para ampliar el periodo:
+`wcat` busca los últimos 60 días por defecto. Para ampliar el periodo:
 
 ```sh
-memo projects evidence COB --source drive:personal --since-time 365d --json
+wcat projects evidence COB --source drive:personal --since-time 365d --json
 ```
 
 En documentos Google importados se usa la fecha de modificación de la fuente cuando está disponible;
 si falta, se usa la actualización del registro local. Importar hoy un documento antiguo no convierte
 su fecha conocida en reciente. Una fecha de modificación tampoco establece cuándo se tomó una decisión
 descrita en el documento. Revisa `time_kind`, URL y texto de cada resultado antes de usarlo como evidencia.
-Si Memo devuelve un punto de continuación, sigue con las mismas opciones y su valor `--cursor`;
+Si `wcat` devuelve un punto de continuación, sigue con las mismas opciones y su valor `--cursor`;
 los errores y fuentes no leídas siguen siendo lagunas de cobertura. La recopilación usa contenido
 guardado y no actualiza Google por ti.
 
@@ -131,22 +131,22 @@ ni volver a importar. Ambas herramientas usan la base compartida por defecto; si
 El resultado esperado es un conjunto de coincidencias con referencias de la cuenta elegida, enlaces
 Google originales y límites explícitos. Importar y buscar no crea pertenencia al proyecto, hechos
 ni tareas. Revísalos por separado con [las relaciones de documentos](#link-a-document-to-a-person-or-project)
-o [los flujos de proyectos de Memo](https://wirecat.dev/en/docs/memo/recipes).
+o [los flujos de proyectos de `wcat`](https://wirecat.dev/en/docs/wcat/recipes).
 
-### Buscar solo documentos de Drive desde Memo
+### Buscar solo documentos de Drive desde `wcat`
 
-`memo search notes` busca a la vez en tus notas y en los documentos importados. `--source` deja solo los
+`wcat search notes` busca a la vez en tus notas y en los documentos importados. `--source` deja solo los
 documentos de un perfil de Drive:
 
 ```sh
-memo search notes "budget decision" --source drive:personal --json
+wcat search notes "budget decision" --source drive:personal --json
 ```
 
 Los documentos de cada cuenta de Google se guardan en su propia cuenta dentro de la base compartida, aparte de
 tus notas. `drive:personal` nombra esa cuenta por su perfil de drive; `google-drive:<id>` nombra la misma cuenta
 por su ID de Google, el `principal` guardado para el perfil en `config.json`. Indica varios perfiles separados
 por comas, como `--source drive:personal,drive:work`. Un perfil que aún no se ha sincronizado se rechaza con la
-lista de perfiles que tiene la base. `memo search all` ordena mensajes,
+lista de perfiles que tiene la base. `wcat search all` ordena mensajes,
 correo y notas juntos y no tiene filtro de origen; `drive personal search` devuelve los mismos documentos con
 los campos propios de Drive.
 
@@ -249,7 +249,7 @@ drive personal relationships add DOC_ID person:PERSON_ID --kind about
 drive personal documents context DOC_ID --json
 ```
 
-Utiliza referencias de la misma base. Drive enlaza registros existentes; no crea proyectos o
+Utiliza referencias de la misma base. `drive` enlaza registros existentes; no crea proyectos o
 tareas. Los propietarios/últimos editores observados no son un historial completo de colaboradores.
 Para vincular registros del servicio de mensajería, usa el mismo `MESSAGING_STORE` en todas las
 herramientas si cambias la ruta predeterminada. Las bases separadas no comparten IDs. Consulta [configuración](./configuration.md) y
@@ -434,9 +434,9 @@ conserva el formato original; no convierte Markdown local en un Google Doc con f
 
 ## Usar un cliente MCP local
 
-Añade `--read-only` si este servidor debe rechazar escrituras: cada llamada a una herramienta se ejecuta entonces como con `DRIVE_READ_ONLY=1`.
-
-Para agentes sin terminal, configura el ejecutable `drive` y los argumentos `personal mcp serve`.
+Una aplicación de tu ordenador que se conecta a servidores MCP puede ejecutar `drive` por ti, incluso un agente sin
+acceso a terminal. Configura el programa `drive` y sus argumentos `personal mcp serve`. Añade `--read-only` cuando la
+aplicación no deba cambiar nada: cada llamada a una herramienta se ejecuta entonces como con `DRIVE_READ_ONLY=1`.
 La cuenta conectada debe estar en el ordenador que ejecuta el servidor. Para dar a un agente
 varias cuentas, usa `mcp serve --profiles work,personal` o `--profiles all`; cada llamada a una herramienta
 indica entonces su perfil. `drive mcp serve` sin perfil se niega y muestra los perfiles.
@@ -466,16 +466,16 @@ en el navegador o teléfono, consulta [MCP remoto](./remote.md). Las demás oper
 
 ## Encontrar un documento y la conversación donde se compartió
 
-Después de importar una carpeta, usa Memo, Telegram o MAX para encontrar sus documentos junto a
+Después de importar una carpeta, usa `wcat`, Telegram o MAX para encontrar sus documentos junto a
 mensajes y notas guardados. Pide a tu agente:
 
 ```text prompt
-Usa Drive CLI para sincronizar las carpetas seleccionadas de mi perfil personal. Encuentra el
+Usa drive CLI para sincronizar las carpetas seleccionadas de mi perfil personal. Encuentra el
 documento de presupuesto en la búsqueda compartida de WireCat, muestra su enlace de Google y
 las conversaciones guardadas donde se compartió.
 ```
 
-La sincronización Drive vincula documentos importados con URL de Google visibles en mensajes
+Una sincronización de `drive` vincula documentos importados con URL de Google visibles en mensajes
 ya guardados por las herramientas de mensajería. Las siguientes sincronizaciones también vinculan
 mensajes nuevos y URL de documentos añadidas al editar mensajes antiguos guardados, aunque el
 documento no cambie. La herramienta de mensajería debe guardar primero el mensaje editado localmente.
@@ -549,7 +549,7 @@ Usa comandos actuales de Sheets cuando necesites celdas o fórmulas vigentes. Im
 permite buscar su texto guardado; leer un rango no la importa, y una escritura llega al índice
 local tras la siguiente sincronización. Los comandos actuales requieren Google Sheets API en el
 proyecto OAuth de la aplicación. Con tu propia app, [habilita Google Sheets API](https://console.cloud.google.com/apis/library/sheets.googleapis.com)
-en ese proyecto; WireCat mantiene la configuración de la app compartida.
+en ese proyecto. Con la app incluida de WireCat, no configuras nada.
 
 ```text prompt
 Usa drive CLI con el perfil personal. Inspecciona las pestañas de la hoja que seleccione y lee
@@ -587,7 +587,7 @@ Los valores son filas JSON de cadenas, números finitos, booleanos o `null`, con
 10 000 celdas suministradas. `null` omite una celda; `""` borra su valor. Las filas deben caber en
 el rectángulo seleccionado; las celdas omitidas no cambian.
 
-Los comandos de escritura simplificados requieren una pestaña y un rectángulo finito. Al añadir,
+Los comandos de escritura de `sheets` requieren una pestaña y un rectángulo finito. Al añadir,
 ese rectángulo permite encontrar la tabla existente de Google, y se insertan filas **después de
 la tabla detectada**; pueden quedar fuera del rango de búsqueda. Comprueba `updates.updated_range`
 y los valores devueltos en lugar de suponer dónde se insertaron. Vaciar elimina valores y fórmulas,
@@ -604,7 +604,7 @@ Para crear pestañas, insertar y dar formato acotado, sigue
 Para otras operaciones o varios rangos en una petición, usa los comandos generados de Sheets API
 en la [referencia de comandos](./commands.md). Usan los esquemas JSON de Google y los mismos
 controles de permisos, offline y solo lectura, sin los límites de rango finito o 10 000 celdas de
-los comandos simplificados. Las escrituras mediante `api call` también requieren `--allow-writes`.
+los comandos `sheets`. Las escrituras mediante `api call` también requieren `--allow-writes`.
 Los `--ranges` repetidos se separan con comas; usa un array JSON en `api call --params` cuando el
 nombre de la pestaña incluya una coma. Algunos métodos POST de consulta requieren el permiso
 amplio de Drive aunque solo lean; revisa el contrato y la autorización de Google antes de reconectar.
@@ -653,7 +653,7 @@ La máscara de campos incluye solo las propiedades de formato suministradas. `te
 conserva cursiva, formato numérico y valores; usa `false` para quitar la negrita. Se admiten los
 canales (`red`, `green`, `blue`, `alpha`) y colores del tema. Para otros campos o varias operaciones
 en una petición, usa `api sheets-spreadsheets-batch-update`. El lote genérico puede producir
-cambios más amplios y no tiene los límites de 10 000 celdas ni de campos del formateador simplificado.
+cambios más amplios y no tiene los límites de 10 000 celdas ni de campos de `sheets format`.
 
 Todas las rutas mantienen la política del perfil, permiso OAuth de escritura, offline/solo
 lectura, dry-run y gestión de resultados inciertos. Una denegación como `sheets.rename` también

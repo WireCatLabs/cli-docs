@@ -187,7 +187,9 @@ Without `--online`, it reports **without connecting to MAX** the information com
 
 For a bot profile, `max <имя> doctor` reports the bot token's source, observed chat count and profile file locations: state, cache, run records, bot files, send journal and shared message storage.
 
-**`--online`** performs one login, reads one listed chat, then launches MCP as a client would and requests its tool list. It sends nothing and marks nothing read. Login counts toward MAX's login limit and is not retried after failure. A failed component returns a non-`0` exit code. With a bot token, it also asks the Bot API whose token it is and prints the bot name and id. Without a personal token, it skips personal-account login.
+`max doctor` is the shared cli-core check, as in tg and wa. In the `--json` answer, what only MAX knows (token, keychain, logins, profiles, bot, web client, installation, speech model) is under `item.max`, while the store, settings and file permissions are in the shared fields `item.store`, `item.config` and `item.files`. Advice on what to do is printed below the answer and does not go into the JSON.
+
+**`--online`** performs one login to MAX, then launches the MCP server as a client would, and the server answers with its tool list. It sends nothing and marks nothing read. The login counts toward MAX's login limit, so it is not retried after a failure. With a bot token, `--online` also asks the Bot API whose token it is and prints the bot name and id. The login result is in `item.online`, the other checks in `item.online.checks`. A failed check is a field in the answer; the exit code stays `0`.
 
 ## Problem Report
 
@@ -198,7 +200,7 @@ max personal doctor reports create --run <id>   # об этом запуске
 
 If configuration cannot be read, first run `max doctor --json`. In `config.issues` it lists every problem in the file: its kind, the key, the line and column for invalid JSON, and the `config unset` command that removes the key. Setting values are not included in the answer. Even with problems in the file, `doctor` answers and exits with code `0`. In `files.problems` it names the settings file and its folder if other users can read them, and prints the `chmod` that fixes this to stderr. Creating a report file requires a write-permission check, so fix the invalid setting first.
 
-The command writes a JSON file containing `max personal doctor` results and the run, then prints a link to a new [GitHub issue](https://github.com/WireCatLabs/max-cli/issues). Read the file before submitting. It has no message text; chat and message ids are replaced with labels. See [reporting a problem](./troubleshooting.md#как-сообщить-о-проблеме) for its remaining contents.
+The command writes a JSON file containing `max personal doctor` results and the run, then names where to attach it: a new [GitHub issue](https://github.com/WireCatLabs/max-cli/issues). It does not overwrite an existing file. Read the file before submitting. It has no message text; chat and message ids are replaced with labels. See [reporting a problem](./troubleshooting.md#как-сообщить-о-проблеме) for its remaining contents.
 
 If there is no failed run, run the failing command again to save its error automatically.
 

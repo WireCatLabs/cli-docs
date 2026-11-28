@@ -2,11 +2,11 @@
 title: "Cuando algo falla"
 ---
 
-Haz que `attio` vuelva a funcionar a partir del síntoma que ves. La mayoría de los fallos vienen del token, de un
-ámbito que le falta o de los permisos del perfil, y cada uno tiene una comprobación que nombra la causa.
+Un comando se detuvo con un error, una sincronización no trajo tus negociaciones o el agente dice que no puede cambiar
+una negociación. La mayoría de estos casos se arreglan con un paso, y el mensaje de error nombra ese paso.
 
-Buscas tu síntoma en la tabla, haces la comprobación que indica y vuelves a ejecutar el comando. Si sigue fallando,
-tienes el código de error y el nombre del perfil listos para una petición de ayuda.
+Busca lo que ves en la tabla y haz lo que dice. Si el problema sigue, escríbenos con el código de error y el comando
+que ejecutaste.
 
 **En esta página:**
 
@@ -34,6 +34,7 @@ attio work session status --check    # asks Attio which workspace the token belo
 | Un comando falla con 403, o "missing scope" | Al token le falta un ámbito. Edítalo en Workspace settings → Developers, o crea uno nuevo, con `record_permission:read`, `object_configuration:read` y `user_management:read`. |
 | `rate_limited` | Attio documenta 100 lecturas y 25 escrituras por segundo ([página de Attio](https://docs.attio.com/rest-api/guides/rate-limiting)). Espera un momento y vuelve a ejecutarlo. |
 | `deals list` está vacío | Ejecuta primero `attio work sync`. Las negociaciones se leen de la copia que hace. |
+| Una sincronización no marca ninguna negociación como borrada y dice cuántas | Attio listó muchas menos negociaciones de las que tiene la copia. Revisa los permisos del token en Attio y luego ejecuta tú en una terminal `attio work sync --allow-deletions 12`, con el número que imprimió la sincronización. Consulta [sincronizar](./usage.md#sync). |
 | `sync` falla con `not_found` | El objeto Deal está desactivado en tu espacio de trabajo. Un administrador lo activa en los ajustes de objetos de Attio ([documentación de Attio](https://docs.attio.com/docs/standard-objects/standard-objects-deals)). |
 | Una negociación ganada o perdida aparece como abierta | Una etapa de ganadas tiene que ser la que Attio celebra, y el título de una etapa de perdidas tiene que empezar por "Lost". Mira [negociaciones](./usage.md#deals). |
 | Falta una persona o una empresa en `search all` | `sync` copia solo las personas y empresas que nombra una negociación: añádela a una y ejecuta `attio work sync`. `attio work people list anna` lee el propio Attio y encuentra a cualquiera enseguida. |

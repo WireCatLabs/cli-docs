@@ -4,6 +4,40 @@ title: "Historial de cambios"
 
 Los detalles técnicos de las versiones se conservan en el idioma del proyecto original. Las guías traducidas explican las tareas habituales.
 
+## 0.81.0 — 28.11.2026
+
+### Added
+
+- **WireCat Desktop reads the MCP port and the sign-in from this tool.** The manifest names the MCP server's port,
+  8769, and one sign-in method, `Browser`: `{profile} session start --json`, with `--client-file` for the person's own
+  Google client file. Desktop keeps its own list only as a fallback.
+- **Built on cli-base 2.1.0** (was 1.1.0), which writes the port and the sign-in methods into the manifest.
+
+### Fixed
+
+- **drive's package is smaller: it no longer carries its own copy of cli-core.** Built on @wirecat/cli-core 3.0.0
+  and @wirecat/cli-base 2.1.0. Needed for the WireCat store version 79 (memo became wcat). Picture search now
+  downloads images up to 250 MB (was 25 MB), cli-core 3.0's limit.
+- **A sync and `files read` read a file up to 10 GiB, not 50 MB and 64 MiB.** A larger PDF, Word or Excel file was
+  kept by name only ("file exceeds the ingestion bound"). The limit is cli-core's shared file budget:
+  `MESSAGING_ATTACHMENT_MAX_MIB` sets another one, in MiB ([usage](./usage.md)). A file kept by name for its
+  size is checked again on the next sync. Google's own 10 MB limit on exporting a native Doc or Sheet stays. A file
+  is read whole into memory, so a large one needs that much free memory.
+
+## 0.80.0 — 27.11.2026
+
+### Changed — may break callers
+
+- **`files download` and `files export` take `--replace` instead of `--overwrite`** to write over an existing output
+  file. `--replace` is the shared WireCat name for this, as in mail-cli. A script that passes `--overwrite`
+  now fails with an unknown option and must pass `--replace`. The refusal without it names `--replace`.
+- **drive runs on cli-core 2.0** (cli-core 2.0.0, was 1.2.0, and cli-base 1.1.0, was 1.0.0). cli-core 2.0 moves the
+  message store to version 78 the first time it opens it: an agent is `agent` and `agent:<id>`, and a sender bot is
+  `bot:<id>` (it was `sender-bot:<id>`). In the JSON, an author or actor that is an agent says `"agent"` where it said
+  `"bot"`. After the move, tools on cli-core 1.x refuse the store, so upgrade every WireCat CLI and WireCat Desktop the
+  same day, with `serve`, `mcp` and syncs stopped. See
+  [cli-core's changelog](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+
 ## 0.79.0 — 26.11.2026
 
 ### Changed — may break callers

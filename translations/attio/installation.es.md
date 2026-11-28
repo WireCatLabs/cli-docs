@@ -36,7 +36,9 @@ Cuando termines, un agente de este ordenador lee tus negociaciones, personas y e
 
 ## Instala la herramienta
 
-Instala `attio` una vez en cada ordenador donde lo uses tú o un agente.
+Instala `attio` una vez en cada ordenador donde lo uses tú o un agente. Si hay otras herramientas de WireCat en
+este ordenador, actualízalas junto con `attio`. Cuando `attio` abre el almacén compartido, las herramientas antiguas
+ya no pueden abrirlo.
 
 ```sh
 npm install -g @wirecat/attio-cli

@@ -4,6 +4,42 @@ title: "Historial de cambios"
 
 Cambios destacados de `@wirecat/asterisk-cli`. Una sección por versión, la más reciente primero.
 
+## 0.13.0 — 28.11.2026
+
+### Añadido
+
+- **WireCat Desktop lee de pbx su inicio de sesión, su puerto MCP y sus llamadas.** El manifiesto (`pbx --wcat-describe`)
+  ahora indica el puerto del servidor MCP, 8763, las tres formas de iniciar sesión (un archivo Master.csv, MySQL o
+  PostgreSQL, con la contraseña de la base de datos escrita en stdin) y el nombre de proveedor `asterisk`, así que
+  Desktop abre la llamada de un cliente con `meetings show` y `meetings transcript`. Basado en `@wirecat/cli-base`
+  1.2.0.
+
+### Corregido
+
+- **El paquete de asterisk es más pequeño: ya no lleva su propia copia de cli-core.** Basado en @wirecat/cli-core 3.0.0
+  y @wirecat/cli-base 2.1.0. Necesario para la versión 79 del almacén de WireCat (memo pasó a ser wcat).
+
+## 0.12.0 — 27.11.2026
+
+### Cambios — pueden romper scripts
+
+- **Basado en cli-core 2.0.0.** El almacén migra a la versión 78 al abrirse por primera vez: los agentes pasan a ser
+  `agent:<id>` y los bots remitentes `bot:<id>`. Cuando una herramienta 2.0 abre el almacén, una herramienta 1.x lo
+  rechaza, así que actualiza todos los CLI de WireCat a la vez.
+- **Las llamadas de un perfil nuevo son de trabajo.** pbx guardaba una cuenta nueva como personal, y beeline como de
+  trabajo. Ahora los dos la guardan como de trabajo, así que una búsqueda de trabajo (`search all` de b24) encuentra
+  las llamadas. Una cuenta ya guardada conserva el ámbito que tiene.
+
+### Corregido
+
+- **Una grabación MP3, Ogg o FLAC se transcribe hasta 640 MB, no 64 MB.** La decisión del propietario del 27.11.2026
+  subió esos límites unas diez veces. El límite de una hora por grabación se mantiene. Un archivo así se lee entero en
+  memoria.
+- **El almacén del perfil se abre con `openProfileStore` de cli-core.** pbx tenía su propia copia. Una lectura sigue
+  encontrando una cuenta que guardó una versión anterior, también con `PBX_READ_ONLY`.
+- **`bin/release` vuelve a ser el de cli-template.** La copia antigua subía la versión menor para las correcciones y
+  necesitaba una sección `## Unreleased` junto a los fragmentos `changes/`.
+
 ## 0.11.0 — 25.11.2026
 
 ### Corregido
@@ -300,7 +336,7 @@ Cambios destacados de `@wirecat/asterisk-cli`. Una sección por versión, la má
   de cli-core: reintentos si se corta la conexión, tiempos de espera y cada petición en la traza de la ejecución. La
   clave del servidor se fija con `sftp_host_key` antes de enviar ninguna contraseña o clave, y el primer
   `session start` muestra la huella para comprobarla. Consulta
-  [conecta tu Asterisk](https://github.com/WireCatLabs/asterisk-cli/blob/v0.11.0/docs/asterisk.md#files-on-the-pbx-over-sftp).
+  [conecta tu Asterisk](https://github.com/WireCatLabs/asterisk-cli/blob/v0.13.0/docs/asterisk.md#files-on-the-pbx-over-sftp).
 
 ### Corregido
 

@@ -1,5 +1,5 @@
 ---
-title: "amo"
+title: "amoCRM"
 ---
 
 Sabe en qué punto está cada negociación y qué cambió durante la noche, sin abrir amoCRM ni Kommo. `amo` da al agente
@@ -41,10 +41,10 @@ administradores, inician sesión con el token de una integración privada que un
 
 - **amoCRM no tiene prospectos aparte de las negociaciones.** Lo que su API llama lead es una negociación, así que
   `amo` tiene `deals` y no `leads`.
-- **La clave es un token de una integración privada.** Un administrador de la cuenta crea la integración una vez y
-  genera su token de larga duración, que actúa con los permisos de ese administrador. En una cuenta de amoCRM que no
-  está marcada como técnica, amoCRM pide primero una renuncia al soporte técnico, que no se puede retirar. Kommo no
-  pide ninguna. [Instala y conecta](./installation.md#create-the-integration) muestra cada clic.
+- **Un administrador inicia sesión con un clic.** En amoCRM, un administrador de la cuenta permite el acceso de
+  WireCat en el navegador y no copia nada. Kommo, y los usuarios que no son administradores, pegan un token de larga
+  duración de una integración privada que un administrador crea una vez. Ese token actúa con los permisos del
+  administrador. [Instala y conecta](./installation.md) muestra las dos formas.
 - **`work` es un nombre que eliges tú.** Nombra una cuenta, y es la primera palabra de cada comando. Ningún comando
   elige una cuenta por ti.
 - **La copia tiene tus negociaciones, no el CRM entero.** Una sincronización copia las negociaciones asignadas a ti, o
@@ -131,7 +131,7 @@ O ejecútalo tú:
 ```sh
 npm install -g @wirecat/amo-cli
 amo skill install            # teaches Claude Code, Codex and Gemini CLI to use amo
-amo work setup               # the account's address and the integration's token, step by step
+amo work setup               # the account's address, then one click or a token, step by step
 amo work sync                # copy your deals and their clients
 amo work deals list status:open
 ```
@@ -143,7 +143,7 @@ Necesitas Node.js 22.16 o un 22.x posterior, o Node.js 24 o posterior. [Instala 
 - Las listas de contactos y empresas solo filtran por responsable o por fecha con el complemento de pago de filtros de
   la API de amoCRM. Una búsqueda por palabras funciona sin él.
 - Los contactos, las empresas y los usuarios se leen de la cuenta cada vez, así que necesitan internet.
-- Los archivos de negociaciones y contactos todavía no están soportados.
+- Los archivos de negociaciones y contactos no están disponibles.
 - La API de chats, Drive y la API del agente de IA de amoCRM están en otros hosts, y `amo` no llega a ellos.
 
 ## Encuentra una guía para tu tarea

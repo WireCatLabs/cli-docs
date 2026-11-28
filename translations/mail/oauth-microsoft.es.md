@@ -2,12 +2,13 @@
 title: "Registrar una aplicación de Microsoft"
 ---
 
-Outlook.com y Microsoft 365 solo aceptan OAuth para IMAP y SMTP, así que `mail` inicia sesión a través de una
-aplicación de Microsoft. Esta página es para quien registra esa aplicación: WireCat una vez para todos, o tú para ti.
-Lleva alrededor de media hora y no cuesta nada.
+Registra tu propia aplicación de Microsoft cuando tu organización no permite la de WireCat. Outlook.com y
+Microsoft 365 solo aceptan OAuth para IMAP y SMTP, así que `mail` inicia sesión a través de una aplicación de
+Microsoft, y la aplicación de WireCat viene incluida. Tu propia aplicación lleva alrededor de media hora y no cuesta
+nada.
 
-Cuando la aplicación existe, su **Application (client) ID** va o bien dentro de `mail` (la aplicación de WireCat), o
-bien, una sola vez, en tu configuración, con el id de tu aplicación en lugar del id de ejemplo:
+Cuando la aplicación existe, pon su **Application (client) ID** en tus ajustes una sola vez, con el id de tu
+aplicación en lugar del id de ejemplo:
 
 ```sh
 mail config set --defaults microsoft_client_id 11111111-2222-3333-4444-555555555555
@@ -15,6 +16,13 @@ mail config set --defaults microsoft_client_id 11111111-2222-3333-4444-555555555
 
 Solo puedes establecerlo tú, en una terminal: a un agente por MCP se le rechaza, igual que con los ajustes del servidor
 de correo. El id es público; una aplicación de escritorio no tiene secreto.
+
+**En esta página:**
+
+1. [Qué necesitas](#what-you-need)
+2. [Pasos](#steps)
+3. [Más adelante, y no hace falta para empezar](#later-and-not-needed-to-start)
+4. [Qué pide el inicio de sesión](#what-the-sign-in-asks-for)
 
 ## Qué necesitas
 
@@ -71,14 +79,11 @@ de correo. El id es público; una aplicación de escritorio no tiene secreto.
    Ambos deben terminar con `signed_in: true`. Si la página de Microsoft muestra un error con `AADSTS50011` (el URI de
    redirección no coincide), comprueba que la dirección bajo **Mobile and desktop applications** es exactamente
    `http://localhost/callback`.
-9. Para la aplicación propia de WireCat: envía el Application (client) ID a los responsables del mantenimiento. Una
-   versión posterior de `mail` inicia sesión con él sin configuración.
 
 ## Más adelante, y no hace falta para empezar
 
-- **Una aplicación compartida para toda la organización.** Hacer pública una aplicación compartida de Microsoft es
-  complejo, así que un administrador que restringe el consentimiento puede rechazar la aplicación de WireCat. El
-  administrador la aprueba, o registra la aplicación propia de la organización con estos pasos y te da su id.
+- **Una aplicación compartida para toda la organización.** Un administrador que restringe el consentimiento puede
+  rechazar la aplicación de WireCat. El administrador la aprueba, o registra la aplicación propia de la organización con estos pasos y te da su id.
 - **Enviar desde Microsoft 365** necesita «Authenticated SMTP» activado en el buzón. Los valores de seguridad
   predeterminados y las organizaciones creadas después de enero de 2020 lo desactivan; un administrador lo activa por
   buzón

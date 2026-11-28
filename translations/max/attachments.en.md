@@ -35,7 +35,7 @@ Sending requires an explicit command; extracting text sends nothing to the chat.
 | MP3, WAV, M4A, OGG, OPUS, AAC, FLAC | File | Audio |
 | PDF, DOCX, XLSX, PPTX, ZIP and other files | File | File |
 
-`--voice` is a separate path for an Ogg Opus voice message, rather than arbitrary audio. A personal-account voice message is sent separately without text or other attachments. Images are recognised by extension, including with `--file`; here `--as-file` changes video sending but does not turn those images into documents. See [sending files from your account](usage.md) and [sending files as a bot](./bot.md#файлы).
+`--voice` is a separate path for an Ogg Opus voice message, rather than arbitrary audio. A personal-account voice message is sent separately without text or other attachments. Images are recognised by extension, including with `--file`; here `--as-file` changes video sending but does not turn those images into documents. See [sending files from your account](./usage.md) and [sending files as a bot](./bot.md#файлы).
 
 ## What you can download
 

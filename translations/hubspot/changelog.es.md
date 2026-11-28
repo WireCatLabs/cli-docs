@@ -4,6 +4,43 @@ title: "Historial de cambios"
 
 Cambios destacados en `@wirecat/hubspot-cli`. Una sección por versión, la más nueva primero.
 
+## 0.10.0 — 28.11.2026
+
+### Añadido
+
+- **WireCat Desktop lee el inicio de sesión y el puerto MCP de hubspot del propio hubspot.** El manifiesto
+  (`hubspot --wcat-describe`) ahora nombra el puerto del servidor MCP, 8758, y el inicio de sesión que ejecuta
+  Desktop: una clave de servicio o un token de acceso, escrito por stdin.
+
+### Corregido
+
+- **El paquete de hubspot es más pequeño: ya no lleva su propia copia de cli-core.** Basado en `@wirecat/cli-core`
+  3.0.0 y `@wirecat/cli-base` 2.1.0. Necesario para la versión 79 del almacén de WireCat (`memo` pasó a ser `wcat`).
+
+## 0.9.0 — 27.11.2026
+
+### Cambios — pueden romper scripts
+
+- **hubspot se basa en cli-core 2.0.0.** Tras su primera ejecución el almacén está en la versión 78, y solo lo abren
+  las herramientas con cli-core 2.0: actualiza a la vez todos los CLI de WireCat y WireCat Desktop de este ordenador,
+  y detén `serve`, `mcp` y las sincronizaciones mientras migra. La migración guarda antes una copia para revertir. En
+  `--json`, un agente que escribió un registro es `type: "agent"` donde era `"bot"`, y la referencia de un bot
+  remitente es `bot:<id>` donde era `sender-bot:<id>`.
+- **`session` es la sesión de token compartida de cli-core** (`@wirecat/cli-core` 2.0.0). Los inicios de sesión
+  guardados se quedan como están, así que nadie vuelve a iniciar sesión. Lo que ve quien llama con `--json`:
+  - `session start` y `session status` ya no responden `kind` (siempre era `token`).
+  - Las filas de `session list` tienen `state` (`saved`, `missing` o `unknown`). Un perfil cuya entrada no se puede
+    leer es `state: "unknown"` con `signed_in: null`, y la causa va a stderr como aviso, en lugar de un campo `error`
+    en la fila.
+  - `session status` sin `--check` muestra `account: null` para un `WCHUBSPOT_ACCOUNT` mal formado; `--check` y todos
+    los demás comandos lo siguen rechazando con `account.id-malformed`.
+
+### Corregido
+
+- **Un almacén que tiene otro proceso da `store.busy`, no un fallo** (cli-core 1.3.0): `conflict` (código de salida 15)
+  en lugar del error crudo de SQLite `database is locked`.
+- La primera pantalla de ayuda nombra `hubspot session list`.
+
 ## 0.8.0 — 25.11.2026
 
 ### Cambios — pueden romper scripts

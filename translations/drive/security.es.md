@@ -2,12 +2,20 @@
 title: "Datos y permisos"
 ---
 
-Decide qué pueden leer o cambiar Drive y tu agente antes de conectar fuentes sensibles.
-Esta guía explica las autorizaciones de Google, el almacenamiento y los permisos de comandos
-para elegir el alcance, saber dónde van los datos y distinguir desconectar de borrar copias.
+Decide qué puede leer o cambiar tu agente en tu cuenta de Google antes de conectar carpetas con documentos
+sensibles. Verás qué permite cada permiso de Google, qué se guarda en tu ordenador, qué sale de él y cómo
+desconectar.
 
-La [guía de seguridad compartida de WireCat](https://wirecat.dev/en/docs/security) explica las protecciones
-y cómo informar de problemas en todas las herramientas. Esta página trata los permisos y datos de Drive.
+`drive` pide a Google solo acceso de lectura, salvo que concedas escritura. Tus documentos se guardan como texto en el
+almacén local de tu ordenador, y nada va a un servidor de WireCat. La [guía de seguridad compartida de
+WireCat](https://wirecat.dev/en/docs/security) cubre las protecciones que comparten todas las herramientas.
+
+**En esta página:**
+
+1. [Acceso a Google y permisos de comandos](#google-access-and-command-permissions)
+2. [Qué se guarda localmente](#what-is-stored-locally)
+3. [Qué se envía a otros servicios](#what-goes-to-other-services)
+4. [Desconectar o eliminar la copia local](#disconnect-or-remove-your-local-copy)
 
 ## Acceso a Google y permisos de comandos
 
@@ -72,10 +80,13 @@ drive personal session end
 Elimina las credenciales locales del perfil y conserva ajustes y documentos.
 Una ejecución con carpetas movidas (`DRIVE_CONFIG_DIR` y las demás variables `DRIVE_*_DIR`, o un `HOME` o carpeta XDG
 distintos) usa tu propio acceso pero nunca lo elimina: ahí `session end` responde `ended: false` con un `why`
-que lo explica, y solo elimina un acceso hecho en esa ejecución. Quita la aplicación
+que lo explica, y solo elimina un acceso hecho en esa ejecución.
+Para quitar una cuenta y conservar las demás, ejecuta `drive personal account remove --keep-data` (sus documentos
+se pueden seguir buscando) o `--delete-data`. Primero cierra la sesión del perfil. Añade `--dry-run` para ver qué
+quitaría. Quita la aplicación
 de las [conexiones de Google](https://myaccount.google.com/connections) para revocar su acceso.
-Quitar una raíz y sincronizar elimina las fuentes gestionadas y sus copias; las notas, recuerdos,
-exportaciones y copias de seguridad independientes pueden permanecer.
+Una carpeta que quitas sale de la búsqueda tras la siguiente sincronización; tus propias notas, recuerdos,
+exportaciones y copias de seguridad pueden permanecer.
 
 Para eliminar todos los datos locales, identifica primero los directorios y la base configurados.
 No borres un almacén compartido salvo que también quieras eliminar los datos de otras herramientas.

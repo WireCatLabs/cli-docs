@@ -73,9 +73,8 @@ grabaciones de ningún perfil. Consulta [transcripción en la nube](./installati
 
 `permissions` decide qué puede hacer un comando en este perfil: `allow`, `ask`, `readonly` o `deny`. El permiso se
 define por ruta de comando, es decir, por sus palabras unidas con puntos: `meetings.sync`, `meetings.transcribe`,
-`tags.add`. Por MCP (el protocolo con el que un agente llama a los comandos) no hay nadie a quien preguntar, así que
-`ask` deja que el comando se ejecute. `PBX_READ_ONLY=1` rechaza cada comando que cambia tu inicio de sesión o tus
-ajustes.
+`tags.add`. Qué hace cada nivel, los niveles integrados y lo que significan para un agente están en
+[permisos](./permissions.md). `PBX_READ_ONLY=1` rechaza cada comando que cambia tu inicio de sesión o tus ajustes.
 
 ```sh
 pbx office config set permissions.meetings.transcribe deny

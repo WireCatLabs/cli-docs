@@ -4,6 +4,38 @@ title: "Registro de cambios"
 
 Cambios destacados de `@wirecat/linear-cli`. Una sección por versión, la más reciente primero.
 
+## 0.7.0 — 28.11.2026
+
+### Añadido
+
+- **WireCat Desktop lee de linear su inicio de sesión y su puerto MCP.** El manifiesto (`linear --wcat-describe`)
+  ahora indica el puerto del servidor MCP, 8757, y el inicio de sesión que ejecuta Desktop: una clave de API personal,
+  escrita en stdin.
+- **La skill para agentes tiene una página de API por entidad** (cli-base 1.2.0). Un agente que quiere archivar una
+  incidencia lee `linear skill show api-issue`, no la página `api-mutation` de 4.000 líneas. `api show` imprime las dos
+  etiquetas, y `api list tag:issue` funciona. Los comandos, sus nombres y sus claves de permiso no cambian.
+
+### Corregido
+
+- **El paquete de linear es más pequeño: ya no lleva su propia copia de cli-core.** Basado en `@wirecat/cli-core`
+  3.0.0 y `@wirecat/cli-base` 2.1.0. Necesario para la versión 79 del almacén de WireCat (`memo` pasó a ser `wcat`).
+
+## 0.6.0 — 27.11.2026
+
+### Cambios — pueden romper scripts
+
+- **linear se basa en cli-core 2.0.0.** Tras su primera ejecución el almacén compartido está en la versión 78, y solo
+  lo abren las herramientas con cli-core 2.0: actualiza todos los CLI de WireCat de este ordenador a la vez. En el
+  almacén, los agentes de IA ahora son `agent:<id>` con el tipo `agent` (antes `bot:<id>` y `bot`), y los bots
+  remitentes son `bot:<id>` (antes `sender-bot:<id>`). La migración guarda primero una copia para revertir.
+- **`session status` y `session list` ahora son comandos propios de cli-core.** Funcionan como antes. La instantánea
+  MCP `contracts/mcp-catalogue.json` ya no los lista como propios de este CLI, y `linear --help` ahora lista
+  `session list`.
+
+### Corregido
+
+- El README buscaba incidencias con palabras entre comillas, que esta versión busca como una sola frase, y prometía una búsqueda por significado que `issues search` aún no tiene: los ejemplos pasan las palabras sin comillas, y la búsqueda por significado se presenta como de `memo`.
+
 ## 0.5.0 — 25.11.2026
 
 ### Cambios — pueden romper scripts

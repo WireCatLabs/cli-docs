@@ -4,6 +4,52 @@ title: "Historial de cambios"
 
 Cambios destacados de `@wirecat/gcal-cli`. Una sección por versión, de la más reciente a la más antigua.
 
+## 0.38.0 — 28.11.2026
+
+### Añadido
+
+- **WireCat Desktop puede ejecutar el servidor MCP de esta herramienta.** El manifiesto nombra el puerto del
+  servidor, 8754, así que Desktop arranca y detiene el servidor desde la página de la herramienta, como con las demás
+  herramientas WireCat. Antes, Desktop no tenía un puerto para él y no ofrecía servidor. Hace falta un Desktop que lea
+  el puerto del manifiesto.
+- **El manifiesto dice cómo inicia sesión Desktop.** Un método, `Browser`: `{profile} session start --json`, con
+  `--client-file` para el archivo de cliente de Google propio de la persona. Desktop lo lee de la herramienta y
+  mantiene su propia lista solo como respaldo.
+
+### Corregido
+
+- **El paquete de gcal es más pequeño: ya no lleva su propia copia de cli-core.** Construido sobre
+  `@wirecat/cli-core` 3.0.0 y `@wirecat/cli-base` 2.1.0. Necesario para la versión 79 del almacén de WireCat (`memo`
+  pasó a ser `wcat`).
+
+## 0.37.0 — 27.11.2026
+
+### Cambios — pueden romper scripts
+
+- **gcal funciona con cli-core 2.0** (cli-core 2.0.0, antes 1.0.0). cli-core 2.0 pasa el almacén de mensajes a la
+  versión 78 la primera vez que lo abre: un agente de IA es `agent:<id>` y un bot remitente es `bot:<id>`. A partir
+  de ahí, solo las herramientas con cli-core 2.0 abren el almacén. Ten en cuenta: actualiza primero cada WireCat CLI
+  instalado a su versión 2.0, y detén `serve`, `mcp` y cada sincronización mientras el almacén migra. Consulta el
+  [historial de cambios de cli-core](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+- **`gcal <profile> session` es el comando de inicio de sesión compartido de cli-core** (`oauthSessionCommand`), el
+  mismo que usan drive y cada WireCat CLI que inicia sesión en el navegador. Nadie tiene que volver a iniciar sesión:
+  la sesión se queda donde gcal la guardaba, `oauth:google:<profile>`, y un archivo de sesión que un gcal antiguo dejó
+  en la carpeta de estado sigue pasando a la carpeta de configuración en la primera ejecución. `--grant`,
+  `--client-file`, `--client-id`, `--credential-storage` y `--no-browser` funcionan como antes, y un inicio de sesión
+  que deja sin marcar Calendar o un permiso pedido se sigue rechazando antes de guardarse. Lo que cambia para quien
+  lee el JSON:
+  - las filas de `session list` son `{"profile","signed_in","state"}`, con `state` igual a `saved`, `missing` o
+    `unknown`. Una fila pierde `account` y `credential_storage`. Cuando no se puede llegar al llavero, una fila dice
+    `signed_in: null` y `state: "unknown"` en lugar de un campo `error`.
+  - `session status` responde `profile`, `state`, `scopes`, `expires_at` y `verified`. Pierde `account`, `grants` y
+    `credential_storage`, y el `meta` con la hora y la zona. `session status --check` añade `account` y `grants`,
+    como antes. Una sesión que falta responde `{"profile","state":"missing","verified":false}`.
+  - `session end` responde `profile`, `ended` y `removed`, en lugar de `cached_data` y `kept`. Una ejecución con
+    carpetas movidas responde `ended: false` y `why` mientras todavía lee la sesión del propietario. Los datos de
+    calendario guardados se quedan, como antes. `session end` no guarda un registro de ejecución para `--record`.
+  - `session start` responde `profile`, `signed_in`, `account`, `grants` y `scopes`, y pierde `credential_storage`.
+    Acepta `--answer-stdin`. La ayuda de `--grant` ahora enumera cada permiso en la opción.
+
 ## 0.36.0 — 25.11.2026
 
 ### Añadido

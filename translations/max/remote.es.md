@@ -42,7 +42,7 @@ Si la conexión Tailscale ya está funcionando, manténgala: no es necesario un 
 | Claude | Cualquier plan; en el gratuito, un conector propio | [Conectores personalizados](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) |
 | Gemini | Solo para adultos en EE. UU. con una cuenta personal de Google; no disponible en Rusia ni Europa | [Aplicaciones conectadas](https://support.google.com/gemini/answer/17209137?hl=en) |
 
-Los pasos para cada sistema operativo no se han probado en todos los sistemas. Si el paso no funciona, [abra el problema](https://github.com/WireCatLabs/max-cli/issues).
+Si falla un paso de configuración, [abre una incidencia](https://github.com/WireCatLabs/max-cli/issues).
 
 ## 1. Preparar Tailscale
 

@@ -45,10 +45,10 @@ ydisk personal search "budget date>=30d"
 La búsqueda por significado encuentra un documento que responde a una pregunta con otras palabras, como "¿qué
 acordamos gastar?" para un texto que dice "el presupuesto se aprueba en 2 millones". Usa un modelo de texto de tu
 ordenador, compartido por todas las herramientas de WireCat. Descarga el modelo una vez con una herramienta de WireCat
-que tenga el comando `models`, como [Memo](https://wirecat.dev/en/docs/memo), y luego indexa la copia:
+que tenga el comando `models`, como [`wcat`](https://wirecat.dev/en/docs/wcat), y luego indexa la copia:
 
 ```sh
-memo models download embeddinggemma
+wcat models download embeddinggemma
 ydisk personal sync --embed
 ydisk personal search "what did we agree to spend?"
 ```
@@ -88,7 +88,7 @@ documento con sus etiquetas, notas y recuerdos.
 ## En tus otras fuentes
 
 La copia vive en el almacén local que comparten las otras herramientas de WireCat. Con
-[Memo](https://wirecat.dev/en/docs/memo), una sola búsqueda encuentra un documento del Disk junto al chat de
+[`wcat`](https://wirecat.dev/en/docs/wcat), una sola búsqueda encuentra un documento del Disk junto al chat de
 Telegram o al correo donde se habló de él.
 
 ## Cuando la búsqueda no encuentra nada

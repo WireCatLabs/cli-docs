@@ -17,7 +17,9 @@ fuera de lo que un agente puede pasar.
 
 Cambia el buzón solo mediante las escrituras de `messages`, `folders` y `drafts`: cada una pasa antes por los permisos
 del perfil y el bloqueo de solo lectura, y un borrado y un cambio de muchos mensajes son una vista previa hasta que se
-usa `--yes`. `messages delete` va a la papelera, y `drafts update` deja allí la versión anterior. Algunos cambios son
+usa `--yes`. Por MCP nadie puede responder a una pregunta, así que un cambio en `ask` se ejecuta en cuanto el agente
+pasa `--yes`: define `permissions.messages.delete deny`, o `permissions.messages readonly`, antes de conectar un
+agente. `messages delete` va a la papelera, y `drafts update` deja allí la versión anterior. Algunos cambios son
 definitivos, sin restauración: `drafts delete` y `drafts send` eliminan el borrador, deshacer `messages copy` fuera de
 Gmail elimina la copia (solo por el UID que dio el servidor, nunca un mensaje hallado de nuevo por su Message-ID), y
 `folders delete
@@ -26,7 +28,8 @@ un agente por MCP nunca lo recibe, así que solo borra una carpeta vacía y solo
 desde una programación.
 
 Un agente que tiene `mcp.authority` puede cambiar ajustes, pero no los del servidor del buzón (`imap_host`, `smtp_host`
-y el resto), que deciden adónde va la contraseña de aplicación o el token, ni `microsoft_client_id`, ni
+y el resto), que deciden adónde va la contraseña de aplicación o el token, ni `aliases`, que decide qué direcciones son tuyas,
+ni `microsoft_client_id` o `google_client_id`, que deciden en qué aplicación inicias sesión, ni
 `permissions.messages.send.others`.
 
 Un perfil de Outlook.com o Microsoft 365 inicia sesión con OAuth: el navegador va a Microsoft, que devuelve la respuesta a

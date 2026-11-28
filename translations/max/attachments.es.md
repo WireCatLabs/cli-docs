@@ -38,7 +38,7 @@ El envío solo se realiza mediante una orden explícita; extraer texto no envía
 | MP3, WAV, M4A, OGG, OPUS, AAC, FLAC | Archivo | Audio |
 | PDF, DOCX, XLSX, PPTX, ZIP y otros | Archivo | Archivo |
 
-`--voice` es una vía separada para mensajes de voz en Ogg Opus, no para cualquier audio. En una cuenta personal se envía por separado, sin texto ni otros adjuntos. Las imágenes también se reconocen por extensión con `--file`; `--as-file` cambia el envío de vídeos, pero no convierte esas imágenes en documentos. Más información en [enviar archivos desde tu cuenta](usage.md) y [enviar archivos con un bot](./bot.md#файлы).
+`--voice` es una vía separada para mensajes de voz en Ogg Opus, no para cualquier audio. En una cuenta personal se envía por separado, sin texto ni otros adjuntos. Las imágenes también se reconocen por extensión con `--file`; `--as-file` cambia el envío de vídeos, pero no convierte esas imágenes en documentos. Más información en [enviar archivos desde tu cuenta](./usage.md) y [enviar archivos con un bot](./bot.md#файлы).
 
 ## Qué puedes descargar
 

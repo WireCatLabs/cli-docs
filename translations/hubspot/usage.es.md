@@ -2,9 +2,9 @@
 title: "Uso"
 ---
 
-Sabe en qué punto está cada negociación y qué cambió durante la noche, sin abrir HubSpot. `hubspot` lleva el CRM de
-la cuenta a tu terminal y a tu agente de IA: qué negociaciones están en una etapa, qué tareas están vencidas y un
-resumen cada mañana de lo que cambió.
+Ves qué negociaciones están en una etapa, qué tareas están vencidas y qué cambió durante la noche, sin abrir HubSpot.
+Tú y tu agente de IA ejecutáis los mismos comandos cortos, y un resumen cada mañana te cuenta qué cambió el día
+anterior.
 
 Cada comando empieza con un perfil, el nombre que diste a la cuenta. `sync` copia las negociaciones con sus contactos
 y empresas en el almacén local de WireCat en tu ordenador, y la mayoría de las lecturas responden desde ahí, también
@@ -117,9 +117,9 @@ hubspot work sync
 hubspot work activities list overdue:true
 ```
 
-Una nota o una tarea se pone en una negociación, un contacto o una empresa por su referencia, tal como la da
-`deals show`, con un `--subject` para cada uno. Un contacto o una empresa por el id de HubSpot, tal como lo imprime
-`people list`, es `person:crm:<id>`. Se escribe en HubSpot tanto si el ajuste de actividades está activado como
+Una nota o una tarea se pone en una negociación, un contacto o una empresa por el nombre que da `deals show`, como
+`deal:12`, con un `--subject` para cada uno. Un contacto o una empresa por el id de HubSpot, tal como lo imprime
+`people list`, lleva `person:crm:` antes del id, como `person:crm:4021`. Se escribe en HubSpot tanto si el ajuste de actividades está activado como
 si no, y se guarda en el almacén local solo cuando lo está. Para cerrar una tarea hace falta su id de `activities list`:
 
 ```sh
@@ -170,6 +170,6 @@ los códigos.
 
 ## Agentes
 
-`hubspot skill install` enseña los comandos a Claude Code, Codex, Gemini CLI y OpenClaw.
+`hubspot skill install` enseña los comandos de `hubspot` a Claude Code, Codex, Gemini CLI y OpenClaw.
 `hubspot work mcp add claude-code --allow-writes` conecta el perfil a una app que usa MCP. [MCP](./mcp.md) muestra el
 resto, y también ChatGPT y Claude en el navegador.

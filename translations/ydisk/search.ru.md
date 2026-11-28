@@ -45,10 +45,10 @@ ydisk personal search "budget date>=30d"
 Поиск по смыслу находит документ, который отвечает на вопрос другими словами. Например, на вопрос «о чем мы
 договорились по расходам?» он найдет текст «бюджет утвержден на 2 миллиона». Для этого он использует текстовую модель
 на вашем компьютере, общую для всех инструментов WireCat. Скачайте модель один раз командой `models` любого
-инструмента WireCat, например [Memo](https://wirecat.dev/en/docs/memo), а затем проиндексируйте копию:
+инструмента WireCat, например [`wcat`](https://wirecat.dev/en/docs/wcat), а затем проиндексируйте копию:
 
 ```sh
-memo models download embeddinggemma
+wcat models download embeddinggemma
 ydisk personal sync --embed
 ydisk personal search "what did we agree to spend?"
 ```
@@ -87,7 +87,7 @@ Id в примере выдуманный. Возьмите настоящий �
 
 ## По другим вашим источникам
 
-Копия лежит в локальном хранилище, общем для других инструментов WireCat. С [Memo](https://wirecat.dev/en/docs/memo)
+Копия лежит в локальном хранилище, общем для других инструментов WireCat. С [`wcat`](https://wirecat.dev/en/docs/wcat)
 один поиск находит документ с Диска рядом с чатом Telegram или письмом, где его обсуждали.
 
 ## Если поиск ничего не нашел

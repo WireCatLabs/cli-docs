@@ -2,14 +2,24 @@
 title: "Ajustes"
 ---
 
-Controla dónde guarda Drive su copia local, qué puede hacer cada perfil y qué proveedor de IA
-usa la extracción opcional de recuerdos. Abre esta guía para guardar una elección o cambiar el
-comportamiento de una cuenta. Aprenderás dónde está el archivo, cómo modificar un valor y cómo
-se distinguen los ajustes guardados, las variables de entorno y las opciones de comandos.
+Guarda una elección una vez y cada ejecución posterior de `drive` la conserva: dónde vive la copia local, qué puede
+hacer tu agente con cada cuenta y quién lee tus PDF escaneados. También puedes dar a una cuenta de Google, un perfil,
+su propia configuración.
 
-Un **ajuste** es un valor guardado en `config.json`. Un **perfil** es la configuración con nombre
-de una cuenta de Google. Una **variable de entorno** viene del terminal o proceso del agente;
-una **opción** afecta a una ejecución. Son formas distintas de controlar la herramienta.
+Cada valor guardado, un ajuste, vive en `config.json`. Una variable de entorno del terminal o del agente lo cambia
+para un proceso, y una opción de comando lo cambia para un comando.
+
+**En esta página:**
+
+1. [Dónde están los archivos](#where-the-files-live)
+2. [Ajustes guardados](#saved-settings)
+3. [Cambiar y comprobar un valor](#change-and-check-a-value)
+4. [Corregir un problema del archivo](#fix-a-problem-in-the-file)
+5. [Mantener el archivo privado](#keep-the-file-private)
+6. [Variables de entorno](#environment-variables)
+7. [Opciones de una ejecución](#options-for-one-command)
+8. [Extracción opcional con IA](#optional-ai-extraction)
+9. [Documentos y mensajes compartidos](#shared-documents-and-messages)
 
 ## Dónde están los archivos
 
@@ -35,7 +45,7 @@ antes de moverlos o borrarlos.
 | `permissions` | Acceso por comando: `deny`, `readonly`, `ask` o `allow` | Perfil o `defaults` |
 | `max_text_chars` | Máximo de caracteres por archivo; valor predeterminado y máximo `2000000`, límite de los lectores | Perfil o `defaults` |
 | `keep_versions_for_days` | Cuántos días se conservan las versiones anteriores de los documentos sincronizados y el registro de cambios, `365` por defecto. Una sincronización que termina su pasada borra las más antiguas | Perfil o `defaults` |
-| `read_scans` | Quién lee escaneos e imágenes por OCR: `local` (predeterminado) usa el programa `tesseract` en este equipo, que debe estar instalado, por ejemplo `sudo apt install tesseract-ocr tesseract-ocr-rus`. `anthropic` u `openai` envían cada página como imagen a ese proveedor, con el modelo elegido con `ai set`, y cuestan por página. `off` los guarda solo por nombre. Consulta [escaneos e imágenes](./usage.md#scans-and-pictures) | Perfil o `defaults` |
+| `read_scans` | Quién lee escaneos e imágenes por OCR: `local` (predeterminado) usa el programa `tesseract` en este equipo, que debe estar instalado, por ejemplo `sudo apt install tesseract-ocr tesseract-ocr-rus`. `anthropic` u `openai` envían cada página como imagen a ese proveedor, con el modelo elegido con `wcat models ai set` (con `--allow-remote`), y cuestan por página. `off` los guarda solo por nombre. Consulta [escaneos e imágenes](./usage.md#scans-and-pictures) | Perfil o `defaults` |
 | `record` | `false` guarda en `drive runs list` solo las ejecuciones fallidas; predeterminado `true`, todas | Solo `defaults` |
 | `record_input` | Una ejecución guardada conserva el comando tal como se escribió, con los secretos o números de teléfono escritos como `[redacted]`. `"failed"` conserva las palabras escritas solo en una ejecución fallida; `false` escribe también como `[redacted]` cada valor que pueda ser contenido | Solo `defaults` |
 | `max_add_profiles` | Cuántos perfiles como máximo puede probar `documents add` para un documento, predeterminado `5`, como máximo `50` | Solo `defaults` |
@@ -43,7 +53,7 @@ antes de moverlos o borrarlos.
 | `keep_successful_runs_for_days` | Cuántos días se conserva una ejecución correcta; predeterminado `7` | Solo `defaults` |
 | `runs_size_limit_mb` | El tamaño máximo del registro de ejecuciones; primero se borran las ejecuciones correctas más antiguas; predeterminado `200` | Solo `defaults` |
 | `google_client_id` | El client ID de tu propia aplicación Desktop de Google; `session start` lo usa en lugar de la de WireCat. Su secret viene de `DRIVE_GOOGLE_CLIENT_SECRET`, nunca de este archivo. Solo tú lo cambias en una terminal: a un agente por MCP se le rechaza | Perfil o `defaults` |
-| `picture_search` | `true` busca imágenes por su contenido: sync descarga imágenes de hasta 25 MB y la búsqueda devuelve `pictures`; predeterminado `false` | Solo perfil |
+| `picture_search` | `true` busca imágenes por su contenido: sync descarga imágenes de hasta 250 MB y la búsqueda devuelve `pictures`; predeterminado `false` | Solo perfil |
 | `transcripts` | Transcripciones de Google Meet y notas de Gemini: `include` las importa estén donde estén, `exclude` las deja fuera incluso dentro de una carpeta elegida, `skip` o sin valor no las toca. Consulta [uso](./usage.md#meet-transcripts-and-gemini-notes) | Solo perfil |
 | `transcript_words` | Las palabras del nombre de un documento que lo marcan como transcripción. Sustituyen la lista incluida (`Transcript`, `Notes by Gemini` y sus formas en ruso y español) | Solo perfil |
 | `models.memories.provider` | Proveedor de IA para la extracción solicitada explícitamente | Perfil o `defaults` |
@@ -143,7 +153,7 @@ Windows no se comprueba: no tiene esos modos.
 
 ## Variables de entorno
 
-Afectan al proceso que ejecuta Drive; `config set` no las guarda.
+Afectan al proceso que ejecuta `drive`; `config set` no las guarda.
 
 | Variable | Para qué sirve |
 | --- | --- |
@@ -202,19 +212,19 @@ Consulta [extraer recuerdos](./recipes.md#remember-a-source-backed-decision) par
 
 ## Documentos y mensajes compartidos
 
-Drive usa la misma base WireCat que Memo, Telegram y MAX. Los documentos importados aparecen en
+`drive` usa la misma base WireCat que `wcat`, Telegram y MAX. Los documentos importados aparecen en
 sus búsquedas locales con su enlace de Google y la última fecha de edición en Google. Una
-sincronización correcta registra el perfil Drive seleccionado junto a su colección importada.
-La búsqueda Drive lee la cuenta Google elegida; las búsquedas combinadas de otras herramientas
+sincronización correcta registra el perfil de `drive` seleccionado junto a su colección importada.
+La búsqueda de `drive` lee la cuenta Google elegida; las búsquedas combinadas de otras herramientas
 pueden cubrir varias fuentes guardadas. Las copias y los puntos de control siguen en
 `DRIVE_STATE_DIR`; `MESSAGING_STORE` selecciona la base. Compartir almacenamiento no comparte
 conexiones ni permisos de Google.
 
-Al pasar de una base separada antigua, Drive reconstruye las referencias desde las copias locales
+Al pasar de una base separada antigua, `drive` reconstruye las referencias desde las copias locales
 y conserva el archivo original. Puedes repetir una reconstrucción interrumpida. Si faltan copias,
 ejecuta `drive personal sync --rescan` para volver a descargar las fuentes seleccionadas.
 
-Drive se detiene si la base anterior contiene anotaciones que quedarían fuera de la nueva base.
+`drive` se detiene si la base anterior contiene anotaciones que quedarían fuera de la nueva base.
 Para seguir usándolas, apunta `MESSAGING_STORE` al archivo anterior; no lo borres. No hay
 transferencia automática de anotaciones del usuario entre bases.
 

@@ -98,7 +98,7 @@ la red ni abre el llavero. Muestra la versión, dónde están los ajustes, qué 
 ordenador pueden leer los ajustes.
 
 Da a tu agente de terminal la skill de la herramienta, la guía breve de sus comandos. Una app que se conecta a
-servidores MCP usa la herramienta por MCP, como muestra [uso](./usage.md#agents).
+servidores MCP usa la herramienta por MCP, como muestra [uso](./usage.md#connect-an-agent).
 
 ```sh
 slk skill install

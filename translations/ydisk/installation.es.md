@@ -140,10 +140,10 @@ Para olvidar una cuenta en este ordenador, quita su perfil:
 ydisk personal account remove --keep-data
 ```
 
-Borra el token del perfil y sus ajustes. Di qué pasa con los archivos que copió: `--keep-data` los deja en el
-almacén, donde la búsqueda los sigue encontrando, y `--delete-data` los borra, con la lista de carpetas que elegiste
-copiar. En tu Disk no cambia nada. En un terminal pregunta antes, `--yes` responde por un script y `--dry-run`
-lista lo que quitaría sin quitar nada. El token sigue siendo válido en Yandex: revócalo en el acceso a datos
+Borra el token del perfil y sus ajustes. Elige qué pasa con el texto que copió: `--keep-data` lo deja en el
+almacén, donde la búsqueda lo sigue encontrando, y `--delete-data` lo borra junto con tu lista de carpetas elegidas.
+En tu Disk no cambia nada. En un terminal, el comando pregunta antes. En un script, `--yes` responde por ti, y
+`--dry-run` lista lo que se iría sin quitar nada. El token sigue siendo válido en Yandex: revócalo en el acceso a datos
 ([«Доступ к данным»](https://id.yandex.ru/personal/data-access)) de Yandex ID.
 
 `ydisk personal session end` olvida solo el token y conserva el perfil. Para quitar la herramienta:

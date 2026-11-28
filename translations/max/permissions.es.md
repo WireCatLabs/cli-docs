@@ -18,7 +18,7 @@ Comience leyendo y permita cambios según sea necesario.
 |---|---|
 | `deny` | La acción está prohibida, incluida la lectura. |
 | `readonly` | Se permite leer; se prohíben los cambios. |
-| `ask` | Los cambios piden confirmación en el terminal. |
+| `ask` | Los cambios piden confirmación en el terminal. Por MCP se ejecutan sin preguntar. |
 | `allow` | La acción puede ejecutarse sin otra confirmación. |
 
 Si se deniega una acción, revisa la acción y los ajustes. No significa que haya un problema de conexión. No pidas al agente que elimine la restricción solo para completar la tarea.
@@ -35,7 +35,7 @@ Sustituye `work` por el nombre de tu perfil. Para permitir la lectura de mensaje
 max work config set permissions.messages readonly
 ```
 
-Una clave más específica tiene prioridad: `permissions.messages.send ask` mantiene la confirmación antes de enviar en el terminal y permite enviar mediante MCP. Para prohibir el envío, establece esta clave en `readonly`. Comprueba las demás excepciones con `config show`.
+Una clave más específica tiene prioridad: `permissions.messages.send ask` mantiene la confirmación antes de enviar en el terminal. Por MCP no hay pregunta, y el envío del agente sigue adelante. Para prohibir el envío, establece esta clave en `readonly`. Comprueba las demás excepciones con `config show`.
 
 Estos son derechos de mensajes. Las reacciones y la gestión del chat tienen claves independientes. Todas las claves y un perfil de solo lectura de ejemplo se encuentran en [directorio de derechos de acceso](./configuration-reference.md#права-доступа).
 
@@ -54,7 +54,7 @@ La lista de destinatarios limita los chats a los que puede enviar un perfil. El 
 
 ## Cambiar temporalmente los permisos del servidor MCP
 
-Añade `--permission messages.send=deny` al iniciar el servidor para prohibir que ese proceso envíe mensajes. Los ajustes guardados no cambian. La opción solo endurece los permisos: un servidor con una sustitución que relajaría el nivel del perfil no se inicia. Mediante MCP, `ask` no exige un formulario de confirmación del servidor: la aplicación gestiona sus propias confirmaciones y puede permitir una llamada sin volver a preguntar. Para prohibir cambios, usa `deny` o `readonly`. [Configuración para el navegador](./remote.md) explica todo el proceso de conexión.
+Añade `--permission messages.send=deny` al iniciar el servidor para prohibir que ese proceso envíe mensajes. Los ajustes guardados no cambian. La opción solo endurece los permisos: un servidor con una sustitución que relajaría el nivel del perfil no se inicia. Por MCP, un cambio en `ask` se ejecuta sin preguntarte: nadie está en un terminal para responder y el servidor no muestra ningún formulario. Solo la aplicación del agente puede preguntarte, si no apruebas antes su herramienta de escritura. Para prohibir cambios, usa `deny` o `readonly`. [Configuración para el navegador](./remote.md) explica todo el proceso de conexión.
 
 ## Limitaciones y reglas detalladas
 

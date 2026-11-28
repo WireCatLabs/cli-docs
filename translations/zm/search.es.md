@@ -2,8 +2,30 @@
 title: "Búsqueda y fuentes"
 ---
 
-Encuentra lo dicho en reuniones guardadas, lee el pasaje exacto con una referencia, recupera el
-contexto de una persona, vincula eventos y personas y revisa una tarea basada en su fuente.
+Encuentra el momento en que se tomó una decisión y cítalo exactamente. Tu agente busca en las reuniones guardadas
+en este equipo, y cada coincidencia en una transcripción llega con una referencia que abre las líneas de alrededor.
+También puedes ver lo que hablaste con una persona o vincular una reunión con su proyecto.
+
+Coinciden las formas de las palabras en inglés, ruso y español, y también las palabras que el reconocimiento de voz
+deformó. La búsqueda cubre solo las reuniones sincronizadas o importadas, así que una respuesta vacía no significa
+que el tema nunca saliera.
+
+**En esta página:**
+
+1. [Empieza con una pregunta](#start-with-a-question)
+2. [Buscar por significado o en un archivo](#search-by-meaning-or-in-an-archive)
+3. [Por qué zm no busca en el lado de Zoom](#why-zm-does-not-search-on-zooms-side)
+4. [Buscar por personas y proyectos](#narrow-by-people-and-work)
+5. [Pon filtros en la consulta y guarda búsquedas](#put-filters-in-the-query-and-save-a-search)
+6. [Leer fuentes](#read-evidence)
+7. [Leer el contexto de una coincidencia](#read-around-a-search-hit)
+8. [Leer varias consultas o pasajes juntos](#read-several-queries-or-passages-together)
+9. [Contexto de una persona](#person-context)
+10. [Vincular eventos y personas](#link-meetings-to-events-and-people)
+11. [Encontrar un proyecto antes de vincularlo](#find-a-project-before-linking-it)
+12. [Sugerir proyectos para una reunión](#suggest-projects-for-one-meeting)
+13. [Notas, etiquetas y recuerdos con `wcat` y `files`](#notes-tags-and-memories-with-wcat-and-files)
+14. [Propuestas de tareas](#task-proposals)
 
 <a id="search-stored-meetings" />
 
@@ -21,10 +43,11 @@ Busca en las reuniones guardadas:
 
 ```sh
 zm personal search meetings "example plan" --json
-zm personal search meetings "example plan" --limit 20 --cursor <next_cursor> --json
+zm personal search meetings "example plan" --limit 20 --cursor eyJvZmZzZXQiOjIwfQ --json
 ```
 
-La búsqueda lee el perfil guardado, no el historial actual de Zoom. Primero [descarga o importa las reuniones que faltan](./archive.md).
+El segundo comando continúa con el `page.next_cursor` de la primera respuesta; el cursor mostrado es inventado.
+La búsqueda lee el perfil guardado, no el historial actual de Zoom. Primero [sincroniza o importa las reuniones que faltan](./archive.md).
 `search meetings` indexa las nuevas entradas antes de leer; no hay un paso separado de indexación.
 Todas las palabras deben coincidir por prefijos literales o formas guardadas. Por defecto se usan raíces
 inglesas, rusas y españolas; pueden cambiarse o desactivarse. Una palabra de cuatro letras o más también coincide con grafías que el reconocimiento de voz deformó («риелтор»
@@ -62,16 +85,16 @@ zm personal search recordings ./zoom-archive "example plan" --limit 100 --offlin
 Las coincidencias tienen el formato de `search all`: `ref` (`recording:<file id>/<cue position>`),
 `title`, `timestamp`, `excerpt`, `sender_name` y `offset_ms`; `account` es la carpeta del archivo.
 
-## Por qué zm personal no busca en el lado de Zoom
+## Por qué zm no busca en el lado de Zoom
 
 La API de Zoom no tiene forma de buscar texto de transcripciones. La [referencia de la API de Meetings](https://developers.zoom.us/docs/api/meetings/)
 solo entrega las transcripciones como archivos: `GET /meetings/{meetingId}/transcript`, y archivos de grabación con
 `file_type` `TRANSCRIPT` (VTT) desde `GET /meetings/{meetingId}/recordings` y `GET /archive_files`. Ninguno de sus
-endpoints admite una consulta de texto (comprobado el 2026-10-21). Buscar texto dentro de las transcripciones es una
+endpoints admite una consulta de texto. Buscar texto dentro de las transcripciones es una
 función solo del portal web de Zoom: "You can search for text within audio transcripts", y un administrador puede
 buscar en todas las transcripciones de la cuenta ([Using audio transcription for cloud recordings](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064927)).
 
-Así que zm personal descarga cada transcripción una vez y busca en su propia copia: funciona sin conexión, conserva
+Así que zm descarga cada transcripción una vez y busca en su propia copia: funciona sin conexión, conserva
 las reuniones que Zoom ha borrado y permite que una palabra coincida con sus otras formas y grafías deformadas.
 
 ## Buscar por personas y proyectos
@@ -101,7 +124,7 @@ de la zona del ordenador, y una hora sin desplazamiento se lee en esa zona; da u
 Se mantienen las reglas de continuación y cobertura.
 
 Si una reunión aún no está vinculada a un proyecto ni etiquetada, busca palabras y revisa
-las fuentes antes de organizarla con [los registros compartidos de Memo](https://wirecat.dev/en/docs/memo/usage).
+las fuentes antes de organizarla con [los registros compartidos de `wcat`](https://wirecat.dev/en/docs/wcat/usage).
 Por MCP, `search meetings` es una lectura: ejecútalo mediante `zm_read`. Actualiza el índice de palabras antes de buscar.
 Usa los mismos filtros y la misma sintaxis de tiempo que la CLI, en el perfil elegido por el servidor.
 
@@ -292,7 +315,7 @@ zm personal meetings projects evidence RES 'identity_id:12 started_at:[2026-09-1
 
 La clave del proyecto y el ID de identidad son ficticios. Revisa las páginas de participantes antes de
 elegir la identidad correcta; un nombre coincidente no establece un vínculo con una persona. Si el
-proyecto no existe o es ambiguo, revisa primero el catálogo de proyectos de Memo. El comando solo
+proyecto no existe o es ambiguo, revisa primero el catálogo de proyectos de `wcat`. El comando solo
 resuelve nombres existentes; no inventa alias ni crea proyectos, etiquetas, vínculos con personas o pertenencia.
 
 La respuesta contiene un `item`, con el `project` canónico, el nombre coincidente `term`, los
@@ -315,7 +338,8 @@ fijan límites exactos. Se rechazan OR, negación y filtros de pertenencia confi
 Por MCP, `zm_read` la ejecuta como
 `{ "command": "meetings projects evidence", "arguments": { … } }` con los mismos argumentos; el servidor fija el perfil.
 
-Para cada pasaje conservado pertinente, abre `zm personal meetings passage <ref> --format markdown` y revisa
+Para cada pasaje conservado pertinente, ábrelo con `meetings passage`, por ejemplo
+`zm personal meetings passage meeting:3/15/20/4 --format markdown`, y revisa
 las palabras cercanas. `association: "unconfirmed-word-evidence"` significa evidencia candidata: una
 clave puede ser incidental y las referencias repetidas entre nombres son la misma evidencia. Propón
 asociaciones tras revisar el pasaje. Si aún no existe el proyecto, sigue disponible la búsqueda normal
@@ -365,30 +389,31 @@ Los límites de candidatos son independientes: aumenta `--limit` o `--bytes` si 
 Una página sin pasajes ni cursor, truncada por bytes, indica que un pasaje no cabía; no demuestra
 que no hubiera discusión relevante. No se sabe si el archivo local contiene todas las reuniones.
 
-Tras comprobar las fuentes, `memo projects meetings link` puede guardar la asociación local
+Tras comprobar las fuentes, `wcat projects meetings link` puede guardar la asociación local
 confirmada con el ID exacto de la reunión guardada y su cuenta, por ejemplo
 `--account zoom:zm-profile:AliceExample`. Es una escritura separada de la revisión. Para confirmar
-una propuesta ya guardada, utiliza su propia huella de Memo: la revisión de proyectos no crea
+una propuesta ya guardada, utiliza su propia huella de `wcat`: la revisión de proyectos no crea
 esa propuesta, y la huella del vocabulario no sustituye el recibo de pertenencia. Consulta los
-argumentos en [la referencia de proyectos de Memo](https://wirecat.dev/en/docs/memo/commands#memo-projects-meetings-link).
+argumentos en [la referencia de proyectos de `wcat`](https://wirecat.dev/en/docs/wcat/commands#wcat-projects-meetings-link).
 El proyecto sugerido sigue sin confirmar hasta aplicar esa escritura revisada.
 
-## Notas, etiquetas y recuerdos con memo
+## Notas, etiquetas y recuerdos con `wcat` y `files`
 
-[Memo](https://github.com/WireCatLabs/cli-memo) guarda notas, etiquetas y recuerdos comunes. Si cambias
-la ruta, usa el mismo `MESSAGING_STORE`. Para el perfil de Zoom `AliceExample`, la cuenta es `zm-profile:AliceExample`:
+Usa [`wcat`](https://github.com/WireCatLabs/wirecat) para las etiquetas y recuerdos comunes, y
+[`files`](https://github.com/WireCatLabs/files-cli) para las notas. Las tres herramientas usan el mismo almacén; si
+cambias la ruta, usa el mismo `MESSAGING_STORE`. Para el perfil de Zoom `AliceExample`, la cuenta es `zm-profile:AliceExample`:
 
 ```sh
-memo tags add planning --meeting 1 --account zoom:zm-profile:AliceExample --json
-memo tags remove planning --meeting 1 --account zoom:zm-profile:AliceExample --json
-memo notes add --text "Alice Example follow-up" --meeting 1 --account zoom:zm-profile:AliceExample --json
-memo notes list 'about:"meeting:1/1"' --json
-memo facts add "Alice Example will review" --kind promise --scope work --subject meeting:1/1 --evidence meeting:1/1/1/0 --json
-memo facts list 'subject:"meeting:1/1"' --json
+wcat tags add planning --meeting 1 --account zoom:zm-profile:AliceExample --json
+wcat tags remove planning --meeting 1 --account zoom:zm-profile:AliceExample --json
+files notes add --text "Alice Example follow-up" --meeting 1 --account zoom:zm-profile:AliceExample --json
+files notes list 'about:"meeting:1/1"' --json
+wcat facts add "Alice Example will review" --kind promise --scope work --subject meeting:1/1 --evidence meeting:1/1/1/0 --json
+wcat facts list 'subject:"meeting:1/1"' --json
 ```
 
-Añadir y quitar en Memo escribe directamente. Los hechos del dueño se aceptan; los enviados mediante
-MCP del agente quedan propuestos para revisión. Los recuerdos guardan resúmenes, recopilaciones y
+Añadir y quitar en `wcat` y `files` escribe directamente en el almacén local. Los hechos del dueño se aceptan;
+los que envía un agente mediante el servidor MCP de `wcat` quedan propuestos para revisión. Los recuerdos guardan resúmenes, recopilaciones y
 preferencias aparte. Las referencias a revisiones y pasajes siguen disponibles tras correcciones.
 Los ejemplos son ficticios: usa los identificadores de tus reuniones y cuenta.
 
@@ -397,7 +422,7 @@ Los ejemplos son ficticios: usa los identificadores de tus reuniones y cuenta.
 ### Sugerir etiquetas sin crear sinónimos
 
 El agente puede leer los metadatos y pasajes citados de la reunión y comparar las etiquetas
-propuestas con el vocabulario compartido de Memo. Pide primero una propuesta:
+propuestas con el vocabulario compartido de `wcat`. Pide primero una propuesta:
 
 ```text prompt
 Sugiere un conjunto pequeño de etiquetas para esta reunión. Reutiliza nuestros nombres y alias,
@@ -405,12 +430,12 @@ muestra los pasajes que respaldan cada sugerencia y señala posibles sinónimos 
 No crees ni fusiones etiquetas al preparar la propuesta.
 ```
 
-Memo ya ofrece las comprobaciones, así que zm no tiene una lista de etiquetas propia:
+`wcat` ya ofrece las comprobaciones, así que zm no tiene una lista de etiquetas propia:
 
 ```sh
-memo vocabulary list 'kind:tag' --max-entries 128 --max-read-bytes 65536 --json
-memo vocabulary check planning --kind tag --max-entries 128 --max-read-bytes 65536 --json
-memo vocabulary check --kind tag --max-entries 128 --max-read-bytes 65536 --max-comparisons 1000 --limit 20 --json
+wcat vocabulary list 'kind:tag' --max-entries 128 --max-read-bytes 65536 --json
+wcat vocabulary check planning --kind tag --max-entries 128 --max-read-bytes 65536 --json
+wcat vocabulary check --kind tag --max-entries 128 --max-read-bytes 65536 --max-comparisons 1000 --limit 20 --json
 ```
 
 La primera orden lista nombres canónicos y alias. La segunda comprueba un nombre propuesto frente
@@ -423,13 +448,13 @@ Si el resultado dice `reuse`, utiliza el nombre canónico existente. Con `review
 alternativas y la evidencia de la reunión antes de elegir una etiqueta o un alias revisado por el
 propietario. `create` significa que no se encontró un candidato léxico, no que el concepto sea
 nuevo. La similitud conserva los acentos y no descubre todas las traducciones o sinónimos. Deja
-las propuestas dudosas pendientes de revisión. Memo protege la creación frente a nombres parecidos
+las propuestas dudosas pendientes de revisión. `wcat` protege la creación frente a nombres parecidos
 a duplicados y huellas caducadas; una huella es una condición de la vista previa, no permiso para
 aceptar automáticamente una propuesta.
 
-Tras la revisión, aplica la etiqueta existente con los argumentos de reunión y cuenta de Memo
+Tras la revisión, aplica la etiqueta existente con los argumentos de reunión y cuenta de `wcat`
 mostrados arriba, y busca reuniones por esa etiqueta. Consulta
-[la guía de etiquetas de Memo](https://wirecat.dev/en/docs/memo/tags) para el proceso compartido.
+[la guía de etiquetas de `wcat`](https://wirecat.dev/en/docs/wcat/tags) para el proceso compartido.
 La preparación y la revisión de proyectos de Zoom no guardan etiquetas ni fusiones.
 
 ## Propuestas de tareas
@@ -440,7 +465,7 @@ y propone una tarea para el pasaje elegido.
 
 Antes de guardar notas, etiquetas o hechos, pide al agente los alias existentes del proyecto y las
 etiquetas actuales, y después sus propuestas de vínculos. Revisa posibles sinónimos antes de crear otra
-etiqueta para el mismo tema. Memo se instala por separado y debe usar la misma ruta de base de datos.
+etiqueta para el mismo tema. `wcat` y `files` se instalan por separado y deben usar la misma ruta de base de datos.
 
 La búsqueda por significado se explica en [su guía](./topic-search.md).
 Para una próxima llamada, selecciona la serie del proveedor en [el calendario de Zoom](./usage.md#find-a-scheduled-meeting-series)

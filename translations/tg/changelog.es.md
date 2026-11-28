@@ -4,6 +4,17 @@ title: "Historial de cambios"
 
 Cambios destacados de `@wirecat/tg-cli`, con una sección por versión, de la más reciente a la más antigua. Se utiliza [versionado semántico](https://semver.org); antes de `1.0.0`, la interfaz de comandos todavía puede cambiar.
 
+## 0.138.0 — 27.11.2026
+
+### Changed — may break callers
+
+- **tg se construye sobre cli-core 2.0.0.** El almacén pasa a la versión 78 al abrirse por primera vez, y las
+  herramientas con cli-core 1.x rechazan el almacén migrado. Antes de ejecutar esta versión, actualiza cada CLI de
+  WireCat instalado a su versión con cli-core 2.0. La migración escribe primero una copia para revertir.
+- **Un agente de IA se llama `agent:<id>`, y un bot remitente, `bot:<id>`.** En la salida JSON del almacén, el tipo de
+  un agente es `agent`, no `bot` (`author`, `created_by`, `confirmed_by`, `decided_by`). El antiguo `sender-bot:<id>`
+  se sigue leyendo como `bot:<id>`. Los bots de Telegram y los comandos `bot` no cambian.
+
 ## 0.137.0 — 26.11.2026
 
 ### Added

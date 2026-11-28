@@ -51,7 +51,7 @@ Para todas las ejecuciones siguientes:
 max config set --defaults transcribe_model parakeet-v3
 ```
 
-No confundas los grupos: `models audio` son modelos de voz; `models text` son modelos de búsqueda y claves de API. `models.ocr` para imágenes no afecta a la voz.
+`models.ocr` para imágenes no afecta a la voz.
 
 ## Varios mensajes
 

@@ -31,9 +31,9 @@ iniciar sesión sin un proyecto de Google Cloud propio. `gcal doctor --json` mue
 gcal personal session start
 ```
 
-Hacer pública una aplicación de Google compartida para Calendar es complejo, así que Google puede rechazar el inicio de
-sesión con la aplicación de WireCat. Si lo hace, usa tu propia aplicación, como se explica abajo. Si no, permite la
-lectura de Calendar cuando Google lo pida.
+Permite la lectura de Calendar cuando Google lo pida. Google puede rechazar el inicio de sesión con la aplicación de
+WireCat, porque una aplicación de Google que comparten muchas personas necesita la revisión de Google para Calendar.
+Si lo hace, usa tu propia aplicación.
 
 **Tu propia aplicación.** Úsala cuando Google rechace la aplicación de WireCat, o cuando prefieras no iniciar sesión con
 ella. [Crea tu propia aplicación de Google](#make-your-own-google-app) una vez, en unos diez minutos, y pasa su archivo:
