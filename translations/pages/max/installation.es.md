@@ -272,7 +272,7 @@ max upgrade --check   # solo indica si hay una versión más nueva
 
 Si actualizas desde una versión que guardaba los mensajes en `messages.db`, copia antes las notas o etiquetas que solo existen en tu ordenador: el archivo antiguo se borra al abrir el nuevo. `max personal messages sync --all` vuelve a descargar los mensajes, pero no las notas ni etiquetas locales.
 
-Actualiza tg y memo junto con max: comparten el archivo de mensajes, y una herramienta antigua crearía un archivo nuevo en el sitio anterior.
+Actualiza tg y wcat junto con max: comparten el archivo de mensajes, y una herramienta antigua crearía un archivo nuevo en el sitio anterior.
 
 max no se actualiza solo. Una vez al día comprueba si hay una versión nueva y lo indica en una línea del terminal. El acceso se conserva tras actualizar.
 

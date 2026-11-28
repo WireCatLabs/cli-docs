@@ -39,7 +39,7 @@ Every import reads the same envelope, `schema_version: 1`, described by the
 [JSON Schema](https://github.com/WireCatLabs/cli-core/blob/main/schemas/records-envelope.v1.schema.json).
 It reaches the store in one of three ways:
 
-- **A file**, JSON or JSONL, read by `records import` in the memo tool.
+- **A file**, JSON or JSONL, read by `records import` in the wcat tool.
 - **Standard input**, the same command with `-` in place of the file name, so another program can pipe into it.
 - **From your own code**, with `ingest` or `ingestLines` from `@wirecat/cli-core/services`.
 
@@ -87,7 +87,7 @@ name shows up in the receipt instead of hiding in the store. `task` is refused t
 ## The types
 
 An import never writes confirmed money. Everything that feeds a money total arrives as a proposal, and only the owner
-confirms or rejects it in memo's review list. The rest is written directly.
+confirms or rejects it in wcat's review list. The rest is written directly.
 
 | Type | What it becomes | Proposal |
 | --- | --- | --- |
@@ -224,7 +224,7 @@ Here is a receipt for a file with an unknown type and a payment whose invoice ha
 ```
 
 A **dry run** checks the whole file and writes nothing. Its receipt is the real one, references between records
-included. It runs as one transaction that is rolled back at the end, so tg, max and memo wait for the store while it
+included. It runs as one transaction that is rolled back at the end, so tg, max and wcat wait for the store while it
 runs. A real run commits every 1000 records. If it stops halfway, the records before stay written, and running it
 again is safe.
 
@@ -236,9 +236,9 @@ records, the SMS and the calls all stay under that account, so an account group 
 - An SMS is a `message` with `kind: "sms"`. It is written into one chat per thread, and search reads it like a
   messenger's messages.
 - A call is an `event` with `kind: "call"`, kept in the phone account's own `Calls` calendar. It never counts as
-  busy. `memo events list` shows it beside the meetings of every calendar account, by default from the last 30 days
-  and the next 7. `memo events list event_type:call` keeps only the calls. To find a call by its number, use
-  `memo search all "+447700900123" --only events`.
+  busy. `wcat events list` shows it beside the meetings of every calendar account, by default from the last 30 days
+  and the next 7. `wcat events list event_type:call` keeps only the calls. To find a call by its number, use
+  `wcat search all "+447700900123" --only events`.
 - The person on the other side is a `person` record that the source sends, one per number. The relation
   `counterpart` names it.
 
@@ -257,10 +257,10 @@ An SMS or a call links to a person only through that person record. The person r
 one exact number links, none makes a person, two or more leave the SMS or call waiting for the owner. A record with
 no `counterpart` keeps only the number.
 
-A contacts file in vCard format (`.vcf`) is converted to the same envelope. memo imports it into the phone's account:
+A contacts file in vCard format (`.vcf`) is converted to the same envelope. wcat imports it into the phone's account:
 
 ```sh
-memo records import contacts.vcf --account phone:pixel --json
+wcat records import contacts.vcf --account phone:pixel --json
 ```
 
 From your own code, `ingestVcard` in `@wirecat/cli-core/services` reads it and imports it in one call, with a `region`
@@ -299,8 +299,8 @@ The same file ships with cli-core as `@wirecat/cli-core/schemas/examples/records
 Check the file first, then import it. `--account` names the source as `<provider>:<account>`:
 
 ```sh
-memo records check erp.jsonl --account example-erp:demo --json
-memo records import erp.jsonl --account example-erp:demo --json
+wcat records check erp.jsonl --account example-erp:demo --json
+wcat records import erp.jsonl --account example-erp:demo --json
 ```
 
 The receipt of the first import:
@@ -345,7 +345,7 @@ Run the same import again and every record is `unchanged`: `created: 0`, `unchan
 
 ### Import from your own command-line tool
 
-Your tool can send the same records without memo. Open the store, pass the lines, and show the receipt:
+Your tool can send the same records without wcat. Open the store, pass the lines, and show the receipt:
 
 ```ts
 import { createReadStream } from "node:fs"
@@ -368,20 +368,20 @@ console.log(JSON.stringify(receipt))
 
 ### What an agent sees
 
-An agent needs no knowledge of your ERP. It asks memo. First what waits for the owner, then the deal, the contract,
+An agent needs no knowledge of your ERP. It asks wcat. First what waits for the owner, then the deal, the contract,
 the custom record and a search across business records:
 
 ```sh
-memo review list kind:invoice,payment,order,contract --json
-memo organizations context organization:1
-memo deals show deal:1 --json
-memo contracts show contract:1 --json
-memo relationships list 'about:"contract:1"'
-memo orders show order:1 --json
-memo invoices show invoice:1 --json
-memo records list type:custom:quote --account example-erp:demo --json
-memo records show custom:quote:Q-7 --account example-erp:demo --json
-memo search all "Rental agreement" --only business --json
+wcat review list kind:invoice,payment,order,contract --json
+wcat organizations context organization:1
+wcat deals show deal:1 --json
+wcat contracts show contract:1 --json
+wcat relationships list 'about:"contract:1"'
+wcat orders show order:1 --json
+wcat invoices show invoice:1 --json
+wcat records list type:custom:quote --account example-erp:demo --json
+wcat records show custom:quote:Q-7 --account example-erp:demo --json
+wcat search all "Rental agreement" --only business --json
 ```
 
 - `organizations context` gives the organization with Anna among its people, `member-of` and reported by

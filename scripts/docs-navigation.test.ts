@@ -134,7 +134,7 @@ describe("sidebar icon coverage", () => {
         .filter((slug) => !slug.startsWith("---") && !["tg", "max", "wa"].includes(slug))
         .map((slug) => /^\[[^\]]+\]\(\/[a-z]{2}\/docs\/([^)]+)\)$/.exec(slug)?.[1].split("/").at(-1) ?? slug),
     )
-    for (const tool of ["tg", "max", "wa", "memo", "zm"])
+    for (const tool of ["tg", "max", "wa", "wcat", "zm"])
       for (const file of readdirSync(new URL(`../translations/${tool}/`, import.meta.url)))
         if (/\.(en|ru|es)\.md$/.test(file)) slugs.add(file.replace(/\.(en|ru|es)\.md$/, ""))
     for (const slug of slugs) {
@@ -201,7 +201,7 @@ describe("tool folders in the sidebar", () => {
     })
     const meet: Node = { type: "page", name: "Google Meet", url: "/ru/docs/google-meet" }
     const telemost: Node = { type: "page", name: "Телемост", url: "/ru/docs/telemost" }
-    const children = [folder("zm"), meet, telemost, ...["attio", "hubspot", "b24", "amo", "pbx", "memo"].map(folder)]
+    const children = [folder("zm"), meet, telemost, ...["attio", "hubspot", "b24", "amo", "pbx", "wcat"].map(folder)]
     const tree = unifiedDocsTree({ name: "Docs", children }, "ru")
     const groups = tree.children.map((node) =>
       node.type === "folder" && !node.index
@@ -221,7 +221,7 @@ describe("tool folders in the sidebar", () => {
         urls: ["/ru/docs/zm", "/ru/docs/google-meet", "/ru/docs/telemost", "/ru/docs/pbx"],
       },
       { name: "CRM", open: false, urls: ["/ru/docs/attio", "/ru/docs/hubspot", "/ru/docs/b24", "/ru/docs/amo"] },
-      "Заметки (Memo)",
+      "wcat",
     ])
   })
 
@@ -329,24 +329,24 @@ describe("community tools", () => {
     { type: "separator", name: "Herramientas" },
     folder("tg"),
     folder("acme"),
-    folder("memo"),
+    folder("wcat"),
     { type: "separator", name: "Seguridad" },
     { type: "page", name: "Security", url: "/es/docs/security" },
   ]
 
   it("adds no group heading while no community tool is listed", () => {
-    expect(withCommunityGroup(children, "es", [tool("tg"), tool("acme"), tool("memo")])).toBe(children)
+    expect(withCommunityGroup(children, "es", [tool("tg"), tool("acme"), tool("wcat")])).toBe(children)
     expect(
       unifiedDocsTree({ name: "Docs", children }, "es").children.filter((n) => n.type === "separator"),
     ).toHaveLength(2)
   })
 
   it("moves community tools under their own heading after ours", () => {
-    const tree = withCommunityGroup(children, "es", [tool("tg"), tool("acme", true), tool("memo")])
+    const tree = withCommunityGroup(children, "es", [tool("tg"), tool("acme", true), tool("wcat")])
     expect(tree.map((node) => (node.type === "separator" ? `--${node.name}` : node.name))).toEqual([
       "--Herramientas",
       "tg",
-      "memo",
+      "wcat",
       "--Herramientas de la comunidad",
       "acme",
       "--Seguridad",

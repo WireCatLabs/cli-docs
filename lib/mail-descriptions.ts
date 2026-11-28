@@ -4,7 +4,7 @@ export const mailDescriptions: Record<string, Record<string, string>> = {
       "Connect a mailbox with the mail tool, then search it in Memo and link messages to the people you already know.",
     compare:
       "Compare Mail with Himalaya, mu, gog and other mail tools: IMAP sync, search, organising, sending, OAuth sign-in for Outlook and Gmail, and agent safety.",
-    index: "Sync your mailbox over IMAP into the shared WireCat store; memo searches it, offline.",
+    index: "Sync your mailbox over IMAP into the shared WireCat store; wcat searches it, offline.",
     installation: "Install the Mail CLI with npm, check the Node.js version and run doctor.",
     usage: "Connect a mailbox with an app password, sync mail in parts, script the output and connect an agent.",
     providers:
@@ -27,7 +27,7 @@ export const mailDescriptions: Record<string, Record<string, string>> = {
       "Подключите почтовый ящик через инструмент mail, затем ищите письма в Memo и связывайте их со знакомыми людьми.",
     compare:
       "Сравнение Mail с Himalaya, mu, gog и другими почтовыми инструментами: синхронизация IMAP, поиск, порядок в ящике, отправка, вход через OAuth для Outlook и Gmail, безопасность для агентов.",
-    index: "Синхронизируйте почтовый ящик по IMAP в общее хранилище WireCat; memo ищет по нему без интернета.",
+    index: "Синхронизируйте почтовый ящик по IMAP в общее хранилище WireCat; wcat ищет по нему без интернета.",
     installation: "Установите Mail CLI через npm, проверьте версию Node.js и запустите doctor.",
     usage:
       "Подключите ящик с паролем приложения, синхронизируйте почту частями, получайте вывод для скриптов и подключайте агента.",
@@ -52,7 +52,7 @@ export const mailDescriptions: Record<string, Record<string, string>> = {
       "Conecta un buzón con la herramienta mail, busca después en Memo y vincula mensajes a las personas que ya conoces.",
     compare:
       "Compara Mail con Himalaya, mu, gog y otras herramientas de correo: sincronización IMAP, búsqueda, organización, envío, inicio de sesión con OAuth para Outlook y Gmail y seguridad para agentes.",
-    index: "Sincroniza tu buzón por IMAP en el almacén compartido de WireCat; memo busca en él sin conexión.",
+    index: "Sincroniza tu buzón por IMAP en el almacén compartido de WireCat; wcat busca en él sin conexión.",
     installation: "Instala la CLI de Mail con npm, comprueba la versión de Node.js y ejecuta doctor.",
     usage:
       "Conecta un buzón con una contraseña de aplicación, sincroniza el correo por partes, usa la salida en scripts y conecta un agente.",

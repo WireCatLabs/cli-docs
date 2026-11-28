@@ -1,10 +1,10 @@
 ---
 title: "Email"
-description: "Connect a mailbox with the mail tool, then search it in Memo and link messages to the people you already know."
+description: "Connect a mailbox with the mail tool, then search it in wcat and link messages to the people you already know."
 ---
 
 This guide explains how WireCat brings email into your agent's context: connect a mailbox with the
-[mail tool](./index.md), then find its messages in Memo next to your notes and chats.
+[mail tool](./index.md), then find its messages in wcat next to your notes and chats.
 Use it when you want to find a decision in email or prepare for a conversation.
 
 After following the guide, you will be able to:
@@ -14,15 +14,15 @@ After following the guide, you will be able to:
 - search and label mail with source references and check sync coverage;
 - spot senders that look like spam or scams.
 
-Mail is WireCat's own email tool. It copies your mailbox into the shared WireCat store. Memo is a tool
+Mail is WireCat's own email tool. It copies your mailbox into the shared WireCat store. wcat is a tool
 that runs on your computer and searches that store, so your agent can use mail together with notes and
-downloaded messenger history. Memo does not change your mailbox.
+downloaded messenger history. wcat does not change your mailbox.
 
 ## Before you start
 
 [Install Mail](./installation.md) and prepare the mailbox: turn on IMAP and make an app password
 (a separate password for one program that you can revoke). The [mailbox setup steps](./providers.md)
-list this for each provider. [Install Memo using the notes guide](../memo/installation.md) to search mail.
+list this for each provider. [Install wcat using the notes guide](../wcat/installation.md) to search mail.
 You do not need to import a notes folder. Use a local AI agent on the
 same computer. Messenger history is optional, but must already be downloaded if you want it in the same answer.
 
@@ -50,16 +50,15 @@ into the shared store and skips mail it already has. A large mailbox does not fi
 `mail personal schedule command mail-personal --every 5m -- sync`. See [everyday use of mail](./usage.md) for folders,
 limits and the other commands.
 
-Memo needs no setting for this mail. It reads the same store, so `memo search mail` finds it at once. Search results
+wcat needs no setting for this mail. It reads the same store, so `wcat search mail` finds it at once. Search results
 identify mailboxes by their addresses, such as `you@example.com`. Addresses you link to people later are the
 senders and recipients, not additional accounts you must log into.
 
-The text of a readable attachment is kept with its email and found with it. Memo also prepares new mail for search by
+The text of a readable attachment is kept with its email and found with it. wcat also prepares new mail for search by
 meaning, so `tg personal search conversations` and `max personal search conversations` can find it.
 
-Memo no longer imports mail itself. Its old mail commands change nothing and name the `mail` command to run instead.
-Mail that Memo imported before stays in the store and is still found. See
-[the commands that moved to mail](../memo/mail.md#commands-that-moved-to-mail).
+wcat never imports mail itself, only the `mail` tool does. Mail imported earlier stays in the store and is still
+found.
 
 ## Outlook.com and Microsoft 365
 
@@ -97,26 +96,26 @@ to another account or combine your mailboxes. Import the mail and first store th
 
 ```sh
 tg personal contacts link @example_user email:rin@example.test
-memo context telegram:"Rin Example" --json
+wcat context telegram:"Rin Example" --json
 ```
 
 For MAX, use `max personal contacts link` with that person's MAX ID or name. Check the returned identities
 and source references. A similar display name is not proof of identity. If several accounts of
-the requested provider are stored, use `memo context telegram:"Rin Example" --source telegram:1 --json`
+the requested provider are stored, use `wcat context telegram:"Rin Example" --source telegram:1 --json`
 with the account ID you actually use. See [linking and unlinking people](../people.md#link-your-accounts).
 
 ## Search your mail
 
 ```text prompt
-Use Memo to find the budget agreement in the mail account I choose.
+Use wcat to find the budget agreement in the mail account I choose.
 Show the matching emails, who wrote them and their source references. Explain the imported date range and any missing data.
 ```
 
 To search imported email:
 
 ```sh
-memo search mail 'budget' --json
-memo search mail 'quote subject:budget mailbox:important' --json
+wcat search mail 'budget' --json
+wcat search mail 'quote subject:budget mailbox:important' --json
 ```
 
 `search mail` searches imported email. Besides words, it takes `from:`, `to:`, `cc:` and `bcc:` for a
@@ -128,11 +127,11 @@ Missing hits outside the imported date window do not establish that no email exi
 
 ## Spot spam and look-alike senders
 
-Your provider filters most spam, but some scams and automated senders still reach your mail. Memo gives each sender
+Your provider filters most spam, but some scams and automated senders still reach your mail. wcat gives each sender
 a score from signs in its mail, so your agent can point out a sender that only pretends to be a known brand.
 
 ```text prompt
-Use Memo to check which senders in the mail account I choose look like scams.
+Use wcat to check which senders in the mail account I choose look like scams.
 Show each suspicious sender with its score, the signals behind it and one example email.
 Leave out senders that score only because I never open their newsletters.
 ```
@@ -141,7 +140,7 @@ Each sync also scores the senders of
 stored mail, at most once a day, and a search hit in `--json` carries its sender's `sender_score`. Mail from a
 sender with signs of fraud, such as a brand name sent from another domain or a domain registered in the last
 six months, comes after the other results; a domain you have written to is never moved, and `--plain-order`
-keeps the plain order. A score from mail you never open only marks a newsletter. See [what each signal means](../memo/mail.md#find-your-mail).
+keeps the plain order. A score from mail you never open only marks a newsletter. See [what each signal means](../wcat/mail.md#find-your-mail).
 
 ## Label emails and keep notes about them
 
@@ -149,9 +148,9 @@ A tag labels a source; a note stores what you want to remember about it. Both ar
 Replace the full message reference and thread/account IDs with values from your results:
 
 ```sh
-memo tags add follow-up --message 'msg:email/you%40example.com/12345/67890'
-memo tags add work --chat 12345 --account email:you@example.com
-memo tags list --source email:you@example.com --json
+wcat tags add follow-up --message 'msg:email/you%40example.com/12345/67890'
+wcat tags add work --chat 12345 --account email:you@example.com
+wcat tags list --source email:you@example.com --json
 ```
 
 A full message reference carries its mailbox, thread and message IDs. For a thread label,
@@ -159,11 +158,11 @@ A full message reference carries its mailbox, thread and message IDs. For a thre
 labels or mailbox flags. To save an assessment linked to one email:
 
 ```sh
-memo notes add 'Waiting for a revised quote' --subject 'msg:email/you%40example.com/12345/67890' --json
+files notes add 'Waiting for a revised quote' --subject 'msg:email/you%40example.com/12345/67890' --json
 ```
 
-See [creating, editing and exporting notes](../memo/notes.md#write-your-own-notes) and
-[tagging notes, people and messages](../memo/tags.md) for the full workflow.
+See [creating, editing and exporting notes](../files/notes.md#write-your-own-notes) and
+[tagging notes, people and messages](../wcat/tags.md) for the full workflow.
 
 ## Check the result
 
@@ -179,5 +178,5 @@ An empty result from a partial import does not prove there were no agreements.
 - **Results include another mailbox:** check the source references and keep the intended address.
 - **Mail is missing from person context:** check the exact email identity link and imported history.
 
-Continue with [notes and source labels](../memo/notes.md#write-your-own-notes) to keep your own context
+Continue with [notes and source labels](../files/notes.md#write-your-own-notes) to keep your own context
 about the mail you found.

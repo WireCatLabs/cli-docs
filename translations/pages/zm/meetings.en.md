@@ -48,7 +48,7 @@ If you start with one meeting and do not know its project, [suggest existing pro
 from its title and cited transcript evidence. Use the search hit’s `meeting` field as the parent
 reference; a transcript `ref` identifies a passage. Suggestions remain unconfirmed until reviewed.
 
-Use [Memo](../memo/index.md) for notes, tags, facts and project records, [organising sources](../organize.md)
+Use [wcat](../wcat/index.md) for notes, tags, facts and project records, [organising sources](../organize.md)
 for the common approach, and [Google Drive](../drive/index.md) to import the documents you want included.
 An existing calendar event can be linked explicitly; an upcoming Zoom meeting is not itself a
 synchronised Google or Outlook calendar.
@@ -107,15 +107,15 @@ Ask for a reviewable list of decisions, promises, important statements and follo
 with a meeting passage. Check who actually attended and which person a speaker represents before
 saving an identity link. Reuse an existing project and label when they fit.
 
-With terminal access, your agent can stage the meeting's decisions and follow-up tasks as a review batch in Memo. The meeting must already have a confirmed project link. Staging creates no facts or tasks: read the cited passages and the preview, then personally confirm the candidates you want to keep. The other new candidates are rejected together.
+With terminal access, your agent can stage the meeting's decisions and follow-up tasks as a review batch in wcat. The meeting must already have a confirmed project link. Staging creates no facts or tasks: read the cited passages and the preview, then personally confirm the candidates you want to keep. The other new candidates are rejected together.
 
-An exact retry reuses its receipt and accepted records. If the transcript or project links change before review, ask for a new preview. An inferred follow-up stays distinguished from an explicit commitment, and unknown dates or assignees stay absent. See [Review meeting findings in Memo](../memo/memories.md#meeting-findings) for the owner commands and limits.
+An exact retry reuses its receipt and accepted records. If the transcript or project links change before review, ask for a new preview. An inferred follow-up stays distinguished from an explicit commitment, and unknown dates or assignees stay absent. See [Review meeting findings in wcat](../wcat/memories.md#meeting-findings) for the owner commands and limits.
 
 ## More control
 
 Read saved meetings and list the upcoming Zoom schedule. Replace `personal` with your profile name and `1` with an ID from your list,
 and replace the fictional passage reference with a transcript search hit's `ref`.
-The project key `RES` and identity ID `12` are also fictional; select existing records from Memo and participant results.
+The project key `RES` and identity ID `12` are also fictional; select existing records from wcat and participant results.
 
 ```sh
 zm personal meetings list --json

@@ -1,5 +1,5 @@
 // A service's own mark, by its tool folder or its single page, wins over the sidebar's line icons. Telegram's terms forbid
-// its logo in another product, so its file is a plain paper plane on a blue disc. Email, Asterisk and Memo keep a line
+// its logo in another product, so its file is a plain paper plane on a blue disc. Email, Asterisk and wcat keep a line
 // icon: Email covers every mail provider, and few people know Asterisk's mark.
 export const serviceLogos: Record<string, string> = {
   tg: "telegram.svg",

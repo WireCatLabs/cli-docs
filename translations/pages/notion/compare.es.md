@@ -11,7 +11,7 @@ Tu agente puede decirte quién escribió una página y mostrarte junto a ella lo
 Encuentra una página aunque tus palabras no estén en ella. Verás lado a lado lo que dan `notion` y otras cuatro
 herramientas, para elegir la que encaja con tu tarea.
 
-`notion` copia las páginas que eliges al almacén local que comparten todas las herramientas de WireCat, y `memo` busca
+`notion` copia las páginas que eliges al almacén local que comparten todas las herramientas de WireCat, y `wcat` busca
 en ese almacén y muestra lo que tienes sobre una persona. Solo necesitas un token de Notion: un token de acceso
 personal o el token de una conexión. Las herramientas comparadas:
 
@@ -91,12 +91,12 @@ comentarios, archivos y personas. Una herramienta puede hacer más de lo que dic
   `notion search` encuentra una página también por su significado. Notion MCP busca por significado en el lado de
   Notion.
 - **Con tus chats y tu correo.** La copia está en el almacén local que comparten las herramientas de WireCat, así
-  que `memo search` y `memo search all` encuentran una página junto a tus mensajes, tu correo y tus archivos de las
+  que `wcat search` y `wcat search all` encuentran una página junto a tus mensajes, tu correo y tus archivos de las
   otras herramientas de WireCat. Cada resultado nombra `notion` y el perfil del que viene. Notion MCP busca en
   servicios conectados como Slack y Google Drive en los planes Business y Enterprise con Notion AI.
 - **Las páginas de una persona.** Cada sincronización guarda a quien creó una página y a quien la editó por última
   vez como personas en el almacén local, con los nombres y las direcciones de correo que da Notion. Una dirección de
-  correo los une con la misma persona de tu correo, tus chats u otras herramientas, así que `memo context` muestra las
+  correo los une con la misma persona de tu correo, tus chats u otras herramientas, así que `wcat context` muestra las
   páginas de Notion entre los archivos de esa persona. Notion solo da las direcciones de correo si la conexión puede
   leer la información de los usuarios con sus direcciones de correo. Sin ellas, los autores no se unen con
   nadie, y `notion sync` y `notion doctor` lo dicen. Una relación que tu agente añade a una página espera a que la

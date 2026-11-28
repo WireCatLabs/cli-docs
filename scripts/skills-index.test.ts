@@ -56,7 +56,7 @@ describe("publishSkills and writeSkillsIndex", () => {
     const root = folder()
     for (const [tool, version] of [
       ["tg-cli", "0.92.0"],
-      ["cli-memo", "0.97.0"],
+      ["wcat", "0.97.0"],
     ]) {
       const checkout = folder()
       mkdirSync(join(checkout, "skills", tool), { recursive: true })
@@ -70,8 +70,8 @@ describe("publishSkills and writeSkillsIndex", () => {
 
     writeSkillsIndex(root)
     const index = JSON.parse(readFileSync(join(root, SKILLS_DIR, "index.json"), "utf8"))
-    expect(index.skills.map((entry: { name: string }) => entry.name)).toEqual(["cli-memo", "tg-cli"])
-    expect(index.skills[1]).toEqual({
+    expect(index.skills.map((entry: { name: string }) => entry.name)).toEqual(["tg-cli", "wcat"])
+    expect(index.skills[0]).toEqual({
       name: "tg-cli",
       description: "Read the owner's chats. Use when asked.",
       files: ["SKILL.md"],

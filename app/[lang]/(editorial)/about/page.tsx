@@ -43,7 +43,8 @@ export default async function AboutPage({ params }: Props) {
     tool("drive", "Google Drive", "drive-cli", "drive-cli"),
     tool("gcal", "Google Calendar", "gcal-cli", "gcal-cli"),
     tool("mail", words.names.mail, "mail-cli", "mail-cli"),
-    tool("memo", "Memo", "cli-memo", "cli-memo"),
+    tool("wcat", "wcat", "wirecat", "wirecat"),
+    tool("files", "Files", "files-cli", "files-cli"),
     {
       name: words.names.desktop,
       command: "",

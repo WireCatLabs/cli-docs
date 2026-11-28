@@ -106,7 +106,7 @@ const target = (link: string, { repo, tag, pages, from }: Context, image: boolea
 /** Keep imported historical package names consistent with the current installation names. */
 export const normalizePackageReferences = (text: string): string => {
   const normalized = text.replace(
-    /@[a-z0-9-]+(\/|%2[fF])(cli-(?:core|messaging(?:-onnx|-sqlite)?|tasks|memo|meetings|testing)|(?:tg|max|zoom)-cli)(?![\w-])/g,
+    /@[a-z0-9-]+(\/|%2[fF])(cli-(?:core|messaging(?:-onnx|-sqlite)?|tasks|memo|meetings|testing)|(?:tg|max|zoom|files)-cli|wirecat)(?![\w-])/g,
     "@wirecat$1$2",
   )
   return normalized
@@ -181,15 +181,15 @@ const sparseClone = (repo: string, tag: string, checkout: string) =>
   ])
 
 let memoScenarios: Scenario[] | undefined
-/** Cross-tool scenarios come from memo at its own pinned release, whichever tool is being synced. */
+/** Cross-tool scenarios come from wcat at its own pinned release, whichever tool is being synced. */
 const pinnedMemoScenarios = (root: string): Scenario[] => {
   if (memoScenarios) return memoScenarios
   const tools = JSON.parse(readFileSync(join(root, "tools.json"), "utf8")) as Tool[]
-  const memo = tools.find((tool) => tool.name === "memo")
-  if (!memo?.docsRef) return []
-  const checkout = mkdtempSync(join(tmpdir(), "cli-docs-memo-scenarios-"))
+  const wcat = tools.find((tool) => tool.name === "wcat")
+  if (!wcat?.docsRef) return []
+  const checkout = mkdtempSync(join(tmpdir(), "cli-docs-wcat-scenarios-"))
   try {
-    sparseClone(memo.repo, memo.docsRef, checkout)
+    sparseClone(wcat.repo, wcat.docsRef, checkout)
     run("git", ["sparse-checkout", "set", "scenarios"], checkout)
     memoScenarios = readScenarios(join(checkout, "scenarios"))
   } finally {
@@ -274,7 +274,7 @@ export const syncTool = (tool: Tool, root: string, ref?: string, captureOnly = f
     }
     const scenarios = readScenarios(join(checkout, "scenarios"))
     if (scenarios.length > 0) {
-      const crossTool = tool.name === "memo" ? [] : crossToolScenarios(tool.name, pinnedMemoScenarios(root))
+      const crossTool = tool.name === "wcat" ? [] : crossToolScenarios(tool.name, pinnedMemoScenarios(root))
       const page = toPage(scenarioPage(tool, scenarios, crossTool), {
         repo: tool.repo,
         tag,

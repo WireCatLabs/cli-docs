@@ -53,7 +53,7 @@ a la API de Notion. Más detalles en [acceso y seguridad](./security.md).
 
 - **Una copia en tu ordenador.** `notion` guarda las páginas en el almacén local, un archivo de tu ordenador que
   comparten todas las herramientas de WireCat. La búsqueda lee esta copia, no Notion. Ahí están también tus chats, tu
-  correo y tus reuniones, así que [Memo](/es/docs/memo) encuentra una página de Notion junto con la conversación sobre
+  correo y tus reuniones, así que [wcat](/es/docs/wcat) encuentra una página de Notion junto con la conversación sobre
   ella.
 - **Un token en lugar de una contraseña.** Un token de Notion es una clave con la que la herramienta lee tu espacio de
   trabajo. Decide qué ve la herramienta: todo el espacio o solo unas pocas páginas.

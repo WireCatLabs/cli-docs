@@ -10,7 +10,7 @@ an answer or what to prepare for a call. The agent uses connected sources and sh
 behind its answer. Start with one source; you do not need every tool.
 
 <LinksDiagram
-  alt="Sources grouped by kind: Google Drive and Obsidian, Telegram, WhatsApp and MAX, Google Calendar and Zoom, Gmail and Outlook. Each one is read by a WireCat tool on your computer (drive, memo, tg, wa, max, gcal, zm, mail). Linked memory joins them: the same person Anna Petrova, mentions of the Lisbon contract v3, a contract review on the agenda. Claude Code asks what did we agree with Anna and gets an answer with its sources. ChatGPT, Cursor, OpenClaw or any agent can ask too."
+  alt="Sources grouped by kind: Google Drive and Obsidian, Telegram, WhatsApp and MAX, Google Calendar and Zoom, Gmail and Outlook. Each one is read by a WireCat tool on your computer (drive, files, wcat, tg, wa, max, gcal, zm, mail). Linked memory joins them: the same person Anna Petrova, mentions of the Lisbon contract v3, a contract review on the agenda. Claude Code asks what did we agree with Anna and gets an answer with its sources. ChatGPT, Cursor, OpenClaw or any agent can ask too."
   caption="Each tool reads one source. Memory on your computer links people, files and meetings across them, so your agent can answer from all of them and show where each part came from."
 />
 
@@ -37,12 +37,13 @@ Pick the row that matches your goal.
 | Find an email or an attachment, sort the mailbox and draft replies | `mail` | [Connect Mail](./mail/installation.md) |
 | Answer a question from Google Docs, Sheets or PDF files | `drive` | [Connect Google Drive](./drive/installation.md) |
 | Answer a question from your Notion pages and databases | `notion` | [Connect Notion](./notion/index.md) |
-| Search your Markdown notes or Obsidian vault | `memo` | [Markdown and Obsidian](./markdown.mdx) |
+| Search your Markdown notes or Obsidian vault | `files` | [Markdown and Obsidian](./markdown.mdx) |
 | Answer a question from files on Yandex Disk, or upload, move and share them | `ydisk` | [Connect Yandex Disk](./ydisk/index.md) |
 | Prepare for tomorrow's meetings | `gcal` | [Connect Google Calendar](./gcal/installation.md) |
 | Read what was said on a Zoom call, or work with its transcript and recording | `zm` | [Connect Zoom](./zm/installation.md) |
 | Keep your Google Meet calls with who joined and the transcript | `gcal` | [Google Meet](./google-meet.mdx) |
-| Keep notes and local files, and ask about people across all sources | `memo` | [Set up Memo](./memo/installation.md) |
+| Keep notes and local files | `files` | [Set up Files](./files/installation.md) |
+| Ask about people and projects across all sources | `wcat` | [Set up wcat](./wcat/installation.md) |
 | Read and change deals, leads and contacts in a Bitrix24 CRM | `b24` | [Connect Bitrix24](./b24/installation.md) |
 | Read and change deals, contacts and companies in amoCRM or Kommo | `amo` | [Connect amoCRM](./amo/installation.md) |
 | Read and change deals, people and companies in Attio | `attio` | [Connect Attio](./attio/installation.md) |
@@ -89,10 +90,10 @@ Use zm CLI to find the latest meeting about the Atlas kickoff.
 Show one supported decision and its cited passage, and list the information that is missing.
 ```
 
-For notes or files you have imported into Memo:
+For notes or files you have imported with Files:
 
 ```text prompt compact
-Use memo CLI to find the project brief I imported.
+Use files CLI to find the project brief I imported.
 Show the source and the agreed next step. Do not invent an answer if the files do not contain it.
 ```
 

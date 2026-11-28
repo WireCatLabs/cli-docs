@@ -735,7 +735,7 @@
       }
     }
   },
-  "memo": {
+  "wcat": {
     "version": "0.157.0",
     "manifestSha256": "8f406622fd0c24b3373f1470bcdaeccc47cb1e13e9e4f90946026ca41485faa7",
     "bin": "wcat-memo",

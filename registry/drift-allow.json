@@ -78,13 +78,13 @@
     "until": "2027-01-31"
   },
   {
-    "tool": "memo",
+    "tool": "wcat",
     "key": "skill.install",
     "why": "Desktop main takes this key from the installed CLI's own answer (wirecat-desktop #476). The compiled value serves Desktop 0.8.0 and a CLI that gives no answer, and the command it runs still exists in the CLI's latest release (wirecat-desktop catalog-commands.test.ts checks it). The manifest adds --json, which memo has taken since 0.131.86 at least.",
     "until": "2027-01-31"
   },
   {
-    "tool": "memo",
+    "tool": "wcat",
     "key": "skill.show",
     "why": "Desktop main takes this key from the installed CLI's own answer (wirecat-desktop #476). The compiled value serves Desktop 0.8.0 and a CLI that gives no answer, and the command it runs still exists in the CLI's latest release (wirecat-desktop catalog-commands.test.ts checks it). The manifest adds --json, which memo has taken since 0.131.86 at least.",
     "until": "2027-01-31"
@@ -252,7 +252,7 @@
     "until": "2027-02-28"
   },
   {
-    "tool": "memo",
+    "tool": "wcat",
     "key": "tagline",
     "why": "Desktop shows its own words and never takes texts from the CLI (wirecat-desktop #476). Which wording wins is the owner's open call (wirecat-desktop journal FIND-282).",
     "until": "2027-02-28"

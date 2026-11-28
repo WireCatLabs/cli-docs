@@ -52,7 +52,7 @@ review the proposed memory. A document changing can make an earlier memory stale
 
 ## Folders and navigation
 
-Memo registers local folders and their subfolders; it can tag an imported subfolder by its path.
+Files registers local folders and their subfolders; it can tag an imported subfolder by its path.
 Drive selects Google roots recursively and retains folder ancestry for sync. Its current shared
 database collection is account-level: it does not expose a navigable Google folder tree or let
 you treat every remote folder as a local project record. Use `drive personal folders list` to inspect selected
@@ -63,7 +63,7 @@ folder. Neither a tag nor a project should silently change the source's folder m
 
 ## Put each action in its tool
 
-- [Notes and files](./memo/tags.md): import local folders, label sources and write notes
+- [Notes and files](./files/notes.md): import local folders, label sources and write notes
   about stored people or messages.
 - [People](./people.md): check context and explicitly connect known identities.
 - [Google Drive recipes](./drive/recipes.md): tag documents, link existing records and review memories.

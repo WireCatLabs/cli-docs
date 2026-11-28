@@ -86,7 +86,7 @@ The same from a terminal. Here `--allow-remote` is what lets pictures go to the 
 your computer:
 
 ```sh
-memo models ai set ollama --model llava --allow-remote
+wcat models ai set ollama --model llava --allow-remote
 ```
 
 **With another server on your computer:**
@@ -105,7 +105,7 @@ reader**. [Add to memory](./memory.mdx#add-to-memory) then suggests facts with t
 
 ## 5. Search harder and rewriting records for search
 
-Both helpers are off by default. They are in Memo's details: on the Tools page, click **Manage** on Memo's row.
+Both helpers are off by default. They are in wcat's details: on the Tools page, click **Manage** on wcat's row.
 
 **Search harder** reorders the top results of one search when you press the button. Click **Allow**, choose
 **OpenAI**, type your local model's name in **Model**, and enter `http://127.0.0.1:11434/v1` in **Address of another
@@ -118,13 +118,13 @@ in **Address (base URL)** enter your server's address, such as `http://localhost
 sends** then says that the text stays on this computer. The same from a terminal:
 
 ```sh
-memo models consents set openai --model llama3.1:8b --base-url http://127.0.0.1:11434/v1 --yes
+wcat models consents set openai --model llama3.1:8b --base-url http://127.0.0.1:11434/v1 --yes
 ```
 
 Search harder takes the same address from a terminal:
 
 ```sh
-memo models search-consents set openai --model llama3.1:8b --base-url http://127.0.0.1:11434/v1 --yes
+wcat models search-consents set openai --model llama3.1:8b --base-url http://127.0.0.1:11434/v1 --yes
 ```
 
 ## 6. Voice messages

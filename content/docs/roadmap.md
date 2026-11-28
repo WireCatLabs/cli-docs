@@ -74,7 +74,7 @@ search. See [how search works](./search-architecture.mdx). Next it gets better a
   each one to the person or company it belongs to, so your agent can go from a note to a person to their documents.
 - **Topics found for you**: tags you add by hand work today. Suggested tags for notes, documents and messages will
   find a topic even where you did not tag it.
-- **Automatic digests**: the morning digest in Memo already lists what is new. It becomes a short text in
+- **Automatic digests**: the morning digest in wcat already lists what is new. It becomes a short text in
   your language about your chats, mail and meetings, and it comes to you on the schedule you choose.
 - **Memory that keeps up**: memories your agent proposes already wait for your review. Next a memory is marked when
   the source behind it changes, with an update for you to confirm.
@@ -112,7 +112,8 @@ search. See [how search works](./search-architecture.mdx). Next it gets better a
 - [Asterisk roadmap](./pbx/roadmap.md)
 - [WordPress roadmap](./wordpress/roadmap.md)
 - [Linear roadmap](./linear/roadmap.md)
-- [Memo roadmap](./memo/roadmap.md)
+- [wcat roadmap](./wcat/roadmap.md)
+- [Files roadmap](./files/roadmap.md)
 - [WhatsApp roadmap](./wa/roadmap.md)
 - [Slack roadmap](./slk/roadmap.md)
 

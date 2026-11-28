@@ -63,7 +63,7 @@ for (const lang of ["en", "ru", "es"]) {
             "href",
             "https://www.npmjs.com/package/@wirecat/max-cli",
           )
-          await expect(page.locator('.about-tool-source[href="https://github.com/WireCatLabs/cli-memo"]')).toBeVisible()
+          await expect(page.locator('.about-tool-source[href="https://github.com/WireCatLabs/wirecat"]')).toBeVisible()
         })
         await test.step("Accessibility", async () => {
           const scan = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()

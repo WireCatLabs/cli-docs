@@ -14,7 +14,7 @@ The tools:
 
 - **mail**: this tool. Copies a mailbox over IMAP into the shared store, searches and reads it, and organises the
   mailbox on the server (flags, moves, Trash, folders, drafts), and sends mail over SMTP.
-  [memo](../memo/mail.md) searches the same mail together with your chats and notes.
+  [wcat](../wcat/mail.md) searches the same mail together with your chats and notes.
 - **[Himalaya](https://github.com/pimalaya/himalaya)**: a Rust command line for mail over IMAP, SMTP, JMAP, Gmail,
   Microsoft Graph, Maildir and mbox (v2.2.1, 2 October 2026).
 - **[mu](https://github.com/djcb/mu)**: indexes a Maildir into a search database, with a fast search command line
@@ -80,7 +80,7 @@ store.
 ² `attachments list` and `attachments download` read the files of one email from the server and save them readable
 by you only. `mail` also finds mail by the text inside attachments.
 
-³ The store is shared with the other WireCat tools. `mail` searches its own mailbox; [memo](../memo/mail.md) searches
+³ The store is shared with the other WireCat tools. `mail` searches its own mailbox; [wcat](../wcat/mail.md) searches
 every mailbox together with chats and notes.
 
 ⁴ Flags, moves, copies and folders change the mailbox on the server. A deletion moves mail to Trash and never expunges

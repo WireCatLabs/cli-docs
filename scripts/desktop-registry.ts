@@ -46,7 +46,7 @@ const REQUIRED = [
 const OPTIONAL = ["background", "permissions"] as const
 /** Filled from the entry itself, so the site and the app never disagree on them. */
 const FROM_ENTRY = ["id", "name", "community", "package", "repo", "summary", "docs"]
-/** Only WireCat's own tools may set these: parts of our packages, memo's pages, bot tokens, emptying the shared store. */
+/** Only WireCat's own tools may set these: parts of our packages, wcat's pages, bot tokens, emptying the shared store. */
 const OURS_ONLY = [
   "partOf",
   "commandPrefix",
@@ -57,7 +57,7 @@ const OURS_ONLY = [
   "storeResetPreview",
   "configRepair",
 ]
-/** Ids the app has that are not tools.json entries of their own (memo's email part). */
+/** Ids the app has that are not tools.json entries of their own (wcat's email part). */
 const APP_ONLY_IDS = ["email"]
 
 export type Desktop = Record<string, unknown>

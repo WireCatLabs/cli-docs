@@ -53,9 +53,9 @@ export function readScenarios(directory: string): Scenario[] {
 const prose = (text: string) => text.replace(/</g, "&lt;")
 const heading = (title: string) => prose(title.charAt(0).toUpperCase() + title.slice(1))
 
-/** memo holds the scenarios that reach across tools; one of them belongs on a tool's page when a step runs it. */
-export const crossToolScenarios = (cli: string, memo: Scenario[]) =>
-  memo.filter((scenario) => scenario.steps.some((step) => step.run.split(/\s+/)[0] === cli))
+/** wcat holds the scenarios that reach across tools; one of them belongs on a tool's page when a step runs it. */
+export const crossToolScenarios = (cli: string, wcat: Scenario[]) =>
+  wcat.filter((scenario) => scenario.steps.some((step) => step.run.split(/\s+/)[0] === cli))
 
 /**
  * One portal page from a tool's `scenarios/*.md`, in the same order and words as `<tool> guide`. Commands are
@@ -93,10 +93,10 @@ export function scenarioPage(
     lines.push(`In the terminal: \`${cli} guide ${scenario.name}\``, "")
   }
   if (crossTool.length > 0) {
-    lines.push("## Works with other tools", "", `These Memo scenarios also use \`${cli}\`:`, "")
+    lines.push("## Works with other tools", "", `These wcat scenarios also use \`${cli}\`:`, "")
     for (const scenario of crossTool)
       lines.push(
-        `- [${heading(scenario.title)}](https://wirecat.dev/en/docs/memo/scenarios#${scenario.name}): \`memo guide ${scenario.name}\``,
+        `- [${heading(scenario.title)}](https://wirecat.dev/en/docs/wcat/scenarios#${scenario.name}): \`wcat guide ${scenario.name}\``,
       )
     lines.push("")
   }

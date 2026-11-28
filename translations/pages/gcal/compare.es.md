@@ -153,7 +153,7 @@ Notas sobre la columna de `gcal`:
   sus otras formas.
 - **Una búsqueda sobre todo.** `search all <query>` encuentra tus reuniones junto a los mensajes que guardaron `tg`,
   `max` o `wa` y tus notas, la mejor coincidencia primero. Lee el almacén que comparten todas las herramientas de
-  WireCat del equipo, sin internet. El correo no entra: lo busca `memo search mail`, así que esta fila se queda en
+  WireCat del equipo, sin internet. El correo no entra: lo busca `wcat search mail`, así que esta fila se queda en
   «en parte». Las transcripciones de reuniones entran cuando `--source` nombra una cuenta de reuniones, como
   `--source gcal,zoom`.
 - **Cuándo están libres las personas.** `calendars busy` pregunta a Google cuándo están ocupados tus calendarios y

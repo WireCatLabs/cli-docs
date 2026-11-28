@@ -12,14 +12,14 @@ for (const lang of ["en", "ru", "es"] as const) {
         const main = page.locator("main")
         if (route === "features") {
           await expect(main.locator("table")).toHaveCount(0)
-          for (const target of ["agents", "search", "people", "memo", "bot-api", "group-analytics", "configuration"]) {
+          for (const target of ["agents", "search", "people", "wcat", "bot-api", "group-analytics", "configuration"]) {
             await expect(main.locator(`a[href^="/${lang}/docs/${target}"]`).first()).toBeVisible()
           }
         } else {
           for (const target of [
             "tg/installation",
             "max/installation",
-            "memo/installation",
+            "wcat/installation",
             "drive/installation",
             "zm/installation",
           ]) {
@@ -111,7 +111,7 @@ for (const lang of ["en", "ru", "es"] as const) {
     expect(text).not.toMatch(/<(?:DocTerm|NodeSetupPrompt|Tabs|Tab|Steps|Step|Accordion)/)
     expect(text).toContain("node --version")
     expect(text).toContain("npm --version")
-    expect(text).toContain("memo")
+    expect(text).toContain("wcat")
     expect(text).toContain("tg/installation")
     expect(text).toContain("max/installation")
     expect(text).toContain("MCP")

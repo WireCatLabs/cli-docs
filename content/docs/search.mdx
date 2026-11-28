@@ -143,8 +143,8 @@ tg personal search all invoice
 max personal search all invoice
 ```
 
-Each result says whether it is a message or a note. `tg` and `max` do not search mail: `memo search mail`
-does, and `memo search all invoice` searches messages, mail and notes at once.
+Each result says whether it is a message or a note. `tg` and `max` do not search mail: `wcat search mail`
+does, and `wcat search all invoice` searches messages, mail and notes at once.
 
 ## Search in other tools
 
@@ -212,9 +212,9 @@ For running the commands yourself, or for steering what your agent runs. Put the
 | Everything about one person, in every messenger | `contacts events` | Needs the identities linked with `contacts link` |
 | A discussion, when you remember the subject and not the words | `search conversations` | Needs `conversations rebuild` and `conversations embed` once for the chat |
 | A picture by what it shows | `search messages "dog on a beach"` | English only, and the picture setting must be on: [What gets indexed](./what-is-indexed.md#pictures) |
-| Mail, notes, or you do not know where it was written | `memo search all`, `memo search mail`, `memo search notes` | The answer lists the sources it skipped and why |
-| Messages of every messenger at once | `memo search messages` | Messages only |
-| A decision or a promise | `memo facts list` | Each fact links to its evidence |
+| Mail, notes, or you do not know where it was written | `wcat search all`, `wcat search mail`, `wcat search notes` | The answer lists the sources it skipped and why |
+| Messages of every messenger at once | `wcat search messages` | Messages only |
+| A decision or a promise | `wcat facts list` | Each fact links to its evidence |
 | A Drive document, by words or meaning | `drive search` | `--exact` for words only |
 | A Drive file, by name, type, folder, person or tag | `drive catalog list` or `drive catalog search` | Metadata only, works offline |
 
@@ -274,8 +274,8 @@ The answer says whether more results exist (`has_more`). That describes the page
 | `search messages` in `tg` and `max` | `--page <n>`, counting from 1 |
 | `contacts events` | `--cursor <cursor>`, with the cursor from the answer's `page.next` |
 | `mentions list`, `drive catalog list`, `drive catalog search` | `--page <n>` |
-| `memo search notes`, `drive search` | `--offset <n>` |
-| `memo search all`, `memo search mail`, `memo search messages` | `--limit` only, up to 100: narrow the query instead |
+| `wcat search notes`, `drive search` | `--offset <n>` |
+| `wcat search all`, `wcat search mail`, `wcat search messages` | `--limit` only, up to 100: narrow the query instead |
 
 ### Keep the output small
 
@@ -316,35 +316,35 @@ For longer ones, see the recipes for [Telegram](./tg/recipes.md) and [MAX](./max
 
 ## Search CRM deals and keep work apart
 
-`memo search all` also finds the deals and leads a CRM tool such as [`b24`](./b24/usage.md) stored, by the words of
+`wcat search all` also finds the deals and leads a CRM tool such as [`b24`](./b24/usage.md) stored, by the words of
 their title. `--only crm` searches them alone:
 
 ```sh
-memo search all 'renewal' --only crm
+wcat search all 'renewal' --only crm
 ```
 
-People and companies are not in `search all`. Find them with `memo search people` and `memo organizations list`.
+People and companies are not in `search all`. Find them with `wcat search people` and `wcat organizations list`.
 A deal outside the CRM account's [sync scope](./people.md#whose-deals-are-copied) is not found either.
 
-An agent that uses memo's MCP server sees in `search all` only what its [permissions](./memo/configuration.md#permissions)
+An agent that uses wcat's MCP server sees in `search all` only what its [permissions](./wcat/configuration.md#permissions)
 let it list. When the server denies `deals.list` or `leads.list`, those hits are left out, and the answer says so in an
 issue for `crm`. `crm.list` leaves the whole CRM part out, and `business.list` leaves out invoices, payments, orders,
 contracts, subscriptions, products and wallets. `--only crm` and `--only business` search one part alone, and are
 refused when that part is denied. These permissions do not limit a search you run yourself in a terminal.
 
 ```sh
-memo search all 'renewal' --only business
+wcat search all 'renewal' --only business
 ```
 
 A question about who someone is, or how a person, a company and a deal relate, is better answered from their
 context than from search. Ask your agent to work in this order:
 
-1. Find the one record: `memo search people`, `memo organizations list` or `memo deals list`.
-2. Read its context: `memo context person:<id>`, `memo organizations context <ref>` or
-   `memo deals context <ref> --brief`.
+1. Find the one record: `wcat search people`, `wcat organizations list` or `wcat deals list`.
+2. Read its context: `wcat context person:<id>`, `wcat organizations context <ref>` or
+   `wcat deals context <ref> --brief`.
 3. Follow only the relationships the question needs, for example
-   `memo relationships list kind:reports-to 'to:"person:12"'`.
-4. Search for the evidence after that, with `memo search all`.
+   `wcat relationships list kind:reports-to 'to:"person:12"'`.
+4. Search for the evidence after that, with `wcat search all`.
 5. Cite the references, and name every gap the answer lists under "Not read". A `reported` relationship is only
    the CRM's word.
 
@@ -358,21 +358,21 @@ are groups you save yourself. Put the CRM account and your work mailbox in `work
 the run reads only its accounts:
 
 ```sh
-memo groups add work bitrix24:example.bitrix24.com
-memo groups add work email:owner@northstar.example
-memo groups add personal telegram:100
-memo groups add personal email:owner@northstar.example
-memo groups list
-memo work search all 'renewal'
+wcat groups add work bitrix24:example.bitrix24.com
+wcat groups add work email:owner@northstar.example
+wcat groups add personal telegram:100
+wcat groups add personal email:owner@northstar.example
+wcat groups list
+wcat work search all 'renewal'
 ```
 
-An account can be in two groups. `memo groups list` shows each saved group, then `all`, and marks every account that
+An account can be in two groups. `wcat groups list` shows each saved group, then `all`, and marks every account that
 another group holds too. Duplicates are allowed, and the list ends with them. It also shows each account's profile
 names in every tool, such as the profile `work` in tg and in b24, once those tools have run. A profile named like a group is only
 a suggestion and never puts an account in that group.
 
 ```text
-$ memo groups list
+$ wcat groups list
 work
   bitrix24:example.bitrix24.com
   email:owner@northstar.example  also in personal
@@ -387,39 +387,39 @@ all
 duplicate: email:owner@northstar.example is in work, personal
 ```
 
-`memo groups remove personal email:owner@northstar.example` takes the mailbox out of `personal`, so it is no longer
-a duplicate, and `all` still reads it. `memo groups move telegram:100 personal work` moves an account in one write:
+`wcat groups remove personal email:owner@northstar.example` takes the mailbox out of `personal`, so it is no longer
+a duplicate, and `all` still reads it. `wcat groups move telegram:100 personal work` moves an account in one write:
 first the account, then the group it leaves, then the group it joins. A group you never saved does not exist: a run
 that names it is refused, and the answer lists your groups and the profiles named like it. After the first sync of a
-CRM account that no saved group lists, the sync's answer suggests `memo groups add work` with that account. `MEMO_GROUP=work` works like the first word for every command. `--source personal` means
+CRM account that no saved group lists, the sync's answer suggests `wcat groups add work` with that account. `WCAT_GROUP=work` works like the first word for every command. `--source personal` means
 your own messenger accounts and not the group `personal`.
 
 A group narrows the messages, mail, calendar events, CRM records and people a run reads. What you make yourself in
-`memo` belongs to no account, so it is in every group: your notes, projects, tasks, invoices, memories and facts.
-`memo work search all 'renewal'` finds the deal and the mail, and `memo personal search all 'renewal'` finds only the
+`wcat` belongs to no account, so it is in every group: your notes, projects, tasks, invoices, memories and facts.
+`wcat work search all 'renewal'` finds the deal and the mail, and `wcat personal search all 'renewal'` finds only the
 mail.
 
-A run that names no group still reads every account. To keep an agent inside one group, start its `memo` with
-`MEMO_GROUP_LOCK`, for example `MEMO_GROUP_LOCK=work memo mcp serve`. Under the lock, memo refuses the messages,
+A run that names no group still reads every account. To keep an agent inside one group, start its `wcat` with
+`WCAT_GROUP_LOCK`, for example `WCAT_GROUP_LOCK=work wcat mcp serve`. Under the lock, wcat refuses the messages,
 mail, calendar events, CRM records and people of accounts outside the group. It also refuses another group,
 `--source all`, an account outside the group and a change to the groups, and the agent cannot lift the lock. A
 command that cannot keep to a group is refused as a whole, so the lock fails closed:
 
 ```text
-$ MEMO_GROUP_LOCK=work memo messages show msg:telegram/100/201/1
-{"error":{"code":"permission_error","reason":"access.denied","message":"this process is locked to group work (MEMO_GROUP_LOCK) — msg:telegram/100/201/1 belongs to an account outside it","details":{"reference":"msg:telegram/100/201/1"},"retry":{"safe":false}}}
+$ WCAT_GROUP_LOCK=work wcat messages show msg:telegram/100/201/1
+{"error":{"code":"permission_error","reason":"access.denied","message":"this process is locked to group work (WCAT_GROUP_LOCK) — msg:telegram/100/201/1 belongs to an account outside it","details":{"reference":"msg:telegram/100/201/1"},"retry":{"safe":false}}}
 
-$ MEMO_GROUP_LOCK=work memo personal search all renewal
-{"error":{"code":"permission_error","reason":"access.denied","message":"this process is locked to group work (MEMO_GROUP_LOCK) — group \"personal\" (first word) is refused","retry":{"safe":false}}}
+$ WCAT_GROUP_LOCK=work wcat personal search all renewal
+{"error":{"code":"permission_error","reason":"access.denied","message":"this process is locked to group work (WCAT_GROUP_LOCK) — group \"personal\" (first word) is refused","retry":{"safe":false}}}
 ```
 
 What the group holds still answers. Alice's context under the lock reads only the CRM account and counts the
 accounts it kept out without naming them. Memories and facts leave out evidence and sources outside the group and
-say how many they left out. `memo relationships list` leaves out a row whose end only an outside account saw. Your
+say how many they left out. `wcat relationships list` leaves out a row whose end only an outside account saw. Your
 own tasks stay visible:
 
 ```text
-$ MEMO_GROUP_LOCK=work memo context person:3
+$ WCAT_GROUP_LOCK=work wcat context person:3
 Alice  person:3
 ...
 Business
@@ -429,11 +429,11 @@ Organizations
 Not read: other accounts — 2 outside group work
 Read: bitrix24:example.bitrix24.com
 
-$ MEMO_GROUP_LOCK=work memo tasks list project:ATLA
+$ WCAT_GROUP_LOCK=work wcat tasks list project:ATLA
 ATLA-1 · open · chore · ATLA · Follow up on the Acme renewal
 ```
 
-Which commands run under the lock: [Lock an agent to a group](./memo/mcp.md#lock-an-agent-to-a-group).
+Which commands run under the lock: [Lock an agent to a group](./wcat/mcp.md#lock-an-agent-to-a-group).
 
 ## More precise queries and technical details
 

@@ -36,7 +36,7 @@ you. Moves and deletions can be undone, and mail to anyone but you waits for you
 - **Drafts and replies you approve.** Your agent saves a draft in your own Drafts folder, so it shows in every mail
   app. Mail to anyone but you asks you first.
 - **Mail beside your chats.** The same store holds your Telegram, MAX and WhatsApp history, so
-  [Memo](/en/docs/memo/mail) searches mail together with your chats and notes.
+  [wcat](/en/docs/wcat/mail) searches mail together with your chats and notes.
 
 ## Things a newcomer would not guess
 
@@ -80,8 +80,8 @@ Calendar and Drive in the same tool ([gog](https://github.com/openclaw/gogcli)).
 - **Organise:** rules for what to keep, flags, folders, Trash, with an undo. [Organise the mailbox](./usage.md#organise-the-mailbox)
 - **Write:** drafts, send, reply and forward with attachments. [Send, reply and forward](./usage.md#send-reply-and-forward)
 - **Keep:** export to mbox or Maildir, count mail by day or sender, add your own tags. [Your own tags](./usage.md#your-own-tags)
-- **Hand triage to an agent:** with Memo, a scheduled agent proposes tasks and facts for you to confirm.
-  [Mail in Memo](/en/docs/memo/mail)
+- **Hand triage to an agent:** with wcat, a scheduled agent proposes tasks and facts for you to confirm.
+  [Mail in wcat](/en/docs/wcat/mail)
 
 | Provider | How you sign in | Guide |
 |---|---|---|
@@ -132,7 +132,7 @@ You need Node.js 22.16 or later on 22.x, or 24 and later. [Installation](./insta
 | Connect a mailbox and read mail | [Everyday use](./usage.md) |
 | Prepare Gmail, iCloud, Fastmail, Yandex or another server | [Prepare the mailbox](./providers.md) |
 | Connect Outlook or Microsoft 365 | [Connect Outlook](./outlook.md) |
-| Search mail with your chats, spot scams | [Email with Memo](./email.md) |
+| Search mail with your chats, spot scams | [Email with wcat](./email.md) |
 | An exact command | [Command reference](./commands.md) |
 | Change a setting or a permission | [Settings](./configuration.md) |
 | Something does not work | [Troubleshooting](./troubleshooting.md) |

@@ -80,7 +80,7 @@ la búsqueda por palabras. Consulta [cómo funciona la búsqueda](./search-archi
   persona y a sus documentos.
 - **Temas sin etiquetar a mano**: las etiquetas que pones tú ya funcionan. Las etiquetas sugeridas para notas,
   documentos y mensajes encontrarán un tema también donde no lo etiquetaste.
-- **Resúmenes automáticos**: el resumen de la mañana de Memo ya muestra lo nuevo. Pasará a ser un texto breve en tu
+- **Resúmenes automáticos**: el resumen de la mañana de wcat ya muestra lo nuevo. Pasará a ser un texto breve en tu
   idioma sobre tus chats, correo y reuniones, y te llegará con la frecuencia que elijas.
 - **Recuerdos al día**: los recuerdos que propone tu agente ya esperan tu revisión. Ahora un recuerdo se marcará
   cuando cambie la fuente en la que se basa, con un cambio que tú confirmas.
@@ -119,7 +119,8 @@ la búsqueda por palabras. Consulta [cómo funciona la búsqueda](./search-archi
 - [Hoja de ruta de Asterisk](./pbx/roadmap.md)
 - [Hoja de ruta de WordPress](./wordpress/roadmap.md)
 - [Hoja de ruta de Linear](./linear/roadmap.md)
-- [Hoja de ruta de Memo](./memo/roadmap.md)
+- [Hoja de ruta de wcat](./wcat/roadmap.md)
+- [Hoja de ruta de Files](./files/roadmap.md)
 - [Hoja de ruta de WhatsApp](./wa/roadmap.md)
 - [Hoja de ruta de Slack](./slk/roadmap.md)
 

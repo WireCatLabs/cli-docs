@@ -48,7 +48,7 @@ export type Words = {
 // From each pinned release's `engines.node`; every tool also accepts 24+.
 export const nodeMinimum = (tool: string) => (tool === "tg" ? "22.19" : "22.16")
 
-// drive, memo and zm have no `setup`; each request follows that tool's own first steps.
+// drive, wcat and zm have no `setup`; each request follows that tool's own first steps.
 const toolPrompts: Record<string, Record<string, (pkg: string) => string>> = {
   en: {
     wa: (pkg) => `Install wa with npm install -g ${pkg}. First check Node.js 22.16+ (22.x) or 24+ and npm.
@@ -60,10 +60,10 @@ Read drive personal session start --help (personal is a profile name; any name w
 Warn me first: Google may refuse the sign-in through the WireCat app or stop it with a warning; then I use my own Google app. Read https://wirecat.dev/en/docs/drive/installation for what to do.
 Check that the profile was saved with drive session list --json.
 Then help me choose a first folder (drive personal folders --help) and import it with drive personal sync.`,
-    memo: (pkg) => `Install memo with npm install -g ${pkg}. Before that, check Node.js 22.16+ (22.x) or 24+ and npm.
-Run memo doctor: it lists what needs attention and the command that fixes each. Help me work through it.
-Read memo --help and suggest next steps for my notes and mail.
-At the end, offer to install the memo skill for my agent: memo skill install --for all.`,
+    wcat: (pkg) => `Install wcat with npm install -g ${pkg}. Before that, check Node.js 22.16+ (22.x) or 24+ and npm.
+Run wcat doctor: it lists what needs attention and the command that fixes each. Help me work through it.
+Read wcat --help and suggest next steps for my notes and mail.
+At the end, offer to install the wcat skill for my agent: wcat skill install --for all.`,
     zm: (pkg) => `Install zm with npm install -g ${pkg}. Before that, check Node.js 22.16+ (22.x) or 24+ and npm.
 Run zm doctor. Read https://wirecat.dev/en/docs/zm/installation and zm personal session start --help, then help me log in with zm personal session start (personal is the profile name; ask me if I want another).
 At the end, offer to install the zm skill for my agent: zm skill install --for all.`,
@@ -80,12 +80,12 @@ At the end, offer to install the zm skill for my agent: zm skill install --for a
 Сначала предупреди: Google может отказать во входе через приложение WireCat или остановить его предупреждением; тогда я использую своё приложение Google. Что делать — на https://wirecat.dev/ru/docs/drive/installation.
 Проверь, что профиль сохранён: drive session list --json.
 Затем помоги выбрать первую папку (drive personal folders --help) и импортировать её командой drive personal sync.`,
-    memo: (
+    wcat: (
       pkg,
-    ) => `Установи memo через npm install -g ${pkg}. Перед этим проверь Node.js 22.16+ (ветка 22.x) или 24+ и npm.
-Выполни memo doctor: он перечисляет, что требует внимания, и команду, которая это исправляет. Помоги пройти по списку.
-Прочитай memo --help и предложи следующие шаги для моих заметок и почты.
-В конце предложи установить memo skill для моего агента: memo skill install --for all.`,
+    ) => `Установи wcat через npm install -g ${pkg}. Перед этим проверь Node.js 22.16+ (ветка 22.x) или 24+ и npm.
+Выполни wcat doctor: он перечисляет, что требует внимания, и команду, которая это исправляет. Помоги пройти по списку.
+Прочитай wcat --help и предложи следующие шаги для моих заметок и почты.
+В конце предложи установить wcat skill для моего агента: wcat skill install --for all.`,
     zm: (pkg) => `Установи zm через npm install -g ${pkg}. Перед этим проверь Node.js 22.16+ (ветка 22.x) или 24+ и npm.
 Выполни zm doctor. Прочитай https://wirecat.dev/ru/docs/zm/installation и zm personal session start --help, затем помоги войти командой zm personal session start (personal — имя профиля; спроси, нужно ли другое).
 В конце предложи установить zm skill для моего агента: zm skill install --for all.`,
@@ -100,10 +100,10 @@ Lee drive personal session start --help (personal es un nombre de perfil; sirve 
 Avísame antes: Google puede rechazar el acceso con la aplicación de WireCat o detenerlo con una advertencia; entonces uso mi propia aplicación de Google. Qué hacer: https://wirecat.dev/es/docs/drive/installation.
 Comprueba que el perfil se guardó con drive session list --json.
 Después ayúdame a elegir una primera carpeta (drive personal folders --help) e importarla con drive personal sync.`,
-    memo: (pkg) => `Instala memo con npm install -g ${pkg}. Antes, comprueba Node.js 22.16+ (rama 22.x) o 24+ y npm.
-Ejecuta memo doctor: indica lo que necesita atención y el comando que lo arregla. Ayúdame a recorrer la lista.
-Lee memo --help y propone los siguientes pasos para mis notas y mi correo.
-Al terminar, ofrece instalar el skill de memo para mi agente: memo skill install --for all.`,
+    wcat: (pkg) => `Instala wcat con npm install -g ${pkg}. Antes, comprueba Node.js 22.16+ (rama 22.x) o 24+ y npm.
+Ejecuta wcat doctor: indica lo que necesita atención y el comando que lo arregla. Ayúdame a recorrer la lista.
+Lee wcat --help y propone los siguientes pasos para mis notas y mi correo.
+Al terminar, ofrece instalar el skill de wcat para mi agente: wcat skill install --for all.`,
     zm: (pkg) => `Instala zm con npm install -g ${pkg}. Antes, comprueba Node.js 22.16+ (rama 22.x) o 24+ y npm.
 Ejecuta zm doctor. Lee https://wirecat.dev/es/docs/zm/installation y zm personal session start --help, y ayúdame a iniciar sesión con zm personal session start (personal es el nombre del perfil; pregúntame si quiero otro).
 Al terminar, ofrece instalar el skill de zm para mi agente: zm skill install --for all.`,

@@ -316,7 +316,7 @@ tg upgrade --check    # only says whether a newer version exists
 
 If you update from a version that kept messages in `messages.db`, first copy any notes or tags that exist only on your computer: the old file is deleted when the new archive opens. `tg personal messages sync --all` downloads the messages again, but not local notes or tags.
 
-Update max and memo together with tg: they share the message archive, and an older tool would create a new archive in the old place.
+Update max and wcat together with tg: they share the message archive, and an older tool would create a new archive in the old place.
 
 tg does not update itself. It checks for a new version once a day and prints a one-line notice in the terminal. After an update, `tg upgrade` restarts the background `serve` it started. Your login stays.
 

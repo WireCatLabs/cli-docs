@@ -1,10 +1,10 @@
 ---
 title: "Correo"
-description: "Conecta un buzón con la herramienta mail, busca después en Memo y vincula mensajes a las personas que ya conoces."
+description: "Conecta un buzón con la herramienta mail, busca después en wcat y vincula mensajes a las personas que ya conoces."
 ---
 
 Esta guía explica cómo WireCat incorpora correo al contexto de tu agente: conecta un buzón con la
-[herramienta mail](./index.md) y encuentra sus mensajes en Memo junto a tus notas y conversaciones.
+[herramienta mail](./index.md) y encuentra sus mensajes en wcat junto a tus notas y conversaciones.
 Úsala cuando quieras encontrar una decisión en el correo o preparar una conversación.
 
 Después de seguir la guía, podrás:
@@ -14,15 +14,15 @@ Después de seguir la guía, podrás:
 - buscar y etiquetar correo con fuentes y comprobar la cobertura de la sincronización;
 - detectar remitentes que parecen spam o estafas.
 
-Mail es la herramienta de correo de WireCat. Copia tu buzón al almacén compartido de WireCat. Memo es una herramienta
+Mail es la herramienta de correo de WireCat. Copia tu buzón al almacén compartido de WireCat. wcat es una herramienta
 de tu ordenador que busca en ese almacén, así que tu agente puede usar el correo junto con notas y el historial de
-mensajes descargado. Memo no cambia tu buzón.
+mensajes descargado. wcat no cambia tu buzón.
 
 ## Antes de empezar
 
 [Instala Mail](./installation.md) y prepara el buzón: activa IMAP y crea una contraseña de aplicación
 (una contraseña aparte para un solo programa, que puedes revocar). Los [pasos para preparar el buzón](./providers.md)
-están descritos para cada proveedor. Para buscar correo, [instala Memo con la guía de notas](../memo/installation.md).
+están descritos para cada proveedor. Para buscar correo, [instala wcat con la guía de notas](../wcat/installation.md).
 No necesitas importar una carpeta de notas. Usa un agente de IA local
 en el mismo ordenador. El historial de mensajería es opcional, pero debe descargarse antes si lo necesitas en la misma respuesta.
 
@@ -50,16 +50,15 @@ si `sync` responde `state: partial`, ejecútalo de nuevo, y `mail personal statu
 el buzón al día, prográmalo: `mail personal schedule command mail-personal --every 5m -- sync`. Las carpetas, los límites y el resto
 de comandos están en el [uso diario de mail](./usage.md).
 
-Memo no necesita ningún ajuste para este correo. Lee el mismo almacén, así que `memo search mail` lo encuentra al
+wcat no necesita ningún ajuste para este correo. Lee el mismo almacén, así que `wcat search mail` lo encuentra al
 momento. Los resultados identifican los buzones por su dirección, como `you@example.com`. Las direcciones que vincules
 después a personas son remitentes y destinatarios, no cuentas adicionales en las que debas iniciar sesión.
 
-El texto de un adjunto legible se guarda con su correo y se encuentra con él. Memo también prepara el correo nuevo para
+El texto de un adjunto legible se guarda con su correo y se encuentra con él. wcat también prepara el correo nuevo para
 la búsqueda por significado, así que `tg personal search conversations` y `max personal search conversations` pueden encontrarlo.
 
-Memo ya no importa correo por sí mismo. Sus antiguos comandos de correo no cambian nada y nombran el comando `mail`
-que hay que ejecutar en su lugar. El correo que Memo importó antes sigue en el almacén y se sigue encontrando. Consulta
-[los comandos que pasaron a mail](../memo/mail.md#commands-that-moved-to-mail).
+wcat no importa correo por sí mismo, solo lo hace la herramienta `mail`. El correo importado antes sigue en el
+almacén y se sigue encontrando.
 
 ## Outlook.com y Microsoft 365
 
@@ -100,26 +99,26 @@ no inicia sesión en otra cuenta ni combina tus buzones. Importa primero el corr
 
 ```sh
 tg personal contacts link @example_user email:rin@example.test
-memo context telegram:"Rin Example" --json
+wcat context telegram:"Rin Example" --json
 ```
 
 Para MAX, usa `max personal contacts link` con el ID o nombre de la persona. Comprueba las identidades
 y referencias devueltas. Un nombre parecido no demuestra identidad. Si hay varias cuentas
-del proveedor, usa `memo context telegram:"Rin Example" --source telegram:1 --json` con el ID de cuenta
+del proveedor, usa `wcat context telegram:"Rin Example" --source telegram:1 --json` con el ID de cuenta
 que utilizas. Consulta [vincular y separar personas](../people.md#link-your-accounts).
 
 ## Busca en tu correo
 
 ```text prompt
-Usa Memo para encontrar el acuerdo de presupuesto en la cuenta de correo que elija.
+Usa wcat para encontrar el acuerdo de presupuesto en la cuenta de correo que elija.
 Muestra los correos, sus autores y las referencias. Explica el periodo importado y qué datos faltan.
 ```
 
 Para buscar en el correo importado:
 
 ```sh
-memo search mail 'budget' --json
-memo search mail 'quote subject:budget mailbox:important' --json
+wcat search mail 'budget' --json
+wcat search mail 'quote subject:budget mailbox:important' --json
 ```
 
 `search mail` busca en el correo importado. Además de palabras, admite `from:`, `to:`, `cc:` y `bcc:`
@@ -131,12 +130,12 @@ Que falten resultados fuera del periodo importado no demuestra que no exista cor
 
 ## Detecta spam y remitentes que se hacen pasar por otros
 
-Tu proveedor filtra la mayor parte del spam, pero algunas estafas y envíos automáticos llegan igualmente. Memo da a
+Tu proveedor filtra la mayor parte del spam, pero algunas estafas y envíos automáticos llegan igualmente. wcat da a
 cada remitente una puntuación según señales de su correo, para que tu agente señale a quien solo finge ser
 una marca conocida.
 
 ```text prompt
-Usa Memo para comprobar qué remitentes de la cuenta de correo que elija parecen estafas.
+Usa wcat para comprobar qué remitentes de la cuenta de correo que elija parecen estafas.
 Muestra cada remitente sospechoso con su puntuación, las señales que la forman y un correo de ejemplo.
 Deja fuera a los remitentes que puntúan solo porque nunca abro sus boletines.
 ```
@@ -146,7 +145,7 @@ también a los remitentes del correo guardado, como mucho una vez al día, y un 
 `--json` lleva el `sender_score` de su remitente. El correo de un
 remitente con indicios de fraude, como una marca en el nombre enviada desde otro dominio o un dominio registrado
 en los últimos seis meses, aparece después del resto; un dominio al que has escrito nunca se mueve, y
-`--plain-order` mantiene el orden normal. Una puntuación por correo que nunca abres solo indica un boletín. Consulta [qué significa cada señal](../memo/mail.md#encontrar-tu-correo).
+`--plain-order` mantiene el orden normal. Una puntuación por correo que nunca abres solo indica un boletín. Consulta [qué significa cada señal](../wcat/mail.md#encontrar-tu-correo).
 
 ## Etiqueta correos y guarda notas sobre ellos
 
@@ -154,9 +153,9 @@ Una etiqueta identifica una fuente; una nota guarda lo que quieres recordar sobr
 Ambas son locales. Sustituye la referencia completa del mensaje y los IDs de conversación y cuenta:
 
 ```sh
-memo tags add follow-up --message 'msg:email/you%40example.com/12345/67890'
-memo tags add work --chat 12345 --account email:you@example.com
-memo tags list --source email:you@example.com --json
+wcat tags add follow-up --message 'msg:email/you%40example.com/12345/67890'
+wcat tags add work --chat 12345 --account email:you@example.com
+wcat tags list --source email:you@example.com --json
 ```
 
 Una referencia completa lleva el buzón y los IDs de conversación y mensaje. Para etiquetar
@@ -164,11 +163,11 @@ una conversación, `--account email:<dirección>` indica a qué buzón pertenece
 no cambian las de Gmail ni los indicadores del buzón. Para guardar una valoración de un correo:
 
 ```sh
-memo notes add 'Waiting for a revised quote' --subject 'msg:email/you%40example.com/12345/67890' --json
+files notes add 'Waiting for a revised quote' --subject 'msg:email/you%40example.com/12345/67890' --json
 ```
 
-Consulta [crear, editar y exportar notas](../memo/notes.md#write-your-own-notes) y
-[etiquetar notas, personas y mensajes](../memo/tags.md) para el proceso completo.
+Consulta [crear, editar y exportar notas](../files/notes.md#write-your-own-notes) y
+[etiquetar notas, personas y mensajes](../wcat/tags.md) para el proceso completo.
 
 ## Comprueba el resultado
 
@@ -184,5 +183,5 @@ Un resultado vacío de una importación parcial no demuestra que no hubiera acue
 - **Hay resultados de otro buzón:** comprueba las referencias y conserva la dirección correcta.
 - **Falta correo en el contexto de una persona:** comprueba la dirección exacta, su enlace y el historial importado.
 
-Continúa con [notas y etiquetas de fuentes](../memo/notes.md#write-your-own-notes) para guardar
+Continúa con [notas y etiquetas de fuentes](../files/notes.md#write-your-own-notes) para guardar
 contexto propio sobre el correo que encontraste.

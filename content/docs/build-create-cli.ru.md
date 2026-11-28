@@ -317,7 +317,7 @@ npx @wirecat/cli-template new acme-cli --command acme --package @example/acme-cl
 | мессенджер | [`whatsapp-cli`](https://github.com/WireCatLabs/whatsapp-cli), затем [`tg-cli`](https://github.com/WireCatLabs/tg-cli) и [`max-cli`](https://github.com/WireCatLabs/max-cli) |
 | файлы и документы | [`drive-cli`](https://github.com/WireCatLabs/drive-cli) |
 | встречи | [`zoom-cli`](https://github.com/WireCatLabs/zoom-cli) |
-| заметки | [`cli-memo`](https://github.com/WireCatLabs/cli-memo) |
+| заметки | [`files`](https://github.com/WireCatLabs/files-cli) |
 | календарь | [`gcal-cli`](https://github.com/WireCatLabs/gcal-cli) |
 | почта | [`mail-cli`](https://github.com/WireCatLabs/mail-cli) |
 | CRM | [`bitrix24-cli`](https://github.com/WireCatLabs/bitrix24-cli) |

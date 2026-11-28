@@ -85,7 +85,7 @@ tg personal config unset limit
 - **Telegram:** [руководство по настройкам Telegram](./tg/configuration.md) · [все настройки Telegram, значения по умолчанию и переменные окружения](./tg/configuration-reference.md).
 - **MAX:** [руководство по настройкам MAX](./max/configuration.md) · [все настройки MAX, значения по умолчанию и переменные окружения](./max/configuration-reference.md).
 
-У остальных инструментов свои файлы настроек: [Zoom](./zm/configuration.md), [Google Drive](./drive/configuration.md), [Notion](./notion/configuration.md), [Яндекс Диск](./ydisk/configuration.md), [Google Calendar](./gcal/configuration.md), [Mail](./mail/configuration.md), [Битрикс24](./b24/configuration.md), [amoCRM](./amo/configuration.md), [Attio](./attio/configuration.md), [HubSpot](./hubspot/configuration.md), [Asterisk](./pbx/configuration.md), [WordPress](./wordpress/configuration.md), [Linear](./linear/configuration.md), [Slack](./slk/configuration.md) и [Memo](./memo/configuration.md).
+У остальных инструментов свои файлы настроек: [Zoom](./zm/configuration.md), [Google Drive](./drive/configuration.md), [Notion](./notion/configuration.md), [Яндекс Диск](./ydisk/configuration.md), [Google Calendar](./gcal/configuration.md), [Mail](./mail/configuration.md), [Битрикс24](./b24/configuration.md), [amoCRM](./amo/configuration.md), [Attio](./attio/configuration.md), [HubSpot](./hubspot/configuration.md), [Asterisk](./pbx/configuration.md), [WordPress](./wordpress/configuration.md), [Linear](./linear/configuration.md), [Slack](./slk/configuration.md) и [wcat](./wcat/configuration.md).
 
 ## Профили и боты
 
@@ -101,7 +101,7 @@ drive personal sync
 ```
 
 Называйте профиль в каждой команде и запросе агенту: `tg work …` или `TG_PROFILE=work` на всю
-сессию (`tg` читает `TG_PROFILE`, `max` читает `MAX_PROFILE`; `zm` берет настройку `account.profile`; `memo` и `drive` не читают переменную профиля, поэтому называйте профиль в команде). Профиль никогда не выбирается за вас.
+сессию (`tg` читает `TG_PROFILE`, `max` читает `MAX_PROFILE`; `zm` берет настройку `account.profile`; `wcat` и `drive` не читают переменную профиля, поэтому называйте профиль в команде). Профиль никогда не выбирается за вас.
 Команда, которой нужен профиль, без него останавливается с ошибкой и списком профилей на этом
 компьютере. `profiles.work` задает значения
 для этого профиля; `defaults` дополняет отсутствующие. Профиль не создает отдельного
@@ -194,7 +194,7 @@ max support config set sends_per_hour 30 --bot
 | Zoom | `ZM_READ_ONLY=1` | Изменения в Zoom, входе, настройках и в том, что вы добавили; чтение и синхронизация из Zoom работают. |
 | Google Drive | `DRIVE_READ_ONLY` (любое значение, кроме `0` или пустого) | Любые изменения, на этом компьютере или в Google, как с `--read-only`. |
 | Google Calendar | `GCAL_READ_ONLY` (любое значение, кроме `0` или пустого) | Любые изменения в Google Календаре и в настройках; чтение и `gcal sync` работают. |
-| Memo | `MEMO_READ_ONLY` (любое значение, кроме `0`) | Любые изменения; чтение, `memo sync` и `tasks link` агента по расписанию работают. `memo mcp serve` сохраняет команды записи в каталоге, но отказывает в их выполнении. |
+| wcat | `WCAT_READ_ONLY` (любое значение, кроме `0`) | Любые изменения; чтение, `wcat sync` и `tasks link` агента по расписанию работают. `wcat mcp serve` сохраняет команды записи в каталоге, но отказывает в их выполнении. |
 
 ### Ограничения и подробные правила
 

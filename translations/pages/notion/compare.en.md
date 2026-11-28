@@ -10,7 +10,7 @@ Your agent can tell you who wrote a page and show that person's messages and mai
 your words are not in it. You'll see what `notion` and four other tools give side by side, so you can pick the one
 that fits your job.
 
-`notion` copies the pages you choose into the local store that every WireCat tool shares, and `memo` searches that
+`notion` copies the pages you choose into the local store that every WireCat tool shares, and `wcat` searches that
 store and shows what you have on a person. The one thing you need is a Notion token: a personal access token or a
 connection's token. The tools compared:
 
@@ -82,13 +82,13 @@ tool may do more than its pages say.
   pages and rows.
 - **By meaning.** `notion sync --embed` indexes the text with a model already downloaded to your computer, and then
   `notion search` finds a page by its meaning too. Notion MCP searches by meaning on Notion's side.
-- **With your chats and mail.** The copy is in the local store every WireCat tool shares, so `memo search` and
-  `memo search all` find a page next to your messages, mail and files from the other WireCat tools. Each hit names
+- **With your chats and mail.** The copy is in the local store every WireCat tool shares, so `wcat search` and
+  `wcat search all` find a page next to your messages, mail and files from the other WireCat tools. Each hit names
   `notion` and the profile it came from. Notion MCP searches connected services such as Slack and Google Drive on the
   Business and Enterprise plans with Notion AI.
 - **A person's pages.** Each sync saves a page's creator and last editor as people in the local store, with the names
   and email addresses Notion gives. An email address joins them with the same person from your mail, chats or other
-  tools, so `memo context` lists the Notion pages under that person's files. Notion gives the email addresses only
+  tools, so `wcat context` lists the Notion pages under that person's files. Notion gives the email addresses only
   when the connection may read user information including email addresses. Without them, the authors are joined with
   no one, and `notion sync` and `notion doctor` say so. A relationship your agent adds to a page waits until you
   confirm it. Notion MCP finds the pages a user created in Notion, but does not join that user with anyone from your

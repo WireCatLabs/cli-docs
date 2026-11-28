@@ -5,8 +5,8 @@ import { checkFreshness, freshnessReport, type VersionRecord } from "./docs-fres
 const records = [
   { name: "tg", package: "@wirecat/tg-cli", docsRef: "v0.9.0", source: "tools.json" },
   {
-    name: "memo",
-    package: "@wirecat/cli-memo",
+    name: "wcat",
+    package: "@wirecat/wirecat",
     docsRef: "v0.11.0",
     pages: ["translations/pages/mail/email"],
     source: "authored-docs.json",
@@ -18,14 +18,14 @@ const registry = (versions: Record<string, string>) => async (url: string) => ({
 
 describe("docs freshness", () => {
   it("flags a tool whose docs describe an older release, comparing versions as numbers", async () => {
-    const rows = await checkFreshness(records, registry({ "@wirecat/tg-cli": "0.10.0", "@wirecat/cli-memo": "0.11.0" }))
+    const rows = await checkFreshness(records, registry({ "@wirecat/tg-cli": "0.10.0", "@wirecat/wirecat": "0.11.0" }))
     expect(rows.map((row) => [row.name, row.lagging])).toEqual([
       ["tg", true],
-      ["memo", false],
+      ["wcat", false],
     ])
     const report = freshnessReport(rows)
     expect(report).toContain("tg: pnpm docs:updates --prepare")
-    expect(report).not.toContain("memo: read the changelog")
+    expect(report).not.toContain("wcat: read the changelog")
   })
 
   it("skips a tool built from source, which has no npm release", async () => {
@@ -38,13 +38,13 @@ describe("docs freshness", () => {
     }
     const rows = await checkFreshness(
       [...records, drive],
-      registry({ "@wirecat/tg-cli": "0.9.0", "@wirecat/cli-memo": "0.11.0" }),
+      registry({ "@wirecat/tg-cli": "0.9.0", "@wirecat/wirecat": "0.11.0" }),
     )
-    expect(rows.map((row) => row.name)).toEqual(["tg", "memo"])
+    expect(rows.map((row) => row.name)).toEqual(["tg", "wcat"])
   })
 
   it("names the authored pages to update when a hand-written guide lags", async () => {
-    const rows = await checkFreshness(records, registry({ "@wirecat/tg-cli": "0.9.0", "@wirecat/cli-memo": "0.12.0" }))
+    const rows = await checkFreshness(records, registry({ "@wirecat/tg-cli": "0.9.0", "@wirecat/wirecat": "0.12.0" }))
     expect(freshnessReport(rows)).toContain("translations/pages/mail/email.{en,ru,es}.md")
   })
 

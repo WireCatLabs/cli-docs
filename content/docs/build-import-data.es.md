@@ -40,7 +40,7 @@ Toda importación lee el mismo sobre, `schema_version: 1`, descrito por el
 [JSON Schema](https://github.com/WireCatLabs/cli-core/blob/main/schemas/records-envelope.v1.schema.json).
 Llega al almacén de una de tres maneras:
 
-- **Un archivo** JSON o JSONL, que lee `records import` de la herramienta memo.
+- **Un archivo** JSON o JSONL, que lee `records import` de la herramienta wcat.
 - **La entrada estándar**, el mismo comando con `-` en lugar del nombre del archivo, así otro programa puede enviarle
   datos por una tubería.
 - **Desde tu propio código**, con `ingest` o `ingestLines` de `@wirecat/cli-core/services`.
@@ -91,7 +91,7 @@ tareas tienen sus propias reglas de origen.
 ## Los tipos
 
 Una importación nunca escribe dinero confirmado. Todo lo que entra en un total de dinero llega como propuesta, y solo
-el propietario la confirma o la rechaza en la lista de revisión de memo. El resto se escribe directamente.
+el propietario la confirma o la rechaza en la lista de revisión de wcat. El resto se escribe directamente.
 
 | Tipo | En qué se convierte | Propuesta |
 | --- | --- | --- |
@@ -229,7 +229,7 @@ Este es el recibo de un archivo con un tipo desconocido y un pago cuya factura t
 ```
 
 Una **ejecución de prueba** revisa todo el archivo y no escribe nada. Su recibo es el real, con las referencias entre
-registros. Se ejecuta como una sola transacción que se deshace al final, así que tg, max y memo esperan al almacén
+registros. Se ejecuta como una sola transacción que se deshace al final, así que tg, max y wcat esperan al almacén
 mientras dura. Una ejecución real confirma cada 1000 registros. Si se detiene a mitad, los registros anteriores quedan
 escritos, y volver a ejecutarla es seguro.
 
@@ -242,9 +242,9 @@ teléfono una vez.
 - Un SMS es un `message` con `kind: "sms"`. Se escribe en un chat por conversación, y la búsqueda lo lee como los
   mensajes de un servicio de mensajería.
 - Una llamada es un `event` con `kind: "call"`, guardado en el calendario `Calls` propio de la cuenta del teléfono.
-  Nunca cuenta como ocupado. `memo events list` la muestra junto a las reuniones de todas las cuentas de calendario,
-  por defecto de los últimos 30 días y los 7 siguientes. `memo events list event_type:call` deja solo las llamadas.
-  Para encontrar una llamada por su número, usa `memo search all "+447700900123" --only events`.
+  Nunca cuenta como ocupado. `wcat events list` la muestra junto a las reuniones de todas las cuentas de calendario,
+  por defecto de los últimos 30 días y los 7 siguientes. `wcat events list event_type:call` deja solo las llamadas.
+  Para encontrar una llamada por su número, usa `wcat search all "+447700900123" --only events`.
 - La persona del otro lado es un registro `person` que envía la fuente, uno por número. El vínculo `counterpart` la
   nombra.
 
@@ -263,11 +263,11 @@ Un SMS o una llamada se vincula a una persona solo a través de ese registro de 
 cualquier persona: un número exacto vincula, ninguno crea una persona, dos o más dejan el SMS o la llamada esperando
 al propietario. Un registro sin `counterpart` guarda solo el número.
 
-Un archivo de contactos en formato vCard (`.vcf`) se convierte en el mismo sobre. memo lo importa en la cuenta del
+Un archivo de contactos en formato vCard (`.vcf`) se convierte en el mismo sobre. wcat lo importa en la cuenta del
 teléfono:
 
 ```sh
-memo records import contacts.vcf --account phone:pixel --json
+wcat records import contacts.vcf --account phone:pixel --json
 ```
 
 Desde tu propio código, `ingestVcard` de `@wirecat/cli-core/services` lo lee y lo importa en una sola llamada, con una
@@ -307,8 +307,8 @@ El mismo archivo viene con cli-core como `@wirecat/cli-core/schemas/examples/rec
 Revisa primero el archivo y luego impórtalo. `--account` nombra la fuente como `<provider>:<account>`:
 
 ```sh
-memo records check erp.jsonl --account example-erp:demo --json
-memo records import erp.jsonl --account example-erp:demo --json
+wcat records check erp.jsonl --account example-erp:demo --json
+wcat records import erp.jsonl --account example-erp:demo --json
 ```
 
 El recibo de la primera importación:
@@ -353,7 +353,7 @@ Ejecuta otra vez la misma importación y cada registro queda `unchanged`: `creat
 
 ### Importar desde tu propia herramienta de línea de comandos
 
-Tu herramienta puede enviar los mismos registros sin memo. Abre el almacén, pasa las líneas y muestra el recibo:
+Tu herramienta puede enviar los mismos registros sin wcat. Abre el almacén, pasa las líneas y muestra el recibo:
 
 ```ts
 import { createReadStream } from "node:fs"
@@ -376,20 +376,20 @@ console.log(JSON.stringify(receipt))
 
 ### Lo que ve un agente
 
-Un agente no necesita conocer tu ERP. Le pregunta a memo. Primero qué espera al propietario, luego la negociación, el
+Un agente no necesita conocer tu ERP. Le pregunta a wcat. Primero qué espera al propietario, luego la negociación, el
 contrato, el registro propio y una búsqueda en los registros de negocio:
 
 ```sh
-memo review list kind:invoice,payment,order,contract --json
-memo organizations context organization:1
-memo deals show deal:1 --json
-memo contracts show contract:1 --json
-memo relationships list 'about:"contract:1"'
-memo orders show order:1 --json
-memo invoices show invoice:1 --json
-memo records list type:custom:quote --account example-erp:demo --json
-memo records show custom:quote:Q-7 --account example-erp:demo --json
-memo search all "Rental agreement" --only business --json
+wcat review list kind:invoice,payment,order,contract --json
+wcat organizations context organization:1
+wcat deals show deal:1 --json
+wcat contracts show contract:1 --json
+wcat relationships list 'about:"contract:1"'
+wcat orders show order:1 --json
+wcat invoices show invoice:1 --json
+wcat records list type:custom:quote --account example-erp:demo --json
+wcat records show custom:quote:Q-7 --account example-erp:demo --json
+wcat search all "Rental agreement" --only business --json
 ```
 
 - `organizations context` da la organización con Anna entre sus personas, `member-of` e informada por

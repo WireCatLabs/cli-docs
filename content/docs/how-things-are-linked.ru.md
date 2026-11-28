@@ -107,7 +107,7 @@ tg personal contacts events "Kai Sample" 'at>=2026-10-01' --limit 20
 
 ## Заметки, задачи, факты и память
 
-`memo` хранит записи, которые вы или ваш агент пишете обо всем перечисленном.
+`wcat` хранит записи, которые вы или ваш агент пишете обо всем перечисленном.
 
 - **Заметка** относится к человеку, чату, задаче или документу. Ссылка `[[Kai Sample]]` в заметке становится связью с этим человеком, как только в хранилище есть кто-то с таким именем или username. Имя в обычном тексте — еще не связь.
 - **Задача** может возникнуть из сообщения. Задача-вопрос связана с сообщением, которое на нее ответило.
@@ -129,8 +129,8 @@ tg personal tags add work --chat "Book club"
 ## Деловые связи
 
 Деловая связь говорит, кем две ваши записи приходятся друг другу: Алиса контакт Acme Ltd, Эмма подчиняется Дане,
-Acme Ltd покупает у вашей компании. `memo` и CRM-инструмент вроде `b24` хранят такие связи в общем хранилище. Поэтому
-агент и `memo` видят один и тот же ответ, и у каждой связи указан источник.
+Acme Ltd покупает у вашей компании. `wcat` и CRM-инструмент вроде `b24` хранят такие связи в общем хранилище. Поэтому
+агент и `wcat` видят один и тот же ответ, и у каждой связи указан источник.
 
 ### Виды и роли
 
@@ -149,7 +149,7 @@ Acme Ltd покупает у вашей компании. `memo` и CRM-инст
 
 Роль говорит, кто человек в этом месте, и берется из списка выше. Должность это другое: она хранится рядом с ролью,
 например `--position "Procurement manager"`, и ролью никогда не становится. У одного человека может быть несколько
-ролей в одной организации. Роль не из списка `memo` не примет и покажет список. Роль, сохраненная до появления
+ролей в одной организации. Роль не из списка `wcat` не примет и покажет список. Роль, сохраненная до появления
 списков, остается как была, а `relationships list` помечает ее `custom`.
 
 Списки принадлежат вам. Если встроенных ролей не хватает, добавьте свою. Уберите ее, пока ее не держит ни одна связь
@@ -157,13 +157,13 @@ Acme Ltd покупает у вашей компании. `memo` и CRM-инст
 счет. Встроенную роль убрать нельзя, и списки меняете только вы, агент их не меняет:
 
 ```sh
-memo relationships roles list list:organization
-memo relationships roles add organization board-member --label 'Board member'
-memo relationships roles remove organization board-member
+wcat relationships roles list list:organization
+wcat relationships roles add organization board-member --label 'Board member'
+wcat relationships roles remove organization board-member
 ```
 
 ```text
-$ memo relationships roles list list:organization
+$ wcat relationships roles list list:organization
 organization  employee
 organization  contractor
 organization  founder
@@ -182,7 +182,7 @@ organization  board-member  Board member  (yours)
 | --- | --- |
 | `confirmed` | Вы ее записали или подтвердили. |
 | `reported` | Так говорит аккаунт CRM, и никто это не подтвердил. Ответ называет аккаунт. |
-| `proposed` | Ее предложил агент, поиск по хранилищу или аккаунт CRM, у которого связи переведены в `review`. Она ждет вас в `memo review`. |
+| `proposed` | Ее предложил агент, поиск по хранилищу или аккаунт CRM, у которого связи переведены в `review`. Она ждет вас в `wcat review`. |
 | `ended` | Связь была и закончилась. Вы ее завершили, или источник перестал о ней сообщать. |
 
 Ваше слово главнее. Синхронизация CRM никогда не меняет и не завершает связь, которую вы создали или подтвердили, и
@@ -190,18 +190,18 @@ organization  board-member  Board member  (yours)
 связь рядом с вашей, со своим статусом. Если вы меняете роль или должность в связи, о которой сообщила CRM, у вас
 появляется одна своя связь `confirmed`, и пока она есть, строка CRM скрыта. Следующая синхронизация оставляет обе:
 ответом остается ваша, а строка CRM остается скрытой за ней. Следующие правки меняют вашу связь на месте.
-`memo relationships end` для связи CRM завершает вашу, а если вашу удалить, строка CRM снова видна. Bob из
+`wcat relationships end` для связи CRM завершает вашу, а если вашу удалить, строка CRM снова видна. Bob из
 [примеров](./people.md#примеры) контакт Acme Ltd в CRM, и вы делаете его руководителем компании:
 
 ```text
-$ memo relationships update 2 --role manager --position CEO
+$ wcat relationships update 2 --role manager --position CEO
 ...
-$ memo relationships list 'about:"person:5"' kind:member-of include:ended
+$ wcat relationships list 'about:"person:5"' kind:member-of include:ended
 11  Person «Bob» → Organization «Acme Ltd»  member-of as manager (CEO)  confirmed
 
-$ memo relationships remove 11
+$ wcat relationships remove 11
 ...
-$ memo relationships list 'about:"person:5"' kind:member-of include:ended
+$ wcat relationships list 'about:"person:5"' kind:member-of include:ended
 2  Person «Bob» → Organization «Acme Ltd»  member-of as contact  reported by bitrix24:example.bitrix24.com
 ```
 
@@ -249,7 +249,7 @@ $ memo relationships list 'about:"person:5"' kind:member-of include:ended
 | Упоминание подтверждено или отклонено | Вы или ваш агент, с записью имени |
 | Два адреса — один человек | Вы, через `contacts link` |
 | Тег | Вы, через `tags add` |
-| Заметка, задача или факт о записи | Вы или ваш агент через `memo` |
+| Заметка, задача или факт о записи | Вы или ваш агент через `wcat` |
 | Факт от агента | Ваш агент, как предложенный; вы его принимаете |
 
 Каждая сохраненная связь помнит источник: `file` (написана в файле заметки), `owner` (добавили вы), `suggested` (предложена, еще не подтверждена) или `message` (написана в сохраненном сообщении).
@@ -278,7 +278,7 @@ $ memo relationships list 'about:"person:5"' kind:member-of include:ended
 ```
 
 ```text prompt
-Используй memo. Какая задача возникла из сообщения про счет и какое сообщение на нее ответило?
+Используй wcat. Какая задача возникла из сообщения про счет и какое сообщение на нее ответило?
 ```
 
 ## Если связи не хватает

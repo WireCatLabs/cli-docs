@@ -46,16 +46,16 @@ for (const lang of ["en", "ru", "es"]) {
 
 for (const lang of ["en", "ru", "es"] as const) {
   for (const theme of ["light", "dark"] as const) {
-    test(`${lang}: Memo requests use the command background in ${theme} mode`, async ({ page, context }) => {
+    test(`${lang}: wcat requests use the command background in ${theme} mode`, async ({ page, context }) => {
       await context.grantPermissions(["clipboard-read", "clipboard-write"])
       await page.emulateMedia({ colorScheme: theme })
       await page.setViewportSize({ width: 390, height: 900 })
-      await page.goto(`/${lang}/docs/memo/installation`)
-      const prompt = page.locator("main .docs-prompt").filter({ hasText: "npm install -g @wirecat/cli-memo" }).first()
+      await page.goto(`/${lang}/docs/wcat/installation`)
+      const prompt = page.locator("main .docs-prompt").filter({ hasText: "npm install -g @wirecat/wirecat" }).first()
       await expect(prompt).toBeVisible()
       const command = page
         .locator("main .docs-code-block")
-        .filter({ hasText: "npm install -g @wirecat/cli-memo" })
+        .filter({ hasText: "npm install -g @wirecat/wirecat" })
         .first()
       await expect(command).toBeVisible()
       const background = await command.evaluate((element) => getComputedStyle(element).backgroundColor)
@@ -70,12 +70,12 @@ for (const lang of ["en", "ru", "es"] as const) {
 
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
       const response = await page.request.get(
-        `/llms.mdx/docs/${lang === "en" ? "" : `${lang}/`}memo/installation/content.md`,
+        `/llms.mdx/docs/${lang === "en" ? "" : `${lang}/`}wcat/installation/content.md`,
       )
       expect(response.ok()).toBe(true)
       const markdown = await response.text()
-      expect(markdown).toContain("npm install -g @wirecat/cli-memo")
-      expect(markdown).toContain("npm.cmd install -g @wirecat/cli-memo")
+      expect(markdown).toContain("npm install -g @wirecat/wirecat")
+      expect(markdown).toContain("npm.cmd install -g @wirecat/wirecat")
 
       if (lang === "en") await page.screenshot({ path: `.docs-tooling/memo-request-${theme}.png` })
     })

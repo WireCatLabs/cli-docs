@@ -107,7 +107,7 @@ La búsqueda encuentra las menciones como se hayan escrito: `phone:`, `email:`, 
 
 ## Notas, tareas, hechos y recuerdos
 
-`memo` guarda los registros sobre todo lo anterior que escribes tú o escribe tu agente.
+`wcat` guarda los registros sobre todo lo anterior que escribes tú o escribe tu agente.
 
 - Una **nota** trata de una persona, un chat, una tarea o un documento. Un enlace `[[Kai Sample]]` en una nota se convierte en un vínculo con esa persona en cuanto hay en el almacén alguien con ese nombre o nombre de usuario. Un nombre en texto normal no es un vínculo.
 - Una **tarea** puede nacer de un mensaje. Una tarea de pregunta se vincula con el mensaje que la respondió.
@@ -129,8 +129,8 @@ tg personal tags add work --chat "Book club"
 ## Relaciones de negocio
 
 Una relación de negocio dice qué son dos de tus registros el uno para el otro: Alice es un contacto de Acme Ltd, Emma
-depende de Dana, Acme Ltd le compra a tu empresa. `memo` y una herramienta de CRM como `b24` guardan estas relaciones
-en el almacén compartido. Así tu agente y `memo` leen la misma respuesta, con la fuente de cada relación.
+depende de Dana, Acme Ltd le compra a tu empresa. `wcat` y una herramienta de CRM como `b24` guardan estas relaciones
+en el almacén compartido. Así tu agente y `wcat` leen la misma respuesta, con la fuente de cada relación.
 
 ### Tipos y roles
 
@@ -149,20 +149,20 @@ personas, organizaciones, proyectos y tareas cuando ningún otro tipo encaja.
 
 Un rol dice qué es la persona en ese sitio, y sale de la lista de arriba. El cargo es otra cosa: se guarda junto al
 rol, por ejemplo `--position "Procurement manager"`, y nunca es un rol. Una persona puede tener varios roles en la
-misma organización. `memo` rechaza un rol que no está en la lista y muestra la lista. Un rol guardado antes de que
+misma organización. `wcat` rechaza un rol que no está en la lista y muestra la lista. Un rol guardado antes de que
 existieran las listas se queda como estaba, y `relationships list` lo marca como `custom`.
 
 Las listas son tuyas. Añade un rol propio cuando los de serie no encajen. Quita ese rol mientras ninguna relación lo
 tenga y ninguna sugerencia que espera tu revisión lo nombre. Una relación que su fuente dejó de informar no cuenta. Un rol de serie no se puede quitar, y solo tú cambias las listas, nunca tu agente:
 
 ```sh
-memo relationships roles list list:organization
-memo relationships roles add organization board-member --label 'Board member'
-memo relationships roles remove organization board-member
+wcat relationships roles list list:organization
+wcat relationships roles add organization board-member --label 'Board member'
+wcat relationships roles remove organization board-member
 ```
 
 ```text
-$ memo relationships roles list list:organization
+$ wcat relationships roles list list:organization
 organization  employee
 organization  contractor
 organization  founder
@@ -181,7 +181,7 @@ Cada relación de una respuesta tiene un estado (standing):
 | --- | --- |
 | `confirmed` | La escribiste tú o la confirmaste. |
 | `reported` | Lo dice una cuenta de CRM y nadie lo confirmó. La respuesta nombra la cuenta. |
-| `proposed` | La sugirió tu agente, un análisis del almacén o una cuenta de CRM con sus vínculos en `review`. Te espera en `memo review`. |
+| `proposed` | La sugirió tu agente, un análisis del almacén o una cuenta de CRM con sus vínculos en `review`. Te espera en `wcat review`. |
 | `ended` | Existió y ya no existe. La terminaste tú, o la fuente dejó de informarla. |
 
 Tu palabra manda. Una sincronización del CRM nunca cambia ni termina una relación que tú creaste o confirmaste, y
@@ -190,18 +190,18 @@ relación junto a la tuya, con su propio estado. Cuando cambias el rol o el carg
 tienes una sola relación propia, `confirmed`, que oculta la fila del CRM mientras existe. La siguiente sincronización
 conserva las dos: la tuya sigue siendo la respuesta y la fila del CRM sigue oculta detrás. Una edición posterior cambia tu relación en el
 sitio.
-`memo relationships end` sobre la relación del CRM termina la tuya, y si quitas la tuya vuelve a verse la fila del
+`wcat relationships end` sobre la relación del CRM termina la tuya, y si quitas la tuya vuelve a verse la fila del
 CRM. Bob, de los [ejemplos](./people.md#ejemplos), es un contacto de Acme Ltd en el CRM, y lo haces su manager:
 
 ```text
-$ memo relationships update 2 --role manager --position CEO
+$ wcat relationships update 2 --role manager --position CEO
 ...
-$ memo relationships list 'about:"person:5"' kind:member-of include:ended
+$ wcat relationships list 'about:"person:5"' kind:member-of include:ended
 11  Person «Bob» → Organization «Acme Ltd»  member-of as manager (CEO)  confirmed
 
-$ memo relationships remove 11
+$ wcat relationships remove 11
 ...
-$ memo relationships list 'about:"person:5"' kind:member-of include:ended
+$ wcat relationships list 'about:"person:5"' kind:member-of include:ended
 2  Person «Bob» → Organization «Acme Ltd»  member-of as contact  reported by bitrix24:example.bitrix24.com
 ```
 
@@ -247,7 +247,7 @@ negociaciones](./people.md#clientes-colegas-y-negociaciones).
 | Una mención confirmada o rechazada | Tú o tu agente, con su nombre anotado |
 | Dos identidades, una persona | Tú, con `contacts link` |
 | Una etiqueta | Tú, con `tags add` |
-| Una nota, tarea o hecho sobre un registro | Tú o tu agente mediante `memo` |
+| Una nota, tarea o hecho sobre un registro | Tú o tu agente mediante `wcat` |
 | Un hecho de un agente | Tu agente, como propuesto; tú lo aceptas |
 
 Cada vínculo guardado anota su origen: `file` (escrito en un archivo de notas), `owner` (añadido por ti), `suggested` (propuesto, aún sin confirmar) o `message` (escrito en un mensaje guardado).
@@ -276,7 +276,7 @@ Usa tg CLI. Muestra todo sobre Kai Sample del último mes, en todas las mensajer
 ```
 
 ```text prompt
-Usa memo. ¿Qué tarea nació del mensaje sobre la factura y qué mensaje la respondió?
+Usa wcat. ¿Qué tarea nació del mensaje sobre la factura y qué mensaje la respondió?
 ```
 
 ## Si falta un vínculo

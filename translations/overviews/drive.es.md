@@ -12,7 +12,7 @@ documento y su enlace de Google. También puede leer un árbol de carpetas, enum
 cambiar un archivo de Google cuando se lo permitas.
 
 `drive` guarda la copia en el almacén local, un archivo de base de datos SQLite en tu ordenador que comparten todas
-las herramientas de WireCat. Tus chats, tu correo y tus notas también están ahí, así que [Memo](/es/docs/memo) puede
+las herramientas de WireCat. Tus chats, tu correo y tus notas también están ahí, así que [wcat](/es/docs/wcat) puede
 encontrar un documento junto con la conversación sobre él. Para empezar, necesitas una cuenta de Google con acceso a
 las carpetas.
 

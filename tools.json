@@ -128,17 +128,29 @@
     }
   },
   {
-    "name": "memo",
-    "displayName": "Memo",
-    "repo": "WireCatLabs/cli-memo",
-    "package": "@wirecat/cli-memo",
+    "name": "wcat",
+    "displayName": "wcat",
+    "repo": "WireCatLabs/wirecat",
+    "package": "@wirecat/wirecat",
     "lang": "en",
     "summary": {
-      "en": "Your notes, files, Obsidian vaults, mail and messages in one place for your AI agent: search, tags, people and memories, on your computer.",
-      "ru": "Заметки, файлы, хранилища Obsidian, почта и сообщения в одном месте для вашего ИИ-агента: поиск, теги, люди и память, на вашем компьютере.",
-      "es": "Tus notas, archivos, bóvedas de Obsidian, correo y mensajes en un solo lugar para tu agente de IA: búsqueda, etiquetas, personas y recuerdos, en tu ordenador."
+      "en": "Your mail, messages, meetings and notes in one place for your AI agent: search, people, tasks and memories, on your computer.",
+      "ru": "Почта, сообщения, встречи и заметки в одном месте для вашего ИИ-агента: поиск, люди, задачи и память, на вашем компьютере.",
+      "es": "Tu correo, mensajes, reuniones y notas en un solo lugar para tu agente de IA: búsqueda, personas, tareas y recuerdos, en tu ordenador."
     },
-    "docsRef": "v0.154.0",
+    "profile": false
+  },
+  {
+    "name": "files",
+    "displayName": "Files",
+    "repo": "WireCatLabs/files-cli",
+    "package": "@wirecat/files-cli",
+    "lang": "en",
+    "summary": {
+      "en": "Your notes folders, Obsidian vaults, PDF and Word files in one place for your AI agent: search them by words and by meaning, on your computer.",
+      "ru": "Папки заметок, хранилища Obsidian, файлы PDF и Word в одном месте для вашего ИИ-агента: поиск по словам и по смыслу, на вашем компьютере.",
+      "es": "Tus carpetas de notas, bóvedas de Obsidian y archivos PDF y Word en un solo lugar para tu agente de IA: búscalos por palabras y por significado, en tu ordenador."
+    },
     "profile": false
   },
   {

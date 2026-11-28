@@ -86,7 +86,7 @@ WireCat хранит ваши сообщения, почту, заметки и 
 То же из терминала. Здесь `--allow-remote` разрешает отдавать картинки модели, хотя модель и стоит на вашем компьютере:
 
 ```sh
-memo models ai set ollama --model llava --allow-remote
+wcat models ai set ollama --model llava --allow-remote
 ```
 
 **С другим сервером на вашем компьютере:**
@@ -107,8 +107,8 @@ memo models ai set ollama --model llava --allow-remote
 
 ## 5. Искать тщательнее и переписывать записи для поиска
 
-Оба помощника по умолчанию выключены. Они находятся в подробностях Memo: на странице Инструменты нажмите
-**Управление** в строке Memo.
+Оба помощника по умолчанию выключены. Они находятся в подробностях wcat: на странице Инструменты нажмите
+**Управление** в строке wcat.
 
 **Искать тщательнее** переставляет первые результаты одного поиска, когда вы нажимаете кнопку. Нажмите
 **Разрешить**, выберите **OpenAI**, впишите название локальной модели в **Модель** и адрес `http://127.0.0.1:11434/v1`
@@ -122,13 +122,13 @@ memo models ai set ollama --model llava --allow-remote
 если включить** скажет, что текст остается на этом компьютере. То же из терминала:
 
 ```sh
-memo models consents set openai --model llama3.1:8b --base-url http://127.0.0.1:11434/v1 --yes
+wcat models consents set openai --model llama3.1:8b --base-url http://127.0.0.1:11434/v1 --yes
 ```
 
 Искать тщательнее из терминала настраивается с тем же адресом:
 
 ```sh
-memo models search-consents set openai --model llama3.1:8b --base-url http://127.0.0.1:11434/v1 --yes
+wcat models search-consents set openai --model llama3.1:8b --base-url http://127.0.0.1:11434/v1 --yes
 ```
 
 ## 6. Голосовые сообщения

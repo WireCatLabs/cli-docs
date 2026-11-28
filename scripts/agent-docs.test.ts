@@ -30,14 +30,14 @@ describe("agent documentation files", () => {
     const section = (t: Tool) => `## ${t.name}`
 
     it("adds no community heading while no community tool is listed", () => {
-      expect(toolSections([tool("tg"), tool("memo")], section)).toEqual(["## tg", "## memo"])
+      expect(toolSections([tool("tg"), tool("wcat")], section)).toEqual(["## tg", "## wcat"])
     })
 
     it("lists community tools under their own heading after ours", () => {
-      const sections = toolSections([tool("tg"), tool("acme", true), tool("memo")], section)
+      const sections = toolSections([tool("tg"), tool("acme", true), tool("wcat")], section)
       expect(sections.map((block) => block.split("\n")[0])).toEqual([
         "## tg",
-        "## memo",
+        "## wcat",
         "## Community tools",
         "## acme",
       ])

@@ -107,7 +107,7 @@ Search finds mentions however they were written: `phone:`, `email:`, `url:` and 
 
 ## Notes, tasks, facts and memories
 
-`memo` keeps the records that you or your agent write about everything above.
+`wcat` keeps the records that you or your agent write about everything above.
 
 - A **note** is about a person, a chat, a task or a document. A `[[Kai Sample]]` link in a note becomes a link to that person once someone with that name or username is in the store. A name in plain text is not a link.
 - A **task** can come from a message. A question task links to the message that answered it.
@@ -129,8 +129,8 @@ tg personal tags add work --chat "Book club"
 ## Business relationships
 
 A business relationship says how two of your records stand to each other: Alice is a contact of Acme Ltd, Emma
-reports to Dana, Acme Ltd buys from your company. `memo` and a CRM tool such as `b24` keep these relationships in
-the shared store. So your agent and `memo` read the same answer, with the source of each relationship.
+reports to Dana, Acme Ltd buys from your company. `wcat` and a CRM tool such as `b24` keep these relationships in
+the shared store. So your agent and `wcat` read the same answer, with the source of each relationship.
 
 ### Kinds and roles
 
@@ -149,7 +149,7 @@ projects and tasks when no other kind fits.
 
 A role says what the person is in that place, and it comes from the list above. A job title is something else: it
 is kept beside the role, for example `--position "Procurement manager"`, and it is never a role. One person can
-hold several roles in the same organization. `memo` refuses a role that is not on the list and names the list. A
+hold several roles in the same organization. `wcat` refuses a role that is not on the list and names the list. A
 role saved before the lists existed stays as written, and `relationships list` marks it `custom`.
 
 The lists belong to you. Add a role of your own when the built-in ones do not fit. Remove it again while no
@@ -157,13 +157,13 @@ relationship holds it and no suggestion that waits for your review names it. A r
 reporting does not count. A built-in role cannot be removed, and only you change the lists, never your agent:
 
 ```sh
-memo relationships roles list list:organization
-memo relationships roles add organization board-member --label 'Board member'
-memo relationships roles remove organization board-member
+wcat relationships roles list list:organization
+wcat relationships roles add organization board-member --label 'Board member'
+wcat relationships roles remove organization board-member
 ```
 
 ```text
-$ memo relationships roles list list:organization
+$ wcat relationships roles list list:organization
 organization  employee
 organization  contractor
 organization  founder
@@ -182,7 +182,7 @@ Every relationship in an answer has a standing:
 | --- | --- |
 | `confirmed` | You wrote it, or you confirmed it. |
 | `reported` | A CRM account says so, and nobody confirmed it. The answer names the account. |
-| `proposed` | Your agent, a scan, or a CRM account whose links are set to `review` suggested it. It waits for you in `memo review`. |
+| `proposed` | Your agent, a scan, or a CRM account whose links are set to `review` suggested it. It waits for you in `wcat review`. |
 | `ended` | It held, and it does not hold now. You ended it, or the source stopped reporting it. |
 
 Your word wins. A CRM sync never changes or ends a relationship you made or confirmed, and it never writes again
@@ -190,19 +190,19 @@ one you removed or rejected. When the CRM reports a different role for the same 
 next to yours, with its own standing. When you change the role or the job title of a relationship the CRM reported,
 you get one relationship of your own, `confirmed`, and it hides the CRM's row while it exists. The next sync keeps
 both: yours stays the answer, and the CRM's row stays hidden behind it. A later edit changes your relationship in
-place. `memo relationships end` on the CRM's relationship ends yours, and removing yours shows the CRM's row again.
+place. `wcat relationships end` on the CRM's relationship ends yours, and removing yours shows the CRM's row again.
 Bob from the [examples](./people.md#examples) is a CRM contact of Acme Ltd, and you make him its
 manager:
 
 ```text
-$ memo relationships update 2 --role manager --position CEO
+$ wcat relationships update 2 --role manager --position CEO
 ...
-$ memo relationships list 'about:"person:5"' kind:member-of include:ended
+$ wcat relationships list 'about:"person:5"' kind:member-of include:ended
 11  Person «Bob» → Organization «Acme Ltd»  member-of as manager (CEO)  confirmed
 
-$ memo relationships remove 11
+$ wcat relationships remove 11
 ...
-$ memo relationships list 'about:"person:5"' kind:member-of include:ended
+$ wcat relationships list 'about:"person:5"' kind:member-of include:ended
 2  Person «Bob» → Organization «Acme Ltd»  member-of as contact  reported by bitrix24:example.bitrix24.com
 ```
 
@@ -246,7 +246,7 @@ deals](./people.md#clients-colleagues-and-deals).
 | A mention confirmed or rejected | You, or your agent, recorded by name |
 | Two identities, one person | You, with `contacts link` |
 | A tag | You, with `tags add` |
-| A note, a task or a fact about a record | You, or your agent through `memo` |
+| A note, a task or a fact about a record | You, or your agent through `wcat` |
 | A fact from an agent | Your agent, as proposed; you accept it |
 
 Each stored link records its source: `file` (written in a note file), `owner` (added by you), `suggested` (proposed, not yet confirmed) or `message` (written in a stored message).
@@ -275,7 +275,7 @@ Use tg CLI. Show everything about Kai Sample in the last month, across every mes
 ```
 
 ```text prompt
-Use memo. Which task came from the message about the invoice, and which message answered it?
+Use wcat. Which task came from the message about the invoice, and which message answered it?
 ```
 
 ## If a link is missing

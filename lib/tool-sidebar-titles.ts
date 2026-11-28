@@ -46,9 +46,11 @@ const byTool: Record<string, Record<string, Names>> = {
     mcp: { en: "MCP and skills", ru: "MCP и инструкции", es: "MCP y skills" },
     "meeting-management": { en: "Manage meetings", ru: "Управление встречами", es: "Gestionar reuniones" },
   },
-  memo: {
+  files: {
     sources: { en: "Your sources", ru: "Свои источники", es: "Tus fuentes" },
     import: { en: "Import", ru: "Импорт", es: "Importar" },
+  },
+  wcat: {
     people: { en: "People and projects", ru: "Люди и проекты", es: "Personas y proyectos" },
     remote: { en: "Browser and phone", ru: "Браузер и телефон", es: "Navegador y teléfono" },
     archive: { en: "Keeping up to date", ru: "Обновление", es: "Mantener al día" },

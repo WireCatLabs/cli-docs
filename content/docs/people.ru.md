@@ -193,8 +193,8 @@ tg personal contacts link @example_user email:rin@example.test
 идентификаторы: совпадения имен недостаточно. Связь меняет локальную запись о человеке, а не
 входы в аккаунты и почтовые ящики. `contacts unlink` разделяет указанную учетную запись, если связь неверна.
 
-Для собственного контекста о человеке [создайте заметку](./memo/notes.md#write-your-own-notes).
-[Инструкция о заметках и тегах](./memo/tags.md) описывает метки на контакте, связанном
+Для собственного контекста о человеке [создайте заметку](./files/notes.md#write-your-own-notes).
+[Инструкция о заметках и тегах](./wcat/tags.md) описывает метки на контакте, связанном
 человеке или конкретном сообщении. Команды заметок мессенджера есть в справочниках
 [Telegram](./tg/commands.md#tg-contacts-notes) и [MAX](./max/commands.md#max-contacts-notes).
 
@@ -230,35 +230,35 @@ tg personal contacts link @example_user email:rin@example.test
 ## Клиенты, коллеги и сделки
 
 Перед звонком клиенту хочется видеть всю картину: его компанию, его роль в сделке, кому он подчиняется и о чем вы
-говорили. `memo` собирает эту картину из CRM, чатов, почты и календаря. У каждой связи в ней указано, насколько она
+говорили. `wcat` собирает эту картину из CRM, чатов, почты и календаря. У каждой связи в ней указано, насколько она
 надежна, а ответ называет то, что прочитать не удалось. Сначала синхронизируйте CRM, например через
 [`b24`](./b24/usage.md), чтобы ее контакты, компании и сделки попали в локальное хранилище.
 
 ```text prompt
-Используй memo CLI. Перед звонком с Alice из Acme Ltd покажи ее компанию, ее роль в наших открытых сделках, кому
+Используй wcat CLI. Перед звонком с Alice из Acme Ltd покажи ее компанию, ее роль в наших открытых сделках, кому
 она подчиняется и о чем мы говорили в прошлом месяце. Скажи, что известно только из CRM и что прочитать не удалось.
 ```
 
 Агент находит человека и читает его контекст. Те же команды можно запустить самому:
 
 ```sh
-memo search people alice
-memo context person:3
-memo organizations context organization:1
-memo deals context deal:1 --brief
-memo relationships list kind:reports-to 'to:"person:12"'
+wcat search people alice
+wcat context person:3
+wcat organizations context organization:1
+wcat deals context deal:1 --brief
+wcat relationships list kind:reports-to 'to:"person:12"'
 ```
 
-- `memo context person:<id>` читает все аккаунты, которые видели человека: CRM, Telegram, почту и календари. Он
-  работает и для человека, который есть только в CRM, и для имени, которое вы добавили через `memo people add`.
-- `memo organizations context <ref>` показывает людей организации по ролям, ее клиентов, поставщиков и партнеров,
+- `wcat context person:<id>` читает все аккаунты, которые видели человека: CRM, Telegram, почту и календари. Он
+  работает и для человека, который есть только в CRM, и для имени, которое вы добавили через `wcat people add`.
+- `wcat organizations context <ref>` показывает людей организации по ролям, ее клиентов, поставщиков и партнеров,
   проекты, открытые сделки и лиды, счета и платежи как они сохранены, и открытые задачи.
-  `memo organizations list category:client` показывает ваших клиентов, а `supplier`, `partner` и `employer`
+  `wcat organizations list category:client` показывает ваших клиентов, а `supplier`, `partner` и `employer`
   работают так же.
-- `memo deals context <ref>` показывает одну сделку: ее стадии, клиента, людей с ролями, ответственного, проект,
+- `wcat deals context <ref>` показывает одну сделку: ее стадии, клиента, людей с ролями, ответственного, проект,
   деньги, а также сообщения, письма и встречи ее людей, пока сделка была открыта. `--brief` дает короткую форму для
-  агента. `memo leads context` делает то же для лида.
-- `memo relationships list` фильтрует по `kind:`, `role:`, `standing:`, `from:`, `to:` и `at:<day>` (связь
+  агента. `wcat leads context` делает то же для лида.
+- `wcat relationships list` фильтрует по `kind:`, `role:`, `standing:`, `from:`, `to:` и `at:<day>` (связь
   действовала в этот день). Завершенные связи он не показывает, пока вы не добавите `include:ended`. С `about:<ref>`
   каждая строка показывает еще и направление, и обратное название.
 
@@ -275,7 +275,7 @@ memo relationships list kind:reports-to 'to:"person:12"'
 все равно отвечает, по данным CRM и вашего календаря:
 
 ```text
-$ memo context person:7
+$ wcat context person:7
 Emma  person:7
   email:emma@northstar.example
   bitrix24:example.bitrix24.com/user/u1  Emma
@@ -300,7 +300,7 @@ Read: bitrix24:example.bitrix24.com, google-calendar:owner@northstar.example
 контакт в CRM стали одним человеком, один контекст показывает и то, и другое:
 
 ```text
-$ memo context person:3
+$ wcat context person:3
 Alice  person:3
   email:alice@acme.example
   bitrix24:example.bitrix24.com/contact/7  Alice
@@ -324,7 +324,7 @@ Read: bitrix24:example.bitrix24.com, google-calendar:owner@northstar.example, te
 **Организация с сотрудниками и клиентами.** Ваша компания показывает своих людей и своих клиентов:
 
 ```text
-$ memo organizations context organization:2
+$ wcat organizations context organization:2
 Northstar Consulting  organization:2  (your own)
 Categories  employer
 People
@@ -339,7 +339,7 @@ Not read: messages — no messenger identity is linked to them
 ```
 
 `person:1` это вы. Сотрудники пришли из CRM, поэтому они `reported`. Acme Ltd клиент, потому что так сказали вы,
-поэтому связь `confirmed`. `memo organizations context organization:1` показывает то же со стороны Acme: Alice и
+поэтому связь `confirmed`. `wcat organizations context organization:1` показывает то же со стороны Acme: Alice и
 Bob, Northstar в разделе Suppliers, открытую сделку, счет и открытую задачу.
 
 **Сделка с тем, кто принимает решение, и связанная встреча.** CRM знает Alice как контакт сделки, а Emma как
@@ -347,7 +347,7 @@ Bob, Northstar в разделе Suppliers, открытую сделку, сч�
 сделке:
 
 ```text
-$ memo deals context deal:1 --brief
+$ wcat deals context deal:1 --brief
 Acme renewal  deal:1  Example sales/New  open
 client Acme Ltd; owner Emma; project Atlas
   Alice  person:3  contact  reported
@@ -367,7 +367,7 @@ invoiced issued 1200.00 EUR; paid none
 известно:
 
 ```text
-$ memo relationships list 'about:"person:7"' --json=id,from,to,kind,standing,account,derived
+$ wcat relationships list 'about:"person:7"' --json=id,from,to,kind,standing,account,derived
 {"items":[...,{"id":"9","from":"person:7","to":"person:12","kind":"reports-to","standing":"reported",
 "account":"bitrix24:example.bitrix24.com","derived":"department-head"}],...}
 ```
@@ -376,7 +376,7 @@ $ memo relationships list 'about:"person:7"' --json=id,from,to,kind,standing,acc
 подтверждал. Со стороны Dana та же строка называется `manages`:
 
 ```text
-$ memo relationships list 'about:"person:12"'
+$ wcat relationships list 'about:"person:12"'
 9  Person «Emma» → Person «Dana»  manages  reported by bitrix24:example.bitrix24.com
 10  Person «Dana» → Organization «Northstar Consulting»  member-of as employee (Head of sales)  reported by bitrix24:example.bitrix24.com
 ```
@@ -384,7 +384,7 @@ $ memo relationships list 'about:"person:12"'
 Подчинение, которое добавил агент, остается предложением, пока вы его не подтвердите:
 
 ```text
-$ memo relationships list 'about:"person:5"' kind:reports-to
+$ wcat relationships list 'about:"person:5"' kind:reports-to
 1  Person «Alice» → Person «Bob»  manages  proposed by claude-code
 ```
 
@@ -392,12 +392,12 @@ $ memo relationships list 'about:"person:5"' kind:reports-to
 вещи: Alice уходит из Acme Ltd, а Bob становится контактом сделки. После следующей синхронизации:
 
 ```text
-$ memo relationships list 'about:"person:3"' include:ended
+$ wcat relationships list 'about:"person:3"' include:ended
 4  Deal «Acme renewal · New» (Atlas) → Person «Alice»  related-to as contact  reported by bitrix24:example.bitrix24.com
 1  Person «Alice» → Person «Bob»  reports-to  proposed by claude-code
 1  Person «Alice» → Organization «Acme Ltd»  member-of as contact (Procurement manager)  ended by bitrix24:example.bitrix24.com
 
-$ memo review list kind:relationship
+$ wcat review list kind:relationship
 no project or account
 2  relationship  Deal «Acme renewal · New» (Atlas) → Person «Bob» as contact  bitrix24  11-07
    reported by bitrix24:example.bitrix24.com
@@ -406,9 +406,9 @@ no project or account
 2 shown
 ```
 
-Участие Alice в Acme `ended`, и оно осталось вместе с историей. Новая роль Bob ждет в `memo review`, а его роль
-`decision-maker`, которую дали вы, не изменилась. `memo review confirm 2` делает новую роль вашей, а
-`memo review reject 2 --reason "not on this deal"` отклоняет ее, и синхронизация больше ее не предложит.
+Участие Alice в Acme `ended`, и оно осталось вместе с историей. Новая роль Bob ждет в `wcat review`, а его роль
+`decision-maker`, которую дали вы, не изменилась. `wcat review confirm 2` делает новую роль вашей, а
+`wcat review reject 2 --reason "not on this deal"` отклоняет ее, и синхронизация больше ее не предложит.
 
 ### Чьи сделки копируются
 
@@ -440,7 +440,7 @@ b24 work config set crm.bitrix24:example.bitrix24.com.unassigned 3327   # copy t
   выбранному, появляется.
 - Заданный раньше `scope` со значением `all` следующая синхронизация отклоняет и просит поставить `mine`. После этого
   сделки и лиды невыбранных пользователей помечаются здесь удаленными, только по копии, без запросов к CRM.
-- Сделка вне копии уходит из списков и поиска, в `b24` и в `memo`. Ее прежняя копия при этом остается в файле
+- Сделка вне копии уходит из списков и поиска, в `b24` и в `wcat`. Ее прежняя копия при этом остается в файле
   хранилища на вашем компьютере.
 - Если вы ни разу не задавали `scope`, а `mine` убрал бы больше половины сохраненных сделок или лидов, синхронизация
   их оставляет и говорит об этом (`crm.narrowing-held`). Копия остается как есть, пока вы не поставите `scope` в
@@ -463,53 +463,53 @@ b24 work config unset crm.bitrix24:example.bitrix24.com.self
 
 Каждая CRM и каждая воронка в ней называет свои стадии по-своему. Базовые стадии — ваш собственный список стадий,
 один для сделок и один для лидов: колонки, по которым раскладываются ваши сделки во всех воронках и всех CRM. Каждая
-другая стадия сопоставляется с одной из них. Memo предлагает сопоставление, а вы его подтверждаете.
+другая стадия сопоставляется с одной из них. wcat предлагает сопоставление, а вы его подтверждаете.
 
 ```sh
-memo stages show deal
-memo stages list confirmed:false
-memo stages set stage:41 Proposal
-memo stages confirm --pipeline pipeline:3
-memo deals move deal:5 stage:3
+wcat stages show deal
+wcat stages list confirmed:false
+wcat stages set stage:41 Proposal
+wcat stages confirm --pipeline pipeline:3
+wcat deals move deal:5 stage:3
 ```
 
-- `memo stages show deal` создает список при первом обращении и показывает каждую базовую стадию с ее открытыми
+- `wcat stages show deal` создает список при первом обращении и показывает каждую базовую стадию с ее открытыми
   сделками и сопоставленными с ней стадиями. Еще он показывает, что не разобрано: стадии, которые не сопоставлены
   или только предложены. Если у вас ровно одна своя воронка сделок и в ней есть открытые, успешные и проваленные
-  стадии, списком становится она. Иначе memo создает стадии на первом языке из `owner_languages` (русском, пока вы
+  стадии, списком становится она. Иначе wcat создает стадии на первом языке из `owner_languages` (русском, пока вы
   его не задали): «Новая», «Квалификация», «Предложение», «Переговоры», «Выиграна» и «Проиграна». Списком для лидов становится ваша собственная воронка `Leads`.
-- `memo stages create`, `rename`, `move` и `remove` правят список. В каждом списке остается хотя бы одна открытая,
+- `wcat stages create`, `rename`, `move` и `remove` правят список. В каждом списке остается хотя бы одна открытая,
   одна успешная и одна проваленная стадия, а стадию, на которой стоят или стояли ваши собственные сделки или лиды,
   удалить нельзя.
-- `memo stages list` показывает все остальные стадии, из CRM и из ваших воронок, с их базовой стадией и признаком
+- `wcat stages list` показывает все остальные стадии, из CRM и из ваших воронок, с их базовой стадией и признаком
   `confirmed`. Стадии CRM предлагаются при каждой синхронизации, по исходу и по месту в воронке. Подтвержденное
   сопоставление синхронизация никогда не меняет.
-- `memo stages set` сопоставляет одну стадию. `memo stages confirm --pipeline <pipeline>` подтверждает предложения
-  одной воронки, а `memo stages confirm --all` — все.
-- `memo deals move` и `memo leads move` принимают `stage:<id>` базовой стадии и переносят вашу собственную сделку на
+- `wcat stages set` сопоставляет одну стадию. `wcat stages confirm --pipeline <pipeline>` подтверждает предложения
+  одной воронки, а `wcat stages confirm --all` — все.
+- `wcat deals move` и `wcat leads move` принимают `stage:<id>` базовой стадии и переносят вашу собственную сделку на
   ту единственную стадию ее воронки, которая с ней сопоставлена. Если таких стадий несколько, ответ —
   `stage.choice-required` с кандидатами: перенесите еще раз на одну из них по ее `stage:<id>`. Если ни одной, ответ —
   `stage.unmapped`: сначала сопоставьте стадию. Сделка, скопированная из CRM, переносится в самой CRM, инструментом,
   который называет ее `writes_with`.
-- В `--json` у каждой строки `memo deals list` и `memo leads list` есть `base_stage`. Он остается `null`, пока вы не
+- В `--json` у каждой строки `wcat deals list` и `wcat leads list` есть `base_stage`. Он остается `null`, пока вы не
   подтвердите сопоставление стадии этой строки.
 
-Агент может предложить сопоставление: его `memo stages set` остается предложением, пока вы его не подтвердите.
-Правка списков и `memo stages confirm` агенту запрещены. Как и с областью CRM, это защита от ошибок, а не граница
+Агент может предложить сопоставление: его `wcat stages set` остается предложением, пока вы его не подтвердите.
+Правка списков и `wcat stages confirm` агенту запрещены. Как и с областью CRM, это защита от ошибок, а не граница
 безопасности.
 
 ### Изменить сделку из CRM
 
-Сделку, лид или воронку, скопированные из CRM, меняют в самой CRM, а не в memo, иначе следующая синхронизация
-отменит изменение. В `--json` у каждой такой строки `memo deals list`, `memo leads list` и `memo pipelines list` есть
+Сделку, лид или воронку, скопированные из CRM, меняют в самой CRM, а не в wcat, иначе следующая синхронизация
+отменит изменение. В `--json` у каждой такой строки `wcat deals list`, `wcat leads list` и `wcat pipelines list` есть
 `writes_with`: инструмент, который ее меняет (`tool`, например `b24`), `account` строки и `profile`, под которым
-этот инструмент запускать. Например, агент читает `memo deals list status:open --json`, а затем запускает `b24` с
+этот инструмент запускать. Например, агент читает `wcat deals list status:open --json`, а затем запускает `b24` с
 этим профилем, например `b24 work deals move deal:12 "Quote sent"`.
 
 `profile` задан, только если на этом аккаунте работал ровно один профиль этого инструмента. Иначе он `null`,
 `profiles` перечисляет кандидатов, а `why` говорит, что выбрать: агент спрашивает вас, какой профиль взять, и никогда
 не выбирает сам. В группе профиль аккаунта вне группы никогда не называется. У ваших собственных сделок
-`"writes_with": null`, потому что их меняет сам memo.
+`"writes_with": null`, потому что их меняет сам wcat.
 
 ## Телефоны, ссылки, имена и адреса
 
@@ -524,7 +524,7 @@ memo deals move deal:5 stage:3
 **Упоминание** — значение, которое инструменты нашли в сообщении: номер телефона, адрес почты, ссылка или ссылка на
 документ Google, имя человека или почтовый адрес. Инструменты ищут упоминания в тексте сообщения,
 в тексте его файлов и в расшифровках голосовых сообщений. Еще они читают сохраненные заметки, документы и почту; в
-них ищут через [memo](#поиск-в-почте).
+них ищут через [wcat](#поиск-в-почте).
 
 Каждое упоминание хранится в одной стандартной записи, поэтому поиск находит значение, как бы оно ни было написано.
 `+1 (555) 010-0100` и `+1 555 010 0100` — один номер; российские `8 900 000-00-01` и `+7 900 000-00-01` — тоже.
@@ -589,16 +589,16 @@ tg personal config set phone_countries es,ru
 
 #### Поиск в почте
 
-В сохраненной почте работают те же поля. Почту ищет [memo](./mail/email.md):
+В сохраненной почте работают те же поля. Почту ищет [wcat](./mail/email.md):
 
 ```sh
-memo search mail 'domain:example.com'
-memo search mail 'phone:"+1 555 010 0100"'
-memo search mail 'url:"https://news.example.com/click?id=1"'
-memo search mail 'link:"/click?id=1"'
+wcat search mail 'domain:example.com'
+wcat search mail 'phone:"+1 555 010 0100"'
+wcat search mail 'url:"https://news.example.com/click?id=1"'
+wcat search mail 'link:"/click?id=1"'
 ```
 
-В почте много ссылок отслеживания, каждая в одном письме. memo хранит такую ссылку один раз на письмо, как ее сайт,
+В почте много ссылок отслеживания, каждая в одном письме. wcat хранит такую ссылку один раз на письмо, как ее сайт,
 поэтому `domain:` по-прежнему находит все письма. `url:` по-прежнему находит письмо по полной ссылке: он читает
 текст письма. `link:` находит письма, в ссылках которых есть кусок, например путь или `id=1`; регистр латинских
 букв не важен. Ссылку и ее часть берите в кавычки: `?`, `/` и `=` в запросе значат другое.
@@ -616,7 +616,7 @@ tg personal mentions show 12
 `list` показывает у каждого упоминания ID, дату, вид (`phone`, `email`, `url`, `document`, `person-name`, `place`), значение,
 статус и
 сообщение. `show` добавляет текст вокруг и сколько еще мест содержат то же значение. `list` в tg и max показывает только
-упоминания в сообщениях; упоминания в почте показывает `memo mentions list --source mail`, а в заметках и документах — `--source notes` или `--source documents`.
+упоминания в сообщениях; упоминания в почте показывает `wcat mentions list --source mail`, а в заметках и документах — `--source notes` или `--source documents`.
 
 Чтобы увидеть только то, что нашлось с прошлого просмотра:
 
@@ -724,7 +724,7 @@ tg personal mentions places
 
 `confirm` сохраняет адрес как отдельное место, со всем, что там написано. Все упоминания того же адреса следуют за
 ним, а новые связываются без вас. `mentions places` показывает места, сначала самые упоминаемые. Больше всего адресов
-в подписях писем; [memo](./mail/email.md) показывает упоминания в почте командой `memo mentions list --source mail`.
+в подписях писем; [wcat](./mail/email.md) показывает упоминания в почте командой `wcat mentions list --source mail`.
 
 <a id="сообщения-сохранённые-раньше" />
 
@@ -749,8 +749,8 @@ max personal mentions rebuild
 
 ### Ограничения
 
-- `mentions list` в `tg` и `max` показывает упоминания только в сообщениях. Упоминания в [заметках и документах](./memo/notes.md)
-  и в [почте](./mail/email.md) показывает `memo mentions list`.
+- `mentions list` в `tg` и `max` показывает упоминания только в сообщениях. Упоминания в [заметках и документах](./files/notes.md)
+  и в [почте](./mail/email.md) показывает `wcat mentions list`.
 - Связь ссылки на обычный сайт с чем-либо. Такую ссылку можно только отклонить.
 - Места, кроме почтовых адресов: город сам по себе, название здания, место, описанное словами.
 - Адреса за пределами Европы, Великобритании и США: они могут найтись не целиком.

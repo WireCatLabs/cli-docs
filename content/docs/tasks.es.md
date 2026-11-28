@@ -8,13 +8,13 @@ una petición, una promesa que hiciste o una promesa que te hicieron. Esta pági
 esas cosas entre tus chats. Al terminar, podrás pedir a tu agente la agenda del día, convertir un
 mensaje en una tarea, decir quién debe hacerla, vincularle los mensajes que le corresponden y
 cerrarla cuando esté hecha. Las tareas se quedan en tu ordenador, en el almacén local de `tg`, `max`
-y `memo`. Nada de esta página envía mensajes.
+y `wcat`. Nada de esta página envía mensajes.
 
 Las categorías, las etiquetas en las tareas, las claves por tipo, la reserva de tareas y la detección
 de duplicados ya están en el núcleo común de las herramientas (cli-core). `tg` y `max` las tienen
-todas; `memo` aún no tiene la reserva ni la revisión de duplicados. Los cierres que te esperan cuando
+todas; `wcat` aún no tiene la reserva ni la revisión de duplicados. Los cierres que te esperan cuando
 un agente no está seguro, las tareas de seguimiento, la lista de 59 categorías y la detección de
-duplicados que lee los mensajes vinculados están en `tg` y `max`; `memo` aún no los tiene. `tg` y
+duplicados que lee los mensajes vinculados están en `tg` y `max`; `wcat` aún no los tiene. `tg` y
 `max` leen la lista de categorías del archivo de ajustes compartido. En ellos la primera
 sincronización no abre tareas de tu historial, y las tareas de un chat se crean cuando lo pides
 (`tasks scan`). Abren tareas en un grupo únicamente por lo que te preguntan a ti, y registran quién
@@ -69,8 +69,8 @@ debe hacer una tarea encontrada en un mensaje.
   que alguien te hizo se añade igual, con esa persona como responsable; consulta
   [Lo que otros te deben](#lo-que-otros-te-deben).
 - **Las tareas de proyecto** viven en un proyecto y tienen una clave: la clave del proyecto y un
-  número, como `HRB-12`. Sus tipos son `chore`, `bug` y `feature`. Se crean con `memo`; consulta
-  [Tareas y recordatorios en Memo](./memo/tasks.md).
+  número, como `HRB-12`. Sus tipos son `chore`, `bug` y `feature`. Se crean con `wcat`; consulta
+  [Tareas y recordatorios en wcat](./wcat/tasks.md).
 
 Una regla cierra una tarea `question` o `mention` cuando respondes en el chat. Si un mensaje ya
 tiene una tarea, añadirla otra vez devuelve la existente.
@@ -120,7 +120,7 @@ tres tareas. Una tarea trata de una cosa, no de un chat ni de una persona.
 Una tarea no es solo lo que tienes que hacer tú. Cuando alguien te promete algo, como «mañana te mando
 las fotos», guárdalo también como tarea, con esa persona como su **responsable**: quien debe hacerla.
 Así puedes preguntar a tu agente qué te deben otros y reclamar lo que se retrasa. En `tg` y `max`, una
-tarea encontrada en un mensaje puede tener responsables; las tareas de proyecto de `memo` tienen los suyos.
+tarea encontrada en un mensaje puede tener responsables; las tareas de proyecto de `wcat` tienen los suyos.
 
 `tasks add` y `tasks update` aceptan `--assignee`:
 
@@ -289,8 +289,8 @@ tg personal tasks reject <task>
 
 Una tarea de proyecto puede esperar a otra (`blocked-by`), continuar otra (`follow-up-of`) o
 simplemente estar relacionada con ella (`related-to`). Solo tú aplicas estos vínculos; un agente
-puede proponerlos. Funcionan entre tareas de proyecto en `memo`: consulta
-[Qué hacer primero](./memo/tasks.md#qué-hacer-primero).
+puede proponerlos. Funcionan entre tareas de proyecto en `wcat`: consulta
+[Qué hacer primero](./wcat/tasks.md#qué-hacer-primero).
 
 La herramienta también escribe `follow-up-of` por sí misma entre tareas encontradas en mensajes: una
 tarea nueva sobre una tarea cerrada en los últimos 14 días se vincula a ella como seguimiento
@@ -348,7 +348,7 @@ config unset task_first_pass_per_chat
 
 ## Cuando un agente cierra una tarea
 
-Lo admiten `tg` y `max`. En `memo`, el cierre de un agente sigue cerrando la tarea.
+Lo admiten `tg` y `max`. En `wcat`, el cierre de un agente sigue cerrando la tarea.
 
 Un agente que cierra una tarea indica su certeza de que no hace falta nada más, con un número de 0 a 1
 (`--certainty`). Si llega al umbral del almacén (0.8 por defecto), la tarea se cierra. Por debajo, la
@@ -442,7 +442,7 @@ primero, cada una con una banda (`likely`, `maybe` o `different`) y los motivos.
   agente la corrige con `tasks update --category`.
 - **Una lista en un archivo de ajustes compartido.** `tg` y `max` leen tus cambios a la lista de
   `~/.config/WireCat/config.json`, sección `task_categories`. No es el archivo de ajustes de un perfil,
-  así que la lista es la misma en todos los perfiles, y «finanzas» y «pagos» nunca conviven. `memo`
+  así que la lista es la misma en todos los perfiles, y «finanzas» y «pagos» nunca conviven. `wcat`
   aún no lee este archivo. Usa una lista guardada en el almacén o su propia lista por defecto, que aún
   tiene las siete categorías anteriores (`money`, `documents`, `meeting`, `delivery`, `access`,
   `personal` y `other`).
@@ -456,7 +456,7 @@ primero, cada una con una banda (`likely`, `maybe` o `different`) y los motivos.
   es JSON válido o que nombra una categoría incorrecta se rechaza indicando su ruta.
 - **Una lista guardada en el almacén pasa al archivo.** Una lista que `tg` guardó en el almacén antes de
   usar el archivo sigue valiendo. El siguiente `config set` o `config unset` de una categoría la pasa
-  al archivo y la quita del almacén; desde entonces, `memo` vuelve a usar su propia lista por
+  al archivo y la quita del almacén; desde entonces, `wcat` vuelve a usar su propia lista por
   defecto. `config unset task_categories` quita la sección del archivo y da la lista por defecto actual.
 - **Una categoría que salió de la lista.** Las tareas conservan su categoría cuando sale de la lista.
   `tasks categories` nombra esas categorías en `unlisted`, con sus tareas abiertas y el total, y
@@ -537,5 +537,5 @@ En `tg` y `max`, `tasks_close` necesita `certainty`, igual que el `tasks close` 
 
 - [Cómo funcionan las tareas](./tasks-architecture.mdx): los datos, las claves, la reserva y la
   detección de duplicados paso a paso.
-- [Tareas y recordatorios en Memo](./memo/tasks.md): tareas de proyecto, responsables y recordatorios.
+- [Tareas y recordatorios en wcat](./wcat/tasks.md): tareas de proyecto, responsables y recordatorios.
 - [Búsqueda](./search.mdx): encuentra los mensajes de los que trata una tarea.

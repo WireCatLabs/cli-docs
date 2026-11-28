@@ -8,7 +8,6 @@ import { gcalDescriptions } from "./gcal-descriptions"
 import { hubspotDescriptions } from "./hubspot-descriptions"
 import { linearDescriptions } from "./linear-descriptions"
 import { mailDescriptions } from "./mail-descriptions"
-import { memoDescriptions } from "./memo-descriptions"
 import { notionDescriptions } from "./notion-descriptions"
 import { pbxDescriptions } from "./pbx-descriptions"
 import { readerGuide } from "./reader-guides"
@@ -16,6 +15,7 @@ import seoCopy from "./seo-copy.json"
 import { appName, siteUrl, tools } from "./shared"
 import { homePath } from "./site-routes"
 import { slackDescriptions } from "./slack-descriptions"
+import { wcatDescriptions } from "./wcat-descriptions"
 import { whatsappDescriptions } from "./whatsapp-descriptions"
 import { wordpressDescriptions } from "./wordpress-descriptions"
 import { ydiskDescriptions } from "./ydisk-descriptions"
@@ -98,7 +98,7 @@ export function documentationTitle(lang: string, slugs: string[], authored: stri
   const tool = tools.find((candidate) => candidate.name === slugs[0])
   if (!tool) return authored
   const words = seoWords(lang)
-  if (slugs.length === 1) return words.toolTitles[tool.name as "tg" | "max" | "memo"] ?? tool.displayName ?? authored
+  if (slugs.length === 1) return words.toolTitles[tool.name as "tg" | "max" | "wcat"] ?? tool.displayName ?? authored
   const guide = readerGuide(slugs, lang)
   // Search titles lead with what people type ("Telegram MCP server", "Install the Telegram CLI"); an empty entry keeps
   // the page's own title.
@@ -131,7 +131,8 @@ export const docsSlugsOfImage = (slug: string[]) => {
   return path === "index" ? [] : path.split("/")
 }
 
-const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+// wcat is both the product and its command, and is always written lowercase.
+const capitalize = (text: string) => (text.startsWith("wcat") ? text : text.charAt(0).toUpperCase() + text.slice(1))
 
 const pageDescription = (lang: string, slugs: string[]) =>
   (seoWords(lang).pageDescriptions as Record<string, string>)[slugs.join("/")]
@@ -149,7 +150,7 @@ export function documentationDescription(lang: string, slugs: string[], authored
     gcal: gcalDescriptions,
     hubspot: hubspotDescriptions,
     mail: mailDescriptions,
-    memo: memoDescriptions,
+    wcat: wcatDescriptions,
     notion: notionDescriptions,
     linear: linearDescriptions,
     pbx: pbxDescriptions,

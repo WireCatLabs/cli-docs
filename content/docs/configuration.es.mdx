@@ -85,7 +85,7 @@ Las dos herramientas comparten la mayoría de los ajustes, como `limit`, `sends_
 - **Telegram:** [guía de configuración de Telegram](./tg/configuration.md) · [todos los ajustes de Telegram, sus valores predeterminados y variables de entorno](./tg/configuration-reference.md).
 - **MAX:** [guía de configuración de MAX](./max/configuration.md) · [todos los ajustes de MAX, sus valores predeterminados y variables de entorno](./max/configuration-reference.md).
 
-Las demás herramientas tienen sus propios archivos de ajustes: [Zoom](./zm/configuration.md), [Google Drive](./drive/configuration.md), [Notion](./notion/configuration.md), [Yandex Disk](./ydisk/configuration.md), [Google Calendar](./gcal/configuration.md), [Mail](./mail/configuration.md), [Bitrix24](./b24/configuration.md), [amoCRM](./amo/configuration.md), [Attio](./attio/configuration.md), [HubSpot](./hubspot/configuration.md), [Asterisk](./pbx/configuration.md), [WordPress](./wordpress/configuration.md), [Linear](./linear/configuration.md), [Slack](./slk/configuration.md) y [Memo](./memo/configuration.md).
+Las demás herramientas tienen sus propios archivos de ajustes: [Zoom](./zm/configuration.md), [Google Drive](./drive/configuration.md), [Notion](./notion/configuration.md), [Yandex Disk](./ydisk/configuration.md), [Google Calendar](./gcal/configuration.md), [Mail](./mail/configuration.md), [Bitrix24](./b24/configuration.md), [amoCRM](./amo/configuration.md), [Attio](./attio/configuration.md), [HubSpot](./hubspot/configuration.md), [Asterisk](./pbx/configuration.md), [WordPress](./wordpress/configuration.md), [Linear](./linear/configuration.md), [Slack](./slk/configuration.md) y [wcat](./wcat/configuration.md).
 
 ## Perfiles y bots
 
@@ -101,7 +101,7 @@ drive personal sync
 ```
 
 Indica el perfil en cada comando y petición al agente: `tg work …`, o `TG_PROFILE=work` para toda
-una sesión (`tg` lee `TG_PROFILE` y `max` lee `MAX_PROFILE`; `zm` usa el ajuste `account.profile`; `memo` y `drive` no leen ninguna variable de perfil, así que indica el perfil en el comando). Nunca se elige un perfil por ti. Un
+una sesión (`tg` lee `TG_PROFILE` y `max` lee `MAX_PROFILE`; `zm` usa el ajuste `account.profile`; `wcat` y `drive` no leen ninguna variable de perfil, así que indica el perfil en el comando). Nunca se elige un perfil por ti. Un
 comando que necesita perfil y no lo indica se detiene con un error que lista los perfiles de este
 ordenador. `profiles.work` se aplica a ese
 perfil y `defaults` aporta valores ausentes. Un perfil no es otro usuario del SO: un agente con acceso
@@ -193,7 +193,7 @@ permitan lo que permitan los permisos guardados. Un cambio rechazado sale con el
 | Zoom | `ZM_READ_ONLY=1` | Cambios en Zoom, el acceso, la configuración y lo que añadiste; leer y sincronizar desde Zoom siguen funcionando. |
 | Google Drive | `DRIVE_READ_ONLY` (cualquier valor salvo `0` o vacío) | Cualquier cambio, en este ordenador o en Google, como `--read-only`. |
 | Google Calendar | `GCAL_READ_ONLY` (cualquier valor salvo `0` o vacío) | Cualquier cambio en Google Calendar y en la configuración; leer y `gcal sync` siguen funcionando. |
-| Memo | `MEMO_READ_ONLY` (cualquier valor salvo `0`) | Cualquier cambio; leer, `memo sync` y el `tasks link` de un agente programado siguen funcionando. `memo mcp serve` mantiene visibles los comandos de escritura, pero rechaza ejecutarlos. |
+| wcat | `WCAT_READ_ONLY` (cualquier valor salvo `0`) | Cualquier cambio; leer, `wcat sync` y el `tasks link` de un agente programado siguen funcionando. `wcat mcp serve` mantiene visibles los comandos de escritura, pero rechaza ejecutarlos. |
 
 ### Límites y reglas detalladas
 
