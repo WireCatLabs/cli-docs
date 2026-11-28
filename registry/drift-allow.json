@@ -150,18 +150,6 @@
     "until": "2027-01-31"
   },
   {
-    "tool": "zm",
-    "key": "meetings",
-    "why": "zoom-cli 0.82.0 names no meetingsProvider in its identity, so its manifest states no meetings, though it has `meetings show` and `meetings transcript`. Fix in zoom-cli.",
-    "until": "2027-01-15"
-  },
-  {
-    "tool": "pbx",
-    "key": "meetings",
-    "why": "asterisk-cli 0.10.0 names no meetingsProvider in its identity, so its manifest states no meetings, though it has `meetings show` and `meetings transcript`. Fix in asterisk-cli.",
-    "until": "2027-01-15"
-  },
-  {
     "tool": "attio",
     "key": "accountRemove.remove",
     "why": "attio-cli has had `account remove` since 0.3.0. Desktop main takes it from attio's own answer (wirecat-desktop #476), and Desktop 0.8.0 offers only sign-out for Attio.",
@@ -370,5 +358,23 @@
     "key": "signIn.asks",
     "why": "Desktop shows its own words and never takes texts from the CLI (wirecat-desktop #476). Which wording wins is the owner's open call (wirecat-desktop journal FIND-282).",
     "until": "2027-02-28"
+  },
+  {
+    "tool": "ydisk",
+    "key": "signIn.methods",
+    "why": "yandex-disk-cli 0.11.0: The method is the same; the manifest lists `stdin` before `password` and the check compares the JSON text, key order included. Fix in the check or in Desktop's catalog order.",
+    "until": "2027-01-15"
+  },
+  {
+    "tool": "notion",
+    "key": "signIn.methods",
+    "why": "notion-cli 0.12.0: The method is the same; the manifest lists `stdin` before `password` and the check compares the JSON text, key order included. Fix in the check or in Desktop's catalog order.",
+    "until": "2027-01-15"
+  },
+  {
+    "tool": "email",
+    "key": "signIn.methods",
+    "why": "mail-cli 0.39.0 names the same three methods. Desktop's Gmail method also has `oauthMinVersion` (0.22.0), the oldest mail that signs in to Gmail with OAuth, which the manifest has no field for (cli-base 2.1.0).",
+    "until": "2027-01-15"
   }
 ]

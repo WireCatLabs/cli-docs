@@ -1,7 +1,7 @@
 {
   "amo": {
-    "version": "0.6.0",
-    "manifestSha256": "1cef8d1bca9985c11306a242c966489a580702e62638b1d174cedd9a51a10c69",
+    "version": "0.7.0",
+    "manifestSha256": "2f973f1a6dc5668ec81ce55f38f3be6ce9e630f828a4e1fcd07aacf5073f2a36",
     "bin": "wcat-amo",
     "bins": ["amo", "wcat-amo"],
     "desktop": {
@@ -20,6 +20,14 @@
       "signIn": {
         "gives": "Lets your agent read and change the account's CRM with the rights of the administrator who made the token, or of the user who signed in through your own integration.",
         "asks": "The account's address and a long-lived token from a private integration's Keys and scopes tab, or that integration's ID and secret key.",
+        "methods": [
+          {
+            "id": "token",
+            "label": "Long-lived token",
+            "words": ["{profile}", "session", "start", "--json"],
+            "stdin": true
+          }
+        ],
         "setupFrom": "0.0.0"
       },
       "skill": {
@@ -28,6 +36,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8761,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
         "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
         "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
@@ -70,8 +79,8 @@
     }
   },
   "attio": {
-    "version": "0.9.0",
-    "manifestSha256": "7596342a1761a2d5c6dd5ec26267edc0b7402e64ab3849cf1002af7ccea125cf",
+    "version": "0.10.0",
+    "manifestSha256": "a7419d9a96842dd4bc5e7f7af3ecc49a32207c152a1abc974392542c32a905e0",
     "bin": "wcat-attio",
     "bins": ["attio", "wcat-attio"],
     "desktop": {
@@ -105,6 +114,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8759,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
         "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
         "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
@@ -147,7 +157,7 @@
     }
   },
   "b24": {
-    "version": "0.28.0",
+    "version": "0.29.0",
     "manifestSha256": "07880c9985d61018465a068b8312505cfe373cc3ccb3f9c09dd6b290b011bf6c",
     "bin": "wcat-b24",
     "bins": ["b24", "wcat-b24"],
@@ -217,8 +227,8 @@
     }
   },
   "drive": {
-    "version": "0.80.0",
-    "manifestSha256": "af77eb7dd9c9803b554f1407d07074ea409d88b43203b4ec75b78392bf3581a4",
+    "version": "0.81.0",
+    "manifestSha256": "dc210313bfce50ef6451e900a2e4d9956680d1aae3d3cb275b790347ae364bba",
     "bin": "wcat-drive",
     "bins": ["drive", "wcat-drive"],
     "desktop": {
@@ -236,7 +246,15 @@
       "setup": ["{profile}", "session", "start"],
       "signIn": {
         "gives": "Lets your agent find and read your Google Drive files. It cannot change them.",
-        "asks": "Your browser opens Google: choose the account and allow read-only access to Drive."
+        "asks": "Your browser opens Google: choose the account and allow read-only access to Drive.",
+        "methods": [
+          {
+            "id": "browser",
+            "label": "Browser",
+            "words": ["{profile}", "session", "start", "--json"],
+            "clientFile": "--client-file"
+          }
+        ]
       },
       "skill": {
         "status": ["skill", "status", "--no-record", "--json"],
@@ -244,6 +262,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8769,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
         "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
         "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
@@ -286,8 +305,8 @@
     }
   },
   "gcal": {
-    "version": "0.37.0",
-    "manifestSha256": "ec0f257c9d69f68779c159d45c9be40f32cb768928118158d5f56020a2cbdf4e",
+    "version": "0.38.0",
+    "manifestSha256": "d53f4c77a34e6bd6a769daaa19063284c9ca1f4267b3b0854fbe34dc65ab68f9",
     "bin": "wcat-gcal",
     "bins": ["gcal", "wcat-gcal"],
     "desktop": {
@@ -305,7 +324,15 @@
       "setup": ["{profile}", "session", "start"],
       "signIn": {
         "gives": "Lets your agent read your Google calendars, and change events when you allow it.",
-        "asks": "Google asks you to sign in and allow read-only access to your calendars."
+        "asks": "Google asks you to sign in and allow read-only access to your calendars.",
+        "methods": [
+          {
+            "id": "browser",
+            "label": "Browser",
+            "words": ["{profile}", "session", "start", "--json"],
+            "clientFile": "--client-file"
+          }
+        ]
       },
       "skill": {
         "status": ["skill", "status", "--no-record", "--json"],
@@ -313,6 +340,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8754,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
         "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
         "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
@@ -355,8 +383,8 @@
     }
   },
   "hubspot": {
-    "version": "0.9.0",
-    "manifestSha256": "c6601ee1bf1836ae243f87f09deb3957b36a8b2d077de96f28468b18ec96a574",
+    "version": "0.10.0",
+    "manifestSha256": "0e2a89beec3c5fc11d25b1491d72dffddc951c22dfb0b92ba66f22a89dec757d",
     "bin": "wcat-hubspot",
     "bins": ["hubspot", "wcat-hubspot"],
     "desktop": {
@@ -375,6 +403,14 @@
       "signIn": {
         "gives": "Lets your agent read the account's CRM, and change it if you give the key the write scopes.",
         "asks": "A service key or a legacy private app's access token from your HubSpot account, with read scopes, and write scopes if you want changes.",
+        "methods": [
+          {
+            "id": "token",
+            "label": "Service key or access token",
+            "words": ["{profile}", "session", "start", "--json"],
+            "stdin": true
+          }
+        ],
         "setupFrom": "0.0.0"
       },
       "skill": {
@@ -383,6 +419,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8758,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
         "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
         "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
@@ -425,8 +462,8 @@
     }
   },
   "linear": {
-    "version": "0.6.0",
-    "manifestSha256": "6e0c75e1fe9a5cd38b2510f91477441e0363fa333a40f758d845a943c14c694f",
+    "version": "0.7.0",
+    "manifestSha256": "ca4db46f147eea3b21e8e4ee7a5f276fb3f007fbfe3b73e13be41601f5052b5c",
     "bin": "wcat-linear",
     "bins": ["linear", "wcat-linear"],
     "desktop": {
@@ -444,7 +481,15 @@
       "setup": ["{profile}", "session", "start"],
       "signIn": {
         "gives": "Lets your agent read your Linear issues, projects and comments, and change them when you allow it.",
-        "asks": "A personal API key from Linear's Settings → Account → Security & access."
+        "asks": "A personal API key from Linear's Settings → Account → Security & access.",
+        "methods": [
+          {
+            "id": "token",
+            "label": "Linear personal API key",
+            "words": ["{profile}", "session", "start", "--json"],
+            "stdin": true
+          }
+        ]
       },
       "skill": {
         "status": ["skill", "status", "--no-record", "--json"],
@@ -452,6 +497,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8757,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
         "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
         "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
@@ -488,8 +534,8 @@
     }
   },
   "mail": {
-    "version": "0.38.0",
-    "manifestSha256": "0082b785c9e6ef64706225fcf016f76c8f9823d628de612d882d5e0eec5dd287",
+    "version": "0.39.0",
+    "manifestSha256": "6be311f326260c24f0a1a2f0146f06f9329063d7c88ef46aa8646c7d1d557fbc",
     "bin": "wcat-mail",
     "bins": ["mail", "wcat-mail"],
     "desktop": {
@@ -507,7 +553,30 @@
       "setup": ["{profile}", "session", "start"],
       "signIn": {
         "gives": "Lets your agent read and search your mail, and sort and send it as far as your settings allow. A Microsoft sign-in may not grant sending.",
-        "asks": "Your mail address and an app password, or a Microsoft or Google sign-in in the browser."
+        "asks": "Your mail address and an app password, or a Microsoft or Google sign-in in the browser.",
+        "methods": [
+          {
+            "id": "microsoft",
+            "label": "Microsoft",
+            "words": ["{profile}", "session", "start", "--json", "--answer-stdin"],
+            "address": "--address",
+            "clientId": "microsoft_client_id"
+          },
+          {
+            "id": "gmail",
+            "label": "Gmail",
+            "words": ["{profile}", "session", "start", "--json", "--answer-stdin"],
+            "address": "--address",
+            "clientFile": "--client-file",
+            "oauth": ["--method", "oauth"]
+          },
+          {
+            "id": "imap",
+            "label": "Another mail server",
+            "words": ["{profile}", "session", "start", "--json", "--answer-stdin"],
+            "address": "--address"
+          }
+        ]
       },
       "skill": {
         "status": ["skill", "status", "--no-record", "--json"],
@@ -515,6 +584,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8753,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
         "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
         "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
@@ -527,7 +597,12 @@
         "last": ["runs", "list", "command:sync", "status:success", "--limit", "50", "--no-record", "--json"],
         "lastShape": "runs",
         "what": "mail",
-        "note": null
+        "note": null,
+        "schedule": {
+          "every": "5m",
+          "choices": ["5m", "15m", "30m", "1h", "2h", "4h", "8h", "24h"],
+          "args": ["sync"]
+        }
       },
       "storeInfo": null,
       "storeTables": null,
@@ -620,8 +695,8 @@
     }
   },
   "memo": {
-    "version": "0.156.0",
-    "manifestSha256": "04bf4b8032cbfc68c5d4b5a55bc721885ea70e87bc2762698905a2f30a48aa76",
+    "version": "0.157.0",
+    "manifestSha256": "8f406622fd0c24b3373f1470bcdaeccc47cb1e13e9e4f90946026ca41485faa7",
     "bin": "wcat-memo",
     "bins": ["memo", "wcat-memo"],
     "desktop": {
@@ -641,6 +716,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8767,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--json"],
         "stop": ["mcp", "server", "stop", "--json"],
         "status": ["mcp", "server", "status", "--no-record", "--json"],
@@ -671,8 +747,8 @@
     }
   },
   "notion": {
-    "version": "0.11.0",
-    "manifestSha256": "75eddf4fc0d9a390df313d409a9aa173296defd57d0d33c4b2c47843d9c23351",
+    "version": "0.12.0",
+    "manifestSha256": "dfdf0137ff4607fa5062eb1fccf1419a641708bb65075302b6025058311258f7",
     "bin": "wcat-notion",
     "bins": ["notion", "wcat-notion"],
     "desktop": {
@@ -690,7 +766,16 @@
       "setup": ["{profile}", "session", "start"],
       "signIn": {
         "gives": "Lets your agent read the Notion pages and databases your token can see.",
-        "asks": "A Notion personal access token, or the token of an internal connection you made in Notion."
+        "asks": "A Notion personal access token, or the token of an internal connection you made in Notion.",
+        "methods": [
+          {
+            "id": "token",
+            "label": "Notion token",
+            "words": ["{profile}", "session", "start", "--json"],
+            "stdin": true,
+            "password": "WCNOTION_TOKEN"
+          }
+        ]
       },
       "skill": {
         "status": ["skill", "status", "--no-record", "--json"],
@@ -698,6 +783,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8762,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
         "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
         "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
@@ -740,8 +826,8 @@
     }
   },
   "pbx": {
-    "version": "0.12.0",
-    "manifestSha256": "ce5445e382e320d44494729f0665cb3209f6c70447d30a33694cfa2297c26dd8",
+    "version": "0.13.0",
+    "manifestSha256": "dc3672d883b9e61b9fad9f6260c570393f675bdeff72c2ceaaa8a86a81eb3fb5",
     "bin": "wcat-pbx",
     "bins": ["pbx", "wcat-pbx"],
     "desktop": {
@@ -760,6 +846,25 @@
       "signIn": {
         "gives": "Lets your agent find your company's phone calls and read what was said in them.",
         "asks": "The path of Master.csv, or the CDR database's address and a read-only user's password.",
+        "methods": [
+          {
+            "id": "csv",
+            "label": "Master.csv file",
+            "words": ["{profile}", "session", "start", "--json"]
+          },
+          {
+            "id": "mysql",
+            "label": "MySQL",
+            "words": ["{profile}", "session", "start", "--json"],
+            "stdin": true
+          },
+          {
+            "id": "postgres",
+            "label": "PostgreSQL",
+            "words": ["{profile}", "session", "start", "--json"],
+            "stdin": true
+          }
+        ],
         "setupFrom": "0.0.0"
       },
       "skill": {
@@ -768,6 +873,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8763,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
         "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
         "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
@@ -806,12 +912,17 @@
         },
         "removes": ["signIn"],
         "keeps": ["settings", "data", "listed"]
+      },
+      "meetings": {
+        "provider": "asterisk",
+        "show": ["{profile}", "meetings", "show", "{id}", "--no-record", "--json"],
+        "transcript": ["{profile}", "meetings", "transcript", "{id}", "--no-record", "--json"]
       }
     }
   },
   "slk": {
-    "version": "0.4.0",
-    "manifestSha256": "564cb7ac8d9b6390c3b2d51be6fba533ee7373eeed2b44f5e1e579978014140e",
+    "version": "0.5.0",
+    "manifestSha256": "ceee472b39613ed7b4d748bc71fa4d88ff8369d42c4a1eea9557a7cfeb687e97",
     "bin": "wcat-slk",
     "bins": ["slk", "wcat-slk"],
     "desktop": {
@@ -830,6 +941,14 @@
       "signIn": {
         "gives": "Lets your agent read and write your Slack workspace as you.",
         "asks": "The User OAuth Token (xoxp-) of a Slack app you make in your workspace from the manifest slk gives.",
+        "methods": [
+          {
+            "id": "token",
+            "label": "User OAuth Token",
+            "words": ["{profile}", "session", "start", "--json"],
+            "stdin": true
+          }
+        ],
         "setupFrom": "0.0.0"
       },
       "skill": {
@@ -838,6 +957,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8755,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
         "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
         "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
@@ -1000,8 +1120,8 @@
     }
   },
   "wordpress": {
-    "version": "0.5.0",
-    "manifestSha256": "370cbbc937f9f2194273dd4c1ecdb56be87eaef073197aa80dd1450b06cf8a00",
+    "version": "0.6.0",
+    "manifestSha256": "8f703d284c152571f9b4c8f8469fef5a81944defdd6b089e1a34a2bc28d17e64",
     "bin": "wcat-wordpress",
     "bins": ["wcat-wordpress", "wordpress"],
     "desktop": {
@@ -1037,6 +1157,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8756,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
         "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
         "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
@@ -1073,8 +1194,8 @@
     }
   },
   "ydisk": {
-    "version": "0.10.0",
-    "manifestSha256": "0058410dbafd909111d317515639eeea56b05c9104c6e3a3b5e3d799f633cc57",
+    "version": "0.11.0",
+    "manifestSha256": "5ed422098254037d01cc545ef239792bd5c041b03c1d24016c3e2653c7e67382",
     "bin": "wcat-ydisk",
     "bins": ["wcat-ydisk", "ydisk"],
     "desktop": {
@@ -1092,7 +1213,16 @@
       "setup": ["{profile}", "session", "start"],
       "signIn": {
         "gives": "Lets your agent read, search and change the files on your Yandex Disk through ydisk.",
-        "asks": "A Yandex OAuth token with Disk access, pasted once and kept in the system keyring."
+        "asks": "A Yandex OAuth token with Disk access, pasted once and kept in the system keyring.",
+        "methods": [
+          {
+            "id": "token",
+            "label": "Yandex OAuth token",
+            "words": ["{profile}", "session", "start", "--json"],
+            "stdin": true,
+            "password": "YDISK_TOKEN"
+          }
+        ]
       },
       "skill": {
         "status": ["skill", "status", "--no-record", "--json"],
@@ -1100,6 +1230,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8760,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
         "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
         "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
@@ -1142,8 +1273,8 @@
     }
   },
   "zm": {
-    "version": "0.83.0",
-    "manifestSha256": "59ab3dcbd74bce65028d0a1430602abfe5e03f231561fbd1dc0cf8392036845b",
+    "version": "0.84.0",
+    "manifestSha256": "fa130cf49ebf15f5cd6d3d86241e680fb33063410ec2ef96a591c0b658df1785",
     "bin": "wcat-zm",
     "bins": ["wcat-zm", "zm"],
     "desktop": {
@@ -1161,7 +1292,14 @@
       "setup": ["{profile}", "session", "start"],
       "signIn": {
         "gives": "Lets your agent find your Zoom meetings and read their transcripts and summaries.",
-        "asks": "Your browser opens Zoom to approve access. Zoom first needs an app of your own, made once in the Zoom App Marketplace."
+        "asks": "Your browser opens Zoom to approve access. Zoom first needs an app of your own, made once in the Zoom App Marketplace.",
+        "methods": [
+          {
+            "id": "browser",
+            "label": "Browser",
+            "words": ["{profile}", "session", "start", "--json", "--answer-stdin"]
+          }
+        ]
       },
       "skill": {
         "status": ["skill", "status", "--no-record", "--json"],
@@ -1169,6 +1307,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8752,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
         "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
         "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
@@ -1207,6 +1346,11 @@
         },
         "removes": ["signIn"],
         "keeps": ["settings", "data", "listed"]
+      },
+      "meetings": {
+        "provider": "zoom",
+        "show": ["{profile}", "meetings", "show", "{id}", "--no-record", "--json"],
+        "transcript": ["{profile}", "meetings", "transcript", "{id}", "--no-record", "--json"]
       }
     }
   }
