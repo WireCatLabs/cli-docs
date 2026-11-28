@@ -2,13 +2,13 @@
 title: "Compared with other tools"
 ---
 
-`b24` is a command line and an MCP server for the sales data of a Bitrix24 portal: deals, leads, contacts, companies,
-pipelines, products and employees. This page puts it next to the other tools that let an AI agent read and change a
-Bitrix24 CRM, so you can see which one fits your job. The marks for `b24` come from its release 0.14.0, its commands
-and its source, checked on 12 November 2026, and they are checked again at each release. The marks for the other tools
-come from their own documentation, listings and source, checked on 7 November 2026, and for CSV export on 8 November
-2026. On 12 November 2026 the versions, the install count, the Node.js requirement and the plans with the REST API
-below were checked again. Nothing was signed in to or tested live, and a tool may do more than its pages say.
+Choose how your AI agent works with your Bitrix24 CRM by the job you need done. Some tools run in the cloud and need
+nothing on your computer. `b24` keeps a copy of your deals and leads on your computer, so the agent reads them even
+without the internet.
+
+`b24` fits when you want your deals on your computer and a say in each action the agent takes. Vibecode MCP fits when
+you need tasks and chats as well as sales. Zapier MCP fits when you want Bitrix24 in ChatGPT or Claude in the browser
+with nothing to install.
 
 The tools:
 
@@ -31,6 +31,9 @@ Vibe+ line, or for a 15-day trial, and the Essentials plans do not include it
 The Zapier app also works with paid plans only ([its listing](https://www.bitrix24.pl/apps/app/integrations24.zapierbitrix24crm/)).
 
 ✅ yes · 🟡 partly · ❌ no · ➖ not in its documentation · n/a cannot apply
+
+The marks come from each tool's own documentation, listings and source, checked in November 2026. A tool may do more
+than its pages say.
 
 ## Features
 

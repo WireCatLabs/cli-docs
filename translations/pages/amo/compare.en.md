@@ -2,13 +2,13 @@
 title: "Compared with other tools"
 ---
 
-`amo` is a command line and an MCP server for the sales data of an amoCRM or Kommo account: deals, contacts,
-companies, pipelines, tasks and users. This page puts it next to the other tools that let an AI agent read and change
-amoCRM, so you can see which one fits your job. The marks for `amo` come from its first release, its commands
-and its source, checked on 16 November 2026 against a test account built from the Kommo OpenAPI reference, not
-against a live account. They are checked again at each release. The marks for the other tools come from their own
-documentation and source, linked in the table, checked on 16 November 2026. Nothing was signed in to or tested live,
-and a tool may do more than its pages say.
+Choose how your AI agent works with amoCRM or Kommo by the job you need done. Some tools run in the cloud and need
+nothing on your computer. `amo` keeps a copy of your deals and their clients on your computer, so the agent reads them
+even without the internet.
+
+`amo` fits when you want your deals on your computer and a say in each action the agent takes. Composio fits when you
+want Kommo in ChatGPT or Claude in the browser with nothing to run on your computer. amocrm-kommo-mcp fits when a sales
+manager wants one report with a ranking of managers.
 
 The tools:
 
@@ -33,6 +33,9 @@ administrator's rights ([Kommo](https://developers.kommo.com/docs/long-lived-tok
 signs in this way or through OAuth.
 
 ✅ yes · 🟡 partly · ❌ no · ➖ not in its documentation · n/a cannot apply
+
+The marks come from each tool's own documentation and source, checked in November 2026. A tool may do more than its
+pages say.
 
 ## Features
 

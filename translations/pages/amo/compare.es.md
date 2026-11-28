@@ -5,14 +5,13 @@ title: "Comparado con otras herramientas"
 <a id="features" />
 <a id="when-another-tool-fits-better" />
 
-`amo` es una línea de comandos y un servidor MCP para los datos de ventas de una cuenta de amoCRM o Kommo:
-negociaciones, contactos, empresas, embudos, tareas y usuarios. Esta página lo pone junto a las otras herramientas con
-las que un agente de IA lee y cambia amoCRM, para que veas cuál encaja con tu trabajo. Las marcas de `amo` salen de su
-primera versión, sus comandos y su código, revisados el 16 de noviembre de 2026 con una cuenta de prueba hecha
-a partir de la referencia OpenAPI de Kommo, no con una cuenta real. Se revisan de nuevo en cada versión. Las marcas de
-las demás herramientas salen de su propia documentación y su código, enlazados en la tabla, revisados el 16 de
-noviembre de 2026. No se inició sesión en ninguna ni se probó en vivo, y una herramienta puede hacer más de lo que
-dicen sus páginas.
+Elige cómo trabaja tu agente de IA con amoCRM o Kommo según la tarea que necesitas. Algunas herramientas funcionan en la
+nube y no piden nada en tu ordenador. `amo` guarda una copia de tus negociaciones y sus clientes en tu ordenador, así
+que el agente las lee incluso sin internet.
+
+`amo` encaja si quieres tus negociaciones en tu ordenador y decidir qué puede hacer el agente en cada acción. Composio
+encaja si quieres Kommo en ChatGPT o Claude en el navegador sin ejecutar nada en tu ordenador. amocrm-kommo-mcp encaja
+si un responsable de ventas quiere un informe con un ranking de comerciales.
 
 Las herramientas:
 
@@ -39,6 +38,9 @@ y actúa con los permisos de ese administrador ([Kommo](https://developers.kommo
 herramientas de esta página salvo Composio inician sesión así o con OAuth.
 
 ✅ sí · 🟡 en parte · ❌ no · ➖ no está en su documentación · n/a no aplica
+
+Las marcas salen de la documentación y el código de cada herramienta, revisados en noviembre de 2026. Una herramienta
+puede hacer más de lo que dicen sus páginas.
 
 ## Funciones
 

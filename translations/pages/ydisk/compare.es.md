@@ -2,24 +2,21 @@
 title: "Comparación con otras herramientas"
 ---
 
-Elige una herramienta para tu Yandex Disk según el trabajo que quieres hacer: encontrar un documento por lo que dice,
-dejar que un agente de IA cambie una nota, una hoja de cálculo o un documento de Word sin tocar el resto, mantener una
-carpeta igual en tu ordenador y en el Disk, o hacer copia de seguridad de carpetas enteras. Esta página reúne esos
-trabajos y muestra qué herramienta hace cada uno. Las marcas de `ydisk` vienen de la versión 0.7.0, y las de las demás
-herramientas vienen de su propia documentación y su código. Las filas de una edición que se rechaza si el archivo
-cambió, de recuperar lo que reemplazó una edición y de leer el texto de los archivos se comprobaron el 24 de noviembre
-de 2026. Las demás marcas de `ydisk` y las filas de edición de archivos y
-de archivos cambiados en los dos lados se comprobaron el 23 de noviembre de 2026, las filas de todo el Disk, la carpeta
-montada y muchos cambios a la vez el 21 de noviembre de 2026, las demás filas de sincronización de carpetas el 19 de noviembre de 2026, y el resto el 17
-de noviembre de 2026. Una herramienta puede hacer más de lo que dicen sus páginas, y esas celdas llevan ➖.
+Elige la herramienta adecuada para tu Yandex Disk según el trabajo que necesitas. `ydisk` está hecho para encontrar un
+documento por lo que dice, dejar que tu agente de IA edite una nota, una hoja de cálculo o un archivo de Word sin romper
+el resto, y mantener una carpeta igual en tu ordenador y en el Disk. Para una copia de seguridad de carpetas enteras o
+un disco en el que los programas puedan guardar, encaja mejor otra herramienta, y la tabla dice cuál.
+
+Cada marca sale de la documentación o el código de la propia herramienta. Un ➖ significa que sus páginas no lo dicen, y
+la herramienta puede hacerlo igualmente. [Cómo se comprobó cada marca](#how-each-mark-was-checked) da las fuentes y las
+fechas.
 
 **En esta página:**
 
 1. [Qué hace cada herramienta](#what-each-tool-does)
 2. [Cuándo encaja mejor otra herramienta](#where-another-tool-fits-better)
-3. [Comparación con un agente que usa la web del Disk](#compared-with-a-browser-agent)
-4. [Instalación y licencia](#install-and-licence)
-5. [Cómo se comprobó cada marca](#how-each-mark-was-checked)
+3. [Instalación y licencia](#install-and-licence)
+4. [Cómo se comprobó cada marca](#how-each-mark-was-checked)
 
 ✅ sí · 🟡 en parte · ❌ no · ➖ no está en su documentación · n/a no aplica
 
@@ -41,7 +38,7 @@ Las herramientas:
 
 No están en la tabla: la biblioteca de Python [yadisk](https://github.com/ivknv/yadisk), para quien escribe sus
 propios scripts, y [yandex-workspace-mcp](https://github.com/denis-samatov/yandex-workspace-mcp), un servidor MCP nuevo
-para Disk y Wiki que por defecto solo lee y cuyo README dice que una ejecución correcta de CI no demuestra una comprobación real, que es opcional.
+para Disk y Wiki que por defecto solo lee.
 
 Existen otros servidores MCP pequeños para Yandex Disk, como [Patr56/yadisk-mcp](https://github.com/Patr56/yadisk-mcp) y
 [Antiloop-git/yandex-disk-mcp](https://github.com/Antiloop-git/yandex-disk-mcp). La línea de comandos
@@ -221,13 +218,6 @@ propia aplicación ([issue 10067](https://github.com/rclone/rclone/issues/10067)
   segundo plano, las reanuda y comprueba el MD5 de cada archivo.
 - **Su propio programa en Python**: la biblioteca yadisk, un cliente de la API REST del Disk ([README](https://github.com/ivknv/yadisk)).
 
-<a id="compared-with-a-browser-agent"></a>
-
-## Comparación con un agente que usa la web del Disk
-
-Un agente de navegador abre disk.yandex.ru y hace clic. `ydisk` y las demás herramientas de esta página llaman a la API
-de Yandex. Esta página no afirma cuál es más rápido, más barato o más fiable, porque no hay una medición publicada.
-
 <a id="install-and-licence"></a>
 
 ## Instalación y licencia
@@ -245,7 +235,7 @@ Si `ydisk` te encaja, empieza por la [instalación](./installation.md).
 
 ## Cómo se comprobó cada marca
 
-Las marcas de `ydisk` se comprobaron con la versión 0.5.0, con una carpeta personal vacía y sin iniciar sesión:
+Las marcas se comprobaron entre el 17 y el 24 de noviembre de 2026. Las marcas de `ydisk` se comprobaron con una carpeta personal vacía y sin iniciar sesión:
 `ydisk commands`, el `--help` de cada comando y `--dry-run` en cada cambio para ver el permiso que comprueba. Para las
 filas de edición, el `--help` de `files update`, `files sheets update`, `files documents update`, `files history` y
 `files restore` dice qué escribe, guarda y rechaza cada uno. Para las filas de archivos cambiados en los dos lados,
@@ -261,11 +251,10 @@ ejecutar por MCP se leyó en el código de
 `versions` no se ofrecen, y `--allow-deletions`, `--replace` y `--repin` son solo del propietario. El mismo `--help`
 muestra `mirrors add --ignore` y `files serve`. `files serve` funciona hasta que se detiene, como `mirrors watch`, así
 que no se ofrece por MCP ([mount.ts](https://github.com/WireCatLabs/ydisk-cli/blob/v0.4.0/src/commands/mount.ts)). Los
-límites de 10 borrados, 50 reemplazos y 100 000 archivos vienen del registro de cambios de 0.4.0 y de la ayuda, y el
-límite de 1 MB para fusionar, del registro de cambios de 0.5.0.
+límites de 10 borrados, 50 reemplazos y 100 000 archivos y el límite de 1 MB para fusionar vienen del registro de
+cambios y de la ayuda.
 
-Las filas sobre la edición que rechaza el propio Disk y sobre recuperar lo que reemplazó se comprobaron con la versión
-0.7.0. El borrado del archivo viejo pasa al Disk el `md5` que se leyó
+Las filas sobre la edición que rechaza el propio Disk y sobre recuperar lo que reemplazó salen del código. El borrado del archivo viejo pasa al Disk el `md5` que se leyó
 ([writes.ts](https://github.com/WireCatLabs/ydisk-cli/blob/75cccfb/src/yandex/writes.ts#L31)), y el orden del reemplazo, el id nuevo y la excepción para los archivos con
 enlace público están en
 [mirrors.md](https://github.com/WireCatLabs/ydisk-cli/blob/75cccfb/docs/mirrors.md#how-a-file-on-the-disk-is-replaced).

@@ -5,15 +5,13 @@ title: "Comparado con otras herramientas"
 <a id="features" />
 <a id="when-another-tool-fits-better" />
 
-`b24` es una línea de comandos y un servidor MCP para los datos de ventas de un portal de Bitrix24: negociaciones,
-prospectos, contactos, empresas, embudos, productos y empleados. Esta página lo pone junto a las otras herramientas
-con las que un agente de IA lee y cambia un CRM de Bitrix24, para que veas cuál encaja con tu trabajo. Las marcas de
-`b24` salen de su versión 0.14.0, sus comandos y su código, revisados el 12 de noviembre de 2026, y se revisan de
-nuevo en cada versión. Las marcas de las demás herramientas salen de su propia documentación, sus fichas en catálogos
-y su código, revisados el 7 de noviembre de 2026, y la exportación a CSV el 8 de noviembre de 2026. Las versiones,
-las instalaciones, el requisito de Node.js y los planes con la API REST de abajo se revisaron otra vez el 12 de
-noviembre de 2026. No se inició sesión en
-ninguna ni se probó en vivo, y una herramienta puede hacer más de lo que dicen sus páginas.
+Elige cómo trabaja tu agente de IA con el CRM de Bitrix24 según la tarea que necesitas. Algunas herramientas funcionan
+en la nube y no piden nada en tu ordenador. `b24` guarda una copia de tus negociaciones y prospectos en tu ordenador,
+así que el agente los lee incluso sin internet.
+
+`b24` encaja si quieres tus negociaciones en tu ordenador y decidir qué puede hacer el agente en cada acción. Vibecode
+MCP encaja si además de ventas necesitas tareas y chats. Zapier MCP encaja si quieres Bitrix24 en ChatGPT o Claude en el
+navegador sin instalar nada.
 
 Las herramientas:
 
@@ -36,6 +34,9 @@ de pago de la línea Vibe+ o durante una prueba de 15 días, y los planes Essent
 La app de Zapier también funciona solo con planes de pago ([su ficha](https://www.bitrix24.pl/apps/app/integrations24.zapierbitrix24crm/)).
 
 ✅ sí · 🟡 en parte · ❌ no · ➖ no está en su documentación · n/a no aplica
+
+Las marcas salen de la documentación, las fichas en catálogos y el código de cada herramienta, revisados en noviembre de
+2026. Una herramienta puede hacer más de lo que dicen sus páginas.
 
 ## Funciones
 
