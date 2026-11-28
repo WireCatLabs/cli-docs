@@ -2,13 +2,13 @@
 title: "Compared with other tools"
 ---
 
-`wordpress` is a command line and an MCP server for a self-hosted WordPress site: posts and pages, tags and
-categories, and the users who write. This page puts it next to the other tools that let an AI agent read and write
-WordPress, so you can see which one fits your job. The marks for `wordpress` come from its first release, its commands
-and its source, checked on 19 November 2026 against WordPress 6.9.4 in Docker, not against a live site. They are
-checked again at each release. The marks for the other tools come from their own documentation and source, linked in
-the table, checked on 19 November 2026. Nothing was signed in to or tested live, and a tool may do more than its pages
-say.
+Choose how your AI agent works with your self-hosted WordPress site by the job you need done. Some tools run on the site
+or its server. `wordpress` keeps a copy of your posts and pages on your computer, so the agent reads them even without
+the internet, and it writes drafts on your site.
+
+`wordpress` fits when you want your posts on your computer and a say in each action the agent takes. WP-CLI fits when
+you have a shell on the server and run the site itself. WordPress.com MCP fits when your site is on WordPress.com, or
+when you want ChatGPT or Claude in the browser with nothing to run on your computer.
 
 The tools:
 
@@ -35,6 +35,9 @@ is archived and points to MCP Adapter and WordPress.com MCP, so it is not in the
 their own MCP server to the site, such as EMCP Tools for Elementor.
 
 ✅ yes · 🟡 partly · ❌ no · ➖ not in its documentation · n/a cannot apply
+
+The marks come from each tool's own documentation and source, checked in November 2026. A tool may do more than its
+pages say.
 
 ## Features
 

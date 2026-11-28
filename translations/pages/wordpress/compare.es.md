@@ -5,13 +5,13 @@ title: "Comparado con otras herramientas"
 <a id="features" />
 <a id="when-another-tool-fits-better" />
 
-`wordpress` es una línea de comandos y un servidor MCP para un sitio WordPress autoalojado: entradas y páginas,
-etiquetas y categorías, y los usuarios que escriben. Esta página lo pone junto a las otras herramientas con las que un
-agente de IA lee y escribe en WordPress, para que veas cuál encaja con tu trabajo. Las marcas de `wordpress` salen de
-su primera versión, sus comandos y su código, comprobados el 19 de noviembre de 2026 con WordPress 6.9.4 en Docker, no
-con un sitio real. Se comprueban otra vez en cada versión. Las marcas de las otras herramientas salen de su propia
-documentación y su código, enlazados en la tabla, comprobados el 19 de noviembre de 2026. No se inició sesión en
-ninguna ni se probó nada en vivo, y una herramienta puede hacer más de lo que dicen sus páginas.
+Elige cómo trabaja tu agente de IA con tu sitio WordPress autoalojado según la tarea que necesitas. Algunas herramientas
+funcionan en el propio sitio o en su servidor. `wordpress` guarda una copia de tus entradas y páginas en tu ordenador,
+así que el agente las lee incluso sin internet, y escribe borradores en tu sitio.
+
+`wordpress` encaja si quieres tus entradas en tu ordenador y decidir qué puede hacer el agente en cada acción. WP-CLI
+encaja si tienes una terminal en el servidor y administras el propio sitio. WordPress.com MCP encaja si tu sitio está en
+WordPress.com, o si quieres ChatGPT o Claude en el navegador sin ejecutar nada en tu ordenador.
 
 Las herramientas:
 
@@ -39,6 +39,9 @@ está archivado y remite a MCP Adapter y WordPress.com MCP, así que no está en
 su propio servidor MCP al sitio, como EMCP Tools for Elementor.
 
 ✅ sí · 🟡 en parte · ❌ no · ➖ no está en su documentación · n/a no aplica
+
+Las marcas salen de la documentación y el código de cada herramienta, revisados en noviembre de 2026. Una herramienta
+puede hacer más de lo que dicen sus páginas.
 
 ## Funciones
 

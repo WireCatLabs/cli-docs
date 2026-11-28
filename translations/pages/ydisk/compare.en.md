@@ -2,22 +2,20 @@
 title: "Compared with other tools"
 ---
 
-Pick a tool for your Yandex Disk by the job you want done: find a document by what it says, let an AI agent change a
-note, a spreadsheet or a Word document and leave the rest of it as it was, keep a folder the same on your computer and
-on the Disk, or back up whole folders. This page lists those jobs and shows which tool does each one. Marks for `ydisk`
-come from version 0.7.0, and marks for the other tools come from their own documentation and source. The rows for an
-edit that is refused when the file changed, for getting back what an edit replaced and for reading the text of files
-were checked on 24 November 2026. The other `ydisk` marks and the rows for editing files and for files changed on both sides were checked on 23 November 2026, the rows for the
-whole Disk, a mounted folder and many changes at once on 21 November 2026, the other folder sync rows on 19 November
-2026, and the rest on 17 November 2026. A tool may do more than its pages say, and those cells are ➖.
+Pick the right tool for your Yandex Disk by the job you need done. `ydisk` is built to find a document by what it says,
+let your AI agent edit a note, a spreadsheet or a Word file without breaking the rest, and keep a folder the same on
+your computer and on the Disk. For a backup of whole folders or a drive that programs can save to, another tool fits
+better, and the table says which.
+
+Each mark comes from the tool's own documentation or source. A ➖ means its pages do not say, and the tool may still do
+it. [How each mark was checked](#how-each-mark-was-checked) gives the sources and dates.
 
 **On this page:**
 
 1. [What each tool does](#what-each-tool-does)
 2. [Where another tool fits better](#where-another-tool-fits-better)
-3. [Compared with an agent driving the Disk web page](#compared-with-a-browser-agent)
-4. [Install and licence](#install-and-licence)
-5. [How each mark was checked](#how-each-mark-was-checked)
+3. [Install and licence](#install-and-licence)
+4. [How each mark was checked](#how-each-mark-was-checked)
 
 ✅ yes · 🟡 partly · ❌ no · ➖ not in its documentation · n/a does not apply
 
@@ -37,7 +35,7 @@ The tools:
 
 Not in the table: the [yadisk](https://github.com/ivknv/yadisk) Python library, for people who write their own
 scripts, and [yandex-workspace-mcp](https://github.com/denis-samatov/yandex-workspace-mcp), a new MCP server for Disk
-and Wiki that is read-only by default and whose README says a passing CI run is not evidence of a completed live check, which is opt-in.
+and Wiki that is read-only by default.
 
 Other small Yandex Disk MCP servers exist, such as [Patr56/yadisk-mcp](https://github.com/Patr56/yadisk-mcp) and
 [Antiloop-git/yandex-disk-mcp](https://github.com/Antiloop-git/yandex-disk-mcp). The command line
@@ -211,13 +209,6 @@ app ([issue 10067](https://github.com/rclone/rclone/issues/10067)).
   background, resumes them and checks each file's MD5.
 - **Your own Python program**: the yadisk library, a client for the Disk REST API ([README](https://github.com/ivknv/yadisk)).
 
-<a id="compared-with-a-browser-agent"></a>
-
-## Compared with an agent driving the Disk web page
-
-A browser agent opens disk.yandex.ru and clicks. `ydisk` and the other tools here call Yandex's API. This page makes
-no claim about which is faster, cheaper or more reliable, because there is no published measurement.
-
 <a id="install-and-licence"></a>
 
 ## Install and licence
@@ -235,7 +226,7 @@ If `ydisk` fits, start with [installation](./installation.md).
 
 ## How each mark was checked
 
-`ydisk` marks were checked on version 0.5.0 with an empty home folder and no sign-in: `ydisk commands`,
+The marks were checked between 17 and 24 November 2026. `ydisk` marks were checked with an empty home folder and no sign-in: `ydisk commands`,
 each command's `--help`, and `--dry-run` on each change to read the permission it checks. For the editing rows, the
 `--help` of `files update`, `files sheets update`, `files documents update`, `files history` and `files restore`
 says what each one writes, keeps and refuses. For the rows on files changed on both sides, `mirrors sync --help` says
@@ -250,10 +241,9 @@ agent may run over MCP was read in the source of
 `--help` shows `mirrors add --ignore` and `files serve`. `files serve` runs until it is stopped, as `mirrors watch`
 does, so it is not offered over MCP
 ([mount.ts](https://github.com/WireCatLabs/ydisk-cli/blob/v0.4.0/src/commands/mount.ts)). The limits of 10 deletions,
-50 replacements and 100,000 files come from the 0.4.0 changelog and the help, and the 1 MB merge limit from the 0.5.0
-changelog.
+50 replacements and 100,000 files and the 1 MB merge limit come from the changelog and the help.
 
-The rows for an edit the Disk itself refuses and for getting back what it replaced were checked on version 0.7.0. The
+The rows for an edit the Disk itself refuses and for getting back what it replaced come from the source. The
 deletion of the old file passes the `md5` that was read to the Disk
 ([writes.ts](https://github.com/WireCatLabs/ydisk-cli/blob/75cccfb/src/yandex/writes.ts#L31)), and the order of the replace, the new id and the exception for files with a
 public link are in
