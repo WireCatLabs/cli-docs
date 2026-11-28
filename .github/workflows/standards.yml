@@ -54,6 +54,20 @@ jobs:
           fi
           pnpm sync --capture-only
           pnpm docs:release-notes
+      # Deploy failed from #754 to #794: a translation's code blocks no longer matched the pinned source, and only the
+      # full sync checks that.
+      - name: Translations
+        if: github.event_name == 'pull_request'
+        timeout-minutes: 3
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --quiet "$BASE_SHA" HEAD -- tools.json translations scripts/docs-corrections.json scripts/sync.ts \
+            scripts/localize.ts .github/workflows/standards.yml; then
+            echo "No pin, translation or correction changed"
+            exit 0
+          fi
+          pnpm sync
       - name: Scan new commits for secrets
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
