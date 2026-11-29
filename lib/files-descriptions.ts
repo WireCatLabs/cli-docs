@@ -1,0 +1,47 @@
+export const filesDescriptions: Record<string, Record<string, string>> = {
+  en: {
+    index: "Your notes folders, Obsidian vaults, PDF and Word files in one local store, searched by your AI agent.",
+    installation: "Install files with npm, check it with files doctor and choose a profile name.",
+    usage: "How a files command is built, with the profile first, and how an agent uses the tool.",
+    notes: "Import Markdown folders and Obsidian vaults, read documents and write notes about people.",
+    sources: "Add one file, web page or pasted text for files to keep, and see who it names.",
+    import: "Bring a folder of documents, transcripts or recordings into the local store under an account you name.",
+    compare: "Compare Files with other tools that let an agent search your notes and documents.",
+    commands: "Look up every files command, argument and option in the generated reference.",
+    configuration: "Look up every setting in the files config file and the environment variables it reads.",
+    troubleshooting:
+      "Start from the symptom: files not found, no profile named, or a settings file that does not read.",
+    security: "What files reads, writes and keeps on your computer, and what can reach an AI provider.",
+    changelog: "Read files release notes: new capabilities, changes and fixes.",
+  },
+  ru: {
+    index: "Папки заметок, хранилища Obsidian, файлы PDF и Word в одном локальном хранилище. ИИ-агент ищет по ним.",
+    installation: "Установите files через npm, проверьте его командой files doctor и выберите имя профиля.",
+    usage: "Как устроена команда files, где профиль идёт первым, и как агент пользуется инструментом.",
+    notes: "Импортируйте папки Markdown и хранилища Obsidian, читайте документы и пишите заметки о людях.",
+    sources: "Добавьте файл, веб-страницу или текст, чтобы files его хранил, и посмотрите, кого он называет.",
+    import: "Добавьте в локальное хранилище папку документов, расшифровок или записей под выбранным аккаунтом.",
+    compare: "Сравните Files с другими инструментами, через которые агент ищет по заметкам и документам.",
+    commands: "Все команды, аргументы и параметры files в справочнике, созданном из программы.",
+    configuration: "Все настройки файла конфигурации files и переменные окружения.",
+    troubleshooting: "Начните с симптома: files не найден, не указан профиль или файл настроек не читается.",
+    security: "Что files читает, записывает и хранит на компьютере и что может попасть к провайдеру ИИ.",
+    changelog: "История выпусков files: новые возможности, изменения и исправления.",
+  },
+  es: {
+    index:
+      "Tus carpetas de notas, bóvedas de Obsidian y archivos PDF y Word en un almacén local donde busca tu agente.",
+    installation: "Instala files con npm, compruébalo con files doctor y elige un nombre de perfil.",
+    usage: "Cómo se forma un comando de files, con el perfil primero, y cómo lo usa un agente.",
+    notes: "Importa carpetas Markdown y bóvedas de Obsidian, lee documentos y escribe notas sobre personas.",
+    sources: "Añade un archivo, una página web o un texto pegado para que files lo guarde, y mira a quién nombra.",
+    import: "Trae al almacén local una carpeta de documentos, transcripciones o grabaciones con la cuenta que elijas.",
+    compare: "Compara Files con otras herramientas que dejan a un agente buscar en tus notas y documentos.",
+    commands: "Consulta todos los comandos, argumentos y opciones de files en la referencia generada.",
+    configuration: "Consulta cada ajuste del archivo de configuración de files y sus variables de entorno.",
+    troubleshooting:
+      "Empieza por el síntoma: no se encuentra files, falta el perfil o el archivo de ajustes no se lee.",
+    security: "Qué lee, escribe y guarda files en tu ordenador, y qué puede llegar a un proveedor de IA.",
+    changelog: "Notas de versión de files: nuevas capacidades, cambios y correcciones.",
+  },
+}

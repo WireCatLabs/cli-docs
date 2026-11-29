@@ -25,7 +25,7 @@ Understand why a search finds a result or misses it: what gets indexed, how matc
 
 Messages, email, notes, files and meeting transcripts are searchable, and each result keeps a reference to its source. Which records connect to which, and who creates each link, is on [How things are linked](./how-things-are-linked.md).
 
-`search all` queries messages and notes in `tg` and `max`, and messages, email and notes in `memo`, then merges their ranked lists. It reports sources it skipped; it does not turn every content type into one message index. Files need text extraction, and recordings need transcription before their contents can be searched.
+`search all` queries messages and notes in `tg` and `max`, and messages, email and notes in `wcat`, then merges their ranked lists. It reports sources it skipped; it does not turn every content type into one message index. Files need text extraction, and recordings need transcription before their contents can be searched.
 
 Results can be connected through stored references and links. Message search joins messages to chats, senders and attachments for filtering. Direct reply links connect an answer to its parent message. A separate conversation build groups messages within a chat; it does not automatically group notes, files and meetings into one discussion.
 

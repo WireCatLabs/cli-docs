@@ -144,7 +144,7 @@ En la terminal: `max guide post-as-a-bot`
 
 ## Con otras herramientas
 
-Estos escenarios de Memo también usan `max`:
+Estos escenarios de wcat también usan `max`:
 
-- [Una persona en todas las herramientas](https://wirecat.dev/en/docs/memo/scenarios#person-brief): `memo guide person-brief`
-- [En qué punto está este proyecto](https://wirecat.dev/en/docs/memo/scenarios#project-state): `memo guide project-state`
+- [Una persona en todas las herramientas](https://wirecat.dev/en/docs/wcat/scenarios#person-brief): `wcat guide person-brief`
+- [En qué punto está este proyecto](https://wirecat.dev/en/docs/wcat/scenarios#project-state): `wcat guide project-state`

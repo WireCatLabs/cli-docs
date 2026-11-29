@@ -302,7 +302,7 @@ The template has no sample code. Your agent learns from the WireCat tool closest
 | messenger | [`whatsapp-cli`](https://github.com/WireCatLabs/whatsapp-cli), then [`tg-cli`](https://github.com/WireCatLabs/tg-cli) and [`max-cli`](https://github.com/WireCatLabs/max-cli) |
 | files and documents | [`drive-cli`](https://github.com/WireCatLabs/drive-cli) |
 | meetings | [`zoom-cli`](https://github.com/WireCatLabs/zoom-cli) |
-| notes | [`cli-memo`](https://github.com/WireCatLabs/cli-memo) |
+| notes | [`files`](https://github.com/WireCatLabs/files-cli) |
 | calendar | [`gcal-cli`](https://github.com/WireCatLabs/gcal-cli) |
 | mail | [`mail-cli`](https://github.com/WireCatLabs/mail-cli) |
 | CRM | [`bitrix24-cli`](https://github.com/WireCatLabs/bitrix24-cli) |

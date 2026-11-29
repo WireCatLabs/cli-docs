@@ -44,9 +44,9 @@ describe("selected editorial production snapshots", () => {
           ),
         ].map((match) => match[1])
       expect(options(hero)).toEqual(
-        lang === "ru" ? ["tg", "wa", "max", "zm", "drive", "memo"] : ["tg", "wa", "zm", "drive", "memo"],
+        lang === "ru" ? ["tg", "wa", "max", "zm", "drive", "wcat"] : ["tg", "wa", "zm", "drive", "wcat"],
       )
-      expect(options(setup)).toEqual(["tg", "wa", "max", "zm", "drive", "memo"])
+      expect(options(setup)).toEqual(["tg", "wa", "max", "zm", "drive", "wcat"])
       const showcase = pages.home.indexOf('class="wrap section desktop-showcase"')
       expect(showcase).toBeGreaterThan(pages.home.indexOf('class="wrap section roles5'))
       expect(pages.home).toContain(`/screenshots/desktop/tools-dark-${lang}.webp`)

@@ -919,7 +919,7 @@ Documents are files and pages that stand on their own; notes are what a person w
 
 #### `documents`
 
-A file or page that stands on its own: a file in a notes folder (md, pdf, docx, xlsx…), a Notion page, a Drive file, a memo wiki page.
+A file or page that stands on its own: a file in a notes folder (md, pdf, docx, xlsx…), a Notion page, a Drive file, a Files wiki page.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -944,7 +944,7 @@ A file or page that stands on its own: a file in a notes folder (md, pdf, docx, 
 | `extraction_error` | text | why the text could not be extracted |
 | `language` | text | detected language of the body, as an ISO 639-1 code |
 | `revision` | integer, not null | edit counter, raised on every change; an edit names the revision it read, so two writers cannot overwrite each other |
-| `export_path` | text | where memo exported it, for wiki pages |
+| `export_path` | text | where Files exported it, for wiki pages |
 | `external_created_at` | integer | when the source says it was created |
 | `external_updated_at` | integer | when the source says it last changed |
 | `metadata` | text | JSON: what the source sends that has no column, and is not searched |

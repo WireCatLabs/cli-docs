@@ -51,36 +51,36 @@ const messenger = (tool: string): Record<Lang, Rules> => {
   }
 }
 
-const memo: Record<Lang, Rules> = {
+const wcat: Record<Lang, Rules> = {
   en: {
-    shape: "memo <resource> <action> [arguments] [options]",
+    shape: "wcat <resource> <action> [arguments] [options]",
     items: [
-      "Resource first, then the action: `memo notes list`, `memo tasks list`, `memo tags add`.",
-      "A command that works in one messenger or mail account takes `--provider` and `--account`. Memo never chooses an account for you.",
+      "Resource first, then the action: `wcat people list`, `wcat tasks list`, `wcat tags add`.",
+      "A command that works in one messenger or mail account takes `--provider` and `--account`. wcat never chooses an account for you.",
       "Most commands take `--json` for an answer a script or agent can read.",
-      listing("memo").en,
+      listing("wcat").en,
     ],
-    links: { usage: "Using Memo", recipes: "Recipes", configuration: "Configuration" },
+    links: { usage: "Using wcat", recipes: "Recipes", configuration: "Configuration" },
   },
   ru: {
-    shape: "memo <ресурс> <действие> [аргументы] [опции]",
+    shape: "wcat <ресурс> <действие> [аргументы] [опции]",
     items: [
-      "Сначала ресурс, потом действие: `memo notes list`, `memo tasks list`, `memo tags add`.",
-      "Команда, которая работает в одном аккаунте мессенджера или почты, принимает `--provider` и `--account`. Memo никогда не выбирает аккаунт за вас.",
+      "Сначала ресурс, потом действие: `wcat people list`, `wcat tasks list`, `wcat tags add`.",
+      "Команда, которая работает в одном аккаунте мессенджера или почты, принимает `--provider` и `--account`. wcat никогда не выбирает аккаунт за вас.",
       "Большинство команд принимают `--json`, чтобы ответ мог прочитать скрипт или агент.",
-      listing("memo").ru,
+      listing("wcat").ru,
     ],
-    links: { usage: "Работа с Memo", recipes: "Рецепты", configuration: "Настройки" },
+    links: { usage: "Работа с wcat", recipes: "Рецепты", configuration: "Настройки" },
   },
   es: {
-    shape: "memo <recurso> <acción> [argumentos] [opciones]",
+    shape: "wcat <recurso> <acción> [argumentos] [opciones]",
     items: [
-      "Primero el recurso, después la acción: `memo notes list`, `memo tasks list`, `memo tags add`.",
-      "Un comando que trabaja en una cuenta de mensajería o de correo acepta `--provider` y `--account`. Memo nunca elige una cuenta por ti.",
+      "Primero el recurso, después la acción: `wcat people list`, `wcat tasks list`, `wcat tags add`.",
+      "Un comando que trabaja en una cuenta de mensajería o de correo acepta `--provider` y `--account`. wcat nunca elige una cuenta por ti.",
       "La mayoría de los comandos aceptan `--json` para que un script o un agente pueda leer la respuesta.",
-      listing("memo").es,
+      listing("wcat").es,
     ],
-    links: { usage: "Usar Memo", recipes: "Recetas", configuration: "Configuración" },
+    links: { usage: "Usar wcat", recipes: "Recetas", configuration: "Configuración" },
   },
 }
 
@@ -164,8 +164,8 @@ export function commandRules(tool: string, lang: string) {
   const rules =
     tool === "tg" || tool === "max" || tool === "wa"
       ? messenger(tool)
-      : tool === "memo"
-        ? memo
+      : tool === "wcat"
+        ? wcat
         : tool === "zm"
           ? zm
           : tool === "drive"

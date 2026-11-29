@@ -68,7 +68,10 @@ export async function captureContract(
   if (!source && installed.version !== tool.docsRef.slice(1))
     throw new Error("Installed discovery version differs from docsRef")
   const { env } = createSandbox("discovery")
-  const binary = join(packageRoot, typeof installed.bin === "string" ? installed.bin : installed.bin[tool.name])
+  const binary = join(
+    packageRoot,
+    typeof installed.bin === "string" ? installed.bin : (installed.bin[tool.name] ?? Object.values(installed.bin)[0]),
+  )
   const raw = execFileSync(
     process.execPath,
     ["--import", join(root, "scripts/discovery-offline.mjs"), binary, "commands", "--json"],

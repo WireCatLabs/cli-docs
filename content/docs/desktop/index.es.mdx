@@ -72,7 +72,7 @@ configuración; **Terminar la configuración** en la barra lateral la abre de nu
    agente sabe qué herramienta puede responder.
 6. **Inicio de sesión:** iniciar sesión conecta una herramienta con tu cuenta, para que tu agente llegue a
    ella. Mira [Iniciar sesión en una herramienta](#iniciar-sesión-en-una-herramienta). **Añadir un bot** también
-   está aquí, para Telegram, MAX y WhatsApp. Memo no necesita iniciar sesión.
+   está aquí, para Telegram, MAX y WhatsApp. wcat no necesita iniciar sesión.
 7. **Listo:** cada herramienta que configuraste tiene una tarjeta plegada, «Qué puedes hacer con» esa herramienta.
    Ábrela para ver los pasos siguientes; cada uno abre el sitio exacto en la aplicación: **Añadir una cuenta** (o
    **Añadir otra cuenta**), **Sincronizar ahora**, **Mantenerlo en segundo plano**, **Dar su habilidad a tus
@@ -193,7 +193,7 @@ están **Registros** y **Ajustes**, que tratan de la propia aplicación. Algunas
 junto al nombre significa que la sección es nueva y está poco probada.
 
 Cuando una página necesita una herramienta que falta, es demasiado antigua o no tiene la sesión iniciada, lo dice con
-las mismas palabras en todas partes, con un botón que lleva al arreglo, como **Instalar Memo** o **Actualizar Memo**.
+las mismas palabras en todas partes, con un botón que lleva al arreglo, como **Instalar wcat** o **Actualizar wcat**.
 Un botón que necesita un valor que no has rellenado sigue activo: púlsalo y el campo dice qué falta. La parte superior
 de la ventana tiene **Informar de un problema**, **Avisos** (arreglos de seguridad, actualizaciones y noticias de WireCat) y **Ayuda**; cuando hay una
 versión nueva, se suma un botón de actualización. **Ayuda** también contiene **Privacidad**, **Acerca de WireCat**
@@ -264,14 +264,14 @@ formato lee, como Zoom, queda fuera de la comprobación.
   sesión**. WhatsApp además necesita el teléfono conectado.
 - **Servidor MCP (o conectar la web):** deja que ChatGPT o Claude en el navegador usen la herramienta. La guía de
   [Tailscale Funnel](./tailscale-funnel.mdx) publica el servidor, o puedes usar un túnel de Cloudflare.
-- **Agente de correo** (solo Email): un interruptor que activa el agente de correo de Memo. Lee el correo nuevo según
+- **Agente de correo** (solo Email): un interruptor que activa el agente de correo de wcat. Lee el correo nuevo según
   un horario y propone tareas, facturas, pedidos y hechos para que los aceptes en la página [Memoria](./memory.mdx), y
-  nunca envía nada. Necesita Memo, y se ejecuta en el agente que eliges en Ajustes, en
+  nunca envía nada. Necesita wcat, y se ejecuta en el agente que eliges en Ajustes, en
   [Agente para tareas en segundo plano](./ai-model.mdx#agente-para-tareas-en-segundo-plano). Con Claude Code, una
   ejecución cuesta como mucho 1 $.
-- **Configura tus notas** (solo Memo): conecta una bóveda de Obsidian o una carpeta con archivos Markdown, mira
+- **Configura tus notas** (solo Files): conecta una bóveda de Obsidian o una carpeta con archivos Markdown, mira
   [Configura tus notas](./ai-model.mdx#configura-tus-notas).
-- **Reescribir registros para buscar mejor** y **Buscar a fondo** (solo Memo): mira
+- **Reescribir registros para buscar mejor** y **Buscar a fondo** (solo wcat): mira
   [Modelo de IA y mejor búsqueda](./ai-model.mdx).
 - **Desinstalar:** quita la herramienta. Sus datos se quedan en este ordenador hasta que los borres, y el
   diálogo ofrece **Desinstalar y borrar datos**.
@@ -325,7 +325,7 @@ línea bajo los resultados dice cuánto se buscó. Abre un resultado para ver lo
 completo de un correo o la transcripción de la reunión.
 
 Una búsqueda en Telegram, MAX o WhatsApp puede tardar hasta 30 segundos. Si se queda sin tiempo, dice que la consulta
-está bien y ofrece **Reintentar**. Para Memo, **Buscar a fondo** puede reordenar los primeros resultados con un modelo
+está bien y ofrece **Reintentar**. Para wcat, **Buscar a fondo** puede reordenar los primeros resultados con un modelo
 de IA, cuando lo permites en [Modelo de IA y mejor búsqueda](./ai-model.mdx#buscar-a-fondo).
 
 <DesktopShot
@@ -343,13 +343,13 @@ chat con tu agente aparece aquí. Cambia entre la vista **Tabla** y la vista **T
 `project:HRB priority:high when:overdue`, o con **Solo mías**, proyecto, responsable, prioridad, fecha límite y
 agente. Cada columna del tablero es un estado: **Abiertas**, **Por hacer**, **En curso**, **Hechas** o
 **Descartadas**. Una columna muestra sus primeras tarjetas; **Mostrar más** muestra el resto, y Hechas y Descartadas
-muestran los últimos 14 días. Memo guarda las tareas; la página lo indica si Memo no está instalado.
+muestran los últimos 14 días. wcat guarda las tareas; la página lo indica si wcat no está instalado.
 
 **Nueva tarea** abre un diálogo: un título, un proyecto, una prioridad, una fecha límite y un responsable, que buscas
 por su nombre. Abre una tarea para cambiarla. **Guardar** dice Guardado, y al cerrar o seguir un enlace avisa antes de
 perder lo que escribiste. Si la tarea cambió mientras la editabas, tu texto se queda, y eliges guardar o cancelar.
 
-Memo también encuentra tareas en tus chats y tu correo. Aparecen con «De los mensajes» y el servicio, y **Origen** las
+wcat también encuentra tareas en tus chats y tu correo. Aparecen con «De los mensajes» y el servicio, y **Origen** las
 separa de tus proyectos. Una tarea así muestra el mensaje del que viene, con **Abrir en el chat** o **Abrir el
 correo**. Solo tiene tres estados, **Abiertas**, **Hechas** y **Descartadas**, y no tiene prioridad, tipo, agente ni
 proyecto: una nota junto a cada uno dice por qué. En el tablero, suéltala en Hechas o Descartadas para cerrarla.
@@ -388,7 +388,7 @@ Abre una reunión para ver su ficha: los participantes y su respuesta a la invit
 lugar, los documentos, el resumen y la transcripción. **Buscar en la transcripción** encuentra una palabra en ella.
 Desde la ficha, el evento se abre en su calendario. Una llamada con su grabación en este equipo tiene **Escuchar**. Un
 archivo grande o un formato poco común se abre en tu propio reproductor. Un enlace a una reunión, desde un resumen o
-la ficha de un cliente, abre su ficha aquí. La página necesita Memo.
+la ficha de un cliente, abre su ficha aquí. La página necesita wcat.
 
 ### Documentos
 
@@ -396,7 +396,7 @@ Todos los documentos que guarda WireCat, de todas las cuentas: archivos de Googl
 archivos que añadiste e importaciones. A la izquierda hay un árbol de carpetas por cuenta y a la derecha una tabla.
 **Buscar documentos** acepta palabras o un campo como `kind:pdf`, y **Solo con texto** oculta los archivos sin texto.
 Abre un documento para leer su texto, sus etiquetas, las personas que nombra y sus reuniones, o ábrelo donde está. La
-página necesita Memo.
+página necesita wcat.
 
 ### Guías
 
@@ -513,7 +513,7 @@ comandos y lo que imprimen las herramientas no se traducen. De arriba abajo, la 
 - **Grupos de cuentas:** un tablero que reparte tus cuentas en grupos, como personal y trabajo. Arrastra una cuenta a
   un grupo; mantén Alt o Ctrl al soltarla para copiarla allí. **Grupo nuevo** añade uno. Cada cuenta tiene además un
   interruptor **Personal** o **Trabajo**: las vistas de trabajo, los agentes de trabajo y la marca de trabajo en los
-  contactos leen solo las cuentas de trabajo. Los grupos de cuentas necesitan Memo.
+  contactos leen solo las cuentas de trabajo. Los grupos de cuentas necesitan wcat.
 
 <DesktopShot
   shot="settings"

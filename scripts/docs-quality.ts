@@ -291,6 +291,9 @@ export function exampleFindings(
   for (const file of filesIn(join(root, "content/docs"))) {
     if (
       file.includes(`/content/docs/${cli === "tg" ? "max" : "tg"}/`) ||
+      // drive, ydisk and b24 have a `files` command group, and the build guides' `wcat <tool>` is the launcher.
+      (cli === "files" && /\/content\/docs\/(drive|ydisk|b24)\//.test(file)) ||
+      (cli === "wcat" && /\/content\/docs\/build-[^/]+$/.test(file)) ||
       /\/(commands(?:-(?:personal|bot|admin))?|changelog|roadmap|compare)(?:\.[a-z]{2})?\.md$/.test(file)
     )
       continue

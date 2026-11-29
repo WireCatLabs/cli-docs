@@ -320,7 +320,7 @@ la primera respuesta:
 | mensajería | [`whatsapp-cli`](https://github.com/WireCatLabs/whatsapp-cli), luego [`tg-cli`](https://github.com/WireCatLabs/tg-cli) y [`max-cli`](https://github.com/WireCatLabs/max-cli) |
 | archivos y documentos | [`drive-cli`](https://github.com/WireCatLabs/drive-cli) |
 | reuniones | [`zoom-cli`](https://github.com/WireCatLabs/zoom-cli) |
-| notas | [`cli-memo`](https://github.com/WireCatLabs/cli-memo) |
+| notas | [`files`](https://github.com/WireCatLabs/files-cli) |
 | calendario | [`gcal-cli`](https://github.com/WireCatLabs/gcal-cli) |
 | correo | [`mail-cli`](https://github.com/WireCatLabs/mail-cli) |
 | CRM | [`bitrix24-cli`](https://github.com/WireCatLabs/bitrix24-cli) |

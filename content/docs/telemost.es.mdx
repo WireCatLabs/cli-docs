@@ -13,7 +13,7 @@ Un agente con acceso a las notas te dice qué se decidió, quién asumió cada t
 lado ve tus llamadas de Zoom, tu correo y tus chats sobre el mismo tema.
 
 Los correos los recoge la herramienta de correo, `mail`: copia tu correo al almacén local de tu ordenador, y una regla
-le indica que guarde también las notas de Telemost como reuniones. Tu agente las busca con Memo, la herramienta que
+le indica que guarde también las notas de Telemost como reuniones. Tu agente las busca con wcat, la herramienta que
 busca en todo el almacén a la vez: correo, chats y reuniones. Necesitas el buzón que recibe las notas
 [conectado con la herramienta de correo](./mail/email.md).
 
@@ -112,7 +112,7 @@ reunión.
 
 ## Pregunta a tu agente
 
-Si aún no tienes Memo, [consulta cómo instalarlo](./memo/installation.md). Pregunta con tus palabras:
+Si aún no tienes wcat, [consulta cómo instalarlo](./wcat/installation.md). Pregunta con tus palabras:
 
 ```text prompt
 Busca las reuniones de Telemost del último mes en las que hablamos del presupuesto de Harbour. Muestra las tareas y
@@ -121,10 +121,10 @@ solo el día y no la hora.
 ```
 
 Para buscar en las reuniones, el agente indica la cuenta de Telemost con `--source`: `telemost:` más la dirección
-del buzón. Sin ella, Memo la pide:
+del buzón. Sin ella, wcat la pide:
 
 ```sh
-memo search meetings "lanzamiento" --source telemost:anna@company.example
+wcat search meetings "lanzamiento" --source telemost:anna@company.example
 ```
 
 Una respuesta útil nombra cada reunión, su fecha y la parte de las notas que cita. Una respuesta vacía no demuestra que

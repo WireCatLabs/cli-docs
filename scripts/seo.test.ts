@@ -77,8 +77,8 @@ describe("localized SEO", () => {
       }
       expect(seoWords(lang).toolTitles).toHaveProperty(tool.name)
     }
-    expect(documentationTitle(lang, ["memo", "archive"], "Keeping Memo up to date")).toBe(
-      "Memo: Keeping Memo up to date",
+    expect(documentationTitle(lang, ["wcat", "archive"], "Keeping wcat up to date")).toBe(
+      "wcat: Keeping wcat up to date",
     )
     expect(documentationDescription(lang, ["tg", "mcp"], "Synced text")).toContain("Telegram")
   })
@@ -234,10 +234,10 @@ describe("localized SEO", () => {
       for (const slug of [...slugs, "security", "changelog", "compare", "roadmap"])
         expect(() => documentationDescription(lang, ["pbx", slug]), `${lang} pbx/${slug}`).not.toThrow()
   })
-  it("renders the newly released Memo comparison metadata in every locale", () => {
+  it("renders the newly released wcat comparison metadata in every locale", () => {
     for (const lang of seoLocales) {
-      expect(documentationDescription(lang, ["memo", "compare"])).toContain("Memo")
-      expect(documentationTitle(lang, ["memo", "compare"], "Comparison")).toContain("Memo")
+      expect(documentationDescription(lang, ["wcat", "compare"])).toContain("wcat")
+      expect(documentationTitle(lang, ["wcat", "compare"], "Comparison")).toContain("wcat")
     }
   })
 

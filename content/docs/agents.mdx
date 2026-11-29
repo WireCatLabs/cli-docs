@@ -75,7 +75,7 @@ A phone-number login, a two-step verification password and the first registratio
 
 ### Account already connected
 
-`tg personal setup` with an agent chosen has already installed the skill. If your agent already sees `tg-cli`, you can skip this step. A global npm install of `tg`, `max`, `wa` or `memo` adds the skill only when the tool's variable names an agent. The variables are `TG_INSTALL_AGENT`, `MAX_INSTALL_AGENT`, `WA_INSTALL_AGENT` and `MEMO_INSTALL_AGENT`, and each takes `all`, `claude`, `codex`, `cursor` or `gemini`. The one-command Windows installer for `tg` and `max` adds it unless you pass `-Agent none`. `zm` and `drive` install a skill only when asked: run `zm skill install` or `drive skill install` after `npm install -g`. To add or update the instructions without repeating login:
+`tg personal setup` with an agent chosen has already installed the skill. If your agent already sees `tg-cli`, you can skip this step. A global npm install of `tg`, `max`, `wa` or `wcat` adds the skill only when the tool's variable names an agent. The variables are `TG_INSTALL_AGENT`, `MAX_INSTALL_AGENT`, `WA_INSTALL_AGENT` and `WCAT_INSTALL_AGENT`, and each takes `all`, `claude`, `codex`, `cursor` or `gemini`. The one-command Windows installer for `tg` and `max` adds it unless you pass `-Agent none`. `zm` and `drive` install a skill only when asked: run `zm skill install` or `drive skill install` after `npm install -g`. To add or update the instructions without repeating login:
 
 ```sh
 tg skill install
@@ -219,7 +219,7 @@ consider a profile that only reads: see [Permissions](./configuration.mdx#permis
 
 ### Another agent
 
-The examples above are not a closed list. Any agent with command-line access can use the tool. Give it the output of `tg skill show`, or give it [the Markdown documentation](#documentation-for-your-agent). It finds what to do with `tg guide`, which lists step-by-step scenarios for common tasks, and `tg commands`, which lists every command by section and marks the ones that change something. The same scenarios are on this site, one page per tool: [Telegram](./tg/scenarios.md), [MAX](./max/scenarios.md), [Zoom](./zm/scenarios.md), [Google Drive](./drive/scenarios.md), [Google Calendar](./gcal/scenarios.md) and [Memo](./memo/scenarios.md). `--help` after a command, as in `tg chats list --help`, shows its options.
+The examples above are not a closed list. Any agent with command-line access can use the tool. Give it the output of `tg skill show`, or give it [the Markdown documentation](#documentation-for-your-agent). It finds what to do with `tg guide`, which lists step-by-step scenarios for common tasks, and `tg commands`, which lists every command by section and marks the ones that change something. The same scenarios are on this site, one page per tool: [Telegram](./tg/scenarios.md), [MAX](./max/scenarios.md), [Zoom](./zm/scenarios.md), [Google Drive](./drive/scenarios.md), [Google Calendar](./gcal/scenarios.md) and [wcat](./wcat/scenarios.md). `--help` after a command, as in `tg chats list --help`, shows its options.
 
 A cloud agent runs on another computer. Install the tool and log in there; your local login is not available to it.
 
@@ -254,7 +254,8 @@ The examples use `tg` for Telegram. For another tool, replace the repository and
 - **HubSpot** (`hubspot`): repository `WireCatLabs/hubspot-cli`, skill `hubspot-cli`
 - **Asterisk** (`pbx`): repository `WireCatLabs/asterisk-cli`, skill `asterisk-cli`
 - **Zoom** (`zm`): repository `WireCatLabs/zoom-cli`, skill `zoom-cli`
-- **Memo** (`memo`): repository `WireCatLabs/cli-memo`, skill `cli-memo`
+- **wcat** (`wcat`): repository `WireCatLabs/wirecat`, skill `wcat`
+- **files** (`files`): repository `WireCatLabs/files-cli`, skill `files-cli`
 
 ### From the tool itself
 
@@ -318,7 +319,7 @@ Hermes repository source, it reads the main branch. [skills.sh](https://skills.s
 ### Claude Code plugin marketplace
 
 WireCat has a marketplace for Claude Code with a plugin for Telegram, MAX, WhatsApp, Zoom, Google Drive, Google
-Calendar, Memo and mail. Each plugin holds only the tool's skill, so install the tool itself first. Add the
+Calendar, wcat and mail. Each plugin holds only the tool's skill, so install the tool itself first. Add the
 marketplace once, then install the plugin for your tool:
 
 ```sh
@@ -327,7 +328,7 @@ claude plugin install wirecat-tg@wirecat
 ```
 
 The other plugins are `wirecat-max`, `wirecat-whatsapp`, `wirecat-zoom`, `wirecat-drive`, `wirecat-gcal`,
-`wirecat-memo` and `wirecat-mail`. For a tool without a plugin, its own `skill install --for claude` command installs the
+`wirecat`, `wirecat-files` and `wirecat-mail`. For a tool without a plugin, its own `skill install --for claude` command installs the
 skill, for example `b24 skill install --for claude`.
 [Claude Code plugins guide](https://code.claude.com/docs/en/plugins).
 
@@ -512,7 +513,8 @@ Each tool starts its own server. Connect it with the command your client uses fo
 - **WordPress:** `wordpress blog mcp serve`.
 - **Linear:** `linear work mcp serve`.
 - **Slack:** `slk work mcp serve`.
-- **Memo:** `memo mcp serve`.
+- **wcat:** `wcat mcp serve`.
+- **files:** `files mcp serve`.
 
 ### What the agent can do
 

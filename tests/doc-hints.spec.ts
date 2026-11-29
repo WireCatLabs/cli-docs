@@ -118,7 +118,7 @@ for (const lang of languages) {
     await page.goto(`/${lang}/docs`)
     const intro = await page.locator(".prose > p,.fd-prose > p").first().innerText()
     expect(intro).not.toMatch(/WireCat|CLI|Node\.js|npm/u)
-    for (const tool of ["tg", "max", "memo", "drive", "zm"])
+    for (const tool of ["tg", "max", "wcat", "drive", "zm"])
       await expect(page.locator(`main a[href="/${lang}/docs/${tool}/installation"]`).first()).toBeVisible()
     const definitions = [
       {

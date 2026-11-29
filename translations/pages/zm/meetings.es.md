@@ -48,7 +48,7 @@ Si partes de una reunión y no conoces su proyecto, [sugiere proyectos existente
 a partir del título y pasajes citados. Usa `meeting` del resultado como referencia principal;
 la `ref` de transcripción señala un pasaje. Las sugerencias siguen sin confirmar hasta revisarlas.
 
-Usa [Memo](../memo/index.md) para notas, etiquetas, hechos y proyectos, [organizar fuentes](../organize.md)
+Usa [wcat](../wcat/index.md) para notas, etiquetas, hechos y proyectos, [organizar fuentes](../organize.md)
 para el enfoque común y [Google Drive](../drive/index.md) para importar los documentos elegidos.
 Puedes vincular un evento de calendario existente; una próxima reunión de Zoom no implica
 sincronización con un calendario de Google u Outlook.
@@ -108,15 +108,15 @@ Pide una lista revisable de decisiones, promesas, declaraciones importantes y ta
 cada una con un pasaje. Comprueba quién asistió y qué persona representa el hablante antes de guardar
 un vínculo de identidad. Reutiliza el proyecto y las etiquetas existentes cuando encajen.
 
-Si el agente puede ejecutar órdenes en una terminal, pídele que prepare las decisiones y tareas siguientes de la reunión como un lote para revisar en Memo. La reunión ya debe tener un vínculo confirmado con el proyecto. Preparar el lote no crea hechos ni tareas: lee los pasajes citados y la vista previa, y confirma personalmente las propuestas que quieras conservar. Las demás propuestas nuevas se rechazan juntas.
+Si el agente puede ejecutar órdenes en una terminal, pídele que prepare las decisiones y tareas siguientes de la reunión como un lote para revisar en wcat. La reunión ya debe tener un vínculo confirmado con el proyecto. Preparar el lote no crea hechos ni tareas: lee los pasajes citados y la vista previa, y confirma personalmente las propuestas que quieras conservar. Las demás propuestas nuevas se rechazan juntas.
 
-Una repetición exacta reutiliza el resultado de la revisión y los registros aceptados. Si cambian la transcripción o los vínculos del proyecto antes de revisar, pide otra vista previa. Un seguimiento inferido se distingue de un compromiso explícito, y las fechas o personas asignadas desconocidas quedan sin completar. Consulta [Revisar conclusiones de reuniones en Memo](../memo/memories.md#meeting-findings) para las órdenes del propietario y los límites.
+Una repetición exacta reutiliza el resultado de la revisión y los registros aceptados. Si cambian la transcripción o los vínculos del proyecto antes de revisar, pide otra vista previa. Un seguimiento inferido se distingue de un compromiso explícito, y las fechas o personas asignadas desconocidas quedan sin completar. Consulta [Revisar conclusiones de reuniones en wcat](../wcat/memories.md#meeting-findings) para las órdenes del propietario y los límites.
 
 ## Más control
 
 Lee reuniones guardadas y la agenda de Zoom. Sustituye `personal` por el nombre de tu perfil y `1` por un ID de tu propia lista,
 y la referencia ficticia del pasaje por el `ref` de una coincidencia de transcripción.
-La clave de proyecto `RES` y el ID de identidad `12` también son ficticios; elige registros existentes de Memo y los resultados de participantes.
+La clave de proyecto `RES` y el ID de identidad `12` también son ficticios; elige registros existentes de wcat y los resultados de participantes.
 
 ```sh
 zm personal meetings list --json

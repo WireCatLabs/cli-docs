@@ -91,7 +91,7 @@ Lo mismo desde una terminal. Aquí `--allow-remote` es lo que deja que las imág
 esté en tu ordenador:
 
 ```sh
-memo models ai set ollama --model llava --allow-remote
+wcat models ai set ollama --model llava --allow-remote
 ```
 
 **Con otro servidor en tu ordenador:**
@@ -111,8 +111,8 @@ Después, [Añadir a la memoria](./memory.mdx#añadir-a-la-memoria) propone hech
 
 ## 5. Buscar a fondo y reescribir registros para buscar
 
-Las dos ayudas están apagadas por defecto. Están en los detalles de Memo: en la página Herramientas, pulsa
-**Gestionar** en la fila de Memo.
+Las dos ayudas están apagadas por defecto. Están en los detalles de wcat: en la página Herramientas, pulsa
+**Gestionar** en la fila de wcat.
 
 **Buscar a fondo** reordena los primeros resultados de una búsqueda cuando pulsas el botón. Pulsa **Permitir**, elige
 **OpenAI**, escribe el nombre de tu modelo local en **Modelo** y pon `http://127.0.0.1:11434/v1` en **Dirección de otro
@@ -126,13 +126,13 @@ elige **Otro modelo en una dirección**. Escribe el nombre del modelo como lo no
 **Qué se envía al activarlo** dice entonces que el texto se queda en este ordenador. Lo mismo desde una terminal:
 
 ```sh
-memo models consents set openai --model llama3.1:8b --base-url http://127.0.0.1:11434/v1 --yes
+wcat models consents set openai --model llama3.1:8b --base-url http://127.0.0.1:11434/v1 --yes
 ```
 
 Buscar a fondo acepta la misma dirección desde una terminal:
 
 ```sh
-memo models search-consents set openai --model llama3.1:8b --base-url http://127.0.0.1:11434/v1 --yes
+wcat models search-consents set openai --model llama3.1:8b --base-url http://127.0.0.1:11434/v1 --yes
 ```
 
 ## 6. Mensajes de voz

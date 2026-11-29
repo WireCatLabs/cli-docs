@@ -6,7 +6,7 @@ description: "Da a tu agente de IA contexto de mensajes, personas, notas y archi
 
 Pregunta a tu agente de IA por tu propio trabajo y recibe una respuesta que puedes comprobar. "¿Qué acordamos con Acme?", "¿Quién espera mi respuesta?", "¿Qué se decidió en la llamada del martes?" El agente responde a partir de tus chats, tu correo, tus llamadas y tus documentos, y muestra el mensaje o el fragmento en que se apoya cada parte de la respuesta.
 
-Conectas las fuentes que usas, una herramienta para cada una, y sigues con el agente que ya te gusta: Claude Code, Codex, ChatGPT u otro. Todo lo que copian las herramientas se queda en tu ordenador, en un único almacén local. Memo, la herramienta de notas, busca ahí a la vez en tus mensajes, correo, notas, reuniones y negociaciones. Empieza con una herramienta, la de la fuente que más usas: [Instalación](./installation.mdx).
+Conectas las fuentes que usas, una herramienta para cada una, y sigues con el agente que ya te gusta: Claude Code, Codex, ChatGPT u otro. Todo lo que copian las herramientas se queda en tu ordenador, en un único almacén local. wcat busca ahí a la vez en tus mensajes, correo, notas, reuniones y negociaciones. Empieza con una herramienta, la de la fuente que más usas: [Instalación](./installation.mdx).
 
 Qué puedes hacer:
 
@@ -57,7 +57,7 @@ Tu agente puede guardar una respuesta como borrador en un chat de Telegram o en 
 
 ## Búsqueda y fuentes
 
-Encuentra un mensaje antiguo por palabras, persona, chat o fecha, o por significado cuando configures la búsqueda semántica. Abre los mensajes cercanos para entender el resultado. Memo permite buscar conjuntamente en mensajes guardados, notas importadas y correo.
+Encuentra un mensaje antiguo por palabras, persona, chat o fecha, o por significado cuando configures la búsqueda semántica. Abre los mensajes cercanos para entender el resultado. wcat permite buscar conjuntamente en mensajes guardados, notas importadas y correo.
 
 El archivo local contiene el historial que descargaste. Un resultado vacío no demuestra que el mensaje nunca existiera: comprueba el período cubierto y los resultados de importación. La búsqueda por palabras puede funcionar localmente sin un proveedor de IA; la búsqueda por significado necesita configuración adicional.
 
@@ -87,17 +87,17 @@ Pregunta en qué etapa está una negociación, quién se encarga y qué se le di
 
 ## Notas, archivos y correo
 
-Memo importa carpetas elegidas, incluidas notas de Obsidian, busca en el contenido legible de archivos y guarda notas vinculadas a personas o mensajes. Los archivos importados conservan referencias a las fuentes; puedes editar y exportar tus propias notas. Las etiquetas reúnen fuentes relacionadas sin cambiar los originales.
+Files importa carpetas elegidas, incluidas notas de Obsidian, busca en el contenido legible de archivos y guarda notas vinculadas a personas o mensajes. Los archivos importados conservan referencias a las fuentes; puedes editar y exportar tus propias notas. Las etiquetas reúnen fuentes relacionadas sin cambiar los originales.
 
-La herramienta de correo, `mail`, copia tu correo al mismo almacén local, y Memo lo busca junto a tus notas y mensajes. Memo lee el historial de mensajería que ya descargaron otras herramientas y no se conecta él mismo al servicio de mensajería. Algunos formatos necesitan lectores opcionales y las páginas escaneadas requieren reconocimiento de texto previo.
+La herramienta de correo, `mail`, copia tu correo al mismo almacén local, y wcat lo busca junto a tus notas y mensajes. wcat lee el historial de mensajería que ya descargaron otras herramientas y no se conecta él mismo al servicio de mensajería. Algunos formatos necesitan lectores opcionales y las páginas escaneadas requieren reconocimiento de texto previo.
 
-[Notas y archivos](./memo/index.md) · [Correo](./mail/email.md)
+[Notas y archivos](./files/index.md) · [Correo](./mail/email.md)
 
 ## Tareas y memoria
 
 Guarda como tareas las preguntas que aún no respondiste y las promesas que te hicieron, para que no se pierdan en los chats. Pide la agenda de hoy, convierte un mensaje en una tarea y ciérrala cuando esté hecha. El agente también puede recordar lo que aprendió, como una preferencia o una decisión, con las fuentes que lo muestran, y tú eliges qué se guarda.
 
-[Tareas](./tasks.md) · [Recuerdos y hechos](./memo/memories.md)
+[Tareas](./tasks.md) · [Recuerdos y hechos](./wcat/memories.md)
 
 ## Bots
 
@@ -150,6 +150,7 @@ Las operaciones de cada servicio, diferencias de compatibilidad y sintaxis exact
 - **WordPress:** [empieza aquí](./wordpress/index.md), [uso diario](./wordpress/usage.md), [permisos](./wordpress/permissions.md) y [comandos](./wordpress/commands.md).
 - **Linear:** [empieza aquí](./linear/index.md), [uso diario](./linear/usage.md), [ajustes y permisos](./linear/configuration.md) y [comandos](./linear/commands.md).
 - **Slack:** [empieza aquí](./slk/index.md), [uso diario](./slk/usage.md), [ajustes y permisos](./slk/configuration.md) y [comandos](./slk/commands.md).
-- **Memo:** [notas y archivos](./memo/index.md) y [correo](./mail/email.md).
+- **Files:** [notas y archivos](./files/index.md).
+- **wcat:** [correo](./mail/email.md) y [recuerdos](./wcat/memories.md).
 
 Las futuras fuentes y tareas se describen en la [hoja de ruta](./roadmap.md); una integración prevista todavía no es una función disponible. Empieza con [una primera tarea](./first-tasks.mdx) y comprueba las fuentes del resultado.

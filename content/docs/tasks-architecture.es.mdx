@@ -11,7 +11,7 @@ duplicados con un ejemplo resuelto. Para el uso diario, empieza por [Tareas](./t
 El diseño viene del plan de tareas aprobado en cli-core
 ([WireCatLabs/cli-core#1216](https://github.com/WireCatLabs/cli-core/pull/1216)). Todo está ya hecho
 en cli-core salvo las partes marcadas como **aún no está hecho**. `tg` y `max` lo tienen todo, salvo que `serve` en `max` abre solo las tareas de las reglas de respuesta
-automática. `memo` no tiene los cierres de agente por certeza, los seguimientos, la lista de 59 categorías con sus categorías fuera de la lista ni la lectura de mensajes vinculados en la detección de duplicados; tiene categorías (`tasks update --category`, `category:`), etiquetas y la detección de duplicados en `tasks add`, pero
+automática. `wcat` no tiene los cierres de agente por certeza, los seguimientos, la lista de 59 categorías con sus categorías fuera de la lista ni la lectura de mensajes vinculados en la detección de duplicados; tiene categorías (`tasks update --category`, `category:`), etiquetas y la detección de duplicados en `tasks add`, pero
 aún no `tasks categories`, la reserva, `tasks related`, `tasks duplicates` ni `tasks merge`.
 
 **En esta página:**
@@ -105,7 +105,7 @@ RETURNING id
 Si no vuelve ninguna fila, otro tiene la tarea; el error dice quién y hasta cuándo. Quien la tiene
 puede reservarla otra vez para alargar su propia reserva. SQLite deja
 entrar a un solo escritor cada vez entre procesos, así que la reserva es atómica entre `tg`, `max`,
-`memo` y los agentes del mismo ordenador. La reserva es un **préstamo con plazo**: termina sola (a
+`wcat` y los agentes del mismo ordenador. La reserva es un **préstamo con plazo**: termina sola (a
 los 30 minutos por defecto), así que un agente que se cae nunca retiene una tarea para siempre.
 `tasks release` la devuelve antes, y el propietario puede liberar cualquier reserva; cerrar una tarea
 también la libera. `tasks agenda` muestra quién tiene cada tarea y oculta las tareas reservadas por
@@ -129,7 +129,7 @@ desde la terminal de un agente. MCP `tasks_close` es siempre un agente.
 
 Un agente debe pasar `--certainty <0..1>` (en MCP, `certainty`); sin ella, el cierre se rechaza con
 `task.certainty-required`. Lo que pasa después lo deciden dos ajustes de todo el almacén, guardados en
-el almacén y no en un perfil, porque las reglas y los cierres de `tg`, `max` y `memo` tienen que
+el almacén y no en un perfil, porque las reglas y los cierres de `tg`, `max` y `wcat` tienen que
 coincidir:
 
 | Ajuste | Por defecto | Qué hace |
@@ -153,7 +153,7 @@ agente: vio la respuesta del propietario y cierra sin certeza.
 ## Categorías
 
 La lista de categorías es una para todas las herramientas, no una por perfil ni por aplicación, porque
-las reglas se ejecutan en `tg`, `max`, `memo` y `messages sync` y tienen que coincidir. `tg` y `max` leen
+las reglas se ejecutan en `tg`, `max`, `wcat` y `messages sync` y tienen que coincidir. `tg` y `max` leen
 los cambios del propietario de un archivo de ajustes compartido, `~/.config/WireCat/config.json` (en
 Windows, `%APPDATA%\WireCat\Config\config.json`), sección `task_categories`. La sección solo guarda
 cambios sobre la lista por defecto: `"<name>": "<meaning> | <words>"` añade o sustituye una categoría
@@ -188,9 +188,9 @@ categoría de las tareas que ya existen.
 
 Antes de que las herramientas leyeran el archivo, la lista se guardaba en el almacén (`store_settings`). Esa lista
 guardada sigue siendo la base bajo los cambios del archivo hasta que el siguiente `config set` o
-`unset` de una categoría la pasa al archivo y la quita del almacén. `memo` aún no lee el archivo: usa
+`unset` de una categoría la pasa al archivo y la quita del almacén. `wcat` aún no lee el archivo: usa
 una lista guardada en el almacén o su propia lista por defecto. Así que, después de que `tg` o `max`
-pase una lista guardada al archivo, `memo` usa su propia lista por defecto. `tasks categories` (MCP `tasks_categories`) indica el archivo en `file`. Una categoría que salió de la lista mientras las tareas aún la llevan se nombra:
+pase una lista guardada al archivo, `wcat` usa su propia lista por defecto. `tasks categories` (MCP `tasks_categories`) indica el archivo en `file`. Una categoría que salió de la lista mientras las tareas aún la llevan se nombra:
 `tasks categories` la lista en `unlisted` con el número de tareas abiertas y el total (también MCP
 `tasks_categories`), un `config set` o `unset` de `task_categories` termina su nota con las mismas
 líneas, y `tasks agenda` nombra las que llevan las tareas abiertas (`unlisted_categories`).

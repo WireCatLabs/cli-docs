@@ -7,14 +7,14 @@ A task is one thing you must do, or one thing someone owes you: a question you d
 request, a promise you made or a promise made to you. This page helps you keep those things from
 getting lost in your chats. After reading it, you can ask your agent for today's agenda, turn a
 message into a task, say who should do it, link the messages that belong to it and close it when it
-is done. Tasks stay on your computer, in the local store of `tg`, `max` and `memo`.
+is done. Tasks stay on your computer, in the local store of `tg`, `max` and `wcat`.
 Nothing on this page sends a message.
 
 Categories, tags on tasks, keys per type, claiming and the duplicate check are built in the shared
-core of the tools (cli-core). `tg` and `max` have all of them; `memo` does not have claiming and the
+core of the tools (cli-core). `tg` and `max` have all of them; `wcat` does not have claiming and the
 duplicate review yet.
 Closes that wait for you when an agent is unsure, follow-up tasks, the list of 59 categories and the
-duplicate check that reads linked messages are in `tg` and `max`; `memo` does not have them yet.
+duplicate check that reads linked messages are in `tg` and `max`; `wcat` does not have them yet.
 `tg` and `max` read the category list from the shared settings file. They keep a first sync from
 opening tasks from your history, and build a chat's tasks when you ask (`tasks scan`). They open tasks
 in a group just for what is asked of you, and record who should do a task found in a message.
@@ -66,8 +66,8 @@ in a group just for what is asked of you, and record who should do a task found 
   made to you is added the same way, with that person as its assignee; see
   [What others owe you](#what-others-owe-you).
 - **Project tasks** live in a project and have a key: the project's key and a number, such as
-  `HRB-12`. Their types are `chore`, `bug` and `feature`. You make them with `memo`; see
-  [Tasks and reminders in Memo](./memo/tasks.md).
+  `HRB-12`. Their types are `chore`, `bug` and `feature`. You make them with `wcat`; see
+  [Tasks and reminders in wcat](./wcat/tasks.md).
 
 A rule closes a `question` or `mention` task when you answer it in the chat. Adding a task for a
 message that already has one gives back the existing task.
@@ -116,7 +116,7 @@ three tasks. A task is about one thing, not about one chat or one person.
 A task is not only what you must do. When someone promises you something, such as "I will send the
 photos tomorrow", keep it as a task too, with that person as its **assignee**: the person who should
 do it. Then you can ask your agent what others owe you and chase what is late. In `tg` and `max`, a task
-found in a message can have assignees; project tasks in `memo` have their own.
+found in a message can have assignees; project tasks in `wcat` have their own.
 
 `tasks add` and `tasks update` take `--assignee`:
 
@@ -278,7 +278,7 @@ tg personal tasks reject <task>
 
 One project task can wait for another (`blocked-by`), continue another (`follow-up-of`) or simply
 relate to it (`related-to`). Only you apply these relations; an agent can suggest them. They work
-between project tasks in `memo`: see [What to do first](./memo/tasks.md#what-to-do-first).
+between project tasks in `wcat`: see [What to do first](./wcat/tasks.md#what-to-do-first).
 
 The tool also writes `follow-up-of` itself between tasks found in messages: a new task about a task
 closed in the last 14 days is linked to it as a follow-up (see [No duplicate tasks](#no-duplicate-tasks)).
@@ -332,7 +332,7 @@ config unset task_first_pass_per_chat
 
 ## When an agent closes a task
 
-Both `tg` and `max` support this. In `memo`, an agent's close still closes the task.
+Both `tg` and `max` support this. In `wcat`, an agent's close still closes the task.
 
 An agent that closes a task says how sure it is that nothing more is needed, as a number from 0 to 1
 (`--certainty`). At or above the store's threshold (0.8 by default), the task closes. Below it, the
@@ -424,7 +424,7 @@ tasks unmerge REQ-23
 - **One list in a shared settings file.** `tg` and `max` read your changes to the list from
   `~/.config/WireCat/config.json`, section `task_categories`. This file is not a profile's settings
   file, so the list is the same in every profile, and "finance" and "payments" never live side by
-  side. `memo` does not read this file yet. It uses a list saved in the store, or its own default list,
+  side. `wcat` does not read this file yet. It uses a list saved in the store, or its own default list,
   which still has the earlier seven categories (`money`, `documents`, `meeting`, `delivery`, `access`,
   `personal` and `other`).
 - **You can change the list.** Each category has a meaning and the words a rule picks it by. A word
@@ -436,7 +436,7 @@ tasks unmerge REQ-23
   it. A file that is not valid JSON, or names a bad category, is refused with its path.
 - **A list saved in the store moves to the file.** A list that `tg` saved in the store before it used
   the file still applies. The next `config set` or `config unset` of a category moves it into the file
-  and removes it from the store; after that, `memo` uses its own default list again.
+  and removes it from the store; after that, `wcat` uses its own default list again.
   `config unset task_categories` removes the section from the file and gives the current default list.
 - **A category that left the list.** Tasks keep their category when it leaves the list.
   `tasks categories` names such categories under `unlisted`, with their open and total tasks, and
@@ -516,5 +516,5 @@ builds a chat's tasks from its history.
 
 - [How tasks work](./tasks-architecture.mdx): the data, the keys, claiming and the duplicate check
   step by step.
-- [Tasks and reminders in Memo](./memo/tasks.md): project tasks, assignees and reminders.
+- [Tasks and reminders in wcat](./wcat/tasks.md): project tasks, assignees and reminders.
 - [Searching](./search.mdx): find the messages a task is about.

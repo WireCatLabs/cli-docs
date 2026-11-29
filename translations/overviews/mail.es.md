@@ -35,7 +35,7 @@ Mover y borrar se puede deshacer, y un correo a cualquiera que no seas tú esper
 - **Borradores y respuestas que apruebas.** Tu agente guarda un borrador en tu propia carpeta de Borradores, así que
   lo ves en cualquier aplicación de correo. Un correo a cualquiera que no seas tú te pregunta antes.
 - **Correo junto a tus chats.** El mismo almacén guarda tu historial de Telegram, MAX y WhatsApp, así que
-  [Memo](/es/docs/memo/mail) busca en el correo junto con tus chats y notas.
+  [wcat](/es/docs/wcat/mail) busca en el correo junto con tus chats y notas.
 
 ## Lo que no es obvio al principio
 
@@ -86,8 +86,8 @@ Calendar y Drive en la misma herramienta ([gog](https://github.com/openclaw/gogc
   [Enviar, responder y reenviar](./usage.md#send-reply-and-forward)
 - **Guardar:** exportar a mbox o Maildir, contar correos por día o remitente, añadir tus propias etiquetas.
   [Tus etiquetas](./usage.md#your-own-tags)
-- **Dejar la clasificación a un agente:** con Memo, un agente programado propone tareas y hechos para que los
-  confirmes. [Correo en Memo](/es/docs/memo/mail)
+- **Dejar la clasificación a un agente:** con wcat, un agente programado propone tareas y hechos para que los
+  confirmes. [Correo en wcat](/es/docs/wcat/mail)
 
 | Proveedor | Cómo entras | Guía |
 |---|---|---|
@@ -138,7 +138,7 @@ Necesitas Node.js 22.16 o posterior en 22.x, o 24 o posterior. [Instalación](./
 | Conectar un buzón y leer el correo | [Uso diario](./usage.md) |
 | Preparar Gmail, iCloud, Fastmail, Yandex u otro servidor | [Preparar el buzón](./providers.md) |
 | Conectar Outlook o Microsoft 365 | [Conectar Outlook](./outlook.md) |
-| Buscar correo junto con tus chats, detectar estafas | [Correo con Memo](./email.md) |
+| Buscar correo junto con tus chats, detectar estafas | [Correo con wcat](./email.md) |
 | Un comando exacto | [Referencia de comandos](./commands.md) |
 | Cambiar un ajuste o un permiso | [Ajustes](./configuration.md) |
 | Algo no funciona | [Solución de problemas](./troubleshooting.md) |

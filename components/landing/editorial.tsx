@@ -57,10 +57,11 @@ const setupPackages: Record<string, string> = {
   max: "@wirecat/max-cli",
   zm: "@wirecat/zoom-cli",
   drive: "@wirecat/drive-cli",
-  memo: "@wirecat/cli-memo",
+  wcat: "@wirecat/wirecat",
+  files: "@wirecat/files-cli",
 }
 // The general installation guide has a section for these; the others have their own installation page.
-const sharedGuide = new Set(["tg", "wa", "max", "memo"])
+const sharedGuide = new Set(["tg", "wa", "max", "wcat", "files"])
 const trackedTool = (tool: string | undefined) => (tool === "tg" || tool === "wa" || tool === "max" ? tool : undefined)
 const escapeHtml = (text: string) =>
   text.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c)

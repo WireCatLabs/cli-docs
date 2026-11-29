@@ -76,7 +76,7 @@ The mail agent and the digests run on a schedule, without you. A coding agent on
 
 - Claude Code, Gemini CLI and OpenCode are held to WireCat's commands while they run a job, and show **Ready** when
   they are installed.
-- Codex shows **Ready after a warning**. Memo cannot limit the commands Codex runs, and a job reads your mail and
+- Codex shows **Ready after a warning**. wcat cannot limit the commands Codex runs, and a job reads your mail and
   messages. Choose it, and a dialog asks **Run background jobs in Codex?** first. You are asked once.
 - Other agents are greyed, with the reason, such as **Not installed** or **Its commands cannot be limited**.
 - With several agents ready, nothing runs until you choose. With only one ready, background jobs run in it.
@@ -117,23 +117,23 @@ computer. Choose a reader and click **Use this reader**.
 ## Better search
 
 Two helpers can make search find more. Both are off by default, and both send data to the model you choose, so each
-asks first. They live in Memo's details: on the Tools page, click **Manage** on Memo's row.
+asks first. They live in wcat's details: on the Tools page, click **Manage** on wcat's row.
 
 Before turning them on, set up your notes on the same panel.
 
 ### Set up your notes
 
-Bring your Obsidian vault or any folder of Markdown files into search. Your files stay as they are: Memo keeps a
+Bring your Obsidian vault or any folder of Markdown files into search. Your files stay as they are: Files keeps a
 searchable copy in its own store. The card **Set up your notes** has three steps.
 
 1. **Choose your notes folders.** Under **Obsidian vaults on this computer** you see the vaults Obsidian already
    knows. Click **Connect** next to one. **Connect an Obsidian vault…** opens the folder window for a vault that is
    not listed, and **Choose a folder…** for any other folder. WireCat sees whether a folder belongs to a vault, so
    tags and `[[links]]` read the way Obsidian reads them, and a `#word` in a plain Markdown folder stays a word. Each
-   folder shows **Obsidian** or **Markdown**. The vault list shows only vaults Memo does not read yet, and it is
+   folder shows **Obsidian** or **Markdown**. The vault list shows only vaults Files does not read yet, and it is
    hidden when there are none. A folder you choose that holds vaults one or two levels down gets them offered one by
    one, or you add it as plain Markdown. A folder added before Desktop chose the format keeps **Obsidian** until you
-   add it again here. An up-to-date Memo then reads its notes again in the new format.
+   add it again here. An up-to-date Files then reads its notes again in the new format.
 2. **Read your notes.** Click **Read my notes**. A few hundred notes take under a minute.
 3. **Search by meaning (optional).** It offers the local search models. The recommended one is labelled **Best local
    model**. It runs on your computer and sends nothing.
@@ -152,7 +152,7 @@ A model reorders the top results of one search, when you ask for it. Click **All
 shows the provider, the model and the price, and that only your question and its first results go, only when you
 press the button. A search without it sends nothing.
 
-Then, on the [Search](./index.mdx#search) page, a Memo search with two or more results shows **Search harder**. Press
+Then, on the [Search](./index.mdx#search) page, a wcat search with two or more results shows **Search harder**. Press
 it to reorder that one search.
 
 ## Next

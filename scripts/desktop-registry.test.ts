@@ -80,7 +80,7 @@ describe("desktop entries", () => {
     const taken = (t: Tool) => registryProblems([...ours, t]).join()
     expect(taken(acme({}, { name: "tg" }))).toContain("name is taken")
     expect(taken(acme({}, { name: "email" }))).toContain("name is taken")
-    expect(taken(acme({ bin: "memo" }))).toContain("program memo")
+    expect(taken(acme({ bin: "wcat" }))).toContain("program wcat")
     expect(taken(acme({ storage: { app: "tg-cli", env: "ACME" } }))).toContain("data folder")
     expect(taken(acme({ storage: { app: "acme-cli", env: "WIRECAT" } }))).toContain("data folder")
     const twin = acme({ bin: "acme2", storage: { app: "acme2", env: "ACMETWO" } }, { package: "@example/acme2" })

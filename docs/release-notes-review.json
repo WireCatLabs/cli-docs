@@ -23,11 +23,11 @@
     "reviewedAt": "2026-11-29",
     "conclusion": "Reviewed Google Drive v0.79.0 to v0.81.0 from the changelog and the docs diff. The roadmap's opening and \"What works today\" are rewritten as a short list (local copy with OCR, search and notes, changes in Google, mirrors, remote MCP); the planned items are unchanged and none shipped. The usage correction for `ai set` is retired: upstream no longer has the corrected text and names `wcat models ai set` (memo's command). RU/ES of every changed page updated."
   },
-  "memo": {
-    "version": "v0.154.0",
-    "roadmapSha256": "70388c0f1018e20198377af9494404c331071cdec6701ade37df8d4cec6e5d6b",
-    "reviewedAt": "2026-11-26",
-    "conclusion": "Reviewed memo 0.150.0 to 0.154.0 from the changelog and the docs diff since v0.149.0. Added in these versions: `search all` reads a tracker's issues, projects and comments (Linear), with `tracker.list` to leave them out (0.150.0); deleting a person or an organization also deletes your notes about them and the people merged into that person (0.150.0); MCP no longer offers `schedule exec`, `templates preview --file`, `templates edit`, `templates reset` or `models consents set` (0.150.0); morning-digest fixes (0.151.0, 0.152.0); cli-core 1.0 and cli-base 1.0 with store version 73, and MCP refuses local paths that name credential folders, a WireCat tool's folders or the message store (0.153.0); `memo bots list|show|move` keeps bots apart from people, and `memo domain-lists update|list` (0.154.0). RU/ES configuration, mcp and people (new Bots section, what a delete removes) updated, commands and changelog follow the English reference, changelog sections kept in English, as before. Five site corrections (business, import, mail, people, usage) that memo now carries itself were retired, their RU/ES text moved into the translations. The roadmap is unchanged since v0.131.87 and none of its planned items (project evidence next steps, meetings in a person's context, faster search) shipped."
+  "wcat": {
+    "version": "v1.0.0",
+    "roadmapSha256": "2f31c893a680c81748f5d387bd90f5e7da4a9b6db480977f41124492c7ff120c",
+    "reviewedAt": "2026-11-29",
+    "conclusion": "memo is renamed to wcat (@wirecat/wirecat 1.0.0), and notes folders, sources and import move to Files (@wirecat/files-cli 0.2.0). Reviewed against memo v0.154.0 from the docs diff. The roadmap only renames memo to wcat and drops the empty \"In progress\" section. Its planned items are unchanged and none shipped. RU/ES of every changed wcat page updated, and the new Files pages translated."
   },
   "wa": {
     "version": "v0.50.0",

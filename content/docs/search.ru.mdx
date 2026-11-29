@@ -144,7 +144,7 @@ max personal search all invoice
 ```
 
 У каждого результата указано, что это: сообщение или заметка. `tg` и `max` не ищут в почте: это делает
-`memo search mail`, а `memo search all invoice` ищет сразу в сообщениях, почте и заметках.
+`wcat search mail`, а `wcat search all invoice` ищет сразу в сообщениях, почте и заметках.
 
 ## Поиск в других инструментах
 
@@ -212,9 +212,9 @@ max personal search all invoice
 | Все об одном человеке во всех мессенджерах | `contacts events` | Нужны адреса, объединенные через `contacts link` |
 | Обсуждение, когда помните тему, а не слова | `search conversations` | Для чата один раз нужны `conversations rebuild` и `conversations embed` |
 | Картинка по тому, что на ней | `search messages "dog on a beach"` | Только по-английски, и должна быть включена настройка картинок: [Что попадает в поиск](./what-is-indexed.md#картинки) |
-| Почта, заметки или неизвестно, где написано | `memo search all`, `memo search mail`, `memo search notes` | Ответ перечисляет пропущенные источники и причину |
-| Сообщения всех мессенджеров сразу | `memo search messages` | Только сообщения |
-| Решение или обещание | `memo facts list` | У каждого факта есть ссылки на доказательства |
+| Почта, заметки или неизвестно, где написано | `wcat search all`, `wcat search mail`, `wcat search notes` | Ответ перечисляет пропущенные источники и причину |
+| Сообщения всех мессенджеров сразу | `wcat search messages` | Только сообщения |
+| Решение или обещание | `wcat facts list` | У каждого факта есть ссылки на доказательства |
 | Документ Drive по словам или по смыслу | `drive search` | `--exact` — только слова |
 | Файл Drive по имени, типу, папке, человеку или тегу | `drive catalog list` или `drive catalog search` | Только метаданные, работает офлайн |
 
@@ -274,8 +274,8 @@ tg personal search messages 'chat:"Book club" from:"Kai Sample" date>=2026-10-01
 | `search messages` в `tg` и `max` | `--page <n>`, счет с 1 |
 | `contacts events` | `--cursor <cursor>`, курсор из `page.next` в ответе |
 | `mentions list`, `drive catalog list`, `drive catalog search` | `--page <n>` |
-| `memo search notes`, `drive search` | `--offset <n>` |
-| `memo search all`, `memo search mail`, `memo search messages` | Только `--limit`, до 100: сузьте запрос |
+| `wcat search notes`, `drive search` | `--offset <n>` |
+| `wcat search all`, `wcat search mail`, `wcat search messages` | Только `--limit`, до 100: сузьте запрос |
 
 ### Держите вывод коротким
 
@@ -316,36 +316,36 @@ tg personal search messages 'chat:"Book club" from:"Kai Sample" date>=2026-10-01
 
 ## Поиск по сделкам CRM и работа отдельно
 
-`memo search all` находит и сделки и лиды, которые сохранил CRM-инструмент вроде [`b24`](./b24/usage.md), по словам
+`wcat search all` находит и сделки и лиды, которые сохранил CRM-инструмент вроде [`b24`](./b24/usage.md), по словам
 из их названия. `--only crm` ищет только среди них:
 
 ```sh
-memo search all 'renewal' --only crm
+wcat search all 'renewal' --only crm
 ```
 
-Людей и компаний в `search all` нет. Их находят `memo search people` и `memo organizations list`. Сделку вне
+Людей и компаний в `search all` нет. Их находят `wcat search people` и `wcat organizations list`. Сделку вне
 [области синхронизации](./people.md#чьи-сделки-копируются) аккаунта CRM поиск тоже не находит.
 
-Агент, который работает через MCP-сервер memo, видит в `search all` только то, что ему разрешают показать списком
-его [права](./memo/configuration.md#permissions). Если сервер запрещает `deals.list` или `leads.list`, эти
+Агент, который работает через MCP-сервер wcat, видит в `search all` только то, что ему разрешают показать списком
+его [права](./wcat/configuration.md#permissions). Если сервер запрещает `deals.list` или `leads.list`, эти
 результаты пропускаются, а ответ говорит об этом в замечании для `crm`. `crm.list` убирает всю часть CRM, а
 `business.list` убирает счета, платежи, заказы, договоры, подписки, товары и кошельки. `--only crm` и
 `--only business` ищут только в одной части и отклоняются, если эта часть запрещена. Поиск, который вы запускаете
 сами в терминале, эти права не ограничивают.
 
 ```sh
-memo search all 'renewal' --only business
+wcat search all 'renewal' --only business
 ```
 
 На вопрос, кто такой человек или как связаны человек, компания и сделка, лучше отвечает их контекст, а не поиск.
 Попросите агента идти в таком порядке:
 
-1. Найти одну запись: `memo search people`, `memo organizations list` или `memo deals list`.
-2. Прочитать ее контекст: `memo context person:<id>`, `memo organizations context <ref>` или
-   `memo deals context <ref> --brief`.
+1. Найти одну запись: `wcat search people`, `wcat organizations list` или `wcat deals list`.
+2. Прочитать ее контекст: `wcat context person:<id>`, `wcat organizations context <ref>` или
+   `wcat deals context <ref> --brief`.
 3. Пройти только по тем связям, которые нужны для вопроса, например
-   `memo relationships list kind:reports-to 'to:"person:12"'`.
-4. Только потом искать подтверждения через `memo search all`.
+   `wcat relationships list kind:reports-to 'to:"person:12"'`.
+4. Только потом искать подтверждения через `wcat search all`.
 5. Ссылаться на записи и называть каждый пробел, который ответ перечисляет в «Not read». Связь `reported` это
    только слово CRM.
 
@@ -359,21 +359,21 @@ memo search all 'renewal' --only business
 аккаунты:
 
 ```sh
-memo groups add work bitrix24:example.bitrix24.com
-memo groups add work email:owner@northstar.example
-memo groups add personal telegram:100
-memo groups add personal email:owner@northstar.example
-memo groups list
-memo work search all 'renewal'
+wcat groups add work bitrix24:example.bitrix24.com
+wcat groups add work email:owner@northstar.example
+wcat groups add personal telegram:100
+wcat groups add personal email:owner@northstar.example
+wcat groups list
+wcat work search all 'renewal'
 ```
 
-Один аккаунт может быть в двух группах. `memo groups list` показывает каждую сохраненную группу, потом `all`, и
+Один аккаунт может быть в двух группах. `wcat groups list` показывает каждую сохраненную группу, потом `all`, и
 помечает каждый аккаунт, который есть еще в какой-то группе. Дубли разрешены, и список заканчивается ими. Еще он
 показывает имена профилей каждого аккаунта во всех инструментах, например профиль `work` в tg и в b24, когда эти
 инструменты уже запускались. Профиль с именем группы это только подсказка, он никогда не добавляет аккаунт в группу.
 
 ```text
-$ memo groups list
+$ wcat groups list
 work
   bitrix24:example.bitrix24.com
   email:owner@northstar.example  also in personal
@@ -388,40 +388,40 @@ all
 duplicate: email:owner@northstar.example is in work, personal
 ```
 
-`memo groups remove personal email:owner@northstar.example` убирает почтовый ящик из `personal`, и он больше не
-дубль, а `all` по-прежнему его читает. `memo groups move telegram:100 personal work` переносит аккаунт за одну
+`wcat groups remove personal email:owner@northstar.example` убирает почтовый ящик из `personal`, и он больше не
+дубль, а `all` по-прежнему его читает. `wcat groups move telegram:100 personal work` переносит аккаунт за одну
 запись: сначала аккаунт, потом группа, из которой он уходит, потом группа, в которую переходит. Группы, которую вы не
 сохранили, нет: команда с ней отклоняется, и ответ перечисляет ваши группы и профили с таким именем. После первой
 синхронизации аккаунта CRM, которого нет ни в одной сохраненной группе, ответ синхронизации предлагает
-`memo groups add work` с этим аккаунтом. `MEMO_GROUP=work` работает как первое слово для каждой команды.
+`wcat groups add work` с этим аккаунтом. `WCAT_GROUP=work` работает как первое слово для каждой команды.
 `--source personal` означает ваши собственные аккаунты в мессенджерах, а не группу `personal`.
 
 Группа сужает сообщения, письма, события календаря, записи CRM и людей, которых читает команда. То, что вы создаете
-сами в `memo`, не принадлежит ни одному аккаунту, поэтому есть в каждой группе: ваши заметки, проекты, задачи,
-счета, записи памяти и факты. `memo work search all 'renewal'` находит сделку и письмо, а
-`memo personal search all 'renewal'` только письмо.
+сами в `wcat`, не принадлежит ни одному аккаунту, поэтому есть в каждой группе: ваши заметки, проекты, задачи,
+счета, записи памяти и факты. `wcat work search all 'renewal'` находит сделку и письмо, а
+`wcat personal search all 'renewal'` только письмо.
 
-Команда без группы по-прежнему читает все аккаунты. Чтобы агент не выходил из одной группы, запускайте его `memo` с
-`MEMO_GROUP_LOCK`, например `MEMO_GROUP_LOCK=work memo mcp serve`. С этим замком memo отказывает в сообщениях,
+Команда без группы по-прежнему читает все аккаунты. Чтобы агент не выходил из одной группы, запускайте его `wcat` с
+`WCAT_GROUP_LOCK`, например `WCAT_GROUP_LOCK=work wcat mcp serve`. С этим замком wcat отказывает в сообщениях,
 письмах, событиях календаря, записях CRM и людях аккаунтов вне группы. Еще он отказывает в другой группе, в
 `--source all`, в аккаунте вне группы и в изменении групп, а снять замок агент не может. Команда, которая не умеет
 держаться группы, отклоняется целиком, так что замок по умолчанию закрыт:
 
 ```text
-$ MEMO_GROUP_LOCK=work memo messages show msg:telegram/100/201/1
-{"error":{"code":"permission_error","reason":"access.denied","message":"this process is locked to group work (MEMO_GROUP_LOCK) — msg:telegram/100/201/1 belongs to an account outside it","details":{"reference":"msg:telegram/100/201/1"},"retry":{"safe":false}}}
+$ WCAT_GROUP_LOCK=work wcat messages show msg:telegram/100/201/1
+{"error":{"code":"permission_error","reason":"access.denied","message":"this process is locked to group work (WCAT_GROUP_LOCK) — msg:telegram/100/201/1 belongs to an account outside it","details":{"reference":"msg:telegram/100/201/1"},"retry":{"safe":false}}}
 
-$ MEMO_GROUP_LOCK=work memo personal search all renewal
-{"error":{"code":"permission_error","reason":"access.denied","message":"this process is locked to group work (MEMO_GROUP_LOCK) — group \"personal\" (first word) is refused","retry":{"safe":false}}}
+$ WCAT_GROUP_LOCK=work wcat personal search all renewal
+{"error":{"code":"permission_error","reason":"access.denied","message":"this process is locked to group work (WCAT_GROUP_LOCK) — group \"personal\" (first word) is refused","retry":{"safe":false}}}
 ```
 
 То, что есть в группе, по-прежнему отвечает. Контекст Alice под замком читает только аккаунт CRM и считает
 аккаунты, которые он не прочитал, не называя их. Записи памяти и факты не показывают подтверждения и источники вне
-группы и говорят, сколько оставили за ее пределами. `memo relationships list` не показывает строку, конец которой
+группы и говорят, сколько оставили за ее пределами. `wcat relationships list` не показывает строку, конец которой
 видел только аккаунт вне группы. Ваши собственные задачи видны:
 
 ```text
-$ MEMO_GROUP_LOCK=work memo context person:3
+$ WCAT_GROUP_LOCK=work wcat context person:3
 Alice  person:3
 ...
 Business
@@ -431,11 +431,11 @@ Organizations
 Not read: other accounts — 2 outside group work
 Read: bitrix24:example.bitrix24.com
 
-$ MEMO_GROUP_LOCK=work memo tasks list project:ATLA
+$ WCAT_GROUP_LOCK=work wcat tasks list project:ATLA
 ATLA-1 · open · chore · ATLA · Follow up on the Acme renewal
 ```
 
-Какие команды работают с замком: [MCP-сервер memo](./memo/mcp.md).
+Какие команды работают с замком: [MCP-сервер wcat](./wcat/mcp.md).
 
 ## Точные запросы и технические детали
 

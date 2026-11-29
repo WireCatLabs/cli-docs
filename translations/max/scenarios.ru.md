@@ -144,7 +144,7 @@ title: "Пошаговые сценарии"
 
 ## Вместе с другими инструментами
 
-Эти сценарии Memo тоже используют `max`:
+Эти сценарии wcat тоже используют `max`:
 
-- [Один человек во всех инструментах](https://wirecat.dev/en/docs/memo/scenarios#person-brief): `memo guide person-brief`
-- [Где сейчас проект](https://wirecat.dev/en/docs/memo/scenarios#project-state): `memo guide project-state`
+- [Один человек во всех инструментах](https://wirecat.dev/en/docs/wcat/scenarios#person-brief): `wcat guide person-brief`
+- [Где сейчас проект](https://wirecat.dev/en/docs/wcat/scenarios#project-state): `wcat guide project-state`

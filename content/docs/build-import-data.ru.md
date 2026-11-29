@@ -40,7 +40,7 @@ description: "Один формат JSON приносит в хранилище 
 [JSON Schema](https://github.com/WireCatLabs/cli-core/blob/main/schemas/records-envelope.v1.schema.json).
 В хранилище он попадает одним из трех способов:
 
-- **Файл** JSON или JSONL, который читает команда `records import` инструмента memo.
+- **Файл** JSON или JSONL, который читает команда `records import` инструмента wcat.
 - **Стандартный ввод**: та же команда с `-` вместо имени файла, так другая программа может передать данные по конвейеру.
 - **Из вашего кода** через `ingest` или `ingestLines` из `@wirecat/cli-core/services`.
 
@@ -90,7 +90,7 @@ description: "Один формат JSON приносит в хранилище 
 ## Типы
 
 Импорт никогда не записывает подтвержденные деньги. Все, что входит в денежные суммы, приходит как предложение, и
-подтвердить или отклонить его может только владелец, в списке на проверку memo. Остальное записывается сразу.
+подтвердить или отклонить его может только владелец, в списке на проверку wcat. Остальное записывается сразу.
 
 | Тип | Чем становится | Предложение |
 | --- | --- | --- |
@@ -227,7 +227,7 @@ E-mail сравнивается без пробелов по краям и в н
 ```
 
 **Пробный запуск** проверяет весь файл и ничего не записывает. Его квитанция настоящая, вместе со ссылками между
-записями. Он идет одной транзакцией, которая в конце откатывается, поэтому tg, max и memo ждут хранилище, пока он
+записями. Он идет одной транзакцией, которая в конце откатывается, поэтому tg, max и wcat ждут хранилище, пока он
 работает. Настоящий запуск фиксирует каждые 1000 записей. Если он остановится на середине, записи до этого места
 останутся, и запустить его снова безопасно.
 
@@ -239,9 +239,9 @@ E-mail сравнивается без пробелов по краям и в н
 - SMS это `message` с `kind: "sms"`. Оно записывается в отдельный чат для каждой переписки, и поиск читает его как
   сообщения мессенджера.
 - Звонок это `event` с `kind: "call"` в собственном календаре `Calls` аккаунта телефона. Он никогда не считается
-  занятым временем. `memo events list` показывает его рядом со встречами всех календарных аккаунтов, по умолчанию за
-  последние 30 дней и следующие 7. `memo events list event_type:call` оставляет только звонки. Чтобы найти звонок
-  по номеру, используйте `memo search all "+447700900123" --only events`.
+  занятым временем. `wcat events list` показывает его рядом со встречами всех календарных аккаунтов, по умолчанию за
+  последние 30 дней и следующие 7. `wcat events list event_type:call` оставляет только звонки. Чтобы найти звонок
+  по номеру, используйте `wcat search all "+447700900123" --only events`.
 - Человек на другой стороне это запись `person`, которую присылает источник, одна на номер. На нее указывает
   отношение `counterpart`.
 
@@ -260,10 +260,10 @@ SMS или звонок связывается с человеком тольк�
 точный номер связывает, ни одного создает человека, два или больше оставляют SMS или звонок ждать владельца. Запись
 без `counterpart` хранит только номер.
 
-Файл контактов в формате vCard (`.vcf`) превращается в такой же конверт. memo импортирует его в аккаунт телефона:
+Файл контактов в формате vCard (`.vcf`) превращается в такой же конверт. wcat импортирует его в аккаунт телефона:
 
 ```sh
-memo records import contacts.vcf --account phone:pixel --json
+wcat records import contacts.vcf --account phone:pixel --json
 ```
 
 Из вашего кода `ingestVcard` из `@wirecat/cli-core/services` читает и импортирует его за один вызов, с `region` в
@@ -302,8 +302,8 @@ memo records import contacts.vcf --account phone:pixel --json
 Сначала проверьте файл, потом импортируйте его. `--account` называет источник как `<provider>:<account>`:
 
 ```sh
-memo records check erp.jsonl --account example-erp:demo --json
-memo records import erp.jsonl --account example-erp:demo --json
+wcat records check erp.jsonl --account example-erp:demo --json
+wcat records import erp.jsonl --account example-erp:demo --json
 ```
 
 Квитанция первого импорта:
@@ -348,7 +348,7 @@ memo records import erp.jsonl --account example-erp:demo --json
 
 ### Импорт из вашего инструмента командной строки
 
-Ваш инструмент может прислать те же записи без memo. Откройте хранилище, передайте строки и покажите квитанцию:
+Ваш инструмент может прислать те же записи без wcat. Откройте хранилище, передайте строки и покажите квитанцию:
 
 ```ts
 import { createReadStream } from "node:fs"
@@ -371,20 +371,20 @@ console.log(JSON.stringify(receipt))
 
 ### Что видит агент
 
-Агенту не нужно знать вашу ERP. Он спрашивает memo. Сначала что ждет владельца, потом сделку, договор, собственную
+Агенту не нужно знать вашу ERP. Он спрашивает wcat. Сначала что ждет владельца, потом сделку, договор, собственную
 запись и поиск по бизнес-записям:
 
 ```sh
-memo review list kind:invoice,payment,order,contract --json
-memo organizations context organization:1
-memo deals show deal:1 --json
-memo contracts show contract:1 --json
-memo relationships list 'about:"contract:1"'
-memo orders show order:1 --json
-memo invoices show invoice:1 --json
-memo records list type:custom:quote --account example-erp:demo --json
-memo records show custom:quote:Q-7 --account example-erp:demo --json
-memo search all "Rental agreement" --only business --json
+wcat review list kind:invoice,payment,order,contract --json
+wcat organizations context organization:1
+wcat deals show deal:1 --json
+wcat contracts show contract:1 --json
+wcat relationships list 'about:"contract:1"'
+wcat orders show order:1 --json
+wcat invoices show invoice:1 --json
+wcat records list type:custom:quote --account example-erp:demo --json
+wcat records show custom:quote:Q-7 --account example-erp:demo --json
+wcat search all "Rental agreement" --only business --json
 ```
 
 - `organizations context` дает организацию с Анной среди ее людей, `member-of` от `example-erp:demo`, и ее

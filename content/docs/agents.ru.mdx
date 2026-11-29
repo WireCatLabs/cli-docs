@@ -79,7 +79,7 @@ tg personal setup --agent codex
 
 ### Аккаунт уже подключен
 
-`tg personal setup` с выбранным агентом уже поставил навык. Если агент уже видит `tg-cli`, этот шаг можно пропустить. Глобальная установка `tg`, `max`, `wa` или `memo` через npm ставит навык, только если переменная инструмента называет агента. Это `TG_INSTALL_AGENT`, `MAX_INSTALL_AGENT`, `WA_INSTALL_AGENT` и `MEMO_INSTALL_AGENT`, и каждая принимает `all`, `claude`, `codex`, `cursor` или `gemini`. Установщик Windows одной командой для `tg` и `max` ставит его, если не передать `-Agent none`. `zm` и `drive` ставят навык только по запросу: после `npm install -g` выполните `zm skill install` или `drive skill install`. Чтобы добавить или обновить инструкцию без повторного входа:
+`tg personal setup` с выбранным агентом уже поставил навык. Если агент уже видит `tg-cli`, этот шаг можно пропустить. Глобальная установка `tg`, `max`, `wa` или `wcat` через npm ставит навык, только если переменная инструмента называет агента. Это `TG_INSTALL_AGENT`, `MAX_INSTALL_AGENT`, `WA_INSTALL_AGENT` и `WCAT_INSTALL_AGENT`, и каждая принимает `all`, `claude`, `codex`, `cursor` или `gemini`. Установщик Windows одной командой для `tg` и `max` ставит его, если не передать `-Agent none`. `zm` и `drive` ставят навык только по запросу: после `npm install -g` выполните `zm skill install` или `drive skill install`. Чтобы добавить или обновить инструкцию без повторного входа:
 
 ```sh
 tg skill install
@@ -229,7 +229,7 @@ Discord и другим чатам. Любой, кого принимает ка
 
 ### Другой агент
 
-Примеры выше — не закрытый список. Любой агент с доступом к командной строке может использовать инструмент. Передайте ему вывод `tg skill show` либо [Markdown-документацию](#документация-для-агента). Что делать, он находит через `tg guide` — пошаговые сценарии для частых задач — и `tg commands` — все команды по разделам с отметкой тех, что что-то меняют. Те же сценарии есть на сайте, по странице на инструмент: [Telegram](./tg/scenarios.md), [MAX](./max/scenarios.md), [Zoom](./zm/scenarios.md), [Google Drive](./drive/scenarios.md), [Google Calendar](./gcal/scenarios.md) и [Memo](./memo/scenarios.md). `--help` после команды, например `tg chats list --help`, показывает ее параметры.
+Примеры выше — не закрытый список. Любой агент с доступом к командной строке может использовать инструмент. Передайте ему вывод `tg skill show` либо [Markdown-документацию](#документация-для-агента). Что делать, он находит через `tg guide` — пошаговые сценарии для частых задач — и `tg commands` — все команды по разделам с отметкой тех, что что-то меняют. Те же сценарии есть на сайте, по странице на инструмент: [Telegram](./tg/scenarios.md), [MAX](./max/scenarios.md), [Zoom](./zm/scenarios.md), [Google Drive](./drive/scenarios.md), [Google Calendar](./gcal/scenarios.md) и [wcat](./wcat/scenarios.md). `--help` после команды, например `tg chats list --help`, показывает ее параметры.
 
 Облачный агент работает на другом компьютере. Установите инструмент и войдите в аккаунт там: ваш локальный вход ему недоступен.
 
@@ -265,7 +265,8 @@ Discord и другим чатам. Любой, кого принимает ка
 - **HubSpot** (`hubspot`): репозиторий `WireCatLabs/hubspot-cli`, навык `hubspot-cli`
 - **Asterisk** (`pbx`): репозиторий `WireCatLabs/asterisk-cli`, навык `asterisk-cli`
 - **Zoom** (`zm`): репозиторий `WireCatLabs/zoom-cli`, навык `zoom-cli`
-- **Memo** (`memo`): репозиторий `WireCatLabs/cli-memo`, навык `cli-memo`
+- **wcat** (`wcat`): репозиторий `WireCatLabs/wirecat`, навык `wcat`
+- **files** (`files`): репозиторий `WireCatLabs/files-cli`, навык `files-cli`
 
 ### Из самого инструмента
 
@@ -331,7 +332,7 @@ npx skills add WireCatLabs/tg-cli --skill tg-cli
 ### Маркетплейс плагинов Claude Code
 
 У WireCat есть маркетплейс для Claude Code с плагинами для Telegram, MAX, WhatsApp, Zoom, Google Drive, Google
-Calendar, Memo и почты. В каждом плагине только навык инструмента, поэтому сначала установите сам инструмент.
+Calendar, wcat и почты. В каждом плагине только навык инструмента, поэтому сначала установите сам инструмент.
 Добавьте маркетплейс один раз, а затем установите плагин своего инструмента:
 
 ```sh
@@ -340,7 +341,7 @@ claude plugin install wirecat-tg@wirecat
 ```
 
 Остальные плагины: `wirecat-max`, `wirecat-whatsapp`, `wirecat-zoom`, `wirecat-drive`, `wirecat-gcal`,
-`wirecat-memo` и `wirecat-mail`. Для инструмента без плагина навык ставит его команда `skill install --for claude`,
+`wirecat`, `wirecat-files` и `wirecat-mail`. Для инструмента без плагина навык ставит его команда `skill install --for claude`,
 например `b24 skill install --for claude`.
 [Инструкция по плагинам Claude Code](https://code.claude.com/docs/en/plugins).
 
@@ -531,7 +532,8 @@ Hermes использует `mcp_servers` в `~/.hermes/config.yaml`. Добав
 - **WordPress:** `wordpress blog mcp serve`.
 - **Linear:** `linear work mcp serve`.
 - **Slack:** `slk work mcp serve`.
-- **Memo:** `memo mcp serve`.
+- **wcat:** `wcat mcp serve`.
+- **files:** `files mcp serve`.
 
 ### Что агент может делать
 

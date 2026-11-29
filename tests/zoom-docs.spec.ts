@@ -53,7 +53,7 @@ for (const lang of ["en", "ru", "es"] as const) {
     const links = await page
       .locator("#nd-sidebar a[href]")
       .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("href")))
-    const roots = links.filter((href) => new RegExp(`^/${lang}/docs/(tg|max|drive|zm|memo)/?$`).test(href ?? ""))
+    const roots = links.filter((href) => new RegExp(`^/${lang}/docs/(tg|max|drive|zm|wcat)/?$`).test(href ?? ""))
     const drive = roots.indexOf(`/${lang}/docs/drive`)
     expect(drive).toBeGreaterThan(-1)
     expect(roots[drive + 1]).toBe(`/${lang}/docs/zm`)
@@ -69,7 +69,7 @@ for (const lang of ["en", "ru", "es"] as const) {
     await expect(page.locator("main")).toContainText("--project")
     await expect(page.locator("main")).toContainText("--expected-fingerprint")
     await expect(page.locator("main #search-stored-meetings")).toHaveCount(1)
-    await expect(page.locator(`main a[href="/${lang}/docs/memo/usage"]`).first()).toBeVisible()
+    await expect(page.locator(`main a[href="/${lang}/docs/wcat/usage"]`).first()).toBeVisible()
     const prefix = lang === "en" ? "" : `${lang}/`
     const markdown = await request.get(`/llms.mdx/docs/${prefix}zm/search/content.md`)
     expect(markdown.ok()).toBe(true)
@@ -103,7 +103,7 @@ for (const lang of ["en", "ru", "es"] as const) {
     await expect(page.getByRole("heading", { level: 1, name: `Zoom: ${titles[lang]}`, exact: true })).toBeVisible()
     await expect(page.locator(`main a[href="/${lang}/docs/zm/search"]`)).toBeVisible()
     await expect(page.locator(`main a[href="/${lang}/docs/drive"]`)).toBeVisible()
-    await expect(page.locator(`main a[href="/${lang}/docs/memo"]`)).toBeVisible()
+    await expect(page.locator(`main a[href="/${lang}/docs/wcat"]`)).toBeVisible()
     await expect(page.locator("main")).toContainText('zm personal search meetings "launch decision"')
     await expect(page.locator("main")).toContainText("zm personal meetings passage meeting:3/15/20/4")
     const prefix = lang === "en" ? "" : `${lang}/`

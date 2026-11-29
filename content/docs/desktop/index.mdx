@@ -67,7 +67,7 @@ sidebar opens it again at the step you reached.
    "What did Anna send me yesterday?", and the agent knows which tool can answer.
 6. **Sign in:** signing in connects a tool to your account, so your agent can reach it. See
    [Sign in to a tool](#sign-in-to-a-tool). **Add a bot** is here too, for Telegram, MAX and WhatsApp.
-   Memo needs no sign-in.
+   wcat needs no sign-in.
 7. **Done:** each tool you set up gets a folded card, "What you can do with" the tool. Open it for the next steps,
    each of which opens the right place in the app: **Add an account** (or **Add another account**), **Start a sync**,
    **Keep it running in the background**, **Give your agents its skill**, **Connect ChatGPT or Claude in the
@@ -180,7 +180,7 @@ because they are about the app itself. Some pages have tabs. **Tools** has **Age
 Memory are marked beta: a β beside the name means the section is new and lightly tested.
 
 When a page needs a tool that is missing, too old or signed out, it says so in the same words everywhere, with one
-button that goes to the fix, such as **Install Memo** or **Update Memo**. A button that needs a value you have not
+button that goes to the fix, such as **Install wcat** or **Update wcat**. A button that needs a value you have not
 filled in stays clickable: click it, and the field says what is missing. The top of the window has **Report a problem**, **Notifications** (security fixes,
 updates and news from WireCat) and **Help**; when a new version is ready, an update button joins them.
 **Help** also holds **Privacy**, **About WireCat** and the settings of the Node.js that WireCat set up.
@@ -245,13 +245,13 @@ such as Zoom, is left out of the check.
   needs your phone online.
 - **MCP server (or connect web):** lets ChatGPT or Claude in the browser use the tool. The
   [Tailscale Funnel](./tailscale-funnel.mdx) guide publishes the server, or you use a Cloudflare tunnel.
-- **Mail agent** (Email only): a switch that starts Memo's mail agent. It reads new mail on a schedule and proposes
+- **Mail agent** (Email only): a switch that starts wcat's mail agent. It reads new mail on a schedule and proposes
   tasks, invoices, orders and facts for you to accept on the [Memory](./memory.mdx) page, and it never sends anything.
-  It needs Memo, and it runs in the agent you choose in Settings, under
+  It needs wcat, and it runs in the agent you choose in Settings, under
   [Agent for background jobs](./ai-model.mdx#agent-for-background-jobs). With Claude Code, one run costs at most $1.
-- **Set up your notes** (Memo only): connect an Obsidian vault or a folder of Markdown files, see
+- **Set up your notes** (Files only): connect an Obsidian vault or a folder of Markdown files, see
   [Set up your notes](./ai-model.mdx#set-up-your-notes).
-- **Rewrite records for better search** and **Search harder** (Memo only): see
+- **Rewrite records for better search** and **Search harder** (wcat only): see
   [AI model and better search](./ai-model.mdx).
 - **Uninstall:** removes the tool. Its data stays on this computer until you delete it, and the dialog
   offers **Uninstall and delete data**.
@@ -305,7 +305,7 @@ the results says how much was searched. Open a result to see the messages around
 meeting's transcript.
 
 A search in Telegram, MAX or WhatsApp may take up to 30 seconds. One that runs out of time says the query is fine and
-offers **Try again**. For Memo, **Search harder** can reorder the top results with an AI model, once you allow it in
+offers **Try again**. For wcat, **Search harder** can reorder the top results with an AI model, once you allow it in
 [AI model and better search](./ai-model.mdx#search-harder).
 
 <DesktopShot
@@ -322,14 +322,14 @@ What you and your agents plan to do. Agents read and change the same list, so a 
 agent's chat appears here. Switch between **Table** and **Board**, and search with filters such as
 `project:HRB priority:high when:overdue`, or with **Only mine**, project, assignee, priority, due date and agent.
 A board column is a state: **Open**, **Todo**, **Progress**, **Done** or **Dismissed**. A column shows its first
-cards; **Show more** shows the rest, and Done and Dismissed show the last 14 days. Memo keeps the tasks; the page
-says so if Memo is not installed.
+cards; **Show more** shows the rest, and Done and Dismissed show the last 14 days. wcat keeps the tasks; the page
+says so if wcat is not installed.
 
 **New task** opens a dialog: a title, a project, a priority, a due date and an assignee, whom you find by name. Open
 a task to change it. **Save** says Saved, and a close or a link warns before it drops what you typed. If the task
 changed while you edited it, your text stays, and you choose to save or cancel.
 
-Memo also finds tasks in your chats and mail. They show with "From messages" and the service, and **Source** filters
+wcat also finds tasks in your chats and mail. They show with "From messages" and the service, and **Source** filters
 them apart from your projects. Such a task shows the message it came from, with **Open in the chat** or **Open the
 email**. It has only three states, **Open**, **Done** and **Dismissed**, and no priority, type, agent or project: a
 note beside each says why. On the board, drop it on Done or Dismissed to close it.
@@ -368,14 +368,14 @@ Open a meeting to see its card: the participants and their answers to the invita
 documents, the summary and the transcript. **Find in transcript** finds a word in it. **Open in Google Calendar** opens
 the event in its calendar. A call with a recording on this computer has **Listen**. A large file or an unusual format
 opens in your own player. A link to a meeting, from a digest or a client card, opens its card here. The page needs
-Memo.
+wcat.
 
 ### Documents
 
 Every document WireCat keeps, from every account: Google Drive files, your notes folders, files you added and imports.
 A folder tree per account is on the left and a table on the right. **Search documents** takes words or a field such
 as `kind:pdf`, and **Only with text** hides files with no text. Open a document to read its text, its tags, the people
-it names and its meetings, or open it where it lives. The page needs Memo.
+it names and its meetings, or open it where it lives. The page needs wcat.
 
 ### Guides
 
@@ -487,7 +487,7 @@ From the top, the page has:
 - **Account groups:** a board that sorts your accounts into groups, such as personal and work. Drag an account to a
   group; hold Alt or Ctrl while you drop to copy it there. **New group** adds one. Each account also has a
   **Personal** or **Work** switch: work views, work agents and the work mark on contacts read only work accounts.
-  Account groups need Memo.
+  Account groups need wcat.
 
 <DesktopShot
   shot="settings"

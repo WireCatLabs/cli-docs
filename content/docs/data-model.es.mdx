@@ -939,7 +939,7 @@ Los documentos son archivos y páginas independientes; las notas son lo que una 
 
 #### `documents`
 
-Un archivo o página independiente: un archivo en una carpeta de notas (md, pdf, docx, xlsx…), una página de Notion, un archivo de Drive, una página wiki de memo.
+Un archivo o página independiente: un archivo en una carpeta de notas (md, pdf, docx, xlsx…), una página de Notion, un archivo de Drive, una página wiki de Files.
 
 | Columna | Tipo | Significado |
 | --- | --- | --- |
@@ -964,7 +964,7 @@ Un archivo o página independiente: un archivo en una carpeta de notas (md, pdf,
 | `extraction_error` | text | por qué no se pudo extraer el texto |
 | `language` | text | idioma detectado del cuerpo, como código ISO 639-1 |
 | `revision` | integer, not null | contador de ediciones, sube con cada cambio; una edición nombra la revisión que leyó, para que dos escritores no se sobrescriban |
-| `export_path` | text | dónde lo exportó memo, para páginas wiki |
+| `export_path` | text | dónde lo exportó Files, para páginas wiki |
 | `external_created_at` | integer | cuándo dice la fuente que se creó |
 | `external_updated_at` | integer | cuándo dice la fuente que cambió por última vez |
 | `metadata` | text | JSON: lo que envía la fuente que no tiene columna y no se busca |

@@ -172,6 +172,28 @@ describe("the drift check", () => {
     )
   })
 
+  it("checks the notes setup's model steps against the tool modelsBy names", () => {
+    const notes = { ...beeline, name: "notes", package: "@wirecat/notes-cli" }
+    const words = ["models", "list", "--no-record", "--json"]
+    const cat = { tools: [{ id: "notes", notesSetup: { modelsBy: "beeline", models: words } }] }
+    const manifests = {
+      notes: { ...manifest(), commands: ["folders list"] },
+      beeline: { ...manifest(), commands: ["models list"] },
+    }
+    expect(missingCommands([notes, beeline], {}, manifests, cat, "main")).toEqual([])
+    expect(
+      missingCommands(
+        [notes, beeline],
+        {},
+        { ...manifests, beeline: { ...manifest(), commands: ["doctor"] } },
+        cat,
+        "main",
+      ),
+    ).toEqual([
+      "notes notesSetup.models: Desktop main runs `models list --no-record --json`, @wirecat/beeline-cli 0.5.0 has no such command",
+    ])
+  })
+
   it("takes an allow line only with a reason and an end date or an issue", () => {
     const line = { tool: "beeline", key: "tagline", why: "Desktop words it its own way." }
     expect(allowProblems([{ ...line, until: "2027-01-31" }], "2026-11-25")).toEqual([])

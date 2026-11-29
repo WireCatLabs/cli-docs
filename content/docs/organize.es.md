@@ -53,7 +53,7 @@ propuesto. Si el documento cambia, un recuerdo anterior puede quedar obsoleto.
 
 ## Carpetas y navegación
 
-Memo registra carpetas locales y subcarpetas; puede etiquetar una subcarpeta importada por su ruta.
+Files registra carpetas locales y subcarpetas; puede etiquetar una subcarpeta importada por su ruta.
 Drive elige raíces Google recursivamente y conserva la ascendencia de carpetas para sincronizar.
 Su colección actual en la base corresponde a una cuenta: no expone un árbol navegable de Google
 ni trata cada carpeta remota como un proyecto local. Usa `drive personal folders list` para las raíces
@@ -64,7 +64,7 @@ Una etiqueta o proyecto no debe cambiar silenciosamente la carpeta de una fuente
 
 ## Usar cada herramienta para su acción
 
-- [Notas y archivos](./memo/tags.md): importa carpetas locales, etiqueta fuentes y
+- [Notas y archivos](./files/notes.md): importa carpetas locales, etiqueta fuentes y
   escribe notas sobre personas o mensajes guardados.
 - [Personas](./people.md): comprueba contexto y conecta identidades conocidas explícitamente.
 - [Recetas Google Drive](./drive/recipes.md): etiqueta documentos, vincula registros y revisa recuerdos.

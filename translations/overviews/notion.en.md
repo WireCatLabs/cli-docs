@@ -49,7 +49,7 @@ Notion's own API. Read more in [access and security](./security.md).
 
 - **A copy on your computer.** `notion` keeps the pages in the local store, one file on your computer that every
   WireCat tool shares. Search reads this copy, not Notion. Your chats, mail and meetings are there too, so
-  [Memo](/en/docs/memo) can find a Notion page together with the conversation about it.
+  [wcat](/en/docs/wcat) can find a Notion page together with the conversation about it.
 - **A token instead of a password.** A Notion token is a key that lets the tool read your workspace. It decides what
   the tool can see, so you can give it the whole workspace or only a few pages.
 - **A profile for each workspace.** A profile is a name you choose for one Notion account, such as `personal`. Every

@@ -143,7 +143,7 @@ Notes on the `gcal` column:
   forms.
 - **One search over everything.** `search all <query>` finds your meetings beside the messages that `tg`, `max` or
   `wa` stored and your notes, best match first. It reads the store every WireCat tool on the computer shares, without
-  the internet. Mail is not in it: `memo search mail` searches mail, so this row stays partly. Meeting transcripts come
+  the internet. Mail is not in it: `wcat search mail` searches mail, so this row stays partly. Meeting transcripts come
   in when `--source` names a meeting account, such as `--source gcal,zoom`.
 - **When people are free.** `calendars busy` asks Google when your calendars and other people are taken, and with
   `--duration-minutes` gives the free stretches they share within working hours.

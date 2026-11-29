@@ -156,10 +156,11 @@ Las imágenes no salen de tu ordenador.
 | --- | --- | --- | --- | --- |
 | `tg` | Sí | Sí | Transcripción de Telegram o modelo local | Por entorno y por contenido |
 | `max` | Sí | Sí | Solo modelo local | Por entorno y por contenido |
-| `memo` | También correo y notas, con `search all` | Carpetas de notas: texto, tablas, PDF, Word, presentaciones | No | No |
+| `wcat` | También correo y notas, con `search all` | A través de Files | No | No |
+| `files` | No | Carpetas de notas: texto, tablas, PDF, Word, presentaciones | No | No |
 | `drive` | No | Docs, texto subido, Sheets, PDF, Word, Excel, CSV | No | Por contenido, imágenes de hasta 25 MB |
 
-Drive deja solo por nombre los PDF escaneados, Slides, audio y vídeo: una palabra del nombre del archivo los encuentra, y el resultado indica por qué no hay texto. Detalles: [búsqueda en Drive](./drive/search.md), [notas de Memo](./memo/notes.md), [búsqueda en Telegram](./tg/search.md), [búsqueda en MAX](./max/search.md).
+Drive deja solo por nombre los PDF escaneados, Slides, audio y vídeo: una palabra del nombre del archivo los encuentra, y el resultado indica por qué no hay texto. Detalles: [búsqueda en Drive](./drive/search.md), [notas de Files](./files/notes.md), [búsqueda en Telegram](./tg/search.md), [búsqueda en MAX](./max/search.md).
 
 ## Límites
 
@@ -168,7 +169,7 @@ Drive deja solo por nombre los PDF escaneados, Slides, audio y vídeo: una palab
 - Los archivos de Office (`.odt`, `.ods`, `.xlsx`, `.pptx`, `.epub`) están limitados a 1000 partes y 50 MiB de texto descomprimido. Las imágenes que contienen solo cuentan para el límite del archivo. Un archivo que supera un límite se señala como demasiado grande.
 - PDF escaneados enviados a un servicio de modelos: 20 páginas por documento.
 - La búsqueda por contenido de imágenes solo entiende inglés.
-- Memo conserva como máximo 200 000 caracteres de cada archivo de notas o adjunto de correo.
+- Files conserva como máximo 200 000 caracteres de cada archivo de notas, y wcat de cada adjunto de correo.
 - Las palabras de una nota de voz solo se encuentran tras la transcripción. El contenido de una imagen solo se encuentra tras crear su vector.
 
 ## Comprueba el resultado

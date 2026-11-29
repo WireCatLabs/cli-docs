@@ -198,8 +198,8 @@ Sustituye el usuario y la dirección por las identidades reales de la persona. C
 identidades devueltas: coincidir en el nombre no basta. Vincular cambia el registro local de la
 persona, no los inicios de sesión ni los buzones. `contacts unlink` separa la identidad indicada si el enlace es incorrecto.
 
-Para guardar contexto propio sobre la persona, consulta [crear notas](./memo/notes.md#write-your-own-notes).
-La [guía de notas y etiquetas](./memo/tags.md) explica etiquetas sobre contactos,
+Para guardar contexto propio sobre la persona, consulta [crear notas](./files/notes.md#write-your-own-notes).
+La [guía de notas y etiquetas](./wcat/tags.md) explica etiquetas sobre contactos,
 personas vinculadas y mensajes. Las órdenes de notas del mensajero se describen en
 [Telegram](./tg/commands.md#tg-contacts-notes) y [MAX](./max/commands.md#max-contacts-notes).
 
@@ -235,35 +235,35 @@ y revisa el texto antes de autorizar el envío.
 ## Clientes, colegas y negociaciones
 
 Antes de una llamada con un cliente quieres verlo entero: su empresa, su papel en una negociación, de quién depende y
-de qué hablaron. `memo` arma esa vista con tu CRM, tus chats, tu correo y tu calendario. Cada relación dice qué tan
+de qué hablaron. `wcat` arma esa vista con tu CRM, tus chats, tu correo y tu calendario. Cada relación dice qué tan
 segura es, y la respuesta nombra lo que no pudo leer. Sincroniza antes tu CRM, por ejemplo con
 [`b24`](./b24/usage.md), para que sus contactos, empresas y negociaciones estén en el almacén local.
 
 ```text prompt
-Usa memo CLI. Antes de mi llamada con Alice de Acme Ltd, muestra su empresa, su papel en nuestras negociaciones
+Usa wcat CLI. Antes de mi llamada con Alice de Acme Ltd, muestra su empresa, su papel en nuestras negociaciones
 abiertas, de quién depende y de qué hablamos el mes pasado. Di qué datos solo da el CRM y qué no pudiste leer.
 ```
 
 El agente encuentra a la persona y luego lee su contexto. Puedes ejecutar tú mismo los mismos comandos:
 
 ```sh
-memo search people alice
-memo context person:3
-memo organizations context organization:1
-memo deals context deal:1 --brief
-memo relationships list kind:reports-to 'to:"person:12"'
+wcat search people alice
+wcat context person:3
+wcat organizations context organization:1
+wcat deals context deal:1 --brief
+wcat relationships list kind:reports-to 'to:"person:12"'
 ```
 
-- `memo context person:<id>` lee todas las cuentas que vieron a la persona: el CRM, Telegram, el correo y los
-  calendarios. Funciona para alguien que solo está en el CRM y para un nombre que añadiste con `memo people add`.
-- `memo organizations context <ref>` muestra las personas de una organización por rol, sus clientes, proveedores y
+- `wcat context person:<id>` lee todas las cuentas que vieron a la persona: el CRM, Telegram, el correo y los
+  calendarios. Funciona para alguien que solo está en el CRM y para un nombre que añadiste con `wcat people add`.
+- `wcat organizations context <ref>` muestra las personas de una organización por rol, sus clientes, proveedores y
   socios, sus proyectos, sus negociaciones y prospectos abiertos, sus facturas y pagos tal como están guardados y sus
-  tareas abiertas. `memo organizations list category:client` lista tus clientes, y `supplier`, `partner` y
+  tareas abiertas. `wcat organizations list category:client` lista tus clientes, y `supplier`, `partner` y
   `employer` funcionan igual.
-- `memo deals context <ref>` muestra una negociación: sus etapas, el cliente, las personas con sus roles, el
+- `wcat deals context <ref>` muestra una negociación: sus etapas, el cliente, las personas con sus roles, el
   responsable, el proyecto, el dinero, y los mensajes, correos y reuniones de su gente mientras estuvo abierta.
-  `--brief` es la forma corta para un agente. `memo leads context` hace lo mismo con un prospecto.
-- `memo relationships list` filtra por `kind:`, `role:`, `standing:`, `from:`, `to:` y `at:<day>` (vigente ese
+  `--brief` es la forma corta para un agente. `wcat leads context` hace lo mismo con un prospecto.
+- `wcat relationships list` filtra por `kind:`, `role:`, `standing:`, `from:`, `to:` y `at:<day>` (vigente ese
   día). Deja fuera las relaciones terminadas salvo que añadas `include:ended`. Con `about:<ref>`, cada fila muestra
   también su sentido y el nombre inverso.
 
@@ -281,7 +281,7 @@ Northstar. Tus números y nombres serán otros.
 responde igual, con el CRM y tu calendario:
 
 ```text
-$ memo context person:7
+$ wcat context person:7
 Emma  person:7
   email:emma@northstar.example
   bitrix24:example.bitrix24.com/user/u1  Emma
@@ -306,7 +306,7 @@ tiene ninguna cuenta de mensajería vinculada.
 cuenta de Telegram y su contacto del CRM son una sola persona, un contexto reúne las dos cosas:
 
 ```text
-$ memo context person:3
+$ wcat context person:3
 Alice  person:3
   email:alice@acme.example
   bitrix24:example.bitrix24.com/contact/7  Alice
@@ -330,7 +330,7 @@ unió porque tú la vinculaste, por ejemplo con `tg personal contacts link`. Un 
 **Una organización con empleados y clientes.** Tu propia empresa muestra a su gente y a sus clientes:
 
 ```text
-$ memo organizations context organization:2
+$ wcat organizations context organization:2
 Northstar Consulting  organization:2  (your own)
 Categories  employer
 People
@@ -345,7 +345,7 @@ Not read: messages — no messenger identity is linked to them
 ```
 
 `person:1` eres tú. Los empleados vienen del CRM, así que son `reported`. Acme Ltd es cliente porque lo dijiste
-tú, así que es `confirmed`. `memo organizations context organization:1` muestra lo mismo desde Acme: Alice y Bob,
+tú, así que es `confirmed`. `wcat organizations context organization:1` muestra lo mismo desde Acme: Alice y Bob,
 Northstar en Suppliers, la negociación abierta, la factura y la tarea abierta.
 
 **Una negociación con quien decide y una reunión relacionada.** El CRM conoce a Alice como contacto de la
@@ -353,7 +353,7 @@ negociación y a Emma como responsable. Que Bob es quien decide lo sabes tú, po
 el contacto de una negociación:
 
 ```text
-$ memo deals context deal:1 --brief
+$ wcat deals context deal:1 --brief
 Acme renewal  deal:1  Example sales/New  open
 client Acme Ltd; owner Emma; project Atlas
   Alice  person:3  contact  reported
@@ -372,7 +372,7 @@ respuesta lista la reunión, el correo y el mensaje con sus referencias.
 **Una línea de mando con su fuente.** Emma depende de Dana. Pide los campos de origen para ver de dónde sale:
 
 ```text
-$ memo relationships list 'about:"person:7"' --json=id,from,to,kind,standing,account,derived
+$ wcat relationships list 'about:"person:7"' --json=id,from,to,kind,standing,account,derived
 {"items":[...,{"id":"9","from":"person:7","to":"person:12","kind":"reports-to","standing":"reported",
 "account":"bitrix24:example.bitrix24.com","derived":"department-head"}],...}
 ```
@@ -381,7 +381,7 @@ Lo informó la cuenta del CRM, y `derived` dice que se dedujo del jefe del depar
 confirmó. Leída desde Dana, la misma fila dice `manages`:
 
 ```text
-$ memo relationships list 'about:"person:12"'
+$ wcat relationships list 'about:"person:12"'
 9  Person «Emma» → Person «Dana»  manages  reported by bitrix24:example.bitrix24.com
 10  Person «Dana» → Organization «Northstar Consulting»  member-of as employee (Head of sales)  reported by bitrix24:example.bitrix24.com
 ```
@@ -389,7 +389,7 @@ $ memo relationships list 'about:"person:12"'
 Una línea de mando que añade tu agente es solo una sugerencia hasta que la confirmes:
 
 ```text
-$ memo relationships list 'about:"person:5"' kind:reports-to
+$ wcat relationships list 'about:"person:5"' kind:reports-to
 1  Person «Alice» → Person «Bob»  manages  proposed by claude-code
 ```
 
@@ -398,12 +398,12 @@ cambian dos cosas en el CRM: Alice deja Acme Ltd y Bob pasa a ser contacto de la
 sincronización:
 
 ```text
-$ memo relationships list 'about:"person:3"' include:ended
+$ wcat relationships list 'about:"person:3"' include:ended
 4  Deal «Acme renewal · New» (Atlas) → Person «Alice»  related-to as contact  reported by bitrix24:example.bitrix24.com
 1  Person «Alice» → Person «Bob»  reports-to  proposed by claude-code
 1  Person «Alice» → Organization «Acme Ltd»  member-of as contact (Procurement manager)  ended by bitrix24:example.bitrix24.com
 
-$ memo review list kind:relationship
+$ wcat review list kind:relationship
 no project or account
 2  relationship  Deal «Acme renewal · New» (Atlas) → Person «Bob» as contact  bitrix24  11-07
    reported by bitrix24:example.bitrix24.com
@@ -412,9 +412,9 @@ no project or account
 2 shown
 ```
 
-La pertenencia de Alice está `ended`, y sigue ahí con su historial. El nuevo rol de Bob espera en `memo review`,
-y su rol `decision-maker`, que le diste tú, sigue igual. `memo review confirm 2` hace tuyo el nuevo rol, y
-`memo review reject 2 --reason "not on this deal"` lo rechaza, así que la sincronización no lo vuelve a sugerir.
+La pertenencia de Alice está `ended`, y sigue ahí con su historial. El nuevo rol de Bob espera en `wcat review`,
+y su rol `decision-maker`, que le diste tú, sigue igual. `wcat review confirm 2` hace tuyo el nuevo rol, y
+`wcat review reject 2 --reason "not on this deal"` lo rechaza, así que la sincronización no lo vuelve a sugerir.
 
 ### De quién son las negociaciones que se copian
 
@@ -448,7 +448,7 @@ Qué pasa cuando cambia la elección:
 - Un `scope` en `all` puesto antes se rechaza en la siguiente sincronización, que pide poner `mine`. Después, las
   negociaciones y los prospectos de los usuarios que no elegiste se marcan como borrados aquí, solo con la copia y sin
   preguntar al CRM.
-- Una negociación fuera de la copia sale de tus listas y de la búsqueda, en `b24` y en `memo`. Su copia anterior
+- Una negociación fuera de la copia sale de tus listas y de la búsqueda, en `b24` y en `wcat`. Su copia anterior
   sigue en el archivo del almacén de tu ordenador.
 - Si nunca pusiste `scope` y `mine` quitaría más de la mitad de las negociaciones o prospectos guardados, la
   sincronización los mantiene y lo dice (`crm.narrowing-held`). La copia sigue igual hasta que pongas `scope` en
@@ -472,54 +472,54 @@ saltárselo.
 
 Cada CRM, y cada embudo dentro de él, llama a sus etapas a su manera. Las etapas base son tu propia lista de etapas,
 una para negociaciones y otra para prospectos: las columnas en las que se ordenan tus negociaciones en todos los
-embudos y todos los CRM. Cada otra etapa se asigna a una de ellas. Memo sugiere la asignación y tú la confirmas.
+embudos y todos los CRM. Cada otra etapa se asigna a una de ellas. wcat sugiere la asignación y tú la confirmas.
 
 ```sh
-memo stages show deal
-memo stages list confirmed:false
-memo stages set stage:41 Proposal
-memo stages confirm --pipeline pipeline:3
-memo deals move deal:5 stage:3
+wcat stages show deal
+wcat stages list confirmed:false
+wcat stages set stage:41 Proposal
+wcat stages confirm --pipeline pipeline:3
+wcat deals move deal:5 stage:3
 ```
 
-- `memo stages show deal` crea la lista la primera vez y muestra cada etapa base con sus negociaciones abiertas y
+- `wcat stages show deal` crea la lista la primera vez y muestra cada etapa base con sus negociaciones abiertas y
   las etapas asignadas a ella. También muestra lo que está sin ordenar: etapas aún sin asignar o solo sugeridas. Si
   tienes exactamente un embudo propio de negociaciones y tiene etapas abiertas, ganadas y perdidas, ese embudo es la
-  lista. Si no, memo crea las etapas en el primer idioma de `owner_languages` (ruso hasta que lo pongas); en español
+  lista. Si no, wcat crea las etapas en el primer idioma de `owner_languages` (ruso hasta que lo pongas); en español
   son «Nuevo», «Calificación», «Propuesta», «Negociación», «Ganado» y «Perdido». Tu propio embudo `Leads` pasa a ser la lista de prospectos.
-- `memo stages create`, `rename`, `move` y `remove` editan una lista. Cada lista conserva al menos una etapa
+- `wcat stages create`, `rename`, `move` y `remove` editan una lista. Cada lista conserva al menos una etapa
   abierta, una ganada y una perdida, y no se puede quitar una etapa en la que están o estuvieron tus propias
   negociaciones o prospectos.
-- `memo stages list` muestra todas las demás etapas, de un CRM o de tus propios embudos, con su etapa base y si está
+- `wcat stages list` muestra todas las demás etapas, de un CRM o de tus propios embudos, con su etapa base y si está
   `confirmed`. Las etapas de un CRM se sugieren en cada sincronización, por resultado y por su lugar en el embudo.
   Una sincronización nunca cambia una asignación confirmada.
-- `memo stages set` asigna una etapa. `memo stages confirm --pipeline <pipeline>` confirma las sugerencias de un
-  embudo, y `memo stages confirm --all` las confirma todas.
-- `memo deals move` y `memo leads move` aceptan el `stage:<id>` de una etapa base y mueven tu propia negociación a la
+- `wcat stages set` asigna una etapa. `wcat stages confirm --pipeline <pipeline>` confirma las sugerencias de un
+  embudo, y `wcat stages confirm --all` las confirma todas.
+- `wcat deals move` y `wcat leads move` aceptan el `stage:<id>` de una etapa base y mueven tu propia negociación a la
   única etapa de su embudo asignada ahí. Cuando hay varias, la respuesta es `stage.choice-required` con las
   candidatas: vuelve a moverla a una de ellas por su `stage:<id>`. Cuando no hay ninguna, la respuesta es
   `stage.unmapped`: asigna antes una etapa. Una negociación copiada de un CRM se mueve en el CRM, con la herramienta
   que nombra su `writes_with` (ver abajo).
-- En `--json`, cada fila de `memo deals list` y `memo leads list` tiene `base_stage`. Sigue en `null` hasta que
+- En `--json`, cada fila de `wcat deals list` y `wcat leads list` tiene `base_stage`. Sigue en `null` hasta que
   confirmes la asignación de la etapa de esa fila.
 
-Tu agente puede sugerir una asignación: su `memo stages set` sigue siendo una sugerencia hasta que la confirmes.
-Editar las listas y `memo stages confirm` se le rechazan a un agente. Como con el alcance del CRM, esto protege contra
+Tu agente puede sugerir una asignación: su `wcat stages set` sigue siendo una sugerencia hasta que la confirmes.
+Editar las listas y `wcat stages confirm` se le rechazan a un agente. Como con el alcance del CRM, esto protege contra
 errores y no es un límite de seguridad.
 
 ### Cambiar una negociación del CRM
 
-Una negociación, un prospecto o un embudo copiados de un CRM se cambian en el CRM, no en memo, o la siguiente
-sincronización desharía el cambio. En `--json`, cada una de esas filas de `memo deals list`, `memo leads list` y
-`memo pipelines list` tiene `writes_with`: la herramienta que la cambia (`tool`, como `b24`), la `account` de la
+Una negociación, un prospecto o un embudo copiados de un CRM se cambian en el CRM, no en wcat, o la siguiente
+sincronización desharía el cambio. En `--json`, cada una de esas filas de `wcat deals list`, `wcat leads list` y
+`wcat pipelines list` tiene `writes_with`: la herramienta que la cambia (`tool`, como `b24`), la `account` de la
 fila y el `profile` con el que ejecutar esa herramienta. Por ejemplo, el agente lee
-`memo deals list status:open --json` y luego ejecuta `b24` con ese perfil, como
+`wcat deals list status:open --json` y luego ejecuta `b24` con ese perfil, como
 `b24 work deals move deal:12 "Quote sent"`.
 
 `profile` solo tiene valor cuando exactamente un perfil de esa herramienta se ha ejecutado en la cuenta. Si no, es
 `null`, `profiles` lista los candidatos y `why` dice qué elegir: tu agente te pregunta cuál usar y nunca elige uno.
 En un grupo nunca se nombra un perfil de una cuenta fuera del grupo. Tus propias negociaciones tienen
-`"writes_with": null`, porque memo las cambia él mismo.
+`"writes_with": null`, porque wcat las cambia él mismo.
 
 ## Teléfonos, enlaces, nombres y direcciones
 
@@ -533,7 +533,7 @@ Necesitas el historial de los chats que quieres buscar guardado en tu ordenador.
 Una **mención** es un valor que las herramientas encontraron en un mensaje: un número de teléfono, una dirección de
 correo, un enlace, un enlace a un documento de Google, el nombre de una persona o una dirección postal. Las herramientas lo buscan en el texto del mensaje, en el texto de sus archivos y en las transcripciones de
 sus notas de voz. También leen tus notas, documentos y correo guardados; en ellos se busca con
-[memo](#buscar-en-el-correo).
+[wcat](#buscar-en-el-correo).
 
 Cada mención se guarda en una forma estándar, así que la búsqueda encuentra un valor se haya escrito como se haya
 escrito. `+1 (555) 010-0100` y `+1 555 010 0100` son un mismo número; también los rusos `8 900 000-00-01` y
@@ -601,16 +601,16 @@ decisiones que tomaste se quedan con sus números.
 
 #### Buscar en el correo
 
-El correo guardado admite los mismos campos. La búsqueda de correo es de [memo](./mail/email.md):
+El correo guardado admite los mismos campos. La búsqueda de correo es de [wcat](./mail/email.md):
 
 ```sh
-memo search mail 'domain:example.com'
-memo search mail 'phone:"+1 555 010 0100"'
-memo search mail 'url:"https://news.example.com/click?id=1"'
-memo search mail 'link:"/click?id=1"'
+wcat search mail 'domain:example.com'
+wcat search mail 'phone:"+1 555 010 0100"'
+wcat search mail 'url:"https://news.example.com/click?id=1"'
+wcat search mail 'link:"/click?id=1"'
 ```
 
-El correo está lleno de enlaces de seguimiento, cada uno en una sola carta. memo guarda ese enlace una vez por
+El correo está lleno de enlaces de seguimiento, cada uno en una sola carta. wcat guarda ese enlace una vez por
 carta, como su sitio, así que `domain:` sigue encontrando todas las cartas. `url:` sigue encontrando una carta por
 el enlace completo: lee el texto de la carta. `link:` encuentra las cartas cuyos enlaces contienen una parte, como
 una ruta o `id=1`; las letras latinas coinciden sin importar mayúsculas. Pon un enlace o una parte entre comillas:
@@ -628,7 +628,7 @@ tg personal mentions show 12
 
 `list` da a cada mención un ID, la fecha, el tipo (`phone`, `email`, `url`, `document`, `person-name`, `place`), el valor, su
 estado y el mensaje. `show` añade el texto alrededor y en cuántos otros lugares aparece el mismo valor. `list` en tg y max solo
-muestra menciones en mensajes; `memo mentions list --source mail` lista las del correo, y `--source notes` o `--source documents` las de notas y documentos.
+muestra menciones en mensajes; `wcat mentions list --source mail` lista las del correo, y `--source notes` o `--source documents` las de notas y documentos.
 
 Para ver solo lo encontrado desde la última vez que miraste:
 
@@ -740,8 +740,8 @@ tg personal mentions places
 
 `confirm` guarda la dirección como un lugar propio, con todo lo que estaba escrito. Todas las menciones de la misma
 dirección lo siguen, y las nuevas se vinculan sin ti. `mentions places` lista los lugares, los más mencionados
-primero. La mayoría de las direcciones están en firmas de correo; [memo](./mail/email.md) lista las menciones del
-correo con `memo mentions list --source mail`.
+primero. La mayoría de las direcciones están en firmas de correo; [wcat](./mail/email.md) lista las menciones del
+correo con `wcat mentions list --source mail`.
 
 ### Mensajes guardados antes
 
@@ -764,8 +764,8 @@ registros, mensajes de error ni registros de ejecución. Nunca se abre un enlace
 
 ### Límites
 
-- `mentions list` de `tg` y `max` muestra solo las menciones en mensajes. Las de [notas y documentos](./memo/notes.md)
-  y del [correo](./mail/email.md) las lista `memo mentions list`.
+- `mentions list` de `tg` y `max` muestra solo las menciones en mensajes. Las de [notas y documentos](./files/notes.md)
+  y del [correo](./mail/email.md) las lista `wcat mentions list`.
 - Vincular un enlace a un sitio web corriente con algo. Ese enlace solo se puede descartar.
 - Lugares que no son direcciones postales: una ciudad sola, el nombre de un edificio, un lugar descrito con palabras.
 - Direcciones fuera de Europa, el Reino Unido y Estados Unidos: puede que se encuentren solo en parte.

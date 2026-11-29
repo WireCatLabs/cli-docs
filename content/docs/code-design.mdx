@@ -49,11 +49,11 @@ graph TB
   Core("cli-core<br>commands, services, store, search, MCP")
   Tg("tg-cli<br>Telegram adapter over mtcute")
   Max("max-cli<br>MAX client, adapter, Bot API")
-  Memo("memo, drive, zm<br>notes, documents, meetings")
+  wcat("wcat, files, drive, zm<br>notes, documents, meetings")
   Core --> Base
   Tg --> Core
   Max --> Core
-  Memo --> Core
+  wcat --> Core
   Tg --> Base
   Max --> Base
 ```

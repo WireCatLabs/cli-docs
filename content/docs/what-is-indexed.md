@@ -156,10 +156,11 @@ Pictures never leave your computer.
 | --- | --- | --- | --- | --- |
 | `tg` | Yes | Yes | Telegram's transcription or a local model | By surroundings and by content |
 | `max` | Yes | Yes | Local model only | By surroundings and by content |
-| `memo` | Mail and notes too, with `search all` | Notes folders: text, tables, PDF, Word, slides | No | No |
+| `wcat` | Mail and notes too, with `search all` | Through Files | No | No |
+| `files` | No | Notes folders: text, tables, PDF, Word, slides | No | No |
 | `drive` | No | Docs, uploaded text, Sheets, PDF, Word, Excel, CSV | No | By content, images up to 25 MB |
 
-Drive leaves scanned PDFs, Slides, audio and video as names only: a word from the file name finds them, and the result says why there is no text. Details: [Drive search](./drive/search.md), [Memo notes](./memo/notes.md), [Telegram search](./tg/search.md), [MAX search](./max/search.md).
+Drive leaves scanned PDFs, Slides, audio and video as names only: a word from the file name finds them, and the result says why there is no text. Details: [Drive search](./drive/search.md), [Files notes](./files/notes.md), [Telegram search](./tg/search.md), [MAX search](./max/search.md).
 
 ## Limits
 
@@ -168,7 +169,7 @@ Drive leaves scanned PDFs, Slides, audio and video as names only: a word from th
 - Office archives (`.odt`, `.ods`, `.xlsx`, `.pptx`, `.epub`) are limited to 1,000 parts and 50 MiB of unpacked text. Pictures inside them count only against the file limit. A file over a limit is reported as too large.
 - Scanned PDFs sent to a model service: 20 pages per document.
 - Picture content search understands English only.
-- Memo keeps at most 200,000 characters of each note file or mail attachment.
+- Files keeps at most 200,000 characters of each note file, and wcat of each mail attachment.
 - A voice note needs a transcript before its words can be found. An image needs a vector before its content can be found.
 
 ## Check the result

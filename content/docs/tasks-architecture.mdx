@@ -10,7 +10,7 @@ use, start with [Tasks](./tasks.md).
 
 The design comes from the approved tasks plan in cli-core
 ([WireCatLabs/cli-core#1216](https://github.com/WireCatLabs/cli-core/pull/1216)). All of it is built
-in cli-core except the parts marked **not built yet**. `tg` and `max` have all of it, except that `serve` in `max` opens only the tasks of auto-reply rules. `memo` lacks agent closes by certainty, follow-ups, the list of 59 categories with its unlisted categories, and duplicate checks that read linked messages; it has categories
+in cli-core except the parts marked **not built yet**. `tg` and `max` have all of it, except that `serve` in `max` opens only the tasks of auto-reply rules. `wcat` lacks agent closes by certainty, follow-ups, the list of 59 categories with its unlisted categories, and duplicate checks that read linked messages; it has categories
 (`tasks update --category`, `category:`), tags and the duplicate check in `tasks add`, but not yet
 `tasks categories`, claims, `tasks related`, `tasks duplicates` or `tasks merge`.
 
@@ -99,7 +99,7 @@ RETURNING id
 
 No row back means that someone else holds the task; the error names who and until when. The holder
 can claim again to extend its own claim. SQLite
-lets one writer in at a time across processes, so the claim is atomic between `tg`, `max`, `memo`
+lets one writer in at a time across processes, so the claim is atomic between `tg`, `max`, `wcat`
 and agents on the same computer. The claim is a **lease**: it ends by itself (30 minutes by default),
 so a crashed agent never holds a task forever. `tasks release` gives it back early, and the owner
 may release any claim; closing a task releases it. `tasks agenda` shows each task's holder and hides
@@ -123,7 +123,7 @@ that an agent is unsure of waits for the owner. `tasks close` tells an agent fro
 
 An agent must pass `--certainty <0..1>` (MCP: `certainty`); without it the close is refused with
 `task.certainty-required`. Two store-wide settings decide what happens, kept in the store, not in a
-profile, because rules and closes in `tg`, `max` and `memo` must agree:
+profile, because rules and closes in `tg`, `max` and `wcat` must agree:
 
 | Setting | Default | What it does |
 | --- | --- | --- |
@@ -145,7 +145,7 @@ with no certainty.
 ## Categories
 
 The category list is one list for every tool, not one per profile or per app, because the rules run in
-`tg`, `max`, `memo` and `messages sync` and must agree. `tg` and `max` read the owner's changes from a shared
+`tg`, `max`, `wcat` and `messages sync` and must agree. `tg` and `max` read the owner's changes from a shared
 settings file, `~/.config/WireCat/config.json` (on Windows, `%APPDATA%\WireCat\Config\config.json`),
 section `task_categories`. The section holds only changes on top of the default list:
 `"<name>": "<meaning> | <words>"` adds or replaces a category (a new one goes before `other`), and `null`
@@ -176,8 +176,8 @@ list does not change the category of existing tasks.
 
 Before the tools read the file, the list was saved in the store (`store_settings`). Such a saved list is
 still the base under the file's changes until the next `config set` or `unset` of a category moves it
-into the file and drops it from the store. `memo` does not read the file yet: it uses a list saved in
-the store, or its own default list. So after `tg` or `max` moves a saved list into the file, `memo` uses
+into the file and drops it from the store. `wcat` does not read the file yet: it uses a list saved in
+the store, or its own default list. So after `tg` or `max` moves a saved list into the file, `wcat` uses
 its own default list. `tasks categories` (MCP
 `tasks_categories`) names the file in `file`. A category that left
 the list while tasks still carry it is named: `tasks categories` lists it under `unlisted` with open and

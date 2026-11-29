@@ -144,7 +144,7 @@ max personal search all invoice
 ```
 
 Cada resultado indica si es un mensaje o una nota. `tg` y `max` no buscan en el correo: lo hace
-`memo search mail`, y `memo search all invoice` busca en mensajes, correo y notas a la vez.
+`wcat search mail`, y `wcat search all invoice` busca en mensajes, correo y notas a la vez.
 
 ## Buscar en otras herramientas
 
@@ -212,9 +212,9 @@ Para quien ejecuta los comandos o quiere afinar lo que hace su agente. Pon delan
 | Todo sobre una persona, en todas las mensajerías | `contacts events` | Necesita las identidades unidas con `contacts link` |
 | Una conversación, cuando recuerdas el tema y no las palabras | `search conversations` | Necesita `conversations rebuild` y `conversations embed` una vez para el chat |
 | Una imagen por lo que muestra | `search messages "dog on a beach"` | Solo en inglés, y el ajuste de imágenes debe estar activado: [Qué se indexa](./what-is-indexed.md#imágenes) |
-| Correo, notas, o no sabes dónde se escribió | `memo search all`, `memo search mail`, `memo search notes` | La respuesta lista las fuentes omitidas y el motivo |
-| Mensajes de todas las mensajerías a la vez | `memo search messages` | Solo mensajes |
-| Una decisión o una promesa | `memo facts list` | Cada hecho enlaza con su evidencia |
+| Correo, notas, o no sabes dónde se escribió | `wcat search all`, `wcat search mail`, `wcat search notes` | La respuesta lista las fuentes omitidas y el motivo |
+| Mensajes de todas las mensajerías a la vez | `wcat search messages` | Solo mensajes |
+| Una decisión o una promesa | `wcat facts list` | Cada hecho enlaza con su evidencia |
 | Un documento de Drive, por palabras o por significado | `drive search` | `--exact` solo para palabras |
 | Un archivo de Drive, por nombre, tipo, carpeta, persona o etiqueta | `drive catalog list` o `drive catalog search` | Solo metadatos, funciona sin conexión |
 
@@ -274,8 +274,8 @@ La respuesta indica si hay más resultados (`has_more`). Eso describe la página
 | `search messages` en `tg` y `max` | `--page <n>`, contando desde 1 |
 | `contacts events` | `--cursor <cursor>`, con el cursor de `page.next` de la respuesta |
 | `mentions list`, `drive catalog list`, `drive catalog search` | `--page <n>` |
-| `memo search notes`, `drive search` | `--offset <n>` |
-| `memo search all`, `memo search mail`, `memo search messages` | Solo `--limit`, hasta 100: acota la consulta |
+| `wcat search notes`, `drive search` | `--offset <n>` |
+| `wcat search all`, `wcat search mail`, `wcat search messages` | Solo `--limit`, hasta 100: acota la consulta |
 
 ### Mantén la salida corta
 
@@ -316,37 +316,37 @@ Para recetas más largas: [Telegram](./tg/recipes.md) y [MAX](./max/recipes.md).
 
 ## Buscar negociaciones del CRM y separar el trabajo
 
-`memo search all` también encuentra las negociaciones y los prospectos que guardó una herramienta de CRM como
+`wcat search all` también encuentra las negociaciones y los prospectos que guardó una herramienta de CRM como
 [`b24`](./b24/usage.md), por las palabras de su título. `--only crm` busca solo entre ellos:
 
 ```sh
-memo search all 'renewal' --only crm
+wcat search all 'renewal' --only crm
 ```
 
-Las personas y las empresas no están en `search all`. Encuéntralas con `memo search people` y
-`memo organizations list`. Una negociación fuera del [alcance de la sincronización](./people.md#de-quién-son-las-negociaciones-que-se-copian)
+Las personas y las empresas no están en `search all`. Encuéntralas con `wcat search people` y
+`wcat organizations list`. Una negociación fuera del [alcance de la sincronización](./people.md#de-quién-son-las-negociaciones-que-se-copian)
 de la cuenta del CRM tampoco aparece.
 
-Un agente que usa el servidor MCP de memo solo ve en `search all` lo que sus
-[permisos](./memo/configuration.md#permissions) le dejan listar. Cuando el servidor niega `deals.list` o
+Un agente que usa el servidor MCP de wcat solo ve en `search all` lo que sus
+[permisos](./wcat/configuration.md#permissions) le dejan listar. Cuando el servidor niega `deals.list` o
 `leads.list`, esos resultados quedan fuera y la respuesta lo dice en un aviso para `crm`. `crm.list` deja fuera toda
 la parte del CRM, y `business.list` deja fuera facturas, pagos, pedidos, contratos, suscripciones, productos y
 monederos. `--only crm` y `--only business` buscan solo en una parte, y se rechazan cuando esa parte está negada.
 Estos permisos no limitan una búsqueda que haces tú mismo en una terminal.
 
 ```sh
-memo search all 'renewal' --only business
+wcat search all 'renewal' --only business
 ```
 
 Una pregunta sobre quién es alguien, o sobre cómo se relacionan una persona, una empresa y una negociación, se
 responde mejor desde su contexto que con una búsqueda. Pide a tu agente que siga este orden:
 
-1. Encontrar el registro: `memo search people`, `memo organizations list` o `memo deals list`.
-2. Leer su contexto: `memo context person:<id>`, `memo organizations context <ref>` o
-   `memo deals context <ref> --brief`.
+1. Encontrar el registro: `wcat search people`, `wcat organizations list` o `wcat deals list`.
+2. Leer su contexto: `wcat context person:<id>`, `wcat organizations context <ref>` o
+   `wcat deals context <ref> --brief`.
 3. Seguir solo las relaciones que pide la pregunta, por ejemplo
-   `memo relationships list kind:reports-to 'to:"person:12"'`.
-4. Buscar las pruebas después, con `memo search all`.
+   `wcat relationships list kind:reports-to 'to:"person:12"'`.
+4. Buscar las pruebas después, con `wcat search all`.
 5. Citar las referencias y nombrar cada hueco que la respuesta lista en «Not read». Una relación `reported` es solo
    la palabra del CRM.
 
@@ -361,21 +361,21 @@ tú. Pon la cuenta del CRM y tu correo de trabajo en `work`, nombra el grupo com
 sus cuentas:
 
 ```sh
-memo groups add work bitrix24:example.bitrix24.com
-memo groups add work email:owner@northstar.example
-memo groups add personal telegram:100
-memo groups add personal email:owner@northstar.example
-memo groups list
-memo work search all 'renewal'
+wcat groups add work bitrix24:example.bitrix24.com
+wcat groups add work email:owner@northstar.example
+wcat groups add personal telegram:100
+wcat groups add personal email:owner@northstar.example
+wcat groups list
+wcat work search all 'renewal'
 ```
 
-Una cuenta puede estar en dos grupos. `memo groups list` muestra cada grupo guardado, luego `all`, y marca cada cuenta
+Una cuenta puede estar en dos grupos. `wcat groups list` muestra cada grupo guardado, luego `all`, y marca cada cuenta
 que otro grupo también tiene. Los duplicados están permitidos, y la lista termina con ellos. También muestra los
 nombres de perfil de cada cuenta en cada herramienta, como el perfil `work` en tg y en b24, cuando esas herramientas ya se han
 ejecutado. Un perfil que se llama como un grupo es solo una sugerencia y nunca mete una cuenta en ese grupo.
 
 ```text
-$ memo groups list
+$ wcat groups list
 work
   bitrix24:example.bitrix24.com
   email:owner@northstar.example  also in personal
@@ -390,40 +390,40 @@ all
 duplicate: email:owner@northstar.example is in work, personal
 ```
 
-`memo groups remove personal email:owner@northstar.example` saca el buzón de `personal`, así que ya no es un
-duplicado, y `all` lo sigue leyendo. `memo groups move telegram:100 personal work` mueve una cuenta en una sola
+`wcat groups remove personal email:owner@northstar.example` saca el buzón de `personal`, así que ya no es un
+duplicado, y `all` lo sigue leyendo. `wcat groups move telegram:100 personal work` mueve una cuenta en una sola
 escritura: primero la cuenta, luego el grupo que deja y luego el grupo al que entra. Un grupo que nunca guardaste no
 existe: una orden que lo nombra se rechaza, y la respuesta lista tus grupos y los perfiles con ese nombre. Tras la
 primera sincronización de una cuenta de CRM que ningún grupo guardado lista, la respuesta de la sincronización sugiere
-`memo groups add work` con esa cuenta. `MEMO_GROUP=work` funciona como la primera palabra para cada orden.
+`wcat groups add work` con esa cuenta. `WCAT_GROUP=work` funciona como la primera palabra para cada orden.
 `--source personal` son tus propias cuentas de mensajería y no el grupo `personal`.
 
 Un grupo acota los mensajes, correos, eventos de calendario, registros del CRM y personas que lee una orden. Lo que
-creas tú en `memo` no pertenece a ninguna cuenta, así que está en todos los grupos: tus notas, proyectos, tareas,
-facturas, recuerdos y hechos. `memo work search all 'renewal'` encuentra la negociación y el correo, y
-`memo personal search all 'renewal'` solo el correo.
+creas tú en `wcat` no pertenece a ninguna cuenta, así que está en todos los grupos: tus notas, proyectos, tareas,
+facturas, recuerdos y hechos. `wcat work search all 'renewal'` encuentra la negociación y el correo, y
+`wcat personal search all 'renewal'` solo el correo.
 
 Una orden que no nombra grupo sigue leyendo todas las cuentas. Para mantener a un agente dentro de un grupo, arranca
-su `memo` con `MEMO_GROUP_LOCK`, por ejemplo `MEMO_GROUP_LOCK=work memo mcp serve`. Con el bloqueo, memo rechaza los
+su `wcat` con `WCAT_GROUP_LOCK`, por ejemplo `WCAT_GROUP_LOCK=work wcat mcp serve`. Con el bloqueo, wcat rechaza los
 mensajes, correos, eventos de calendario, registros del CRM y personas de cuentas fuera del grupo. También rechaza
 otro grupo, `--source all`, una cuenta fuera del grupo y un cambio de los grupos, y el agente no puede quitar el
 bloqueo. Una orden que no sabe mantenerse en un grupo se rechaza entera, así que el bloqueo falla cerrado:
 
 ```text
-$ MEMO_GROUP_LOCK=work memo messages show msg:telegram/100/201/1
-{"error":{"code":"permission_error","reason":"access.denied","message":"this process is locked to group work (MEMO_GROUP_LOCK) — msg:telegram/100/201/1 belongs to an account outside it","details":{"reference":"msg:telegram/100/201/1"},"retry":{"safe":false}}}
+$ WCAT_GROUP_LOCK=work wcat messages show msg:telegram/100/201/1
+{"error":{"code":"permission_error","reason":"access.denied","message":"this process is locked to group work (WCAT_GROUP_LOCK) — msg:telegram/100/201/1 belongs to an account outside it","details":{"reference":"msg:telegram/100/201/1"},"retry":{"safe":false}}}
 
-$ MEMO_GROUP_LOCK=work memo personal search all renewal
-{"error":{"code":"permission_error","reason":"access.denied","message":"this process is locked to group work (MEMO_GROUP_LOCK) — group \"personal\" (first word) is refused","retry":{"safe":false}}}
+$ WCAT_GROUP_LOCK=work wcat personal search all renewal
+{"error":{"code":"permission_error","reason":"access.denied","message":"this process is locked to group work (WCAT_GROUP_LOCK) — group \"personal\" (first word) is refused","retry":{"safe":false}}}
 ```
 
 Lo que el grupo tiene sigue respondiendo. El contexto de Alice con el bloqueo lee solo la cuenta del CRM y cuenta
 las cuentas que dejó fuera sin nombrarlas. Los recuerdos y los hechos dejan fuera las pruebas y fuentes de fuera del
-grupo y dicen cuántas dejaron fuera. `memo relationships list` deja fuera una fila con un extremo que solo vio una
+grupo y dicen cuántas dejaron fuera. `wcat relationships list` deja fuera una fila con un extremo que solo vio una
 cuenta de fuera del grupo. Tus propias tareas siguen visibles:
 
 ```text
-$ MEMO_GROUP_LOCK=work memo context person:3
+$ WCAT_GROUP_LOCK=work wcat context person:3
 Alice  person:3
 ...
 Business
@@ -433,11 +433,11 @@ Organizations
 Not read: other accounts — 2 outside group work
 Read: bitrix24:example.bitrix24.com
 
-$ MEMO_GROUP_LOCK=work memo tasks list project:ATLA
+$ WCAT_GROUP_LOCK=work wcat tasks list project:ATLA
 ATLA-1 · open · chore · ATLA · Follow up on the Acme renewal
 ```
 
-Qué órdenes funcionan con el bloqueo: [el servidor MCP de memo](./memo/mcp.md).
+Qué órdenes funcionan con el bloqueo: [el servidor MCP de wcat](./wcat/mcp.md).
 
 ## Consultas precisas y detalles técnicos
 

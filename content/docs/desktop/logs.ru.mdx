@@ -40,11 +40,11 @@ description: Узнайте, почему инструмент упал, как 
 tg config set record true --defaults
 ```
 
-Настройка действует для всех профилей этого инструмента. Для MAX или WhatsApp напишите `max` или `wa` вместо `tg`. Для Zoom, Google Drive и Memo страница переключатель не предлагает. Задайте настройку сами:
+Настройка действует для всех профилей этого инструмента. Для MAX или WhatsApp напишите `max` или `wa` вместо `tg`. Для Zoom, Google Drive и wcat страница переключатель не предлагает. Задайте настройку сами:
 
 - Zoom: `zm config set record true`.
 - Google Drive: `drive personal config set record true --defaults`. Вместо `personal` напишите любой свой профиль; с `--defaults` настройка действует для всех профилей.
-- Memo: добавьте `"record": true` в файл настроек memo. Где лежит файл, показывает `memo doctor`.
+- wcat: добавьте `"record": true` в файл настроек wcat. Где лежит файл, показывает `wcat doctor`.
 
 Инструмент удаляет запуски старше `keep_runs_for_days` дней. По умолчанию — 30 дней. Где хранятся эти настройки и как их менять, объясняет страница [Настройки](../configuration.mdx).
 
@@ -155,8 +155,8 @@ tg personal runs path 20261025T100000Z-sync-a1b2c3
 - `runs show <id>` показывает один запуск со всеми его шагами. С `--problems` только ошибки, предупреждения и сбои.
 - `runs path <id>` печатает папку с файлами запуска. Ее можно открыть или приложить к отчету.
 
-Подставьте свой инструмент и профиль, например `b24 Anna runs list` или `mail work runs list`. У Zoom и Memo профиля
-нет: `zm runs list`, `memo runs list`. Что делать с найденной ошибкой, объясняет страница
+Подставьте свой инструмент и профиль, например `b24 Anna runs list` или `mail work runs list`. У Zoom и wcat профиля
+нет: `zm runs list`, `wcat runs list`. Что делать с найденной ошибкой, объясняет страница
 [Ошибки и как их исправить](./troubleshooting.mdx).
 
 ## Приватность

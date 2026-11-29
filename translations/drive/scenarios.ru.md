@@ -178,7 +178,7 @@ title: "Пошаговые сценарии"
 
 ## Вместе с другими инструментами
 
-Эти сценарии Memo тоже используют `drive`:
+Эти сценарии wcat тоже используют `drive`:
 
-- [Что мы решили про X — по всем источникам](https://wirecat.dev/en/docs/memo/scenarios#decision-trail): `memo guide decision-trail`
-- [Один человек во всех инструментах](https://wirecat.dev/en/docs/memo/scenarios#person-brief): `memo guide person-brief`
+- [Что мы решили про X — по всем источникам](https://wirecat.dev/en/docs/wcat/scenarios#decision-trail): `wcat guide decision-trail`
+- [Один человек во всех инструментах](https://wirecat.dev/en/docs/wcat/scenarios#person-brief): `wcat guide person-brief`

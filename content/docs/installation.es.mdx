@@ -43,13 +43,16 @@ las herramientas y abre el inicio de sesión de cada una. [Qué hace la aplicaci
 <a id="next-ask-your-agent" />
 <a id="troubleshooting" />
 <a id="memo" />
+<a id="wcat" />
+<a id="files" />
 <a id="tg" />
 <a id="max" />
 <a id="wa" />
 
 | Quieres usar | Instalación y conexión |
 |---|---|
-| Notas o archivos locales | [Instalar Memo](./memo/installation.md); basta una carpeta para empezar: consulta [Markdown y Obsidian](./markdown.mdx) |
+| Notas o archivos locales | [Instalar Files](./files/installation.md); basta una carpeta para empezar: consulta [Markdown y Obsidian](./markdown.mdx) |
+| Una persona o un proyecto en todas tus fuentes | [Instalar wcat](./wcat/installation.md) |
 | Chats de Telegram | [Instalar Telegram](./tg/installation.md); para un bot, usa [su configuración](./tg/bot.md) |
 | Chats de WhatsApp | [Instalar WhatsApp](./wa/installation.md); los números empresariales usan [Cloud API](./wa/bot.md) |
 | Un espacio de trabajo de Slack | [Instalar Slack](./slk/installation.md) desde npm, crear tu propia app de Slack desde un enlace e iniciar sesión con su User OAuth Token |
@@ -154,7 +157,7 @@ Telegram, WhatsApp y MAX se instalan sin ejecutar ningún script, así que ni pn
 aprobar nada. Las versiones antiguas mostraban `install scripts not yet covered by allowScripts` con
 npm, o `Ignored build scripts` con pnpm. Actualiza la herramienta y el aviso desaparece.
 
-Memo aún tiene un pequeño script de instalación. Con npm añade el comando `wcat`. Con pnpm, ejecuta
+wcat aún tiene un pequeño script de instalación. Con npm añade el comando `wcat`. Con pnpm, ejecuta
 una vez `wcat-wirecat skill install --for all` tras la instalación: ese primer arranque añade `wcat`
 y da a tus agentes sus instrucciones.
 
@@ -199,7 +202,7 @@ una carpeta pequeña y responda una pregunta con una fuente:
 - **Mensajes:** mostrar algunos chats, recuperar el periodo necesario y encontrar un mensaje conocido.
   [Historial de Telegram](./tg/archive.md) · [historial de MAX](./max/archive.md).
 - **Archivos o correo:** importar una carpeta elegida o un buzón configurado y buscar una frase conocida.
-  [Memo](./memo/index.md) · [correo](./mail/email.md).
+  [Files](./files/index.md) · [correo](./mail/email.md).
 - **Drive:** importar una carpeta elegida y abrir el documento del resultado.
   [Primera importación de Drive](./drive/usage.md).
 - **Reuniones:** recuperar o importar una transcripción y leer un fragmento citado.

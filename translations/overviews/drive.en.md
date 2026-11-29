@@ -12,7 +12,7 @@ you the document's title and its Google link. It can also read a folder tree, li
 change a Google file when you allow it.
 
 `drive` keeps the copy in the local store, one SQLite database file on your computer that every WireCat tool shares.
-Your chats, mail and notes are there too, so [Memo](/en/docs/memo) can find a document together with the conversation
+Your chats, mail and notes are there too, so [wcat](/en/docs/wcat) can find a document together with the conversation
 about it. To start, you need a Google account with access to the folders.
 
 **On this page:**

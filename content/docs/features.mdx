@@ -6,7 +6,7 @@ description: "Give your AI agent context from messages, people, notes and files,
 
 Ask your AI agent about your own work and get an answer you can check. "What did we agree with Acme?", "Who is waiting for my reply?", "What was decided on Tuesday's call?" The agent answers from your chats, mail, calls and documents, and shows the message or passage behind each part of the answer.
 
-You connect the sources you use, one tool for each, and keep the agent you already like: Claude Code, Codex, ChatGPT or another. Everything the tools copy stays on your computer, in one local store. Memo, the notes tool, searches your messages, mail, notes, meetings and deals there at once. Start with one tool, for the source you use most: [Installation](./installation.mdx).
+You connect the sources you use, one tool for each, and keep the agent you already like: Claude Code, Codex, ChatGPT or another. Everything the tools copy stays on your computer, in one local store. wcat searches your messages, mail, notes, meetings and deals there at once. Start with one tool, for the source you use most: [Installation](./installation.mdx).
 
 What you can do:
 
@@ -57,7 +57,7 @@ Your agent can save a reply as a draft in a Telegram chat or in the Drafts folde
 
 ## Search and sources
 
-Find an older message by words, person, chat or date, or look for a topic by meaning when semantic search is configured. Open the surrounding messages to understand a result. Search can combine stored messages, imported notes and mail through Memo.
+Find an older message by words, person, chat or date, or look for a topic by meaning when semantic search is configured. Open the surrounding messages to understand a result. Search can combine stored messages, notes imported by Files and mail through wcat.
 
 The local archive contains the history you downloaded. An empty result does not prove that a message never existed: check the period covered and import results. Word search can work locally without an AI provider; search by meaning needs additional setup.
 
@@ -87,17 +87,17 @@ Ask where a deal stands, who is responsible for it and what the client was told 
 
 ## Notes, files and email
 
-Use Memo to import selected folders, including Obsidian notes, search readable file contents and keep notes linked to people or messages. Imported files retain source references; notes you create can be edited and exported. Tags help you collect related sources without changing the originals.
+Use Files to import selected folders, including Obsidian notes, search readable file contents and keep notes linked to people or messages. Imported files retain source references; notes you create can be edited and exported. Tags help you collect related sources without changing the originals.
 
-The mail tool, `mail`, copies your mail into the same local store, and Memo searches it next to your notes and messages. Memo reads the messenger history other tools already downloaded; it does not connect to a messenger itself. Some document formats need optional readers, and scanned pages need text recognition first.
+The mail tool, `mail`, copies your mail into the same local store, and wcat searches it next to your notes and messages. wcat reads the messenger history other tools already downloaded; it does not connect to a messenger itself. Some document formats need optional readers, and scanned pages need text recognition first.
 
-[Notes and files](./memo/index.md) · [Email](./mail/email.md)
+[Notes and files](./files/index.md) · [Email](./mail/email.md)
 
 ## Tasks and memory
 
 Keep the questions you have not answered and the promises others made you as tasks, so they do not get lost in your chats. Ask for today's agenda, turn a message into a task and close it when it is done. The agent can also remember what it learned, such as a preference or a decision, with the sources that show it, and you choose what is kept.
 
-[Tasks](./tasks.md) · [Memories and facts](./memo/memories.md)
+[Tasks](./tasks.md) · [Memories and facts](./wcat/memories.md)
 
 ## Bots
 
@@ -150,6 +150,7 @@ Exact messenger operations, supported differences and command syntax belong in t
 - **WordPress:** [start here](./wordpress/index.md), [daily use](./wordpress/usage.md), [permissions](./wordpress/permissions.md) and [commands](./wordpress/commands.md).
 - **Linear:** [start here](./linear/index.md), [daily use](./linear/usage.md), [settings and permissions](./linear/configuration.md) and [commands](./linear/commands.md).
 - **Slack:** [start here](./slk/index.md), [daily use](./slk/usage.md), [settings and permissions](./slk/configuration.md) and [commands](./slk/commands.md).
-- **Memo:** [notes and files](./memo/index.md) and [email](./mail/email.md).
+- **Files:** [notes and files](./files/index.md).
+- **wcat:** [email](./mail/email.md) and [memories](./wcat/memories.md).
 
 Future sources and workflows are described in the [roadmap](./roadmap.md); a planned integration is not an available capability. Start with [a first task](./first-tasks.mdx) and check the sources behind the result.

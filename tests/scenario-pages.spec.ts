@@ -5,7 +5,7 @@ const pages = [
   { tool: "max", first: "agent-on-a-timer", command: "max review 'date>1d' --unanswered 4h", crossTool: true },
   { tool: "drive", first: "agent-access", command: "drive personal mcp serve --read-only", crossTool: true },
   { tool: "zm", first: "archive-recordings", command: "zm personal recordings schedule run daily", crossTool: true },
-  { tool: "memo", first: "decision-trail", command: "tg personal contacts context Kai", crossTool: false },
+  { tool: "wcat", first: "decision-trail", command: "tg personal contacts context Kai", crossTool: false },
 ]
 const headings = { en: "step by step", ru: "Пошаговые сценарии", es: "paso a paso" }
 const sidebarNames = { en: "Scenarios", ru: "Сценарии", es: "Escenarios" }
@@ -30,7 +30,7 @@ for (const lang of ["en", "ru", "es"] as const)
           .locator("#nd-sidebar")
           .locator(`a[href="/${lang}/docs/${tool}/scenarios"]`, { hasText: sidebarNames[lang] }),
       ).toHaveCount(1)
-      if (crossTool) await expect(body.locator(`a[href="/${lang}/docs/memo/scenarios#person-brief"]`)).toBeVisible()
+      if (crossTool) await expect(body.locator(`a[href="/${lang}/docs/wcat/scenarios#person-brief"]`)).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
       const prefix = lang === "en" ? "" : `${lang}/`
       const markdown = await request.get(`/llms.mdx/docs/${prefix}${tool}/scenarios/content.md`)

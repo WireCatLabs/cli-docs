@@ -68,7 +68,7 @@ Notas sobre las marcas:
 
 - **Buscar lo que se dijo.** `pbx search meetings` encuentra una llamada por las palabras dichas en ella. Con un
   modelo de texto en tu ordenador, también la encuentra por su sentido, sin palabras en común. Las llamadas están en el
-  almacén de WireCat, así que `memo` también las encuentra junto a tus chats y tu correo. FreePBX busca transcripciones por las etiquetas que configures. ai-call-notes escribe el texto en una tabla
+  almacén de WireCat, así que `wcat` también las encuentra junto a tus chats y tu correo. FreePBX busca transcripciones por las etiquetas que configures. ai-call-notes escribe el texto en una tabla
   de SQLite y te deja la búsqueda a ti.
 - **Resúmenes.** `pbx` no hace resúmenes propios. Tu agente lee la transcripción y escribe uno. Scribe hace
   resúmenes solo en inglés. ai-call-notes envía el texto de la transcripción a Anthropic u OpenAI para su resumen.

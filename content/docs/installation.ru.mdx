@@ -43,13 +43,16 @@ Linux. Оно устанавливает и обновляет эти инстр
 <a id="next-ask-your-agent" />
 <a id="troubleshooting" />
 <a id="memo" />
+<a id="wcat" />
+<a id="files" />
 <a id="tg" />
 <a id="max" />
 <a id="wa" />
 
 | С чем работать | Установка и подключение |
 |---|---|
-| Заметки или локальные файлы | [Установить Memo](./memo/installation.md); для начала достаточно папки: см. [Markdown и Obsidian](./markdown.mdx) |
+| Заметки или локальные файлы | [Установить Files](./files/installation.md); для начала достаточно папки: см. [Markdown и Obsidian](./markdown.mdx) |
+| Один человек или проект во всех ваших источниках | [Установить wcat](./wcat/installation.md) |
 | Чаты Telegram | [Установить Telegram](./tg/installation.md); для бота — [настройка бота](./tg/bot.md) |
 | Чаты WhatsApp | [Установить WhatsApp](./wa/installation.md); для бизнес-номеров — [настройка Cloud API бота](./wa/bot.md) |
 | Рабочее пространство Slack | [Установить Slack](./slk/installation.md) из npm, затем создать свое приложение Slack по ссылке и войти с его User OAuth Token |
@@ -154,7 +157,7 @@ Telegram, WhatsApp и MAX ставятся без скриптов устано�
 разрешить. Старые версии писали `install scripts not yet covered by allowScripts` в npm или
 `Ignored build scripts` в pnpm. Обновите инструмент, и предупреждение исчезнет.
 
-У Memo пока остался небольшой скрипт установки. С npm он добавляет команду `wcat`. С pnpm один раз
+У wcat пока остался небольшой скрипт установки. С npm он добавляет команду `wcat`. С pnpm один раз
 выполните после установки `wcat-wirecat skill install --for all`: первый запуск добавит `wcat` и
 поставит агентам инструкции.
 
@@ -196,7 +199,7 @@ pnpm add -g @wirecat/tg-cli @wirecat/whatsapp-cli @wirecat/max-cli
 - **Переписка:** показать несколько чатов, загрузить нужный период и найти известное сообщение.
   [История Telegram](./tg/archive.md) · [история MAX](./max/archive.md).
 - **Файлы или почта:** импортировать выбранную папку или настроенный почтовый ящик и найти знакомую фразу.
-  [Memo](./memo/index.md) · [почта](./mail/email.md).
+  [Files](./files/index.md) · [почта](./mail/email.md).
 - **Drive:** импортировать одну выбранную папку и открыть документ из результата.
   [Первый импорт Drive](./drive/usage.md).
 - **Встречи:** получить или импортировать одну расшифровку и прочитать фрагмент со ссылкой.

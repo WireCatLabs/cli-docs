@@ -42,13 +42,16 @@ skills and opens each tool's sign-in. [What the app does](./desktop/index.mdx).
 <a id="next-ask-your-agent" />
 <a id="troubleshooting" />
 <a id="memo" />
+<a id="wcat" />
+<a id="files" />
 <a id="tg" />
 <a id="max" />
 <a id="wa" />
 
 | You want to use | Installation and connection |
 |---|---|
-| Notes or local files | [Install Memo](./memo/installation.md); a folder is enough to begin: see [Markdown and Obsidian](./markdown.mdx) |
+| Notes or local files | [Install Files](./files/installation.md); a folder is enough to begin: see [Markdown and Obsidian](./markdown.mdx) |
+| One person or project across all your sources | [Install wcat](./wcat/installation.md) |
 | Telegram chats | [Install Telegram](./tg/installation.md); for a bot, use [bot setup](./tg/bot.md) |
 | WhatsApp chats | [Install WhatsApp](./wa/installation.md); business numbers use [Cloud API bot setup](./wa/bot.md) |
 | A Slack workspace | [Install Slack](./slk/installation.md) from npm, then make your own Slack app from a link and sign in with its User OAuth Token |
@@ -146,7 +149,7 @@ Telegram, WhatsApp and MAX install without running any script, so neither pnpm n
 approve one. Older versions printed `install scripts not yet covered by allowScripts` with npm, or
 `Ignored build scripts` with pnpm. Update the tool and the warning goes away.
 
-Memo still has a small install script. With npm it adds the `wcat` command. With pnpm, run
+wcat still has a small install script. With npm it adds the `wcat` command. With pnpm, run
 `wcat-wirecat skill install --for all` once after the install: this first start adds `wcat` and gives
 your agents its instructions.
 
@@ -187,7 +190,7 @@ small folder, and answer one question with a source:
 - **Messages:** show a few chats, retrieve the period you need and find a known message.
   [Telegram history](./tg/archive.md) · [MAX history](./max/archive.md).
 - **Files or email:** import a chosen folder or configured mailbox and find a known phrase.
-  [Memo](./memo/index.md) · [email](./mail/email.md).
+  [Files](./files/index.md) · [email](./mail/email.md).
 - **Drive:** import one selected folder and open the document behind a result.
   [First Drive import](./drive/usage.md).
 - **Meetings:** retrieve or import one transcript and read a cited passage.

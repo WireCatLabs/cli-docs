@@ -89,7 +89,8 @@ import { wordsFor } from "./words"
 
 export const sidebarIcons = {
   features: LayoutGrid,
-  memo: NotebookPen,
+  wcat: NotebookPen,
+  files: FolderOpen,
   organize: Layers,
   drive: FolderOpen,
   notion: NotebookText,
@@ -201,7 +202,7 @@ export const sidebarIcons = {
 
 const folderIcons = {
   mail: Mail,
-  memo: NotebookPen,
+  wcat: NotebookPen,
   pbx: PhoneCall,
   desktop: Monitor,
 }
@@ -336,7 +337,7 @@ export function withFoldingSections(children: Node[]): Node[] {
 
 // A tool's menu name, where it differs from its name elsewhere on the site.
 const folderNames: Record<string, Record<string, string>> = {
-  memo: { en: "Notes (Memo)", ru: "Заметки (Memo)", es: "Notas (Memo)" },
+  files: { en: "Notes (Files)", ru: "Заметки (Files)", es: "Notas (Files)" },
 }
 
 /** One navigation tree on every page: tool folders expand, never replace the shared menu. */
@@ -356,7 +357,7 @@ export function unifiedDocsTree(tree: Root, lang = "en"): Root {
     }
     if (node.type !== "page") return node
     const slug =
-      /\/docs\/(tg|max|wa|drive|notion|gcal|mail|memo|zm|ydisk|b24|amo|attio|hubspot|pbx|wordpress|linear|slk)\/?$/.test(
+      /\/docs\/(tg|max|wa|drive|notion|gcal|mail|wcat|files|zm|ydisk|b24|amo|attio|hubspot|pbx|wordpress|linear|slk)\/?$/.test(
         node.url,
       )
         ? "index"

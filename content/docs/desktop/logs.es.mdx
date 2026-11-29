@@ -40,11 +40,11 @@ Para guardar todas las ejecuciones de una herramienta que lo permita, abre **Aju
 tg config set record true --defaults
 ```
 
-Esto se aplica a todos los perfiles de esa herramienta. Para MAX o WhatsApp, escribe `max` o `wa` en lugar de `tg`. La página no ofrece el interruptor para Zoom, Google Drive y Memo. Cambia el ajuste tú mismo:
+Esto se aplica a todos los perfiles de esa herramienta. Para MAX o WhatsApp, escribe `max` o `wa` en lugar de `tg`. La página no ofrece el interruptor para Zoom, Google Drive y wcat. Cambia el ajuste tú mismo:
 
 - Zoom: `zm config set record true`.
 - Google Drive: `drive personal config set record true --defaults`. Escribe cualquiera de tus perfiles en lugar de `personal`; con `--defaults` el ajuste se aplica a todos.
-- Memo: añade `"record": true` al archivo de configuración de memo. `memo doctor` muestra dónde está.
+- wcat: añade `"record": true` al archivo de configuración de wcat. `wcat doctor` muestra dónde está.
 
 Una herramienta borra las ejecuciones con más de `keep_runs_for_days` días. El valor por defecto es 30 días. [Configuración](../configuration.mdx) explica dónde se guardan estos ajustes y cómo cambiarlos.
 
@@ -157,8 +157,8 @@ tg personal runs path 20261025T100000Z-sync-a1b2c3
   fallos.
 - `runs path <id>` imprime la carpeta con los archivos de la ejecución. Puedes abrirla o añadirla a un informe.
 
-Pon tu herramienta y tu perfil, por ejemplo `b24 Anna runs list` o `mail work runs list`. Zoom y Memo no tienen
-perfil: `zm runs list`, `memo runs list`. Qué hacer con el error que encuentres se explica en
+Pon tu herramienta y tu perfil, por ejemplo `b24 Anna runs list` o `mail work runs list`. Zoom y wcat no tienen
+perfil: `zm runs list`, `wcat runs list`. Qué hacer con el error que encuentres se explica en
 [Errores y cómo resolverlos](./troubleshooting.mdx).
 
 ## Privacidad

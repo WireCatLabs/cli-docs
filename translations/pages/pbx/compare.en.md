@@ -63,7 +63,7 @@ Notes on the marks:
 
 - **Search what was said.** `pbx search meetings` finds a call by the words said in it. With a text model on
   your computer, it also finds a call by its meaning, with no word in common. The calls are in the WireCat store, so
-  `memo` finds them next to your chats and mail too. FreePBX searches
+  `wcat` finds them next to your chats and mail too. FreePBX searches
   transcripts by the tags you set up. ai-call-notes writes the text into a SQLite table and leaves the search to you.
 - **Summaries.** `pbx` makes no summary of its own. Your agent reads the transcript and writes one. Scribe
   makes summaries in English only. ai-call-notes sends the transcript text to Anthropic or OpenAI for its summary.

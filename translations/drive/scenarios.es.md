@@ -178,7 +178,7 @@ En la terminal: `drive guide set-up`
 
 ## Con otras herramientas
 
-Estos escenarios de Memo también usan `drive`:
+Estos escenarios de wcat también usan `drive`:
 
-- [Qué decidimos sobre X, en todas las fuentes](https://wirecat.dev/en/docs/memo/scenarios#decision-trail): `memo guide decision-trail`
-- [Una persona en todas las herramientas](https://wirecat.dev/en/docs/memo/scenarios#person-brief): `memo guide person-brief`
+- [Qué decidimos sobre X, en todas las fuentes](https://wirecat.dev/en/docs/wcat/scenarios#decision-trail): `wcat guide decision-trail`
+- [Una persona en todas las herramientas](https://wirecat.dev/en/docs/wcat/scenarios#person-brief): `wcat guide person-brief`

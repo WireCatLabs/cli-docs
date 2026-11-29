@@ -190,7 +190,7 @@ export default async function Page(props: Props) {
             {tool && page.slugs.at(-1) === "installation" && (
               <DesktopTip
                 name={tool.displayName ?? (tool.name === "tg" ? "Telegram" : "MAX")}
-                signIn={tool.name !== "memo"}
+                signIn={tool.name !== "wcat" && tool.name !== "files"}
                 lang={lang}
               />
             )}

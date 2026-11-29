@@ -17,7 +17,7 @@ Las herramientas:
 
 - **mail**: esta herramienta. Copia un buzón por IMAP en el almacén compartido, busca y lee, organiza el buzón en el
   servidor (marcas, mover, papelera, carpetas, borradores) y envía correo por SMTP.
-  [memo](../memo/mail.md) busca en el mismo correo junto con tus chats y notas.
+  [wcat](../wcat/mail.md) busca en el mismo correo junto con tus chats y notas.
 - **[Himalaya](https://github.com/pimalaya/himalaya)**: una línea de comandos en Rust para correo por IMAP, SMTP, JMAP,
   Gmail, Microsoft Graph, Maildir y mbox (v2.2.1, 2 de octubre de 2026).
 - **[mu](https://github.com/djcb/mu)**: indexa un Maildir en una base de búsqueda, con una línea de comandos de búsqueda
@@ -84,7 +84,7 @@ dónde se encontró. `--offline` se queda en el almacén.
 ² `attachments list` y `attachments download` leen los archivos de un correo desde el servidor y los guardan legibles
 solo por ti. `mail` también encuentra correos por el texto dentro de los adjuntos.
 
-³ El almacén es compartido con las demás herramientas de WireCat. `mail` busca en su propio buzón; [memo](../memo/mail.md)
+³ El almacén es compartido con las demás herramientas de WireCat. `mail` busca en su propio buzón; [wcat](../wcat/mail.md)
 busca en todos los buzones junto con chats y notas.
 
 ⁴ Las marcas, los movimientos, las copias y las carpetas cambian el buzón en el servidor. Una eliminación mueve el

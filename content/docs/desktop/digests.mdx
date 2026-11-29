@@ -13,7 +13,7 @@ in one click, so you go from "Anna waits for an answer" straight to Anna's messa
 it runs, what it reads, where it is sent and which agent writes it.
 
 **Digests** has its own page in the sidebar, after **Tasks**, with three tabs: **Digests** to read them, **Inbox**
-for your mail sorted by the AI model, and **Settings** to set digests up. It needs Memo, the tool that keeps your chats, mail and meetings on this computer, and one coding agent
+for your mail sorted by the AI model, and **Settings** to set digests up. It needs wcat, the tool that keeps your chats, mail and meetings on this computer, and one coding agent
 here, such as Claude Code, Gemini CLI or OpenCode. Digests is marked beta: a β beside its name means the section is
 new and lightly tested.
 
@@ -32,7 +32,7 @@ new and lightly tested.
 
 ## Before you start
 
-- **Memo** is installed on the **Tools** page. Without it, the page offers to install it.
+- **wcat** is installed on the **Tools** page. Without it, the page offers to install it.
 - **An agent that can write digests.** The digest is written by a coding agent on this computer. Claude Code, Gemini
   CLI and OpenCode can do it. Codex can do it after you agree to a warning, see [Choose the agent](#choose-the-agent).
   The list in the app's **Settings** (at the bottom of the sidebar), **Agent for background jobs**, says why any other
@@ -133,7 +133,7 @@ with the agent you chose in **Settings**, **Agent for background jobs**.
   the dialog says that a cost limit cannot stop it.
 - **Codex** follows its own limits, not WireCat's list of allowed commands. To use it, tick the box that says Codex may
   run any program on this computer while it writes this digest. Without the tick, **Create** and **Save** wait.
-- Agents that Memo never runs on a schedule are listed under the field, with the reason.
+- Agents that wcat never runs on a schedule are listed under the field, with the reason.
 
 [Agent for background jobs](./ai-model.mdx#agent-for-background-jobs) explains the choice in Settings, which the mail
 agent uses too.
@@ -142,7 +142,7 @@ agent uses too.
 
 Each digest shows its **Name**, **How often**, **Takes from**, **Sends to**, its last **Run** with what it cost and the
 next one, and an **On schedule** switch. A digest that cannot run until you act shows **Waits for you**. **Other
-schedules** below lists other jobs Memo runs on a timer, such as the mail agent, and where to change each.
+schedules** below lists other jobs wcat runs on a timer, such as the mail agent, and where to change each.
 
 <DesktopShot
   shot="digest-settings"
