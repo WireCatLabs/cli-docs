@@ -13,7 +13,7 @@ export function useThemeToggle(root: RefObject<HTMLElement | null>, lang: string
       (
         {
           en: dark ? "Switch to light theme" : "Switch to dark theme",
-          ru: dark ? "Включить светлую тему" : "Включить тёмную тему",
+          ru: dark ? "Включить светлую тему" : "Включить темную тему",
           es: dark ? "Cambiar al tema claro" : "Cambiar al tema oscuro",
         } as Record<string, string>
       )[lang] ?? "Switch theme"

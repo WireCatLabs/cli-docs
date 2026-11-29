@@ -52,7 +52,7 @@ for (const lang of ["en", "ru", "es"]) {
 
 const copy = {
   en: { indexing: "From saved content", paths: "Three paths", terms: "stemming", source: "meeting transcripts" },
-  ru: { indexing: "От сохранённого текста", paths: "Три пути", terms: "стемминг", source: "расшифровок встреч" },
+  ru: { indexing: "От сохраненного текста", paths: "Три пути", terms: "стемминг", source: "расшифровок встреч" },
   es: {
     indexing: "Del contenido guardado",
     paths: "Tres vías",

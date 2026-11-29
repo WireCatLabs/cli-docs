@@ -71,15 +71,15 @@ At the end, offer to install the zm skill for my agent: zm skill install --for a
   ru: {
     wa: (pkg) => `Установи wa через npm install -g ${pkg}. Сначала проверь Node.js 22.16+ (ветка 22.x) или 24+ и npm.
 Прочитай https://wirecat.dev/ru/docs/wa/installation и wa personal setup --help. Объясни привязку устройства и помоги выбрать аккаунт и имя профиля до запуска настройки; personal — пример.
-Я отсканирую QR-код в WhatsApp на телефоне, в разделе связанных устройств. Телефон присылает историю частями несколько минут и только пока на нём открыт WhatsApp: я держу его открытым, а сразу после связывания выполни wa personal server install и wa personal server start, чтобы serve сохранил остальные части.
+Я отсканирую QR-код в WhatsApp на телефоне, в разделе связанных устройств. Телефон присылает историю частями несколько минут и только пока на нем открыт WhatsApp: я держу его открытым, а сразу после связывания выполни wa personal server install и wa personal server start, чтобы serve сохранил остальные части.
 Затем выполни wa personal doctor с выбранным мной профилем и предложи установить навык wa для моего агента. Ничего не отправляй.`,
     drive: (
       pkg,
     ) => `Установи drive через npm install -g ${pkg}. Перед этим проверь Node.js 22.16+ (ветка 22.x) или 24+ и npm.
-Прочитай drive personal session start --help (personal — имя профиля, подойдёт любое), затем помоги выполнить эту команду.
-Сначала предупреди: Google может отказать во входе через приложение WireCat или остановить его предупреждением; тогда я использую своё приложение Google. Что делать — на https://wirecat.dev/ru/docs/drive/installation.
-Проверь, что профиль сохранён: drive session list --json.
-Затем помоги выбрать первую папку (drive personal folders --help) и импортировать её командой drive personal sync.`,
+Прочитай drive personal session start --help (personal — имя профиля, подойдет любое), затем помоги выполнить эту команду.
+Сначала предупреди: Google может отказать во входе через приложение WireCat или остановить его предупреждением; тогда я использую свое приложение Google. Что делать — на https://wirecat.dev/ru/docs/drive/installation.
+Проверь, что профиль сохранен: drive session list --json.
+Затем помоги выбрать первую папку (drive personal folders --help) и импортировать ее командой drive personal sync.`,
     wcat: (
       pkg,
     ) => `Установи wcat через npm install -g ${pkg}. Перед этим проверь Node.js 22.16+ (ветка 22.x) или 24+ и npm.
@@ -214,7 +214,7 @@ At the end, offer to install the ${tool} skill for my agent.`,
       expand: "Показать запрос целиком",
       collapse: "Свернуть",
       browser: "Браузер показывает инструкцию; установку на вашем компьютере выполняет агент или терминал.",
-      nodeHelp: "Если Node.js ещё нет, попросите агента подготовить компьютер.",
+      nodeHelp: "Если Node.js еще нет, попросите агента подготовить компьютер.",
       nodePrompt: `Проверь, установлены ли Node.js и npm.
 Если нужно, установи подходящую стабильную версию Node.js с npm для моей операционной системы: 22.19+ (ветка 22.x) или 24+.
 Проверь node --version и npm --version, затем продолжи настройку мессенджера.`,
@@ -224,7 +224,7 @@ At the end, offer to install the ${tool} skill for my agent.`,
       prompt: (tool, pkg) =>
         toolPrompts.ru[tool]?.(pkg) ??
         `Установи ${tool} через npm install -g ${pkg}.
-Прочитай ${tool} setup --help, предупреди о шагах и что понадобится около пяти минут, затем помоги выполнить ${tool} personal setup (personal — имя профиля, подойдёт любое).
+Прочитай ${tool} setup --help, предупреди о шагах и что понадобится около пяти минут, затем помоги выполнить ${tool} personal setup (personal — имя профиля, подойдет любое).
 Выполни ${tool} personal doctor и предложи следующие шаги.
 Перед установкой проверь Node.js ${nodeMinimum(tool)}+ (ветка 22.x) или 24+ и npm; если нужно, помоги их установить.
 В конце предложи установить ${tool} skill для моего агента.`,

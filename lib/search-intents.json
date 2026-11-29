@@ -2,7 +2,7 @@
   {
     "pages": ["tg/troubleshooting", "max/troubleshooting"],
     "phrases": {
-      "ru": "Команда {tool} не найдена. command not found. Не запускается после установки. Не добавилось в PATH. Windows не распознаёт команду.",
+      "ru": "Команда {tool} не найдена. command not found. Не запускается после установки. Не добавилось в PATH. Windows не распознает команду.",
       "en": "{tool} command not found. Cannot run after installation. Missing PATH. Windows does not recognize the command.",
       "es": "No se encuentra el comando {tool}. command not found. No funciona tras instalar. Falta PATH. Windows no reconoce el comando."
     }
