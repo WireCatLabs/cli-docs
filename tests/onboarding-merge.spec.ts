@@ -30,7 +30,7 @@ for (const lang of ["en", "ru", "es"] as const) {
             await expect(main.locator("pre").filter({ hasText: "node --version" }).first()).toBeVisible()
           else {
             // The group is "Start here"; its first page has its own name so the two labels differ.
-            const title = { en: "Overview", ru: "Обзор", es: "Resumen" }[lang]
+            const title = { en: "Getting started", ru: "Начало работы", es: "Primeros pasos" }[lang]
             const heading = {
               en: "Connect your AI agent to your chats, mail and documents",
               ru: "Подключите ИИ-агента к чатам, почте и документам",
