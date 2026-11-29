@@ -63,11 +63,14 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           if git diff --quiet "$BASE_SHA" HEAD -- tools.json translations scripts/docs-corrections.json scripts/sync.ts \
-            scripts/localize.ts .github/workflows/standards.yml; then
+            scripts/localize.ts scripts/scenarios.ts scripts/docs-opening.ts scripts/docs-opening.json \
+            .github/workflows/standards.yml; then
             echo "No pin, translation or correction changed"
             exit 0
           fi
           pnpm sync
+          # The scenario pages exist only after sync; the opening check above could not see them.
+          pnpm docs:opening
       - name: Scan new commits for secrets
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
