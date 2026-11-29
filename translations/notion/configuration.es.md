@@ -29,9 +29,9 @@ envía, como `api.patch-page` para `documents delete`, así que denegar esa oper
 
 ## Registros de ejecución
 
-Un comando que falla se guarda como ejecución, para `notion runs list` y `runs show`. Un comando que añades y que hace
-su trabajo en `context.run` se guarda también cuando sale bien, salvo que `record` sea `false` (entonces solo los
-fallos) o que se ejecute con `--no-record`. `documents`, `databases` y `session status --check` hacen su trabajo dentro
-de una ejecución, así que `--record` las guarda. `record_input` decide si una ejecución guarda las palabras que
-escribiste. Es `true` salvo que lo pongas en `false`. Los secretos se ocultan siempre. Consulta
+Cada comando que falla se guarda como ejecución, así que `notion runs list` y `runs show` te dicen qué pasó.
+`documents`, `databases`, `comments` y `session status --check` se guardan también cuando salen bien. Pon `record` en
+`false` para guardar solo los fallos. Añade `--no-record` para no guardar nada de un comando, o `--record` para guardar
+un éxito que no se guardaría. Una ejecución guarda la línea de comandos tal como la escribiste. Con `record_input` en
+`false`, oculta cada valor que puede ser tu texto. Los secretos se ocultan siempre. Consulta
 [Seguridad](./security.md).
