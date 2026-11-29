@@ -2,17 +2,13 @@
 title: "Uso"
 ---
 
-Encuentra una negociación, muévela o mira qué cambió durante la noche con un comando corto, el mismo que ejecuta tu
-agente. La API REST de Bitrix24 habla con nombres de métodos, códigos de campo como `UF_CRM_…` e ids de etapa como
-`C1:WON`, y `b24` acepta en su lugar nombres de etapa y etiquetas de campo.
+Mira qué negociaciones están atascadas en una etapa, mueve una o lee qué cambió durante la noche, con comandos que
+aceptan nombres de etapa y etiquetas de campo tal como los muestra tu portal. Tu agente ejecuta los mismos comandos
+cuando se lo pides con tus propias palabras.
 
-Encuentras las negociaciones atascadas en una etapa, o cierras una como ganada, en una línea. Un agente hace lo mismo
-a partir de lo que le pides.
-
-Cada comando empieza por un perfil, el nombre que diste al inicio de sesión de un portal. `sync` copia tus
-negociaciones y prospectos al almacén local de WireCat, donde los encuentran las lecturas. `api call` llega a
-cualquier otro método de Bitrix24. Necesitas un perfil con la sesión iniciada: [instalar](./installation.md) te
-prepara uno.
+`sync` copia tus negociaciones y prospectos a tu ordenador, donde los encuentran las lecturas, también sin conexión.
+`api call` llega a cualquier otro método de Bitrix24. Necesitas un perfil con la sesión iniciada, como muestra
+[instalar](./installation.md).
 
 **En esta página:**
 
@@ -39,81 +35,12 @@ es el único: un comando sin perfil se detiene con el código de salida 2 y mues
 
 ## Iniciar sesión
 
-Crea un webhook entrante en Bitrix24 (Developer resources → Common use cases → Other → Inbound webhook). En
-**Assign permissions** («права доступа» en un portal en ruso), marca estos permisos y copia la dirección del webhook:
-
-| Permiso | En Bitrix24 (EN / RU) | Para qué sirve |
-|---|---|---|
-| `crm` | CRM | Obligatorio: negociaciones, prospectos, contactos, empresas, productos y actividades. |
-| `user_basic` (o `user`) | Users (basic) / Пользователи (базовый) | Obligatorio: quién creó el webhook, y los nombres y correos de los empleados. |
-| `department` | Company Structure / Структура компании | Quién depende de quién. Más en [Quién es quién](#who-is-who). |
-| `task` | Tasks / Задачи | Las tareas de Bitrix24 de tus negociaciones ([Actividades y tareas](#activities-and-tasks-on-a-deal)). |
-| `telephony` | Telephony / Телефония | Las llamadas del portal ([Llamadas](./calls.md)). El empleado también necesita el permiso para ver las estadísticas de llamadas. |
-| `disk` | Drive / Диск | Los archivos adjuntos a actividades y a comentarios de la línea de tiempo ([Archivos de clientes](#client-files)). |
-| `documentgenerator` | Document Generator / Генератор документов | Documentos hechos a partir de plantillas ([Archivos de clientes](#client-files)). La documentación de Bitrix24 nombra `crm` en las páginas de los métodos y este permiso en la tabla de permisos. Un webhook solo con `crm` también los lista. |
-
-`b24 work setup` muestra los mismos pasos en la terminal, y WireCat Desktop los muestra en su ventana. O inicia sesión
-directamente:
-
-```sh
-b24 work session start
-```
-
-`b24` pide la dirección sin mostrarla, o la lee de stdin, la comprueba contra el portal y la guarda en el llavero del
-sistema. `--credential-storage file` la guarda en un archivo privado, para un ordenador sin llavero. `B24_TOKEN` con
-la dirección se usa antes que cualquiera de los dos. La dirección es la contraseña: quien la tenga puede hacer lo mismo
-que el empleado del webhook.
-
-`b24 work session status --check` muestra el empleado con el que actúa el webhook y si es administrador.
-`b24 work session end` olvida la dirección en este ordenador. El webhook sigue en Bitrix24 hasta que lo borres allí.
-`b24 session list` muestra los perfiles de este ordenador.
-
-Un webhook pertenece a un solo perfil. `session start` rechaza un webhook que ya usa otro perfil de este ordenador (el
-mismo portal y el mismo empleado), nombra ese perfil y dice cómo volver a iniciar su sesión o quitarlo. Dos perfiles
-en un mismo portal funcionan bien si cada uno tiene el webhook de su propio empleado.
-
-Si el portal responde que el webhook no puede leer quién lo creó, al webhook le falta el permiso "Users (basic)"
-(`user_basic`, «Пользователи (базовый)» en un portal en ruso). Abre Developer resources → Integrations, edita el
-webhook, marca ese permiso y guarda. Luego ejecuta `session start` otra vez con la dirección que muestra el webhook.
+El webhook, los permisos que hay que marcar y cómo quitar un perfil están en [instalar](./installation.md#sign-in).
 
 ### Con una aplicación local
 
-Un webhook actúa como el empleado que lo creó. Una aplicación local actúa como el empleado que inicia sesión, y sus
-tokens duran solo una hora, y `b24` los renueva. La crea una vez un administrador de Bitrix24, o un empleado con
-permiso para ello:
-
-1. Developer resources → Common use cases → Other → Local application.
-2. Elige el modo **Server**. En **Your handler path** pon `https://wirecat.dev/webhooks/apps/b24-callback`. Deja
-   vacíos **Initial installation path** y los textos del elemento de menú, y desmarcada **Application completes the
-   installation itself**, para que el portal la instale al guardar.
-3. En **Assign permissions**, marca los mismos permisos que para un webhook (la tabla de arriba), y guarda.
-4. Copia el **Application ID (client_id)** y la **Application key (client_secret)** que muestra Bitrix24.
-
-Luego inicia sesión:
-
-```sh
-b24 work session start --portal example.bitrix24.ru --client-id local.0123abcd.45678901
-```
-
-`b24` pide la clave sin mostrarla, o la lee de stdin o de `B24_BITRIX24_CLIENT_SECRET`, y abre el inicio de sesión del
-portal en el navegador. Cuando autorizas la aplicación, la página `wirecat.dev/webhooks/apps/b24-callback` devuelve la
-respuesta a `b24` en este ordenador. Si el navegador no llega a `b24`, por ejemplo por SSH, pega en la terminal la
-dirección en la que terminó el navegador. Después `session status` muestra `kind: app`. Volver a dar un webhook con
-`session start` olvida el inicio de sesión de la aplicación, y al revés. `session end` olvida los tokens en este
-ordenador. Bitrix24 no permite revocarlos, así que para pararlos borra la aplicación en el portal.
-
-### Quitar un perfil
-
-```sh
-b24 work account remove --keep-data --dry-run   # what it would remove and keep, changing nothing
-b24 work account remove --keep-data             # forget the profile, its copy of the portal stays searchable
-b24 work account remove --delete-data --yes     # also delete the portal's deals, leads, contacts and companies
-```
-
-`account remove` olvida el perfil en este ordenador: la dirección de su webhook, sus ajustes y sus archivos. Pregunta
-antes, o acepta `--yes`. El webhook sigue en Bitrix24 hasta que lo borres allí. El almacén guarda una sola copia de
-cada portal, así que `--delete-data` se niega mientras otro perfil de este ordenador lee el mismo portal. Quita antes
-ese perfil, o usa `--keep-data`.
+Una aplicación local actúa como el empleado que inicia sesión, no como quien creó un webhook. Sus pasos están en
+[instalar](./installation.md#with-a-local-application).
 
 ## Sincronizar
 
@@ -134,49 +61,47 @@ desde ahí.
 
 ### De quién son las negociaciones y los prospectos
 
-Una sincronización copia las negociaciones y los prospectos de los usuarios de Bitrix24 que elijas en
-`crm.bitrix24:<portal>.unassigned`, y los clientes que aparecen en ellos. Hasta que elijas, copia las negociaciones y
-los prospectos del usuario que inició sesión, el usuario del webhook o de la aplicación local. Una lista elegida
-sustituye a ese usuario, que queda fuera si no lo nombras. Elige cuando el webhook sea de un compañero o cuando
-trabajes en el portal de otra persona. Ninguna sincronización copia todo el CRM, tampoco la de un administrador.
-Cualquier otro cliente lo encuentras en el propio portal.
+Una sincronización copia tus propias negociaciones y prospectos, con sus clientes: los del usuario que inició sesión,
+el usuario del webhook o de la aplicación local. Para copiar también los de un compañero, pon sus ids de usuario y el
+tuyo en `crm.bitrix24:<portal>.unassigned`. La lista sustituye a tu propio usuario, así que nómbrate en ella. Ninguna
+sincronización copia todo el CRM, tampoco la de un administrador. Cualquier otro cliente lo encuentras en el propio
+portal.
 
 ```sh
-b24 work users list                                                    # who is who on the portal
-b24 work config set crm.bitrix24:example.bitrix24.ru.unassigned 3327   # copy the deals and leads of user 3327
-b24 work config set crm.bitrix24:example.bitrix24.ru.scope mine        # the default, an old "all" is refused
-b24 work people list name:ivan*                                        # any contact, read from the portal now
+b24 work users list                                                         # who is who on the portal
+b24 work config set crm.bitrix24:example.bitrix24.ru.unassigned 3327,4410   # user 3327's deals and your own (4410)
+b24 work people list name:ivan*                                             # any contact, read from the portal now
 ```
 
-`example.bitrix24.ru` es la dirección de tu portal. El webhook de un administrador de Bitrix24 puede elegir a
-cualquiera. El de cualquier otro solo puede elegirse a sí mismo, a un usuario dado de baja o a un usuario que no es
-empleado (de extranet, de correo o un bot, según el `USER_TYPE` de Bitrix24). La sincronización revisa la lista cada
-vez. Un usuario que no puede tomar se deja fuera, con el motivo en `issues` (`crm.unassigned-dropped`), y sus
-negociaciones y prospectos salen de la copia. Un webhook sin el permiso `user` se queda solo con su propio usuario. Un
-`scope all` puesto antes se rechaza en la siguiente sincronización, que indica poner `mine`. Una vez puesto, las
-negociaciones y los prospectos de los usuarios que no elegiste se marcan aquí como borrados.
+`example.bitrix24.ru` es la dirección de tu portal.
+
+| Quién inició sesión | De quién puede copiar negociaciones y prospectos una sincronización | Qué lee el perfil sin conexión |
+|---|---|---|
+| Un administrador de Bitrix24 | De cualquiera | Toda la copia |
+| Cualquier otro empleado | Las suyas, las de un usuario dado de baja o las de un usuario que no es empleado (de extranet, de correo o un bot, según el `USER_TYPE` de Bitrix24) | Solo las negociaciones y los prospectos asignados a él |
+| Un webhook sin el permiso `user` | Solo las de su propio usuario | Como arriba, según si su usuario es administrador |
+
+La sincronización revisa la lista cada vez. Un usuario que no puede tomar se deja fuera, con el motivo en `issues`
+(`crm.unassigned-dropped`), y sus negociaciones y prospectos salen de la copia.
 
 La respuesta de la sincronización dice qué `scope` aplicó y cuál es el usuario del propio webhook (`self`). Una
 negociación que pasa a un usuario que no elegiste sale de la copia local en la siguiente sincronización, y una que pasa
-a un usuario elegido llega. Pasar a `mine` marca las demás como borradas aquí, solo a partir de la copia, sin preguntar
-al portal. Borradas aquí significa que salen de las listas y de la búsqueda, y su copia anterior se queda en el archivo
-del almacén. Si nunca pusiste `scope` y `mine` marcaría como borradas más de la mitad de las negociaciones o los
-prospectos guardados, la sincronización los conserva y lo dice (`crm.narrowing-held`) hasta que pongas `scope` en
-`mine`. Solo tú pones `scope`, `self` y `unassigned`, a un agente se le rechaza.
+a un usuario elegido llega. Una negociación que sale de la copia sale de las listas y de la búsqueda, y su copia
+anterior se queda en el archivo del almacén. Solo tú pones `scope`, `self` y `unassigned`, a un agente se le rechaza.
 
-Con `mine` una sincronización copia solo tus clientes: los contactos y las empresas asignados a ti o a un usuario sin
-asignar, y los que aparecen en las negociaciones y los prospectos que copia. El resto de la base de clientes se queda
-en el portal.
+Una sincronización copia solo tus clientes: los contactos y las empresas asignados a ti o a un usuario sin asignar, y
+los que aparecen en las negociaciones y los prospectos que copia. El resto de la base de clientes se queda en el
+portal.
 
 La copia de un portal pertenece a un usuario. La primera sincronización recuerda al usuario del webhook como
 `crm.bitrix24:<portal>.self`. Una sincronización con el webhook de otro usuario se rechaza, y
 `b24 work config unset crm.bitrix24:example.bitrix24.ru.self` da la copia al siguiente.
 
-Sin conexión con el portal, un perfil lee solo lo que puede leer su propio usuario. El administrador del portal, tal
-como lo encontró el último `sync`, lee toda la copia. Cualquier otro lee solo las negociaciones y los prospectos
-asignados a él, incluso en una copia que hizo su propia sincronización. Los que no tienen asignación y los de los
-usuarios que eligió quedan fuera de las listas, de `show` (`not_found`), del embudo y de `search all`. Un inicio de
-sesión que no nombra a ningún usuario del portal no lee nada. Volver a ejecutar `session start` lo arregla.
+Sin conexión con el portal, un perfil lee solo lo que puede leer su propio usuario, como dice la tabla. El último `sync`
+dice si el usuario es administrador. Para cualquier otro, las negociaciones sin asignar y las de los usuarios
+que eligió quedan fuera de las listas, de `show` (`not_found`), del embudo y de `search all`, incluso en una copia que
+hizo su propia sincronización. Un inicio de sesión que no nombra a ningún usuario del portal no lee nada. Volver a
+ejecutar `session start` lo arregla.
 
 ### Quién es quién
 
@@ -212,7 +137,7 @@ Para que las relaciones nuevas esperen tu revisión, pon el ajuste `links` de la
 `bitrix24:` y la dirección de tu portal:
 
 ```sh
-b24 work config set crm.bitrix24:example.bitrix24.com.links review
+b24 work config set crm.bitrix24:example.bitrix24.ru.links review
 ```
 
 Un tipo de empresa, como `CUSTOMER`, no significa nada por sí solo, ya que un administrador puede renombrar o añadir
@@ -220,14 +145,14 @@ tipos. Di qué significa un tipo, y la siguiente sincronización hace de cada em
 empresa, un proveedor suyo o un socio:
 
 ```sh
-b24 work config set crm.bitrix24:example.bitrix24.com.company-types CUSTOMER=customer-of,SUPPLIER=supplier
+b24 work config set crm.bitrix24:example.bitrix24.ru.company-types CUSTOMER=customer-of,SUPPLIER=supplier
 ```
 
 Cuando al webhook le falta el permiso `user` o `department`, la sincronización lee el resto y dice en `issues` lo que no
 pudo leer. Nada de lo guardado antes termina por eso. Sin `user_basic` los empleados llegan sin su dirección de correo,
 así que un empleado no se une a la misma persona de tu correo. Un portal que no da sus propias empresas deja a sus
 empleados sin empresa. La sincronización guarda estos dos casos como huecos de la cuenta, que nombran las respuestas de
-memo, no en `issues`.
+`wcat`, no en `issues`.
 
 ### Llamadas
 
@@ -291,15 +216,14 @@ cada negociación y prospecto abierto de la copia, y por cada uno cerrado que ca
 Un comentario no cambia su negociación. Uno dejado en una negociación ya ganada o perdida, sin ningún otro cambio, se
 lee cuando la negociación cambie. Un comentario editado conserva su primer texto.
 
-### Preguntar a memo por un cliente
+### Preguntar a `wcat` por un cliente
 
-`memo` responde a partir de las relaciones que guarda la sincronización. Estos comandos necesitan una versión de `memo`
-que los tenga, y aún no ha salido:
+`wcat` responde a partir de las relaciones que guarda la sincronización:
 
 ```sh
-memo context person:12                    # a person's companies, deals and reporting lines, with what was not read
-memo organizations context organization:4 # a company's people, deals and open work
-memo deals context deal:7 --brief         # a deal's people with their parts, its owner and stage
+wcat context person:12                    # a person's companies, deals and reporting lines, with what was not read
+wcat organizations context organization:4 # a company's people, deals and open work
+wcat deals context deal:7 --brief         # a deal's people with their parts, its owner and stage
 ```
 
 ## Leer

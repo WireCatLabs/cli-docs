@@ -4,6 +4,27 @@ title: "Historial de cambios"
 
 Cambios destacados de `@wirecat/bitrix24-cli`. Una sección por versión, de la más reciente a la más antigua.
 
+## 0.30.0 — 29.11.2026
+
+### Añadido
+
+- **WireCat Desktop lee de b24 su inicio de sesión y el puerto MCP.** El manifiesto (`b24 --wcat-describe`) ahora
+  nombra el puerto del servidor MCP, 8764, y las dos formas de iniciar sesión: un webhook entrante y una aplicación
+  local con la sesión iniciada en el navegador. El texto de inicio de sesión que muestra Desktop es más corto, sin
+  punto y coma, y nombra los elementos del menú como lo hace Bitrix24. Se basa en `@wirecat/cli-base` 1.2.0.
+
+### Corregido
+
+- **Los pasos de `b24 guide` ahora funcionan tal como se imprimen.** Cada paso de un escenario nombra el perfil
+  (`b24 work sync`). El escenario de la primera sincronización ya no dice que una sincronización no copia nada hasta
+  que elijas usuarios: copia tus propias negociaciones y prospectos, y la lista de compañeros es opcional y debe
+  incluir tu propio id.
+- **Los pasos para iniciar sesión están en la página de instalación**, con una comprobación de que funciona y cómo
+  eliminar un perfil. Uso conserva un enlace a ellos. Solución de problemas está dividida según dónde está el problema,
+  y tiene filas para una sincronización retenida y para un compañero que una sincronización quizá no copie.
+- **El paquete de bitrix24 es más pequeño: ya no lleva su propia copia de cli-core.** Se basa en @wirecat/cli-core
+  3.0.0 y @wirecat/cli-base 2.1.0. Necesario para la versión 79 del almacén de WireCat (memo pasó a ser wcat).
+
 ## 0.29.0 — 28.11.2026
 
 ### Cambios — pueden romper scripts
@@ -492,13 +513,13 @@ Cambios destacados de `@wirecat/bitrix24-cli`. Una sección por versión, de la 
 
 ### Corregido
 
-- **El inicio rápido copia negociaciones.** El [README](https://github.com/WireCatLabs/bitrix24-cli/blob/v0.29.0/README.md)
+- **El inicio rápido copia negociaciones.** El [README](https://github.com/WireCatLabs/bitrix24-cli/blob/v0.30.0/README.md)
   ahora elige de quién copiar negociaciones y prospectos antes del primer `sync`, que hasta entonces no copia nada.
   Ya no dice que un administrador copia todo el CRM, dice que por MCP un borrado con `ask` se ejecuta, y nombra
   `wcat-b24` para cuando se encuentra primero el comando `b24` de otro paquete.
   [Solución de problemas](./troubleshooting.md) incluye el error "no CRM user is chosen".
 - **Por MCP, `ask` no detiene una escritura.** El
-  [README](https://github.com/WireCatLabs/bitrix24-cli/blob/v0.29.0/README.md), [seguridad](./security.md) y la
+  [README](https://github.com/WireCatLabs/bitrix24-cli/blob/v0.30.0/README.md), [seguridad](./security.md) y la
   primera pantalla recomendaban poner `deals.move` en `ask` frente a los robots del portal, pero eso solo detiene un
   movimiento en una terminal. Por MCP nadie responde, así que la escritura sigue adelante. Ahora dicen que se ponga
   `readonly` o `deny`, o que se active la aprobación en el cliente del agente.
