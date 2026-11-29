@@ -1,99 +1,139 @@
 ---
-title: "WireCat roadmap"
+title: "Roadmap"
 sidebarTitle: "Roadmap"
-description: "What WireCat builds next: the Desktop app, search and memory, new sources and verified sign-in."
+description: "Where WireCat is going and what comes next: all your data in one private store on your computer, so your agent answers with sources."
 ---
 
-WireCat brings your context together in one place. Messages, meetings, files, notes and tasks
-usually live in separate apps, so an agent sees only one part of a discussion at a time. We
-connect these sources and link them by people and topics, so your agent can answer with the
-whole picture and show where each fact came from. How the data fits together is described in the
-[data model](./data-model.mdx).
+See what WireCat builds next. You already get answers from your chats, mail and meetings with a source for each fact,
+and the data stays on your computer. Much of your data still sits in other apps, so your agent sees only part of a
+discussion.
 
-This page lists what we build next. A planned item is not an available feature, and the order
-can change. There are no promised dates. What already works is in [features](./features.mdx).
+A planned item does not work yet, and the order can change. We promise no dates. What works today is in
+[features](./features.mdx), and how the parts fit is in [How it all fits together](./overview.mdx).
 
 **You can shape this roadmap.** Suggest a source or a feature, tell us what you need first, or discuss an item
 in the [WireCat Discord](https://discord.gg/DebENqbRrJ). We read every request there and use them to decide
 what comes next.
 
+**On this page:**
+
+1. [Where WireCat is going](#where-wirecat-is-going)
+2. [Recently added](#recently-added)
+3. [Next](#next)
+4. [Later](#later)
+5. [Each tool's plans](#each-tools-plans)
+
+## Where WireCat is going
+
+We want WireCat to be the personal memory that any AI agent can use, private and on your own computer. Teams come
+later. Six goals lead there:
+
+- **All your data in one place**: every service you work in is copied to your computer, including the ones that give
+  no export. The sources that work today are in [features](./features.mdx).
+- **Data that lines up**: each person, company and document appears once, and the links between them are made for you.
+  Today you check and undo joins on the [Contacts](./desktop/contacts.mdx) page.
+- **Anything found fast and in full**: the right message, note or call comes first however you word the question,
+  also in a store with years of history. What works today is on [Searching](./search.mdx).
+- **Keeping up without effort**: you hear about what needs you when it happens, without reading every chat. Today you
+  get a morning [digest](./desktop/digests.mdx) and keep the promises from your chats as [tasks](./tasks.md).
+- **Memory that keeps itself current**: facts come from your sources and update when a source changes, so nobody
+  curates memory by hand and you get exact answers. Today you approve facts on the
+  [Memory](./desktop/memory.mdx) page.
+- **Scenarios and your own tools on top**: common questions, such as where a client stands or which payments you
+  expect, are answered out of the box, and the open store is ready for your own tools and apps. Today you can start
+  from the [scenarios](./wcat/scenarios.md), [build your own tool](./build-create-cli.md) or
+  [import your own data](./build-import-data.md).
+
 ## Recently added
 
-- **[Google Calendar](./gcal/usage.md)**: your agent sees your events, reminds you of meetings and finds them next to
-  the chats and notes about them.
+- **[Google Calendar](./gcal/usage.md)**: your events next to the chats and notes about them, and reminders of your
+  meetings.
 - **[OpenClaw and Hermes](./agents.mdx#openclaw)**: both agents use the WireCat tools through their skills.
 - **[Bitrix24](./b24/usage.md)**: your deals, leads, contacts and companies, searchable next to your messages.
-- **[Asterisk](./pbx/usage.md)**: the calls of your Asterisk or FreePBX phone system, transcribed on your computer
-  and searchable next to your messages.
-- **[Notion](./notion/index.md)**: your Notion pages and databases on your computer, searchable offline next to your
-  messages.
-- **[Yandex Disk](./ydisk/index.md)**: the text of the Disk folders you choose on your computer, searchable offline,
-  the files on the Disk listed, uploaded, moved and shared when you allow it, chosen folders or the whole Disk kept the
-  same on your computer and on the Disk, both ways, with edits from both sides merged, notes, spreadsheets and Word
-  documents edited in place with their formatting kept, and the Disk opened as a read-only folder.
-- **[amoCRM and Kommo](./amo/index.md)**: your own deals and their clients on your computer, with what changed since
-  yesterday, searchable next to your messages.
-- **[WordPress](./wordpress/index.md)**: the posts and pages of your WordPress site on your computer, searchable
-  offline, and drafts written and published when you allow it.
-- **[Linear](./linear/index.md)**: your Linear issues, projects and comments on your computer, readable offline, and an
-  issue you take on kept as your task.
-- **[Attio](./attio/index.md)**: your deals and the people and companies they name on your computer,
-  searchable next to your messages, with everyone else in Attio found live.
-- **[HubSpot](./hubspot/index.md)**: your HubSpot deals with their contacts and companies on your computer, with what
-  changed since yesterday, searchable next to your messages.
-- **[Slack](./slk/index.md)**: your channels, DMs and threads read and searched by your agent as you, with what is
-  unread in one answer.
-- **[Google Meet](./google-meet.mdx)**: your Meet calls with who joined and the transcript, linked to the calendar
-  event and kept on your computer after Google deletes them.
-- **[Clients in WireCat Desktop](./desktop/clients.mdx)**: the people and companies you work with and your deals with them,
-  with the chats, mail and meetings about each one.
-- **Backups in WireCat Desktop**: **Back up now** saves a copy of everything WireCat keeps on your computer, and you can
+- **[Asterisk](./pbx/usage.md)**: the calls of your phone system, transcribed on your computer and searchable.
+- **[Notion](./notion/index.md)**: your pages and databases, searchable offline next to your messages.
+- **[Yandex Disk](./ydisk/index.md)**: the folders you choose searchable offline and kept the same on your computer and
+  on the Disk.
+- **[amoCRM and Kommo](./amo/index.md)**: your deals and their clients, and what changed since yesterday.
+- **[WordPress](./wordpress/index.md)**: the posts and pages of your site offline, and drafts published when you allow
+  it.
+- **[Linear](./linear/index.md)**: your issues, projects and comments offline, and an issue you take on kept as your
+  task.
+- **[Attio](./attio/index.md)**: your deals and the people and companies they name, searchable next to your messages.
+- **[HubSpot](./hubspot/index.md)**: your deals with their contacts and companies, and what changed since yesterday.
+- **[Slack](./slk/index.md)**: your channels, DMs and threads, with everything unread in one answer.
+- **[Google Meet](./google-meet.mdx)**: your calls with who joined and the transcript, kept after Google deletes them.
+- **[Contacts in WireCat Desktop](./desktop/contacts.mdx)**: each person once, with their accounts in Telegram, mail and
+  your CRM, and bots and companies kept apart.
+- **[Digests in WireCat Desktop](./desktop/digests.mdx)**: a short summary of your chats, mail and meetings on your
+  schedule, in the app, in Telegram or by mail.
+- **[Calls in search](./google-meet.mdx#what-your-agent-tells-you)**: you find a call by the words of its transcript,
+  next to your messages and notes.
+- **[Memory in WireCat Desktop](./desktop/memory.mdx)**: you approve what your agents take as true, with the source of
+  each fact.
+- **[Your own tools in WireCat Desktop](./desktop/own-tools.mdx)**: you install, sign in and sync a tool WireCat does
+  not make, like one of ours.
+- **[Clients in WireCat Desktop](./desktop/clients.mdx)**: the people and companies you work with, where each deal
+  stands, and the chats, mail and meetings about each one.
+- **Backups in WireCat Desktop**: one click saves a copy of everything WireCat keeps on your computer, and you can
   restore it from the app.
-
-Everything that works today is in [features](./features.mdx).
 
 ## Next
 
-### In WireCat Desktop
+The first items in each group come first.
 
-- **Notes**: read and write your notes in the app and link them to people and messages.
-- **Community tools**: the first tool made by someone outside WireCat, listed in the app next to ours.
+<a id="trust" />
+<a id="after-that" />
 
-### Search and memory
+### All your data in one place
 
-Search by meaning already works on your computer for messages, notes, mail and Drive documents, together with word
-search. See [how search works](./search-architecture.mdx). Next it gets better at these.
+- **Verified sign-in apps**: WireCat's apps for Google, Microsoft and Zoom pass each company's review. Google stops
+  showing its warning screen, and you no longer need a Zoom app of your own.
+- **More messengers and meetings**: Microsoft Teams for messages and meetings, and Slack huddles.
+- **GitHub**: pull request descriptions, issues and projects.
+
+### Data that lines up
+
+- **Links between facts**: names, phone numbers and documents in messages are found already, and you can link each
+  one to a person. Next each one links to its person or company on its own, so your agent can go from a note to a
+  person to their documents.
+- **Topics found for you**: tags you add by hand work today. Suggested tags for notes, documents and messages will
+  find a topic even where you did not tag it.
+
+<a id="search-and-memory" />
+
+### Anything found fast and in full
 
 - **Better answers to questions in your own words**: a reworded question puts the right note, document or message
   near the top more often. In our note tests that happens for 2 of 5 reworded questions today.
-- **Meetings in every search**: Zoom meetings are searchable in Zoom already. A search across all your sources will
-  show what was decided on a call next to the messages and mail about it.
-- **One person across sources**: you link a person's accounts by hand today. People with the same email address in
-  Telegram, mail and Zoom will become one person, and the app gets a People page. You can always undo a merge.
-- **Links between things**: the tools already find names, phone numbers and documents in messages. Next they link
-  each one to the person or company it belongs to, so your agent can go from a note to a person to their documents.
-- **Topics found for you**: tags you add by hand work today. Suggested tags for notes, documents and messages will
-  find a topic even where you did not tag it.
-- **Automatic digests**: the morning digest in wcat already lists what is new. It becomes a short text in
-  your language about your chats, mail and meetings, and it comes to you on the schedule you choose.
-- **Memory that keeps up**: memories your agent proposes already wait for your review. Next a memory is marked when
-  the source behind it changes, with an update for you to confirm.
+- **Meetings in a person's context**: when you ask about a person, your agent also sees the calls you had with them.
+- **Faster search**: you get an answer quicker, also on a store with years of chats and mail.
 
-### Trust
+### Keeping up without effort
 
-- **Verified apps**: WireCat's sign-in apps for Google, Microsoft and Zoom pass each company's review. Google stops
-  showing its warning screen, and Zoom no longer needs an app of your own.
+- **Notices**: when a client waits for your answer or a deadline comes close, you hear about it without waiting for
+  the next digest.
 
-### After that
+<a id="in-wirecat-desktop" />
 
-- **More messengers and meetings**: Microsoft Teams for messages and meetings, and Slack huddles.
-- **GitHub**: pull request descriptions, issues and projects.
+### Memory that keeps itself current
+
+- **Facts that follow their source**: a fact is marked when the message or document behind it changes, with an update
+  for you to confirm.
+- **Notes in WireCat Desktop**: you write notes in the app and link them to people and messages.
+
+### Scenarios and your own tools
+
+- **Scenarios out of the box**: you ask where a client stands, who waits for your answer or what you spent this
+  month, and get an answer from the store with its sources.
+- **Community tools**: the first tool made by someone outside WireCat, listed in the app next to ours.
 
 ## Later
 
 - **Code in GitHub**: search by meaning over the code itself and, separately, over what each change was for.
 - **Confluence.**
 - **Task trackers**: Jira, Todoist and TickTick.
+- **For teams**: one shared memory for a team, as private as your own.
 
 ## Each tool's plans
 

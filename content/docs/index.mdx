@@ -1,13 +1,20 @@
 ---
 title: "Connect your AI agent to your chats, mail and documents"
-sidebarTitle: "Overview"
-description: "WireCat docs: give Claude Code, Codex or another AI agent your chats, mail, documents and meetings through local MCP servers, and get answers with sources."
+sidebarTitle: "Getting started"
+description: "Start with WireCat: what it gives your AI agent, which tool fits your goal, how to get a first answer with its source and where to read next."
 ---
 
-Give your <DocTerm term="agent" lang="en" label="AI agent" /> access to the information you already
-work with: chats, notes, email, documents or meeting transcripts. Ask what was agreed, who needs
-an answer or what to prepare for a call. The agent uses connected sources and shows the passages
-behind its answer. Start with one source; you do not need every tool.
+Ask your <DocTerm term="agent" lang="en" label="AI agent" /> what was agreed with a client, who is waiting for your
+reply or what to prepare for tomorrow's call, and get one answer from your chats, mail and calls. These usually sit in
+separate apps, and some of them give an agent no access at all. WireCat copies them into one local store on your
+computer, and they stay there.
+
+You find a discussion by its words or, with a little setup, by its meaning. Each part of the answer links to the
+message or passage it came from, so you can check it.
+
+Each source has its own WireCat tool, a command-line program (<DocTerm term="cli" lang="en" label="CLI" />) that your
+agent runs, such as `tg` for Telegram or `mail` for email. The one requirement is a computer or server you control
+where the tools can run. Start with one source. You do not need every tool.
 
 <LinksDiagram
   alt="Sources grouped by kind: Google Drive and Obsidian, Telegram, WhatsApp and MAX, Google Calendar and Zoom, Gmail and Outlook. Each one is read by a WireCat tool on your computer (drive, files, wcat, tg, wa, max, gcal, zm, mail). Linked memory joins them: the same person Anna Petrova, mentions of the Lisbon contract v3, a contract review on the agenda. Claude Code asks what did we agree with Anna and gets an answer with its sources. ChatGPT, Cursor, OpenClaw or any agent can ask too."
@@ -20,19 +27,21 @@ behind its answer. Start with one source; you do not need every tool.
 2. [Get your first result](#get-your-first-result)
 3. [Try a request](#try-a-request)
 4. [Decide what access to allow](#decide-what-access-to-allow)
+5. [Where to go next](#where-to-go-next)
 
 <a id="what-it-covers" />
 <a id="telegram-or-max" />
 
 ## Which tool do I need
 
-Pick the row that matches your goal.
+Pick the row that matches your goal. Each guide covers installation, sign-in when the source needs it and the first
+data to get.
 
 | Your goal | Tool | Guide |
 |---|---|---|
 | Find what was agreed in a Telegram chat, or run a Telegram bot | `tg` | [Connect Telegram](./tg/installation.md) |
 | Find what was agreed in a MAX chat, or run a MAX bot | `max` | [Connect MAX](./max/installation.md) |
-| Search WhatsApp chats and group context, or run a business-number bot | `wa` | [Connect WhatsApp](./wa/installation.md) |
+| Search WhatsApp chats and groups, or run a business-number bot | `wa` | [Connect WhatsApp](./wa/installation.md) |
 | Catch up on Slack and find what was said in a channel, DM or thread | `slk` | [Connect Slack](./slk/index.md) |
 | Find an email or an attachment, sort the mailbox and draft replies | `mail` | [Connect Mail](./mail/installation.md) |
 | Answer a question from Google Docs, Sheets or PDF files | `drive` | [Connect Google Drive](./drive/installation.md) |
@@ -52,25 +61,24 @@ Pick the row that matches your goal.
 | Read, write and schedule the posts of your WordPress site | `wordpress` | [Connect WordPress](./wordpress/installation.md) |
 | Read your Linear issues and projects offline, and create or change issues | `linear` | [Connect Linear](./linear/index.md) |
 
-Each guide explains installation, account access if needed, and the first data to retrieve.
-For a wider comparison of tasks, see [what WireCat can do](./features.mdx).
-
 <a id="start-here" />
 
 ## Get your first result
 
-1. **[Choose where to install](./installation.mdx).** Use the computer or server where your agent
-   can run the tools from a terminal (<DocTerm term="cli" lang="en" label="CLI" />). An agent can help with setup; the tool's guide also
-   has manual steps.
-2. **[Connect your agent](./agents.mdx).** A <DocTerm term="skill" lang="en" label="skill" /> teaches a terminal agent the commands. <DocTerm term="mcp" lang="en" label="MCP" /> gives
-   a compatible agent access to tools. Neither step imports history or authorizes an account.
-3. **Prepare a small amount of data.** Follow the source guide to retrieve a chat period, import
-   a folder or save one transcript. Confirm the account, folder and dates are the ones you chose.
-4. **Ask one question and check its source.** Try [a request](#try-a-request). If data is missing, the answer
-   should say so. An empty search does not prove something was never discussed.
+1. **[Choose where to install](./installation.mdx).** Use the computer or server where your agent can run the tools.
+   Your agent can install them for you, or WireCat Desktop, the WireCat app for your computer, can. Each tool's guide
+   also has the manual steps.
+2. **[Connect your agent](./agents.mdx).** A <DocTerm term="skill" lang="en" label="skill" />, a short instruction
+   file, teaches a terminal agent the tool's commands. <DocTerm term="mcp" lang="en" label="MCP" />, a standard way
+   to plug tools into an AI app, gives an app such as ChatGPT the same tools. Neither step downloads history or signs
+   in to an account.
+3. **Get a small amount of data.** Follow the source guide to download one chat period, import one folder or save one
+   transcript. Check that the account, folder and dates are the ones you chose.
+4. **Ask one question and check its source.** Try [a request](#try-a-request). If data is missing, the answer should
+   say so. An empty search does not prove something was never discussed.
 
-If you use an agent only in a browser or on a phone, follow [web and mobile access](./browser-apps.mdx).
-The tool still runs on a computer you control.
+If you use an agent only in a browser or on a phone, follow [web and mobile access](./browser-apps.mdx). The tool still
+runs on a computer you control.
 
 <a id="what-you-can-ask" />
 
@@ -97,16 +105,24 @@ Use files CLI to find the project brief I imported.
 Show the source and the agreed next step. Do not invent an answer if the files do not contain it.
 ```
 
-A useful result includes the original source, enough context to check the conclusion and any
-coverage limits. Once that works, try [first message tasks](./first-tasks.mdx),
-[meeting context](./zm/meetings.md) or [organizing sources](./organize.md).
+A useful answer shows the original source, enough context to check the conclusion and what data it did not have. Once
+that works, try [first message tasks](./first-tasks.mdx), [meeting context](./zm/meetings.md) or
+[organizing sources](./organize.md).
 
 ## Decide what access to allow
 
-The tools run where you install them and keep local data there. Your agent receives the content
-it retrieves, and its own settings determine where that content is processed. Check
-[security and data flow](./security.mdx) and [permissions](./configuration.mdx#permissions) before allowing writes
-or background work. Reading, saving a note, drafting a reply and sending it are different actions.
+The tools run where you install them and keep their data there. Your agent receives the content it reads for your
+request, and the agent's own settings decide where that content is processed. Reading, saving a note, drafting a reply
+and sending it are different actions. Before you allow changes or background work, check
+[security and data flow](./security.mdx) and [permissions](./configuration.mdx#permissions).
 
-Already connected? Go directly to [search](./search.mdx) or [meetings](./zm/meetings.md); you do not need
-to reinstall to try another question.
+## Where to go next
+
+- [How it all fits together](./overview.mdx) explains how the tools, the local store and your agent work together.
+- [What you can do](./features.mdx) lists what WireCat covers, from messages and meetings to deals, tasks and memory.
+- [WireCat Desktop](./desktop/index.mdx) installs and updates the tools and signs you in, with no terminal.
+- [Roadmap](./roadmap.md) shows what WireCat builds next.
+- [Security](./security.mdx) explains what your agent may read, change or send, and where your data goes.
+
+Already connected? Go straight to [search](./search.mdx) or [meetings](./zm/meetings.md). You do not need to reinstall
+to try another question.

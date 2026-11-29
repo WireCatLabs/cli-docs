@@ -1,106 +1,144 @@
 ---
-title: "Hoja de ruta de WireCat"
+title: "Hoja de ruta"
 sidebarTitle: "Hoja de ruta"
-description: "Lo que WireCat construye a continuación: la aplicación Desktop, búsqueda y memoria, nuevas fuentes e inicio de sesión verificado."
+description: "Hacia dónde va WireCat y qué viene ahora: todos tus datos en un almacén privado en tu ordenador, para que tu agente responda con fuentes."
 ---
 
-WireCat reúne tu contexto en un solo lugar. Los mensajes, las reuniones, los archivos, las notas
-y las tareas suelen estar en aplicaciones separadas, así que un agente solo ve una parte de cada
-conversación. Conectamos estas fuentes y las relacionamos por personas y temas, para que tu
-agente responda con la imagen completa y muestre de dónde sale cada dato. Cómo encajan los datos
-se explica en el [modelo de datos](./data-model.mdx).
+Descubre lo que WireCat construye a continuación. Ya recibes respuestas de tus chats, tu correo y tus reuniones con la
+fuente de cada dato, y todo se queda en tu ordenador. Pero muchos de tus datos siguen en otras aplicaciones, y tu agente
+solo ve una parte de cada conversación.
 
-Esta página muestra lo que construimos a continuación. Algo planificado aún no es una función
-disponible, y el orden puede cambiar. No hay fechas prometidas. Lo que ya funciona está en
-[funciones](./features.mdx).
+Algo planificado aún no funciona, y el orden puede cambiar. No prometemos fechas. Lo que ya funciona está en
+[funciones](./features.mdx), y cómo encajan las piezas, en [Cómo encaja todo](./overview.mdx).
 
 **Puedes influir en esta hoja de ruta.** Propón una fuente o una función, cuéntanos qué necesitas primero o
 comenta un punto en el [Discord de WireCat](https://discord.gg/DebENqbRrJ). Leemos cada petición y con ellas
 decidimos qué viene después.
 
+**En esta página:**
+
+1. [Hacia dónde va WireCat](#hacia-dónde-va-wirecat)
+2. [Novedades](#novedades)
+3. [A continuación](#a-continuación)
+4. [Más adelante](#más-adelante)
+5. [Planes de cada herramienta](#planes-de-cada-herramienta)
+
+## Hacia dónde va WireCat
+
+Queremos que WireCat sea la memoria personal que cualquier agente de IA pueda usar, privada y en tu propio ordenador.
+Los equipos llegarán más tarde. Seis objetivos llevan hasta ahí:
+
+- **Todos tus datos en un solo lugar**: cada servicio en el que trabajas se copia a tu ordenador, también los que no
+  ofrecen exportación. Las fuentes que ya funcionan están en [funciones](./features.mdx).
+- **Datos que encajan**: cada persona, empresa y documento aparece una sola vez, y los vínculos entre ellos se crean
+  sin que tengas que hacerlos. Hoy revisas y deshaces las uniones en la página [Contactos](./desktop/contacts.mdx).
+- **Encontrarlo todo, rápido y completo**: el mensaje, la nota o la llamada correcta sale primero, preguntes como
+  preguntes, también en un almacén con años de historial. Lo que ya funciona está en [Buscar](./search.mdx).
+- **Al día sin esfuerzo**: te enteras de lo que te necesita en el momento, sin leer cada chat. Hoy recibes un
+  [resumen](./desktop/digests.mdx) cada mañana y guardas las promesas de tus chats como [tareas](./tasks.md).
+- **Una memoria que se mantiene sola**: los hechos salen de tus fuentes y se actualizan cuando una fuente cambia, así
+  que nadie cuida la memoria a mano y recibes respuestas exactas. Hoy apruebas los hechos en la página
+  [Memoria](./desktop/memory.mdx).
+- **Escenarios y tus propias herramientas encima**: las preguntas habituales, como en qué punto está un cliente o qué
+  pagos esperas, tienen respuesta de serie, y el almacén abierto está listo para tus propias herramientas y
+  aplicaciones. Hoy puedes partir de los [escenarios](./wcat/scenarios.md),
+  [crear tu propia herramienta](./build-create-cli.md) o [importar tus propios datos](./build-import-data.md).
+
 ## Novedades
 
-- **[Google Calendar](./gcal/usage.md)**: tu agente ve tus eventos, te recuerda las reuniones y las encuentra junto a
-  los chats y las notas sobre ellas.
+- **[Google Calendar](./gcal/usage.md)**: tus eventos junto a los chats y las notas sobre ellos, y avisos de tus
+  reuniones.
 - **[OpenClaw y Hermes](./agents.mdx#openclaw)**: los dos agentes usan las herramientas de WireCat con sus skills.
-- **[Bitrix24](./b24/usage.md)**: tus acuerdos, leads, contactos y empresas, en la búsqueda junto a tus mensajes.
-- **[Asterisk](./pbx/usage.md)**: las llamadas de tu centralita Asterisk o FreePBX, transcritas en tu ordenador y
-  en la búsqueda junto a tus mensajes.
-- **[Notion](./notion/index.md)**: tus páginas y bases de datos de Notion en tu ordenador, en la búsqueda sin conexión
-  junto a tus mensajes.
-- **[Yandex Disk](./ydisk/index.md)**: el texto de las carpetas del Disk que elijas en tu ordenador, en la búsqueda sin
-  conexión, los archivos del Disk subidos, movidos y compartidos cuando lo permitas, las carpetas que elijas o todo el
-  Disk iguales en tu ordenador y en el Disk, en ambos sentidos, con las ediciones de ambos lados fusionadas, notas,
-  hojas de cálculo y documentos de Word editados donde están con su formato, y el Disk abierto como una carpeta de solo
-  lectura.
-- **[amoCRM y Kommo](./amo/index.md)**: tus negociaciones y sus clientes en tu ordenador, con lo que cambió desde ayer,
-  en la búsqueda junto a tus mensajes.
-- **[WordPress](./wordpress/index.md)**: las entradas y páginas de tu sitio WordPress en tu ordenador, en la búsqueda
-  sin conexión, y borradores escritos y publicados cuando lo permitas.
-- **[Linear](./linear/index.md)**: tus incidencias, proyectos y comentarios de Linear en tu ordenador, para leerlos
-  sin conexión, y la incidencia que asumes guardada como tu tarea.
-- **[Attio](./attio/index.md)**: tus negociaciones y las personas y empresas que nombran en tu ordenador, en la
-  búsqueda junto a tus mensajes, y el resto de Attio se busca en directo.
-- **[HubSpot](./hubspot/index.md)**: tus negociaciones de HubSpot con sus contactos y empresas en tu ordenador, con
-  lo que cambió desde ayer, en la búsqueda junto a tus mensajes.
-- **[Slack](./slk/index.md)**: tus canales, mensajes directos e hilos, que tu agente lee y busca como tú, con lo no
-  leído en una respuesta.
-- **[Google Meet](./google-meet.mdx)**: tus llamadas de Meet con quién se unió y la transcripción, enlazadas al
-  evento del calendario y guardadas en tu ordenador después de que Google las borre.
-- **[Clientes en WireCat Desktop](./desktop/clients.mdx)**: las personas y empresas con las que trabajas y tus acuerdos con
-  ellas, junto a los chats, el correo y las reuniones de cada una.
+- **[Bitrix24](./b24/usage.md)**: tus negociaciones, leads, contactos y empresas, en la búsqueda junto a tus mensajes.
+- **[Asterisk](./pbx/usage.md)**: las llamadas de tu centralita, transcritas en tu ordenador y en la búsqueda.
+- **[Notion](./notion/index.md)**: tus páginas y bases de datos, en la búsqueda sin conexión junto a tus mensajes.
+- **[Yandex Disk](./ydisk/index.md)**: las carpetas que elijas, en la búsqueda sin conexión e iguales en tu ordenador y
+  en el Disk.
+- **[amoCRM y Kommo](./amo/index.md)**: tus negociaciones y sus clientes, y lo que cambió desde ayer.
+- **[WordPress](./wordpress/index.md)**: las entradas y páginas de tu sitio sin conexión, y borradores publicados
+  cuando lo permitas.
+- **[Linear](./linear/index.md)**: tus incidencias, proyectos y comentarios sin conexión, y la incidencia que asumes
+  guardada como tu tarea.
+- **[Attio](./attio/index.md)**: tus negociaciones y las personas y empresas que nombran, en la búsqueda junto a tus
+  mensajes.
+- **[HubSpot](./hubspot/index.md)**: tus negociaciones con sus contactos y empresas, y lo que cambió desde ayer.
+- **[Slack](./slk/index.md)**: tus canales, mensajes directos e hilos, con todo lo no leído en una respuesta.
+- **[Google Meet](./google-meet.mdx)**: tus llamadas con quién se unió y la transcripción, guardadas después de que
+  Google las borre.
+- **[Contactos en WireCat Desktop](./desktop/contacts.mdx)**: cada persona una sola vez, con sus cuentas de Telegram,
+  correo y CRM, y los bots y las empresas aparte.
+- **[Resúmenes en WireCat Desktop](./desktop/digests.mdx)**: un resumen breve de tus chats, correo y reuniones con la
+  frecuencia que elijas, en la aplicación, en Telegram o por correo.
+- **[Llamadas en la búsqueda](./google-meet.mdx#lo-que-te-cuenta-tu-agente)**: encuentras una llamada por las palabras
+  de su transcripción, junto a tus mensajes y notas.
+- **[Memoria en WireCat Desktop](./desktop/memory.mdx)**: decides qué toman tus agentes como cierto y ves la fuente de
+  cada hecho.
+- **[Tus propias herramientas en WireCat Desktop](./desktop/own-tools.mdx)**: instalas, conectas y sincronizas una
+  herramienta que no hace WireCat igual que las nuestras.
+- **[Clientes en WireCat Desktop](./desktop/clients.mdx)**: las personas y empresas con las que trabajas, en qué punto
+  está cada negociación, y los chats, el correo y las reuniones de cada una.
 - **Copias de seguridad en WireCat Desktop**: una copia de todo lo que WireCat guarda en tu ordenador con un clic, y
   restaurarla desde la aplicación.
 
-Todo lo que funciona hoy está en [funciones](./features.mdx).
-
 ## A continuación
 
-### En WireCat Desktop
+En cada grupo, los primeros puntos van primero.
 
-- **Notas**: leer y escribir tus notas en la aplicación y enlazarlas con personas y mensajes.
-- **Herramientas de la comunidad**: la primera herramienta hecha por alguien fuera de WireCat, en la aplicación junto
-  a las nuestras.
+<a id="confianza" />
+<a id="después" />
 
-### Búsqueda y memoria
+### Todos tus datos en un solo lugar
 
-La búsqueda por significado ya funciona en tu ordenador para mensajes, notas, correo y documentos de Drive, junto con
-la búsqueda por palabras. Consulta [cómo funciona la búsqueda](./search-architecture.mdx). Ahora mejorará en esto.
-
-- **Mejores respuestas a preguntas con tus propias palabras**: una pregunta formulada de otra manera pone más a
-  menudo la nota, el documento o el mensaje correcto entre los primeros. Hoy, en nuestras pruebas con notas, pasa en 2 de
-  cada 5 preguntas reformuladas.
-- **Reuniones en cada búsqueda**: las reuniones de Zoom ya se buscan en Zoom. Una búsqueda en todas tus fuentes
-  mostrará lo que se decidió en una llamada junto a los mensajes y correos sobre el mismo tema.
-- **Una persona en todas las fuentes**: hoy enlazas a mano las cuentas de una persona. Las personas con la misma
-  dirección de correo en Telegram, el correo y Zoom pasarán a ser una sola, y la aplicación tendrá una página de
-  Personas. Siempre puedes deshacer la unión.
-- **Enlaces entre los datos**: las herramientas ya encuentran nombres, teléfonos y documentos en los mensajes. Ahora
-  enlazarán cada uno con la persona o la empresa a la que pertenece. Así tu agente podrá pasar de una nota a una
-  persona y a sus documentos.
-- **Temas sin etiquetar a mano**: las etiquetas que pones tú ya funcionan. Las etiquetas sugeridas para notas,
-  documentos y mensajes encontrarán un tema también donde no lo etiquetaste.
-- **Resúmenes automáticos**: el resumen de la mañana de wcat ya muestra lo nuevo. Pasará a ser un texto breve en tu
-  idioma sobre tus chats, correo y reuniones, y te llegará con la frecuencia que elijas.
-- **Recuerdos al día**: los recuerdos que propone tu agente ya esperan tu revisión. Ahora un recuerdo se marcará
-  cuando cambie la fuente en la que se basa, con un cambio que tú confirmas.
-
-### Confianza
-
-- **Aplicaciones verificadas**: las aplicaciones de inicio de sesión de WireCat para Google, Microsoft y Zoom pasan
-  la revisión de cada empresa. Google dejará de mostrar su pantalla de aviso, y Zoom ya no necesitará una aplicación
+- **Aplicaciones de inicio de sesión verificadas**: las aplicaciones de WireCat para Google, Microsoft y Zoom pasan la
+  revisión de cada empresa. Google dejará de mostrar su pantalla de aviso, y ya no necesitarás una aplicación de Zoom
   propia.
-
-### Después
-
 - **Más mensajería y reuniones**: Microsoft Teams, tanto mensajes como reuniones, y las llamadas huddle de Slack.
 - **GitHub**: descripciones de pull requests, issues y proyectos.
+
+### Datos que encajan
+
+- **Enlaces entre los datos**: los nombres, teléfonos y documentos de los mensajes ya se encuentran, y puedes enlazar
+  cada uno con una persona. Después se enlazarán solos con su persona o su empresa, y tu agente podrá pasar de una
+  nota a una persona y a sus documentos.
+- **Temas sin etiquetar a mano**: las etiquetas que pones tú ya funcionan. Las etiquetas sugeridas para notas,
+  documentos y mensajes encontrarán un tema también donde no lo etiquetaste.
+
+<a id="búsqueda-y-memoria" />
+
+### Encontrarlo todo, rápido y completo
+
+- **Mejores respuestas a preguntas con tus propias palabras**: una pregunta formulada de otra manera pone más a menudo
+  la nota, el documento o el mensaje correcto entre los primeros. Hoy, en nuestras pruebas con notas, pasa en 2 de cada
+  5 preguntas reformuladas.
+- **Reuniones en lo que sabes de una persona**: cuando preguntas por alguien, tu agente también ve las llamadas que
+  tuviste con esa persona.
+- **Búsqueda más rápida**: la respuesta llega antes, también en un archivo con años de chats y correo.
+
+### Al día sin esfuerzo
+
+- **Avisos**: cuando un cliente espera tu respuesta o se acerca un plazo, te enteras sin esperar al siguiente resumen.
+
+<a id="en-wirecat-desktop" />
+
+### Una memoria que se mantiene sola
+
+- **Hechos que siguen a su fuente**: un hecho se marca cuando cambia el mensaje o el documento en el que se basa, con
+  un cambio que tú confirmas.
+- **Notas en WireCat Desktop**: escribes tus notas en la aplicación y las enlazas con personas y mensajes.
+
+### Escenarios y tus propias herramientas
+
+- **Escenarios de serie**: preguntas en qué punto está un cliente, quién espera tu respuesta o cuánto gastaste este mes,
+  y recibes una respuesta del almacén con sus fuentes.
+- **Herramientas de la comunidad**: la primera herramienta hecha por alguien fuera de WireCat, en la aplicación junto
+  a las nuestras.
 
 ## Más adelante
 
 - **Código en GitHub**: búsqueda por significado en el propio código y, por separado, en el propósito de cada cambio.
 - **Confluence.**
 - **Gestores de tareas**: Jira, Todoist y TickTick.
+- **Para equipos**: una memoria compartida del equipo, tan privada como la tuya.
 
 ## Planes de cada herramienta
 

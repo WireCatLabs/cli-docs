@@ -2,6 +2,7 @@
   "pages": [
     "---Start here---",
     "index",
+    "overview",
     "installation",
     "desktop",
     "agents",
