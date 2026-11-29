@@ -12,7 +12,7 @@ export function ThemeSwitch({ lang }: { lang: string }) {
   const label =
     {
       en: dark ? "Switch to light theme" : "Switch to dark theme",
-      ru: dark ? "Включить светлую тему" : "Включить тёмную тему",
+      ru: dark ? "Включить светлую тему" : "Включить темную тему",
       es: dark ? "Cambiar al tema claro" : "Cambiar al tema oscuro",
     }[lang] ?? "Switch theme"
   return (

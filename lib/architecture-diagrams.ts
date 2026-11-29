@@ -66,7 +66,7 @@ export const diagrams: Record<string, Record<Lang, { title: string; rows: Row[] 
               note: "вывод, ошибки и коды выхода, ключница, настройки, генератор",
               tone: "core",
             },
-            { name: "cli-core-sqlite · -onnx", note: "закреплённые сборки SQLite и ONNX Runtime", tone: "core" },
+            { name: "cli-core-sqlite · -onnx", note: "закрепленные сборки SQLite и ONNX Runtime", tone: "core" },
           ],
         },
         {
@@ -149,14 +149,14 @@ export const diagrams: Record<string, Record<Lang, { title: string; rows: Row[] 
         { boxes: [{ name: "сервис", note: "сценарий, общий с MCP-инструментом" }] },
         {
           boxes: [
-            { name: "адаптер + обёртки", note: "замеряют каждый вызов, сохраняют прочитанное" },
+            { name: "адаптер + обертки", note: "замеряют каждый вызов, сохраняют прочитанное" },
             { name: "локальная копия", note: "SQLite, одна транзакция на вызов", tone: "core" },
           ],
         },
         { boxes: [{ name: "мессенджер", note: "Telegram или MAX", tone: "outside" }] },
         {
           boxes: [
-            { name: "stdout · код выхода", note: "данные в stdout, заметки в stderr, всё закрыто", tone: "tool" },
+            { name: "stdout · код выхода", note: "данные в stdout, заметки в stderr, все закрыто", tone: "tool" },
           ],
         },
       ],
@@ -342,13 +342,13 @@ export const diagrams: Record<string, Record<Lang, { title: string; rows: Row[] 
       ],
     },
     ru: {
-      title: "От сохранённого текста к поисковым индексам",
+      title: "От сохраненного текста к поисковым индексам",
       rows: [
         {
           boxes: [
             {
-              name: "Сохранённые данные",
-              note: "сообщения, заметки, извлечённый текст файлов и расшифровки",
+              name: "Сохраненные данные",
+              note: "сообщения, заметки, извлеченный текст файлов и расшифровки",
               tone: "shared",
             },
           ],
@@ -476,7 +476,7 @@ export const diagrams: Record<string, Record<Lang, { title: string; rows: Row[] 
           boxes: [
             {
               name: "Архив сообщений",
-              note: "сохранённые сообщения, метаданные и прямые связи ответов",
+              note: "сохраненные сообщения, метаданные и прямые связи ответов",
               tone: "core",
             },
           ],
@@ -723,7 +723,7 @@ export const diagrams: Record<string, Record<Lang, { title: string; rows: Row[] 
             { name: "слова", note: "совпадения слов через OR → построенные разговоры" },
           ],
         },
-        { boxes: [{ name: "слияние рангов", note: "каждый список даёт разговору 1 / (60 + rank)" }] },
+        { boxes: [{ name: "слияние рангов", note: "каждый список дает разговору 1 / (60 + rank)" }] },
         {
           boxes: [
             { name: "доказательства", note: "откройте исходные сообщения; кандидат — не доказательство", tone: "tool" },

@@ -24,10 +24,10 @@ export const gcalDescriptions: Record<string, Record<string, string>> = {
     scenarios: "Пошаговые задачи Google Календаря: доступ для агента, поиск общего времени, копия календарей.",
     commands: "Все команды, параметры и коды выхода CLI Google Календаря в справочнике, созданном из программы.",
     configuration: "Подключите свой клиент Google и выберите, какие изменения в календаре разрешены профилю.",
-    troubleshooting: "Решайте проблемы входа в Google, связки ключей, файла настроек и отклонённых изменений.",
+    troubleshooting: "Решайте проблемы входа в Google, связки ключей, файла настроек и отклоненных изменений.",
     security: "Что хранит CLI Google Календаря, где лежит вход и чем агент может поделиться.",
     changelog: "История выпусков CLI Google Календаря: новые возможности, изменения и исправления.",
-    roadmap: "Что CLI Google Календаря уже умеет и какие функции ещё запланированы.",
+    roadmap: "Что CLI Google Календаря уже умеет и какие функции еще запланированы.",
   },
   es: {
     remote: "Conecta ChatGPT o Claude en el navegador a Google Calendar con tu propio túnel HTTPS y código de acceso.",

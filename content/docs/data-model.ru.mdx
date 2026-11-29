@@ -25,7 +25,7 @@ cli-core — пакета, которому принадлежит файл. В�
 
 ```mermaid Как основные сущности ссылаются друг на друга
 graph LR
-  Person("Человек<br>name") --> Identity("Учётная запись<br>provider · username")
+  Person("Человек<br>name") --> Identity("Учетная запись<br>provider · username")
   Organization("Организация<br>kind · scope") --> Account("Аккаунт<br>provider · scope")
   Organization --> Project("Проект<br>key · type · scope")
   Account --> Chat("Чат<br>kind · parent_chat_id")
