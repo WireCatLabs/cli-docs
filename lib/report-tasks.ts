@@ -401,7 +401,7 @@ export function reportTasks(tool: string, lang: string): ReportTask[] {
       : page === "rankings#technical-reference"
         ? `${tool}/rankings#technical-reference`
         : page.startsWith("rankings#")
-          ? `${tool}/${tool === "max" && page === "rankings#check-and-refresh-counters" ? "rankings#свежесть-счетчиков" : page}`
+          ? `${tool}/${tool === "max" && page === "rankings#check-and-refresh-counters" ? "rankings#свежесть-счётчиков" : page}`
           : page,
     link,
     commands: commands[id].map(commandNames),
