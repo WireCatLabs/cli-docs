@@ -6,6 +6,15 @@ Cada escenario es una tarea habitual en orden: los comandos que hay que ejecutar
 
 Los comandos que usan una cuenta empiezan por tu perfil, el nombre que diste a la cuenta al iniciar sesión, por ejemplo `zm personal …`.
 
+**En esta página:**
+
+1. [Un archivo diario y verificado de grabaciones en la nube](#archive-recordings)
+2. [Ponerse al día con las reuniones recientes](#catch-up)
+3. [Encontrar lo que se dijo, con su línea](#find-quote)
+4. [Lo que dicen las reuniones sobre una persona](#person-in-meetings)
+5. [Preparar una reunión próxima](#prepare-meeting)
+6. [Con otras herramientas](#works-with-other-tools)
+
 <a id="archive-recordings" />
 
 ## Un archivo diario y verificado de grabaciones en la nube

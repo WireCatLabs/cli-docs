@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process"
-import { existsSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { fromMarkdown } from "mdast-util-from-markdown"
@@ -144,7 +144,13 @@ export function changedPages(root: string, base = defaultBase): string[] | null 
     ...git("diff", "--name-only", "--diff-filter=d", mergeBase, "--", "content/docs").split("\n"),
     ...git("ls-files", "--others", "--exclude-standard", "--", "content/docs").split("\n"),
   ]
-  return [...new Set(files)].filter((file) => page.test(file) && existsSync(join(root, file))).sort()
+  // `pnpm sync` writes the scenario pages from the site's own generator and translations, untracked in git.
+  const scenarios = existsSync(join(root, "content/docs"))
+    ? readdirSync(join(root, "content/docs")).flatMap((tool) =>
+        ["scenarios.md", "scenarios.ru.md", "scenarios.es.md"].map((name) => `content/docs/${tool}/${name}`),
+      )
+    : []
+  return [...new Set([...files, ...scenarios])].filter((file) => page.test(file) && existsSync(join(root, file))).sort()
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -6,6 +6,14 @@ Cada escenario es una tarea habitual en orden: los comandos que hay que ejecutar
 
 Los comandos que usan una cuenta empiezan por tu perfil, el nombre que diste a la cuenta al iniciar sesión, por ejemplo `drive personal …`.
 
+**En esta página:**
+
+1. [Dar a un agente acceso de solo lectura a tus documentos](#agent-access)
+2. [Repasar un documento antes de una reunión](#brief-document)
+3. [Encontrar dónde se decidió algo](#find-decision)
+4. [Importar las carpetas elegidas y buscar en ellas](#set-up)
+5. [Con otras herramientas](#works-with-other-tools)
+
 <a id="agent-access" />
 
 ## Dar a un agente acceso de solo lectura a tus documentos

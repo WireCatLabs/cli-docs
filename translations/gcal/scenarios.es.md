@@ -6,6 +6,14 @@ Cada escenario es una tarea habitual en orden: los comandos que hay que ejecutar
 
 Los comandos que usan una cuenta empiezan por tu perfil, el nombre que diste a la cuenta al iniciar sesión, por ejemplo `gcal personal …`.
 
+**En esta página:**
+
+1. [Dar a un agente acceso a tu calendario](#agent-access)
+2. [Un resumen diario o semanal de tu calendario](#digest)
+3. [Encontrar un hueco que convenga a todos](#find-time)
+4. [Preparar tu próxima reunión](#prepare-meeting)
+5. [Copiar los calendarios elegidos y hacer que se puedan buscar](#set-up)
+
 <a id="agent-access" />
 
 ## Dar a un agente acceso a tu calendario
