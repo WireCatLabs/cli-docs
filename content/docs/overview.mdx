@@ -1,0 +1,143 @@
+---
+title: "How it all fits together"
+sidebarTitle: "Overview"
+description: "The parts of WireCat and how they work together: a tool for each source, one local store, search across all of it, staying up to date, and what you can build on top."
+---
+
+Keep your chats, mail, calls and documents in one place on your computer, ready for any AI agent you choose. Usually
+each service keeps its own part and shows an agent only that part. Some give no export, and some delete your data
+after a while. WireCat copies your sources to your computer and links them, so your history stops depending on one app.
+
+Then you ask "what did we agree with Anna?" or "who is waiting for my reply?" and get one answer from all your
+sources, with the message, email or call passage behind each part of it. Your agent can also act in a service for you,
+within the limits you set. You can build your own tools and apps on the same data.
+
+A few parts do the work. A source tool, such as `tg` for Telegram or `mail` for email, signs in to one service and
+copies its data to your computer. wcat searches everything the tools copied and knows each person across your accounts.
+To start, you need one tool for the source you use most and an agent connected to it.
+
+**On this page:**
+
+1. [From your sources to your agent](#from-your-sources-to-your-agent)
+2. [Which part does what](#which-part-does-what)
+3. [Where your agent starts](#where-your-agent-starts)
+4. [Principles](#principles)
+5. [Not an agent and not a CRM](#not-an-agent-and-not-a-crm)
+6. [Where it is going](#where-it-is-going)
+
+## From your sources to your agent
+
+Your data passes through a few layers on its way to the agent. Each layer adds something to the one before it, and
+each has its own page with the details. The full list of what you can do is on [Features](./features.mdx).
+
+### Collect
+
+One tool per source copies its data to your computer, such as your Telegram chats, your mail or your CRM deals. The
+list of tools is on [Getting started](./index.mdx). A tool also keeps what the
+service holds only for a while. Google Meet, for example, removes a transcript 30 days after the call, and the copy
+on your computer stays ([Google Meet](./google-meet.mdx)).
+
+For a service with no tool yet, you can make one. The template turns the service's API description into a tool with a
+command for each operation, an MCP server and a test for every operation ([Create your CLI](./build-create-cli.md)).
+Data that has no service at all, such as a bank statement or a spreadsheet of orders, comes in through one JSON
+format ([Import business data](./build-import-data.md)).
+
+### Bring together
+
+Everything the tools copy goes into one local store, a single database file on your computer. Records from different
+sources meet there:
+
+- **One person across accounts.** Anna's Telegram account, her email and her CRM contact become one person once you
+  confirm the link. A matching name alone never joins two people ([People](./people.md)).
+- **People apart from the rest.** Bots, newsletters and notifications sit apart from real people, and possible
+  duplicates wait for you to confirm or split them ([Contacts in Desktop](./desktop/contacts.mdx)).
+- **Organizations, projects and tags.** You group people and documents under a company or a project and label any
+  record with a tag ([Organize your sources](./organize.md)).
+
+Which records are linked, and who makes each link, is on [How things are linked](./how-things-are-linked.md). The
+tables of the store are on [Data model](./data-model.mdx).
+
+### Find
+
+You search all your sources at once, and messages, mail and meetings come back in one ranked list. You find a word
+in any of its forms, or a discussion by its meaning even when none of your words are in it. Search by meaning runs on
+a model on your computer.
+
+Each hit links to its source, such as the message with the messages around it or the passage of a transcript. How to
+search is on [Searching](./search.mdx), and how it works inside is on [How search works](./search-architecture.mdx).
+
+### Keep up
+
+The tools can sync on a schedule, so the copy on your computer stays current. On top of it, you keep track of what
+changed:
+
+- **What waits on you.** Questions you did not answer, requests and promises become tasks, and you can also see what
+  others owe you ([Tasks](./tasks.md)).
+- **Digests.** A short summary of what came in and what waits for you comes every morning or every week
+  ([Digests](./desktop/digests.mdx)).
+
+### Memory with sources
+
+You review the memories and facts your agent proposes, each with the messages or documents behind it
+([Memories](./wcat/memories.md)). Next, we plan to take facts from your sources and link them on their own, and to mark
+a memory when its source changes, so nobody keeps memory up to date by hand ([Roadmap](./roadmap.md)).
+
+### Build on top
+
+With your agent you build scenarios on this data, such as a follow-up after a sales call or a client's status before
+the next one. Ready examples are on [Scenarios](./wcat/scenarios.md).
+
+The data is open to your own tools. The store is a SQLite file you can query, commands answer in JSON for agents and
+scripts, and an MCP server lets apps connect ([Connect your AI agent](./agents.mdx)). You can build your own API or
+app on the same store.
+
+## Which part does what
+
+| Part | What it does | Details |
+| --- | --- | --- |
+| Source tools (`tg`, `mail`, `gcal` and others) | Sign in to one service, copy its data, act there (send, reply, update a deal) and search that source | [Installation](./installation.mdx) |
+| `wcat` | Searches across all sources, gathers what you know about a person, keeps tasks and memories, and gives one MCP server for all of it | [Install wcat](./wcat/installation.md) |
+| `files` | Brings in notes folders, Obsidian vaults, PDF and Word documents | [Notes and files](./files/index.md) |
+| WireCat Desktop | Installs the tools without a terminal, connects your accounts and agents, shows each sync, shows how contacts and mail were sorted, and lets you search by hand. The agent stays the main user | [WireCat Desktop](./desktop/index.mdx) |
+| cli-core | The shared library under every tool. You meet it only when you build a tool | [Architecture](./architecture.mdx) |
+
+## Where your agent starts
+
+- **A question across sources** ("what do I know about Anna?", "where did we discuss the budget?") goes to `wcat`.
+- **An action in one service** (send a reply, download older history, move a deal) goes to that service's tool.
+- **Work in one source** can stay in that source's tool. `tg`, for example, searches its own chats and keeps notes,
+  tags and tasks without `wcat`.
+
+An app without a terminal connects through MCP. The MCP server of `wcat` covers everything across sources, and a
+source tool's MCP server covers only its own service.
+
+## Principles
+
+- **Your data stays on your computer.** The tools keep it in the local store, and nothing goes to a WireCat server.
+- **You choose which model sees it.** Search by meaning runs locally, and a cloud model gets your text only when you
+  turn it on. You can point each feature at a model on your computer, and
+  [Local models](./desktop/local-models.mdx) lists the few parts that still send data out.
+- **No usage data.** The tools and WireCat Desktop send no usage statistics.
+- **Secrets in the system keyring.** Sign-ins and tokens are kept in your operating system's store for passwords.
+- **No lock-in.** The tools are open source, the store is a file in an open format, and you can change agents and
+  keep your data.
+- **Short, complete answers for agents.** Each result carries a reference to its source, and an answer says what it
+  could not search.
+- **Security audits.** How we check the tools, and what the controls cannot protect, is on
+  [Security](./security.mdx).
+
+## Not an agent and not a CRM
+
+- **Not an agent.** Your agent decides what to do. WireCat knows what is true, where it came from and what changed
+  ([Comparison](./compare.mdx)).
+- **Not a workflow builder.** There are no automations to wire together. You ask your agent in your own words.
+- **Not a CRM to maintain.** You fill nothing in by hand. A CRM you already use is one more source. The
+  [Clients](./desktop/clients.mdx) page in Desktop shows your deals by stage, and your agent reads the same deals.
+
+## Where it is going
+
+Next come memory that keeps itself current, better answers to questions in your own words, and more sources
+([Roadmap](./roadmap.md)).
+
+To begin, install the tool for the source you use most ([Installation](./installation.mdx)) and connect your agent
+to it ([Connect your AI agent](./agents.mdx)).

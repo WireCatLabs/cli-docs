@@ -28,7 +28,8 @@ These pages and shared interface/Markdown behavior belong to this repository.
 
 | Reader question | Current home | Page job | Next editorial action |
 | --- | --- | --- | --- |
-| What is WireCat and where do I start? | `index.mdx` | Orientation | Check claims and scope against both reviewed releases |
+| Where do I start? | `index.mdx` (Getting started) | Getting started | Check claims and scope against both reviewed releases |
+| What is WireCat, how do its parts fit and where is it going? | `overview.mdx` | Explanation | Keep each layer's "works today" in step with wcat, Desktop and the roadmap; link details, do not repeat features |
 | Where do the tools run and what does setup involve? | `installation.mdx` | Setup explanation and tool-guide hub | Explain runtime, source connection, data preparation and agent access; keep exact installation in tool guides |
 | Why does my agent not see the tool? | `agents.mdx` | Setup/recovery | Preserve the “usually already connected” distinction |
 | What should I ask first? | `first-tasks.mdx` | Tutorial/task hub | Pilot catch-up, older-history search and draft workflows here |
