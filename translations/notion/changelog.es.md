@@ -4,6 +4,20 @@ title: "Historial de cambios"
 
 Cambios destacados de `@wirecat/notion-cli`. Una sección por versión, la más reciente primero.
 
+## 0.12.0 — 29.11.2026
+
+### Añadido
+
+- **WireCat Desktop toma el puerto MCP y el inicio de sesión del propio notion.** El manifiesto
+  (`notion --wcat-describe`) indica ahora el puerto MCP fijo 8762 y el inicio de sesión con token, que se pasa en
+  `WCNOTION_TOKEN` o por stdin. Desktop los lee de la herramienta y guarda su propia lista solo como respaldo.
+  Construido sobre cli-base 1.2.0.
+
+### Corregido
+
+- El paquete de notion es más pequeño: ya no lleva su propia copia de cli-core. Construido sobre @wirecat/cli-core 3.0.0
+  y @wirecat/cli-base 2.1.1. Hace falta para la versión 79 del almacén de WireCat (memo pasó a ser wcat).
+
 ## 0.11.0 — 27.11.2026
 
 ### Cambios — pueden romper scripts
@@ -84,21 +98,21 @@ Cambios destacados de `@wirecat/notion-cli`. Una sección por versión, la más 
   lectura no se detecta. Una parte cuyo texto antiguo no aparece exactamente una vez en la página se rechaza sin enviar
   nada, y una parte que Notion sigue dando como no encontrada deja la respuesta incompleta. Por qué: un agente solo
   podía reescribir una página entera, por encima de la edición más reciente de cualquiera
-  ([docs/dev/DESIGN.md](https://github.com/WireCatLabs/notion-cli/blob/v0.11.0/docs/dev/DESIGN.md#writes)).
+  ([docs/dev/DESIGN.md](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/DESIGN.md#writes)).
 - **Cada escritura de texto conserva el texto que sustituyó.** Lo guardan las versiones locales del perfil, y la
   respuesta lo nombra (`replaced.sha256`, `replaced.kept_at`).
 - **Versiones anteriores de cada página sincronizada y un registro de cambios.** `documents history <page>` enumera
   las versiones que guardaron las sincronizaciones, y `--revision <n>` muestra una. `changes --since 1d` enumera las
   páginas añadidas, cambiadas, borradas o ya no visibles. `keep_versions_for_days` (365 por defecto) fija cuánto
   tiempo se guardan. Ambas son lecturas locales, así que un agente también las obtiene por MCP
-  ([docs/dev/SYNC.md](https://github.com/WireCatLabs/notion-cli/blob/v0.11.0/docs/dev/SYNC.md)).
+  ([docs/dev/SYNC.md](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/SYNC.md)).
 - **Las notas de reuniones de Notion AI en las reuniones de WireCat.** `notion <profile> meetings sync` copia las
   notas de las reuniones a las que asistió el usuario del token, con los asistentes, el resumen de IA, las notas y la
   transcripción, al almacén compartido junto a las llamadas de Zoom. `meetings list`, `show`, `transcript`, `summary`,
   `export` y `people` las leen sin conexión, y `search all` las encuentra. Un resumen que Notion escribe después de la
   reunión se lee en la siguiente sincronización. Notion no documenta ningún formato de línea para una transcripción,
   así que sus líneas se guardan tal como se escribieron, sin hablante ni hora. Por qué: las reuniones del propietario
-  en Notion no estaban con las demás ([docs/dev/DESIGN.md](https://github.com/WireCatLabs/notion-cli/blob/v0.11.0/docs/dev/DESIGN.md#meeting-notes)).
+  en Notion no estaban con las demás ([docs/dev/DESIGN.md](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/DESIGN.md#meeting-notes)).
 - **Una fila de base de datos se crea y se cambia con valores tipados.** `documents create --into <database>` añade
   una fila con `--title` y `--field Name=Value`. Cada valor se comprueba con las propiedades de la base de datos y se
   envía como lo acepta su tipo: texto, número, select, status, multi-select, fecha o intervalo, casilla, enlace,
@@ -108,12 +122,12 @@ Cambios destacados de `@wirecat/notion-cli`. Una sección por versión, la más 
   `documents update <row> --field Status=Done` cambia los valores indicados y conserva el resto. `rows list
   <database> --filter Status=Open --filter "Due<2026-12-01"` enumera filas en directo con sus valores.
   `databases show` ahora enumera las plantillas de cada fuente de datos. Por qué: un agente solo podía añadir una tarea
-  a una base de datos de Notion con llamadas `api` sin procesar, sin comprobar sus valores ([docs/dev/DESIGN.md](https://github.com/WireCatLabs/notion-cli/blob/v0.11.0/docs/dev/DESIGN.md#rows)).
+  a una base de datos de Notion con llamadas `api` sin procesar, sin comprobar sus valores ([docs/dev/DESIGN.md](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/DESIGN.md#rows)).
 - **`notion <profile> documents move` y `documents rename` colocan y nombran páginas.** `move` pone una página
   bajo otra (`--parent`) o en una base de datos (`--into`). `rename` fija el título de una página o fila.
   `documents update
   --emoji` y `--cover` fijan el icono y la portada, o los quitan con `none`. Por qué: mover una página necesitaba una
-  llamada `api` sin procesar ([docs/dev/DESIGN.md](https://github.com/WireCatLabs/notion-cli/blob/v0.11.0/docs/dev/DESIGN.md#moving-and-renaming)).
+  llamada `api` sin procesar ([docs/dev/DESIGN.md](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/DESIGN.md#moving-and-renaming)).
 - **Los comentarios están en la copia local y en la búsqueda, y los comentarios propios de la conexión se pueden
   corregir.** La sincronización lee los comentarios abiertos de una página junto con su texto y los añade al texto de
   búsqueda de la página, nunca a su Markdown. Una página sincronizada antes de esta versión se lee una vez más para
@@ -121,7 +135,7 @@ Cambios destacados de `@wirecat/notion-cli`. Una sección por versión, la más 
   `comments edit` y `comments delete` cambian o borran un comentario que publicó esta conexión. Notion no conserva
   ningún comentario borrado, así que `comments delete` pregunta antes, como hace `documents delete`, y ambos
   devuelven el texto anterior del comentario en `previous_text`
-  ([docs/dev/SYNC.md](https://github.com/WireCatLabs/notion-cli/blob/v0.11.0/docs/dev/SYNC.md#comments)).
+  ([docs/dev/SYNC.md](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/SYNC.md#comments)).
 
 ### Cambios — pueden romper scripts
 
@@ -147,7 +161,7 @@ Cambios destacados de `@wirecat/notion-cli`. Una sección por versión, la más 
   mediante una versión marcada. Se leen las mismas páginas, con los mismos límites. Cambió un error: un token cuya
   respuesta no nombra ningún espacio de trabajo ahora falla con `source.no-account` de cli-core, no con
   `notion.no-workspace`. Por qué: attio y linear ya construyen sus fuentes desde una configuración, y un nuevo CLI de
-  documentos ahora puede hacer lo mismo ([docs/dev/SYNC.md](https://github.com/WireCatLabs/notion-cli/blob/v0.11.0/docs/dev/SYNC.md#where-the-requests-come-from)).
+  documentos ahora puede hacer lo mismo ([docs/dev/SYNC.md](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/SYNC.md#where-the-requests-come-from)).
 
 ## 0.6.0 — 19.11.2026
 
@@ -223,7 +237,7 @@ Cambios destacados de `@wirecat/notion-cli`. Una sección por versión, la más 
 - `comments list`, `comments create` y `comments reply` leen y escriben los comentarios de una página de Notion, en
   directo. `comments list` muestra solo los comentarios sin resolver, porque la API de Notion no da otros. El texto de
   un comentario nunca llega a un registro de ejecución. Consulta
-  [Comments and files](https://github.com/WireCatLabs/notion-cli/blob/v0.11.0/docs/dev/DESIGN.md#comments-and-files).
+  [Comments and files](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/DESIGN.md#comments-and-files).
 - `files upload <file> --parent <page>` sube un archivo y lo añade al final de una página como bloque de imagen,
   vídeo, audio, PDF o archivo. Un archivo de más de 20 MB se envía en partes de 10 MB. Solo se envía un archivo
   normal, igual que con `--file`.
@@ -258,7 +272,7 @@ Cambios destacados de `@wirecat/notion-cli`. Una sección por versión, la más 
   `documents.delete` en `deny` también la detiene, incluso dentro de una llamada `agent-batch` que contiene un
   borrado. `--file` solo lee un archivo normal, nunca un enlace, uno bajo `/proc`, `/sys` o `/dev`, ni un archivo de
   credenciales. Consulta
-  [Writes](https://github.com/WireCatLabs/notion-cli/blob/v0.11.0/docs/dev/DESIGN.md#writes).
+  [Writes](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/DESIGN.md#writes).
 
 ### Corregido
 
@@ -287,17 +301,17 @@ Cambios destacados de `@wirecat/notion-cli`. Una sección por versión, la más 
   entrega (un bloque sincronizado cuyo original no está compartido) se omite con un aviso. Una página o base de datos
   a la que Notion responde 403 se queda como estaba. Solo un 404 o la papelera la eliminan. Un bloque que Notion
   rechaza en el Markdown de una página, o una fuente de datos que no deja consultar, se omite con un aviso y el resto
-  se sincroniza. Consulta [la sincronización](https://github.com/WireCatLabs/notion-cli/blob/v0.11.0/docs/dev/SYNC.md).
+  se sincroniza. Consulta [la sincronización](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/SYNC.md).
 - Una sincronización dura hasta 15 minutos en una terminal y 45 segundos por MCP, salvo que `--timeout` fije otro
   tiempo (cli-core 0.671.0). Se detiene antes de su plazo, tanto en la pasada de cada hora como en el recorrido
   diario, petición a petición. Guarda dónde se detuvo, responde `complete: false` y nombra `sync` como el siguiente
   paso. Las páginas hijas de una página salen de su listado, 100 por petición. Un `--timeout` demasiado corto para
   guardar algo falla con `timeout` y el motivo `notion.timeout-too-short`. Consulta
-  [la sincronización](https://github.com/WireCatLabs/notion-cli/blob/v0.11.0/docs/dev/SYNC.md).
+  [la sincronización](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/SYNC.md).
 - Una conexión de Notion es un perfil. `session start` y `sync` rechazan una conexión que usa otro perfil con la
   sesión iniciada, y un perfil sincronizado desde una conexión rechaza el token de otra. Un perfil que inició sesión
   con `WCNOTION_TOKEN` también cuenta. Consulta
-  [el inicio de sesión](https://github.com/WireCatLabs/notion-cli/blob/v0.11.0/docs/dev/DESIGN.md).
+  [el inicio de sesión](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/DESIGN.md).
 - Las páginas dentro de páginas, y una página como carpeta elegida, ya se sincronizan. La 0.1.0 decía que aún no
   estaban hechas.
 - `folders add|list|browse|remove` acotan la sincronización a las páginas y bases de datos elegidas. `folders browse`
@@ -314,12 +328,12 @@ Cambios destacados de `@wirecat/notion-cli`. Una sección por versión, la más 
   ejecución, también dentro de los 45 segundos de MCP. La sincronización lista una carpeta página a página y continúa
   donde se detuvo (`childrenPage` de cli-core). Antes, una base de datos de más de unas 12.000 filas detenía la primera
   sincronización por MCP en el mismo paso en cada ejecución. Consulta
-  [la sincronización](https://github.com/WireCatLabs/notion-cli/blob/v0.11.0/docs/dev/SYNC.md).
+  [la sincronización](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/SYNC.md).
 - Las consultas a bases de datos se ajustan al límite documentado de Notion, unas 3 peticiones por segundo, no 60 por
-  minuto. Consulta [el diseño](https://github.com/WireCatLabs/notion-cli/blob/v0.11.0/docs/dev/DESIGN.md).
+  minuto. Consulta [el diseño](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/DESIGN.md).
 - `folders browse --parent` y la copia sincronizada dan a una página dentro de otra su enlace, en la forma propia de
   Notion `https://app.notion.com/p/{page-id}`, en lugar de un `url` vacío. Consulta
-  [la sincronización](https://github.com/WireCatLabs/notion-cli/blob/v0.11.0/docs/dev/SYNC.md).
+  [la sincronización](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/SYNC.md).
 
 ## 0.1.0 — 15.11.2026
 
@@ -336,7 +350,7 @@ Cambios destacados de `@wirecat/notion-cli`. Una sección por versión, la más 
   segundas envían cuerpos multipart. Las comprobaciones aceptan algo más que Notion: cualquier valor JSON queda sin
   tipo, y tres límites (`exclusiveMinimum`, `exclusiveMaximum`, `maxProperties`) se omiten en seis sitios, así que es
   Notion quien rechaza lo que los incumple.
-  [Cobertura](https://github.com/WireCatLabs/notion-cli/blob/v0.11.0/docs/dev/API_COVERAGE.md).
+  [Cobertura](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/API_COVERAGE.md).
 - `session start | status | end | list` con un token de acceso personal de Notion o el token de una conexión interna.
   Se comprueba con Notion y se guarda en el llavero como `token:<profile>`. La cuenta es el espacio de trabajo y el bot
   del token.
@@ -356,4 +370,4 @@ Cambios destacados de `@wirecat/notion-cli`. Una sección por versión, la más 
   enteras, más allá del tope de 10.000 filas por consulta de Notion. Un elemento que Notion rechaza se omite con un
   aviso, y una sincronización interrumpida continúa la próxima vez. Aún no: las páginas dentro de páginas, y una página
   como carpeta elegida, que esperan a cli-core. Consulta
-  [la sincronización](https://github.com/WireCatLabs/notion-cli/blob/v0.11.0/docs/dev/SYNC.md).
+  [la sincronización](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/SYNC.md).

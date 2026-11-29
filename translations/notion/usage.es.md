@@ -5,19 +5,23 @@ title: "Úsalo"
 Lee y cambia tus páginas de Notion desde un terminal, o deja que lo haga tu agente, siempre en el espacio de trabajo que
 nombras. Cada comando empieza por un perfil, así que nada va a la cuenta equivocada.
 
-Tú o tu agente podéis rellenar filas de bases de datos, cambiar una parte de una página sin volver a enviarla entera,
-recuperar una versión anterior y leer tus notas de reuniones. Un script recibe JSON, con un código de error para decidir
-qué hacer.
+Tú o tu agente podéis encontrar una página sin conexión, responder comentarios, rellenar filas de bases de datos,
+cambiar una parte de una página sin volver a enviarla entera, recuperar una versión anterior, mantener una carpeta de
+archivos Markdown al día con Notion y leer tus notas de reuniones. Un script recibe JSON, con un código de error para
+decidir qué hacer.
 
 **En esta página:**
 
 1. [Primero el perfil](#the-profile-comes-first)
-2. [Salida para scripts](#output-for-scripts)
-3. [Filas de bases de datos](#database-rows)
-4. [Cambiar una parte de una página](#changing-part-of-a-page)
-5. [Versiones anteriores y registro de cambios](#earlier-versions-and-the-change-log)
-6. [Notas de reuniones](#meeting-notes)
-7. [Agentes](#agents)
+2. [Encontrar y leer una página](#find-and-read-a-page)
+3. [Comentarios](#comments)
+4. [Salida para scripts](#output-for-scripts)
+5. [Filas de bases de datos](#database-rows)
+6. [Cambiar una parte de una página](#changing-part-of-a-page)
+7. [Versiones anteriores y registro de cambios](#earlier-versions-and-the-change-log)
+8. [Mantener iguales una carpeta de archivos Markdown y las páginas de Notion](#keep-a-folder-of-markdown-files-and-notion-pages-the-same)
+9. [Notas de reuniones](#meeting-notes)
+10. [Agentes](#agents)
 
 ## Primero el perfil
 
@@ -29,6 +33,34 @@ notion personal config show
 
 `WCNOTION_PROFILE=personal` hace lo mismo durante una sesión de la shell. Nunca se supone un perfil, ni siquiera el
 único: un comando sin perfil se detiene con el código de salida 2 y muestra los perfiles de este ordenador.
+
+## Encontrar y leer una página
+
+La búsqueda va sobre la copia de tu ordenador, así que funciona sin internet. Lee una página en vivo desde Notion
+cuando necesites su texto actual:
+
+```sh
+notion personal sync
+notion personal search "quarterly plan"
+notion personal documents get https://www.notion.so/Roadmap-0123456789abcdef0123456789abcdef
+```
+
+`search` encuentra las palabras en cualquiera de sus formas, y `--exact` las busca tal como las escribes. Si ya tienes
+un modelo de texto descargado en tu ordenador, `notion personal sync --embed` también indexa el texto nuevo, y la
+búsqueda encuentra una página por su sentido. `documents show` lee una página de la copia, y `documents get` la lee en
+vivo.
+
+## Comentarios
+
+```sh
+notion personal comments list PAGE_ID
+notion personal comments create PAGE_ID --text "Looks good"
+notion personal comments reply DISCUSSION_ID --text "Done, see the new plan"
+```
+
+`comments list` muestra solo los comentarios abiertos, porque la API de Notion no da los resueltos. Responde a una
+discusión por el `discussion_id` que da `comments list`. `comments edit` y `comments delete` cambian solo los
+comentarios que publicó esta conexión.
 
 ## Salida para scripts
 

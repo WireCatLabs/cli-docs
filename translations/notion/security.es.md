@@ -8,7 +8,7 @@ la [página de seguridad común](https://wirecat.dev/en/docs/security). Aquí so
 `notion` guarda sus ajustes en `config.json` y su estado en las carpetas que muestra `notion doctor`. Solo se conecta
 a `api.notion.com`. `session start` guarda tu token de Notion en el llavero del sistema, bajo `token:<profile>`, o en
 un archivo privado donde no funciona ningún llavero. El token solo va en la cabecera Authorization de la petición,
-nunca en una dirección, una respuesta, un registro de ejecución o el diario de envíos. Se lee de `WCNOTION_TOKEN`,
+nunca en una dirección, una respuesta, un registro de ejecución o el diario donde se guarda cada escritura que envía. Se lee de `WCNOTION_TOKEN`,
 nunca de `NOTION_TOKEN`, que lee el propio servidor MCP de Notion. `session end` borra solo esa entrada. La CLI propia
 de Notion guarda sus tokens bajo el mismo nombre en el llavero, `notion-cli`, y esos se quedan.
 
@@ -23,21 +23,11 @@ cada inicio de sesión que concede, en la carpeta de estado, legible solo por ti
 olvida todos.
 
 Un registro de ejecución guarda la línea de comandos tal como la escribiste, así que `notion runs show` te dice qué
-se ejecutó. Aun así, un secreto se guarda como `[redacted]`: una opción con nombre de token o de contraseña, una
-contraseña en un enlace, una cadena opaca larga. Un número de teléfono se sustituye por `[redacted]` dentro de la
-palabra que escribiste, también en el texto de un mensaje: uno escrito con su "+" y el código de país, o de 11 a 15
-dígitos seguidos, así que también se oculta un id largo de esa longitud. Para no guardar ninguna de las palabras que
+se ejecutó. Aun así, un secreto se guarda como `[redacted]`: una opción con nombre de token o de contraseña, el valor que
+sigue al nombre de un secreto (`password=`, `pin 1234`), un token con un formato conocido, una credencial `Bearer`, una
+cadena larga de aspecto aleatorio y un número de teléfono. Un secreto que parece palabras normales puede quedarse,
+como una contraseña corta escrita sin el nombre de un secreto delante. Para no guardar ninguna de las palabras que
 escribes, ejecuta `notion personal config set record_input false`.
-
-Un secreto también se reconoce por su aspecto, en un registro de ejecución y en un mensaje de error guardado: un token
-con un formato conocido (GitHub, OpenAI, Slack, AWS, Stripe, npm y similares), una credencial `Bearer`, una cadena de
-aspecto aleatorio de 20 caracteres o más, y una serie de aspecto aleatorio de 20 o más caracteres hexadecimales en
-minúscula, como una clave hexadecimal o el hash completo de un commit. También se oculta el valor que sigue al nombre
-de un secreto, venga después de `=`, de `:` o de un espacio: `password=`, `API_TOKEN=`, `password hunter2`, `pin 1234`.
-Algunos secretos parecen palabras normales y se quedan: un valor solo de letras tras el nombre de un secreto y un
-espacio (`pin this message` se queda), una clave hexadecimal en mayúsculas, un hash de commit corto o un UUID, una
-contraseña corta escrita sin el nombre de un secreto delante, y un secreto dentro de un enlace o de una ruta de archivo,
-salvo que tenga un formato conocido o vaya tras el nombre de un secreto.
 
 `config.json` se guarda de modo que solo tú puedas leerlo (`0600`), y su carpeta se crea solo para ti (`0700`). Un
 archivo o una carpeta que creó una versión anterior puede estar abierto a otros usuarios del ordenador:
