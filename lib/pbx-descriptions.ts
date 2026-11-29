@@ -14,6 +14,8 @@ export const pbxDescriptions: Record<string, Record<string, string>> = {
     roadmap: "See what the Asterisk CLI already does and what is planned next, such as call statistics.",
     security: "What the Asterisk CLI reads and keeps, where the database password lives and what an agent sees.",
     changelog: "Read Asterisk CLI release notes, including new capabilities, changes and fixes.",
+    mcp: "Give your PBX calls to an agent that cannot run commands, such as Claude Desktop, over MCP.",
+    permissions: "Choose what an agent may do with your calls and which checks hold whatever the settings say.",
   },
   ru: {
     compare: "Сравните инструменты для звонков Asterisk и FreePBX: расшифровки, куда уходят записи, доступ агента.",
@@ -29,6 +31,8 @@ export const pbxDescriptions: Record<string, Record<string, string>> = {
     roadmap: "Что CLI Asterisk уже умеет и что запланировано дальше, например статистика звонков.",
     security: "Что CLI Asterisk читает и хранит, где лежит пароль базы и что видит агент.",
     changelog: "История выпусков CLI Asterisk: новые возможности, изменения и исправления.",
+    mcp: "Дайте звонки АТС агенту, который не запускает команды, например Claude Desktop, через MCP.",
+    permissions: "Выберите, что агент может делать со звонками, и какие проверки действуют при любых настройках.",
   },
   es: {
     compare:
@@ -45,5 +49,8 @@ export const pbxDescriptions: Record<string, Record<string, string>> = {
     roadmap: "Consulta qué hace ya la CLI de Asterisk y qué está planificado, como estadísticas de llamadas.",
     security: "Qué lee y guarda la CLI de Asterisk, dónde vive la contraseña de la base de datos y qué ve un agente.",
     changelog: "Lee las notas de versión de la CLI de Asterisk: novedades, cambios y correcciones.",
+    mcp: "Da las llamadas de tu centralita por MCP a un agente que no ejecuta comandos, como Claude Desktop.",
+    permissions:
+      "Elige qué puede hacer un agente con tus llamadas y qué controles valen digan lo que digan los ajustes.",
   },
 }

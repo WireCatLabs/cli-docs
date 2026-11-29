@@ -167,8 +167,14 @@ describe("localized SEO", () => {
   it("describes every page the Linear CLI publishes in every locale", () => {
     const slugs = ["index", "installation", "usage", "commands", "configuration", "troubleshooting", "security"]
     for (const lang of seoLocales)
-      for (const slug of [...slugs, "changelog", "compare", "roadmap"])
+      for (const slug of [...slugs, "changelog", "compare", "roadmap", "mcp", "permissions"])
         expect(() => documentationDescription(lang, ["linear", slug]), `${lang} linear/${slug}`).not.toThrow()
+  })
+  it("describes every page the Asterisk CLI publishes in every locale", () => {
+    const slugs = ["index", "installation", "usage", "commands", "configuration", "troubleshooting", "security"]
+    for (const lang of seoLocales)
+      for (const slug of [...slugs, "changelog", "compare", "roadmap", "mcp", "permissions"])
+        expect(() => documentationDescription(lang, ["pbx", slug]), `${lang} pbx/${slug}`).not.toThrow()
   })
   it("describes every page the Slack CLI publishes in every locale", () => {
     const slugs = ["index", "installation", "usage", "commands", "configuration", "troubleshooting", "security"]
