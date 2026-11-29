@@ -19,7 +19,7 @@ pbpaste | files sources add - --subject person:12
 
 | Что дать | Что читает Files |
 |---|---|
-| Путь к файлу | Файл, теми же читателями, что в разделе [Файлы, которые читает Files](./notes.md#files-memo-can-read), веб-страницы, сохраненные как `.html` или `.htm`, и расшифровки встреч в форматах `.vtt` и `.srt` |
+| Путь к файлу | Файл, теми же читателями, что в разделе [Какие файлы читаются](./notes.md#files-it-can-read), веб-страницы, сохраненные как `.html` или `.htm`, и расшифровки встреч в форматах `.vtt` и `.srt` |
 | Адрес `http` или `https` | Страницу, один раз, с этого компьютера, в том виде, в каком она есть сегодня |
 | `-` | Текст из stdin |
 
@@ -47,8 +47,8 @@ pbpaste | files sources add - --subject person:12
 отправляются ей:
 
 ```sh
-files models ai set anthropic --model claude-haiku-4-5 --allow-remote --secret-stdin < key.txt
-files models ai check
+wcat models ai set anthropic --model claude-haiku-4-5 --allow-remote --secret-stdin < key.txt
+wcat models ai check
 ```
 
 Изображение отправляется этому провайдеру, то есть уходит с этого компьютера (исключение составляет Ollama на этом
@@ -56,7 +56,7 @@ files models ai check
 крупного изображения оно хранится только по заголовку, и `image.reason` говорит почему: `ai.not-set`,
 `ai.images-not-allowed`, `ai.key-missing`, `ai.owner-only` (его добавил агент, а изображение отправляет только ваше
 собственное добавление), `ai.setting-invalid`, `image.unsupported` или `ai.failed`. Смена модели или адреса отменяет
-согласие, пока вы не дадите его снова, а `files models ai revoke` отменяет его сразу.
+согласие, пока вы не дадите его снова, а `wcat models ai revoke` отменяет его сразу.
 
 ## Посмотрите на страницу до добавления
 
@@ -119,7 +119,7 @@ files sources mentions document:42
 files sources readers list
 files sources readers set ai-model
 files sources suggest document:42 --subject person:12
-files actions confirm 17 fact-1 fact-3 --fingerprint <fingerprint>
+wcat actions confirm 17 fact-1 fact-3 --fingerprint <fingerprint>
 ```
 
 **Выберите читателя один раз.** `files sources readers list` показывает каждого читателя: установлен ли он и выполнен
@@ -130,14 +130,14 @@ files actions confirm 17 fact-1 fact-3 --fingerprint <fingerprint>
 
 | Читатель | Кто читает текст | Уходит ли с компьютера | Модель |
 |---|---|---|---|
-| `ai-model` | Модель ИИ, которую вы выбрали для всех инструментов WireCat (`files models ai set`), с ее единственным ключом | Да, кроме модели на этом компьютере, например Ollama | Та, которую выбрал `files models ai set` |
+| `ai-model` | Модель ИИ, которую вы выбрали для всех инструментов WireCat (`wcat models ai set`), с ее единственным ключом | Да, кроме модели на этом компьютере, например Ollama | Та, которую выбрал `wcat models ai set` |
 | `claude-code` | Ваш Claude Code, в котором выполнен вход, в пустой папке, со всеми выключенными инструментами, серверами MCP, хуками и сохраненными сессиями | Да, в Anthropic | Своя или `--model` |
 | `codex` | Ваш Codex CLI, в котором выполнен вход, в своей песочнице только для чтения, в пустой папке. Это агент, и файлы на этом компьютере он читать все равно мог бы | Да, в OpenAI | Своя или `--model` |
 | `ollama` | Ollama, запущенный на этом компьютере, только по `127.0.0.1:11434` | Нет | Нужна, одна из тех, что показывает `ollama list` |
 | `openai`, `anthropic` | API провайдера с вашим собственным ключом | Да | Нужна |
 
 Читатель API берет ключ из системного хранилища ключей, никогда из переменной окружения или командной строки.
-`files models keys set openai` спрашивает его в скрытом вводе или читает из stdin. `files models keys remove openai`
+`wcat models ai set openai --secret-stdin` сохраняет его для всех инструментов WireCat. `wcat models ai revoke`
 забывает ключ. Ключ никогда не выводится.
 
 **Что делает `sources suggest`.** Он отправляет читателю сохраненный текст источника с указанием предложить факты,
@@ -152,7 +152,7 @@ files actions confirm 17 fact-1 fact-3 --fingerprint <fingerprint>
 
 Остальное становится одним пакетом находок, который ссылается на источник. В нем каждый факт со своей цитатой, его
 добавляет `memo-reader`, а в поле модели указаны читатель и модель. **Подтверждаете его только вы**, даже когда
-включен `agent_decisions`. `files actions confirm <batch> [fact ids] --fingerprint <fingerprint>` создает названные
+включен `agent_decisions`. `wcat actions confirm <batch> [fact ids] --fingerprint <fingerprint>` создает названные
 вами факты и отклоняет остальные. Подтвержденный факт хранит цитату в своем доказательстве, поэтому позднейшая
 проверка источника знает, на каких словах он держится. Ответ перечисляет добавленные `facts` и отброшенные
 (`dropped`) с причиной.
@@ -181,16 +181,16 @@ files sources remove document:42
 Агент в терминале добавляет источник так же, и его предметы ждут вашего подтверждения:
 
 ```text prompt
-Используй files CLI, чтобы сохранить эти заметки со встречи как источник о Northbridge Bench, затем перечисли людей,
+Используй WireCat files CLI, чтобы сохранить эти заметки со встречи как источник о Northbridge Bench, затем перечисли людей,
 которые в нем названы.
 ```
 
 Через MCP `sources add` принимает только `text`. Агент не может заставить Files прочитать файл на этом компьютере или
 открыть адрес. `sources remove`, `sources suggest` и `sources readers set` через MCP не предлагаются
-([Сервер MCP](./mcp.md)).
+([Сервер MCP](./configuration.md)).
 
 ## Если добавить не получается
 
 Каждый отказ называет причину и что делать дальше. Все они, и причины, по которым отказывает читатель, перечислены
-в разделе [Решение проблем](./troubleshooting.md#adding-a-source). Ссылку, для которой нужно войти, например закрытый
+в разделе [Решение проблем](./troubleshooting.md). Ссылку, для которой нужно войти, например закрытый
 Google Doc, так прочитать нельзя. Сохраните ее как файл и добавьте файл.

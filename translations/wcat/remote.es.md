@@ -2,9 +2,18 @@
 title: "Conectar una app del navegador o del teléfono"
 ---
 
-Conecta una app de IA remota a wcat cuando no pueda iniciar un programa en tu ordenador. La app llega a wcat por tu propio túnel HTTPS, inicia sesión con un código del terminal y usa los mismos comandos de búsqueda, lectura y escritura que un cliente MCP local. El ordenador con wcat debe permanecer encendido.
+Usa wcat desde una app en el navegador o en el teléfono donde chateas con tu agente de IA. La app llega a tu ordenador por tu propio túnel HTTPS, inicia sesión con un código que ves en el terminal y usa los mismos comandos de búsqueda, lectura y escritura que un cliente MCP local. Tus notas se quedan en tu ordenador, que debe permanecer encendido.
 
 Un túnel HTTPS reenvía una dirección pública a un puerto de tu ordenador. El acceso por código usa OAuth: la app recibe un token después de que autorices su conexión. Los permisos de los comandos siguen decidiendo qué puede hacer. El texto devuelto por wcat puede llegar a la app y a su proveedor de IA; elige las fuentes teniendo esto en cuenta ([seguridad](./security.md)).
+
+**En esta página:**
+
+1. Iniciar el túnel y el servidor
+2. Conectar la app
+3. Enviar registros desde n8n
+4. Limitar lo que puede hacer una app
+5. Detener o revocar el acceso
+6. Si falla la conexión
 
 ## Iniciar el túnel y el servidor
 
@@ -36,15 +45,15 @@ wcat mcp server status   # running, port, connector address, the current login c
 wcat mcp server stop     # stops only a server that `mcp server start` started
 ```
 
-El código se guarda junto al archivo de tokens (`mcp-http/wcat.lock`, modo 600) y se renueva cada diez minutos; un servidor iniciado así no lo escribe en su registro. WireCat Desktop muestra el mismo estado en Tools → wcat → MCP server.
+El código se guarda junto al archivo de tokens (`mcp-http/memo.lock`, modo 600) y se renueva cada diez minutos; un servidor iniciado así no lo escribe en su registro. WireCat Desktop muestra el mismo estado en Tools → wcat → MCP server.
 
 ## Conectar la app
 
 Añade la dirección del conector que muestra wcat, terminada en `/mcp`, en los ajustes MCP remotos de la app. Elige el inicio de sesión OAuth; la app debe admitir registro dinámico de clientes. Cuando se abra la página de acceso, introduce el código actual del terminal. Un inicio correcto entrega un token a esa app; wcat muestra un código nuevo para la siguiente conexión. No pongas los códigos en mensajes ni registros públicos.
 
-Pide a la app que descubra los comandos de wcat y busque una nota conocida que sea ficticia o no privada. Debe ofrecer `wcat_tools_search`, `wcat_read` y `wcat_write`. Abre una fuente devuelta antes de usarla como evidencia. Si la app no puede leer los resultados, debe comunicar esa limitación.
+Pide a la app que descubra los comandos de wcat y busque una nota conocida que sea ficticia o no privada. Debe ofrecer `memo_tools_search`, `memo_read` y `memo_write`. Abre una fuente devuelta antes de usarla como evidencia. Si la app no puede leer los resultados, debe comunicar esa limitación.
 
-El túnel y la app se instalan por separado. Esta guía describe el protocolo probado del servidor; no certifica todas las apps, suscripciones o configuraciones del sistema operativo.
+El túnel y la app se instalan por separado de wcat.
 
 ## Enviar registros desde n8n
 
@@ -55,7 +64,7 @@ de registros.
 En n8n, añade un nodo MCP Client. Pon **Server Transport** en HTTP Streamable y **MCP Endpoint URL** en la dirección
 del conector. Elige OAuth2 con **Use Dynamic Client Registration** activado e introduce el código de acceso actual en
 la página que se abre ([la credencial MCP de n8n](https://docs.n8n.io/integrations/builtin/credentials/mcp/)). Después
-llama a la herramienta `wcat_write` con el comando y sus argumentos; `input` contiene el sobre:
+llama a la herramienta `memo_write` con el comando y sus argumentos; `input` contiene el sobre:
 
 ```json
 {
@@ -112,7 +121,7 @@ Para cerrar las sesiones de todas las apps del navegador en esta instalación de
 wcat mcp revoke --json
 ```
 
-La revocación también afecta al servidor en ejecución: los tokens existentes dejan de funcionar y las apps deben iniciar sesión de nuevo. No desconecta un servicio de mensajería ni elimina notas o correo. Los hashes de tokens y registros de clientes se guardan bajo la carpeta de estado de wcat en `mcp-http/wcat.json`; allí no se guardan tokens sin hash. La revocación usa esa carpeta, así que ejecútala con el mismo entorno que el servidor.
+La revocación también afecta al servidor en ejecución: los tokens existentes dejan de funcionar y las apps deben iniciar sesión de nuevo. No desconecta un servicio de mensajería ni elimina notas o correo. Los hashes de tokens y registros de clientes se guardan bajo la carpeta de estado de wcat en `mcp-http/memo.json`; allí no se guardan tokens sin hash. La revocación usa esa carpeta, así que ejecútala con el mismo entorno que el servidor.
 
 ## Si falla la conexión
 
@@ -120,6 +129,6 @@ La revocación también afecta al servidor en ejecución: los tokens existentes 
 - Si el puerto local está ocupado, elige otro `--port` y actualiza el destino del túnel.
 - Si falla el inicio de sesión, usa el último código del terminal. El acceso compartido limita los intentos repetidos con códigos incorrectos.
 - Si puedes leer pero no escribir, revisa los permisos guardados, las modificaciones del servidor y el bloqueo de escritura.
-- Usa `wcat agents list agent:memo-mcp` para revisar la ejecución de comandos sin sus argumentos.
+- Usa `wcat agents list agent:wcat-mcp` para revisar la ejecución de comandos sin sus argumentos.
 
 Siguiente: [revisar lo que guardó la app](./memories.md).

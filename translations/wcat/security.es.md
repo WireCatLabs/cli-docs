@@ -2,7 +2,21 @@
 title: "Seguridad"
 ---
 
-Aquí verás qué lee y escribe wcat y qué puede salir del ordenador, para elegir tus fuentes. La importación las deja intactas y wcat nunca cambia un buzón: la limpieza de Gmail es un comando del programa independiente `mail`. wcat guarda sus registros en tu ordenador y envía texto a un proveedor de IA solo cuando lo configuras y lo permites.
+Apunta wcat a tus notas y mensajes sabiendo exactamente qué lee, qué escribe y qué puede salir de tu ordenador.
+wcat solo lee tus carpetas de notas y nunca abre un buzón. Lo que añade se queda en un archivo de tu ordenador, y el
+texto va a un proveedor de IA solo después de que elijas uno y lo permitas.
+
+Un agente propone y tú decides: sus memorias y hechos esperan tu revisión, y nunca envía un mensaje ni un correo.
+
+**En esta página:**
+
+1. La importación deja intactas tus fuentes
+2. Lo que añade wcat se queda en tu ordenador
+3. Una fuente que añades a mano
+4. Se respetan los borrados
+5. Controlar las decisiones del agente
+6. Un lector que propone hechos
+7. Qué puede salir de tu ordenador
 
 <a id="your-sources-are-only-read"></a>
 <a id="tus-fuentes-solo-se-leen"></a>
@@ -26,7 +40,7 @@ ordenador que los pide, nunca a un servicio de mensajería ni a un buzón de cor
 
 ## Una fuente que añades a mano
 
-[`files sources add`](../files/sources.md) guarda el texto que leyó, no el archivo. Solo se hace una copia del archivo con
+[`files sources add`](https://wirecat.dev/en/docs/files) guarda el texto que leyó, no el archivo. Solo se hace una copia del archivo con
 `--keep-copy`, en la carpeta de datos de wcat, y solo tú puedes leerla. Nada dice que un archivo se guarda si no se
 hizo una copia. Leer un archivo o un texto pegado no envía nada a ninguna parte.
 
@@ -96,7 +110,7 @@ nada y te avisa.
 
 ## Un lector que propone hechos
 
-[`files sources suggest`](../files/sources.md#have-a-reader-propose-facts) envía el texto guardado de una fuente al lector
+[`files sources suggest`](https://wirecat.dev/en/docs/files) envía el texto guardado de una fuente al lector
 que elegiste, y a nada más. wcat nunca elige uno. Hasta que lo hagas, se niega, y un agente no puede elegir uno ni
 nombrar otro.
 
@@ -130,6 +144,9 @@ nombrar otro.
 - El lector `ai-model` envía el texto de una fuente al modelo que `wcat models ai set` haya elegido en el momento de
   leer, no al que estaba elegido cuando escogiste el lector. Cambiar el modelo de IA cambia adónde envía el texto
   `sources suggest`.
+- `wcat search all --harder` envía tu pregunta y los 30 primeros resultados (la fecha, el título y un fragmento de
+  hasta 400 caracteres de cada uno) al proveedor que permitiste con `wcat models search-consents set`. Una búsqueda sin
+  `--harder` no envía nada, y `wcat models search-consents revoke` lo detiene.
 - `wcat answers create` prepara fuentes para tu agente. Solo las envía a un proveedor con `--analyze` y, si es externo al equipo, también `--allow-remote`. La respuesta generada debe comprobarse con las fuentes.
 - Lo que tu agente haga con el texto depende de él y su proveedor; wcat no puede controlarlo. Dale acceso solo a fuentes que quieras compartir.
 - Una vez al día wcat pregunta a npm si hay una versión nueva. Desactívalo con `"update_check": false` en los ajustes o con `WCAT_NO_UPDATE_CHECK=1`. wcat nunca se actualiza solo.

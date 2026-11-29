@@ -2,10 +2,21 @@
 title: "Etiquetas"
 ---
 
-Esta página te ayuda a etiquetar tus notas, correos, mensajes, personas y proyectos, y después a
-encontrar todo lo que tiene una etiqueta. Una etiqueta es una palabra corta que tú eliges, como
-`work`, `family` o `follow-up`. Las etiquetas viven en el almacén local: tus archivos, tus etiquetas
-de Gmail y tu buzón se quedan como están.
+Etiqueta tus notas, correos, mensajes, personas y proyectos, y después encuentra todo lo que tiene una etiqueta
+con una sola búsqueda. Una etiqueta es una palabra corta que tú eliges, como `work`, `family` o `follow-up`.
+
+Las etiquetas viven en el almacén local: tus archivos, tus etiquetas de Gmail y tu buzón se quedan como están.
+
+**En esta página:**
+
+1. Añadir una etiqueta
+2. Qué puedes etiquetar
+3. Etiquetas en tus archivos
+4. Encontrar cosas por etiqueta
+5. La lista de seguimiento
+6. Quitar una etiqueta
+7. Revisar etiquetas duplicadas
+8. Etiquetas en tg y max
 
 ## Añadir una etiqueta
 

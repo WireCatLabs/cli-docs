@@ -21,7 +21,7 @@ documentos o una bóveda de Obsidian. Files lee la carpeta y todas las carpetas 
 **Lo más fácil: pídeselo a tu agente.**
 
 ```text prompt
-Use files CLI to add my notes folder at /path/to/notes and import it.
+Use the WireCat files CLI to add my notes folder at /path/to/notes and import it.
 Tell me how many notes it found and which files it could not read.
 ```
 
@@ -63,12 +63,12 @@ segundo. Solo contiene recuentos, nunca un nombre de archivo:
 
 Puedes añadir más de una carpeta. `files folders list` las muestra todas. Files rechaza una carpeta que está dentro
 de otra que ya lee, o que la contiene (motivo `folder.overlap`), porque cada archivo compartido serían dos notas.
-`wcat doctor` señala ese par en una configuración antigua.
+`files doctor` señala ese par en una configuración antigua.
 
 ### Quitar una carpeta
 
 ```sh
-files folders remove /path/to/notes               # Files stops reading it; its notes stay searchable
+files folders remove /path/to/notes               # files stops reading it; its notes stay searchable
 files folders remove 1 --allow-delete --yes       # also deletes its notes from the store
 ```
 
@@ -104,18 +104,23 @@ Para cambiar el formato de una carpeta, añádela de nuevo con `--format` o usa 
 siguiente `files sync` vuelve a leer todas las notas de esa carpeta, así que una `#word` que antes era
 etiqueta deja de serlo.
 
-### Archivos que Files puede leer
+### Archivos que puede leer
 
 | Archivos | Extensiones | Qué guarda Files |
 |---|---|---|
 | Texto y Markdown | `.txt`, `.md`, `.markdown` | El texto, los enlaces y las etiquetas |
-| Tablas | `.csv`, `.tsv`, `.xlsx`, `.ods` | Los valores de las celdas, con la hoja, la fila y la columna |
-| Documentos, presentaciones y libros electrónicos | `.odt`, `.pptx`, `.epub` | El texto, sin el diseño |
-| PDF y Word | `.pdf`, `.docx`, `.doc` | El texto, con los números de página del PDF |
+| Tablas | `.csv`, `.tsv`, `.xlsx`, `.ods` | Una línea por fila, `Row 2: Item: Rent; Amount: 1200`, bajo un encabezado `# <sheet>` |
+| Documentos, presentaciones y libros electrónicos | `.odt`, `.odp`, `.pptx`, `.epub`, `.rtf` | El texto, sin el diseño |
+| PDF y Word | `.pdf`, `.docx`, `.doc` | El texto |
 | Páginas web guardadas como archivos | `.html`, `.htm` | El texto principal y el título de la página |
+| Escaneos e imágenes | un PDF sin texto, `.jpg`, `.jpeg`, `.png`, `.webp` | El texto que encuentra el OCR, consulta [Escaneos e imágenes](#scans-and-pictures) |
 
-Algunos archivos no se pueden leer: los PDF escaneados (imágenes de páginas, sin texto dentro), los
-archivos antiguos `.xls` y los archivos de más de 50 MiB. Files guarda hasta 200 000 caracteres de cada
+Un resultado de búsqueda nombra el archivo por su ruta dentro de la carpeta. Su extracto es la línea que contiene las
+palabras, así que un resultado en una hoja muestra su fila y los nombres de sus columnas. La página del PDF y el nombre
+de la hoja aún no se muestran.
+
+Algunos archivos no se pueden leer: los archivos antiguos `.xls` (guárdalos como `.xlsx`) y los archivos de más de
+10 GiB (`MESSAGING_ATTACHMENT_MAX_MIB` fija otro límite). Files guarda hasta 200 000 caracteres de cada
 archivo. El informe de la importación muestra cada archivo que no pudo leer y el motivo, en cada
 ejecución, hasta que el archivo cambie:
 
@@ -126,12 +131,51 @@ notes /home/you/Notes: 41 notes, 2 changed, 0 moved, 0 gone, 1 not read
 
 El informe de texto nombra los 10 primeros; con `--json`, la lista completa está en `not_read` dentro del informe de cada carpeta, con el motivo en `status`:
 `too-large`, `unsupported`, `needs-agent` (sin texto, como un escaneo), `unreadable` (dañado o bloqueado) o
-`engine-missing`. El recuento de notas excluye los archivos que no se leyeron.
+`engine-missing`. Un escaneo o una imagen que el OCR no leyó también tiene `reason`, con el motivo en palabras. El
+recuento de notas excluye los archivos que no se leyeron.
+
+### Escaneos e imágenes
+
+Un PDF sin texto (imágenes de páginas) y una imagen JPEG, PNG o WebP se leen con OCR, que encuentra el texto de una
+imagen. El ajuste `read_scans` elige quién los lee:
+
+| `read_scans` | Quién lee los escaneos y las imágenes |
+|---|---|
+| `local` (el valor por defecto) | El programa `tesseract` de este ordenador, en ruso y en inglés. Nada sale del ordenador |
+| `anthropic`, `openai` | El modelo de IA que elegiste con `wcat models ai set`, en la dirección propia de ese proveedor, cuando le permites imágenes (`--images`) |
+| `off` | Nadie: los escaneos quedan sin leer y las imágenes nuevas no se miran. Las notas leídas antes de imágenes se quedan |
+
+```sh
+files config set --defaults read_scans off
+```
+
+Una imagen se convierte en nota solo cuando el OCR encuentra texto en ella. Una imagen sin texto, como una foto pegada
+en una bóveda, se queda en `not_read` con su motivo, así que `files notes list` no se llena de notas vacías. No se
+vuelve a leer hasta que el archivo cambie o se elija otro motor.
+
+Hasta que tesseract esté instalado, los escaneos quedan sin leer y las imágenes nuevas solo se cuentan. El informe lo
+dice una vez:
+
+```text
+notes /home/you/Notes: 41 notes, 0 changed, 0 moved, 0 gone, 1 not read
+  not read: Scans/lease.pdf — waits for OCR, below
+  OCR: 0 read, 1 not read, 12 pictures waiting — scans are not read: reading scans on this computer needs the tesseract program …
+```
+
+Instálalo (`apt install tesseract-ocr tesseract-ocr-rus tesseract-ocr-osd` o `brew install tesseract tesseract-lang`)
+y el siguiente `files sync` los lee. Sin los datos `osd`, tesseract no puede girar una página que está de lado, y la
+sincronización lo dice. Un PDF escaneado también necesita el paquete opcional `@napi-rs/canvas`, instalado donde está
+Files (`npm install -g @napi-rs/canvas` junto a una instalación global). Sin él, el motivo del escaneo lo nombra.
+
+El OCR lee hasta 20 páginas de un archivo y 100 páginas por sincronización. El resto espera a la siguiente. Con
+`--json`, el informe de cada carpeta trae `ocr` (`read` en esta ejecución, `not_read`, `pictures_waiting` y
+`unavailable` cuando ningún motor puede leer), y `scans` de la sincronización nombra `read_scans` y el motor, como
+`ocr:v2:tesseract@5.3.0:rus+eng`. Un cambio de motor o de versión vuelve a leer los escaneos que no pudo leer.
 
 ### Omitir algunos archivos
 
 Para dejar algunos archivos fuera de Files, ponlos en `notes.ignore` en el
-[archivo de configuración](./configuration.md#notes). Una regla es una ruta dentro de la carpeta, una
+[archivo de configuración](./configuration.md#notes-folders). Una regla es una ruta dentro de la carpeta, una
 carpeta (se omite todo lo que contiene) o un patrón:
 
 ```json
@@ -152,7 +196,7 @@ files notes show document:3
 
 Cada resultado muestra el archivo y la primera línea que coincide. `files notes show` muestra una nota
 con sus etiquetas, las notas a las que enlaza y las notas que enlazan a ella. Consulta
-[Búsqueda](../wcat/search.md) para ver más palabras de búsqueda.
+[Búsqueda](https://wirecat.dev/en/docs/wcat) para ver más palabras de búsqueda.
 
 Para guardar un archivo, una página web o un texto pegado que no está en una carpeta, añádelo como fuente:
 [Fuentes que añades a mano](./sources.md).
@@ -163,7 +207,7 @@ Una nota que escribes en Files puede tratar sobre una persona, un mensaje, un pr
 Escribirla no envía nada a nadie y no cambia el mensaje del que trata.
 
 ```text prompt
-Use files CLI to save a note that Kai Sample prefers morning meetings, linked to Kai on Telegram.
+Use the WireCat files CLI to save a note that Kai Sample prefers morning meetings, linked to Kai on Telegram.
 Show me the saved note.
 ```
 
@@ -206,7 +250,7 @@ Una nota que viene de un archivo se edita en el archivo, no con `files notes edi
 ### Guardar tus notas como archivos
 
 ```sh
-files notes export --output-dir /path/to/vault/Files --format obsidian
+files notes export --output-dir /path/to/vault/files --format obsidian
 ```
 
 La exportación escribe las notas que escribiste en Files como archivos Markdown en la carpeta que
@@ -227,7 +271,7 @@ files notes links clear telegram:'Kai Sample'   # forgets it
 ```
 
 Antes tienes que importar el archivo. Después, la nota y las notas que enlazan a ella aparecen en
-[el contexto de la persona](../wcat/people.md#everything-about-a-person). Si dos personas comparten el
+[el contexto de la persona](https://wirecat.dev/en/docs/wcat). Si dos personas comparten el
 nombre, Files se niega y muestra sus IDs para que elijas.
 
 ## Usar las mismas notas en otro ordenador
@@ -242,6 +286,6 @@ files folders update 1 /other/path/to/notes
 
 Con el mismo ID, las notas conservan sus enlaces y sus etiquetas en los dos ordenadores.
 
-Los documentos de Google Drive que guardó drive-cli pertenecen a su cuenta `google-drive:…`. `files folders list` marca esa cuenta «kept by drive» y `files folders update` la rechaza: la búsqueda de Files ya la lee.
+Los documentos de Google Drive que guardó drive-cli pertenecen a su cuenta `google-drive:…`. `files folders list` marca esa cuenta «kept by drive» y `files folders update` la rechaza: la búsqueda de wcat ya la lee.
 
-Siguiente: [etiqueta tus notas](../wcat/tags.md) o [busca en ellas](../wcat/search.md).
+Siguiente: [etiqueta tus notas](https://wirecat.dev/en/docs/wcat) o [busca en ellas](https://wirecat.dev/en/docs/wcat).

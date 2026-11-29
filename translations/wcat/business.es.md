@@ -9,6 +9,16 @@ y las suscripciones que hay detrás, tus cuentas bancarias y lo que se movió en
 Cada lista de esta página se filtra con palabras como `status:active`, nunca con opciones. Las opciones de cada comando están en la
 [referencia de comandos](./commands.md).
 
+**En esta página:**
+
+1. Importes y monedas
+2. Productos
+3. Contratos
+4. Suscripciones
+5. Carteras y movimientos
+6. Traer datos de otro sistema
+7. Encontrarlo de nuevo
+
 ## Importes y monedas
 
 Un importe es un decimal con, como mucho, tantos decimales como tiene su moneda: `50000.00` RUB, `1200` JPY (ninguno),

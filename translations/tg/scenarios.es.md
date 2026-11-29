@@ -134,6 +134,6 @@ En la terminal: `tg guide searchable-files`
 
 ## Con otras herramientas
 
-Estos escenarios de Memo también usan `tg`:
+Estos escenarios de wcat también usan `tg`:
 
-- [Una persona en todas las herramientas](https://wirecat.dev/en/docs/memo/scenarios#person-brief): `memo guide person-brief`
+- [Una persona en todas las herramientas](https://wirecat.dev/en/docs/wcat/scenarios#person-brief): `wcat guide person-brief`

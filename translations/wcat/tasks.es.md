@@ -2,10 +2,26 @@
 title: "Tareas y recordatorios"
 ---
 
-Esta página te ayuda a llevar el control de lo que tienes que hacer: una petición en un mensaje, una
-promesa en una nota o trabajo en uno de tus proyectos. Una tarea creada a partir de un mensaje o una
-nota apunta a esa fuente, así que siempre puedes ver por qué existe la tarea. Los recordatorios se
-quedan en tu ordenador: wcat nunca los envía a un servicio de mensajería ni a un buzón de correo.
+Lleva el control de lo que tienes que hacer: una petición en un mensaje, una promesa en una nota o trabajo en uno de
+tus proyectos. Una tarea creada a partir de un mensaje o una nota apunta a esa fuente, así que siempre ves por qué
+existe la tarea.
+
+Los recordatorios se quedan en tu ordenador: wcat nunca los envía a un servicio de mensajería ni a un buzón de correo.
+
+**En esta página:**
+
+1. Una tarea a partir de un mensaje o una nota
+2. Tareas propuestas a partir de chats, correo y reuniones
+3. Qué revisar hoy
+4. Tareas en un proyecto
+5. Prioridad y orden
+6. Estados
+7. Buscar tareas
+8. Cambiada en otro sitio
+9. Quién trabaja en ella
+10. Cerrar una tarea
+11. Qué hacer primero
+12. Recordatorios
 
 ## Una tarea a partir de un mensaje o una nota
 
@@ -30,8 +46,8 @@ ya indica su cuenta, y un archivo de una carpeta de notas (`document:<id>`) pert
 que escribiste con `files notes add`, añade `--account`, como `--account telegram:1` o una carpeta de notas,
 `--account notes:1`. Si añades la misma tarea dos veces, obtienes la que ya existe.
 
-Una carpeta de notas también es una cuenta: la búsqueda da su número como `folder_id`, y wcat lo acepta como
-`notes:<number>` o como el `obsidian:<id>` o `local:<id>` que muestran sus mensajes; `folder:<id>` también la nombra.
+Una carpeta de notas también es una cuenta: nómbrala `notes:1`, con el número de `files folders list` (los resultados
+de búsqueda lo dan como `folder_id`).
 `--source notes` indica tu carpeta cuando
 tienes una. `wcat tasks list` y `wcat reminders list` sin `--source` leen todas las cuentas y las nombran en
 `meta.accounts`.
@@ -93,7 +109,7 @@ mensajes, cada encontrada con su `account`.
 | Opción | Significado |
 |---|---|
 | `--type` | `chore` (el predeterminado), `bug` o `feature` |
-| `--priority` | `low`, `medium`, `high` o `critical`; `none` la quita. 0 (urgente) a 4 (baja) siguen funcionando como antes |
+| `--priority` | `low`, `medium`, `high` o `critical`; `none` la quita |
 | `--parent` | una tarea más grande de la que esta forma parte, en el mismo proyecto |
 | `--description` | más detalles, en Markdown |
 | `--assignee` | quién la hace, por el ID de la persona |

@@ -2,13 +2,25 @@
 title: "Recuerdos y hechos"
 ---
 
-Esta página te ayuda a dejar que tu agente de IA recuerde lo que aprendió y registre lo que pasó,
-mientras tú decides qué se guarda. wcat guarda tres tipos de registros, cada uno con las fuentes que lo
-demuestran:
+Deja que tu agente de IA recuerde lo que aprendió y registre lo que pasó, mientras tú decides qué se guarda. Lo que
+propone el agente te espera, y cada registro apunta a las fuentes que lo demuestran. wcat guarda tres tipos de
+registros:
 
 - un **recuerdo**: algo que se concluye, como "Kai prefiere las reuniones los viernes";
 - un **hecho**: algo que pasó, como una decisión, una promesa o una pregunta;
 - una **acción propuesta**: algo que un agente quiere hacer, como una respuesta.
+
+**En esta página:**
+
+1. Revisar lo que sugirió tu agente
+2. Recuerdos
+3. Corregir u olvidar
+4. Cuando cambia una fuente
+5. Hechos
+6. Conclusiones de reuniones
+7. Acciones propuestas
+8. Qué hicieron los agentes
+9. A través del servidor MCP
 
 ## Revisar lo que sugirió tu agente
 
@@ -113,8 +125,8 @@ la revisión abierta y su causa, o `null`. Las causas, de la más leve a la más
 
 Una fuente que cambió pero sigue diciendo las palabras citadas no abre nada. Un registro escrito antes de que wcat
 guardara firmas de las fuentes abre una revisión solo si su fuente cambió después de citarla. `wcat review agenda`
-lista en su sección `sources` las revisiones abiertas dentro de `--since-time` (un día si no indicas otra cosa) y las
-fuentes que cambiaron en ese tiempo y que ninguna revisión nombra. Una revisión que solo creció no vuelve a aparecer.
+lista las revisiones abiertas dentro de `--since-time` (un día si no indicas otra cosa) en su sección `sources`, con
+las fuentes que cambiaron en ese tiempo y que ninguna revisión nombra. Una revisión que solo creció no vuelve a aparecer.
 
 **Decidir.**
 
@@ -183,7 +195,10 @@ ejecuta `wcat facts reverse fact:4`.
 
 ## Conclusiones de reuniones
 
-Tras leer las fuentes de una reunión, pide al agente que proponga las decisiones y tareas siguientes que quieras conservar. Revisa los pasajes citados antes de crear registros. Una coincidencia del nombre del proyecto no establece una relación: la reunión ya debe tener un vínculo confirmado con el proyecto.
+Después de una llamada, tu agente puede proponer las decisiones y tareas de seguimiento que oyó, cada una apuntando a
+las líneas exactas de la transcripción. No se crea nada hasta que confirmes las que quieras con
+`wcat meetings actions confirm`. La reunión ya debe estar vinculada al proyecto: un nombre de proyecto dicho en la
+llamada no basta.
 
 El agente prepara un lote JSON con `wcat meetings actions add`. Cada propuesta indica un ID, un proyecto y referencias exactas a pasajes con las huellas que devuelve `zm meetings evidence`. Los hechos conservan su tipo, como `decision` o `promise`; las tareas distinguen un compromiso explícito de un posible seguimiento inferido. Las fechas y personas asignadas desconocidas quedan sin completar; los valores indicados necesitan sus propios pasajes de apoyo.
 
@@ -232,7 +247,7 @@ wcat actions add reply --reason 'Kai asked twice' --account telegram:1 --target 
 
 ```sh
 wcat agents list --limit 20
-wcat agents list agent:memo-mcp
+wcat agents list agent:wcat-mcp
 ```
 
 El registro compartido muestra los comandos que llegan al ejecutor de wcat y las llamadas registradas por

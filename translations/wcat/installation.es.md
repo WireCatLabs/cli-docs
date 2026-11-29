@@ -2,35 +2,44 @@
 title: "Instalación"
 ---
 
-Esta guía te ayuda a instalar wcat por primera vez, trasladarlo a otro equipo, actualizarlo o eliminarlo. Comprobarás que funciona y sabrás dónde guarda sus archivos. Añadir notas y correo es el siguiente paso, explicado en sus propias guías.
+Instala wcat en unos minutos y comprueba que funciona. La instalación no inicia sesión en ningún sitio, no arranca
+ningún servicio en segundo plano y no lee tus notas ni tu correo. wcat lee una carpeta solo después de que la añadas y
+ejecutes `wcat sync`, y la sincronización periódica es un paso aparte que activas con `wcat jobs start`.
 
-Términos de esta página:
+Necesitas Node.js, el programa que ejecuta wcat, en Linux. npm descarga el paquete **`@wirecat/wirecat`** y añade el
+comando **`wcat`** a tu ordenador. Después, un skill, un breve conjunto de instrucciones, explica a tu agente de IA
+cómo usar wcat. wcat guarda el texto en el almacén local, un archivo de base de datos en tu ordenador que comparte
+con [tg](https://github.com/WireCatLabs/tg-cli), [max](https://github.com/WireCatLabs/max-cli) y las demás
+herramientas de WireCat.
 
-- **Paquete npm**: la forma de distribuir wcat. npm (o pnpm o Bun) lo descarga y añade el comando `wcat` al equipo. El paquete es **`@wirecat/wirecat`**; el comando instalado es **`wcat`**.
-- **Node.js**: el programa que ejecuta wcat. Instálalo primero.
-- **PATH**: la lista de carpetas donde el terminal busca comandos por su nombre. `wcat` funciona por nombre solo si su carpeta está en PATH.
-- **Almacén local**: un archivo de base de datos del equipo con el texto de tus notas, correo y mensajes. wcat lo comparte con [tg](https://github.com/WireCatLabs/tg-cli) y [max](https://github.com/WireCatLabs/max-cli).
-- **Skill**: instrucciones breves para que un agente de IA utilice wcat.
+**En esta página:**
 
-La instalación no inicia sesión, no arranca un servicio en segundo plano ni lee tus notas o correo. wcat lee una carpeta o un buzón solo cuando lo añades y ejecutas `wcat sync`. La sincronización periódica se activa por separado con `wcat jobs start`.
-
-<a id="actualizar-y-quitar" />
+1. Qué necesita
+2. Instalar
+3. Primer uso
+4. Windows
+5. Desde el código fuente
+6. Dónde están los archivos
+7. Actualizar
+8. Eliminar
+9. Desarrollo
+10. Siguiente
 
 ## Qué necesita
 
-- **Node.js 22.16+ (rama 22.x) o 24+**, con npm. Node.js 23 no es compatible. Si no lo tienes, pide ayuda a tu agente o descárgalo de [nodejs.org](https://nodejs.org). El comando también funciona con **Bun**; la integración continua (CI) también ejecuta el comando compilado con Bun.
-- Linux. macOS y Windows aún no se han probado: las pruebas de wcat solo se ejecutan en Linux.
-- Unos 250 MB de disco para la instalación. La mayor parte es código compartido de WireCat que wcat aún no usa: gráficos, reconocimiento de voz y decodificadores de audio.
+- **Node.js 22.16+ (rama 22.x) o 24+**, con npm. Node.js 23 no es compatible. Si no lo tienes, pide ayuda a tu agente o descárgalo de [nodejs.org](https://nodejs.org). El comando también funciona con **Bun**.
+- Linux. macOS y Windows aún no se han probado.
+- Unos 250 MB de disco para la instalación. La mayor parte es código compartido de WireCat: gráficos, reconocimiento de voz y decodificadores de audio.
 
 Cada fuente necesita algo más, solo cuando vayas a utilizarla:
 
 | Fuente | Requisito |
 |---|---|
-| Notas y documentos | Ninguno: [archivos compatibles](../files/notes.md#files-memo-can-read) |
+| Notas y documentos | Ninguno: [archivos que wcat puede leer](https://wirecat.dev/en/docs/files) |
 | Mensajes de Telegram o MAX | [tg](https://github.com/WireCatLabs/tg-cli) o [max](https://github.com/WireCatLabs/max-cli). Guardan los chats en el almacén local; wcat no inicia sesión en un servicio de mensajería |
 | Búsqueda por significado | Un modelo de búsqueda en el equipo, de unos 220 MB. Descárgalo una vez: `wcat models download embeddinggemma`. Sin él, wcat busca por palabras |
 | Correo | La CLI [mail](https://github.com/WireCatLabs/mail-cli). Copia tu buzón al almacén local y wcat busca en él ([correo](./mail.md#bring-mail-in-with-mail)). |
-| Sincronización periódica (`wcat jobs`) | Linux con systemd. En macOS y Windows, ejecuta `wcat sync` personalmente o con tu planificador ([mantener wcat al día](./archive.md)) |
+| Sincronización periódica (`wcat jobs`) | Linux con systemd. En macOS y Windows, ejecuta `wcat sync` personalmente o con tu planificador ([mantén tus notas al día](./archive.md)) |
 
 ## Instalar
 
@@ -82,17 +91,19 @@ wcat no requiere iniciar sesión ni una configuración inicial. Añade una carpe
 
 ```sh
 files folders add ~/Documents/Notes   # your notes folder; Obsidian format when it is a vault
-files sync                    # reads the notes, their links and tags
+wcat sync --only notes                    # reads the notes, their links and tags
 wcat search notes "budget"
 ```
 
-Después, [añade más carpetas](../files/notes.md#add-a-folder) o [conecta una cuenta de correo](./mail.md).
+Después, [añade más carpetas](https://wirecat.dev/en/docs/files). Tus chats llegan a través de sus propias
+herramientas: configura [tg](https://github.com/WireCatLabs/tg-cli), [max](https://github.com/WireCatLabs/max-cli) o
+wa para Telegram, MAX o WhatsApp, y [mail](./mail.md) para el correo. wcat busca en ellos en cuanto se guardan.
 
 **El skill del agente.** `wcat skill install --for all` coloca el skill de wcat en las carpetas de Claude Code (`~/.claude/skills/wcat/`) y de Codex o Gemini CLI (`~/.agents/skills/wcat/`); `--for claude` o `--for agents` lo instala para un solo destino. `wcat skill show` lo muestra. Una instalación global con npm hace lo mismo solo cuando `WCAT_INSTALL_AGENT` indica dónde: `all`, `claude`, `codex`, `cursor` o `gemini`; si no está definida o vale `none`, no instala ningún skill.
 
 ## Windows
 
-Windows aún no se ha probado; estos pasos son los que deberían funcionar. Abre PowerShell y usa `npm.cmd`, porque PowerShell puede bloquear el script `npm`:
+Windows aún no se ha probado. Abre PowerShell y usa `npm.cmd`, porque PowerShell puede bloquear el script `npm`:
 
 ```powershell
 npm.cmd install -g @wirecat/wirecat
@@ -121,7 +132,7 @@ pnpm link --global   # now plain `wcat` works
 o ejecútalo por su ruta, sin enlazarlo:
 
 ```sh
-node dist/bin/wcat.js --help
+node dist/bin/wcat-wirecat.js --help
 ```
 
 ## Dónde están los archivos
@@ -133,17 +144,23 @@ node dist/bin/wcat.js --help
 | Caché, que `wcat doctor` indica; wcat aún no guarda nada en ella | `~/.cache/wcat/` | `%LOCALAPPDATA%\wcat\Cache\` |
 | Almacén compartido con tg y max | `~/.local/share/WireCat/wirecat.db` | `%LOCALAPPDATA%\WireCat\Data\wirecat.db` |
 | Modelos descargados por tg o max | `~/.local/share/WireCat/models/` | `%LOCALAPPDATA%\WireCat\Data\models\` |
-| Temporizador tras `wcat jobs start` | `~/.config/systemd/user/memo-import.timer` y `.service` | — |
+| Temporizador tras `wcat jobs start` | `~/.config/systemd/user/wcat-import.timer` y `.service` | — |
 
-- **Ajustes**: `config.json` ([configuración](./configuration.md)): tus carpetas y el temporizador.
-- **Estado**: lo último importado de cada carpeta (`folders/`), el bloqueo de sincronizaciones simultáneas (`import.lock`) y el resultado de la última ejecución periódica (`auto/`).
+- **Ajustes**: `config.json` ([configuración](./configuration.md)): el temporizador y los permisos.
+- **Estado**: el bloqueo de sincronizaciones simultáneas (`import.lock`) y el resultado de la última ejecución periódica (`auto/`).
 - **El almacén local** contiene notas, correo, mensajes, etiquetas, tareas y recuerdos. Los archivos y el buzón permanecen en su sitio; el almacén conserva una copia de su texto.
+
+El primer arranque de wcat traslada una sola vez a estos nombres las carpetas de memo (`cli-memo`), sus entradas del
+llavero, sus temporizadores y su skill de agente. Una carpeta en la que wcat ya tiene archivos nunca se fusiona: la de
+memo se queda, y wcat lo indica.
 
 `~` representa tu carpeta personal. Las variables de entorno cambian las ubicaciones: `WCAT_CONFIG_DIR` (ajustes), `WCAT_STATE_DIR` (estado), `WCAT_CACHE_DIR` (caché), `MESSAGING_STORE` (archivo del almacén) y `WIRECAT_STATE_DIR` (carpeta WireCat con el almacén y los modelos).
 
-Los comandos de tareas también leen `~/.config/cli-memo-tasks/config.json` (`WCAT_TASKS_CONFIG_DIR` lo cambia de sitio) cuando existe. wcat nunca lo escribe y no lo necesitas. El temporizador ejecuta `wcat sync` con `WCAT_AUTO=1`, que marca una ejecución periódica: omite la comprobación de actualizaciones y, si el temporizador está desactivado en los ajustes, no hace nada.
+Los comandos de tareas también leen `~/.config/wcat-tasks/config.json` (`WCAT_TASKS_CONFIG_DIR` lo cambia de sitio) cuando existe. wcat nunca lo escribe y no lo necesitas. El temporizador ejecuta `wcat sync` con `WCAT_AUTO=1`, que marca una ejecución periódica: omite la comprobación de actualizaciones y, si el temporizador está desactivado en los ajustes, no hace nada.
 
-> ⚠ **Establece estas variables en todas partes o en ninguna.** Sin ellas, un comando lee otros ajustes y otro almacén e indica que faltan carpetas o correo. El temporizador conserva las variables de `wcat jobs start`; repite el comando tras cambiarlas. tg y max leen el mismo almacén solo con los mismos `MESSAGING_STORE` o `WIRECAT_STATE_DIR`. Estas variables están pensadas para pruebas y perfiles temporales.
+> ⚠ **Establece estas variables en todas partes o en ninguna.** Sin ellas, un comando lee otros ajustes y otro almacén e indica que faltan carpetas o correo. El temporizador conserva las variables de `wcat jobs start`; repite el comando tras cambiarlas. tg y max leen el mismo almacén solo con los mismos `MESSAGING_STORE` o `WIRECAT_STATE_DIR`.
+
+<a id="actualizar-y-quitar" />
 
 ## Actualizar
 
@@ -183,4 +200,4 @@ pnpm lint && pnpm typecheck && pnpm test
 
 ## Siguiente
 
-[Añade tus notas](../files/notes.md#add-a-folder) y después [conecta el correo](./mail.md).
+[Añade tus notas](https://wirecat.dev/en/docs/files) y después [conecta el correo](./mail.md).

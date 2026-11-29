@@ -49,6 +49,25 @@ wcat messages show <ref>
 `<ref>` es el `ref` de un resultado de búsqueda. `wcat search all` encuentra este correo junto con tus notas y
 mensajes. Hay más palabras de búsqueda en [Encontrar tu correo](#find-your-mail) y [Búsqueda](./search.md#search-mail).
 
+## Boletines y listas a los que estás suscrito
+
+`wcat review subscriptions list` muestra el correo enviado a muchos lectores (alcance `broadcast`), una fila por lista
+(su `List-Id`), o por remitente cuando el correo no nombra ninguna lista, del más nuevo al más antiguo:
+
+```sh
+wcat review subscriptions list                       # every mailbox, 100 lists a page
+wcat review subscriptions list type:promotion        # only lists whose mail is marketing
+wcat review subscriptions list --source email:work --page 2 --json
+```
+
+Cada fila tiene `key`, `list_id`, `name`, `sender` (el `bot:` o la `person:` que envió su correo más nuevo), `emails`,
+`newest` y `unsubscribe`: las direcciones `https` y `mailto` que la lista da para darse de baja, y `one_click` cuando
+basta una sola petición. Una dirección solo se muestra cuando la firmó el propio dominio del remitente (DKIM), así que
+nunca se ofrece un enlace falso. wcat nunca te da de baja por su cuenta. El correo guardado antes de que wcat guardara
+estas direcciones muestra `can_unsubscribe: false` hasta que se vuelve a leer. Para leer el correo de un grupo:
+`wcat search mail list:<list_id> reach:broadcast`, o para una fila sin lista,
+`wcat search mail from:<address> reach:broadcast`.
+
 ## Un agente que lee el correo nuevo y propone tareas
 
 wcat puede ejecutar un agente después de cada sincronización que guardó correo nuevo. Lee solo el correo que está más allá de
@@ -153,7 +172,7 @@ wcat search all 'budget'
 ```
 
 El correo masivo (boletines, avisos, listas de correo y todo lo que tiene una cabecera List-Id, List-Unsubscribe o
-`Precedence: bulk`) está en la carpeta `bulk` (`wcat:bulk`), así que `NOT mailbox:bulk` lo deja fuera cuando llena una
+`Precedence: bulk`) está en la carpeta `bulk` (`memo:bulk`), así que `NOT mailbox:bulk` lo deja fuera cuando llena una
 búsqueda. No se deja fuera por defecto: las facturas, las reservas y otros avisos de empresas llevan las mismas cabeceras.
 `--source email:<address>` nombra un buzón. `--source email:a@example.com,email:b@example.com` busca en los dos.
 

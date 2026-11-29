@@ -69,15 +69,22 @@ explica abajo.
 
 Un bot es un programa que te escribe: una dirección no-reply o de avisos, el correo de un servicio, el bot de un
 mensajero. Se guarda aparte de las personas. Tiene un nombre, sus identidades y, si hace falta, una organización, y no
-tiene vínculos, tareas ni revisión de uniones. Su referencia es `sender-bot:<id>`. Los agentes son otra cosa: los
-muestra `wcat agents list`.
+tiene vínculos, tareas ni revisión de uniones. Su referencia es `bot:<id>` (`sender-bot:<id>` antes de wcat sobre cli-core 2.0, que se sigue leyendo). Los
+agentes son otra cosa: `agent:<id>`, y los muestra `wcat agents list`.
 
 ```sh
 wcat bots list                            # every bot, by name
 wcat bots list name:shop                  # a part of a name, address or username, 3 characters or more
 wcat bots list 'organization:"organization:3"' --page 2
-wcat bots show sender-bot:3               # its identities and every move to or from it
+wcat bots list type:receipts              # bots that send orders, bills or shipping notices
+wcat bots show bot:3                      # its identities and every move to or from it
 ```
+
+`type:` es lo que envía un bot, un tipo cada vez: `alerts` (códigos de seguridad, avisos de inicio de sesión y del
+sistema, avisos de la cuenta), `receipts` (pedidos, facturas, envíos), `newsletters`, `marketing` (promociones) o
+`messenger` (un bot en un mensajero). Lee el tipo de cada correo, así que la primera lista de este tipo tras llegar
+correo nuevo puede tardar unos segundos.
+
 
 Cada bot tiene `name`, `display_name`, `organization`, `author` (`rules`, u `owner` cuando lo moviste tú), `reason`,
 `identities`, `messages_from` (los mensajes y el correo que envió), `last_contact`, `reach` (`direct`, `group` o
@@ -85,14 +92,14 @@ Cada bot tiene `name`, `display_name`, `organization`, `author` (`rules`, u `own
 
 ```sh
 wcat bots move noreply@shop.example --kind bot                # this address is a program
-wcat bots move sender-bot:3 --kind person                     # this bot is a person after all
-wcat bots move telegram:12345 --kind bot --into sender-bot:3  # this account is the same program as sender-bot:3
+wcat bots move bot:3 --kind person                     # this bot is a person after all
+wcat bots move telegram:12345 --kind bot --into bot:3  # this account is the same program as bot:3
 ```
 
 Mover un remitente se lleva toda su historia, pasada y futura. Sus mensajes y su correo se quedan donde están y cuentan
 para el bot o para la persona, y ninguna regla lo vuelve a mover. `bots show` lista cada movimiento. Moverlo en sentido
 contrario lo deshace, y una persona que vuelve conserva su `person:<uid>`. Solo tú puedes mover un remitente: un
-`bots move` de un agente se rechaza. `<who>` se escribe exactamente: `sender-bot:<id>`, `person:<uid>`, una dirección o
+`bots move` de un agente se rechaza. `<who>` se escribe exactamente: `bot:<id>`, `person:<uid>`, una dirección o
 `<messenger>:<id>` tal como lo muestra `wcat people show`, nunca un nombre.
 
 Los comandos de bots cuentan sobre todas las cuentas, así que no se ejecutan en un grupo de cuentas.
@@ -307,7 +314,7 @@ persona. Una factura, un pedido o una suscripción que nombra a la persona se ca
 eliminación se rechaza y los nombra. A ti mismo (`person:me`) no te puedes eliminar. Solo tú lo haces, en un terminal o en WireCat
 Desktop.
 
-Para elegir la nota principal sobre la persona, consulta [la nota sobre una persona](../files/notes.md#the-note-about-a-person).
+Para elegir la nota principal sobre la persona, consulta [la nota sobre una persona](https://wirecat.dev/en/docs/files).
 
 ## Importar los contactos de un teléfono
 
@@ -502,4 +509,4 @@ mientras tanto, wcat se niega y vuelves a mirar. `wcat vocabulary check 'on-boar
 etiquetas parecidas que ya existen antes de que crees una nueva, para que no acabes con `onboarding`
 y `on-boarding`.
 
-Siguiente: [escribe una nota sobre una de ellas](../files/notes.md#write-your-own-notes).
+Siguiente: [escribe una nota sobre una de ellas](https://wirecat.dev/en/docs/files).

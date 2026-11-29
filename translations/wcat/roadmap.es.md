@@ -2,9 +2,8 @@
 title: "Hoja de ruta"
 ---
 
-Aquí puedes ver qué hace wcat hoy, qué se está construyendo y qué está previsto. Consulta los planes antes de
-buscar una solución alternativa: quizá la función que falta ya esté prevista. El orden es aproximado y puede
-cambiar. Puedes proponer ideas en [las incidencias de GitHub](https://github.com/WireCatLabs/wirecat/issues).
+Antes de buscar una solución alternativa, comprueba si lo que te falta ya está previsto. Aquí puedes ver qué
+hace wcat hoy, qué viene a continuación y qué llegará más adelante. El orden es aproximado y puede cambiar. Puedes proponer ideas en [las incidencias de GitHub](https://github.com/WireCatLabs/wirecat/issues).
 
 ## Qué funciona hoy
 
@@ -13,17 +12,14 @@ mensajes que tg, max y wa guardan en el almacén local. Puedes buscar en todas e
 sabes de una persona o proyecto, etiquetar contenido, mantener tareas y recordatorios locales y dejar que
 un agente registre recuerdos, hechos y propuestas para que los revises, desde el terminal o mediante MCP.
 MCP ofrece comandos, incluidas escrituras, limitados por permisos guardados, y abre las fuentes completas.
-Descarga el modelo con `models download`.
-Todos los comandos y opciones están en [la referencia de comandos](./commands.md); las guías empiezan en
-[la introducción](./index.md).
-
-Los clientes locales usan stdio; las apps del navegador y teléfono se conectan por HTTP con inicio de sesión y tu túnel HTTPS ([conexión remota](./remote.md)).
-
-## En curso
-
-Ahora mismo no hay nada en desarrollo. Los primeros elementos del apartado siguiente tienen prioridad.
+Los clientes locales usan stdio. Las apps del navegador y del teléfono pueden conectarse por HTTP autenticado
+a través de tu túnel HTTPS ([conexión remota](./remote.md)). Descarga el modelo de búsqueda con
+`models download`. Todos los comandos y opciones están en [la referencia de comandos](./commands.md). Las guías
+empiezan en [la introducción](./index.md).
 
 ## A continuación
+
+Los primeros elementos llegarán antes que los demás.
 
 - **Fuentes de un proyecto: próximos pasos.** Antes de recopilar, indicar qué fuentes están lo bastante
   actualizadas para buscar; leer el hilo completo alrededor de una coincidencia; añadir búsqueda por significado si se desea.

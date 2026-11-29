@@ -5,7 +5,7 @@ title: "Все команды"
 <!-- Generated from the command tree by pnpm generate. Do not edit. -->
 
 
-Найдите здесь любую команду wcat и ее параметры. Для выбора аккаунтов чтение использует `--source`: один аккаунт, например `telegram:1` или `email:work`, все аккаунты провайдера, тип источника или `group:<name>`. Для записи от имени аккаунта используется `--account telegram:1`. wcat не выбирает аккаунт за вас. Добавьте `--json`, чтобы получить ответ для скрипта или агента. Полные задачи описаны в [рецептах](./recipes.md), обычный день в разделе [использование wcat](./usage.md), а файлы и записи из других источников в разделе [импорт](../files/import.md).
+Найдите здесь любую команду wcat и ее параметры. Для выбора аккаунтов чтение использует `--source`: один аккаунт, например `telegram:1` или `email:work`, все аккаунты провайдера, тип источника или `group:<name>`. Для записи от имени аккаунта используется `--account telegram:1`. wcat не выбирает аккаунт за вас. Добавьте `--json`, чтобы получить ответ для скрипта или агента. Полные задачи описаны в [рецептах](./recipes.md), обычный день в разделе [использование wcat](./usage.md), а заметки и документы в разделе [CLI files](https://wirecat.dev/en/docs/files).
 
 ## Global options
 
@@ -59,398 +59,6 @@ wcat show <ref> [options]
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat show chat:max/500/-1001 document:413`, `wcat show note:12 msg:telegram/1/77/42 --json`, `wcat show contract:2 invoice:4 --json`
-
-## `files notes`
-
-notes from your folders, and notes you write here
-
-### `files notes show`
-
-one note: its text, tags, what it links and what links it
-
-```sh
-files notes show <note> [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `note` | required | note:<id>, document:<id>, or a file in a configured folder. |
-
-| Option | What it does |
-|---|---|
-| `--json` | print JSON; --json=id,title keeps only those fields. |
-
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: wcat commands info notes show
-
-**Example:** `files notes show note:12`, `files notes show ~/notes/People/Kai.md --json`
-
-### `files notes list`
-
-notes, newest first
-
-```sh
-files notes list [query] [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `query` | optional | field:value terms that narrow the list — the fields are below. |
-
-| Option | What it does |
-|---|---|
-| `--limit <n>` | most notes, at most 500. Default: `20`. |
-| `--page <n>` | which page, from 1. Default: `1`. |
-| `--json` | print JSON; --json=id,title keeps only those fields. |
-
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: wcat commands info notes list
-
-**Next usually:** `files notes show <note>`
-
-**Example:** `files notes list 'about:"telegram:Kai Sample"'`, `files notes list source:internal text:budget --json`, `files notes list source:internal --limit 50`
-
-### `files notes add`
-
-write a note of your own about messages, people, projects or other notes
-
-This command changes the local store or your files.
-
-```sh
-files notes add [text] [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `text` | optional | the note; or --text, or --text-file. |
-
-| Option | What it does |
-|---|---|
-| `--text <text>` | the note. |
-| `--text-file <path>` | read the note from a file; - reads stdin. |
-| `--title <title>` | a title. |
-| `--subject <ref>` | what it is about: <messenger>:<name or id>, msg:, chat:, person:, organization:, project:, task:, note:, document:, meeting:; repeat for more. |
-| `--meeting <id>` | also about this meeting, by its store id, with --account. |
-| `--account <account>` | the account of --meeting: the meeting account it acts as: provider:account, such as zoom:me@example.com. |
-| `--export [dir]` | also write it as a file — to this folder, or notes.export.dir. |
-| `--format <format>` | the file's format: obsidian, markdown. |
-| `--json` | print JSON; --json=id,title keeps only those fields. |
-
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: wcat commands info notes add
-
-**Next usually:** `files notes show <note>`
-
-**Example:** `files notes add 'Prefers calls in the morning' --subject telegram:'Kai Sample'`, `files notes add --text-file draft.md --title 'Harbour kickoff' --subject project:2 --subject organization:1`
-
-### `files notes edit`
-
-change a note you wrote here; a file's note is edited in its file
-
-This command changes the local store or your files.
-
-```sh
-files notes edit <id> [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `id` | required | note:<id>. |
-
-| Option | What it does |
-|---|---|
-| `--revision <n>` | its current revision, so an edit made meanwhile is not lost. |
-| `--text <text>` | the new text. |
-| `--text-file <path>` | read the new text from a file; - reads stdin. |
-| `--export [dir]` | also rewrite its file — in this folder, or notes.export.dir. |
-| `--format <format>` | the file's format: obsidian, markdown. |
-| `--json` | print JSON; --json=id,title keeps only those fields. |
-
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: wcat commands info notes edit
-
-**Next usually:** `files notes show <note>`
-
-**Example:** `files notes edit note:12 --revision 2 --text 'Prefers calls after ten'`
-
-### `files notes remove`
-
-delete a note you wrote here; a file it was exported to stays
-
-This command changes the local store or your files.
-
-```sh
-files notes remove <id> [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `id` | required | note:<id>. |
-
-| Option | What it does |
-|---|---|
-| `--json` | print JSON; --json=id,title keeps only those fields. |
-
-**Example:** `files notes remove note:12`
-
-### `files notes export`
-
-write the notes you wrote here as files, never overwriting one you edited
-
-This command changes the local store or your files.
-
-```sh
-files notes export [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--output-dir <dir>` | the folder to write to (default: notes.export.dir). |
-| `--format <format>` | the files' format: obsidian, markdown. |
-| `--json` | print JSON; --json=id,title keeps only those fields. |
-
-**Example:** `files notes export --output-dir ~/notes/wcat --format obsidian`
-
-### `files notes links`
-
-imported note files linked to the person behind an identity
-
-#### `files notes links show`
-
-show the note files about a person
-
-```sh
-files notes links show <identity> [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `identity` | required | <messenger>:<name or id> of an identity of the person. |
-
-| Option | What it does |
-|---|---|
-| `--json` | print the standard JSON answer. |
-
-**Example:** `files notes links show telegram:101 --json`
-
-#### `files notes links add`
-
-link an imported note file to a person
-
-This command changes the local store or your files.
-
-```sh
-files notes links add <identity> <path> [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `identity` | required | <messenger>:<name or id> of an identity of the person. |
-| `path` | required | the imported note file in a configured folder. |
-
-| Option | What it does |
-|---|---|
-| `--json` | print the standard JSON answer. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
-
-**Example:** `files notes links add telegram:101 ~/notes/People/Kai.md`
-
-#### `files notes links clear`
-
-remove the owner's note-file links for a person
-
-This command changes the local store or your files.
-
-```sh
-files notes links clear <identity> [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `identity` | required | <messenger>:<name or id> of an identity of the person. |
-
-| Option | What it does |
-|---|---|
-| `--json` | print the standard JSON answer. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
-
-**Example:** `files notes links clear telegram:101`
-
-## `files sources`
-
-sources you add by hand: pasted text, a file or a web page, kept as searchable documents
-
-### `files sources add`
-
-keep a file, a web page or pasted text as a document of its own; only its text is kept unless --keep-copy
-
-This command changes the local store or your files.
-
-```sh
-files sources add <source> [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `source` | required | a file's path, an http(s) address, or - to read the text from stdin. |
-
-| Option | What it does |
-|---|---|
-| `--reason <text>` | why, in a few words; required when an agent decides for you. |
-| `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
-| `--title <title>` | a title; otherwise the page's or file's own, or the text's first line. |
-| `--subject <ref>` | who or what it is about: person:, organization:, project:, task:, meeting:, or <messenger>:<name or id>; repeat for more. |
-| `--keep-copy` | also keep a copy of the file in wcat's data folder, so it opens after the file is gone. |
-| `--max-chars <n>` | most characters of text to keep, up to 2000000 (default 200000). |
-| `--json` | print JSON; --json=id,title keeps only those fields. |
-
-**Example:** `files sources add ~/Downloads/runner-notes.pdf --subject project:3 --keep-copy`, `files sources add https://example.org/release-notes --title 'Release notes' --json`, `files sources add - --title 'Call with Kai' --subject person:12`
-
-### `files sources preview`
-
-read a web page as sources add would, with the same refusals, and say what would be kept; nothing is saved
-
-```sh
-files sources preview <url> [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `url` | required | an http(s) address. |
-
-| Option | What it does |
-|---|---|
-| `--json` | print JSON; --json=title,excerpt keeps only those fields. |
-
-**Example:** `files sources preview https://example.org/release-notes`, `files sources preview https://example.org/release-notes --json=title,excerpt`
-
-### `files sources show`
-
-one source: its text, what is kept, what it is about, and the facts, memories and batches citing it
-
-```sh
-files sources show <ref> [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `ref` | required | document:<id>, as sources add answered. |
-
-| Option | What it does |
-|---|---|
-| `--bytes <bytes>` | most UTF-8 bytes of its text, up to 1048576 (default 16384). |
-| `--json` | print JSON; --json=id,title keeps only those fields. |
-
-**Example:** `files sources show document:42`, `files sources show document:42 --bytes 65536 --json`
-
-### `files sources mentions`
-
-people and organizations wcat knows whose names appear in a source's text; nothing leaves
-
-```sh
-files sources mentions <ref> [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `ref` | required | document:<id>. |
-
-| Option | What it does |
-|---|---|
-| `--json` | print JSON; --json=id,title keeps only those fields. |
-
-**Example:** `files sources mentions document:42 --json`
-
-### `files sources remove`
-
-remove a source you added, and its copy if one was kept; the next source check reviews what cites it
-
-This command changes the local store or your files.
-
-```sh
-files sources remove <ref> [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `ref` | required | document:<id> of a source you added. |
-
-| Option | What it does |
-|---|---|
-| `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
-| `--json` | print JSON; --json=id,title keeps only those fields. |
-
-**Example:** `files sources remove document:42`
-
-### `files sources suggest`
-
-send a source's text to the reader you chose and stage the facts it finds, each with a quote checked against the text, as one batch only you confirm
-
-This command changes the local store or your files.
-
-```sh
-files sources suggest <ref> [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `ref` | required | document:<id> of the source, as sources add answered. |
-
-| Option | What it does |
-|---|---|
-| `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
-| `--provider <provider>` | read with this reader once: ai-model, claude-code, codex, ollama, openai, anthropic; only you name one. |
-| `--model <model>` | the reader's model this once; only you may name one. |
-| `--subject <ref>` | who or what every fact is about: person:, organization:, project: or task:. |
-| `--rescan` | read it again although this reader already read this text. |
-| `--json` | print JSON; --json=id,title keeps only those fields. |
-
-**Example:** `files sources suggest document:42`, `files sources suggest document:42 --subject person:12 --json`, `files sources suggest document:42 --provider ollama --model llama3.2 --rescan`
-
-### `files sources readers`
-
-the readers that can propose facts from a source: installed, signed in, and which one you chose
-
-#### `files sources readers list`
-
-each reader: installed, signed in, its model, whether the text leaves this computer, and your pick
-
-```sh
-files sources readers list [query] [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `query` | optional | field:value terms that narrow the list — the fields are below. |
-
-| Option | What it does |
-|---|---|
-| `--json` | print JSON; --json=id,title keeps only those fields. |
-
-**Example:** `files sources readers list`, `files sources readers list available:true --json`
-
-#### `files sources readers set`
-
-choose the reader sources suggest sends a source's text to, and its model; only you choose
-
-This command changes the local store or your files.
-
-```sh
-files sources readers set <reader> [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `reader` | required | ai-model, claude-code, codex, ollama, openai, anthropic. |
-
-| Option | What it does |
-|---|---|
-| `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
-| `--model <model>` | its model; Ollama and the API readers need one, Claude Code and Codex use their own. |
-| `--base-url <url>` | Ollama only: its address on this computer, when not http://127.0.0.1:11434. |
-| `--json` | print JSON; --json=id,title keeps only those fields. |
-
-**Example:** `files sources readers set claude-code`, `files sources readers set ollama --model llama3.2`, `files sources readers set ollama --model llama3.2 --base-url http://127.0.0.1:11500`
 
 ## `wcat documents`
 
@@ -511,93 +119,6 @@ wcat documents show <document> [options]
 | `--json` | print JSON; --json=ref,text keeps only those fields. |
 
 **Example:** `wcat documents show document:12 --cursor 20000 --max-chars 20000 --json`
-
-## `files folders`
-
-folders of notes: the id links and the store use, and the path on this computer
-
-### `files folders add`
-
-give a folder of notes an id, or show the one it has
-
-This command changes the local store or your files.
-
-```sh
-files folders add <path> [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `path` | required | the folder on this computer. |
-
-| Option | What it does |
-|---|---|
-| `--format <format>` | how its notes are written: obsidian, markdown (default for a new folder: obsidian in an Obsidian vault, one with a .obsidian folder in it or above it, markdown otherwise). |
-| `--json` | print JSON; --json=id,title keeps only those fields. |
-
-**Example:** `files folders add ~/notes`
-
-### `files folders update`
-
-bind a folder id from another computer to the folder's path on this one
-
-This command changes the local store or your files.
-
-```sh
-files folders update <id> <path> [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `id` | required | the folder's id, as files folders add printed it. |
-| `path` | required | the same folder on this computer. |
-
-| Option | What it does |
-|---|---|
-| `--format <format>` | how its notes are written: obsidian, markdown. |
-| `--json` | print JSON; --json=id,title keeps only those fields. |
-
-**Example:** `files folders update 1 ~/notes`
-
-### `files folders remove`
-
-stop reading a notes folder here; its notes stay unless --allow-delete
-
-This command changes the local store or your files.
-
-```sh
-files folders remove <folder> [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `folder` | required | the folder's id or its path, as files folders list prints them. |
-
-| Option | What it does |
-|---|---|
-| `--allow-delete` | also delete the folder's notes from the store, their text included. |
-| `--yes` | confirm --allow-delete. |
-| `--json` | print JSON; --json=id,title keeps only those fields. |
-
-**Example:** `files folders remove 1`, `files folders remove 1 --allow-delete --yes`
-
-### `files folders list`
-
-folders of notes on this computer, and those the store knows from another
-
-```sh
-files folders list [query] [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `query` | optional | field:value terms; this list filters by none yet. |
-
-| Option | What it does |
-|---|---|
-| `--json` | print JSON; --json=id,title keeps only those fields. |
-
-**Example:** `files folders list --json`
 
 ## `wcat messages`
 
@@ -668,109 +189,6 @@ wcat messages reset [options]
 **Returns:** mail mark reset — mark, from_id, again, bulk, skipped, resets, dry_run; every field: wcat commands info messages reset
 
 **Example:** `wcat messages reset --holder mail-triage --last 8 --dry-run --source email:me@example.com`, `wcat messages reset --holder mail-triage --since-time 2026-11-04T00:00:00Z --source email:work --json`
-
-## `wcat mail`
-
-mail the mail CLI stored: review new mail for an agent, stage what it found
-
-### `wcat review findings`
-
-cited tasks, task updates, facts, memories, links, contacts, invoices, payments and orders an agent read in new mail
-
-#### `wcat review findings add`
-
-stage one mailbox's findings for the owner; nothing is created until the owner confirms
-
-This command changes the local store or your files.
-
-```sh
-wcat review findings add <file> [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `file` | required | the findings JSON itself (starts with {), a JSON file, or - for stdin; at most 65536 UTF-8 bytes. |
-
-| Option | What it does |
-|---|---|
-| `--json` | print JSON; --json=id,status keeps only those fields. |
-| `--source <accounts>` | the one mailbox: email:<address>, email or group:<name>; may be left out when the store holds one mailbox. |
-| `--key <key>` | the findings key `mail review --holder` gave in its mail-findings.add step. |
-| `--dry-run` | check the batch as staging would, invoices, payments and orders tried and rolled back, and stage nothing; answers valid and every finding's problem at once. |
-
-**Returns:** mail findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 2 more; every field: wcat commands info mail findings add
-
-**Example:** `wcat review findings add findings.json --source email:work`, `wcat review findings add findings.json --source email:work --key mail-triage:9123 --dry-run --json`, `wcat review findings add '{"schema_version":1,"key":"mail-triage:9123","extractor":"mail-triage/1","findings":[…]}' --source email:me@example.com --json`
-
-#### `wcat review findings show`
-
-one findings batch: its findings with their evidence, earlier decisions and the review receipt
-
-```sh
-wcat review findings show <id> [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `id` | required | the batch id `mail findings add` or `list` gave. |
-
-| Option | What it does |
-|---|---|
-| `--json` | print JSON; --json=id,status keeps only those fields. |
-
-**Returns:** mail findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 2 more; every field: wcat commands info mail findings show
-
-**Example:** `wcat review findings show 41`, `wcat review findings show 41 --json`, `wcat review findings show 41 --json=id,input.findings`
-
-#### `wcat review findings list`
-
-mail findings batches, newest first; status:proposed is what waits for the owner
-
-```sh
-wcat review findings list [query] [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `query` | optional | field:value terms that narrow the list — the fields are below. |
-
-| Option | What it does |
-|---|---|
-| `--json` | print JSON; --json=id,status keeps only those fields. |
-| `--source <accounts>` | only this mailbox's batches: email:<address>. |
-| `--limit <n>` | batches per page, at most 50. Default: `20`. |
-| `--page <n>` | which page, from 1. Default: `1`. |
-
-**Returns:** mail findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 2 more; every field: wcat commands info mail findings list
-
-**Example:** `wcat review findings list status:proposed`, `wcat review findings list --source email:work --json`, `wcat review findings list status:reviewed --limit 50 --page 2`
-
-### `wcat review mail`
-
-every stored email, yours too, in threads that changed since a point — for reviewing who owes what. It reads what sync stored, so it asks the mail server nothing
-
-```sh
-wcat review mail [query] [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `query` | optional | where the last review ended: date>2h; 3 days ago if no date. |
-
-| Option | What it does |
-|---|---|
-| `--unanswered [duration]` | only threads whose newest email came to you, in To or Cc, with no answer for this long — 4h, 1d; 24h if not given. |
-| `--waiting [duration]` | only threads where you wrote last and nobody answered for this long — 3d; 7d if not given. |
-| `--holder <name>` | read for this holder — an agent or a pipeline — what is stored past its processing mark, by store order; newsletters, envelopes, drafts, suspicious senders and partial mail left out; other bulk mail after the rest, as its subject and first lines (excerpt_only); each text without quoted earlier mail or the signature; `messages acknowledge` moves the mark. |
-| `--new` | what changed since the last `review --new` of this mailbox, a point per thread — for scheduled runs. |
-| `--source <accounts>` | the one mailbox: email:<address>, email or group:<name>; may be left out when the store holds one mailbox. |
-| `--json` | print JSON; --json=id,title keeps only those fields. |
-
-**Returns:** message summary — ref, chat_id, timestamp, sender_name, sender_is_me, outgoing, text, attachments, and 4 more; every field: wcat commands info mail review
-
-**Next usually:** `wcat messages show <message>`
-
-**Example:** `wcat review mail --holder mail-triage --source email:work --json`, `wcat review mail --unanswered 1d --source email:personal`, `wcat review mail 'date>2h' --source email:me@example.com`
 
 ## `wcat people`
 
@@ -1111,7 +529,7 @@ programs that write to you, apart from people: no-reply and alert addresses, a s
 
 ### `wcat bots list`
 
-the bots, by name: each with its identities, its organization, who sorted it (rules or you), its reach and the messages and mail it sent
+the bots, by name: each with its identities, its organization, who sorted it (rules or you), its reach and the messages and mail it sent. type: is what a bot sends: alerts (security codes, sign-in and system alerts, account notices), receipts (orders, bills, shipping), newsletters, marketing, or messenger (a bot in a messenger)
 
 ```sh
 wcat bots list [query] [options]
@@ -1127,7 +545,7 @@ wcat bots list [query] [options]
 | `--page <n>` | which page, from 1. Default: `1`. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Example:** `wcat bots list`, `wcat bots list name:shop`, `wcat bots list 'organization:"organization:3"' --page 2`
+**Example:** `wcat bots list name:shop`, `wcat bots list type:receipts`, `wcat bots list 'organization:"organization:3"' --page 2`
 
 ### `wcat bots show`
 
@@ -1139,13 +557,13 @@ wcat bots show <bot> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `bot` | required | sender-bot:<id> as bots list prints it. |
+| `bot` | required | bot:<id> as bots list prints it. |
 
 | Option | What it does |
 |---|---|
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Example:** `wcat bots show sender-bot:3`, `wcat bots show sender-bot:3 --json`
+**Example:** `wcat bots show bot:3`, `wcat bots show bot:3 --json`
 
 ### `wcat bots move`
 
@@ -1159,19 +577,19 @@ wcat bots move <who> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `who` | required | sender-bot:<id>, person:<uid>, an address, or <messenger>:<id> exactly as people show prints it. |
+| `who` | required | bot:<id>, person:<uid>, an address, or <messenger>:<id> exactly as people show prints it. |
 
 | Option | What it does |
 |---|---|
 | `--kind <kind>` | what the sender is: bot or person. |
-| `--into <id>` | the sender-bot:<id> or person:<uid> it joins, instead of a bot of its own or the person it came from. |
+| `--into <id>` | the bot:<id> or person:<uid> it joins, instead of a bot of its own or the person it came from. |
 | `--name <name>` | with --kind bot: what to call a new bot. |
 | `--reason <text>` | why, kept in the move log. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
 | `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Example:** `wcat bots move sender-bot:3 --kind person`, `wcat bots move telegram:12345 --kind bot --into sender-bot:3`, `wcat bots move noreply@shop.example --kind bot`
+**Example:** `wcat bots move bot:3 --kind person`, `wcat bots move telegram:12345 --kind bot --into bot:3`, `wcat bots move noreply@shop.example --kind bot`
 
 ## `wcat tags`
 
@@ -2321,7 +1739,7 @@ wcat projects key-documents list <project> [query] [options]
 |---|---|
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Returns:** wcat key document — id, ref, title, path, reason, available, confirmed, origin, and 2 more; every field: wcat commands info projects key-documents list
+**Returns:** memo key document — id, ref, title, path, reason, available, confirmed, origin, and 2 more; every field: wcat commands info projects key-documents list
 
 **Example:** `wcat projects key-documents list HRB`
 
@@ -2551,7 +1969,7 @@ wcat relationships roles remove <list> <role> [options]
 
 ### `wcat relationships scan`
 
-chats, mail threads and people that look like a project's, scored from the store: its name and aliases in titles and messages, the chats and threads of its members in every messenger, spreading from what it finds. With no project, people who share a company mail domain. Lists them and writes nothing; --yes writes them as proposals by memo-scan for you to decide in wcat review. Never confirms, and never proposes again what you rejected
+chats, mail threads and people that look like a project's, scored from the store: its name and aliases in titles and messages, the chats and threads of its members in every messenger, spreading from what it finds. With no project, people who share a company mail domain. Lists them and writes nothing; --yes writes them as proposals by wcat-scan for you to decide in wcat review. Never confirms, and never proposes again what you rejected
 
 This command changes the local store or your files.
 
@@ -5219,31 +4637,6 @@ wcat records match [options]
 
 **Example:** `wcat records match --account sheet:rentals`
 
-## `files import`
-
-bring a folder of text, Markdown, PDF and Word files, .vtt or .srt transcripts and, with --transcribe, recordings, one such file, or a records file (JSON or JSONL) into the store, under the account you name. Each file is a document keyed by its path in the folder: the same folder twice changes nothing, an edited file updates its document, and a file gone from the folder is kept. Links are not followed and nothing leaves this computer; the text is kept as data, never run
-
-This command changes the local store or your files.
-
-```sh
-files import <path> [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `path` | required | a folder, a .txt, .md, .pdf, .docx, .vtt, .srt or audio file, or a records file (.json, .jsonl; - for stdin). |
-
-| Option | What it does |
-|---|---|
-| `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
-| `--account <account>` | the source the files belong to: import:<name> (import:handbook), or phone:<exchange> for call transcripts; never chosen for you. |
-| `--transcribe` | hear recordings (.wav, .mp3, .m4a, .ogg, .opus, .flac) with the local speech model; a recording heard before and unchanged is not heard again. Without it recordings are skipped. |
-| `--dry-run` | read every file and plan the import; write nothing. Holds the store's write lock meanwhile. |
-| `--json` | print JSON; --json=created,skipped keeps only those fields. |
-
-**Example:** `files import ~/Documents/handbook --account import:handbook --dry-run`, `files import ./recordings --account phone:office-pbx --transcribe --json`, `files import crm-notes.jsonl --account import:crm-notes`
-
 ## `wcat meetings`
 
 stored meeting evidence and reviewed findings
@@ -5640,7 +5033,7 @@ wcat review list [query] [options]
 | `--page <n>` | which page, from 1. Default: `1`. |
 | `--compact` | one line per proposal. |
 
-**Returns:** wcat proposal — id, kind, status, title, project, project_title, source, owner_only, and 11 more; every field: wcat commands info review list
+**Returns:** memo proposal — id, kind, status, title, project, project_title, source, owner_only, and 11 more; every field: wcat commands info review list
 
 **Example:** `wcat review list project:HRB`, `wcat review list kind:relationship,fact by:agent`, `wcat review list via:chat:max/1/-100`
 
@@ -5751,6 +5144,130 @@ wcat review status [options]
 
 **Example:** `wcat review status`, `wcat review status --since-time 7d --json`
 
+### `wcat review findings`
+
+cited tasks, task updates, facts, memories, links, contacts, invoices, payments and orders an agent read in new mail
+
+#### `wcat review findings add`
+
+stage one mailbox's findings for the owner; nothing is created until the owner confirms
+
+This command changes the local store or your files.
+
+```sh
+wcat review findings add <file> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `file` | required | the findings JSON itself (starts with {), a JSON file, or - for stdin; at most 65536 UTF-8 bytes. |
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON; --json=id,status keeps only those fields. |
+| `--source <accounts>` | the one mailbox: email:<address>, email or group:<name>; may be left out when the store holds one mailbox. |
+| `--key <key>` | the findings key `review mail --holder` gave in its mail-findings.add step. |
+| `--dry-run` | check the batch as staging would, invoices, payments and orders tried and rolled back, and stage nothing; answers valid and every finding's problem at once. |
+
+**Returns:** mail findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 2 more; every field: wcat commands info review findings add
+
+**Example:** `wcat review findings add findings.json --source email:work`, `wcat review findings add findings.json --source email:work --key mail-triage:9123 --dry-run --json`, `wcat review findings add '{"schema_version":1,"key":"mail-triage:9123","extractor":"mail-triage/1","findings":[…]}' --source email:me@example.com --json`
+
+#### `wcat review findings show`
+
+one findings batch: its findings with their evidence, earlier decisions and the review receipt
+
+```sh
+wcat review findings show <id> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `id` | required | the batch id `review findings add` or `list` gave. |
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON; --json=id,status keeps only those fields. |
+
+**Returns:** mail findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 2 more; every field: wcat commands info review findings show
+
+**Example:** `wcat review findings show 41`, `wcat review findings show 41 --json`, `wcat review findings show 41 --json=id,input.findings`
+
+#### `wcat review findings list`
+
+review findings batches, newest first; status:proposed is what waits for the owner
+
+```sh
+wcat review findings list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON; --json=id,status keeps only those fields. |
+| `--source <accounts>` | only this mailbox's batches: email:<address>. |
+| `--limit <n>` | batches per page, at most 50. Default: `20`. |
+| `--page <n>` | which page, from 1. Default: `1`. |
+
+**Returns:** mail findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 2 more; every field: wcat commands info review findings list
+
+**Example:** `wcat review findings list status:proposed`, `wcat review findings list --source email:work --json`, `wcat review findings list status:reviewed --limit 50 --page 2`
+
+### `wcat review mail`
+
+every stored email, yours too, in threads that changed since a point — for reviewing who owes what. It reads what sync stored, so it asks the mail server nothing
+
+```sh
+wcat review mail [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | where the last review ended: date>2h; 3 days ago if no date. |
+
+| Option | What it does |
+|---|---|
+| `--unanswered [duration]` | only threads whose newest email came to you, in To or Cc, with no answer for this long — 4h, 1d; 24h if not given. |
+| `--waiting [duration]` | only threads where you wrote last and nobody answered for this long — 3d; 7d if not given. |
+| `--holder <name>` | read for this holder — an agent or a pipeline — what is stored past its processing mark, by store order; newsletters, envelopes, drafts, suspicious senders and partial mail left out; other bulk mail after the rest, as its subject and first lines (excerpt_only); each text without quoted earlier mail or the signature; `messages acknowledge` moves the mark. |
+| `--new` | what changed since the last `review --new` of this mailbox, a point per thread — for scheduled runs. |
+| `--source <accounts>` | the one mailbox: email:<address>, email or group:<name>; may be left out when the store holds one mailbox. |
+| `--json` | print JSON; --json=id,title keeps only those fields. |
+
+**Returns:** message summary — ref, chat_id, timestamp, sender_name, sender_is_me, outgoing, text, attachments, and 4 more; every field: wcat commands info review mail
+
+**Next usually:** `wcat messages show <message>`
+
+**Example:** `wcat review mail --holder mail-triage --source email:work --json`, `wcat review mail --unanswered 1d --source email:personal`, `wcat review mail 'date>2h' --source email:me@example.com`
+
+### `wcat review subscriptions`
+
+what is sent to you and you may leave: broadcast mail grouped by its list (List-Id), else by its sender. Not the subscriptions you bill or pay (subscriptions list)
+
+#### `wcat review subscriptions list`
+
+broadcast mail grouped by List-Id, else by its sender, newest first: each with its mail count, its newest email and where to unsubscribe (an https or mailto target its sender's DKIM signature vouches for, and whether one click does it). Nothing is unsubscribed. Open a row's mail with search mail list:<list_id> reach:broadcast, or from:<address> reach:broadcast for a row with no list
+
+```sh
+wcat review subscriptions list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--source <accounts>` | the mailboxes to read (default: every one): email:<address>, email or group:<name>. |
+| `--limit <n>` | most lists on a page, up to 500. Default: `100`. |
+| `--page <n>` | which page, from 1. Default: `1`. |
+| `--json` | print JSON; --json=id,title keeps only those fields. |
+
+**Example:** `wcat review subscriptions list`, `wcat review subscriptions list type:promotion`, `wcat review subscriptions list --source email:work --page 2 --json`
+
 ## `wcat agents`
 
 what agents did through the MCP servers that share the store
@@ -5777,7 +5294,7 @@ wcat agents list [query] [options]
 
 ## `wcat mcp`
 
-serve wcat commands over MCP on stdio or authenticated HTTP, limited by saved permissions — `claude mcp add wirecat -- wcat mcp serve`
+serve wcat commands over MCP on stdio or authenticated HTTP, limited by saved permissions — `claude mcp add wcat -- wcat mcp serve`
 
 ### `wcat mcp serve`
 
@@ -5794,7 +5311,7 @@ wcat mcp serve [options]
 | `--permission <key=level>` | tighten one saved permission for this server; repeat for more keys. |
 | `--http` | serve on 127.0.0.1 behind an HTTPS tunnel with an owner access-code login. |
 | `--port <port>` | local HTTP port (default 8767); requires --http. |
-| `--public-url <url>` | tunnel's HTTPS address without /mcp, or a path of it such as https://<name>.ts.net/wcat; requires --http. |
+| `--public-url <url>` | tunnel's HTTPS address without /mcp, or a path of it such as https://<name>.ts.net/memo; requires --http. |
 
 **Example:** `wcat mcp serve`, `wcat mcp serve --http --public-url https://laptop.example.ts.net`
 
@@ -6634,8 +6151,6 @@ wcat search notes <query> [options]
 
 **Returns:** note hit — ref, source, folder_id, path, title, updated_at, kind, provider, and 6 more; every field: wcat commands info search notes
 
-**Next usually:** `files notes show <note>`
-
 **Example:** `wcat search notes budget notes:2`, `wcat search notes kickoff --project HRB --json`
 
 ### `wcat search memories`
@@ -6793,7 +6308,7 @@ wcat answers create <question> [query] [options]
 
 ## `wcat sync`
 
-bring notes up to date in the store, only what changed, embed the mail already stored for search by meaning, and match people across sources (wcat people scan); the mail CLI syncs the mail itself (mail <profile> sync). Every configured folder unless narrowed
+embed the mail already stored for search by meaning, match people across sources (wcat people scan), and run files sync when the files CLI is installed, which brings notes folders up to date; the mail CLI syncs the mail itself (mail <profile> sync)
 
 This command changes the local store or your files.
 
@@ -6803,14 +6318,12 @@ wcat sync [options]
 
 | Option | What it does |
 |---|---|
-| `--only <resources>` | notes,mail,people, separated by commas; mail embeds stored mail only, people links who is who. |
-| `--folder <folder>` | notes: only this configured folder, by its id or path; repeat for more. |
-| `--ignore <path>` | notes: leave this file or folder alone this run, a path or a glob; repeat for more. |
+| `--only <resources>` | notes,mail,people, separated by commas; notes runs files sync, mail embeds stored mail only, people links who is who. |
 | `--no-embed` | skip embedding notes and mail for search by meaning this run. |
 | `--timeout <duration>` | stop after this long, e.g. 10m; progress so far is kept (default: no limit). |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Example:** `wcat sync`, `wcat sync --only mail`, `files sync --folder ~/notes --no-embed`
+**Example:** `wcat sync`, `wcat sync --only mail`, `wcat sync --only people --no-embed`
 
 ## `wcat store`
 
@@ -7109,7 +6622,7 @@ wcat config unset <key> [options]
 |---|---|
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Example:** `wcat config unset permissions.notes.edit`
+**Example:** `wcat config unset permissions.facts.add`
 
 ## `wcat doctor`
 
@@ -7126,6 +6639,37 @@ wcat doctor [options]
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
 **Example:** `wcat doctor`, `wcat doctor --json`
+
+### `wcat doctor reports`
+
+problem reports
+
+#### `wcat doctor reports show`
+
+what a problem report holds; writes nothing
+
+```sh
+wcat doctor reports show
+```
+
+**Example:** `wcat doctor reports show`
+
+#### `wcat doctor reports create`
+
+write a problem report to a file, and say where to send it
+
+This command changes the local store or your files.
+
+```sh
+wcat doctor reports create [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--run <id>` | the run the report is about; the newest failed one if not given. |
+| `--output <file>` | where to write it; a new file in this directory if not given. |
+
+**Example:** `wcat doctor reports create --output ./problem-report.json`
 
 ## `wcat upgrade`
 

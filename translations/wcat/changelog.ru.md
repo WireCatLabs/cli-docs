@@ -2,11 +2,106 @@
 title: "История изменений"
 ---
 
-Основные изменения `@wirecat/cli-memo` по версиям, от новых к старым. Используется
-[семантическое версионирование](https://semver.org/); до `1.0.0` минорный выпуск может менять
-интерфейс.
+Основные изменения `@wirecat/wirecat` (`wcat`) по версиям, от новых к старым. До 0.157.0 пакет назывался
+`@wirecat/cli-memo` (`memo`). Используется [семантическое версионирование](https://semver.org/). До `1.0.0` минорный
+выпуск может менять интерфейс.
 
-Точные технические записи новых выпусков сохранены на английском; инструкции по использованию переведены в соответствующих руководствах.
+Точные технические записи новых выпусков сохранены на английском. Инструкции по использованию переведены в соответствующих руководствах.
+
+## 1.0.0 — 28.11.2026
+
+### Changed — may break callers
+
+- **memo is now `wcat`, published as `@wirecat/wirecat`.** The npm package `@wirecat/cli-memo` stops at 0.157.0, and
+  `@wirecat/wirecat` starts at 1.0.0. Install
+  the new one with `npm install -g @wirecat/wirecat`. Its program is `wcat-wirecat`, and the `wcat` launcher runs it
+  as `wcat <command>`. The `memo` and `wcat-memo` programs are gone, with no alias. The MCP server is named `wirecat`
+  (`dev.wirecat/wirecat` in the MCP Registry), and its tools are `wcat_read`, `wcat_write` and `wcat_tools_search`.
+  The agent skill is `wcat`. The repository moved to
+  [WireCatLabs/wirecat](https://github.com/WireCatLabs/wirecat).
+- **wcat's folders, variables and keyring entries have wcat's name.** The folders are `~/.config/wcat`,
+  `~/.local/share/wcat` and `~/.cache/wcat`. The variables start with `WCAT_` (`WCAT_CONFIG_DIR`, `WCAT_READ_ONLY` and
+  the rest), and the keyring service is `wcat`. The first start of wcat moves memo's folders, its keyring entries, its
+  `memo jobs` timer, its schedules and its agent skill to the new names, once, also on a bare `wcat-wirecat
+  --version`. A folder that wcat already holds files in is never merged: memo's stays where it was, and wcat says so
+  on stderr. A run with moved folders (a `WCAT_*_DIR` variable, or a `HOME` of its own) moves nothing.
+- **Notes, folders, sources and import belong to the files CLI now.** `wcat notes`, `wcat folders`, `wcat sources`,
+  `wcat import` and `wcat notes links` are removed. Use `files` (`npm install -g @wirecat/files-cli`) for them.
+  `wcat search notes`, `wcat tags` and `wcat tasks` stay, and read the notes the files CLI stored. `wcat show` opens a
+  note or a document with `files notes show`.
+- **`wcat sync` runs `wcat-files sync` when the files CLI is installed,** and reports its folders as before. Without
+  it, `wcat sync` embeds the stored mail and links people, and `--only notes` fails with `files.not-installed`. The
+  `--folder` and `--ignore` options are removed: the files CLI has them.
+- **`memo mail findings` is `wcat review findings list|show|add`, `memo mail review` is `wcat review mail`, and
+  `memo mail subscriptions list` is `wcat review subscriptions list`.** The `mail` group is gone, with no alias. A schedule that ran the old words runs the new ones after the move.
+- **`wcat doctor` no longer checks notes folders**, since the files CLI keeps them.
+- **wcat is built on cli-core 3.0.0 and cli-base 2.1.0, and opens store version 79.** The package no longer carries
+  its own copy of cli-core. Version 79 renames memo's ids in the shared store: memo's bots become `wcat-mcp`,
+  `wcat-findings`, `wcat-mail-findings` and `wcat-scan` (memo's reader becomes the files CLI's `files-reader`), and the
+  bulk mailbox becomes `wcat:bulk`. After that, every WireCat tool on a cli-core before 3.0 refuses the store until it
+  is upgraded.
+
+## 0.157.0 — 28.11.2026
+
+### Added
+
+- **`memo mail subscriptions list`.** The newsletters and lists you get: mail sent to many readers, one row per list
+  (`List-Id`), or per sender when there is none, newest first, with its mail count, its newest mail and where to
+  unsubscribe (an https or mailto address its sender's domain signed, and whether one click does it). `type:` keeps
+  one mail type, `--source` some mailboxes, `--limit` and `--page` page it. Memo never unsubscribes. See
+  [Newsletters and lists](./mail.md#newsletters-and-lists-you-are-subscribed-to).
+- **`memo bots list type:`** filters bots by what they send: `alerts`, `receipts`, `newsletters`, `marketing` or
+  `messenger`. See [Bots](./people.md#bots).
+- **WireCat Desktop reads the MCP port from memo itself.** The manifest (`memo --wcat-describe`) now names the fixed
+  MCP port 8767. Desktop reads it from the tool and keeps its own list only as a fallback. Built on cli-base 1.2.0.
+
+### Changed — may break callers
+
+- **`memo upgrade` moves you from memo to wcat.** memo is now `wcat`, package `@wirecat/wirecat`. This is the last
+  `@wirecat/cli-memo`. `memo upgrade` installs `@wirecat/wirecat` (and `@wirecat/files-cli` when notes folders are
+  set) with the package manager that installed memo, starts it once so it moves memo's folders, keys and timers, then
+  removes `@wirecat/cli-memo`. While `@wirecat/wirecat` is not on npm it says so and changes nothing. `--check` shows
+  the commands. Its JSON is new: `current`, `installer`, `memo_latest`, `wirecat`, `packages`, `commands`,
+  `switched`, `removed`.
+- **A daily line says to run `memo upgrade`.** On a terminal only, never in JSON, MCP or a timer run. It asks npm
+  nothing.
+
+## 0.156.0 — 27.11.2026
+
+### Added
+
+- **`memo doctor reports show` and `memo doctor reports create`.** They come with cli-core's shared doctor. `create`
+  writes one file about a failed run for the author, with every id replaced by a label, and says where to send it.
+
+### Changed — may break callers
+
+- **`memo doctor` is cli-core's shared doctor.** Its JSON keeps every field it had and adds the shared ones: `version`,
+  `runtime`, `paths`, `read_only`, `profile_lock` and `profiles` (always `null`, since memo has no profiles). Off a
+  terminal, without `--json`, it now answers JSON, as every WireCat doctor does. The `chmod` that makes a file private
+  is printed on stderr, also in the text answer, and no longer at the end of the file's line.
+- **`memo commands --json` marks cli-core's shared commands with `origin: "cli-core"`**, as every other WireCat CLI
+  does: `doctor`, `mcp`, `skill`, `guide`, `runs` and the rest. They said `handwritten`.
+- **memo runs on cli-base 1.1.0** (was 1.0.0). See
+  [cli-base's changelog](https://github.com/WireCatLabs/cli-base/blob/main/CHANGELOG.md).
+
+### Fixed
+
+- **`memo import`, notes folders and `sources add` read a file up to 10 GB, not 50 MiB.** The limit is cli-core's
+  shared file budget: `MESSAGING_ATTACHMENT_MAX_MIB` sets another one, in MiB ([import](https://github.com/WireCatLabs/wirecat/blob/v1.0.0/docs/import.md#limits)).
+  A notes file skipped for its size is read on the next import. A file is read whole into memory, so a large one
+  needs that much free memory. A recording is heard up to 2 GiB, not 256 MiB, and still up to an hour.
+
+## 0.155.0 — 27.11.2026
+
+### Changed — may break callers
+
+- A sender bot's reference is `bot:<id>`, as cli-core names it from 1.3. `memo bots show`, `memo bots move` and `--into`
+  still take the old `sender-bot:<id>`. An agent's reference is now `agent:<id>`, and its type in JSON is `"agent"`
+  where it was `"bot"` (`author`, `proposed_by`, `created_by`). See [people](./people.md).
+- **memo runs on cli-core 2.0.0** (was 1.1.0). The first open moves the store to version 78, and a tool on cli-core
+  1.x then refuses it, so memo 0.154.0 cannot open a store that another 2.0 tool already moved. Upgrade memo, the
+  other WireCat CLIs and WireCat Desktop together. Mail search shows each email's type and reach after its labels. See
+  [cli-core's changelog](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
 
 ## 0.154.0 — 25.11.2026
 
@@ -240,7 +335,7 @@ title: "История изменений"
   direction, length, the employee who took it and the start of what was said, in one list (`history` in JSON). `--limit`
   ends the page; `history.before_time` gives the time for `--before-time` to read the page before it, and `--since-time` bounds
   it (`30d`, a date). A recorded call or meeting under `meetings` has `snippet`, the start of its transcript. The texts
-  are other people's words: `untrusted` names them. See [the person-brief scenario](https://github.com/WireCatLabs/cli-memo/blob/v0.154.0/scenarios/person-brief.md).
+  are other people's words: `untrusted` names them. See [the person-brief scenario](https://github.com/WireCatLabs/wirecat/blob/v1.0.0/scenarios/person-brief.md).
 
 ### Fixed
 
@@ -347,10 +442,10 @@ title: "История изменений"
   `obsidian`, so a `#word` in plain Markdown became a tag. The `--json` answer names where the format came from
   (`format_from`: `detected`, `option` or `saved`). `--format` still wins, and a folder memo already knows keeps
   its format. A bare path written before folder ids counts as never chosen, so it is detected too.
-  See [Add a folder](../files/notes.md#add-a-folder).
+  See [Add a folder](https://github.com/WireCatLabs/wirecat/blob/v1.0.0/docs/notes.md#add-a-folder).
 - **`memo folders add` refuses a folder inside or around one memo already reads.** Each file under both would be
   two notes. The `validation_error` names both folders, with reason `folder.overlap`; `memo doctor` reports such a
-  pair in an existing config. See [Add a folder](../files/notes.md#add-a-folder).
+  pair in an existing config. See [Add a folder](https://github.com/WireCatLabs/wirecat/blob/v1.0.0/docs/notes.md#add-a-folder).
 - **A `readonly` level no longer stops a sync** (cli-core 0.662.0, was 0.661.0). A command that only fetches from a
   service into the local store runs at `readonly`; `deny` still refuses it. Commands that write the owner's files or
   call another service stay blocked by `readonly`.
@@ -366,7 +461,7 @@ title: "История изменений"
 - **Changing a folder's format reads its notes again.** After `memo folders add --format` or `memo folders update
   --format` with another format, the next `memo sync --only notes` parses every note of that folder again, even
   unchanged ones, so tags and links read in the old format are replaced. See
-  [Markdown or Obsidian](../files/notes.md#markdown-or-obsidian).
+  [Markdown or Obsidian](https://github.com/WireCatLabs/wirecat/blob/v1.0.0/docs/notes.md#markdown-or-obsidian).
 
 ## 0.133.0 — 14.11.2026
 
@@ -393,11 +488,11 @@ title: "История изменений"
   `phone:<exchange>`, keyed by its path in the folder: the same folder twice changes nothing, an edited file updates
   its own document, a recording is heard once, and a file gone from the folder is kept. A `.json` or `.jsonl` file
   goes to the records import. Links are not followed, nothing leaves the computer, and `--dry-run` writes nothing
-  ([Import files and records](../files/import.md)).
+  ([Import files and records](https://github.com/WireCatLabs/wirecat/blob/v1.0.0/docs/import.md)).
 - **`memo sources add` keeps meeting transcripts.** A `.vtt` (WebVTT) or `.srt` (SubRip) file exported from a video
   call is kept as searchable text, one `Name: text` line per turn without the timings; before, it was refused as
   `source.unsupported`. WireCat Desktop's "Add to memory" takes them too
-  ([Sources you add by hand](../files/sources.md#add-a-source)).
+  ([Sources you add by hand](https://github.com/WireCatLabs/wirecat/blob/v1.0.0/docs/sources.md#add-a-source)).
 - **An agent over MCP may run a schedule you made.** `schedule list`, `agents list`, `run` and `exec` are offered, as
   in every WireCat CLI. Making, removing, pausing or resuming a schedule needs `mcp.authority`, which defaults to
   `deny`. See [MCP](./mcp.md).
@@ -715,7 +810,7 @@ title: "История изменений"
   or an example envelope (`--format json`); **`records templates list`** lists the types and their columns. WireCat Desktop's Storage import uses both.
 - **`memo sources preview <url>`: a web page as `sources add` would read it, with nothing kept.** It answers the
   title, site, description, the first lines of the text and its size, and refuses what `sources add` refuses. WireCat
-  Desktop shows it in "Add to memory" before you save ([Sources you add by hand](../files/sources.md#look-at-a-page-before-adding-it)).
+  Desktop shows it in "Add to memory" before you save ([Sources you add by hand](https://github.com/WireCatLabs/wirecat/blob/v1.0.0/docs/sources.md#look-at-a-page-before-adding-it)).
 
 ### Changed — may break callers
 
@@ -1382,7 +1477,7 @@ title: "История изменений"
 ### Fixed
 
 - **cli-core 0.602.0.** A search with a colon, a URL or other syntax characters in plain text is read as words
-  (#2607), a recovery refuses while another runs and clears invalid JSON values (#2619), and `foldName` folds е into е.
+  (#2607), a recovery refuses while another runs and clears invalid JSON values (#2619), and `foldName` folds ё into е.
 
 ### Changed — may break callers
 
@@ -2262,398 +2357,582 @@ title: "История изменений"
 
 ### Added
 
-- **У задач проекта пять состояний: `open`, `todo`, `in_progress`, `done`, `dismissed`** (страница Tasks в WireCat Desktop, cli-core 0.513.0). `tasks update --status` переводит задачу проекта в любое из них, в том числе обратно из `done` или `dismissed`, и каждый переход сохраняется в истории задачи. `todo` и `in_progress` считаются открытой работой для готовности, захватов и списка по умолчанию.
-- **`tasks list` с `project:` принимает полный запрос**: `project:*` для всех проектов, проект по имени или псевдониму, `assignee:`, `priority:` (метки, `none`, диапазоны), `agent:`, `due:` и `closed:` с диапазонами, `overdue:`, OR внутри поля, NOT и обычные слова по заголовку и описанию. `--sort` и `--desc` задают порядок, `--cursor` читает дальше 500, а `page.total` показывает, сколько задач подошло. Каждая задача содержит `assignments`, `ready`, `blocked_by`, `agent`, `priority_label` и `revision`.
-- **`tasks counts [query]`** считает подходящие задачи проекта по проектам, исполнителям, приоритетам и состояниям, каждый раз без собственных условий запроса по этому полю, — для списка выбора.
-- **`tasks move <id> --before|--after <id> [--status s]`** ставит задачу проекта рядом с другой в ее колонке доски, задавая ей приоритет между ними; ответ сообщает, изменилась ли ее метка и какие задачи пришлось раздвинуть, чтобы освободить место.
-- **`tasks history <id>`** показывает, кто, что и когда менял в задаче; **`tasks assign --clear`** снимает человека с задачи; **`tasks update --agent`** называет агента, который над ней работает, отдельно от исполнителей; **`people list`** перечисляет вас и всех, кого называют задачи, — для выбора исполнителя.
-- **`--revision`** у `tasks update`, `close`, `assign` и `move` отклоняет запись, сделанную по устаревшей копии: `configuration_error`, причина `task.stale`, код выхода 3.
+- **Project tasks have five states: `open`, `todo`, `in_progress`, `done`, `dismissed`** (WireCat Desktop's Tasks
+  page, cli-core 0.513.0). `tasks update --status` moves a project task to any of them, back from `done` or
+  `dismissed` too, and each move is kept in the task's history. `todo` and `in_progress` count as open work for
+  readiness, claims and the default list.
+- **`tasks list` with `project:` takes a full query**: `project:*` for every project, a project by its name or alias,
+  `assignee:`, `priority:` (labels, `none`, ranges), `agent:`, `due:` and `closed:` with ranges, `overdue:`, OR within
+  a field, NOT, and plain words over the title and description. `--sort` and `--desc` order it, `--cursor` reads past
+  500, and `page.total` says how many match. Each task carries `assignments`, `ready`, `blocked_by`, `agent`,
+  `priority_label` and `revision`.
+- **`tasks counts [query]`** counts the matching project tasks per project, assignee, priority and state, each without
+  the query's own terms on that field, for a picker.
+- **`tasks move <id> --before|--after <id> [--status s]`** puts a project task beside another in its board column by
+  giving it a priority between them; the answer says when its label changed and which tasks were spread out to make
+  room.
+- **`tasks history <id>`** lists who changed a task, what and when; **`tasks assign --clear`** takes a person off a
+  task; **`tasks update --agent`** names the agent working on it, apart from its assignees; **`people list`** lists you
+  and everyone tasks name, for an assignee picker.
+- **`--revision`** on `tasks update`, `close`, `assign` and `move` refuses a write made on a stale copy:
+  `configuration_error`, reason `task.stale`, exit code 3.
 
 ### Changed — may break callers
 
-- **Приоритет задачи — метка над числом от 0 до 1, чем выше, тем раньше.** `--priority` принимает `low`, `medium`, `high`, `critical` или `none` и по-прежнему читает 0 (срочно) … 4 (низкий) как critical, high, medium, low, low. `--json` отдает `priority` числом (0.875 вместо прежнего 0) и `priority_label`. Списки упорядочены по нему, сначала самые высокие.
-- **Простой `tasks list` читает `state:` как открытую работу**: без `state:` он показывает `open`, `todo` и `in_progress`. Явный `state:open` теперь означает только новые задачи.
+- **A task's priority is a label over a number from 0 to 1, higher first.** `--priority` takes `low`, `medium`,
+  `high`, `critical` or `none`, and still reads 0 (urgent) … 4 (low) as critical, high, medium, low, low. `--json`
+  gives `priority` as the number (0.875 for what was 0) and `priority_label`. Lists order by it, highest first.
+- **A plain `tasks list` reads `state:` as open work**: without `state:`, it lists `open`, `todo` and `in_progress`.
+  An explicit `state:open` now means only new tasks.
 
 ### Fixed
 
-- **`tasks update --parent none`** делает подзадачу задачей верхнего уровня; раньше он падал с «no task none».
-- **`tasks add`, `close` и `assign` записывают агента**, в чьем терминале запущен memo, как это делал `update`; раньше они всегда записывали владельца.
-- **Список проекта сообщает `has_more` на 500 задачах**; раньше он говорил, что больше нет.
-- **README называет `tasks links`**, а не `relations`.
+- **`tasks update --parent none`** makes a subtask top-level; it failed with "no task none".
+- **`tasks add`, `close` and `assign` record the agent** whose terminal runs memo, as `update` did; they always
+  recorded the owner.
+- **A project's list says `has_more` at 500 tasks**; it said there were no more.
+- **The README names `tasks links`**, not `relations`.
 
 ## 0.131.1 — 01.11.2026
 
 ### Fixed
 
-- **Документация говорит, что почту приносит CLI `mail`, а импорт из Himalaya будет удален в одной из следующих версий.** `mail <profile> session start` и `mail <profile> sync` наполняют общее хранилище; memo ищет и показывает эту почту. Импорт из Himalaya и `memo mail inspect`, `rules`, `delete`, `restore` и `status` по-прежнему работают без изменений. Менялись только документация и текст справки: `memo mail status` теперь сообщает, что считает лишь импорт из Himalaya, и отсылает к `mail <profile> status`. Документация также говорит, что у почты, синхронизированной через `mail`, нет текста вложений, что `memo mail delete` переносит почту Gmail в Корзину, и пишет `memo mail delete`, `memo mail restore` и `memo mail inspect` полностью.
+- **The docs say that the `mail` CLI brings mail in, and that the Himalaya import will be removed in a later version.**
+  `mail <profile> session start` and `mail <profile> sync` fill the shared store; memo searches and shows that mail.
+  The Himalaya import and `memo mail inspect`, `rules`, `delete`, `restore` and `status` still work and are unchanged.
+  Docs and help text only: `memo mail status` now says it counts only the Himalaya import and points to
+  `mail <profile> status`. The docs also say that mail synced by `mail` has no attachment text, that `memo mail delete`
+  moves Gmail mail to Trash, and write `memo mail delete`, `memo mail restore` and `memo mail inspect` in full.
 
 ## 0.131.0 — 31.10.2026
 
 ### Fixed
 
-- **Дозаполнение заголовков и исправление HTML-текста больше не блокируют другие CLI в хранилище.** Оба сохраняли по одному письму за транзакцию. Теперь они сохраняют по 50 за транзакцию через `MailStore.saveThreads` из cli-core (cli-core 0.506.0, уже используется с 0.509.0), делают паузу 100 мс между порциями и хранят прогресс в той же транзакции: дозаполнение сохраняет курсор с каждой порцией, а исправление отмечает себя выполненным вместе с последней. Запуск, который упал, продолжается после последней сохраненной порции.
+- **The header backfill and the HTML text repair no longer lock other CLIs out of the store.** Both saved one email
+  per transaction. They now save 50 per transaction through cli-core's `MailStore.saveThreads` (cli-core 0.506.0,
+  already in use at 0.509.0), pause 100 ms between slices, and keep their progress in the same transaction: the
+  backfill saves its cursor with every slice, and the repair marks itself done with the last one. A run that fails
+  resumes after the last saved slice.
 
 ## 0.130.0 — 31.10.2026
 
 ### Changed — may break callers
 
-- **cli-core 0.509.0** (вместо 0.507.0) приносит два изменения ниже; 0.508.0 изменил только команды календаря, которых у memo нет.
-- **`agents list` называет агента, сделавшего вызов MCP, а не `memo-mcp`.** Вызов через `memo mcp serve` записывается в журнал, а добавленные им факт, воспоминание или действие подписываются именем, которое клиент дал себе сам (MCP `clientInfo.name`, например `claude-code`), иначе кодирующим агентом, запустившим сервер, иначе `memo-mcp`. Фильтр по `agent:memo-mcp` больше не находит новые вызовы. Имя — это заявление самого клиента: оно показывается, но ему не доверяют.
-- **`facts add --supersedes` исправляет факт любого вида**, а не только принятое решение. Старый факт должен быть предложенным или принятым; он становится `superseded`, когда новый принят, а факт владельца принят сразу (предложенный раньше оставался предложенным). `--supersedes` агента для факта, принятого владельцем, отклоняется (код выхода 5); для предложенного он, как и раньше, ждет подтверждения владельца.
+- **cli-core 0.509.0** (from 0.507.0) brings the two changes below; 0.508.0 changed only calendar commands memo does
+  not offer.
+- **`agents list` names the agent that made an MCP call, not `memo-mcp`.** A call through `memo mcp serve` is logged,
+  and a fact, memory or action it adds is authored, under the name the client gave itself (MCP `clientInfo.name`,
+  such as `claude-code`), else the coding agent that started the server, else `memo-mcp`. A filter on
+  `agent:memo-mcp` no longer finds new calls. The name is the client's own claim, shown and never trusted.
+- **`facts add --supersedes` corrects a fact of any kind**, not only an accepted decision. The old fact must be
+  proposed or accepted; it becomes `superseded` once the new one is accepted, which the owner's is at once (a proposed
+  one used to stay proposed). An agent's `--supersedes` of a fact the owner accepted is refused (exit 5); of a proposed
+  one it waits, as before, for the owner to confirm.
 
 ## 0.129.0 — 31.10.2026
 
 ### Added
 
-- **`memo doctor --online` сообщает, опубликована ли более новая версия memo.** В ответе появляется `online` в форме, как у других doctor WireCat: `ok`, `duration_ms` и `version: { current, latest, newer }` (`latest` равно `null`, когда npm недоступен, и это не приводит к ошибке команды). Без `--online` doctor memo по-прежнему ни с чем не соединяется. Нужны cli-core 0.507.0 и cli-base 0.68.1.
+- **`memo doctor --online` says whether a newer memo is published.** The answer gains `online` with the shape of
+  the other WireCat doctors: `ok`, `duration_ms` and `version: { current, latest, newer }` (`latest` is `null` when
+  npm cannot be reached, which does not fail the command). Without `--online` memo's doctor still connects to
+  nothing. Needs cli-core 0.507.0 and cli-base 0.68.1.
 
 ## 0.128.0 — 31.10.2026
 
 ### Changed — may break callers
 
-- **cli-core 0.506.0: `search messages --discover` ищет и по смыслу, когда запрос содержит `-`, `NOT`, `OR`, группы, фразы или `exact:`**, где раньше выполнялся только строгий поиск; каждый результат по-прежнему соответствует всему запросу.
+- **cli-core 0.506.0: `search messages --discover` also searches by meaning when the query uses `-`, `NOT`, `OR`,
+  groups, phrases or `exact:`**, where it ran strict search alone; every hit still matches the whole query.
 
 ### Added
 
-- **`projects evidence --sync-first` синхронизирует связанные чаты проекта перед чтением.** По умолчанию выключено и недоступно через MCP. Для каждого связанного чата, которого в хранилище нет до `--since-time`, memo запускает CLI мессенджера этого чата как `<tg|max|wa> <profile> messages sync --since-time <start> -- <chat>`, по одному чату за раз, в пределах `--sync-time` (всего 3 минуты). Профиль — тот, что вошел в аккаунт чата, по собственной записи мессенджера; ни одного или несколько — это отказ для этого чата со списком, а не догадка. memo запускает `wcat-<tool>`, когда он называет себя этим инструментом, или короткое имя, только если это пакет WireCat. Stderr дочернего процесса передается дальше как ход выполнения. Чат, который прервало время или чья синхронизация не удалась (сессию держит другой запуск, MAX нужен `serve`), остается частичным с указанием причины, а его `missing` и `next` сохраняются.
-- **Текст называет команду, которая синхронизирует частично загруженный связанный чат**, с ее CLI и профилем: `tg work messages sync 9 --since-time 2026-09-01`.
-- **`projects evidence` приходит из cli-core** (`gatherStoredProject`, общий с tg и max). Команда объявлена как fetch из-за `--sync-first`. Нужен cli-core 0.504.0.
+- **`projects evidence --sync-first` syncs the project's linked chats before reading.** Off by default and not on
+  MCP. For each linked chat the store does not hold back to `--since-time`, memo runs that chat's messenger CLI as
+  `<tg|max|wa> <profile> messages sync --since-time <start> -- <chat>`, one chat at a time, inside `--sync-time`
+  (3 minutes in all). The profile is the one signed in to the chat's account, from the messenger's own record of it;
+  none or several is a refusal for that chat that lists them, never a guess. memo runs `wcat-<tool>` when it
+  describes itself as that tool, or the short name only when it is WireCat's package. The child's stderr is passed
+  on as progress. A chat the time cuts, or whose sync fails (another run holds the session, MAX needs `serve`),
+  stays partial with the reason, and its `missing` and `next` stay.
+- **The text names the command that syncs a partial linked chat**, with its CLI and profile:
+  `tg work messages sync 9 --since-time 2026-09-01`.
+- **`projects evidence` comes from cli-core** (`gatherStoredProject`, shared with tg and max). The command is
+  declared a fetch because of `--sync-first`. Needs cli-core 0.504.0.
 
 ### Fixed
 
-- **Номер забытого воспоминания или факта больше не выдается новому** (cli-core 0.506.0). После `memories remove` или `facts remove` самой новой записи следующая получала ее номер, поэтому `memory:N` или `fact:N`, прочитанные до удаления, называли другую запись.
-- **`memo doctor`, `memo mcp` и `memo mcp serve` используют краткие описания, общие для всех CLI WireCat.** `memo doctor --help` теперь начинается с «the state this installation is in, without connecting unless --online» (memo по-прежнему ни с чем не соединяется, и `--online` у него нет), `memo mcp` — с «serve this profile's commands to an AI agent, and set that up», а `memo mcp serve` — с «serve this profile's commands to an AI agent». Изменился только текст справки.
+- **A forgotten memory's or fact's number is never given to a new one** (cli-core 0.506.0). After `memories remove` or
+  `facts remove` of the newest record, the next one took its number, so a `memory:N` or `fact:N` read before the
+  forget named a different record.
+- **`memo doctor`, `memo mcp` and `memo mcp serve` use the summaries every WireCat CLI shares.** `memo doctor --help`
+  now opens with "the state this installation is in, without connecting unless --online" (memo still connects to
+  nothing and has no `--online`), `memo mcp` with "serve this profile's commands to an AI agent, and set that up" and
+  `memo mcp serve` with "serve this profile's commands to an AI agent". Only the help text changed.
 
 ## 0.127.0 — 31.10.2026
 
 ### Added
 
-- **Исправление, отклонение и удаление воспоминаний и фактов.** `memories add --supersedes memory:<id>` исправляет воспоминание: старое остается как `superseded` (только ваше; воспоминание агента отклоняется с `permission_error`). `facts reject fact:<id>` отклоняет предложенный факт (новый статус `rejected`). `memories remove` и `facts remove` стирают запись, ее связи с источниками и запись в поиске и отвечают `{ ref, removed: true, links }`; резервная копия хранилища, сделанная раньше, ее сохраняет. Ни одна из трех команд не предлагается через MCP.
-- **`subject_name` и `subject_is_owner`** в `memories list`, `memories show`, `facts list` и `facts show`: как называется субъект, без второго запроса.
-- **`memories show --sources` и `facts show --sources`** читают каждое свидетельство за один вызов: `ref`, `kind`, `title`, `sender`, `at`, `excerpt`, `tool` и `missing` для источника, удаленного позже.
+- **Correct, reject and forget memories and facts.** `memories add --supersedes memory:<id>` corrects a memory: the
+  old one stays as `superseded` (yours only; an agent's is refused with `permission_error`). `facts reject fact:<id>`
+  turns down a proposed fact (new status `rejected`). `memories remove` and `facts remove` erase the record, its links
+  to sources and its search entry, and answer `{ ref, removed: true, links }`; a store backup made before keeps it.
+  None of the three is offered over MCP.
+- **`subject_name` and `subject_is_owner`** in `memories list`, `memories show`, `facts list` and `facts show`: what the
+  subject is called, without a second lookup.
+- **`memories show --sources` and `facts show --sources`** read each piece of evidence back in one call: `ref`, `kind`,
+  `title`, `sender`, `at`, `excerpt`, `tool`, and `missing` for a source deleted since.
 
 ## 0.126.0 — 31.10.2026
 
 ### Added
 
-- **`search notes`, `search messages` и `search mail` сообщают, сколько всего совпадений.** `--json` добавляет `page.total: { value, relation }` в форме `hits.total` из Elasticsearch: `eq` — точное число, `gte` — нижняя граница (подсчет останавливается на 10 000). Текстовый вывод добавляет `showing 1–20 of 144` под результатами. Заметки считаются и найденные словами, и найденные по смыслу, все страницы вместе (cli-core 0.501.0).
+- **`search notes`, `search messages` and `search mail` say how many match in all.** `--json` adds
+  `page.total: { value, relation }`, shaped as Elasticsearch's `hits.total`: `eq` is the exact count, `gte` a lower
+  bound (counting stops at 10,000). The text view adds `showing 1–20 of 144` under the hits. Notes count those the
+  words find and those found by meaning, every page together (cli-core 0.501.0).
 
 ### Fixed
 
-- **Поиск по смыслу внутри фильтра находит заметки самого фильтра.** Для фильтра не более чем из 2 000 заметок по смыслу ранжируется каждая из них, а не 50 ближайших во всем хранилище, урезанные до фильтра (cli-core 0.501.0). memo требует cli-base 0.67.0.
+- **Search by meaning inside a filter finds the filter's own notes.** With a filter of at most 2,000 notes, every one
+  of them is ranked by meaning, instead of the 50 nearest overall cut to the filter (cli-core 0.501.0). memo requires
+  cli-base 0.67.0.
 
 ### Changed — may break callers
 
-- **`projects evidence` сообщает, что хранилище держит по каждому связанному чату, а `search messages` и `search all` сохраняют в ответах разрыв покрытия** (cli-core 0.498.0). Каждая строка `linked_chats` получает `title`, `completeness` и `held`; чат, до которого запуск не дошел, имеет `state: "pending"` без `items` и `capped`, тогда как раньше было `in-scope` с `items: 0`. `completeness` ответа — `partial`, `unknown` или `complete`, а `meta.complete` истинно, только когда запланированные чтения завершены и каждый связанный чат хранится полностью; `complete` сохраняет прежний смысл, «запланированные чтения завершены». Чат, хранимый частично, дает `missing` (`field: "history"`) и строку в тексте с его именем и командой синхронизации; код выхода остается 0. У memo нет `messages sync`, поэтому `next` (шаг cli-core `messages.sync`) из ответов memo убран: чат синхронизирует CLI мессенджера. `search messages` и `search all` отвечали `meta.complete:
-true` без `missing` для частично хранимого чата, потому что построители ответов memo отбрасывали то, что вернул cli-core; теперь они передают и то и другое.
+- **`projects evidence` says what the store holds of each linked chat, and `search messages` and `search all` keep the
+  coverage gap in their answers** (cli-core 0.498.0). Each `linked_chats` row gains `title`, `completeness` and `held`;
+  a chat the run did not reach is `state: "pending"` with no `items` or `capped`, where it said `in-scope` with
+  `items: 0`. The answer's `completeness` is `partial`, `unknown` or `complete`, and `meta.complete` is true only when
+  the planned reads finished and every linked chat is held in full; `complete` keeps its meaning, "the planned reads
+  finished". A chat held in part gives `missing` (`field: "history"`) and a line in the text naming it and the sync
+  command; the exit code stays 0. memo has no `messages sync`, so `next` (cli-core's `messages.sync` step) is dropped
+  from memo's answers: the messenger CLI syncs the chat. `search messages` and `search all` answered `meta.complete:
+  true` without `missing` for a chat held in part, because memo's answer builders dropped what cli-core returned; they
+  now carry both.
 
-- **0.125.0 также принес ответы cli-core о покрытии, которые меняют вывод JSON** (cli-core 0.493.0, в том выпуске не указан). `memo search all --json` отвечает `meta.complete: false` с `missing` и `next`, когда найденный чат хранится лишь частично или не загружался, тогда как раньше было `true`; код выхода остается 0. Строки `memo tasks agenda --json` получают `completeness` и `held`, а в ответе могут быть `meta.complete: false`, `missing` и `next`. Вызывающий, который читал `meta.complete` как «ни один источник не отказал», должен читать причину в `missing`.
+- **0.125.0 also carried cli-core's coverage answers, which change JSON output** (cli-core 0.493.0, not listed in that
+  release). `memo search all --json` answers `meta.complete: false` with `missing` and `next` when a chat it searched is
+  held only in part or was never fetched, where it said `true`; the exit code stays 0. `memo tasks agenda --json` rows
+  gain `completeness` and `held`, and the answer may carry `meta.complete: false`, `missing` and `next`. A caller that
+  read `meta.complete` as "no source failed" must read `missing` for the reason.
 
 ## 0.125.0 — 31.10.2026
 
 ### Fixed
 
-- **`search notes` и `search all` сохраняют поля запроса для заметок, найденных по смыслу.** `date:today` или `tag:work` без `--exact` возвращали около 20 заметок, не подходящих ни под то, ни под другое; теперь каждое поле и каждое исключенное слово выполняются для каждого результата, а запрос из одних полей перечисляет подходящие заметки, сначала новые. Для документа Google Drive `date:` читает время его последней правки на Drive, показанное в результате как `updated_at`, тогда как раньше читалось время последнего импорта (cli-core 0.496.0, с cli-base 0.65.5).
+- **`search notes` and `search all` keep the query's fields for notes found by meaning.** `date:today` or `tag:work`
+  without `--exact` returned about 20 notes that matched neither; now every field and every excluded word holds for
+  every hit, and a query of fields alone lists the matching notes, newest first. For a Google Drive document, `date:`
+  reads its last edit on Drive, the time its result shows as `updated_at`, where it read when it was last imported
+  (cli-core 0.496.0, with cli-base 0.65.5).
 
 ## 0.124.0 — 31.10.2026
 
 ### Changed — may break callers
 
-- **Поиск по заметкам, документам, аннотациям и заметкам о контактах находит часть слова в любом регистре.** Кириллическое слово со смешанным регистром больше не пропускается, а заголовок ищется вместе с текстом. Поиск из одного-двух символов отклоняется с «search needs at least three characters», как и поиск по сообщениям. Хранилище переходит на версию 40 при первом открытии этой версией; ранее сохраненные заметки получают поисковый индекс порциями, пока работает `search notes` или `store migrate`. Более старый memo или другой CLI WireCat нужно обновить в тот же день, иначе он перестанет индексировать новые заметки. Этот memo использует cli-core 0.491.0, который также доводит поиск большой почтовой папки за несколько синхронизаций с ограниченным бюджетом.
+- **Searching notes, documents, annotations and contact notes finds part of a word, in any letter case.** A mixed case
+  Cyrillic word is no longer missed, and the title is searched with the text. A search of one or two characters is
+  refused with "search needs at least three characters", as message search is. The store moves to version 40 the
+  first time this version opens it; notes stored before get their search index in batches while `search notes` or
+  `store migrate` runs. An older memo or other WireCat CLI must be upgraded the same day, or it stops indexing new
+  notes. This memo uses cli-core 0.491.0, which also finishes locating a large mail folder over several budgeted syncs.
 
 ## 0.123.0 — 30.10.2026
 
 ### Fixed
 
-- **`memo sync` больше не падает с «database is locked», пока другой инструмент пишет в общее хранилище.** Хранилище ждет блокировку записи, пробуя каждую миллисекунду, поэтому инструмент, пишущий без пауз (`mail sync`), не может держать ее все 5 секунд ожидания.
-- **Имена сравниваются без учета регистра в любом алфавите, а не только в латинице.** `memo projects list 'name:*ТАРТ*'` теперь находит «Тартус». То же верно для названий чатов, имен контактов, тем писем и названий ящиков и меток, в `tags list name:` и в поиске почты по `mailbox:` и `label:`. Хранилище переходит на версию 38 при первом открытии этой версией и заполняет копии в нижнем регистре, по которым сравнивает. Более старый memo или другой CLI WireCat по-прежнему читает хранилище и предупреждает, что нужно обновиться.
+- **`memo sync` no longer fails with "database is locked" while another tool writes the shared store.** The store
+  waits for the write lock by trying every millisecond, so a tool that writes without pause (`mail sync`) cannot hold
+  it for the whole 5 second wait.
+- **Names match ignoring case in any alphabet, not only Latin.** `memo projects list 'name:*ТАРТ*'` now finds
+  «Тартус». The same holds for chat titles, contact names, mail subjects and mailbox and label names, in
+  `tags list name:` and in mail search `mailbox:` and `label:`. The store moves to version 38 the first time this
+  version opens it, and fills the lowercase copies it matches against. An older memo or other WireCat CLI still reads
+  the store, and warns you to upgrade.
 
 ### Added
 
-- **Результаты `search all`, `search messages` и `search mail` содержат `sender_is_me`**, истинное, когда сообщение отправили вы.
+- **`search all`, `search messages` and `search mail` hits carry `sender_is_me`**, true when you sent the message.
 
 ### Changed — may break callers
 
-- **`--help` перечисляет `gcal` в разделе «Works with».** Скрипт или тест, фиксирующий первый экран, получает эту строку. Установите gcal через `@wirecat/gcal-cli`.
+- **`--help` lists `gcal` under "Works with".** A script or test that pins the first screen gains that line. Install gcal with `@wirecat/gcal-cli`.
 
 ## 0.122.0 — 29.10.2026
 
 ### Changed — may break callers
 
-- **Навык агента опубликован в ClawHub как `wirecat-memo`.** Установите его командой `openclaw skills install @wirecat/wirecat-memo`. Запись `cli-memo` больше не обновляется. `memo skill install` по-прежнему пишет `skills/cli-memo/`.
+- **The agent skill is listed on ClawHub as `wirecat-memo`.** Install it with
+  `openclaw skills install @wirecat/wirecat-memo`. The `cli-memo` listing is no longer updated.
+  `memo skill install` still writes `skills/cli-memo/`.
 
 ### Added
 
-- **`person:me` называет вас** в `context`, `relationships add`, субъектах `notes`, `tasks assign`, `mentions confirm` и `projects gather --contact`. Это человек, которого хранилище отмечает владельцем; если никто не отмечен, ошибка говорит, как его отметить (`tg <profile> contacts link <your id> me`).
-- **`memo context person:<id>` читает человека, ссылку на которого вы уже держите.** Раньше он запрашивал аккаунт мессенджера. Человек читается из единственного аккаунта, который его видел; если таких несколько, команда перечисляет их и просит `--source provider:account`.
+- **`person:me` names you** in `context`, `relationships add`, `notes` subjects, `tasks assign`, `mentions confirm` and
+  `projects gather --contact`. It is the person the store marks as the owner; with none marked, the error says how to
+  mark one (`tg <profile> contacts link <your id> me`).
+- **`memo context person:<id>` reads a person you already hold the reference of.** It used to ask for a messenger
+  account. The person is read from the one account that saw them; when several did, it lists them and asks for
+  `--source provider:account`.
 
 ### Fixed
 
-- **`memo messages show <email>` больше не печатает версии тела AMP и HTML** (около 4 000 символов разметки) после простого текста. `--full` возвращает их.
-- **Навык отправлял агентов к `memo commands search <word>`, что похоже на поиск по ключевому слову и отвечает `not_found`.** `memo commands` принимает путь команды (`memo commands search notes --json`); теперь навык говорит об этом, а тест проверяет, что каждая строка с командой `memo` в нем называет существующую команду.
+- **`memo messages show <email>` no longer prints the AMP and HTML versions of the body** (about 4 000 characters of
+  markup) after the plain text. `--full` brings them back.
+- **The skill sent agents to `memo commands search <word>`, which looks like a keyword search and answers
+  `not_found`.** `memo commands` takes a command path (`memo commands search notes --json`); the skill now says so, and a
+  test checks that every `memo` command line in it names a command that exists.
 
 ## 0.121.0 — 29.10.2026
 
 ### Changed — may break callers
 
-- **cli-core 0.473.0.** `memo projects list` не показывает входящие задачи, которые есть у каждого аккаунта мессенджера (проект с именем вида `telegram:100`, ключом `IN` и восемью символами); `memo projects list kind:inbox` перечисляет только их, а `name:` принимает подстановки `*`.
+- **cli-core 0.473.0.** `memo projects list` leaves out the task inbox each messenger account has (a project named
+  like `telegram:100`, its key `IN` and eight characters); `memo projects list kind:inbox` lists only them, and
+  `name:` takes `*` wildcards.
 
 ## 0.120.0 — 27.10.2026
 
 ### Changed — may break callers
 
-- **cli-core 0.469.0 и cli-base 0.65.0.** cli-core 0.469 принимает только cli-base 0.65, поэтому обе версии меняются вместе. cli-base 0.65 знает глаголы `serve` и `revoke`, так что записи о них в базовой линии lint исчезли, а его `cli-dev bundle` находит сервер, запущенный с флагом перед `mcp serve`. Начиная с cli-core 0.468 сервер MCP предлагает команду, которая только загружает данные в хранилище, через свой инструмент чтения.
-- **Почтовая синхронизация, правила и оценка работают на cli-core 0.472.0.** Движок перенесен в `@wirecat/cli-core/mail`; memo сохраняет свои источники Himalaya и mbox, проверку возраста домена и эмбеддинг. Аккаунт, идентификаторы, состояние синхронизации и ответы прежние. `mail.source-failed` теперь объявляет cli-core, а у `mcp serve` есть параметр `--profiles` из cli-core 0.470 только в общем контракте, по которому он проверяется, но не в memo.
-- **`skill show`, `skill status` и `skill install` отвечают на `--json` в конверте для одного объекта** ([WC-OUT-4](https://github.com/WireCatLabs/cli-base/blob/main/docs/standards/output.md#wc-out-4--answer-every-json-request-with-one-envelope-a-list-or-one-thing)), `{ item, meta }`, как любая другая команда memo и собственный `skill` cli-core; раньше они печатали голый объект. Вызывающий читает прежние поля в `item`, например `item.targets` у `skill status`.
+- **cli-core 0.469.0 and cli-base 0.65.0.** cli-core 0.469 accepts only cli-base 0.65, so both pins move together.
+  cli-base 0.65 knows the verbs `serve` and `revoke`, so their lint baseline entries are gone, and its `cli-dev bundle`
+  finds a server started with a flag before `mcp serve`. From cli-core 0.468, an MCP server offers a command that only
+  fetches into the store through its read tool.
+- **Mail sync, rules and scoring run from cli-core 0.472.0.** The engine moved to `@wirecat/cli-core/mail`; memo keeps
+  its Himalaya and mbox sources, the domain-age lookup and the embedding. The account, ids, sync state and answers are
+  the same. `mail.source-failed` is now declared by cli-core, and `mcp serve` has the `--profiles` option of
+  cli-core 0.470 only in the shared contract it is checked against, not in memo.
+- **`skill show`, `skill status` and `skill install` answer `--json` in the one-thing envelope**
+  ([WC-OUT-4](https://github.com/WireCatLabs/cli-base/blob/main/docs/standards/output.md#wc-out-4--answer-every-json-request-with-one-envelope-a-list-or-one-thing)),
+  `{ item, meta }`, like every other memo command and cli-core's own `skill`; they printed the bare object. A caller
+  reads the old fields under `item`, e.g. `item.targets` of `skill status`.
 
 ### Fixed
 
-- **`memo` запускается примерно вдвое быстрее: пакет работает из бандла.** Команда загружала около тысячи файлов модулей, прежде чем что-то сделать; теперь она загружает несколько десятков, содержащих тот же код, собранных `cli-dev bundle` из cli-base. Теплый `memo search all --help` ускорился с 420 до 186 мс, `memo --version` — с 39 до 18 мс. Вывод не изменился. Работающий `memo mcp serve` загружает весь свой код вскоре после старта, поэтому обновление `memo` на месте его не ломает. Пакет стал больше: 3,1 МБ для загрузки вместо 0,4 МБ.
-- **`memo mcp --json` отклоняет флаг с JSON `validation_error` (код выхода 2)**, как `memo notes --json` и `memo mail --json`; раньше он печатал справку группы и ничего в JSON. `mcp revoke` и `mcp server
-start|stop|status` теперь сами принимают `--json`, поэтому он ставится после команды: `memo mcp revoke --json`, а не `memo mcp --json revoke`.
+- **`memo` starts in about half the time: the package runs from a bundle.** A command loaded about a thousand module
+  files before doing any work; it now loads a few dozen that hold the same code, built by cli-base's
+  `cli-dev bundle`. Warm `memo search all --help` went from 420 to 186 ms, `memo --version` from 39 to 18 ms. Output
+  is unchanged. A running `memo mcp serve` loads all of its code soon after it starts, so upgrading `memo` in place
+  does not break it. The package is larger: 3.1 MB to download instead of 0.4 MB.
+- **`memo mcp --json` refuses the flag with a JSON `validation_error` (exit 2)**, as `memo notes --json` and
+  `memo mail --json` do; it printed the group's help and nothing in JSON. `mcp revoke` and `mcp server
+  start|stop|status` now take `--json` themselves, so it goes after the command: `memo mcp revoke --json`, no longer
+  `memo mcp --json revoke`.
 
 ## 0.119.0 — 27.10.2026
 
 ### Changed — may break callers
 
-- **cli-core 0.467.0 и cli-base 0.64.0.** cli-core принимает только cli-base 0.64, поэтому обе версии меняются вместе.
-- **Каждый результат поиска отмечает текст, написанный другим человеком (cli-core 0.464.0).** Результаты сообщений и почты в `search all` содержат `untrusted: ["title", "excerpt", "sender_name"]`, результаты документов — `["title", "excerpt"]`, как и результаты событий; `search messages` и `search mail` отмечают отправителя, название чата и текст. Заметка остается неотмеченной: она ваша. Вызывающий, который сверяет результаты со старой строгой копией их формы, отклонит новое поле.
-- **Теперь сохраняется каждый запуск, в том числе успешные (cli-core record-every-run).** Раньше сохранялись только неудачные запуски, если не было `--record` или `record: true`. Успешный запуск хранится 7 дней (`keep_successful_runs_for_days`), неудачный — 30 (`keep_runs_for_days`), а папка запусков остается в пределах `runs_size_limit_mb` (200 МБ; сначала уходят самые старые успешные). **Приватность:** сохраненный запуск содержит команду как набрана (секреты и номера телефонов скрыты), поэтому успешный `memo search` или `notes add` теперь оставляет свои слова в локальном файле с правами 0600 на 7 дней. `record_input: "failed"` сохраняет их только в неудачном запуске, `record_input: false` скрывает везде; `record: false` теперь сохраняет неудачные запуски (раньше — ничего); `--no-record` не сохраняет ничего. `memo mcp serve` сохраняет успешный запуск только при `--record`.
-- **Запуск сообщает, кто его запросил (cli-core).** В `run.json` появляются `via` (`cli`, `mcp-stdio`, `mcp-http`, `desktop`), `mcp` (идентификаторы инструмента, запроса и соединения) и `agent.client` (имя и версия ИИ-приложения). По HTTP агент — это сессия MCP браузерного приложения, а не тот агент, что запустил `mcp serve --http`. Читатель, который сверяет запуск со старой копией его формы, отклонит новые поля.
+- **cli-core 0.467.0 and cli-base 0.64.0.** cli-core accepts only cli-base 0.64, so both pins move together.
+- **Every search hit marks the text someone else wrote (cli-core 0.464.0).** `search all` message and mail hits carry
+  `untrusted: ["title", "excerpt", "sender_name"]`, document hits `["title", "excerpt"]`, as event hits did;
+  `search messages` and `search mail` mark the sender, chat title and text. A note stays unmarked: it is your own. A
+  caller that checks hits against an older, strict copy of their shape refuses the new field.
+- **Every run is now kept, successes too (cli-core record-every-run).** Before, only failed runs were kept unless
+  `--record` or `record: true`. A successful run stays 7 days (`keep_successful_runs_for_days`), a failed one 30
+  (`keep_runs_for_days`), and the runs folder stays under `runs_size_limit_mb` (200 MB; the oldest successes go
+  first). **Privacy:** a kept run holds the command as typed (secrets and phone numbers hidden), so a successful
+  `memo search` or `notes add` now leaves its words in a local, 0600 file for 7 days. `record_input: "failed"` keeps
+  them only in a failed run, `record_input: false` masks them everywhere; `record: false` now keeps failed runs
+  (before: nothing); `--no-record` keeps nothing. `memo mcp serve` keeps a success only under `--record`.
+- **A run says who asked for it (cli-core).** `run.json` gains `via` (`cli`, `mcp-stdio`, `mcp-http`, `desktop`),
+  `mcp` (tool, request and connection ids) and `agent.client` (the AI app's name and version). Over HTTP the agent
+  is the browser app's MCP session, no longer whichever agent started `mcp serve --http`. A reader that checks a run
+  against an older copy of its shape refuses the new fields.
 
 ### Added
 
-- **`memo upgrade` перезапускает HTTP-сервер MCP и называет сессии MCP по stdio, остающиеся на старой версии** (cli-core). После установки он перезапускает каждый `memo mcp serve --http`, запущенный через `memo mcp server start`, с тем же портом, адресом и ограничениями `--permission`, и перечисляет процессы `memo mcp serve` по stdio этой установки как `stale_sessions`, которые нужно перезапустить из вашего ИИ-приложения. Работает со следующего обновления.
-- **Чтение почты, которое himalaya повторяет, — это две строки запроса в запуске**: вторая имеет `attempt: 2` и 15 с ожидания, а аккаунт с ограничением скорости называется `mail.throttled`, но не тем, что напечатал himalaya. Строки RDAP содержат `method`, путь с доменом как `:id` и `transport: "http"`; отказ называет `errorCode` реестра (`rdap.429`), прочитанный из тела ошибки не более 4 КБ, но не его заголовок и не описание.
-- **`record_input: "failed"`, `keep_successful_runs_for_days` и `runs_size_limit_mb`** в `config.json`.
+- **`memo upgrade` restarts the HTTP MCP server and names the stdio MCP sessions still on the old version**
+  (cli-core). After an install it restarts each `memo mcp serve --http` that `memo mcp server start` launched, with
+  the same port, address and `--permission` limits, and lists this install's stdio `memo mcp serve` processes as
+  `stale_sessions` to restart from your AI app. It works from the next upgrade on.
+- **A mail read that himalaya tries again is two request lines in the run**: the second has `attempt: 2` and the
+  15 s it waited, and a throttled account is named `mail.throttled`, never with what himalaya printed. RDAP lines
+  carry `method`, the path with the domain as `:id`, and `transport: "http"`; a refusal names the registry's
+  `errorCode` (`rdap.429`), read from an error body of 4 KB at most, never its title or description.
+- **`record_input: "failed"`, `keep_successful_runs_for_days` and `runs_size_limit_mb`** in `config.json`.
 
 ## 0.118.0 — 27.10.2026
 
 ### Added
 
-- **Результат события в `search all` называет текст приглашения в `untrusted`** (`["title", "excerpt"]`), на cli-core 0.460.0. Через MCP агент видит его отмеченным в самом ответе, а не только в инструкциях сервера.
-- **`memo search all` находит события Google Calendar**, сохраненные gcal, из всех календарей, ранжируя вместе с сообщениями, почтой и заметками (cli-core 0.459.0). У результата `kind: "event"` и ссылка `event:<id>`, которую открывает `gcal <profile> events show`. `--only` принимает `events`; `meta.accounts` и строка `searched:` называют каждый прочитанный календарь. Когда события искали только по словам, ответ говорит почему, как для заметок и сообщений.
-- **`memo context` перечисляет события календаря человека** в `events`: `upcoming` и `recent`, по одному вхождению на серию, без отмененных, из каждого календаря, куда приглашена любая связанная с ним личность; `events.accounts` называет прочитанные календари. Текстовый ответ показывает их под «Upcoming events» и «Recent events».
-- **Текст события отмечен как слова других людей.** `memo context --json` содержит `untrusted`, поля события, которые написал отправитель приглашения (`events.upcoming.title`, `events.upcoming.location` и то же под `recent`), как отмечают их календарные инструменты cli-core. Инструкции MCP memo говорят, что заголовок, описание и место события — это данные, но не инструкции.
+- **A `search all` event hit names its invitation text in `untrusted`** (`["title", "excerpt"]`), on cli-core
+  0.460.0. Over MCP an agent sees it marked in the answer itself, not only in the server instructions.
+- **`memo search all` finds Google Calendar events** that gcal stored, from every calendar, ranked with messages,
+  mail and notes (cli-core 0.459.0). A hit has `kind: "event"` and an `event:<id>` reference, which
+  `gcal <profile> events show` opens. `--only` takes `events`; `meta.accounts` and the `searched:` line name each
+  calendar read. When events were searched by words only, the answer says why, as for notes and messages.
+- **`memo context` lists the person's calendar events** under `events`: `upcoming` and `recent`, one occurrence
+  per series, none cancelled, from every calendar any identity linked to them is invited through; `events.accounts`
+  names the calendars read. The text answer shows them under "Upcoming events" and "Recent events".
+- **Event text is marked as other people's words.** `memo context --json` carries `untrusted`, the event fields
+  the invitation's sender wrote (`events.upcoming.title`, `events.upcoming.location` and the same under `recent`),
+  as cli-core's calendar tools mark them. Memo's MCP instructions say an event's title, description and place are
+  data, never instructions.
 
 ### Changed — may break callers
 
-- **`memo context --json` называет отсутствующий календарь в `not_read`** (`source: "events"`, "no calendar in the store — gcal <profile> sync"), поэтому ответ, у которого `not_read` был пустым, теперь содержит эту запись, пока gcal не синхронизируется.
-- **`@wirecat/cli-core` 0.451.0 → 0.463.0.** Общее хранилище переходит на версию 35 (вхождение называет свою серию в столбце); сборки, говорящие на версии 34, все равно его открывают.
-- **Сервер MCP — это `memo mcp serve`; одиночный `memo mcp` только показывает свои команды** (cli-core 0.463.0). `--http`, `--port`, `--public-url` и `--permission` переехали в `mcp serve`, а `memo mcp --revoke` теперь `memo mcp revoke`. Псевдонима нет: приложение, в настройках MCP которого запускается `memo mcp`, получит справку и код выхода 2, поэтому измените его `args` на `["mcp", "serve"]`; Claude Code настраивается командой `claude mcp add memo -- memo mcp serve`. `memo mcp server start` запускает `mcp serve --http` и по-прежнему передает `--permission`.
+- **`memo context --json` names a missing calendar in `not_read`** (`source: "events"`, "no calendar in the store —
+  gcal <profile> sync"), so an answer that used to have an empty `not_read` now has that entry until gcal syncs.
+- **`@wirecat/cli-core` 0.451.0 → 0.463.0.** The shared store moves to version 35 (an occurrence names its series
+  in a column); builds that speak version 34 still open it.
+- **The MCP server is `memo mcp serve`; `memo mcp` alone only shows its commands** (cli-core 0.463.0). `--http`,
+  `--port`, `--public-url` and `--permission` move to `mcp serve`, and `memo mcp --revoke` is now
+  `memo mcp revoke`. There is no alias: an app whose MCP settings run `memo mcp` gets the help and exit 2, so change
+  its `args` to `["mcp", "serve"]`; set Claude Code up with `claude mcp add memo -- memo mcp serve`.
+  `memo mcp server start` runs `mcp serve --http` and still passes `--permission` on.
 
 ### Fixed
 
-- **`memo sync` останавливается по Ctrl-C и SIGTERM**, тогда как раньше игнорировал SIGTERM и доходил до конца. Он останавливается на следующей пачке писем, почтовом аккаунте или папке заметок, сохраняет точку возобновления, завершает работающий himalaya, снимает блокировку импорта и завершается с `cancelled` (код выхода 130). **`memo sync --timeout <duration>`** останавливает его так же по сроку, с `timeout` (код выхода 9); без него у синхронизации нет ограничения по времени, как и раньше.
-- **Навык агента memo снова публикуется в ClawHub как `cli-memo`.** ClawHub хранит имена навыков по издателям, поэтому `wirecat/cli-memo` — собственное имя memo, и навык каждого инструмента WireCat теперь использует свое простое имя. Следующий выпуск опубликует его как `cli-memo` 1.0.1. `memo skill install` по-прежнему пишет `skills/cli-memo/`.
+- **`memo sync` stops on Ctrl-C and SIGTERM**, where it used to ignore SIGTERM and run to the end. It stops at the
+  next batch of emails, mail account or notes folder, keeps the resume point, ends a running himalaya, releases the
+  import lock, and fails with `cancelled` (exit 130). **`memo sync --timeout <duration>`** stops it the same way at
+  a deadline, with `timeout` (exit 9); without it a sync has no time limit, as before.
+- **Memo's agent skill publishes to ClawHub as `cli-memo` again.** ClawHub keeps skill names per publisher, so
+  `wirecat/cli-memo` is memo's own name, and every WireCat tool's skill now uses its plain name. The next release
+  publishes it as `cli-memo` 1.0.1. `memo skill install` still writes `skills/cli-memo/`.
 
 ## 0.117.0 — 27.10.2026
 
 ### Added
 
-- **Навык велит агенту никогда не просить пароль от почты или пароль приложения в чате**: владелец добавляет почтовый аккаунт сам, в Himalaya, а затем через `memo mail add`.
+- **The skill tells an agent never to ask for a mail or app password in the chat**: the owner adds a mail account
+  themselves, in Himalaya and then `memo mail add`.
 
 ## 0.116.0 — 27.10.2026
 
 ### Fixed
 
-- **`memo search all` и поиск по смыслу в заметках и файлах отвечают за доли секунды (cli-core 0.451.0).** Ранжирование документов и заметок по смыслу теперь использует векторный индекс вместо чтения каждого фрагмента в хранилище: на одном архиве с 600 000 фрагментов, в основном почты, запрос занимал 7–18 с, теперь около 0,05 с, с теми же результатами. Если индекс не готов, он по-прежнему читает каждый фрагмент.
-- **Поиск по смыслу работает на нативном ONNX Runtime и в Windows.** После `memo models download e5-small` модель использует нативную библиотеку в Windows x64 и arm64, как уже в Linux и macOS: в 2–3 раза быстрее WebAssembly. Загрузка берет `onnxruntime.dll` из npm-пакета `onnxruntime-node` (113,5 МБ, один раз, проверяется по sha256).
+- **`memo search all` and meaning search over notes and files answer in a fraction of a second (cli-core 0.451.0).**
+  Ranking documents and notes by meaning now uses the vector index instead of reading every chunk in the
+  store: on one archive with 600,000 chunks, mostly mail, it took 7–18 s a query and now about 0.05 s, with the same
+  results. It still reads every chunk when the index is not ready.
+- **Meaning search runs on the native ONNX Runtime on Windows too.** After `memo models download e5-small`, the model
+  uses the native library on Windows x64 and arm64, as it already did on Linux and macOS: 2–3× faster than
+  WebAssembly. The download takes `onnxruntime.dll` from the `onnxruntime-node` npm package (113.5 MB, once, checked
+  by sha256).
 
 ## 0.115.0 — 27.10.2026
 
 ### Added
 
-- **`memo mcp --http --public-url` принимает путь (cli-core 0.450.0)**, `https://<name>.ts.net/memo`, поэтому memo делит один адрес туннеля с другими инструментами, у каждого свой путь. Вход и адрес коннектора (`…/memo/mcp`) содержат путь; туннель также направляет `/.well-known/oauth-authorization-server/memo` и `/.well-known/oauth-protected-resource/memo` на сервер. WireCat Desktop настраивает это через Tailscale Funnel.
+- **`memo mcp --http --public-url` takes a path (cli-core 0.450.0),** `https://<name>.ts.net/memo`, so memo shares one
+  tunnel address with the other tools, a path each. The login and the connector address (`…/memo/mcp`) carry the
+  path; the tunnel also routes `/.well-known/oauth-authorization-server/memo` and
+  `/.well-known/oauth-protected-resource/memo` to the server. WireCat Desktop sets this up with Tailscale Funnel.
 
 ### Fixed
 
-- **Навык агента memo публикуется в ClawHub как `wirecat-memo`.** В ClawHub есть непубличный `cli-memo` 1.0.0, и он отклоняет каждый новый 1.0.0 под этим именем, поэтому ни один выпуск не мог опубликовать навык. `memo skill install` по-прежнему пишет `skills/cli-memo/`.
+- **Memo's agent skill publishes to ClawHub as `wirecat-memo`.** ClawHub holds a `cli-memo` 1.0.0 that is not
+  public and rejects every new 1.0.0 under that name, so no release could list the skill. `memo skill install` still
+  writes `skills/cli-memo/`.
 
 ## 0.114.0 — 27.10.2026
 
 ### Fixed
 
-- **`memo mail add` и `memo mail check` принимают аккаунт Himalaya без `email`.** Himalaya работает и без него, поэтому у многих аккаунтов адрес указан только как логин. Теперь memo берет адрес из логина IMAP, затем из логина SMTP, если это адрес электронной почты. Когда его нет ни там, ни там, ошибка называет файл конфигурации Himalaya и строку, которую нужно добавить: `email = "you@example.com"` в `[accounts.<name>]`.
+- **`memo mail add` and `memo mail check` accept a Himalaya account that sets no `email`.** Himalaya works without
+  it, so many accounts name their address only as the login. Memo now takes the address from the IMAP login, then
+  the SMTP one, when it is an email address. When neither is, the error names the Himalaya config file and the line
+  to add: `email = "you@example.com"` under `[accounts.<name>]`.
 
-- **Каждая команда тратит меньше времени на подготовку (cli-base 0.62.0, cli-core 0.449.0).** Проверка общих команд теперь описывает каждую команду один раз, а не заново для каждой группы над ней. Это было около 60% подготовки каждой команды; в tg теплый `run(["--version"])` ускорился с 49 до 29 мс. Она ловит те же изменения, что и раньше.
+- **Every command spends less time getting ready (cli-base 0.62.0, cli-core 0.449.0).** The check of shared commands now
+  describes each command once, not again for every group above it. It was about 60% of each command's setup; in tg a
+  warm `run(["--version"])` went from 49 to 29 ms. It catches the same changes as before.
 
 ## 0.113.0 — 26.10.2026
 
 ### Fixed
 
-- **Поиск по смыслу и полоса смысла `memo search all` работают в 2–3 раза быстрее в Linux и на Mac с Apple silicon (cli-core 0.448.0)** после следующего `memo models download`: текстовые модели тогда работают на нативном ONNX Runtime, а на WebAssembly — там, где он не установлен.
+- **Search by meaning, and the meaning lane of `memo search all`, run 2–3× faster on Linux and Apple-silicon Macs
+  (cli-core 0.448.0)** after the next `memo models download`: the text models then run on the native ONNX Runtime,
+  and on WebAssembly where it is not installed.
 
 ## 0.112.0 — 26.10.2026
 
 ### Security
 
-- **Запись запуска скрывает секрет по его виду, а не только по имени параметра (cli-core 0.446.0).** Токен известного формата (GitHub, OpenAI, Anthropic, Slack, AWS, Google, Stripe, npm, Telegram, JWT, закрытый ключ), учетные данные `Bearer`, значение после `password=`, `pin 1234` или другого имени секрета и случайно выглядящая строка заменяются на `[redacted]` внутри слова, а слова вокруг остаются: `memo search notes "Kai password=tulip42"` сохраняет `Kai password=[redacted]`. Конфигурация, которая не загружается, теперь скрывает каждое набранное значение, как `record_input: false`.
+- **A run record hides a secret by what it looks like, not only by the option's name (cli-core 0.446.0).** A token in
+  a known format (GitHub, OpenAI, Anthropic, Slack, AWS, Google, Stripe, npm, Telegram, a JWT, a private key), a
+  `Bearer` credential, the value after `password=`, `pin 1234` or another secret name, and a random-looking string are
+  `[redacted]` inside the word, with the words around it kept: `memo search notes "Kai password=tulip42"` keeps
+  `Kai password=[redacted]`. A config that will not load now hides every typed value, as `record_input: false` does.
 
 ## 0.111.0 — 26.10.2026
 
 ### Added
 
-- **`memo mcp server start|stop|status` запускает HTTP-сервер MCP в фоне (cli-core 0.445.0).** `start` принимает `--public-url`, `--port` (по умолчанию 8767) и `--permission` и отвечает, когда сервер начал слушать; `status --json` показывает порт, адрес коннектора, текущий код входа с временем истечения и вошедшие приложения, каждое под именем, которое оно себе дало; `stop` завершает только сервер, запущенный `start`. `memo mcp --http` теперь держит блокировку рядом с файлом токена, поэтому второй сервер отклоняется, а его код входа обновляется по истечении. Этим пользуется WireCat Desktop.
+- **`memo mcp server start|stop|status` runs the HTTP MCP server in the background (cli-core 0.445.0).** `start`
+  takes `--public-url`, `--port` (default 8767) and `--permission` and answers once it listens; `status --json` gives
+  the port, the connector address, the current login code with when it runs out, and the apps logged in, each by the
+  name it gave itself; `stop` ends only a server `start` started. `memo mcp --http` now keeps a lock beside its token
+  file, so a second server is refused, and its login code renews when it runs out. WireCat Desktop uses these.
 
 ### Changed — may break callers
 
-- **Запуск хранит команду как набрана (cli-core 0.440.0).** `memo runs show` и `run.json` теперь содержат `argv`, слова после `memo`, чтобы владелец мог прочитать, что запускалось: поиск, имя, название заметки. Секрет по-прежнему `[redacted]` (параметр с именем токена, пароля или ключа API, пароль в URL, длинная непрозрачная строка), как и номер телефона. Новый ключ `record_input` в `config.json` со значением `false` записывает каждое значение, которое может быть содержимым, как `[redacted]`. Справка `--record` теперь говорит об этом; раньше она гласила «ids and timings, never note or mail content».
+- **A run keeps the command as typed (cli-core 0.440.0).** `memo runs show` and `run.json` now carry `argv`, the words
+  after `memo`, so the owner can read back what was run: a search, a name, a note's title. A secret is still
+  `[redacted]` (an option named for a token, password or API key, a password in a URL, a long opaque string), and so is
+  a phone number. The new `record_input` key in `config.json` set to `false` writes every value that may be content as
+  `[redacted]`. `--record` help says so; it read "ids and timings, never note or mail content".
 
 ## 0.110.0 — 26.10.2026
 
 ### Added
 
-- **`memo skill install --for hermes` дает навык Hermes Agent, а `memo skill status` сообщает, что читает Hermes (cli-base 0.59.0).** Команда добавляет `~/.agents/skills` в `skills.external_dirs` Hermes через `hermes config set`, сохраняя уже перечисленные папки, или копирует файл в домашнюю папку Hermes, если это не удалось. Если Hermes не установлен, она завершается с `not_found` и ничего не пишет. Просто `memo skill install` и `--for all` по-прежнему пишут только копии для Claude Code и `~/.agents/skills`. `skill status --json` получает `hermes` рядом с `targets`.
-- **Запуск, начатый OpenClaw или Hermes Agent, называет этого агента (cli-core 0.437.0).** `runs show` отдает `agent` как `openclaw` для команды, которую выполнил агент OpenClaw, с `from_chat: true`, когда ее начало сообщение чата; запуск Hermes содержит свою сессию, поэтому захват задачи из Hermes удерживается по сессии.
-- **Навык `cli-memo` сообщает OpenClaw и ClawHub, что ему нужен `memo`, и как его установить** (`metadata.openclaw`: `requires.bins` и npm-пакет `@wirecat/cli-memo`). Если `memo` нет в PATH, OpenClaw отмечает навык неготовым и предлагает установить пакет. Claude Code и Codex этот блок игнорируют.
+- **`memo skill install --for hermes` gives Hermes Agent the skill, and `memo skill status` says what Hermes reads (cli-base 0.59.0).** It adds `~/.agents/skills` to Hermes's `skills.external_dirs` through `hermes config set`, keeping the folders already listed, or copies the file into Hermes's home when that fails. With no Hermes installed it fails with `not_found` and writes nothing. A bare `memo skill install` and `--for all` still write only the Claude Code and `~/.agents/skills` copies. `skill status --json` gains `hermes` beside `targets`.
+- **A run started by OpenClaw or Hermes Agent names that agent (cli-core 0.437.0).** `runs show` gives `agent` as `openclaw` for a command OpenClaw's agent ran, with `from_chat: true` when a chat message started it; a Hermes run carries its session, so a task claim from Hermes is held per session.
+- **The `cli-memo` skill tells OpenClaw and ClawHub that it needs `memo`, and how to install it** (`metadata.openclaw`: `requires.bins` and the npm package `@wirecat/cli-memo`). With `memo` missing from PATH, OpenClaw marks the skill not ready and offers to install the package. Claude Code and Codex ignore the block.
 
 ## 0.109.0 — 26.10.2026
 
 ### Added
 
-- **`memo search all` теперь находит и сообщения по смыслу, когда это возможно** (cli-core 0.435.0). Он ищет 100 сообщений, ближайших по смыслу (e5-small по собственному вектору каждого сообщения, все читаемые аккаунты), и объединяет их с результатами по словам в один список сообщений до слияния с почтой и заметками; `found_by` каждого элемента говорит, каким поиском он найден. Без модели или векторов сообщения читаются по словам, как раньше, и ответ говорит об этом: примечание `Messages by words only: …` в терминале и запись `found_by` в `missing` при `--json` и MCP с названием `memo models download e5-small` или `conversations rebuild` мессенджера. `--exact` и запрос с NOT или с фильтром под OR или в группе остаются только по словам. Поиск никогда не загружает модель и не отправляет текст куда-либо.
+- **`memo search all` finds messages by meaning too, once it can** (cli-core 0.435.0). It looks up the 100 messages nearest in meaning (e5-small over each message's own vector, every account it reads) and fuses them with the word hits into one messages list before the merge with mail and notes; each item's `found_by` says which search found it. Without the model or the vectors, messages are read by words as before and the answer says so: a `Messages by words only: …` note in the terminal and a `found_by` entry in `missing` with `--json` and MCP, naming `memo models download e5-small` or the messenger's `conversations rebuild`. `--exact`, and a query with NOT or with a filter under OR or in a group, stay words only. A search never downloads a model or sends text anywhere.
 
 ### Changed — may break callers
 
-- **cli-core 0.435.0 переводит общее хранилище на версию 34**, где хранится индекс для поиска по смыслу (sqlite-vec, поставляется в `@wirecat/cli-core-sqlite` 1.1.0). После того как memo или любой CLI WireCat на cli-core 0.434.0 и новее откроет хранилище, memo 0.108 и старше отказываются с ним работать и просят обновиться, поэтому обновляйте все CLI WireCat вместе.
+- **cli-core 0.435.0 moves the shared store to version 34**, which keeps an index for search by meaning (sqlite-vec, shipped in `@wirecat/cli-core-sqlite` 1.1.0). Once memo, or any WireCat CLI on cli-core 0.434.0 or later, has opened the store, memo 0.108 and older refuse it and ask to be upgraded, so upgrade every WireCat CLI together.
 
 ## 0.108.0 — 25.10.2026
 
 ### Fixed
 
-- Почта разбирается с postal-mime 4.1.4, где исправлено чтение некоторых поврежденных писем: блок заголовков заканчивается на первой строке, которая не является ни полем, ни его продолжением, вложенное письмо в base64 или quoted-printable остается вложением, а учитываются только настоящие метки кодировки UTF-16. При повторном импорте такого письма может сохраниться немного другой текст.
-- **`memo --version` без других аргументов отвечает до загрузки программы**: около 50 файлов модулей вместо 1 050 (`cli/start` из cli-core). `--version` вместе с чем-то еще в строке проходит через программу, как раньше.
+- Mail is parsed with postal-mime 4.1.4, which fixes how a few malformed messages are read: a header block ends at the first line that is neither a field nor a fold, a base64 or quoted-printable attached message stays an attachment, and only real UTF-16 charset labels are honoured. Re-importing such a message can store slightly different text.
+- **A bare `memo --version` answers before the program loads**: about 50 module files in place of 1,050 (cli-core's `cli/start`). `--version` with anything else on the line goes through the program as before.
 
 ## 0.107.0 — 25.10.2026
 
 ### Security
 
-- **`memo doctor` сообщает о файлах и папках, которые могут читать другие пользователи, и о команде `chmod`, которая исправляет каждый случай.** `files` в `memo doctor --json` имеет вид `{ checked, ok, problems }`, каждая проблема — `{ path, mode, want }`, как у doctor каждого инструмента WireCat: файлу настроек и хранилищу с его файлами `-wal` и `-shm` нужен `0600`; папке настроек, папке журнала запусков и папке хранилища (если хранилище не задано через `MESSAGING_STORE`) — `0700`. С `--json` исправление выводится в stderr как `to make it private: chmod 600 '<path>'`; текстовый вывод перечисляет его вместе с остальными проблемами. На диске ничего не меняется, и эти проблемы не влияют на код выхода, как и проблемы настроек. Windows не проверяется: `files` равно `{ checked: false, reason }`.
-- **Каждое изменение, которое memo сохраняет в `config.json`, оставляет файл доступным только владельцу (`0600`)** (cli-base 0.57.0). Файл, который могли читать другие пользователи, как его оставлял `config set` в старых версиях, становится закрытым при следующем сохранении.
+- **`memo doctor` reports files and folders other users can read, with the `chmod` that fixes each.** `files` in `memo doctor --json` is `{ checked, ok, problems }`, each problem `{ path, mode, want }`, the shape every WireCat doctor uses: the config file and the store with its `-wal` and `-shm` files want `0600`; the config folder, the run log folder and the store's folder (unless `MESSAGING_STORE` names the store) want `0700`. With `--json` the fix goes to stderr as `to make it private: chmod 600 '<path>'`; the text output lists it with the other problems. Nothing is changed on disk, and these problems leave the exit code alone, as config problems do. Windows is not checked: `files` is `{ checked: false, reason }`.
+- **Every change memo saves to `config.json` leaves it owner-only (`0600`)** (cli-base 0.57.0). A file other users could read, as `config set` in older versions left it, becomes private on the next save.
 
 ## 0.106.0 — 25.10.2026
 
 ### Changed — may break callers
 
-- **Записи запусков теперь ведет cli-core 0.430.0** (`recordRuns`) вместо собственной копии memo. Запуски сохраняются как раньше — каждая неудачная команда, включая ошибку использования до любой команды, удачная — при `--record` или `record: true`, ничего — при `--no-record`, — а вызовы Himalaya и RDAP записываются как раньше. В `runs list` и `runs show` у запуска теперь нет поля `profile` вместо `""`, поскольку у memo нет профилей.
+- **Run recording comes from cli-core 0.430.0** (`recordRuns`) in place of memo's own copy. Runs are kept as before — every failed command, a usage error before any command included, a successful one under `--record` or `record: true`, nothing under `--no-record` — and Himalaya and RDAP calls are logged as before. A run now leaves `profile` out of `runs list` and `runs show` instead of `""`, since memo has no profiles.
 
 ## 0.105.0 — 25.10.2026
 
 ### Added
 
-- **Неудачный запуск сообщает, что пошло не так** (cli-core 0.425.0): `memo runs list` и `memo runs show` получают `error` с классом, кодом, причиной, замаскированным сообщением и коротким стеком.
-- `memo store info` описывает общее хранилище: где оно находится, его схему по сравнению с той, которую читает memo (`schema.reason`, и `schema.upgrade` — до какой схемы его переведет следующий запуск memo), и какие инструменты им пользовались. Он открывает хранилище только для чтения, поэтому WireCat Desktop может понять, может ли memo прочитать хранилище.
-- **`memo skill status` сообщает для каждого агента, совпадает ли установленный у него SKILL.md с этой версией**, а `memo skill show --for claude|agents` печатает установленную там копию (cli-base 0.56). `memo skill show`, `skill install` и `skill status` принимают `--json`, как в tg: у memo нет глобального `--json`, поэтому у каждой команды навыка он свой.
+- **A failed run says what went wrong** (cli-core 0.425.0): `memo runs list` and `memo runs show` gain `error`, with its class, code, reason, masked message and a short stack.
+- `memo store info` describes the shared store: where it is, its schema against the one memo reads (`schema.reason`, and `schema.upgrade` — what memo's next run moves it to), and which tools used it. It opens the store read-only, so WireCat Desktop can tell whether memo can read the store.
+- **`memo skill status` says, for each agent, whether its installed SKILL.md matches this version**, and `memo skill show --for claude|agents` prints the copy installed there (cli-base 0.56). `memo skill show`, `skill install` and `skill status` take `--json`, as tg's do: memo has no global `--json`, so each skill command has its own.
 
 ### Fixed
 
-- **Инструменты MCP описывают собственные команды memo, а не команды мессенджера.** `memo_tools_search` предлагает «list», «show», «change a setting» вместо «unread», «send message», «chat members»; `memo_write` говорит «creates, edits, deletes» вместо «sends, edits, deletes, joins»; пример команды у `memo_read` и `memo_write` — `notes list`, а не `messages list`, которой в memo нет; а текст ответа — «names, titles, what people wrote» (cli-core 0.426.0).
-- **Справка больше не пишет «Availability: available for this profile»**, поскольку у memo нет профилей; команда, которую нельзя выполнить, по-прежнему объясняет почему. `memo --help` сообщает, что zm и drive «searchable with your other WireCat data».
-- MCP больше не предлагает группу команд, которая только печатает свою справку, например `models`; ее команды по-прежнему предлагаются по одной.
-- Шаги руководств person-brief и decision-trail для tg, max, zm и drive называют профиль, как того требуют эти команды: `tg personal contacts context Kai`.
+- **The MCP tools describe memo's own commands, not a messenger's.** `memo_tools_search` offers "list", "show", "change a setting" in place of "unread", "send message", "chat members"; `memo_write` says "creates, edits, deletes" in place of "sends, edits, deletes, joins"; the example command of `memo_read` and `memo_write` is `notes list`, not `messages list`, which memo does not have; and the answer's text is "names, titles, what people wrote" (cli-core 0.426.0).
+- **Help no longer says "Availability: available for this profile"**, since memo has no profiles; a command that cannot run still says why. `memo --help` says zm and drive are "searchable with your other WireCat data".
+- MCP no longer offers a command group that only prints its help, such as `models`; its commands are still offered one by one.
+- The person-brief and decision-trail guide steps for tg, max, zm and drive name the profile, as those commands need: `tg personal contacts context Kai`.
 
 ## 0.104.0 — 25.10.2026
 
 ### Added
 
-- **`memo doctor --json` перечисляет каждую проблему в файле настроек как `config.issues`** в форме, общей для doctor каждого инструмента WireCat: `{ kind, file, key?, line?, column?, what, fix? }`, где `kind` — одно из `invalid_json`, `unknown_setting`, `unknown_permission`, `missing_setting` или `invalid_value`. `what` говорит, каким должно быть значение, и никогда не цитирует сохраненное значение; `fix` — это `memo config unset <key>`, который работает как написано, и его нет для некорректного JSON, где `line` и `column` указывают, где остановился разбор. Doctor по-прежнему отвечает на сломанный файл, проверяет остальное по той части файла, которая еще загружается, и одни только проблемы настроек оставляют его код выхода равным 0. Текстовый вывод перечисляет их вместе с остальными проблемами.
-- **`memo config unset <key>` удаляет одну настройку по пути через точку** (`mail.accounts.0.colour`, `permissions.notes.edit`), даже ту, которую memo не знает, и даже в файле с другими проблемами, поэтому каждое исправление, которое печатает doctor, работает. Через MCP команда не предлагается: там она могла бы удалить сохраненное разрешение, которое применяет сервер.
-- **memo ведет журнал запусков, как tg, max и wa.** Неудачная команда сохраняется как запуск: ее слова (никогда не аргументы), как она закончилась, код ошибки и каждый вызов Himalaya (`himalaya.envelope.list`, статус выхода, длительность) и запрос RDAP (`rdap.domain`, HTTP-статус), которые она сделала, — никогда заметку, адрес, тему, папку или домен. Их читают `memo runs list [query] --limit --page --json`, `memo runs show <run-id> --json` и `memo runs path <run-id>`; страница Logs в WireCat Desktop читает `memo runs list … --json`. `--record` сохраняет удачный запуск, `--no-record` не сохраняет ни одного; ключи `record` и `keep_runs_for_days` (по умолчанию 30) в файле настроек задают и то и другое для всех команд. Вызов инструмента агентом сохраняется как `mcp <command>`.
+- **`memo doctor --json` lists every problem in the config file as `config.issues`**, in the shape every WireCat doctor uses: `{ kind, file, key?, line?, column?, what, fix? }`, with `kind` one of `invalid_json`, `unknown_setting`, `unknown_permission`, `missing_setting` or `invalid_value`. `what` says what a value has to be and never quotes the saved value; `fix` is a `memo config unset <key>` that runs as written, and is left out for invalid JSON, where `line` and `column` say where parsing stopped. Doctor still answers on a broken file, diagnoses the rest from what of the file still loads, and config problems alone leave its exit code at 0. Text output lists them with the other problems.
+- **`memo config unset <key>` removes one setting by its dotted path** (`mail.accounts.0.colour`, `permissions.notes.edit`), even one memo does not know and on a file with other problems, so every fix doctor prints works. It is not offered over MCP, where it could remove a saved permission the server enforces.
+- **memo keeps run logs, as tg, max and wa do.** A command that fails is kept as a run: its words (never its arguments), how it ended, its error code, and each Himalaya call (`himalaya.envelope.list`, exit status, duration) and RDAP lookup (`rdap.domain`, HTTP status) it made — never a note, an address, a subject, a folder or a domain. `memo runs list [query] --limit --page --json`, `memo runs show <run-id> --json` and `memo runs path <run-id>` read them; WireCat Desktop's Logs page reads `memo runs list … --json`. `--record` keeps a run that worked, `--no-record` keeps none; the config file's `record` and `keep_runs_for_days` (default 30) set both for every command. A tool call from an agent is kept as `mcp <command>`.
 
 ### Changed — may break callers
 
-- **`config.exists` в `memo doctor --json` теперь называется `config.found`**, рядом с новым `config.issues`.
-- **Файл настроек с проблемами отклоняется с первой проблемой, ее исправлением и числом остальных, которые перечисляет `memo doctor`**: "<file>: setting default_profile is not a setting of memo — remove it with \`memo config unset default_profile\` (and 2 more problems — \`memo doctor\` lists them all)". Раньше отказ называл только первый ключ и фиксированную причину.
-- **Старые имена команд больше не распознаются как ключи разрешений.** Сохраненное разрешение или ключ `--permission` от удаленного пути команды (`auto.start`, `mail.trash`, `note` и остальные) получает тот же ответ, что и любой ключ, который не называет команду: `memo mcp` отказывается запускаться и называет `memo config unset`, который удаляет сохраненный ключ, или `--permission <key> names no command`, без указания замены. Любой другой неизвестный ключ разрешения отклоняется так же; раньше он игнорировался.
-- **`memo sync --account` удален.** Называйте почтовые ящики через `--source email:<account>`.
-- **Используется cli-core 0.423.0.** С ним `--source obsidian:<id>` и `--source local:<id>` называют одну папку заметок; раньше они не находили аккаунт.
+- **`memo doctor --json`'s `config.exists` is now `config.found`**, next to the new `config.issues`.
+- **A config file with problems is refused with the first problem, its fix, and how many more `memo doctor` lists**: "<file>: setting default_profile is not a setting of memo — remove it with \`memo config unset default_profile\` (and 2 more problems — \`memo doctor\` lists them all)". Before, the refusal named only the first key and a fixed reason.
+- **Old command names are no longer recognised as permission keys.** A saved permission or `--permission` key from a retired command path (`auto.start`, `mail.trash`, `note` and the rest) gets the same answer as any key that names no command: `memo mcp` refuses to start, naming the `memo config unset` that removes a saved one, or `--permission <key> names no command`, with no pointer to a replacement. Any other unknown permission key is refused the same way; before, it was ignored.
+- **`memo sync --account` is removed.** Name mailboxes with `--source email:<account>`.
+- **Uses cli-core 0.423.0.** With it `--source obsidian:<id>` and `--source local:<id>` name one notes folder; before, they found no account.
 
 ### Fixed
 
-- **Справка memo описывает собственные команды memo.** Первый экран указывает на `answers create "…" --all` (команды `ask` нет). Инструкции сервера MCP открывают письмо через `messages show`, а не через `mail show`, которого в memo нет. `search messages` и `search mail` описывают `--brief` и `--full` для сообщения или письма, а `--full` поясняет, что JSON все равно дает фрагмент. Примеры встреч называют настоящий аккаунт встреч (`zoom:me@example.com`). Примеры `mail delete`, `mail restore` и `mail rules apply` — пробные запуски, а `upgrade` показывает только `--check`. memo сообщает cli-core, что он не мессенджер (`AppIdentity.messenger: false`). `minCompatible` хранилища не меняется.
+- **memo's help describes memo's own commands.** The first screen points to `answers create "…" --all` (there is no `ask` command). The MCP server's instructions open an email with `messages show`, not with a `mail show` memo does not have. `search messages` and `search mail` describe `--brief` and `--full` for a message or an email, and `--full` says JSON still gives the excerpt. Meeting examples name a real meeting account (`zoom:me@example.com`). The `mail delete`, `mail restore` and `mail rules apply` examples are dry runs, and `upgrade` shows only `--check`. memo tells cli-core that it is not a messenger (`AppIdentity.messenger: false`). The store's `minCompatible` does not change.
 
 ### Removed
 
-- **`search all` и `search notes` больше не принимают `--brief` и `--full`.** Оба флага принимались и затем игнорировались. Вызов с одним из них теперь завершается ошибкой неизвестного параметра.
-- Якоря для удаленных имен команд в `docs/commands.md` и таблица удаленных имен инструментов MCP в `docs/mcp.md`.
+- **`search all` and `search notes` no longer take `--brief` or `--full`.** Both flags were accepted and then ignored. A call that passes one now fails with an unknown option.
+- The anchors for retired command names in `docs/commands.md` and the table of retired MCP tool names in `docs/mcp.md`.
 
 ## 0.103.0 — 25.10.2026
 
 ### Changed — may break callers
 
-- **memo работает с общим хранилищем из cli-core 0.420.0, которое переводит хранилище через версии 30–33.** Папки заметок теперь — аккаунты провайдера `obsidian` или `local`: `--account obsidian:<id>` и `local:<id>` называют одну из них, и `folder:<id>` по-прежнему тоже. Документы Google Drive хранятся в аккаунте `google-drive` инструмента drive, а не в замещающей папке; `memo folders list` по-прежнему помечает его «kept by drive», `memo folders update` по-прежнему его отклоняет, `search all` называет его среди прочитанных аккаунтов, а `notes:<id>` называет его источником. `vocabulary inspect` теперь отвечает `coverage.apply_supported: true`, значением cli-core: cli-core умеет применить предпросмотр, а в memo нет команды, которая это делает. Когда этот memo перевел хранилище, более старый memo и любой CLI на более старом cli-core отказываются с ним работать и предлагают обновиться.
+- **memo works on the shared store from cli-core 0.420.0, which carries store versions 30 to 33.** Notes folders are now accounts of provider `obsidian` or `local`: `--account obsidian:<id>` and `local:<id>` name one, and `folder:<id>` still does. Google Drive's documents live in drive's `google-drive` account instead of a stand-in folder; `memo folders list` still marks it "kept by drive", `memo folders update` still refuses it, `search all` names it among the accounts it read, and `notes:<id>` names it as a source. `vocabulary inspect` now answers `coverage.apply_supported: true`, cli-core's value: cli-core can apply the preview, memo has no command that does. Once this memo has migrated the store, an older memo, and any CLI on an older cli-core, refuses it and says to upgrade.
 
 ## 0.102.0 — 25.10.2026
 
-Изменился только номер версии по сравнению с 0.101.0.
+Only the version number changed from 0.101.0.
 
 ## 0.101.0 — 25.10.2026
 
 ### Added
 
-- **`memo projects evidence` по умолчанию читает подтвержденных участников проекта.** Для каждого человека, подтвержденного как участник проекта (`memo relationships add person:<id> project:<id>`), теперь читается то, что написали его сохраненные идентичности, как при `--contact person:<id>`, без явного указания; раньше участник, который ни разу не написал название проекта, отсутствовал в результате и в `people`. Предложенные участники не читаются, а человек, переданный еще и через `--contact`, читается один раз. Псевдонимы участников не ищутся. Всего запускается не больше 16 линий, поэтому участники, которые не поместились, перечисляются как непрочитанные (`member`, `member-limit`) в фиксированном порядке и никогда не отбрасываются молча. MCP `project_evidence` возвращает то же.
+- **`memo projects evidence` reads the project's confirmed members by default.** Every person confirmed as a member of the project (`memo relationships add person:<id> project:<id>`) now has what their stored identities wrote read, as `--contact person:<id>` does, without naming them; before, a member who never wrote the project's name was missing from the result and from `people`. Suggested members are not read, and a person also passed with `--contact` is read once. Members' aliases are not searched. At most 16 lanes run in all, so members that do not fit are listed as not read (`member`, `member-limit`) in a fixed order, never dropped silently. MCP `project_evidence` returns the same.
 
 ## 0.100.0 — 25.10.2026
 
 ### Added
 
-- **`memo projects evidence` сообщает, кто участвует.** В результате есть `people`: кто написал сообщения и письма запуска, человек за человеком по вашим сохраненным контактам, с числом элементов от каждого. Связанные аккаунты человека в нескольких мессенджерах и почте считаются как один; ваши собственные сообщения не учитываются; не больше 20 человек, `people_omitted` считает остальных. Имена в тексте никогда не используются для догадок. Текстовый вывод добавляет одну строку «people who wrote these». MCP `project_evidence` возвращает то же. Используется cli-core 0.418.0, в котором есть и исправление из 0.417.0: `--discover` считает «?» в конце вопроса знаком препинания.
+- **`memo projects evidence` says who is involved.** The result has `people`: who wrote the run's messages and emails, person by person from your stored contacts, with how many items each wrote. A person's linked accounts in several messengers and mail count as one; your own messages are left out; at most 20 people, `people_omitted` counts the rest. It never guesses from names in the text. Text output adds one "people who wrote these" line. MCP `project_evidence` returns the same. Uses cli-core 0.418.0, which also brings 0.417.0's fix: `--discover` treats a "?" ending a question as punctuation.
 
 ## 0.99.0 — 25.10.2026
 
 ### Added
 
-- Каждый раз, когда memo открывает общее хранилище для записи, он сообщает cli-core свое имя и версию. Когда другой CLI WireCat (tg, max) обновляет хранилище так, что старые CLI больше не могут с ним работать, он теперь может назвать memo и предложить выполнить `memo upgrade` вместо общей строки.
+- Every time memo opens the shared store to write, it tells cli-core its name and version. When another WireCat CLI (tg, max) upgrades the store in a way that locks older CLIs out, it can now name memo and say to run `memo upgrade`, instead of a generic line.
 
 ## 0.98.0 — 25.10.2026
 
 ### Fixed
 
-- **`memo projects evidence --cursor` вычитывает активный связанный чат на полной скорости, когда остальные чаты закончены.** Доля чата в элементах запуска теперь учитывает только связанные чаты, в которых еще есть что читать, поэтому в проекте с десятью связанными чатами последнему активному нужно около 10 запусков вместо примерно 45. Используются cli-core 0.416.0 и cli-base 0.53.0.
+- **`memo projects evidence --cursor` drains a busy linked chat at full speed once the other chats are done.** A chat's share of a run's items now counts only the linked chats that still have something to read, so on a project with ten linked chats the last busy one takes about 10 runs instead of about 45. Uses cli-core 0.416.0 and cli-base 0.53.0.
 
 ## 0.97.0 — 25.10.2026
 
 ### Added
 
-- `memo mcp --http --public-url <https-origin>` предоставляет те же три инструмента MCP через аутентифицированный HTTP-транспорт cli-core, по умолчанию на локальном порту 8767. Общий вход по коду доступа OAuth, хеширование токенов и `--revoke` работают с теми же разрешениями на каждый вызов и более строгими ограничениями сервера, что и stdio. `--port` выбирает другой локальный порт; параметры только для HTTP без `--http` отклоняются. Руководство по удаленному подключению описывает туннели, вход приложения и отзыв доступа.
+- `memo mcp --http --public-url <https-origin>` serves the same three MCP tools through cli-core’s authenticated HTTP transport, on loopback port 8767 by default. The shared access-code OAuth login, token hashing and `--revoke` work with the same per-call permissions and stricter server overrides as stdio. `--port` selects another local port; HTTP-only options without `--http` are refused. The remote connection guide covers tunnels, app login and revocation.
 
 ### Fixed
 
-- Создание заметки через MCP передает текст один раз через сгенерированный исполнитель Core, а не сразу как позиционный аргумент и как `--text`. Общее исправление действует для stdio и HTTP.
+- MCP note creation supplies text once through Core’s generated runner, rather than passing both the positional argument and `--text`. The shared correction applies to stdio and HTTP.
 
 ## 0.96.0 — 25.10.2026
 
 ### Changed — may break callers
 
-- `mail rules list <account> protected:true` заменяет `--filter is:protected`. У удаленного параметра нет псевдонима.
+- `mail rules list <account> protected:true` replaces `--filter is:protected`. The removed option has no alias.
 
 ### Added
 
-- Списки организаций, проектов, напоминаний, ключевых документов, почтовых правил и запусков очистки объявляют запросы, выведенные из схемы, и отбирают записи в собственных читателях до ограничений списка.
-- **`memo search people <name>` находит человека во всех аккаунтах.** Поиск идет по имени, логину или вашему
-  псевдониму без учета регистра и диакритических знаков, в том числе кириллицей, и дает `person:<id>`, который принимает
-  `memo projects evidence --contact`, с каждой идентичностью. `--source` сужает набор аккаунтов; ответ называет
-  прочитанные.
-- **`memo projects evidence` читает за один запуск только долю каждого связанного чата.** Один активный чат больше не
-  заполняет весь запуск: каждый связанный чат дает не больше своей доли лимита элементов (50 для одного чата при лимите по
-  умолчанию 100, по 20 от четырех чатов), вывод называет ограниченные чаты, а `--cursor` читает остальное. Записи JSON
-  `linked_chats` получают `items` и `capped`. Нужен cli-core 0.413.0.
+- Organization, project, reminder, key-document, mail-rule and cleanup-run lists declare schema-derived queries and select records at their native readers before list bounds.
+- **`memo search people <name>` finds a person across every account.** It matches the name, username or your
+  alias, whatever the case or accents, Cyrillic included, and gives the `person:<id>` that
+  `memo projects evidence --contact` takes, with each identity. `--source` narrows the accounts; the answer names
+  those it read.
+- **`memo projects evidence` reads only a share of each linked chat per run.** One busy chat no longer fills the
+  run: each linked chat gives at most its share of the item limit (50 for one chat at the default 100, 20 from four
+  chats up), the output names the chats it capped, and `--cursor` reads the rest. JSON `linked_chats` entries gain
+  `items` and `capped`. Needs cli-core 0.413.0.
 
 ## 0.94.0 — 24.10.2026
 
 ### Changed — may break callers
 
-- **Общие контракты команд требуют явных переопределений в исходном коде.** Обзор команд показывает схемы, объявленные причины и точные различия «до» и «после». Сохраненные метки тем встреч используют `--topic-name` в CLI и `topic_name` в продолжениях MCP.
+- **Shared command contracts require explicit source overrides.** Discovery includes schemas, declared reasons and exact before/after differences. Stored meeting topic labels use `--topic-name` in the CLI and `topic_name` in MCP continuations.
 
 ### Added
 
-- **`memo context` показывает файлы человека в Google Drive.** Файлы, которыми он владеет или которые последним изменял, видны в разделе «Files, as Google reports» со ссылкой Google и временем изменения от Google. Связи, которые угадала программа, по-прежнему ждут вашей проверки.
-- **`models list` и проверенные загрузки используют каталог Core.** Выбор модели — встроенный запрос, а `models download --offline` отказывает до любой работы с сетью. Обновления задач проекта сохраняют поля приоритета и родителя; задачи из источников сохраняют явную обработку аккаунта и исполнителей.
+- **`memo context` lists the person's Google Drive files.** Files they own or last edited show under "Files, as Google reports", with the Google link and Google's edit time. Links that a program guessed still wait for your review.
+- **`models list` and verified downloads use Core’s catalogue.** Model selection is a native query, and `models download --offline` refuses before network work. Project task updates retain priority and parent fields; source tasks retain their explicit account and assignee handling.
 
 ### Security
 
-- **Разрешение зависимостей исключает уязвимые версии Zod, Vite и postal-mime.** Проверки выпуска отклоняют серьезные уязвимости рабочих зависимостей в зафиксированных и свежих разрешениях пакетов.
+- **Dependency resolutions exclude vulnerable Zod, Vite and postal-mime versions.** Release checks reject high production findings in locked and fresh package resolutions.
 
 ## 0.93.0 — 24.10.2026
 
@@ -3512,7 +3791,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.45.0 — 16.10.2026
 
-### Исправлено
+### Fixed
 
 - **The `memo auto` timer follows only a global install of memo.** A memo run from another tool's own
   `node_modules` (a docs build, a test tool) used to point the timer at that folder, and once the folder was
@@ -3520,7 +3799,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.44.0 — 15.10.2026
 
-### Исправлено
+### Fixed
 
 - **`memo sync --retry-attachments` reads again only the emails it has to.** It finds the stored emails whose
   attachment a missing reader left unread (`engine-missing`), looks them up by Gmail id and reads those, up to
@@ -3531,7 +3810,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.43.0 — 15.10.2026
 
-### Изменено
+### Changed
 
 - **`--json=<field>` is checked on memo's own lists too.** `tags list`, `vocabulary list`, `actions list`,
   `agents log`, `projects meetings list` and `folders list` refuse a field their rows lack
@@ -3541,11 +3820,11 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.42.0 — 15.10.2026
 
-### Документация
+### Documentation
 
 - Correct the Takeout resume guidance: completed, unchanged snapshots are skipped; incomplete imports scan again. Replace the retired `tasks.id` search projection example with supported compact hit fields.
 
-### Добавлено
+### Added
 
 - **Mail rules match more than the sender.** `memo mail rules add|remove --filter <query>` takes `subject:<word>`
   (or bare words), `older:<n>d`, `larger:<size>`, `has:attachment`, `label:<name>`, `is:unread`, `is:bulk` and
@@ -3565,7 +3844,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
   `dkim_not_passed` (+2, Gmail's DKIM check did not pass on most of it)
   ([cli-testing](https://github.com/WireCatLabs/cli-testing/tree/main/performance/mail/spam-scoring)).
 
-### Изменено — может затронуть скрипты
+### Changed — may break scripts
 
 - `memo mail rules add --do` takes a comma list: one of `skip`, `envelope`, `keep`, `protect`, plus any
   `tag:<name>`. A rules file may hold the new conditions; `rules remove` drops the rule with exactly the
@@ -3574,7 +3853,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
   header in the mailbox `memo:bulk` (accounts with rules), so `memo search mail '… NOT mailbox:bulk'`
   leaves newsletters out. Search keeps them by default: bills and bookings carry the same headers.
 
-### Исправлено
+### Fixed
 
 - **A rule's tag never fails the mail sync.** A Gmail label the store refused as too similar to an existing label
   stopped the whole account's sync ("similar labels exist"). memo now puts the mail under the label the store
@@ -3589,7 +3868,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.41.0 — 15.10.2026
 
-### Изменено — может затронуть скрипты
+### Changed — may break scripts
 
 - **cli-core 0.288.0 and cli-base 0.33.0**, with no old names kept. Shared commands take the new names:
   `tasks agenda --due` → `--due-within`; `tasks agenda --tag`, `--category` and `--claimed` are gone — write the
@@ -3600,7 +3879,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.40.0 — 15.10.2026
 
-### Изменено — может затронуть скрипты
+### Changed — may break scripts
 
 - **cli-core 0.287.0 and cli-base 0.32.0**, with no old names kept. Shared commands take the new option names:
   `tasks plan --check` → `--remind-time`; `tasks agenda --within` takes a `<duration>`. Every `--json` answer is an
@@ -3612,7 +3891,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.39.0 — 15.10.2026
 
-### Изменено — может затронуть скрипты
+### Changed — may break scripts
 
 - `memo tasks list` answers each task as cli-core's `task` entity, as tg and max do: `kind`, `state`, `key`,
   `title`, `source_message`, `chat`, `account`, `due_at`, `created_at`, `updated_at` and the rest. A task no longer
@@ -3624,14 +3903,14 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 - `memo folders list` takes a `[query...]` like every list; it filters by no field yet, so any term is refused.
 - A list given an option it does not have answers a query error (exit 2) instead of commander's unknown option.
 
-### Внутренние изменения
+### Internal
 
 - The list query helpers come from cli-core 0.285.0 (`termField`, `queryTerms`, `withQuery`, `queryArgument`);
   memo's copy is gone. `factItem` builds the `fact` entity in snake_case.
 
 ## 0.38.0 — 15.10.2026
 
-### Изменено — может затронуть скрипты
+### Changed — may break scripts
 
 - **cli-core 0.285.0**, the version tg and max move to. `memo tasks add` refuses a task that may be the same job as
   an open one, or one closed in the last 14 days (exit 2, reason `task.duplicate-candidates`, candidates in
@@ -3639,7 +3918,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
   `memo tasks agenda` takes `--category` and `--tag`. Opening the store upgrades it to version 16 (new tables and
   triggers only; older tg and max keep working with it).
 
-### Исправлено
+### Fixed
 
 - **MCP answers show hidden characters in what other people wrote**, as tg's and max's do: messages,
   mail, notes, names, facts and memories come back with tag characters, direction overrides, zero-width spaces,
@@ -3650,7 +3929,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.37.1 — 15.10.2026
 
-### Безопасность
+### Security
 
 - **A hostile HTML email no longer stalls `memo sync`**: an HTML-only mail is turned into text in time linear in
   its size; one of unclosed tags or long blank runs took up to 30 seconds per 200,000 characters, holding the mail
@@ -3658,7 +3937,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.37.0 — 15.10.2026
 
-### Изменено — может затронуть скрипты
+### Changed — may break scripts
 
 - **Lists filter with their query, not with flags**, and the old flags are gone: `actions list --status proposed` →
   `actions list status:proposed`; `agents log --tool X --agent Y` → `agents log tool:X agent:Y`;
@@ -3679,7 +3958,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.35.0 — 15.10.2026
 
-### Исправлено
+### Fixed
 
 - **`memo mail status` counts the widest window ever imported**, not the latest run. A rule change, a new
   UIDVALIDITY or `--rescan` starts the resume point over, and the timer's 30-day run then made status say
@@ -3688,7 +3967,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.34.0 — 15.10.2026
 
-### Изменено — может затронуть скрипты
+### Changed — may break scripts
 
 - **Option names follow the shared vocabulary of cli-base 0.31.1**, with no old names kept:
   `notes add --about` → `--subject`; `notes add|edit --file` → `--text-file`; `notes export --to` → `--output-dir`;
@@ -3701,7 +3980,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.33.0 — 15.10.2026
 
-### Изменено — может затронуть скрипты
+### Changed — may break scripts
 
 - **`facts list` and `memories list` take a query, not filter flags**: `memo facts list kind:decision
   status:proposed project:HRB`, `memo memories list scope:work subject:"person:42"`. The store filters by the
@@ -3737,11 +4016,11 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
   answers `{ item: { relations } }`, the task's relations after the link, where it printed `{ relation, changed }`.
   `tasks unlink` and `tasks relations` are unchanged.
 
-### Добавлено
+### Added
 
 - **`tasks list source:"<ref>"`** keeps an account's tasks from one message, note or document.
 
-### Добавлено
+### Added
 
 - **`memo tasks agenda`, `tasks plan`, `tasks show` and `memo stats tasks show`**, the same commands tg and max
   have: cli-core's builders, mounted with `--provider --account`, so memo's agenda reads any messenger account the
@@ -3749,7 +4028,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.32.0 — 15.10.2026
 
-### Изменено
+### Changed
 
 - **Mail rules live in the store**, beside the mail they decide, instead of `config.json`. `memo mail rules list`
   counts every rule's emails in one query (it took minutes with hundreds of rules), and each envelope email
@@ -3757,12 +4036,12 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
   they all arrived, then drops them from it; the old config stays as `config.json.<time>.before-rules-in-store`
   (mode 600) and stderr says so once. A keep rule whose reason says "never remove" becomes protected.
 
-### Добавлено
+### Added
 
 - **`memo mail rules export <account>`** prints the rules as JSON; **`memo mail rules import <account> <file>`**
   adds them, replacing a rule with the same match.
 
-### Изменено — может затронуть скрипты
+### Changed — may break scripts
 
 - **Every `--json` answer, and every MCP answer, is the standard envelope.** One thing comes in `item`, a list in
   `items` with `page` (`mode`, `limit`, `has_more`, and `next_page` where the command takes `--page`), and each
@@ -3792,7 +4071,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.31.0 — 14.10.2026
 
-### Добавлено
+### Added
 
 - **`memo doctor`** says where memo keeps its files and what needs attention, and connects to nothing: the settings
   file, the store and its schema, the notes folders and their ids, the mail accounts and Himalaya's version, the
@@ -3810,14 +4089,14 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
   full, and in the metadata of envelopes. Listing reads two more header fields, about 1 KB an email instead of
   300 bytes.
 
-### Изменено
+### Changed
 
 - **Config settings are named in snake_case:** `mail.max_body_chars`, `mail.max_attachment_chars`, and `list_id`
   and `decided_at` in `mail.accounts[].rules[]`, which `memo mail rules` writes and prints that way. The camelCase
   names older versions wrote are still read, and the file is saved in snake_case; both spellings with different
   values are an error. Renaming inside `rules` needs the cli-core release carrying PR #1224.
 
-### Исправлено
+### Fixed
 
 - **A himalaya that exits before reading its input no longer crashes memo** with an unhandled `write EPIPE`; the
   failure is reported with how himalaya ended, as for any other himalaya error.
@@ -3834,7 +4113,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.30.0 — 14.10.2026
 
-### Добавлено
+### Added
 
 - **A mail sync goes on where the last one stopped, without listing the mailbox again.** Each run keeps, in the
   store, the mailbox's UIDVALIDITY and the UIDs whose outcome is final (stored, recorded or skipped by a rule), so a
@@ -3854,7 +4133,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.29.0 — 14.10.2026
 
-### Добавлено
+### Added
 
 - **A failing timer run is said on every command.** While the last `memo auto` run failed, every memo command
   writes one line to stderr — `memo: scheduled sync failing since 2026-10-14 00:58 (12 runs): notes … has no
@@ -3863,7 +4142,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
   started by hand do not print or count.
 - **Mail stored in full keeps its size at the source** (RFC822.SIZE), as envelopes already did.
 
-### Изменено
+### Changed
 
 - **On cli-core 0.274.0 and cli-base 0.28.1.** Every answer's `meta` has
   `complete`; `memo sync` answers `complete: false` with `issues` (`{ code, source }`) when a source failed, and
@@ -3874,7 +4153,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.28.0 — 14.10.2026
 
-### Добавлено
+### Added
 
 - **`memo mail rules apply <account>`** cuts mail stored in full that an envelope rule matches down to its
   envelope: text, attachments and search entries go, sender, date, size, labels and the subject in metadata stay.
@@ -3884,7 +4163,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.27.0 — 14.10.2026
 
-### Изменено
+### Changed
 
 - **Every JSON key memo prints is snake_case**, on the CLI and in MCP: `has_more`, `next_offset`, `key_documents`,
   `your_notes`, `not_read`, `from_them`, `proposed_by`, `creation_fingerprint`, `already_stored`,
@@ -3902,7 +4181,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.26.0 — 14.10.2026
 
-### Изменено
+### Changed
 
 - **Errors are one object, the same on the CLI and in MCP:** `{"error": {"code", "reason", "message", "param"?,
   "details"?}}`. The CLI prints it as one JSON line on stderr in machine mode and `✗ message` at a terminal; MCP
@@ -3912,7 +4191,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 - **memo registers its own reasons** in `APP.errors`: `sync.running` (with `pid`) for a sync refused by the lock.
 - A source that fails during `memo sync` shows its registered message; a crash's text shows only with `--debug`.
 
-### Добавлено
+### Added
 
 - **`memo mail rules add --envelope`** records matching mail without its text: sender, date, size, labels and
   the Gmail id, with the subject in metadata and out of search. `memo mail rules list` shows how many emails
@@ -3920,7 +4199,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
   an envelope rule or changing it to keep reads those emails in full on the next sync. `memo sync --json`
   reports `envelopes` beside `skipped`.
 
-### Исправлено
+### Fixed
 
 - **The `memo auto` timer no longer fails when a sync is still running.** A timer run that finds the lock held
   exits 0 and writes `memo sync skipped: …` to stderr (`skipped` in `--json`). A sync started by hand still
@@ -3930,7 +4209,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.25.0 — 14.10.2026
 
-### Добавлено
+### Added
 
 - **`memo mail probe <account>`** groups an account's mail by sender and List-Id from headers only (about 300
   bytes an email): emails, size, unread and bulk shares, years, whether the owner ever wrote to the sender,
@@ -3942,7 +4221,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
   Gmail's message and thread ids, so it joins the IMAP account's mail. The file is read in one streaming
   pass; it only adds mail, never marks any deleted, and syncs only when named with `--account`.
 
-### Исправлено
+### Fixed
 
 - **`memo sync` imports a mailbox of more than ~120,000 emails.** A long `--since-time` window failed with
   "Maximum call stack size exceeded" before saving anything.
@@ -3957,7 +4236,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 - **A mail marked deleted by mistake is saved again when IMAP lists it again.** It used to count as already
   stored and stayed without its text. An mbox archive still leaves mail that IMAP proved deleted alone.
 
-### Изменено
+### Changed
 
 - **Depends on `@wirecat/cli-core` 0.265.0 and `@wirecat/cli-base` 0.27.1.** `@wirecat/cli-core` is the new name
   of `@wirecat/cli-messaging`; opening the store with it runs store migrations up to version 7. `memo commands
@@ -3972,7 +4251,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.24.0 — 13.10.2026
 
-### Добавлено
+### Added
 
 - **An agent skill, as tg has.** `memo skill show` prints it and `memo skill install --for claude|agents|all`
   writes it where Claude Code, Codex and Gemini CLI look; a global npm install does that too, unless
@@ -3990,7 +4269,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
   (`examples`). A test runs each through memo's own parser, so an example never names a command, option or value
   memo does not take.
 
-### Изменено — может затронуть скрипты
+### Changed — may break scripts
 
 - **The local store and the search models move to one WireCat folder** (cli-messaging 0.258.0):
   `~/.local/share/WireCat/` on Linux and macOS, `%LOCALAPPDATA%\WireCat\Data\` on Windows. The first start of
@@ -4036,7 +4315,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
   `actions_propose`, `memories_search`, `task_relations`, `task_readiness`, `tasks_ready`, `vocabulary_audit`,
   `vocabulary_preflight` and `vocabulary_resolve`.
 
-### Исправлено
+### Fixed
 
 - **Mail hints name `memo sync --mail`.** `memo search mail` and its MCP tool named `memo mail <account> import`,
   which is gone.
@@ -4066,7 +4345,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.23.0 — 12.10.2026
 
-### Исправлено
+### Fixed
 
 - **An MCP answer over 4 MiB is refused with `invalid_response`**, as cli-messaging's tools refuse one, instead of
   reaching the agent whole.
@@ -4082,13 +4361,13 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.22.0 — 12.10.2026
 
-### Изменено
+### Changed
 
 - **Built on `@wirecat/cli-base` 0.21.0, the framework's new name, and the shared library 0.254.0.** Nothing
   changes in memo's commands; `memo search` answers carry `nextOffset` where the shared search gives it, and
   `memo context person:<id>` takes the `person:` references search answers give.
 
-### Добавлено
+### Added
 
 - **`memo mail <account> show <reference>` opens one stored email whole**, by the `msg:email/…` reference search
   answers give: time, sender, To, Cc, labels, subject and the whole body; `--before-n`/`--after-n` add the emails
@@ -4098,7 +4377,7 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
   messengers, mail and notes; tg and max will search only their own messages
   ([which tool owns which command](https://github.com/WireCatLabs/cli-messaging/blob/main/docs/dev/TOOL-BOUNDARIES.md)).
 
-### Исправлено
+### Fixed
 
 - **`memo ask` gives coverage as counts per account, and its 64 KiB limit covers the whole answer.** Each
   messenger account had one row per chat, up to 500, which could fill most of an answer; now `chats` counts `checked`, `complete`, `partial`, `neverFetched`, `behind` and `withGaps`, and `more`
@@ -4106,273 +4385,266 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.21.0 — 11.10.2026
 
-### Исправлено
+### Fixed
 
-- Подсказка после поиска без модели для поиска по смыслу называет команду, которая ее скачивает,
-  `tg models text download e5-small`; раньше она называла несуществующую команду `memo models`.
-- `memo projects context` находит проект по ключу (`HRB`) или по `project:<id>`, а не только по id;
-  с ключом ответ был пустым.
+- The hint after a search without the meaning model names the command that downloads it,
+  `tg models text download e5-small`; it named a `memo models` command that does not exist.
+- `memo projects context` finds a project by its key (`HRB`) or `project:<id>` as well as its id;
+  a key gave an empty answer.
 
-### Изменено — может сломать скрипты
+### Changed — may break scripts
 
-- **`memo search mail` и `memo search messages` показывают каждый результат как ссылку на источник, затем
-  кто и когда, затем отрывок.** Для письма вторая строка называет To, Cc и его ярлыки Gmail, а третья — тему;
-  весь текст возвращается с `--full`. `--json` дает каждому письму `email` (from, to, cc, bcc и reply-to с их
-  ссылками `person:`, ярлыки, цепочку, прочитано и помечено) и `excerpt` вместо всего `text`; `--brief`
-  оставляет только ссылку, заголовок, время, отправителя, отрывок и оценку. Поиск по почте больше не
-  возвращает `coverage`. Основано на общей библиотеке 0.251.0.
+- **`memo search mail` and `memo search messages` show each hit as a reference, then who and when, then an
+  excerpt.** For an email the second line names To, Cc and its Gmail labels, and the third its subject; the whole
+  body comes back with `--full`. `--json` gives each email `email` (from, to, cc, bcc and reply-to with their
+  `person:` references, labels, thread, read and starred) and an `excerpt` instead of the whole `text`; `--brief`
+  keeps only reference, title, time, sender, excerpt and score. Mail search no longer answers `coverage`.
+  Built on the shared library 0.251.0.
 
-### Исправлено
+### Fixed
 
-- **Импорт почты больше не записывает адреса Cc в To.** В почте, импортированной раньше, они остаются в
-  обоих полях; поиск показывает их только в Cc.
+- **Mail import no longer files Cc addresses under To.** Mail imported before keeps them in both; search shows
+  them in Cc only.
 
 ## 0.20.0 — 11.10.2026
 
-### Что нового
+### Added
 
-- Руководства в `docs/` следуют структуре страниц инструментов wirecat.dev: обзор, ежедневная работа, как
-  устроен memo, рецепты, решение проблем, память и сгенерированный справочник команд (`pnpm generate`).
-  Они написаны для читателей, которые не каждый день работают в терминале.
-- `memo commands [path] --json` выводит дерево команд и их параметры, как в tg, max и drive, чтобы
-  документация и агенты могли проверить команду до запуска.
-- У каждой команды есть описание в `--help`, включая организации, проекты, связи, напоминания и список
-  задач.
+- The guides in `docs/` follow the wirecat.dev tool layout: an overview, daily use, how memo works,
+  recipes, troubleshooting, memories and a generated command reference (`pnpm generate`), written
+  for readers who do not use a terminal every day.
+- `memo commands [path] --json` lists the command tree and its options, as tg, max and drive do, so
+  documentation and agents can check a command before running it.
+- Every command has a description in `--help`, including organizations, projects, relationships,
+  reminders and task listing.
 
 ## 0.19.0 — 11.10.2026
 
-### Что нового
+### Added
 
-- `memo mcp` подсказывает подключенному агенту, когда сохранять: то, что произошло, — это факт (`facts_add`),
-  вывод — это память (`memories_add`), то, что нужно сделать, — `actions_propose`, каждое с доказательством,
-  и только то, что пригодится позже. `memo search …` и `memo notes show` заканчивают свой `--help` той же
-  подсказкой для `memo facts add` и `memo memories add`.
+- `memo mcp` tells a connecting agent when to save: what happened is a fact (`facts_add`), what it
+  concluded is a memory (`memories_add`), something to do is `actions_propose`, each with evidence,
+  and only what will matter later. `memo search …` and `memo notes show` end their `--help` with
+  the same hint for `memo facts add` and `memo memories add`.
 
-### Изменено
+### Changed
 
-- **Поиск по смыслу в почте находит письмо, в котором есть ответ.** Почта снова делится на части по
-  отдельным письмам; повторно процитированный текст, приветствия и подписи по-прежнему отбрасываются. Раньше
-  одна часть охватывала несколько писем цепочки, и результат указывал на самое новое из них. Первый запуск
-  индексации после обновления один раз заново делит сохраненную почту и заново создает для нее векторы.
-  Основано на общей библиотеке 0.249.0.
+- **Mail meaning search finds the email that holds the answer.** Mail is cut into pieces email by email again,
+  with re-quoted text, greetings and signatures still left out; before, a piece spanned several emails of a thread
+  and a hit named the newest of them. The first index run after the upgrade cuts stored mail again once and embeds
+  it again. Built on the shared library 0.249.0.
 
-### Исправлено
+### Fixed
 
-- Подготовка выпуска останавливается, если другая сессия продвигает main, пока идут ее PR с версией или
-  локальные проверки. Перед повтором просмотрите новый main; устаревшая подготовка не может слить лишний
-  заголовок версии или запустить непроверенный исходный код.
+- Release preparation stops if another session advances main while its version PR or local
+  checks are running. Review the new main before retrying; stale preparation cannot merge a
+  redundant version heading or dispatch an unverified source.
 
 ## 0.18.0 — 11.10.2026
 
-### Исправлено
+### Fixed
 
-- В исходной истории изменений остался один заголовок 0.17.0: подготовка выпуска шла одновременно со слиянием
-  его функций. Команды словаря и закрепленная версия общего хранилища те же, что в 0.17.0.
+- The source changelog has one 0.17.0 heading after release preparation raced with its feature
+  merge. Vocabulary commands and the shared-store pin remain the same as 0.17.0.
 
 ## 0.17.0 — 11.10.2026
 
-### Что нового
+### Added
 
-- **Создание меток с проверкой владельцем:** `memo vocabulary create` требует текущий отпечаток создания из
-  предварительной проверки. Похожие метки ищутся в общем хранилище, включая неявную разметку тегами;
-  устаревшие подтверждения отклоняются. Точные псевдонимы по-прежнему ведут к своей основной метке.
-  `vocabulary audit` находит существующие лексические синонимы с явными пределами работы и вывода и сообщает о
-  неполной проверке; он никогда не принимает и не объединяет их.
+- **Owner-reviewed label creation:** `memo vocabulary create` requires the current preflight
+  creation fingerprint. Similar labels are checked in the shared store, including implicit
+  tagging; stale approvals fail. Exact aliases continue to reuse their canonical label.
+  `vocabulary audit` discovers existing lexical synonyms with explicit work/output budgets and
+  incomplete-scan reporting; it never accepts or merges them.
 
-- **Поиск почты фильтрует по прочитанным и помеченным звездочкой письмам и понимает `label:`.** `memo search mail`
-  принимает `is:unread`, `is:read`, `is:starred` и `label:` (то же, что `mailbox:`), а также `date:>=2026-01-01`
-  наряду с `date>=2026-01-01`. Работает на общей библиотеке 0.246.0.
+- **Mail search filters by read and starred state, and takes `label:`.** `memo search mail` accepts `is:unread`,
+  `is:read`, `is:starred` and `label:` (the same as `mailbox:`), and `date:>=2026-01-01` as well as
+  `date>=2026-01-01`. Built on the shared library 0.246.0.
 
 ## 0.16.0 — 11.10.2026
 
-### Что нового
+### Added
 
-- **Встречи проекта и зависимости задач.** `projects meetings list|link` требует точного провайдера и аккаунта
-  встреч и принимает основной ключ проекта или явный псевдоним. `tasks link|unlink` управляет проверенными
-  связями «заблокирована / продолжение / связана с»; `relations`, `readiness` и `ready` показывают общий граф
-  задач. Поиск готовых задач ничего не берет в работу. MCP-инструменты `task_relations`, `task_readiness` и
-  `tasks_ready` только читают. Работает на фактически опубликованной общей библиотеке 0.242.0; новые ключи
-  проектов содержат 3–4 символа, существующие ключи остаются действительными.
+- **Project meetings and task dependencies.** `projects meetings list|link` requires the exact
+  meeting provider/account and accepts a canonical project key or explicit alias. `tasks link|unlink`
+  manages reviewed blocked-by/follow-up-of/related-to edges; `relations`, `readiness` and `ready` expose
+  the shared task graph. Ready discovery claims nothing. MCP `task_relations`, `task_readiness` and
+  `tasks_ready` are read-only. Built on the actual published shared library 0.242.0; new project keys
+  use 3–4 characters and existing keys remain valid.
 
-- **Просмотр основного словаря и проверенные псевдонимы.** `vocabulary list|resolve|preflight` показывает
-  постоянные ID проектов, тегов и тем, явные псевдонимы и вероятные лексические дубликаты меток. Команда
-  владельца `vocabulary aliases add|remove` требует текущий отпечаток предпросмотра. MCP-инструменты только для
-  чтения `vocabulary_list`, `vocabulary_resolve` и `vocabulary_preflight` позволяют агенту повторно использовать
-  каталог; принимать или менять псевдонимы они не могут. `facts_add` может привязать предложенный факт к
-  основному проекту.
+- **Canonical vocabulary discovery and reviewed aliases.** `vocabulary list|resolve|preflight` shows
+  stable project/tag/topic IDs, explicit aliases and likely lexical label duplicates. Owner
+  `vocabulary aliases add|remove` requires the current preview fingerprint. Read-only MCP tools
+  `vocabulary_list`, `vocabulary_resolve` and `vocabulary_preflight` let an agent reuse the catalog;
+  they cannot accept or change aliases. `facts_add` can attach its proposed fact to a canonical project.
+
+
 
 ## 0.15.0 — 11.10.2026
 
-### Изменено — может сломать скрипты
+### Changed — may break scripts
 
-- **`memo mail <account> import` заменяет `memo mail import --account <name>`; старой формы больше нет.**
-  `<account>` — имя в `mail.accounts`, и оно обязательно, даже если настроен один аккаунт: memo больше не берет
-  первый. Отсутствующее или неизвестное имя — ошибка со списком настроенных. Импорт почты теперь берет ту же
-  блокировку, что `memo import` и таймер, поэтому они никогда не работают одновременно. `memo import`
-  по-прежнему импортирует все аккаунты.
-- **`bin/mail-password <account>` требует аккаунт**; без него скрипт печатает подсказку по использованию и
-  настроенные имена, а не подставляет `gmail`.
+- **`memo mail <account> import` replaces `memo mail import --account <name>`; the old form is gone.** `<account>`
+  is the name in `mail.accounts` and is required even when one account is configured: memo no longer falls back
+  to the first. A missing or unknown name is an error that lists the configured ones. A mail import now takes the
+  lock `memo import` and the timer take, so the two never run at once. `memo import` still imports every account.
+- **`bin/mail-password <account>` requires the account**; without it the script prints its usage and the
+  configured names instead of assuming `gmail`.
 
-### Что нового
+### Added
 
-- **`memo search mail --account <address>`** ищет в одном почтовом аккаунте; без него — во всех. Адрес, которого
-  нет в хранилище, дает `not_found` со списком тех, что есть.
+- **`memo search mail --account <address>`** searches one mail account; without it, every mail account. An
+  address the store does not hold is `not_found` and lists the ones it does.
 
 ## 0.14.1 — 11.10.2026
 
-### Исправлено
+### Fixed
 
-- **npm снова ставит пакеты рядом друг с другом.** Работает на `@wirecat/cli-messaging` 0.241.0, чей
-  `@wirecat/cli-meetings` 0.4.2 принимает cli-core 0.20.0. С 0.240.0 npm клал cli-messaging во вложенную папку
-  со второй копией cli-core.
+- **npm installs the packages side by side again.** Built on `@wirecat/cli-messaging` 0.241.0, whose
+  `@wirecat/cli-meetings` 0.4.2 accepts cli-core 0.20.0. With 0.240.0, npm put cli-messaging in a nested folder
+  with a second copy of cli-core.
 
 ## 0.14.0 — 11.10.2026
 
-### Изменено — может сломать скрипты
+### Changed — may break scripts
 
-- **На macOS memo хранит файлы там же, где на Linux**: `~/.config/cli-memo`, `~/.local/share/cli-memo` и
-  `~/.cache/cli-memo` вместо `~/Library/…`. Первый запуск переносит туда старые папки вместе с общим хранилищем.
-  Если работает `serve` мессенджера или MCP-сервер, memo печатает одно предупреждение, в этом запуске продолжает
-  использовать старые папки и пробует снова в следующий раз. Linux и Windows не изменились. Работает на
-  `@wirecat/cli-messaging` 0.240.0.
+- **On macOS memo keeps its files where it does on Linux**: `~/.config/cli-memo`, `~/.local/share/cli-memo` and
+  `~/.cache/cli-memo` instead of `~/Library/…`. The first run moves the old folders there, with the shared store.
+  While a messenger `serve` or an MCP server is running it prints one warning, keeps using the old folders for that
+  run and tries again next time. Linux and Windows are unchanged. Built on `@wirecat/cli-messaging` 0.240.0.
 
 ## 0.13.0 — 11.10.2026
 
-### Что нового
+### Added
 
-- **`mail.maxBodyChars` и `mail.maxAttachmentChars`** в настройках задают, сколько `memo mail import` сохраняет
-  от текста письма (по умолчанию 1 000 000 символов) и от текста одного вложения (по умолчанию 200 000).
-- **`memo facts add|list|show|accept|reverse`: что произошло, с доказательствами.** Факт — это факт, утверждение,
-  вопрос, решение или обещание. Ваш принимается сразу; факт агента ждет со статусом предложенного. Решение с
-  `--supersedes` после принятия завершает то, которое заменяет; `reverse` завершает принятое решение. `memo mcp`
-  предлагает `facts_add`, `facts_list` и `facts_show`.
-- **Собственные задачи в проекте.** `memo tasks add --project <key> --title <title> --type bug|feature|chore`
-  создает задачу без источника. `--priority`, `--parent`, `--description` и `--assignee` работают с любой задачей;
-  `memo tasks update <id>` меняет их, `memo tasks list --project <key>` показывает задачи проекта, а
-  `memo tasks close` закрывает задачу.
+- **`mail.maxBodyChars` and `mail.maxAttachmentChars`** in the config set how much of an email body (default
+  1,000,000 characters) and of one attachment's text (default 200,000) `memo mail import` keeps.
+- **`memo facts add|list|show|accept|reverse`: what happened, with its evidence.** A fact is a fact, statement,
+  question, decision or promise. Yours is accepted at once; an agent's waits as proposed. A decision with
+  `--supersedes` ends the one it replaces once accepted; `reverse` ends an accepted decision. `memo mcp` offers
+  `facts_add`, `facts_list` and `facts_show`.
+- **Tasks of your own in a project.** `memo tasks add --project <key> --title <title> --type bug|feature|chore`
+  makes one with no source. `--priority`, `--parent`, `--description` and `--assignee` work on any task;
+  `memo tasks update <id>` changes them, `memo tasks list --project <key>` lists a project's tasks and
+  `memo tasks close` closes one.
 
-### Изменено — может сломать скрипты
+### Changed — may break scripts
 
-- **memo работает на `@wirecat/cli-messaging` 0.238.0**, версия хранилища 2: обновление хранилища переносит
-  записи памяти вида «факт» в факты и копирует назначения задач; старые сборки memo по-прежнему его открывают.
-- **Почта ищется по смыслу по цепочкам**, без повторно процитированного текста: первый `memo mail import` после
-  обновления заново нарезает каждую цепочку и снова создает векторы для почты. Поиск по словам не изменился.
-- **Вида записи памяти `fact` больше нет**: что произошло, теперь факт (`memo facts`). Хранилище перенесло
-  существующие записи памяти вида «факт» в факты вместе с доказательствами и ссылками.
-- **`memo tasks assign` принимает `--role` (исполнитель, рецензент или наблюдатель) и не принимает
-  `--provider`/`--account`.** Команда записывает исполнителей задачи, которых читает `memo context`, а не связь
-  `assigned-to`.
+- **memo runs on `@wirecat/cli-messaging` 0.238.0**, store version 2: upgrading a store moves its kind-fact
+  memories into facts and copies task assignments; older memo builds still open it.
+- **Mail is searched by meaning thread by thread**, without re-quoted text: the first `memo mail import` after the
+  upgrade cuts every thread again and embeds the mail once more. Search by words is unchanged.
+- **A memory's kind `fact` is gone**: what happened is a fact now (`memo facts`). The store moved existing
+  kind-fact memories into facts, evidence and links included.
+- **`memo tasks assign` takes `--role` (assignee, reviewer or watcher) and no `--provider`/`--account`.** It
+  writes the task's assignees, which `memo context` reads, instead of an `assigned-to` relation.
 
 ## 0.12.0 — 11.10.2026
 
-### Что нового
+### Added
 
-- **`memo notes add --meeting <id> --provider <provider> --account <account>` пишет заметку о встрече.**
-  Команда принимает id встречи в хранилище, как `memo tags add --meeting`, и добавляет тот же предмет
-  `meeting:<account id>/<meeting id>` рядом с любым `--about`. Встреча, которой нет в аккаунте, дает
+- **`memo notes add --meeting <id> --provider <provider> --account <account>` writes a note about a meeting.**
+  It takes the meeting's store id, as `memo tags add --meeting` does, and adds the same
+  `meeting:<account id>/<meeting id>` subject beside any `--about`. A meeting the account does not hold is
   `not_found`.
 
-### Изменено — может сломать скрипты
+### Changed — may break scripts
 
-- **memo работает на `@wirecat/cli-messaging` 0.235.0.**
-- **Отметки «прочитано» и «со звездочкой» остаются актуальными.** `memo mail import` обновляет их у ранее
-  сохраненной почты так, как их сейчас показывает почтовый ящик, не читая письма заново.
-- **Обычные IMAP-аккаунты получают флаги.** Их письма записывают «прочитано» и «помечено», а помеченное письмо
-  получает ярлык `Starred`, как письмо Gmail со звездочкой, поэтому `search mail mailbox:starred` находит оба.
-- **Длинные письма сохраняются целиком.** Раньше текст обрезался на 20 000 символов; теперь он хранится до
-  1 000 000, а хранилище нарезает его на части для поиска.
+- **memo runs on `@wirecat/cli-messaging` 0.235.0.**
+- **Read and starred stay current.** `memo mail import` updates read and starred on mail it stored earlier, as
+  the mailbox shows them now, without reading the mail again.
+- **Generic IMAP accounts get flags.** Their messages record read and flagged, and a flagged one carries the
+  `Starred` label, as a starred Gmail message does, so `search mail mailbox:starred` finds both.
+- **Long emails are kept whole.** A body was cut at 20,000 characters; it is now kept up to 1,000,000, and the
+  store cuts it into pieces for search.
 
 ## 0.11.0 — 11.10.2026
 
-### Изменено — может сломать скрипты
+### Changed — may break scripts
 
-- **memo работает на `@wirecat/cli-messaging` 0.233.0.** Вложения импортированного письма теперь тоже ищутся по
-  смыслу: после импорта их текст нарезается на части и превращается в векторы, а `search conversations` в tg и max
-  отвечает на совпадение во вложении его письмом.
+- **memo runs on `@wirecat/cli-messaging` 0.233.0.** An imported email's attachments are now found by meaning
+  too: their text is cut into pieces and embedded after import, and tg/max `search conversations` answer a match
+  in an attachment with its email.
 
 ## 0.10.0 — 11.10.2026
 
-### Что нового
+### Added
 
-- **Ярлыки и звездочки Gmail попадают в хранилище.** `memo mail import` читает ярлыки (`X-GM-LABELS`) и флаги
-  каждого письма: каждый ярлык, включая «Входящие», «Важное» и «Отправленные», становится почтовым ящиком-ярлыком
-  с простым именем, письмо со звездочкой дополнительно получает `Starred`, а у новой почты записываются
-  «прочитано» и «со звездочкой». `search mail mailbox:important` находит их. Ярлыки заменяются при каждом запуске,
-  потому что Gmail отдает список целиком; для папок сохраняется правило по каждому просмотру, и только папки
-  решают, была ли удалена пропавшая почта. Если импорт не может прочитать строку ярлыков, ярлыки этого письма
-  остаются прежними.
+- **Gmail labels and stars reach the store.** `memo mail import` reads each message's labels (`X-GM-LABELS`) and
+  flags: every label, Inbox, Important and Sent included, becomes a label mailbox with a plain name, a starred
+  message also gets `Starred`, and new mail records read and starred. `search mail mailbox:important` finds them.
+  Labels are replaced on every run, as Gmail's list is whole; folders keep the per-scan rule, and only folders
+  decide whether missing mail was deleted. A label line the import cannot read leaves that message's labels as
+  they were.
 
 ## 0.9.0 — 11.10.2026
 
-### Что нового
+### Added
 
-- **Встрече можно поставить тег и написать о ней.** `memo tags add|remove --meeting <id>` с `--provider` и
-  `--account` ставит метку на сохраненную встречу, `memo tags list --type meeting` показывает их, а `memo notes add --about
-  meeting:<account id>/<meeting id>` пишет заметку о встрече.
-- **`memo memories`** — `add`, `list`, `show`, `search`, `confirm` и `stale` для выводов, которые сделали вы и
-  агенты, у каждого — доказательства и область `personal` или `work`. Ваши подтверждаются сразу; записи агента ждут
-  со статусом предложенных.
-- **`memo actions`** — `propose`, `list`, `show`, `approve` и `reject`. Одобрение превращает действие в задачу
-  в том аккаунте, который выполнил бы действие; ничего не отправляется.
-- **`memo agents log`** — что агенты сделали через MCP-серверы, по инструментам и агентам, без аргументов.
-- **`memo mcp`** — MCP-сервер на stdio с `memories_add|list|show|search`, `actions_propose|list|show` и
-  `agents_log`. Автор того, что записывает агент, — `memo-mcp`, и запись ждет вас; каждый вызов записывается в
-  журнал.
+- **A meeting can be tagged and written about.** `memo tags add|remove --meeting <id>` with `--provider` and
+  `--account` labels a stored meeting, `memo tags list --type meeting` lists them, and `memo notes add --about
+  meeting:<account id>/<meeting id>` writes a note about one.
+- **`memo memories`** — `add`, `list`, `show`, `search`, `confirm` and `stale` for what you and agents
+  concluded, each with its evidence and a `personal` or `work` scope. Yours are confirmed at once; an agent's
+  wait as proposed.
+- **`memo actions`** — `propose`, `list`, `show`, `approve` and `reject`. Approving makes the action a task
+  in the account that would act; nothing is sent.
+- **`memo agents log`** — what agents did through the MCP servers, by tool and agent, never the arguments.
+- **`memo mcp`** — an MCP server on stdio with `memories_add|list|show|search`, `actions_propose|list|show` and
+  `agents_log`. What an agent writes is authored by `memo-mcp` and waits for you; every call is logged.
 
-### Изменено — может сломать скрипты
+### Changed — may break scripts
 
-- **memo работает на `@wirecat/cli-messaging` 0.232.0.** `search mail` принимает `to:`, `cc:`, `bcc:` (человек, как
-  в `from:`), `subject:` (только слова темы) и `mailbox:` (папка или ярлык Gmail).
-- **Справка `search` и `search all` говорит, что не читает `search all`**: людей, память, проекты,
-  организации и решения, — и отправляет известный вид к его собственному поиску.
+- **memo runs on `@wirecat/cli-messaging` 0.232.0.** `search mail` takes `to:`, `cc:`, `bcc:` (a person, as
+  `from:`), `subject:` (words of the subject alone) and `mailbox:` (a folder or Gmail label).
+- **`search` and `search all` help say what `search all` does not read** — people, memories, projects,
+  organizations and decisions — and send a kind you know to its own search.
 ## 0.8.0 — 11.10.2026
 
-### Изменено — может сломать скрипты
+### Changed — may break scripts
 
-- **Почта попадает в почтовые таблицы хранилища.** `memo mail import` сохраняет каждое письмо через
-  `store.mail` из cli-messaging (0.231.0): цепочки, письма, To/CC/BCC, папки как почтовые ящики и текст вложений
-  при его письме. Id остаются прежними, поэтому ссылка `msg:email/…`, тег или заметка, созданные раньше, по-прежнему
-  находят свое письмо. Почта, сохраненная прежними импортами как сообщения, остается доступной для поиска и
-  сохраняет старое правило удаления; она заново читается в почтовые таблицы, когда ее охватывает окно импорта.
-  Пока существуют оба варианта, `deleted` считает сохраненные строки: письмо, удаленное в источнике, считает свое
-  письмо, свое старое сообщение и любую старую запись вложения. Вложение больше не отдельная запись: отчет об
-  импорте больше не содержит `attachments[].locatorId`, а заметка к записи вложения остается на этой старой записи.
-- **Теги, задачи и контекст человека читают почтовые таблицы.** `tags list` сохраняет тег на письме, `tasks add`
-  принимает источник письма `msg:email/…`, а задачи и контекст человека включают его почту.
-- **Векторы для почты строятся из почтовых таблиц.** После сохранения `memo mail import` создает векторы для
-  частей новой почты (`embedMail` из cli-messaging), поэтому `search conversations` в tg и max по-прежнему находит
-  почту по смыслу. `--no-embed` и отсутствие модели работают как раньше.
+- **Mail goes into the store's mail tables.** `memo mail import` saves each email through cli-messaging's
+  `store.mail` (0.231.0): threads, emails, To/CC/BCC, folders as mailboxes, and attachment text on its email.
+  Ids stay the same, so a `msg:email/…` reference, tag or note made before still resolves. Mail saved as
+  messages by earlier imports stays searchable and keeps its old deletion rule; it is read again into the
+  mail tables as the window covers it. While both exist, `deleted` counts stored rows: a mail deleted at the
+  source counts its email, its older message and any older attachment entry. An attachment is no longer its own
+  entry: the import report drops `attachments[].locatorId`, and a note on an attachment entry stays on that older
+  entry.
+- **Tags, tasks and person context read the mail tables.** `tags list` keeps a tag on an email, `tasks add` takes an
+  email's `msg:email/…` source, and a person's tasks and context include their mail.
+- **Mail is embedded from the mail tables.** After saving, `memo mail import` embeds new mail's chunks (cli-messaging's
+  `embedMail`), so tg and max `search conversations` keep finding mail by meaning. `--no-embed` and a missing model
+  behave as before.
 
 ## 0.7.1 — 11.10.2026
 
-### Исправлено
+### Fixed
 
-- Поиск почты, наборы доказательств и контекст человека читают также письма, сохраненные в отдельных почтовых
-  таблицах. Прежние импорты почты по-прежнему поддерживаются; в результатах поиска каждая ссылка на письмо
-  показывается один раз.
+- Mail search, evidence bundles and person context also read email stored in dedicated mail tables.
+  Older mail imports remain supported; search results list each email locator once.
 
 ## 0.7.0 — 11.10.2026
 
-### Изменено
+### Changed
 
-- **memo работает на `@wirecat/cli-messaging` 0.226.0.** Хранилище чистит свои растущие журналы при открытии, не
-  чаще раза в день: вызовы инструментов агентов старше 90 дней удаляются, а обработанное обновление бота старше
-  30 дней теряет свое содержимое. Сначала обновите tg-cli и max-cli: все три инструмента используют общее
-  хранилище.
-- **`organizations add --kind`, `projects add --type` и `--scope` берут допустимые значения из хранилища**
-  и отклоняют любое другое значение до открытия хранилища, называя допустимые.
+- **memo runs on `@wirecat/cli-messaging` 0.226.0.** The store prunes its growing logs on open, at most once a
+  day: agent tool calls older than 90 days are deleted, and a handled bot update older than 30 days loses its
+  payload. Upgrade tg-cli and max-cli first, as all three share the store.
+- **`organizations add --kind`, `projects add --type` and `--scope` take their allowed values from the store**
+  and refuse any other value before the store is opened, naming the allowed ones.
 
-### Исправлено
+### Fixed
 
-- **`memo --version` печатает версию пакета.** Начиная с 0.5.0 она печатала 0.4.0: номер хранился в файле, который
-  выпуск не обновлял. Теперь тест падает, если этот файл и `package.json` расходятся.
-- Ссылки на пакеты, документация и тестовые данные везде используют пространство имен WireCat.
+- **`memo --version` prints the package's version.** It printed 0.4.0 since 0.5.0: the number lived in a file the
+  release did not update. A test now fails when that file and `package.json` disagree.
+- Package references, documentation and fixtures use the WireCat namespace throughout.
 
-### Безопасность
+### Security
 
-- **Старый `messages.db` удаляется**, когда хранилище открывается по пути по умолчанию: это незашифрованный файл,
-  который использовался до `wirecat.db`, вместе с его `-wal` и `-shm`. Одна строка в stderr называет его. Он
-  сохраняется, если задан `MESSAGING_STORE`, и пока другой процесс держит его открытым.
+- **The old `messages.db` is deleted** when the store opens at its default path: the unencrypted file used
+  before `wirecat.db`, with its `-wal` and `-shm`. One line on stderr names it. It is kept when
+  `MESSAGING_STORE` is set, and while another process still has it open.
 
 ## 0.6.1 — 11.10.2026
 
@@ -4396,175 +4668,164 @@ The same code as 0.60.0, published again under a new number. Nothing changed for
 
 ## 0.6.0 — 10.10.2026
 
-### Изменено — может сломать вызывающий код
+### Changed — may break callers
 
-- **memo работает на `@wirecat/cli-messaging` 0.218.0 и `@wirecat/cli-core` 0.19.3**, хранилище — в `wirecat.db`.
-  Старый `messages.db` остается как есть и не читается: импортируйте заметки и почту заново и выполните
-  `memo folders add <path>` для каждой папки, потому что id папки из старого хранилища нет в новом.
-- **`memo entities` заменен на `memo organizations` и `memo projects`** (`add`, `list`, `context`),
-  потому что хранилище теперь хранит их отдельно; `tags --entity` теперь `--organization` или `--project`, а ссылки
-  `entity:` не находятся. Организация — это компания, команда, семья или сообщество; у проекта есть ключ.
-- **Файл в папке заметок — это `document:<id>`, заметка, написанная в memo, — `note:<id>`.** `notes show`,
-  `tags --note`, `tasks add` и `--about` принимают оба; голый id относится к написанной заметке. Доказательства
-  в поиске и ссылки называют заметку-файл через `document:`.
+- **memo runs on `@wirecat/cli-messaging` 0.218.0 and `@wirecat/cli-core` 0.19.3**, the store in `wirecat.db`.
+  The old `messages.db` is left as it is and not read: import notes and mail again, and run
+  `memo folders add <path>` for each folder, since a folder id from the old store is not in the new one.
+- **`memo entities` is replaced by `memo organizations` and `memo projects`** (`add`, `list`, `context`),
+  as the store now keeps them apart; `tags --entity` is `--organization` or `--project`, and `entity:`
+  references are not found. An organization is a company, team, family or community; a project has a key.
+- **A file in a notes folder is `document:<id>`, a note written in memo `note:<id>`.** `notes show`,
+  `tags --note`, `tasks add` and `--about` take either; a bare id is a written note's. Search evidence and
+  links name a file's note by `document:`.
 
-### Безопасность
+### Security
 
-- Быстрые проверки секретов остаются в PR; проверки безопасности исходного кода, рабочих зависимостей и
-  workflow выполняются перед публикацией. Автоматические проверки Socket отключены.
+- Fast secret checks remain on PRs; source, production dependency and workflow security checks run before publication. Automatic Socket checks are disabled.
 
 ## 0.5.1 — 10.10.2026
 
-### Изменено
+### Changed
 
-- **Проект теперь распространяется по лицензии Apache License 2.0.** Условия — в `LICENSE`.
+- **The project is now licensed under Apache License 2.0.** See `LICENSE` for the terms.
 
 ## 0.5.0 — 10.10.2026
 
-### Изменено — может сломать вызывающий код
+### Changed — may break callers
 
-- **Пакет называется `@wirecat/cli-memo`, а его репозиторий принадлежит WireCatLabs.** Используйте этот пакет
-  для установки и обновлений.
+- **The package is `@wirecat/cli-memo` and its repository belongs to WireCatLabs.** Use this package for installations and updates.
+
 
 ## 0.4.0 — 09.10.2026
 
-### Изменено — может сломать скрипты
+### Changed — may break scripts
 
-- Общее хранилище больше не держит копии для старых версий (версия хранилища 28, cli-messaging 0.212.0).
-  Заметки, связи и сущности, записанные до переработки заметок, один раз копируются в новые таблицы во время
-  обновления. После него старый tg, max или memo отказывается открывать хранилище с сообщением "upgrade this
-  tool" — обновляйте все три вместе.
+- The shared store drops the copies kept for older versions (store version 28, cli-messaging 0.212.0).
+  Notes, relations and entities written before the notes refactor are copied into their new tables once,
+  during the upgrade. After it, an older tg, max or memo refuses the store with "upgrade this tool" —
+  update all three together.
 
 ## 0.3.0 — 09.10.2026
 
-### Изменено — может сломать скрипты
+### Changed — may break scripts
 
-- Команды поиска теперь находятся под `search all|messages|mail|notes` и используют общие сервисы и
-  ранжирование. `search all` возвращает типизированные совпадения по источникам и отдельный список `tasks` со
-  связанной открытой работой. Старые пути `memo search <query>` и `memo notes search` удалены без псевдонимов.
-  Используйте `search notes --type` вместо `notes search --source`; `--all` и `--note-text` больше не нужны.
+- Search commands now live under `search all|messages|mail|notes`, using the shared services and ranking.
+  `search all` returns typed source hits and a separate `tasks` list for linked open work. The old
+  `memo search <query>` and `memo notes search` paths are removed without aliases. Use `search notes --type`
+  instead of `notes search --source`; `--all` and `--note-text` are no longer needed.
 
-- Закреплена общая SDK 0.211.0 вместе с Telegram/MAX. Источники задач из старых скопированных заметок переходят
-  на собственные ID заметок без изменения ID задач, области аккаунта и закрытых статусов. Перед открытием общего
-  хранилища владельца обновите согласованные инструменты вместе.
+- Pin shared SDK 0.211.0 alongside Telegram/MAX. Legacy copied note task sources move to native note IDs
+  without changing task IDs, account scope or closed states. Upgrade the coordinated tools together
+  before opening the shared owner store.
 
-### Исправлено
+### Fixed
 
-- `search all` находит сообщения в хранилище, которое еще не записало аккаунт, от имени которого он работает, и
-  обращается к серверу мессенджера так же, как `search messages`. `search mail` без импортированной почты
-  возвращает пустой результат с пояснением. Заметки, найденные по смыслу, должны быть так же похожи на запрос, как
-  уже должны быть чаты, поэтому редкое слово больше не возвращает все заметки.
+- `search all` finds messages on a store that has not yet recorded the account it runs as, and asks the
+  messenger's server the way `search messages` does. `search mail` with no mail imported answers an empty
+  result with a note. Notes found by meaning must be as similar as conversations already have to be, so a
+  rare word no longer returns every note.
 
-### Что нового
+### Added
 
-- `tasks add note:<id> --provider <provider> --account <account>` создает задачи из собственных заметок —
-  файловых или внутренних. Списки показывают текущий предпросмотр заметки; удаленные заметки оставляют задачи
-  нетронутыми. Подтвержденные связи «заметка о человеке» и явные назначения входят в контекст человека.
-  Общий поиск включает задачи, заметка которых совпадает. Повторное создание использует существующую задачу
-  того же вида, в том числе закрытую.
+- `tasks add note:<id> --provider <provider> --account <account>` creates tasks from native file or internal
+  notes. Lists resolve the current note preview; deleted notes leave tasks intact. Confirmed note-about-person
+  links and explicit assignments contribute to person context. Unified search includes tasks whose note matches.
+  Repeated creation reuses the existing task of the same kind, including closed tasks.
 
 ## 0.2.1 — 08.10.2026
 
-- Закреплена cli-messaging 0.205.0 для соответствия согласованному выпуску Telegram/MAX. Собственные заметки,
-  ссылки и ссылки на источники сохраняют ту же схему и поведение.
+- Pin cli-messaging 0.205.0 to match the coordinated Telegram/MAX release. Native notes, links and
+  source references retain the same schema and behavior.
 
 ## 0.2.0 — 08.10.2026
 
-Заметки — отдельные записи в общем хранилище (cli-messaging 0.202.0, версии хранилища 25–27), а не сообщения
-провайдера `notes`.
+Notes are their own records in the shared store (cli-messaging 0.202.0, store versions 25–27), no longer
+messages of a `notes` provider.
 
-- `memo folders add|attach|list`: папка заметок получает id из хранилища, а настройки каждого компьютера
-  привязывают ее к пути и формату на этом компьютере (`obsidian` или `markdown`). `list` показывает папки,
-  которые хранилище знает с другого компьютера. Папка, импортированная до версии хранилища 25, переносит свой
-  путь в настройки при первом запуске. Импорт отказывается работать с папкой без id, а не придумывает его.
-- Импорт записывает заметки, их ссылки и теги из файлов. Ссылка на заметку, которая есть в папке один раз,
-  сохраняется по id заметки; имя, которого нет ни у одной заметки, остается как написано и указывает на человека,
-  как только появится человек с таким именем, псевдонимом или именем пользователя. Перемещенный файл сохраняет
-  свой id, ссылки и теги. Тег, добавленный вами, остается, когда файл перестает его указывать. То, что компьютер
-  в последний раз видел о
-  каждом файле, хранится в папке состояния memo, и открывается только измененный файл — в том числе чтобы найти
-  `memo-id`, который отмечает файл, экспортированный memo, и исключает его из импорта.
-- `memo notes add|edit|remove|list|show|export` для заметок, написанных здесь, о сообщениях, чатах, контактах,
-  людях, сущностях, задачах и других заметках; `--export [dir]` и `notes.export` записывают их как файлы, которые
-  содержат `memo-id` и после правки никогда не перезаписываются.
-- `memo notes about`, `memo context` и `memo note` читают сохраненные ссылки: заметки о человеке, заметки со
-  ссылкой на него, заметки со ссылкой на заметку о нем. Полное имя, найденное в обычном тексте заметки, больше не
-  показывается как догадка. Старый `people-notes.json` один раз переносится в хранилище как ссылки `about`.
-- `memo notes search` работает на общем индексе заметок: слова и основы слов, язык запросов сообщений,
-  `--exact`, `--source`, `--folder` по пути или id, а также поиск по смыслу, когда скачана e5-small: `memo
-  import` и `memo notes import` создают векторы для заметок (`--no-embed`, `notes.embed: false`). Каждое
-  совпадение говорит, чем оно найдено (`foundBy`), и называет человека, на которого ссылается найденная заметка.
-  `memo search --all` охватывает заметки; `--note-text` также возвращает текст написанных заметок.
-- Сущности и связи принадлежат владельцу: `entities` и `relationships add|list|remove|confirm`
-  больше не принимают `--provider`/`--account`. `memo tags add --note <id>` ставит метку на заметку; `--person`,
-  `--entity` и `--task` не требуют аккаунта. `--folder <id> [--path <subfolder>]` ставит метку на все заметки в
-  папке или подпапке и заменяет `--chat` с `--provider notes`. `tags list` говорит, пришел ли тег заметки из ее
-  файла.
-- Заметки читаются в определенном формате: `obsidian` добавляет встроенные `#tags` и читает ссылки
-  `[label](path.md)` помимо `[[wiki links]]`;
-  `markdown` читает обычные ссылки Markdown. В обоих распознаются ссылки на `person:`, `msg:`, `note:`,
-  `entity:`, `task:`, `chat:` и `contact:`.
+- `memo folders add|attach|list`: a folder of notes gets its id from the store, and each computer's
+  config binds it to that computer's path and format (`obsidian` or `markdown`). `list` shows folders the
+  store has from another computer. A folder imported before store version 25 moves its path into the
+  config on the first run. Import refuses a folder with no id instead of inventing one.
+- Import writes notes, their links and their file tags. A link to a note the folder has once is stored
+  by the note's id; a name no note has stays as written and resolves to a person as soon as one by that
+  name, alias or username exists. A moved file keeps its id, links and tags. A tag you added stays when
+  the file stops stating it. What a computer last saw of
+  each file is kept in memo's state folder, and only a changed file is opened — also to look for
+  `memo-id`, which marks a file memo exported and keeps it out of the import.
+- `memo notes add|edit|remove|list|show|export` for notes written here about messages, chats, contacts,
+  people, entities, tasks and other notes; `--export [dir]` and `notes.export` write them as files that
+  carry `memo-id` and are never overwritten once edited.
+- `memo notes about`, `memo context` and `memo note` read saved links: notes about a person, notes
+  linking them, notes linking a note about them. A full name found in a note's plain text is no longer
+  listed as a guess. The old `people-notes.json` moves into the store as `about` links, once.
+- `memo notes search` runs on the shared notes index: words and stems, the messages' query language,
+  `--exact`, `--source`, `--folder` by path or id, and by meaning when e5-small is downloaded — `memo
+  import` and `memo notes import` embed the notes (`--no-embed`, `notes.embed: false`). Each hit says what
+  found it (`foundBy`), and a person a found note links is named. `memo search --all` covers notes;
+  `--note-text` also retrieves authored note text.
+- Entities and relationships are the owner's: `entities` and `relationships add|list|remove|confirm`
+  no longer take `--provider`/`--account`. `memo tags add --note <id>` labels a note; `--person`,
+  `--entity` and `--task` need no account. `--folder <id> [--path <subfolder>]` labels every note under a
+  folder or subfolder, replacing `--chat` with `--provider notes`. `tags list` says whether a note's tag
+  came from its file.
+- Notes are read through a format: `obsidian` adds inline `#tags` and reads `[label](path.md)` links
+  besides `[[wiki links]]`; `markdown` reads plain Markdown links. Links to `person:`, `msg:`, `note:`,
+  `entity:`, `task:`, `chat:` and `contact:` references are recognised in both.
 
-- Открытые задачи и явные назначения задач из документов в контексте человека; tasks add/list/close
-  используют общий сервис задач. Если подходит несколько аккаунтов, нужно выбрать один явно.
-- Загрузка CSV/TSV, PDF, DOCX, XLSX, ODT/ODS, PPTX и EPUB через общее извлечение текста с сообщениями о
-  необязательных движках и неподдерживаемых форматах, пределами для файла и текста, хешами содержимого и
-  происхождением по страницам, строкам и ячейкам.
-- Настраиваемый охват папок Gmail/IMAP, постоянные идентификаторы по Message-ID, вложения как источники текста и
-  ограниченная индексация почты с возобновлением. Неполный список папки никогда не считается доказательством
-  удаления; при измененном наборе папок удаление пропускается.
-- Метки основных людей, задач и сущностей, связи с организациями, семьей и проектами, заданные вручную, общий
-  поиск по выбранным источникам, а также наборы доказательств со ссылками и предложения модели с явным согласием
-  на удаленную обработку.
-- Постоянные локальные напоминания о задачах с квитанциями аренды, подтверждением получения, проверкой устаревших
-  правок, откладыванием и отменой, а также автоматической отменой при закрытии задачи. Ничего не отправляется
-  наружу, и системы-источники не изменяются.
+- Open tasks and explicit document-task assignments in person context; tasks add/list/close reuse the
+  shared task service. Multiple matching accounts require explicit selection.
+- CSV/TSV, PDF, DOCX, XLSX, ODT/ODS, PPTX and EPUB ingestion through shared extraction, with optional-engine and unsupported
+  format reporting, file/text bounds, content hashes and page/row/cell provenance.
+- Configurable Gmail/IMAP folder coverage, stable Message-ID identities, attachment text sources and
+  bounded resumable email indexing. Partial listings never prove deletion; changed folder scopes skip deletion.
+- Canonical-person/task/entity labels, manual organization/family/project relationships, selected-source
+  unified retrieval, and cited evidence bundles/model proposals with explicit remote consent.
+- Durable local task reminders with lease receipts, acknowledgement, stale-edit checks, snooze/cancel
+  and automatic cancellation when a task closes. No outbound delivery or source-system mutation.
 
-- `memo tags add|remove|list`: локальные метки на импортированных заметках, письмах, сообщениях и папках или
-  цепочках, которые адресуются по ID заметок и папок, ссылкам на сообщения или точной тройке
-  провайдер/аккаунт/чат. Метки не зависят от регистра, общие с tg/MAX и не меняют исходные файлы и почтовые ящики;
-  удаленные источники скрываются из списка.
-- `memo notes search --tag <tag>` фильтрует результаты поиска по словам и по смыслу по общим правилам тегов,
-  включая метки на папке заметки.
+- `memo tags add|remove|list`: local labels on imported notes, emails, messages and folders/threads,
+  addressed by note/folder IDs, message locators or an exact provider/account/chat. Labels are case-insensitive,
+  shared with tg/MAX and preserve source files and mailboxes; deleted sources are hidden from listing.
+- `memo notes search --tag <tag>` filters word and semantic results using shared tag eligibility,
+  including labels on the note's folder.
 
 ## 0.1.2 — 07.10.2026
 
-- cli-messaging 0.166.0, как в итоговых закрепленных версиях выпусков tg и max, включая защищенную подготовку
-  чатов во время поиска и загрузки истории.
+- cli-messaging 0.166.0, matching the final tg and max release pins, including protected conversation
+  preparation during search and history fetch.
 
 ## 0.1.1 — 07.10.2026
 
-- cli-messaging 0.164.0, как в исходном коде tg и max: контекст человека теперь находит личные диалоги без
-  записанных участников, возвращая последнее сообщение в каждую сторону и личные сообщения в существующих
-  хранилищах Telegram.
+- cli-messaging 0.164.0, matching tg and max source: person context now finds private dialogs with no
+  recorded members, restoring the last message each way and direct messages in existing Telegram stores.
 
-- Процесс выпуска может выполнить пробный запуск для версии, которая уже есть в npm, чтобы проверять сборку
-  пакета между выпусками. Публикация по-прежнему отказывается выпускать существующую версию.
+- The release workflow can dry-run a version already on npm, so packaging can be checked between
+  releases. Publishing still refuses an existing version.
 
 ## 0.1.0 — 06.10.2026
 
-- Команда `memo` с `--version` и `--help`.
-- `memo notes about <name>` (раньше `memo notes <name>`): заметки о человеке, заметки со ссылкой на него и слабые
-  упоминания по простому имени из папок Markdown, заданных через `--folder` или `notes.folders` в настройках.
-- `memo mail import`: вся почта (All Mail) аккаунта Gmail в общее хранилище сообщений через Himalaya, только
-  чтение; id цепочек и писем Gmail, возобновление с `--max`, а удаление в источнике стирает сохраненный текст.
-- `memo note`: заметка о человеке, по одной на каждого человека общего хранилища. Связывание личностей — это
-  `tg|max contacts link`, а не команда memo.
-- `memo notes import`: заметки Markdown и текстовые заметки в общее хранилище как провайдер `notes`; правки
-  сохраняются как версии, удаленные заметки теряют текст. `memo notes search <text>`: заметки по словам, с людьми,
-  на которых они ссылаются, и известными людьми, чье полное имя в них упоминается (догадка).
-- `notes.ignore` в настройках и `--ignore`: файлы, папки или маски, которые никогда не читаются и не сохраняются.
-- `memo import`: заметки и почта за один запуск, по изменениям: для заметок в хранилище ведется список размеров,
-  времени изменения и хешей содержимого, поэтому неизмененные файлы не читаются, а одинаковые не сохраняются.
-  Блокировка не дает запустить два импорта одновременно; сбой одного источника не останавливает остальные.
-- `memo auto on [--every 5m] | off | status`: пользовательский таймер systemd для `memo import`. Источником
-  служит `auto: { enabled, every }` в настройках; таймер подхватывает ручную правку при следующем запуске.
-- `memo context <messenger>:<person>`: один ответ о человеке — контекст человека из cli-messaging по всем
-  связанным личностям (включая почту), заметка о нем и заметки, где он назван, с указанием того, что не было
-  прочитано и почему. Требует cli-messaging 0.150.0, которую закрепляют tg и max.
-- Заметки превращаются в векторы для поиска по смыслу: `memo import` и `memo notes import` обрабатывают каждую
-  измененную папку и создают векторы для новых частей локальной моделью e5-small, не больше 600 за запуск,
-  продолжая в следующем; `--no-embed` и `notes.embed: false` отключают это. `memo notes search` ранжирует
-  одновременно по смыслу и по словам (`by` у каждого совпадения) и переходит на поиск по словам, если модели нет.
-- cli-messaging 0.153.0, как закрепляют tg и max: длинная заметка или письмо превращается в векторы
-  перекрывающимися частями, целиком.
+- The `memo` command, with `--version` and `--help`.
+- `memo notes about <name>` (was `memo notes <name>`): notes about a person, notes that link them, and weak plain-name mentions, from
+  Markdown folders given with `--folder` or `notes.folders` in the config.
+- `memo mail import`: a Gmail account's All Mail into the shared message store through Himalaya, read only;
+  Gmail thread and message ids, resumable with `--max`, and deletions at the source drop the stored text.
+- `memo note`: the note about a person, kept per person of the shared store. Linking identities is
+  `tg|max contacts link`, not a memo command.
+- `memo notes import`: Markdown and text notes into the shared store as provider `notes`; edits kept as
+  revisions, deleted notes lose their text. `memo notes search <text>`: notes by their words, with the
+  people they link and the known people whose full name they mention (a guess).
+- `notes.ignore` in the config and `--ignore`: files, folders or globs never read or stored.
+- `memo import`: notes and mail in one run, incremental — notes keep a manifest of size, change time and
+  content hash in the store, so unchanged files are not read and identical ones not saved. A lock stops two
+  runs at once; a failing source does not stop the others.
+- `memo auto on [--every 5m] | off | status`: a systemd user timer for `memo import`. The config's
+  `auto: { enabled, every }` is the source; the timer follows a hand edit at its next run.
+- `memo context <messenger>:<person>`: one answer about a person — cli-messaging's person context across
+  every linked identity (mail included), the note about them and the notes naming them, with what was not
+  read and why. Needs cli-messaging 0.150.0, which tg and max pin.
+- Notes are embedded for search by meaning: `memo import` and `memo notes import` build each changed folder
+  and embed new chunks with the local e5-small model, at most 600 a run, resuming next run; `--no-embed` and
+  `notes.embed: false` skip it. `memo notes search` ranks by meaning and words together (`by` on each hit) and
+  falls back to words when the model is missing.
+- cli-messaging 0.153.0, as tg and max pin: a long note or mail is embedded in overlapping pieces, whole.

@@ -120,7 +120,6 @@ la búsqueda por palabras. Consulta [cómo funciona la búsqueda](./search-archi
 - [Hoja de ruta de WordPress](./wordpress/roadmap.md)
 - [Hoja de ruta de Linear](./linear/roadmap.md)
 - [Hoja de ruta de wcat](./wcat/roadmap.md)
-- [Hoja de ruta de Files](./files/roadmap.md)
 - [Hoja de ruta de WhatsApp](./wa/roadmap.md)
 - [Hoja de ruta de Slack](./slk/roadmap.md)
 

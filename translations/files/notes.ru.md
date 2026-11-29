@@ -21,7 +21,7 @@ title: "Заметки и папки"
 **Проще всего попросить агента.**
 
 ```text prompt
-Use files CLI to add my notes folder at /path/to/notes and import it.
+Use the WireCat files CLI to add my notes folder at /path/to/notes and import it.
 Tell me how many notes it found and which files it could not read.
 ```
 
@@ -63,12 +63,12 @@ files folders add /path/to/notes --format markdown
 
 Можно добавить несколько папок. `files folders list` показывает их все. Папку внутри той, что Files уже читает, или
 папку, которая ее содержит, Files не добавит (причина `folder.overlap`): каждый общий файл стал бы двумя заметками.
-В старом файле настроек такую пару назовет `wcat doctor`.
+В старом файле настроек такую пару назовет `files doctor`.
 
 ### Удалите папку
 
 ```sh
-files folders remove /path/to/notes               # Files stops reading it; its notes stay searchable
+files folders remove /path/to/notes               # files stops reading it; its notes stay searchable
 files folders remove 1 --allow-delete --yes       # also deletes its notes from the store
 ```
 
@@ -104,18 +104,23 @@ files folders remove 1 --allow-delete --yes       # also deletes its notes from 
 Следующий `files sync` заново прочитает все заметки этой папки, и `#word`, который раньше считался тегом,
 перестанет им быть.
 
-### Файлы, которые читает Files
+### Какие файлы читаются
 
 | Файлы | Расширения | Что сохраняет Files |
 |---|---|---|
 | Текст и Markdown | `.txt`, `.md`, `.markdown` | Текст, ссылки и теги |
-| Таблицы | `.csv`, `.tsv`, `.xlsx`, `.ods` | Значения ячеек с листом, строкой и столбцом |
-| Документы, презентации и электронные книги | `.odt`, `.pptx`, `.epub` | Текст без оформления |
-| PDF и Word | `.pdf`, `.docx`, `.doc` | Текст с номерами страниц PDF |
+| Таблицы | `.csv`, `.tsv`, `.xlsx`, `.ods` | Одна строка на каждую строку таблицы, `Row 2: Item: Rent; Amount: 1200`, под заголовком `# <sheet>` |
+| Документы, презентации и электронные книги | `.odt`, `.odp`, `.pptx`, `.epub`, `.rtf` | Текст без оформления |
+| PDF и Word | `.pdf`, `.docx`, `.doc` | Текст |
 | Веб-страницы, сохраненные как файлы | `.html`, `.htm` | Основной текст и заголовок страницы |
+| Сканы и картинки | PDF без текста, `.jpg`, `.jpeg`, `.png`, `.webp` | Текст, который нашло OCR, см. [Сканы и картинки](#scans-and-pictures) |
 
-Некоторые файлы прочитать нельзя: отсканированные PDF (изображения страниц без текста), старые файлы `.xls`
-и файлы больше 50 МиБ. Files сохраняет до 200 000 символов из каждого файла. Отчет об импорте перечисляет
+Результат поиска называет файл по его пути внутри папки. Отрывок в результате это строка, где есть слова из запроса,
+поэтому результат из таблицы показывает строку и названия ее столбцов. Страница PDF и название листа пока не
+показываются.
+
+Некоторые файлы прочитать нельзя: старые файлы `.xls` (сохраните их как `.xlsx`) и файлы больше 10 ГиБ
+(другой предел задает `MESSAGING_ATTACHMENT_MAX_MIB`). Files сохраняет до 200 000 символов из каждого файла. Отчет об импорте перечисляет
 каждый файл, который не удалось прочитать, и причину — при каждом запуске, пока файл не изменится:
 
 ```text
@@ -125,12 +130,51 @@ notes /home/you/Notes: 41 notes, 2 changed, 0 moved, 0 gone, 1 not read
 
 Текстовый отчет называет первые 10; с `--json` весь список находится в `not_read` в отчете каждой папки, а причина — в `status`:
 `too-large`, `unsupported`, `needs-agent` (нет текста, например скан), `unreadable` (файл поврежден или заблокирован) или
-`engine-missing`. Число заметок не включает файлы, которые не удалось прочитать.
+`engine-missing`. У скана или картинки, которые OCR не прочитало, есть еще `reason` с причиной словами. Число заметок
+не включает файлы, которые не удалось прочитать.
+
+### Сканы и картинки
+
+PDF без текста (изображения страниц) и картинки JPEG, PNG или WebP читает OCR. OCR находит текст на картинке.
+Настройка `read_scans` выбирает, кто их читает:
+
+| `read_scans` | Кто читает сканы и картинки |
+|---|---|
+| `local` (по умолчанию) | Программа `tesseract` на этом компьютере, на русском и английском. Ничего не покидает компьютер |
+| `anthropic`, `openai` | Модель ИИ, которую вы выбрали через `wcat models ai set`, по собственному адресу этого провайдера, когда вы разрешите ей картинки (`--images`) |
+| `off` | Никто: сканы остаются непрочитанными, а новые картинки не просматриваются. Заметки, прочитанные из картинок раньше, остаются |
+
+```sh
+files config set --defaults read_scans off
+```
+
+Картинка становится заметкой, только если OCR нашло на ней текст. Картинка без текста, например фото, вставленное в
+папку Obsidian, остается в `not_read` со своей причиной, поэтому `files notes list` не заполняется пустыми заметками.
+Ее не читают снова, пока файл не изменится или не будет выбран другой движок.
+
+Пока tesseract не установлен, сканы остаются непрочитанными, а новые картинки только подсчитываются. Отчет говорит об
+этом один раз:
+
+```text
+notes /home/you/Notes: 41 notes, 0 changed, 0 moved, 0 gone, 1 not read
+  not read: Scans/lease.pdf — waits for OCR, below
+  OCR: 0 read, 1 not read, 12 pictures waiting — scans are not read: reading scans on this computer needs the tesseract program …
+```
+
+Установите его (`apt install tesseract-ocr tesseract-ocr-rus tesseract-ocr-osd` или `brew install tesseract tesseract-lang`),
+и следующий `files sync` их прочитает. Без данных `osd` tesseract не может повернуть страницу, которая лежит на боку,
+и синхронизация об этом скажет. Скану PDF нужен еще необязательный пакет `@napi-rs/canvas`, установленный там же, где
+Files (`npm install -g @napi-rs/canvas` рядом с глобальной установкой). Без него причина скана называет этот пакет.
+
+OCR читает до 20 страниц одного файла и до 100 страниц за одну синхронизацию. Остальное ждет следующей синхронизации.
+С `--json` в отчете каждой папки есть `ocr` (`read` за этот запуск, `not_read`, `pictures_waiting` и `unavailable`,
+когда ни один движок не может читать), а `scans` синхронизации называет `read_scans` и движок, например
+`ocr:v2:tesseract@5.3.0:rus+eng`. После смены движка или его версии сканы, которые не удалось прочитать, читаются снова.
 
 ### Пропустите некоторые файлы
 
 Чтобы не пускать некоторые файлы в Files, перечислите их в `notes.ignore` в
-[файле настроек](./configuration.md#notes). Правило — это путь внутри папки, папка (все в ней
+[файле настроек](./configuration.md#notes-folders). Правило — это путь внутри папки, папка (все в ней
 пропускается) или шаблон:
 
 ```json
@@ -150,7 +194,7 @@ files notes show document:3
 
 Каждый результат показывает файл и первую подходящую строку. `files notes show` показывает одну заметку
 с ее тегами, заметками, на которые она ссылается, и заметками, которые ссылаются на нее. Другие слова для
-поиска описаны в разделе [Поиск](../wcat/search.md).
+поиска описаны в разделе [Поиск](https://wirecat.dev/en/docs/wcat).
 
 Чтобы сохранить один файл, веб-страницу или вставленный текст, которых нет в папке, добавьте их как источник:
 [Источники, которые вы добавляете сами](./sources.md).
@@ -161,7 +205,7 @@ files notes show document:3
 Запись заметки ничего никому не отправляет и не меняет сообщение, к которому она относится.
 
 ```text prompt
-Use files CLI to save a note that Kai Sample prefers morning meetings, linked to Kai on Telegram.
+Use the WireCat files CLI to save a note that Kai Sample prefers morning meetings, linked to Kai on Telegram.
 Show me the saved note.
 ```
 
@@ -204,7 +248,7 @@ files notes remove note:12
 ### Сохраните заметки в файлы
 
 ```sh
-files notes export --output-dir /path/to/vault/Files --format obsidian
+files notes export --output-dir /path/to/vault/files --format obsidian
 ```
 
 Экспорт записывает заметки, которые вы написали в Files, в виде файлов Markdown в выбранную вами папку.
@@ -225,7 +269,7 @@ files notes links clear telegram:'Kai Sample'   # forgets it
 ```
 
 Сначала файл нужно импортировать. После этого эта заметка и заметки, которые ссылаются на нее, появятся в
-[контексте человека](../wcat/people.md#everything-about-a-person). Если у двух людей одинаковое имя, Files
+[контексте человека](https://wirecat.dev/en/docs/wcat). Если у двух людей одинаковое имя, Files
 откажется и покажет их ID, чтобы вы могли выбрать.
 
 ## Те же заметки на другом компьютере
@@ -240,6 +284,6 @@ files folders update 1 /other/path/to/notes
 
 С тем же ID заметки сохраняют свои ссылки и теги на обоих компьютерах.
 
-Документы Google Drive, сохраненные drive-cli, принадлежат его аккаунту `google-drive:…`. `files folders list` помечает этот аккаунт «kept by drive», а `files folders update` отклоняет его: поиск Files уже читает его.
+Документы Google Drive, сохраненные drive-cli, принадлежат его аккаунту `google-drive:…`. `files folders list` помечает этот аккаунт «kept by drive», а `files folders update` отклоняет его: поиск wcat уже читает его.
 
-Дальше: [пометьте заметки тегами](../wcat/tags.md) или [найдите их](../wcat/search.md).
+Дальше: [пометьте заметки тегами](https://wirecat.dev/en/docs/wcat) или [найдите их](https://wirecat.dev/en/docs/wcat).

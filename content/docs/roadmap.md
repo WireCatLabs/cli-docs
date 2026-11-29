@@ -113,7 +113,6 @@ search. See [how search works](./search-architecture.mdx). Next it gets better a
 - [WordPress roadmap](./wordpress/roadmap.md)
 - [Linear roadmap](./linear/roadmap.md)
 - [wcat roadmap](./wcat/roadmap.md)
-- [Files roadmap](./files/roadmap.md)
 - [WhatsApp roadmap](./wa/roadmap.md)
 - [Slack roadmap](./slk/roadmap.md)
 

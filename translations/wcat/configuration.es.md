@@ -2,54 +2,47 @@
 title: "Configuración"
 ---
 
-Usa esta referencia para consultar los ajustes y variables de entorno propios de wcat.
-Rara vez necesitas editar el archivo a mano.
-`files folders add` añade una carpeta y `wcat jobs start` activa el temporizador por ti. Edita el
-archivo para indicar qué archivos se omiten y dónde van las notas exportadas.
+Consulta aquí cualquier ajuste o variable de entorno de wcat, con lo que hace y su valor predeterminado. Rara vez
+necesitas editar el archivo a mano: `wcat jobs start` activa el temporizador por ti. Edítalo tú para indicar qué puede
+hacer un agente. Las carpetas de notas, los archivos que se omiten y el destino de las notas exportadas son ajustes
+del [CLI files](https://wirecat.dev/en/docs/files).
+
+**En esta página:**
+
+1. `notes`
+2. `auto`
+3. `update_check`
+4. `record`, `record_input` y `keep_runs_for_days`
+5. `agent_decisions`
+6. `agent_merges`
+7. Variables de entorno
+8. `permissions`
 
 El archivo es `~/.config/wcat/config.json`. Es un archivo JSON: mantén las comillas, las comas y
 las llaves como en el ejemplo.
 
 `wcat config show` muestra cada ajuste con su valor, su valor predeterminado y si el archivo lo define. `wcat config
 migrate` escribe con su valor predeterminado cada ajuste que falta en el archivo, para que los veas y edites todos allí.
-Tus valores, su orden y las claves que wcat no conoce se quedan como están. Añade `notes.embed` solo cuando el
-archivo ya tiene `notes`. Cualquier escritura de wcat en el archivo, como `files folders add`, también los añade.
+Tus valores, su orden y las claves que wcat no conoce se quedan como están. Cualquier escritura de wcat en el archivo,
+como `wcat jobs start`, también los añade.
 
 Un archivo con un problema detiene todos los comandos excepto `wcat doctor` y `wcat config unset`. El rechazo nombra el
 primer problema y el comando que lo elimina; `wcat doctor` los enumera todos, cada uno con su línea o su `wcat config unset
 <key>`. `config unset` elimina un ajuste por su ruta con puntos, también uno que wcat no conoce, como
-`wcat config unset notes.colour` o `wcat config unset permissions.notes.edit`. Un archivo que no es JSON
+`wcat config unset auto.colour` o `wcat config unset permissions.facts.add`. Un archivo que no es JSON
 válido se corrige a mano en la línea y la columna que indica `wcat doctor`.
 
 ```json
 {
-  "notes": {
-    "folders": [{ "id": "1", "path": "/path/to/vault", "format": "obsidian" }],
-    "ignore": ["Journal/Private.md", "Archive", "**/Private*"],
-    "embed": true,
-    "export": { "dir": "/path/to/vault/wcat", "format": "obsidian" }
-  },
   "auto": { "enabled": true, "every": "5m" }
 }
 ```
 
 ## `notes`
 
-| Clave | Significado |
-|---|---|
-| `folders` | Tus carpetas de notas. Cada una tiene el `id` que le dio el almacén local, su `path` en este ordenador y su `format`: `obsidian` o `markdown`, que elige `files folders add` cuando no indicas `--format`. `files folders add` escribe una entrada; la importación rechaza una entrada sin `id`. Consulta [Markdown u Obsidian](../files/notes.md#markdown-or-obsidian). |
-| `ignore` | Archivos y carpetas que la importación omite: una ruta dentro de la carpeta, una carpeta o un patrón como `**/Private*`. `--ignore` añade reglas para una sola ejecución. |
-| `embed` | `false` deja las notas fuera de la búsqueda por significado. |
-| `export` | `dir` y `format` para `files notes export` y `--export` cuando no indicas ninguna carpeta. |
-
-El `id` de la carpeta es el mismo en todos los ordenadores; el `path` es distinto en cada uno.
-Consulta [usar las mismas notas en otro ordenador](../files/notes.md#use-the-same-notes-on-another-computer).
-
-## `mail`
-
-Retirado. wcat ya no importa correo: el CLI [mail](./mail.md#bring-mail-in-with-mail) sincroniza cada buzón en el
-almacén compartido, con sus propios ajustes. Una configuración antigua que aún tiene `mail` se carga y nada la lee. `wcat doctor`
-nombra los buzones que enumera, y `wcat config unset mail` la elimina.
+Se trasladó al CLI files, que guarda las carpetas de notas en su propia configuración (`files folders add`). Una
+configuración antigua que aún tiene `notes` se carga, y wcat solo lee las rutas de sus carpetas para nombrar el
+archivo de un documento en `wcat documents`.
 
 ## `auto`
 
@@ -61,17 +54,6 @@ nombra los buzones que enumera, y `wcat config unset mail` la elimina.
 
 `wcat jobs start` y `wcat jobs stop` escriben estos valores. Si los editas a mano, el temporizador los
 sigue en su siguiente ejecución. Consulta [importar con un temporizador](./archive.md#import-on-a-timer-linux).
-
-## `sources`
-
-```json
-"sources": { "reader": "ollama", "model": "llama3.2:latest" }
-```
-
-El lector al que `files sources suggest` envía el texto de una fuente, y su modelo. `files sources readers set <reader>
-[--model <model>]` escribe los dos. Si no hay ninguno, `sources suggest` se niega. Claude Code y Codex usan su propio
-modelo cuando `model` no está definido, y Ollama y los lectores de API necesitan uno.
-[Un lector propone hechos](../files/sources.md#have-a-reader-propose-facts) lista los lectores.
 
 ## `update_check`
 
@@ -121,7 +103,7 @@ ni sustituye las demás comprobaciones de permisos de la herramienta.
 `strong`, el valor por defecto: un `wcat people link` de un agente une a dos personas al momento cuando wcat mismo
 encuentra una prueba fuerte. Es un número de móvil o una dirección personal que nadie más tiene, o que cada titular
 tiene desde una fuente distinta, se llamen como se llamen, y que dan dos fuentes distintas ([cómo](./people.md#link-a-persons-accounts)). Todo lo más débil te espera en `wcat people review`. `propose`: cada
-vínculo de un agente te espera, como antes. `agent_decisions` no cambia esto, y las coincidencias las sigues confirmando tú.
+vínculo de un agente te espera. `agent_decisions` no cambia esto, y las coincidencias las sigues confirmando tú.
 
 ```json
 {
@@ -154,7 +136,7 @@ según su propia configuración. Las escrituras sin un nivel guardado usan `ask`
 {
   "permissions": {
     "notes": "readonly",
-    "mail.delete": "deny",
+    "tasks": "readonly",
     "mcp.authority": "deny"
   }
 }

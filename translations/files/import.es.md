@@ -4,7 +4,7 @@ title: "Importar archivos y registros"
 
 Esta página te ayuda a traer a Files datos que ninguna herramienta de WireCat sincroniza: una carpeta de archivos de
 texto, transcripciones o los registros que escribe un pequeño script tuyo. Tras la importación los encuentran
-`files search`, un agente por MCP y todo lo demás que lee el almacén de Files, junto a tus mensajes, tu correo y tus
+`wcat search`, un agente por MCP y todo lo demás que lee el almacén de Files, junto a tus mensajes, tu correo y tus
 notas.
 
 ```sh
@@ -32,7 +32,7 @@ cuenta por fuente, y así `files search notes budget --source import:handbook` e
 |---|---|
 | `.txt`, `.text` | Un documento cuyo título es el nombre del archivo |
 | `.md`, `.markdown` | Un documento cuyo título es el primer encabezado, después del front matter, o si no el nombre del archivo |
-| `.pdf`, `.docx` | Un documento que leen en este ordenador los lectores de [Archivos que Files puede leer](./notes.md#files-memo-can-read). Su título es el del propio archivo, o si no su nombre. Un PDF escaneado no tiene texto y se omite |
+| `.pdf`, `.docx`, `.doc`, `.rtf`, `.odt`, `.odp`, `.pptx`, `.epub`, `.csv`, `.tsv`, `.xlsx`, `.ods`, `.html`, `.htm` | Un documento que leen en este ordenador los lectores de [Archivos que puede leer](./notes.md#files-it-can-read). Su título es el del propio archivo, o si no su nombre. Un PDF escaneado no tiene texto y se omite: una importación de carpeta no lee con OCR |
 | `.vtt`, `.srt` | Una transcripción: una línea `Name: text` por intervención, como la guarda [Fuentes que añades a mano](./sources.md#add-a-source). Los tiempos y los hablantes van a `metadata.transcript` |
 | `.wav`, `.mp3`, `.m4a`, `.ogg`, `.opus`, `.flac` | Con `--transcribe`, lo que se dijo, reconocido en este ordenador ([Grabaciones](#recordings)). Sin esa opción, la grabación se omite |
 | `.json`, `.jsonl` indicado por sí solo | Registros, tal como los lee `wcat records import` ([Integraciones propias](#custom-integrations)) |
@@ -100,7 +100,7 @@ Cada archivo es un registro `document` con:
 | `updated_at` | Su fecha de modificación |
 | `url` | La dirección `file://` del archivo en este ordenador |
 | `metadata.path` | Su ruta dentro de la carpeta |
-| `metadata.format` | `text`, `markdown`, `pdf`, `docx`, `vtt` o `srt` |
+| `metadata.format` | `text`, `markdown`, `vtt`, `srt` o la extensión del documento sin el punto: `pdf`, `docx`, `xlsx`, … |
 | `metadata.extractor` | El lector de un archivo PDF o Word, con su versión |
 | `metadata.transcript` | Para una transcripción: `cues`, `start_seconds`, `end_seconds` y `speakers` |
 | `metadata.audio` | Para una grabación: su duración en `seconds`, el `model` de voz y el número de `pieces` |
@@ -115,7 +115,8 @@ agente añade el nombre del agente.
 - **10.000 archivos** en una importación de carpeta. Un árbol más grande se rechaza entero: importa sus carpetas una a
   una.
 - **32 niveles de carpetas.** Las carpetas más profundas aparecen en `skipped`.
-- **50 MiB** por archivo, **256 MiB** por grabación. Un archivo más grande se omite.
+- **10 GiB** por archivo (`MESSAGING_ATTACHMENT_MAX_MIB` fija otro límite, en MiB), **2 GiB** por grabación. Un
+  archivo más grande se omite. Un archivo se lee entero en memoria, así que uno grande necesita esa memoria libre.
 - **Un millón de caracteres** de texto por documento, dentro de 1 MiB. Un texto más largo se corta: la respuesta lista
   el archivo en `cut` y su `metadata.truncated` es `true`.
 
@@ -154,7 +155,7 @@ El sobre en JSONL: la primera línea indica la versión del formato y la fuente,
   `metadata` guarda todo lo demás que valga la pena saber.
 - **`relations`** enlazan registros de la misma cuenta, o una entidad del almacén por `ref`: un documento `about` una
   persona, una organización, un trato o una llamada.
-- `wcat records templates show <type> --format json` muestra un registro de ejemplo de cada tipo. El formato completo,
+- `files records templates show <type> --format json` muestra un registro de ejemplo de cada tipo. El formato completo,
   cada tipo y cada regla están en [The records envelope](https://github.com/WireCatLabs/cli-core/blob/main/docs/storage/records-envelope.md).
 
 Comprueba un archivo antes de escribirlo y luego impórtalo:

@@ -437,7 +437,7 @@
     }
   },
   {
-    "tool": "memo",
+    "tool": "wcat",
     "slug": "commands",
     "reason": "The site's guide check reads \"the owner confirmed\" as an editorial artifact. memo 0.131.72's `stages list` help says whether the owner confirmed a stage mapping, so the line is reworded without changing its meaning.",
     "replacements": {
@@ -669,6 +669,31 @@
         {
           "before": "](https://wirecat.dev/en/docs/wcat/recipes)",
           "after": "](https://wirecat.dev/en/docs/memo/recipes)"
+        }
+      ]
+    }
+  },
+  {
+    "tool": "files",
+    "slug": "import",
+    "reason": "files 0.2.0's import page names `files records templates show`, but the records commands stayed in wcat (wcat 1.0.0 commands page, `wcat records templates show`).",
+    "replacements": {
+      "en": [
+        {
+          "before": "`files records templates show <type> --format json`",
+          "after": "`wcat records templates show <type> --format json`"
+        }
+      ],
+      "ru": [
+        {
+          "before": "`files records templates show <type> --format json`",
+          "after": "`wcat records templates show <type> --format json`"
+        }
+      ],
+      "es": [
+        {
+          "before": "`files records templates show <type> --format json`",
+          "after": "`wcat records templates show <type> --format json`"
         }
       ]
     }

@@ -241,13 +241,13 @@ Lleva tus notas al almacén local, mantenlo al día y deja que tu agente las lea
    files folders add ~/notes
    ```
 
-   da un id a tu carpeta de notas; wcat nunca cambia los archivos
+   el CLI files da un id a tu carpeta de notas. Nunca cambia los archivos
 
 2. ```sh
-   files sync
+   wcat sync
    ```
 
-   importa las notas ahora. El CLI mail sincroniza el correo en el mismo almacén (mail &lt;profile> sync)
+   ejecuta files sync para las notas e indexa para la búsqueda el correo que el CLI mail sincronizó en el mismo almacén
 
 3. ```sh
    wcat jobs start

@@ -2,13 +2,22 @@
 title: "El servidor MCP"
 ---
 
-Esta página te ayuda a conectar wcat a una aplicación de IA que no tiene terminal, como Claude Desktop
-o Cursor. MCP (Model Context Protocol) es la forma en que estas aplicaciones usan un programa de tu
-ordenador. Una vez conectada, la aplicación puede leer tus mensajes, tu correo, tus notas y tus reuniones archivadas, y lo que
-wcat sabe de una persona. También puede guardar recuerdos, registrar hechos y proponer acciones. Las nuevas sugerencias esperan revisión; las propuestas de proyecto tienen permisos de decisión
-propios, descritos más abajo.
+Pregunta a Claude Desktop, Cursor u otra aplicación en la que chateas con tu agente de IA sin terminal qué sabes de
+una persona, o dónde se acordó un presupuesto, y recibe la respuesta de tus propios mensajes, correo, notas y
+reuniones guardadas, con cada fuente citada. El agente también puede guardar recuerdos, registrar hechos y proponer
+acciones para que las revises. Nunca envía un mensaje ni un correo.
 
-Para apps del navegador o del teléfono, usa la [guía de conexión remota](./remote.md). Sirve las mismas tres herramientas por HTTP con inicio de sesión y tu túnel HTTPS.
+Estas aplicaciones llegan a los programas de tu ordenador a través de MCP (Model Context Protocol), así que wcat se
+ejecuta junto a la aplicación como un pequeño servidor MCP, en el mismo ordenador. Para una aplicación en el navegador
+o en el teléfono, usa [la conexión remota](./remote.md): ofrece las mismas tres herramientas a través de tu túnel HTTPS.
+
+**En esta página:**
+
+1. Comandos y permisos
+2. Limita un agente a un grupo
+3. Abrir una fuente citada
+4. Conectar una aplicación
+5. El registro de agentes
 
 ## Comandos y permisos
 
@@ -16,12 +25,12 @@ wcat usa la interfaz MCP compartida de cli-core. Presenta tres herramientas:
 
 | Herramienta | Función |
 |---|---|
-| `wcat_tools_search` | Buscar comandos por palabras y consultar sus argumentos y respuesta; sin consulta muestra el catálogo completo con su disponibilidad actual |
-| `wcat_read` | Ejecutar un comando de lectura por su ruta CLI |
-| `wcat_write` | Ejecutar un comando de escritura por su ruta CLI; comprueba los permisos antes de ejecutarlo |
+| `memo_tools_search` | Buscar comandos por palabras y consultar sus argumentos y respuesta; sin consulta muestra el catálogo completo con su disponibilidad actual |
+| `memo_read` | Ejecutar un comando de lectura por su ruta CLI |
+| `memo_write` | Ejecutar un comando de escritura por su ruta CLI; comprueba los permisos antes de ejecutarlo |
 
-Por ejemplo, busca cómo leer una nota con `wcat_tools_search {"query":"notes show"}` y llama después a
-`wcat_read {"command":"notes show","arguments":{"note":"note:12"}}`.
+Por ejemplo, busca cómo leer una nota con `memo_tools_search {"query":"notes show"}` y llama después a
+`memo_read {"command":"notes show","arguments":{"note":"note:12"}}`.
 Los argumentos usan los nombres posicionales del CLI y sus opciones en snake_case. Se rechazan los argumentos desconocidos.
 Los comandos ejecutan el propio CLI en el mismo proceso, con los mismos servicios, respuestas y errores.
 
@@ -91,7 +100,7 @@ del servidor, ni que escriba un archivo en una carpeta que elija.
 
 `sources add` recibe la fuente solo como `text`. Un agente no puede nombrar un archivo de este ordenador ni una
 dirección para que wcat la abra, así que no tiene forma de leer archivos locales ni de llegar a una red privada a
-través de wcat. Una ruta o un enlace se añaden desde la línea de comandos ([Fuentes que añades a mano](../files/sources.md)).
+través de wcat. Una ruta o un enlace se añaden desde la línea de comandos ([Fuentes que añades a mano](https://wirecat.dev/en/docs/files)).
 Los temas que indica un agente esperan a que los confirmes. `sources remove` no se ofrece, porque solo tú quitas
 una fuente que añadiste. Tampoco se ofrece `sources suggest`, así que un agente no puede enviar el texto de una
 fuente fuera de este ordenador. Ni `sources readers set`, ni `models keys set` y `remove`, porque solo tú eliges
@@ -139,7 +148,7 @@ Después, pruébalo:
 Usa las herramientas de wcat para mostrar los recuerdos que esperan mi revisión.
 ```
 
-Las sugerencias se guardan con el nombre de agente `memo-mcp`. Revisa los recuerdos y hechos propuestos
+Las sugerencias se guardan con el nombre de agente `wcat-mcp`. Revisa los recuerdos y hechos propuestos
 con `wcat memories list status:proposed` y los comandos de [Recuerdos y hechos](./memories.md).
 
 ## El registro de agentes
@@ -147,7 +156,7 @@ con `wcat memories list status:proposed` y los comandos de [Recuerdos y hechos](
 Cada comando que llega al ejecutor de wcat queda en el registro de agentes, incluidos los rechazos por permisos o validación:
 
 ```sh
-wcat agents list agent:memo-mcp --limit 20
+wcat agents list agent:wcat-mcp --limit 20
 ```
 
 El registro muestra el comando con guiones bajos, el resultado y la hora, nunca sus argumentos.

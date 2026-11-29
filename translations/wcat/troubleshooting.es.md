@@ -2,8 +2,28 @@
 title: "Solución de problemas"
 ---
 
-Esta página te ayuda cuando wcat no hace lo que esperabas. Busca lo que dice la pantalla o lo que
-notaste y sigue los pasos. Para pedir ayuda a tu agente, dale el mensaje completo que mostró wcat.
+Una búsqueda no encuentra nada, falta una nota o un comando se niega. Casi todo esto se arregla en un minuto. Busca
+en la lista lo que ves en la pantalla y sigue sus pasos. Si nada ayuda, dale a tu agente el mensaje completo que mostró
+wcat.
+
+**En esta página:**
+
+1. `wcat: command not found`
+2. Una nota o un archivo no aparece en la búsqueda
+3. Aparece "Searched by words only"
+4. Aparece "nobody by that name yet"
+5. La importación rechaza una carpeta
+6. Una importación no borró nada y mostró un aviso
+7. Aparece "no mail account"
+8. Aparece "wcat sync no longer imports mail"
+9. Añadir una fuente
+10. Leer una fuente para sacar hechos
+11. Se rechaza la edición de una nota
+12. El contexto de una persona está vacío o le falta algo
+13. Aparece "give --account", "give --source" o "names 2 accounts; give one"
+14. Faltan datos de una versión anterior
+15. La ayuda muestra todos los comandos
+16. Si sigues sin solución
 
 ## `wcat: command not found`
 
@@ -13,7 +33,7 @@ y ejecuta `wcat --help`. Si sigue fallando, instala wcat de nuevo:
 
 ## Una nota o un archivo no aparece en la búsqueda
 
-1. Ejecuta `files sync` y lee el informe. Muestra los archivos que no pudo leer y por qué.
+1. Ejecuta `wcat sync --only notes` y lee el informe. Muestra los archivos que no pudo leer y por qué.
 2. Comprueba que la carpeta del archivo está en `files folders list` y que `notes.ignore` no omite el
    archivo en el [archivo de configuración](./configuration.md#notes).
 3. Busca una palabra que sepas que está en el archivo. Una búsqueda encuentra resultados que contienen
@@ -26,7 +46,7 @@ y ejecuta `wcat --help`. Si sigue fallando, instala wcat de nuevo:
 
 El modelo de búsqueda para la búsqueda por significado no está en tu ordenador. wcat sigue encontrando
 todas las notas que contienen tus palabras. Para buscar también por significado, descarga el modelo
-con tg o max y luego importa:
+una vez y luego importa. tg, max y las demás herramientas de WireCat lo comparten:
 
 ```sh
 wcat models download embeddinggemma
@@ -36,14 +56,14 @@ wcat sync
 ## Aparece "nobody by that name yet"
 
 Una nota enlaza a un nombre, como `[[Kai Sample]]`, pero en el almacén local todavía no hay nadie con
-ese nombre. El enlace empieza a funcionar cuando se descargan los chats de esa persona con tg o max.
+ese nombre. El enlace empieza a funcionar cuando se descargan los chats de esa persona con tg, max o wa.
 Si dos personas tienen el mismo nombre, enlaza a la correcta con una referencia como `[Kai](person:7)`.
 
 ## La importación rechaza una carpeta
 
 Cada carpeta necesita un ID del almacén local. Añádela con `files folders add /path/to/folder`. Si la
 carpeta se añadió en otro ordenador, conéctala en su lugar: `files folders list` muestra su ID y
-`files folders update ID /path/to/folder` la conecta ([detalles](../files/notes.md#use-the-same-notes-on-another-computer)).
+`files folders update ID /path/to/folder` la conecta ([detalles](https://wirecat.dev/en/docs/files)).
 
 ## Una importación no borró nada y mostró un aviso
 
@@ -73,7 +93,7 @@ se guarda nada.
 | `source.no-text` | El archivo, la página o el texto pegado no tienen texto | Añade un archivo con texto o pega el texto con `files sources add -` |
 | `source.unreadable` | El lector no pudo leerlo, está dañado o bloqueado | Ábrelo, guárdalo de nuevo o como PDF o texto plano y añade ese |
 | `source.engine-missing` | El lector de este tipo de archivo no está instalado | Reinstala wcat: `npm install -g @wirecat/wirecat` |
-| `source.too-large` | Pasa de 50 MiB, o de lo que lee su lector | Añade una parte más pequeña o guarda solo su texto y añádelo |
+| `source.too-large` | Pasa de 10 GiB (`MESSAGING_ATTACHMENT_MAX_MIB`), o de lo que lee su lector | Añade una parte más pequeña o guarda solo su texto y añádelo |
 | `source.url-refused` | No es una dirección `http` o `https` de internet público. Por ejemplo `localhost`, una dirección de la red de casa, un enlace `file:`, un enlace con usuario o contraseña o una redirección de `https` a `http` sin cifrar | Da la dirección de una página pública |
 | `source.url-status` | El sitio respondió con un error, como 404 | Comprueba la dirección en un navegador. Si solo se abre para ti, guarda la página como archivo y añádelo |
 | `source.url-timeout` | La página no llegó en 30 segundos | Inténtalo más tarde o guarda la página como archivo y añádelo |
@@ -111,8 +131,8 @@ La revisión que indicaste no es la actual: la nota cambió después de que la l
 
 ## El contexto de una persona está vacío o le falta algo
 
-- Los chats de la persona todavía no están descargados. Descárgalos con tg o max.
-- Las cuentas no están vinculadas. Vincúlalas con `tg personal contacts link` ([detalles](./people.md#link-a-persons-accounts)).
+- Los chats de la persona todavía no están descargados. Descárgalos con tg, max o wa.
+- Las cuentas no están vinculadas. Vincúlalas con `wcat people link` ([detalles](./people.md#link-a-persons-accounts)).
 - Si tienes varias cuentas en un servicio de mensajería, añade `--source`, como `--source telegram:1`.
 - Una nota que solo menciona el nombre en su texto no se incluye; enlázala en su lugar.
 
@@ -126,7 +146,8 @@ acepta `--source` con la misma forma. El error enumera las cuentas que hay en el
 
 Las versiones anteriores de wcat guardaban los datos en un archivo llamado `messages.db`. La versión
 actual usa el almacén local compartido, `wirecat.db`, y no lee el archivo antiguo. Añade de nuevo cada
-carpeta con `files folders add` y luego ejecuta `files sync` y `wcat sync --only mail`.
+carpeta con `files folders add` y luego ejecuta `wcat sync --only notes`. Para recuperar el correo, sincroniza cada
+buzón con la CLI `mail` ([trae el correo](./mail.md#bring-mail-in-with-mail)).
 
 ## La ayuda muestra todos los comandos
 

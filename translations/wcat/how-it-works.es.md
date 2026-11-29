@@ -2,10 +2,24 @@
 title: "Cómo funciona wcat"
 ---
 
-Esta página explica qué pasa con tus notas, tu correo y tus mensajes cuando wcat los usa: dónde se
-guarda el texto, qué hace una importación, cómo funcionan los enlaces y las referencias, y qué puede
-y qué no puede hacer un agente. Léela cuando quieras saber por qué wcat responde como responde, o
-antes de dirigirlo a algo privado.
+Entiende por qué wcat responde como responde antes de dirigirlo a algo privado. Tus notas, tu correo y tus
+mensajes están en un archivo de tu ordenador, una importación nunca cambia los originales, y un agente propone
+mientras tú decides.
+
+Cada parte cubre una regla: dónde se guarda el texto, qué hace una importación, cómo funcionan los enlaces, las
+personas y las referencias, y qué puede hacer un agente.
+
+**En esta página:**
+
+1. El almacén local
+2. Qué hace una importación
+3. Carpetas en más de un ordenador
+4. Enlaces entre notas y personas
+5. Una persona, varias cuentas
+6. Referencias
+7. Búsqueda por palabras y por significado
+8. Autoría del agente y revisión
+9. Qué puede salir de tu ordenador
 
 ## El almacén local
 
@@ -17,7 +31,7 @@ mensajes, correo y notas a la vez.
 |---|---|
 | Mensajes de Telegram, MAX y WhatsApp | tg, max y wa, cuando descargan tus chats |
 | Correo | La CLI [mail](https://github.com/WireCatLabs/mail-cli), con `mail <profile> sync` |
-| Archivos de tus carpetas de notas | `files sync` o `wcat sync` |
+| Archivos de tus carpetas de notas | `wcat sync --only notes` o `wcat sync` |
 | Tus propias notas, etiquetas, tareas, recuerdos y hechos | wcat, cuando tú o tu agente los añadís |
 
 La importación deja los originales intactos: los archivos no cambian. El almacén local conserva una copia del texto.
@@ -124,17 +138,22 @@ Los recuerdos y los hechos registrados directamente mediante el [servidor MCP](.
 
 Las propuestas de proyecto tienen un flujo aparte. Por defecto solo las decides tú. Leer y proponer siguen disponibles.
 Configura [`agent_decisions: true`](./configuration.md#agent_decisions) para que un agente las decida con un motivo
-registrado. Así puede crear hechos aceptados y tareas numeradas o confirmar un documento clave. Las decisiones sobre hallazgos de reuniones requieren permisos explícitos.
+registrado. Así puede crear hechos aceptados y tareas numeradas o confirmar un documento clave. Un agente decide los hallazgos de reuniones
+solo cuando pones [`meetings.actions.confirm`](./configuration.md#permissions) en `ask` o `allow`.
 
-El comando `wcat` sabe quién lo ejecuta. Una llamada por [MCP](./mcp.md) es del agente. Un terminal de agente, reconocido por
-`AI_AGENT` o `CLAUDECODE` (las variables que establecen agentes como Claude Code), es del agente. Sin ninguno de los dos, la
-ejecución es tuya solo cuando su entrada y su salida son un terminal. Una ejecución sin terminal y sin agente nombrado se registra
-como el bot desatendido `unattended`, que propone y nunca decide. Lo que el agente escribe ahí, un hecho, un
-recuerdo o un vínculo, empieza como propuesto. Lo tuyo se confirma o se acepta al instante. Las acciones propuestas siguen esperando
-aprobación. En un terminal de agente, `--as-owner` hace tuyo un comando solo después de que respondas y en el
-terminal. Nunca pregunta con `--json` ni sin terminal, y en ese caso rechaza el comando con el código de salida 7. WireCat Desktop pasa
-`--from-app` en cada decisión que tomas en la aplicación: entonces la ejecución es tuya sin pregunta. Es la palabra de la aplicación
-de que hiciste clic, no una comprobación (consulta [Seguridad](./security.md)).
+Lo que escribe un agente, un hecho, un recuerdo o un vínculo, empieza como propuesto. Lo tuyo se confirma o se
+acepta al instante. Las acciones propuestas siempre esperan aprobación. El comando `wcat` sabe quién lo ejecuta:
+
+- Una llamada por [MCP](./mcp.md) es del agente.
+- Una ejecución en el terminal de un agente es del agente. wcat lo reconoce por `AI_AGENT` o `CLAUDECODE`, las
+  variables que establecen agentes como Claude Code.
+- Sin ninguno de los dos, la ejecución es tuya solo cuando su entrada y su salida son un terminal. Una ejecución sin
+  terminal y sin agente nombrado se registra como el bot desatendido `unattended`, que propone y nunca decide.
+
+Dos opciones hacen tuya una ejecución. En el terminal de un agente, `--as-owner` lo hace solo después de que respondas
+y en el terminal. Con `--json` o sin terminal nunca pregunta y rechaza el comando con el código de salida 7. WireCat
+Desktop pasa `--from-app` en cada decisión que tomas en la aplicación, y entonces la ejecución es tuya sin pregunta.
+wcat cree a la aplicación y no comprueba nada (consulta [Seguridad](./security.md)).
 
 Cada vía para confirmar, rechazar o quitar, por CLI y por MCP, comprueba quién decide. Un agente solo decide con
 `--reason`, nunca sobre una propuesta de su propio bot, nunca sobre la de una regla o la de un vínculo sin confirmar, y solo cuando

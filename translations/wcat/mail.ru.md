@@ -50,6 +50,25 @@ wcat messages show <ref>
 `<ref>` — это `ref` найденного результата. `wcat search all` находит эту почту вместе с заметками и сообщениями.
 Больше слов для поиска — в разделах [Найдите свою почту](#find-your-mail) и [Поиск](./search.md#search-mail).
 
+## Рассылки и списки, на которые вы подписаны
+
+`wcat review subscriptions list` показывает почту, отправленную многим читателям (охват `broadcast`), по одной строке
+на список (его `List-Id`) или на отправителя, если в письме не указан список. Сначала идут самые новые:
+
+```sh
+wcat review subscriptions list                       # every mailbox, 100 lists a page
+wcat review subscriptions list type:promotion        # only lists whose mail is marketing
+wcat review subscriptions list --source email:work --page 2 --json
+```
+
+В каждой строке есть `key`, `list_id`, `name`, `sender` (`bot:` или `person:`, который отправил самое новое письмо),
+`emails`, `newest` и `unsubscribe`. В `unsubscribe` лежат адреса `https` и `mailto`, которые список дает для отписки, и
+`one_click`, если для отписки хватает одного запроса. Адрес показывается, только если его подписал собственный домен
+отправителя (DKIM). Поэтому поддельная ссылка никогда не предлагается. wcat никогда не отписывает вас сам. Почта,
+сохраненная до того, как wcat стал хранить эти адреса, показывает `can_unsubscribe: false`, пока ее не прочитают
+заново. Чтобы прочитать почту группы, выполните `wcat search mail list:<list_id> reach:broadcast`, а для строки без
+списка `wcat search mail from:<address> reach:broadcast`.
+
 ## Агент, который читает новую почту и предлагает задачи
 
 wcat может запускать агента после каждой синхронизации, которая сохранила новую почту. Агент читает только почту после
@@ -153,7 +172,7 @@ wcat search all 'budget'
 ```
 
 Почта, отправленная многим (рассылки, уведомления, списки рассылки, все с заголовком List-Id, List-Unsubscribe или
-`Precedence: bulk`), попадает в папку `bulk` (`wcat:bulk`). Поэтому `NOT mailbox:bulk` убирает ее, когда она мешает
+`Precedence: bulk`), попадает в папку `bulk` (`memo:bulk`). Поэтому `NOT mailbox:bulk` убирает ее, когда она мешает
 поиску. По умолчанию она не убирается: счета, бронирования и другие уведомления компаний используют те же заголовки.
 `--source email:<address>` указывает один ящик, а `--source email:a@example.com,email:b@example.com` ищет в обоих.
 

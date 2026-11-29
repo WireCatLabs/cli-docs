@@ -321,6 +321,57 @@
       }
     }
   },
+  "files": {
+    "version": "0.2.0",
+    "manifestSha256": "22d04857a6e3fa84675cce5022b6ec7d6b49c84ecf6c03feb54183f2cbe1457c",
+    "bin": "wcat-files",
+    "bins": ["files", "wcat-files"],
+    "desktop": {
+      "tagline": "Your notes, PDFs and transcripts for your agent",
+      "profiles": null,
+      "doctor": ["doctor", "--record", "--json"],
+      "runs": {
+        "list": ["runs", "list", "{query}", "--limit", "{limit}", "--page", "{page}", "--no-record", "--json"],
+        "show": ["runs", "show", "{run}", "--no-record", "--json"]
+      },
+      "search": null,
+      "setup": null,
+      "signIn": null,
+      "skill": {
+        "status": ["skill", "status", "--no-record", "--json"],
+        "install": ["skill", "install", "--for", "{target}", "--json"],
+        "show": ["skill", "show", "--no-record", "--json"]
+      },
+      "mcpServer": {
+        "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
+        "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
+        "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
+        "revoke": ["mcp", "revoke", "--profiles", "all", "--json"],
+        "config": ["mcp", "config", "--profiles", "all", "--no-record", "--json"]
+      },
+      "tasks": null,
+      "sync": {
+        "run": ["sync", "--record", "--json"],
+        "last": ["runs", "list", "command:sync", "status:success", "--limit", "50", "--no-record", "--json"],
+        "lastShape": "runs",
+        "what": "notes folders",
+        "note": null
+      },
+      "storeInfo": null,
+      "storeTables": null,
+      "storeTableSizes": null,
+      "storeCheck": null,
+      "storeBackup": null,
+      "storeBackupEncrypted": null,
+      "storeResetPreview": null,
+      "storeReset": null,
+      "storage": {
+        "app": "files-cli",
+        "env": "FILES"
+      },
+      "settings": null
+    }
+  },
   "gcal": {
     "version": "0.38.0",
     "manifestSha256": "d53f4c77a34e6bd6a769daaa19063284c9ca1f4267b3b0854fbe34dc65ab68f9",
@@ -735,58 +786,6 @@
       }
     }
   },
-  "wcat": {
-    "version": "0.157.0",
-    "manifestSha256": "8f406622fd0c24b3373f1470bcdaeccc47cb1e13e9e4f90946026ca41485faa7",
-    "bin": "wcat-memo",
-    "bins": ["memo", "wcat-memo"],
-    "desktop": {
-      "tagline": "Notes, people and memories in one place for your agent",
-      "profiles": null,
-      "doctor": ["doctor", "--record", "--json"],
-      "runs": {
-        "list": ["runs", "list", "{query}", "--limit", "{limit}", "--page", "{page}", "--no-record", "--json"],
-        "show": ["runs", "show", "{run}", "--no-record", "--json"]
-      },
-      "search": null,
-      "setup": null,
-      "signIn": null,
-      "skill": {
-        "status": ["skill", "status", "--no-record", "--json"],
-        "install": ["skill", "install", "--for", "{target}", "--json"],
-        "show": ["skill", "show", "--no-record", "--json"]
-      },
-      "mcpServer": {
-        "port": 8767,
-        "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--json"],
-        "stop": ["mcp", "server", "stop", "--json"],
-        "status": ["mcp", "server", "status", "--no-record", "--json"],
-        "revoke": ["mcp", "revoke", "--json"],
-        "config": null
-      },
-      "tasks": null,
-      "sync": {
-        "run": ["sync", "--record", "--json"],
-        "last": ["runs", "list", "command:sync", "status:success", "--limit", "50", "--no-record", "--json"],
-        "lastShape": "runs",
-        "what": "notes and mail",
-        "note": null
-      },
-      "storeInfo": null,
-      "storeTables": null,
-      "storeTableSizes": null,
-      "storeCheck": null,
-      "storeBackup": null,
-      "storeBackupEncrypted": null,
-      "storeResetPreview": null,
-      "storeReset": null,
-      "storage": {
-        "app": "cli-memo",
-        "env": "MEMO"
-      },
-      "settings": null
-    }
-  },
   "notion": {
     "version": "0.12.0",
     "manifestSha256": "dfdf0137ff4607fa5062eb1fccf1419a641708bb65075302b6025058311258f7",
@@ -1195,6 +1194,58 @@
         "removes": ["signIn"],
         "keeps": ["settings", "data", "listed"]
       }
+    }
+  },
+  "wcat": {
+    "version": "1.0.0",
+    "manifestSha256": "facb675b98dfbd3b92939931eb73ffbdc40247e1d91e99c25262e68b69f7fd67",
+    "bin": "wcat-wirecat",
+    "bins": ["wcat-wirecat"],
+    "desktop": {
+      "tagline": "People, memories and context in one place for agents",
+      "profiles": null,
+      "doctor": ["doctor", "--record", "--json"],
+      "runs": {
+        "list": ["runs", "list", "{query}", "--limit", "{limit}", "--page", "{page}", "--no-record", "--json"],
+        "show": ["runs", "show", "{run}", "--no-record", "--json"]
+      },
+      "search": null,
+      "setup": null,
+      "signIn": null,
+      "skill": {
+        "status": ["skill", "status", "--no-record", "--json"],
+        "install": ["skill", "install", "--for", "{target}", "--json"],
+        "show": ["skill", "show", "--no-record", "--json"]
+      },
+      "mcpServer": {
+        "port": 8767,
+        "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--json"],
+        "stop": ["mcp", "server", "stop", "--json"],
+        "status": ["mcp", "server", "status", "--no-record", "--json"],
+        "revoke": ["mcp", "revoke", "--json"],
+        "config": null
+      },
+      "tasks": null,
+      "sync": {
+        "run": ["sync", "--record", "--json"],
+        "last": ["runs", "list", "command:sync", "status:success", "--limit", "50", "--no-record", "--json"],
+        "lastShape": "runs",
+        "what": "mail and people",
+        "note": null
+      },
+      "storeInfo": null,
+      "storeTables": null,
+      "storeTableSizes": null,
+      "storeCheck": null,
+      "storeBackup": null,
+      "storeBackupEncrypted": null,
+      "storeResetPreview": null,
+      "storeReset": null,
+      "storage": {
+        "app": "wcat",
+        "env": "WCAT"
+      },
+      "settings": null
     }
   },
   "wordpress": {

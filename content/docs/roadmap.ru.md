@@ -114,7 +114,6 @@ WireCat собирает ваш контекст в одном месте. Со�
 - [Планы WordPress](./wordpress/roadmap.md)
 - [Планы Linear](./linear/roadmap.md)
 - [Планы wcat](./wcat/roadmap.md)
-- [Планы Files](./files/roadmap.md)
 - [Планы WhatsApp](./wa/roadmap.md)
 - [Планы Slack](./slk/roadmap.md)
 

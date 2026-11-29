@@ -2,22 +2,36 @@
 title: "Usar wcat"
 ---
 
-Esta página muestra cómo es un día normal con wcat una vez instalado: traer lo que ha cambiado,
-encontrar algo, prepararte para una conversación y guardar lo que has aprendido. Cada paso enlaza a
-la página con los detalles. Casi siempre se lo pides a tu agente y él ejecuta los comandos; los
-comandos están aquí para que puedas comprobar lo que hace.
+Pasa un día de trabajo con tu agente haciendo las búsquedas: trae lo que ha cambiado, encuentra algo, prepárate
+para una conversación y guarda lo que has aprendido. Se lo pides a tu agente y él ejecuta los comandos. Los comandos
+están aquí para que puedas comprobar lo que hace, y cada paso enlaza a la página con los detalles.
+
+**En esta página:**
+
+1. Traer lo que ha cambiado
+2. Encontrar algo
+3. Ver tu calendario y tus llamadas
+4. Reuniones y llamadas en una sola lista
+5. Todos los documentos
+6. Prepararte para una conversación
+7. Guardar lo que has aprendido
+8. Revisar lo que sugirió tu agente
+9. Llevar el control del dinero
+10. Seguir negociaciones y leads
+11. Respuestas para scripts y agentes
+12. Elegir una cuenta
 
 ## Traer lo que ha cambiado
 
-wcat lee tus carpetas y buzones cuando se lo pides, no todo el tiempo. Un comando trae todo lo que
+wcat lee tus carpetas de notas cuando se lo pides, no todo el tiempo. Un comando trae todo lo que
 ha cambiado desde la última vez:
 
 ```sh
 wcat sync
 ```
 
-Solo se leen los archivos cambiados y el correo nuevo, así que una segunda ejecución es rápida. En
-Linux, `wcat jobs start` lo ejecuta por ti cada pocos minutos ([mantener wcat al día](./archive.md)).
+Solo se leen los archivos cambiados, así que una segunda ejecución es rápida. En
+Linux, `wcat jobs start` lo ejecuta por ti cada pocos minutos ([mantén tus notas al día](./archive.md)).
 Los mensajes de Telegram, MAX y WhatsApp llegan a través de tg, max y wa, no a través de wcat.
 
 ## Encontrar algo
@@ -104,7 +118,7 @@ wcat tasks add --project HRB --title 'Book the venue'
 ```
 
 Una nota guarda tus propias palabras sobre una persona, un mensaje o un proyecto
-([notas](../files/notes.md#write-your-own-notes)). Una etiqueta es un rótulo que te ayuda a encontrar las
+([notas](https://wirecat.dev/en/docs/files)). Una etiqueta es un rótulo que te ayuda a encontrar las
 cosas de nuevo ([etiquetas](./tags.md)). Una tarea es algo que hacer ([tareas](./tasks.md)).
 
 ## Revisar lo que sugirió tu agente
@@ -121,8 +135,8 @@ Do not confirm or approve anything; I will decide.
 
 Las propuestas de proyecto tienen un [flujo de revisión](./recipes.md#review-project-facts-and-follow-ups) separado.
 Por defecto, solo tú las decides. Configura [`agent_decisions: true`](./configuration.md#agent_decisions) para que
-un agente las decida con un motivo registrado y cree hechos aceptados y tareas numeradas. Las conclusiones de reuniones
-siguen requiriendo al propietario.
+un agente las decida con un motivo registrado y cree hechos aceptados y tareas numeradas. Un agente decide las conclusiones de
+reuniones solo cuando pones [`meetings.actions.confirm`](./configuration.md#permissions) en `ask` o `allow`.
 
 ## Llevar el control del dinero
 

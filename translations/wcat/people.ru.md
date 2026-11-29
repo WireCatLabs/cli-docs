@@ -68,14 +68,22 @@ wcat никогда сам не объединяет кого-либо с вам
 
 Ботом wcat называет программу, которая вам пишет: адрес no-reply или уведомлений, почту сервиса, бота в мессенджере.
 wcat держит ботов отдельно от людей. У бота есть имя, его аккаунты и, если нужно, организация, но нет связей, задач и проверки
-объединений. На бота ссылаются как на `sender-bot:<id>`. Агентов показывает другая команда: `wcat agents list`.
+объединений. На бота ссылаются как на `bot:<id>` (до wcat на cli-core 2.0 это был `sender-bot:<id>`, и такая ссылка
+по-прежнему читается). Агенты это другое: `agent:<id>`, их показывает `wcat agents list`.
 
 ```sh
 wcat bots list                            # every bot, by name
 wcat bots list name:shop                  # a part of a name, address or username, 3 characters or more
 wcat bots list 'organization:"organization:3"' --page 2
-wcat bots show sender-bot:3               # its identities and every move to or from it
+wcat bots list type:receipts              # bots that send orders, bills or shipping notices
+wcat bots show bot:3                      # its identities and every move to or from it
 ```
+
+`type:` отбирает ботов по тому, что они присылают, по одному типу за раз: `alerts` (коды безопасности, оповещения о входе
+и системные оповещения, уведомления об аккаунте), `receipts` (заказы, счета, доставка), `newsletters`, `marketing`
+(акции) или `messenger` (бот в мессенджере). Команда читает тип каждого письма, поэтому первый такой список после
+прихода новой почты может занять несколько секунд.
+
 
 У каждого бота есть `name`, `display_name`, `organization`, `author` (`rules` или `owner`, если вы его перенесли),
 `reason`, `identities`, `messages_from` (сообщения и письма, которые он отправил), `last_contact`, `reach` (`direct`,
@@ -84,14 +92,14 @@ wcat bots show sender-bot:3               # its identities and every move to or 
 
 ```sh
 wcat bots move noreply@shop.example --kind bot                # this address is a program
-wcat bots move sender-bot:3 --kind person                     # this bot is a person after all
-wcat bots move telegram:12345 --kind bot --into sender-bot:3  # this account is the same program as sender-bot:3
+wcat bots move bot:3 --kind person                     # this bot is a person after all
+wcat bots move telegram:12345 --kind bot --into bot:3  # this account is the same program as bot:3
 ```
 
 Перенос забирает всю историю отправителя, прошлую и будущую. Его сообщения и письма остаются на месте и считаются за
 бота или за человека, и никакое правило не переносит его обратно. `bots show` перечисляет все переносы. Перенос в
 обратную сторону отменяет предыдущий, и человек, которого вернули, сохраняет свой `person:<uid>`. Переносить
-отправителя можете только вы: `bots move` от агента отклоняется. `<who>` пишется точно: `sender-bot:<id>`,
+отправителя можете только вы: `bots move` от агента отклоняется. `<who>` пишется точно: `bot:<id>`,
 `person:<uid>`, адрес или `<messenger>:<id>` в том виде, как его выводит `wcat people show`, но никогда не имя.
 
 Команды ботов считают по всем аккаунтам, поэтому в группе аккаунтов они не запускаются.
@@ -303,7 +311,7 @@ wcat people links resolve person:42 keep
 заказ или подписку, где назван этот человек, сначала нужно изменить: до этого удаление отклоняется и называет их. Себя
 (`person:me`) удалить нельзя. Удаляете только вы, в терминале или в WireCat Desktop.
 
-Как выбрать главную заметку о человеке, см. в разделе [Главная заметка о человеке](../files/notes.md#the-note-about-a-person).
+Как выбрать главную заметку о человеке, см. в разделе [Главная заметка о человеке](https://wirecat.dev/en/docs/files).
 
 ## Загрузите контакты телефона
 
@@ -500,4 +508,4 @@ wcat vocabulary aliases add project:1 'Harbor' --fingerprint VALUE
 показывает похожие существующие теги до того, как вы создадите новый, чтобы у вас не появились и
 `onboarding`, и `on-boarding`.
 
-Дальше: [напишите заметку об одном из них](../files/notes.md#write-your-own-notes).
+Дальше: [напишите заметку об одном из них](https://wirecat.dev/en/docs/files).

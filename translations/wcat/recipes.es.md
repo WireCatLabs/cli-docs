@@ -2,11 +2,28 @@
 title: "Recetas"
 ---
 
-Esta página te da tareas completas para encargar a tu agente de IA cuando wcat ya tiene tus notas, tu
-correo o tus mensajes. Copia una petición en tu agente y cambia los nombres y temas por los tuyos.
-Cada una termina con algo que puedes comprobar: fuentes que puedes abrir o una lista que espera tu
-decisión. Guardar un registro cambia el almacén local de wcat; exportar una nota crea un archivo.
-Estas peticiones no piden al agente que envíe mensajes.
+Encarga a tu agente de IA una tarea completa, como prepararte para una reunión o convertir peticiones en tareas, y
+recibe algo que puedes comprobar: fuentes que puedes abrir o una lista que espera tu decisión. Copia una petición en
+tu agente y cambia los nombres y temas por los tuyos.
+
+Guardar un registro cambia el almacén local de wcat, y exportar una nota crea un archivo. Ninguna de estas peticiones
+pide al agente que envíe un mensaje.
+
+**En esta página:**
+
+1. Prepararte para una reunión con alguien
+2. Revisar las decisiones y los seguimientos de una reunión
+3. Revisar hechos y seguimientos de un proyecto
+4. Conservar anotaciones seleccionadas de un proyecto
+5. Encontrar dónde se decidió algo
+6. Convertir peticiones en tareas
+7. Reunir las notas de un proyecto
+8. Recordar una preferencia, con su fuente
+9. Registrar una decisión de un chat
+10. Revisión semanal
+11. Escribir un resumen en tu bóveda
+12. Preguntar solo con fuentes
+13. Ejecutarlo de forma programada
 
 ## Prepararte para una reunión con alguien
 
@@ -37,8 +54,8 @@ calendario del proveedor para verificar una sesión futura. Una serie no archiva
 de mensajes seleccionados, pero wcat no puede inventar las transcripciones que faltan.
 
 Los mensajes y el correo se incluyen solo si se seleccionan. `--context-source tg.personal` significa el perfil
-`personal` guardado de `tg`; `max.personal` funciona igual. `email.work` significa un buzón llamado `work` en los
-ajustes de correo de wcat. El perfil o el buzón ya deben estar guardados. Repite la opción para hasta ocho cuentas
+`personal` guardado de `tg`; `max.personal` funciona igual. `email.work` significa el buzón guardado como
+`work` por `mail`. El perfil o el buzón ya deben estar guardados. Repite la opción para hasta ocho cuentas
 e indica `--context-query Harbour`. Cada palabra literal debe coincidir; `OR` no es un operador de alias. Usa
 consultas separadas para los nombres alternativos. Esta selección no incluye notas de archivos ni documentos;
 léelos por separado con el [contexto del proyecto](./people.md#organizations-and-projects) y la [búsqueda](./search.md).
@@ -192,7 +209,7 @@ coincidir. `project:2` es una referencia de destino inventada: usa la real de `M
 referencia de destino explícita. Por ejemplo:
 
 ```json
-{"project:1":"project:2","bot:3":"bot:7","document:4":"document:9"}
+{"project:1":"project:2","agent:3":"agent:7","document:4":"document:9"}
 ```
 
 Estos ID son ilustrativos. Leer una referencia no establece identidad: elige correspondencias entre
@@ -294,7 +311,7 @@ y cite las fuentes. Muéstrame la nota y luego expórtala a mi carpeta de notas.
 ```
 
 Tu agente escribe la nota con `files notes add --subject project:…` y la exporta con
-`files notes export` ([notas](../files/notes.md#save-your-notes-as-files)). wcat nunca sobrescribe un archivo
+`files notes export` ([notas](https://wirecat.dev/en/docs/files)). wcat nunca sobrescribe un archivo
 que editaste.
 
 ## Preguntar solo con fuentes

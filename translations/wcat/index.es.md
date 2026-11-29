@@ -3,9 +3,8 @@ title: "wcat"
 ---
 
 Antes de una llamada, tienes en una sola respuesta todo lo que sabes de la persona: los últimos mensajes de cada
-lado, el correo, tus notas y lo que le prometiste. wcat guarda tus notas, documentos, correo y mensajes de Telegram,
-MAX y WhatsApp en un solo lugar de tu ordenador, así que el agente de IA que ya usas, como Claude Code o Codex, busca
-en todo a la vez.
+lado, el correo, tus notas y lo que le prometiste. Tus notas, tu correo y tus chats se quedan en tu ordenador, y el agente de
+IA que ya usas, como Claude Code o Codex, busca en todos a la vez.
 
 Tu agente responde a "¿Qué necesito saber de Alice antes de la llamada?", "¿Dónde hablamos del presupuesto de
 Harbour?" o "¿Qué prometí a la gente esta semana?". Cada respuesta lleva a su fuente: una nota, una página de un
@@ -14,9 +13,9 @@ archivo, un correo o un mensaje.
 **En esta página:**
 
 1. [Qué obtienes](#what-you-get)
-2. [Lo que no es obvio al principio](#things-a-newcomer-would-not-guess)
+2. [Antes de empezar](#before-you-start)
 3. [Cómo se ve](#how-it-looks)
-4. [Por qué wcat](#why-memo)
+4. [Por qué wcat](#why-wcat)
 5. [Qué puede hacer](#what-it-can-do)
 6. [Cómo funciona](#how-it-works)
 7. [Empieza en unos minutos](#start-in-a-few-minutes)
@@ -37,7 +36,7 @@ archivo, un correo o un mensaje.
 - **Respuestas con evidencia.** Tu agente recibe las fuentes que coinciden, cada una con su referencia, y sabe dónde no se
   pudo buscar, así que cita en vez de adivinar.
 
-## Lo que no es obvio al principio
+## Antes de empezar
 
 - **wcat lee lo que copiaron las otras herramientas.** `tg`, `max` y `wa` copian tus chats, y `mail` copia tu correo,
   al almacén local de WireCat, un solo archivo en tu ordenador. wcat importa tus carpetas a ese mismo archivo y busca
@@ -47,9 +46,7 @@ archivo, un correo o un mensaje.
   correo. Importar no cambia tus archivos ni tu buzón.
 - **Un agente propone, tú decides.** Los recuerdos y hechos que registra un agente esperan tu revisión antes de
   contar.
-- **Por MCP, "preguntar" deja pasar el comando.** MCP es la forma en que aplicaciones como Claude Desktop llaman a una
-  herramienta, y nadie está ahí para responder una pregunta. Antes de conectarla, marca como "solo lectura" o
-  "rechazar" lo que un agente no debe hacer.
+- **¿Vas a conectar una aplicación como Claude Desktop?** Define primero lo que no debe hacer ([MCP](./mcp.md)).
 - **La búsqueda por significado necesita un modelo que descargas una vez.** Hasta entonces wcat busca por palabras y
   te lo dice.
 
@@ -87,7 +84,7 @@ modelo (Hindsight, mem0, Graphiti, Cognee), o un servicio de memoria alojado par
 ## Qué puede hacer
 
 - **Notas y carpetas:** importar Markdown o una bóveda de Obsidian, y escribir tus propias notas sobre una persona o
-  un mensaje. [Notas y carpetas](../files/notes.md)
+  un mensaje. [Notas y carpetas](https://wirecat.dev/en/docs/files)
 - **Buscar:** en todo a la vez, o solo en notas, correo o mensajes. [Búsqueda](./search.md)
 - **Personas y proyectos:** todo sobre una persona o una empresa. [Personas y proyectos](./people.md)
 - **Correo:** buscar en el correo que guarda la herramienta `mail`, junto a tus chats y notas. [Correo](./mail.md)
@@ -104,7 +101,7 @@ modelo (Hindsight, mem0, Graphiti, Cognee), o un servicio de memoria alojado par
 - **Un almacén en tu ordenador.** wcat copia el texto de tus notas y documentos al almacén local, junto a los
   mensajes y el correo que guardan ahí las otras herramientas de WireCat. [Cómo funciona wcat](./how-it-works.md)
 - **Siempre al día.** `wcat sync` lee lo que cambió, y en Linux un temporizador puede ejecutarlo cada cinco minutos.
-  [Mantener wcat al día](./archive.md)
+  [Mantén tus notas al día](./archive.md)
 - **Hecho para scripts y agentes.** `--json` da respuestas estructuradas, y `wcat answers create` entrega a un agente
   la evidencia para una pregunta.
 - **Qué lee, escribe y envía.** [Seguridad](./security.md)
@@ -123,12 +120,16 @@ O en una terminal. Cambia `/path/to/notes` por una carpeta de tu ordenador:
 npm install -g @wirecat/wirecat
 wcat skill install --for all       # puts wcat's skill where your agents read it
 files folders add /path/to/notes    # Obsidian format when it is a vault
-files sync             # reads the notes, their links and tags
+wcat sync --only notes             # reads the notes, their links and tags
 wcat search notes budget
 ```
 
-Necesitas Node.js 22.16 o una versión 22.x posterior, o Node.js 24 o posterior. Los mensajes llegan a través de `tg`, `max` o
-`wa`, y el correo a través de `mail`. [Instalación](./installation.md)
+Necesitas Node.js 22.16 o una versión 22.x posterior, o Node.js 24 o posterior ([Instalación](./installation.md)).
+
+Tus chats llegan a través de sus propias herramientas. Configura [tg](https://github.com/WireCatLabs/tg-cli) para
+Telegram, [max](https://github.com/WireCatLabs/max-cli) para MAX o wa para WhatsApp, y [mail](./mail.md) para el
+correo. wcat busca en ellos en cuanto se guardan. Luego pregunta a tu agente: "¿Qué necesito saber de Alice antes de
+la llamada?"
 
 ## Límites
 

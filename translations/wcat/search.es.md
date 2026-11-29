@@ -2,11 +2,27 @@
 title: "Búsqueda"
 ---
 
-Esta página te ayuda a encontrar algo que escribiste o recibiste, en tus notas, tu correo o tus
-mensajes de Telegram y MAX, y a dar a tu agente las fuentes de una respuesta. Cada resultado nombra
-su fuente, para que puedas abrir el original y comprobarlo. Un resultado vacío significa que esa
-búsqueda no devolvió coincidencias. Las fuentes elegidas, el historial importado o el índice de búsqueda
-pueden estar incompletos.
+Encuentra lo que se dijo sobre cualquier cosa, dondequiera que se dijera: en una nota, un correo, un chat o una
+reunión. Tu agente busca a la vez en todo lo que hay en tu ordenador, cita el texto que coincide y muestra de dónde
+viene cada resultado, para que puedas abrir el original y comprobarlo.
+
+Una búsqueda solo lee lo que está guardado. Un chat que nunca se descargó, o una reunión que nunca se guardó, no está
+ahí, así que una respuesta vacía no demuestra que algo no pasara. La respuesta dice dónde no pudo buscar.
+
+**En esta página:**
+
+1. Pregunta a tu agente
+2. Elegir dónde buscar
+3. Palabras de búsqueda
+4. Acotar tus notas
+5. Buscar en el correo
+6. Buscar en reuniones guardadas
+7. Reunir contexto de reuniones de un proyecto
+8. Búsqueda por significado
+9. Buscar a fondo
+10. Qué muestra un resultado
+11. Dar las fuentes a tu agente
+12. Ámbito de lectura de reuniones
 
 ## Pregunta a tu agente
 
@@ -103,12 +119,12 @@ wcat search mail 'budget' --source email:you@example.com
 
 `mailbox:` encuentra una carpeta de correo o una etiqueta de Gmail, como `inbox`, `important` o
 `starred`. Sin `--source`, wcat busca en todos los buzones. `--source email:a@example.com,email:b@example.com`
-busca en esos dos. También se busca el texto dentro de los adjuntos en el correo que importaron versiones anteriores de wcat (`filename:` y `content:`). El correo sincronizado por `mail` conserva solo texto y cabeceras, así que no tiene texto de adjuntos.
+busca en esos dos. El correo sincronizado por `mail` conserva solo texto y cabeceras, así que no tiene texto de adjuntos.
 
 ## Buscar en reuniones guardadas
 
-Cuando Zoom ya ha archivado tus reuniones en el almacén compartido, wcat puede encontrar localmente pasajes de
-transcripciones, títulos de reuniones, resúmenes y texto del chat. No contacta con Zoom ni envía texto a un modelo.
+Cuando `zm` ha guardado tus reuniones de Zoom en el almacén local, wcat puede encontrar ahí pasajes de
+transcripciones, títulos de reuniones, resúmenes y texto del chat, sin conexión. No contacta con Zoom ni envía texto a un modelo.
 Usa el nombre de tu cuenta guardada en lugar de `zoom:work`. `--source zoom` también funciona si el almacén tiene
 exactamente una cuenta de Zoom; una selección ambigua muestra las cuentas entre las que elegir:
 
@@ -137,7 +153,7 @@ MCP también tiene selectores de evento y serie. Las respuestas JSON tienen los 
 `meta.accounts`; usa el cursor devuelto con la misma cuenta y los mismos filtros. El campo `missing` indica que no
 se sabe si el archivo está completo. Aunque la indexación esté lista, una búsqueda vacía no puede demostrar que
 ninguna reunión trató el tema. Si los pasajes cambiaron durante la indexación, repite la búsqueda como indica el
-siguiente paso. Una transcripción sin archivar o ausente debe obtenerse antes con Zoom.
+siguiente paso. Una transcripción que aún no está guardada debe guardarse antes con `zm`.
 
 Siguiente: [convierte pasajes citados de reuniones en hallazgos para revisar](./recipes.md#review-a-meetings-decisions-and-follow-ups).
 
@@ -220,7 +236,7 @@ de los dos tipos de propuesta.
 ## Búsqueda por significado
 
 Con el modelo de búsqueda en tu ordenador, wcat también busca por significado, así que `holiday`
-puede encontrar una nota sobre unas vacaciones. tg o max descarga el modelo una vez:
+puede encontrar una nota sobre unas vacaciones. Descarga el modelo una vez. tg, max y las demás herramientas de WireCat lo comparten:
 
 ```sh
 wcat models download embeddinggemma

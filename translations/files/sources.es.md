@@ -19,7 +19,7 @@ pbpaste | files sources add - --subject person:12
 
 | Das | Files lee |
 |---|---|
-| La ruta de un archivo | El archivo, con los lectores de [Archivos que Files puede leer](./notes.md#files-memo-can-read), páginas web guardadas como `.html` o `.htm`, y transcripciones de reuniones guardadas como `.vtt` o `.srt` |
+| La ruta de un archivo | El archivo, con los lectores de [Archivos que puede leer](./notes.md#files-it-can-read), páginas web guardadas como `.html` o `.htm`, y transcripciones de reuniones guardadas como `.vtt` o `.srt` |
 | Una dirección `http` o `https` | La página, una vez, desde este ordenador, tal como está hoy |
 | `-` | El texto de stdin |
 
@@ -47,8 +47,8 @@ Una imagen (PNG, JPEG o WebP, hasta 4 MB) la lee tu modelo de IA cuando elegiste
 vayan a él:
 
 ```sh
-files models ai set anthropic --model claude-haiku-4-5 --allow-remote --secret-stdin < key.txt
-files models ai check
+wcat models ai set anthropic --model claude-haiku-4-5 --allow-remote --secret-stdin < key.txt
+wcat models ai check
 ```
 
 La imagen se envía a ese proveedor, así que sale de este ordenador (la excepción es Ollama en este ordenador). El
@@ -56,7 +56,7 @@ La imagen se envía a ese proveedor, así que sale de este ordenador (la excepci
 grande, la imagen se guarda solo por su título, y `image.reason` dice por qué: `ai.not-set`, `ai.images-not-allowed`,
 `ai.key-missing`, `ai.owner-only` (la añadió un agente, y solo tu propio añadido envía una imagen),
 `ai.setting-invalid`, `image.unsupported` o `ai.failed`. Un cambio del modelo o de la dirección retira el
-consentimiento hasta que lo vuelvas a dar, y `files models ai revoke` lo retira de inmediato.
+consentimiento hasta que lo vuelvas a dar, y `wcat models ai revoke` lo retira de inmediato.
 
 ## Mirar una página antes de añadirla
 
@@ -120,7 +120,7 @@ nada se convierte en hecho por sí solo.
 files sources readers list
 files sources readers set ai-model
 files sources suggest document:42 --subject person:12
-files actions confirm 17 fact-1 fact-3 --fingerprint <fingerprint>
+wcat actions confirm 17 fact-1 fact-3 --fingerprint <fingerprint>
 ```
 
 **Elige un lector una vez.** `files sources readers list` muestra cada lector: si está instalado y con sesión
@@ -131,14 +131,14 @@ lectores.
 
 | Lector | Qué lee el texto | Sale de este ordenador | Modelo |
 |---|---|---|---|
-| `ai-model` | El modelo de IA que elegiste para todas las herramientas de WireCat (`files models ai set`), con su única clave | Sí, salvo un modelo en este ordenador como Ollama | El que eligió `files models ai set` |
+| `ai-model` | El modelo de IA que elegiste para todas las herramientas de WireCat (`wcat models ai set`), con su única clave | Sí, salvo un modelo en este ordenador como Ollama | El que eligió `wcat models ai set` |
 | `claude-code` | Tu Claude Code con sesión iniciada, con todas sus herramientas, servidores MCP, hooks y sesiones guardadas desactivados, en una carpeta vacía | Sí, a Anthropic | El suyo, o `--model` |
 | `codex` | Tu Codex CLI con sesión iniciada, en su sandbox de solo lectura, en una carpeta vacía. Es un agente que aun así podría leer archivos de este ordenador | Sí, a OpenAI | El suyo, o `--model` |
 | `ollama` | El Ollama que se ejecuta en este ordenador, solo en `127.0.0.1:11434` | No | Obligatorio, uno que muestre `ollama list` |
 | `openai`, `anthropic` | La API del proveedor con tu propia clave | Sí | Obligatorio |
 
 Un lector de API toma su clave del llavero del sistema, nunca de una variable de entorno ni de la línea de comandos.
-`files models keys set openai` la pide en una pregunta oculta o la lee de stdin. `files models keys remove openai` la
+`wcat models ai set openai --secret-stdin` la guarda para todas las herramientas de WireCat. `wcat models ai revoke` la
 olvida. La clave nunca se muestra.
 
 **Qué hace `sources suggest`.** Envía al lector el texto guardado de la fuente con la instrucción de proponer
@@ -154,7 +154,7 @@ instrucciones. Después comprueba cada respuesta:
 
 Lo que queda es un lote de hallazgos que cita la fuente, cada hecho con su cita, preparado por `memo-reader` con el
 lector y el modelo como su modelo. **Solo tú lo confirmas**, incluso con `agent_decisions` activado.
-`files actions confirm <batch> [fact ids] --fingerprint <fingerprint>` crea los hechos que nombras y rechaza el resto.
+`wcat actions confirm <batch> [fact ids] --fingerprint <fingerprint>` crea los hechos que nombras y rechaza el resto.
 Un hecho confirmado conserva su cita en su evidencia, así que una comprobación posterior de la fuente sabe en qué
 palabras se apoya. La respuesta lista los `facts` preparados y los descartados (`dropped`) con el motivo.
 
@@ -182,16 +182,16 @@ ya no existe, para que decidas. Nunca se toca un archivo de tu disco.
 Un agente en un terminal añade una fuente de la misma manera, y sus temas esperan a que los confirmes:
 
 ```text prompt
-Usa files CLI para guardar estas notas de la reunión como fuente sobre Northbridge Bench y luego lista las personas
+Usa el CLI files de WireCat para guardar estas notas de la reunión como fuente sobre Northbridge Bench y luego lista las personas
 que se nombran en ellas.
 ```
 
 Por MCP, `sources add` recibe solo `text`. Un agente no puede hacer que Files lea un archivo de este ordenador ni que
 abra una dirección. `sources remove`, `sources suggest` y `sources readers set` no se ofrecen por MCP
-([El servidor MCP](./mcp.md)).
+([El servidor MCP](./configuration.md)).
 
 ## Cuando añadir falla
 
-Cada negativa nombra su motivo y qué hacer después. [Solución de problemas](./troubleshooting.md#adding-a-source) los
+Cada negativa nombra su motivo y qué hacer después. [Solución de problemas](./troubleshooting.md) los
 lista todos, y también los motivos por los que se niega un lector. Un enlace que necesita que inicies sesión, como
 un Google Doc privado, no se puede leer así. Guárdalo como archivo y añade el archivo.

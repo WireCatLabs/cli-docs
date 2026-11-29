@@ -192,6 +192,6 @@ title: "Пошаговые сценарии"
 
 ## Вместе с другими инструментами
 
-Эти сценарии Memo тоже используют `zm`:
+Эти сценарии wcat тоже используют `zm`:
 
-- [Один человек во всех инструментах](https://wirecat.dev/en/docs/memo/scenarios#person-brief): `memo guide person-brief`
+- [Один человек во всех инструментах](https://wirecat.dev/en/docs/wcat/scenarios#person-brief): `wcat guide person-brief`
