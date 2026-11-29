@@ -177,7 +177,7 @@ for (const lang of ["en", "ru", "es"] as const) {
     const prefix = lang === "en" ? "" : `${lang}/`
     const markdown = await request.get(`/llms.mdx/docs/${prefix}zm/installation/content.md`)
     expect(markdown.ok()).toBe(true)
-    expect(await markdown.text()).toContain("zm config set zoom.client_id <public-client-id>")
+    expect(await markdown.text()).toContain("zm config set zoom.client_id AbCdEf123456")
     expect(await markdown.text()).toContain("zm personal session start")
   })
 }
@@ -195,8 +195,8 @@ for (const lang of ["en", "ru", "es"] as const) {
       }[lang],
     )
     await expect(main).toContainText("WireCat")
-    await expect(main).toContainText("logged_in: true")
-    await expect(main).toContainText("code=…&state=…")
+    await expect(main).toContainText("signed_in: true")
+    await expect(main).toContainText("--answer-stdin")
     await expect(page.locator(`main a[href="/${lang}/docs/zm/zoom-app#create-your-own-app"]`)).toBeVisible()
     await expect(main).toContainText("OAuth Redirect URL")
     await expect(main).toContainText("OAuth Allow Lists")
@@ -204,10 +204,10 @@ for (const lang of ["en", "ru", "es"] as const) {
     const response = await request.get(`/llms.mdx/docs/${prefix}zm/installation/content.md`)
     expect(response.ok()).toBe(true)
     const markdown = await response.text()
-    expect(markdown).toContain("zm config set zoom.client_id <public-client-id>")
+    expect(markdown).toContain("zm config set zoom.client_id AbCdEf123456")
     expect(markdown).toContain("zm config set source api")
     expect(markdown).toContain("zm personal session status --json")
-    expect(markdown).toContain("code=…&state=…")
+    expect(markdown).toContain("--answer-stdin")
     expect(markdown).toContain("https://wirecat.dev/zoom-callback")
     expect(markdown).toContain("npm.cmd install -g @wirecat/zoom-cli")
     expect(markdown).toContain("zm.cmd doctor")
@@ -219,16 +219,16 @@ for (const lang of ["en", "ru", "es"] as const) {
   test(`${lang}: app guide has manual creation and existing app reuse with explicit scope setup`, async ({ page }) => {
     await page.goto(`/${lang}/docs/zm/zoom-app`)
     const main = page.locator("main")
-    const choices = main.locator("ul").first()
-    await expect(choices.locator("a")).toHaveText(
-      {
-        en: ["Use an app you already created", "Create your own app"],
-        ru: ["Используйте уже созданное приложение", "Создайте свое приложение"],
-        es: ["Usa una app que ya creaste", "Crea tu propia app"],
-      }[lang],
-    )
+    const [reuse, create] = {
+      en: ["Use an app you already created", "Create your own app"],
+      ru: ["Используйте уже созданное приложение", "Создайте свое приложение"],
+      es: ["Usa una app que ya creaste", "Crea tu propia app"],
+    }[lang]
+    const choice = (anchor: string) => main.locator(`a[href="#${anchor}"]`).first()
+    await expect(choice("use-an-app-you-already-created")).toHaveText(reuse)
+    await expect(choice("create-your-own-app")).toHaveText(create)
     for (const anchor of ["use-an-app-you-already-created", "create-your-own-app"]) {
-      await choices.locator(`a[href="#${anchor}"]`).click()
+      await choice(anchor).click()
       await expect(page).toHaveURL(new RegExp(`#${anchor}$`))
       await expect(main.locator(`[id="${anchor}"]`)).toHaveCount(1)
     }
@@ -257,21 +257,21 @@ for (const lang of ["en", "ru", "es"] as const) {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto(`/${lang}/docs/zm/sessions#finish-the-browser-callback`)
     const main = page.locator("main")
-    await expect(main).toContainText("code=…&state=…")
-    await expect(main).toContainText("logged_in: true")
+    await expect(main).toContainText("zm personal session start --answer-stdin")
+    await expect(main).toContainText("signed_in: true")
     await expect(main).toContainText("Enter")
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
     const prefix = lang === "en" ? "" : `${lang}/`
     const response = await request.get(`/llms.mdx/docs/${prefix}zm/sessions/content.md`)
     expect(response.ok()).toBe(true)
-    expect(await response.text()).toContain("code=…&state=…")
+    expect(await response.text()).toContain("zm personal session start --answer-stdin")
   })
 
   test(`${lang}: semantic guide retains its older anchor and current search in Markdown`, async ({ page, request }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto(`/${lang}/docs/zm/topic-search#explicit-meeting-vectors`)
     await expect(page.locator("main #explicit-meeting-vectors")).toHaveCount(1)
-    await expect(page.locator("main")).toContainText("--cursor <next_cursor>")
+    await expect(page.locator("main")).toContainText("page.next_cursor")
     const prefix = lang === "en" ? "" : `${lang}/`
     const response = await request.get(`/llms.mdx/docs/${prefix}zm/topic-search/content.md`)
     expect(response.ok()).toBe(true)
@@ -333,7 +333,7 @@ for (const lang of ["en", "ru", "es"] as const) {
     const response = await request.get(`/llms.mdx/docs/${prefix}zm/meeting-management/content.md`)
     expect(response.ok()).toBe(true)
     const markdown = await response.text()
-    for (const command of ["meetings invitation", "meetings scheduled", "meetings prepare <series-id>"]) {
+    for (const command of ["meetings invitation", "meetings scheduled", "meetings prepare"]) {
       await expect(page.locator("main")).toContainText(command)
       expect(markdown).toContain(command)
     }
