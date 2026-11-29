@@ -4,6 +4,7 @@ import { amoDescriptions } from "./amo-descriptions"
 import { attioDescriptions } from "./attio-descriptions"
 import { b24Descriptions } from "./b24-descriptions"
 import { driveDescriptions } from "./drive-descriptions"
+import { filesDescriptions } from "./files-descriptions"
 import { gcalDescriptions } from "./gcal-descriptions"
 import { hubspotDescriptions } from "./hubspot-descriptions"
 import { linearDescriptions } from "./linear-descriptions"
@@ -147,6 +148,7 @@ export function documentationDescription(lang: string, slugs: string[], authored
     attio: attioDescriptions,
     b24: b24Descriptions,
     drive: driveDescriptions,
+    files: filesDescriptions,
     gcal: gcalDescriptions,
     hubspot: hubspotDescriptions,
     mail: mailDescriptions,

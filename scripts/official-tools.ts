@@ -332,6 +332,8 @@ export const runsACommand = (words: readonly string[], commands: readonly string
   })
 }
 
+const MODEL_STEPS = ["notesSetup.models", "notesSetup.download", "notesSetup.use"]
+
 /**
  * The command lines of a Desktop catalog (`where` says which: main, or the release people run) whose command the CLI's
  * latest release no longer has. A released Desktop keeps running them until the next one ships.
@@ -343,16 +345,20 @@ export function missingCommands(
   catalog: { tools: Record<string, unknown>[] },
   where: string,
 ): string[] {
+  const byId = (id: unknown) => ours(tools).find((t) => (overlays[t.name]?.id ?? t.name) === id)
   return ours(tools).flatMap((tool) => {
     const m = manifests[tool.name]
     const entry = catalog.tools.find((t) => t.id === (overlays[tool.name]?.id ?? tool.name))
     if (!m?.commands?.length || !entry) return []
+    // Desktop runs the notes setup's model steps on the tool `notesSetup.modelsBy` names (notes_setup.rs models_tool).
+    const modelsBy = byId(record(entry.notesSetup)?.modelsBy)
+    const runner = (key: string) => (modelsBy && MODEL_STEPS.includes(key) ? modelsBy : tool)
     return commandLines(entry)
-      .filter(([, words]) => !runsACommand(words, m.commands ?? []))
-      .map(
-        ([key, words]) =>
-          `${String(entry.id)} ${key}: Desktop ${where} runs \`${words.join(" ")}\`, ${tool.package} ${m.version} has no such command`,
-      )
+      .filter(([key, words]) => !runsACommand(words, manifests[runner(key).name]?.commands ?? []))
+      .map(([key, words]) => {
+        const by = runner(key)
+        return `${String(entry.id)} ${key}: Desktop ${where} runs \`${words.join(" ")}\`, ${by.package} ${manifests[by.name]?.version} has no such command`
+      })
   })
 }
 

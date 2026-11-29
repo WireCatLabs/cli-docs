@@ -4,6 +4,7 @@ title: "Comparado con otras herramientas"
 
 <a id="features" />
 <a id="memo-mail-compared-with-email-tools" />
+<a id="wcat-mail-compared-with-email-tools" />
 <a id="where-another-tool-fits-better" />
 <a id="install-and-licence" />
 <a id="when-another-tool-fits-better" />

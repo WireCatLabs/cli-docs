@@ -1034,7 +1034,7 @@
     }
   },
   "tg": {
-    "version": "0.139.0",
+    "version": "0.140.0",
     "manifestSha256": "af5009973197562fb649706b5ba80c0d27b80bcba5bc5d3a4756eda20bd2f606",
     "bin": "wcat-tg",
     "bins": ["tg", "wcat-tg"],
@@ -1121,7 +1121,7 @@
     }
   },
   "wa": {
-    "version": "0.50.0",
+    "version": "0.51.0",
     "manifestSha256": "923bba646e563a9938f03539d2d09f53c28193b1050a743db495bcc259f9c62b",
     "bin": "wcat-wa",
     "bins": ["wa", "wcat-wa"],
@@ -1197,7 +1197,7 @@
     }
   },
   "wcat": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "manifestSha256": "facb675b98dfbd3b92939931eb73ffbdc40247e1d91e99c25262e68b69f7fd67",
     "bin": "wcat-wirecat",
     "bins": ["wcat-wirecat"],
