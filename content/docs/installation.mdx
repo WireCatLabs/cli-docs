@@ -145,13 +145,12 @@ restart an already-running agent if it cannot find the new command.
 
 ### No install scripts to allow
 
-Telegram, WhatsApp and MAX install without running any script, so neither pnpm nor npm asks you to
+Telegram, WhatsApp, MAX and wcat install without running any script, so neither pnpm nor npm asks you to
 approve one. Older versions printed `install scripts not yet covered by allowScripts` with npm, or
 `Ignored build scripts` with pnpm. Update the tool and the warning goes away.
 
-wcat still has a small install script. With npm it adds the `wcat` command. With pnpm, run
-`wcat-wirecat skill install --for all` once after the install: this first start adds `wcat` and gives
-your agents its instructions.
+For wcat, run `wcat-wirecat skill install --for all` once after the install: this first start adds
+the `wcat` command and gives your agents its instructions.
 
 <a id="several-tools" />
 

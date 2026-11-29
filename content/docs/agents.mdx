@@ -75,7 +75,7 @@ A phone-number login, a two-step verification password and the first registratio
 
 ### Account already connected
 
-`tg personal setup` with an agent chosen has already installed the skill. If your agent already sees `tg-cli`, you can skip this step. A global npm install of `tg`, `max`, `wa` or `wcat` adds the skill only when the tool's variable names an agent. The variables are `TG_INSTALL_AGENT`, `MAX_INSTALL_AGENT`, `WA_INSTALL_AGENT` and `WCAT_INSTALL_AGENT`, and each takes `all`, `claude`, `codex`, `cursor` or `gemini`. The one-command Windows installer for `tg` and `max` adds it unless you pass `-Agent none`. `zm` and `drive` install a skill only when asked: run `zm skill install` or `drive skill install` after `npm install -g`. To add or update the instructions without repeating login:
+`tg personal setup` with an agent chosen has already installed the skill. If your agent already sees `tg-cli`, you can skip this step. A global install of `tg`, `max`, `wa` or `wcat` does not add the skill: the tool's `skill install --for all` does. The one-command Windows installer for `tg` and `max` adds it unless you pass `-Agent none`. `zm` and `drive` install a skill only when asked: run `zm skill install` or `drive skill install` after `npm install -g`. To add or update the instructions without repeating login:
 
 ```sh
 tg skill install
