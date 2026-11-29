@@ -122,7 +122,7 @@ for (const lang of languages) {
       await expect(page.locator(`main a[href="/${lang}/docs/${tool}/installation"]`).first()).toBeVisible()
     const definitions = [
       {
-        label: { en: "AI agent", ru: "ИИ-агенту", es: "agente de IA" }[lang],
+        label: { en: "AI agent", ru: "ИИ-агента", es: "agente de IA" }[lang],
         page: "agents",
       },
       { label: "CLI", page: "installation" },
