@@ -10,7 +10,7 @@ agent searches them even without the internet. Each sync brings in newer edits.
 The agent quotes the passage and gives the document's title and Google link. It lists the files it could not read. When
 you allow it, it can also change a Doc or a Sheet.
 
-`drive` is the command-line tool that copies those folders. It keeps them in the local store, the one database file on
+`drive` is the command-line tool that copies those folders. It keeps them in the local store, the one SQLite database file on
 your computer that every WireCat tool shares, so [wcat](/en/docs/wcat) finds a document together with the chat about it.
 You need a Google account with access to the folders. Each connected account gets a short name, its profile, such as
 `personal`, and every account command starts with it.

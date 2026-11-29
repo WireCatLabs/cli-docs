@@ -11,7 +11,7 @@ El agente cita el pasaje y da el título del documento y su enlace de Google. En
 se lo permites, también puede cambiar un Doc o una hoja de Sheets.
 
 `drive` es la herramienta de línea de comandos que copia esas carpetas. Las guarda en el almacén local, el único archivo
-de base de datos de tu ordenador que comparten todas las herramientas de WireCat, así que [wcat](/es/docs/wcat)
+de base de datos SQLite de tu ordenador que comparten todas las herramientas de WireCat, así que [wcat](/es/docs/wcat)
 encuentra un documento junto con la conversación sobre él. Necesitas una cuenta de Google con acceso a las carpetas.
 Cada cuenta conectada recibe un nombre corto, su perfil, como `personal`, y cada comando de cuenta empieza por él.
 
