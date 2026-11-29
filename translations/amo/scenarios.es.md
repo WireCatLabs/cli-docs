@@ -2,9 +2,9 @@
 title: "Escenarios paso a paso"
 ---
 
-Cada escenario es una tarea habitual en orden: los comandos que hay que ejecutar, para qué sirve cada uno y qué mirar en la respuesta. Los mismos escenarios están en la terminal: `amo guide` los enumera y `amo guide <name>` muestra uno.
+Cada escenario es una tarea habitual en orden: los comandos que hay que ejecutar, para qué sirve cada uno y qué mirar en la respuesta. Los mismos escenarios están en la terminal: `amo guide` los enumera y `amo guide first-sync` muestra uno.
 
-Los comandos que usan una cuenta empiezan por tu perfil, el nombre que diste a la cuenta al iniciar sesión: `amo <profile> …`.
+Los comandos que usan una cuenta empiezan por tu perfil, el nombre que diste a la cuenta al iniciar sesión, por ejemplo `amo personal …`.
 
 <a id="first-sync" />
 

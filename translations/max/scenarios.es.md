@@ -2,9 +2,9 @@
 title: "Escenarios paso a paso"
 ---
 
-Cada escenario es una tarea habitual en orden: los comandos que hay que ejecutar, para qué sirve cada uno y qué mirar en la respuesta. Los mismos escenarios están en la terminal: `max guide` los enumera y `max guide <name>` muestra uno.
+Cada escenario es una tarea habitual en orden: los comandos que hay que ejecutar, para qué sirve cada uno y qué mirar en la respuesta. Los mismos escenarios están en la terminal: `max guide` los enumera y `max guide agent-on-a-timer` muestra uno.
 
-Los comandos que usan una cuenta empiezan por tu perfil, el nombre que diste a la cuenta al iniciar sesión: `max <profile> …`.
+Los comandos que usan una cuenta empiezan por tu perfil, el nombre que diste a la cuenta al iniciar sesión, por ejemplo `max personal …`.
 
 <a id="agent-on-a-timer" />
 

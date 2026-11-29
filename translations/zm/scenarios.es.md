@@ -2,9 +2,9 @@
 title: "Escenarios paso a paso"
 ---
 
-Cada escenario es una tarea habitual en orden: los comandos que hay que ejecutar, para qué sirve cada uno y qué mirar en la respuesta. Los mismos escenarios están en la terminal: `zm guide` los enumera y `zm guide <name>` muestra uno.
+Cada escenario es una tarea habitual en orden: los comandos que hay que ejecutar, para qué sirve cada uno y qué mirar en la respuesta. Los mismos escenarios están en la terminal: `zm guide` los enumera y `zm guide archive-recordings` muestra uno.
 
-Los comandos que usan una cuenta empiezan por tu perfil, el nombre que diste a la cuenta al iniciar sesión: `zm <profile> …`.
+Los comandos que usan una cuenta empiezan por tu perfil, el nombre que diste a la cuenta al iniciar sesión, por ejemplo `zm personal …`.
 
 <a id="archive-recordings" />
 

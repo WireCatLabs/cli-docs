@@ -2,7 +2,7 @@
 title: "Escenarios paso a paso"
 ---
 
-Cada escenario es una tarea habitual en orden: los comandos que hay que ejecutar, para qué sirve cada uno y qué mirar en la respuesta. Los mismos escenarios están en la terminal: `wcat guide` los enumera y `wcat guide <name>` muestra uno.
+Cada escenario es una tarea habitual en orden: los comandos que hay que ejecutar, para qué sirve cada uno y qué mirar en la respuesta. Los mismos escenarios están en la terminal: `wcat guide` los enumera y `wcat guide decision-trail` muestra uno.
 
 <a id="decision-trail" />
 

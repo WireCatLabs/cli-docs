@@ -42,13 +42,14 @@ describe("scenarioPage", () => {
     const page = scenarioPage({ name: "tg" }, [scenario], [wcat])
     expect(page).toContain('<a id="catch-up" />\n\n## Catch up after a day away')
     expect(page).toContain("1. ```sh\n   tg review 'date>1d'\n   ```\n\n   every message since &lt;yesterday>")
-    expect(page).toContain("`tg <profile> …`")
+    expect(page).toContain("such as `tg personal …`")
+    expect(page).toContain("`tg guide` lists them, and `tg guide catch-up` prints one")
     expect(page).toContain("In the terminal: `tg guide catch-up`")
     expect(page).toContain("(https://wirecat.dev/en/docs/wcat/scenarios#person-brief): `wcat guide person-brief`")
   })
 
   it("leaves out the profile line for a tool without profiles", () => {
-    expect(scenarioPage({ name: "tg", profile: false }, [scenario])).not.toContain("<profile>")
+    expect(scenarioPage({ name: "tg", profile: false }, [scenario])).not.toContain("tg personal")
   })
 
   it("links a wcat scenario only from the tools its steps run", () => {
