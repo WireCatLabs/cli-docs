@@ -79,7 +79,7 @@
     }
   },
   "attio": {
-    "version": "0.10.0",
+    "version": "0.11.0",
     "manifestSha256": "a7419d9a96842dd4bc5e7f7af3ecc49a32207c152a1abc974392542c32a905e0",
     "bin": "wcat-attio",
     "bins": ["attio", "wcat-attio"],
@@ -244,7 +244,7 @@
     }
   },
   "drive": {
-    "version": "0.81.0",
+    "version": "0.81.1",
     "manifestSha256": "dc210313bfce50ef6451e900a2e4d9956680d1aae3d3cb275b790347ae364bba",
     "bin": "wcat-drive",
     "bins": ["drive", "wcat-drive"],
@@ -322,7 +322,7 @@
     }
   },
   "files": {
-    "version": "0.2.0",
+    "version": "0.3.0",
     "manifestSha256": "22d04857a6e3fa84675cce5022b6ec7d6b49c84ecf6c03feb54183f2cbe1457c",
     "bin": "wcat-files",
     "bins": ["files", "wcat-files"],
@@ -373,7 +373,7 @@
     }
   },
   "gcal": {
-    "version": "0.38.0",
+    "version": "0.39.0",
     "manifestSha256": "d53f4c77a34e6bd6a769daaa19063284c9ca1f4267b3b0854fbe34dc65ab68f9",
     "bin": "wcat-gcal",
     "bins": ["gcal", "wcat-gcal"],
@@ -451,7 +451,7 @@
     }
   },
   "hubspot": {
-    "version": "0.10.0",
+    "version": "0.11.0",
     "manifestSha256": "0e2a89beec3c5fc11d25b1491d72dffddc951c22dfb0b92ba66f22a89dec757d",
     "bin": "wcat-hubspot",
     "bins": ["hubspot", "wcat-hubspot"],
@@ -530,7 +530,7 @@
     }
   },
   "linear": {
-    "version": "0.7.0",
+    "version": "0.8.0",
     "manifestSha256": "ca4db46f147eea3b21e8e4ee7a5f276fb3f007fbfe3b73e13be41601f5052b5c",
     "bin": "wcat-linear",
     "bins": ["linear", "wcat-linear"],
@@ -602,7 +602,7 @@
     }
   },
   "mail": {
-    "version": "0.39.0",
+    "version": "0.40.0",
     "manifestSha256": "6be311f326260c24f0a1a2f0146f06f9329063d7c88ef46aa8646c7d1d557fbc",
     "bin": "wcat-mail",
     "bins": ["mail", "wcat-mail"],
@@ -700,7 +700,7 @@
     }
   },
   "max": {
-    "version": "0.124.0",
+    "version": "0.126.0",
     "manifestSha256": "8365ebbec4658c28f9253bdc836e448c82267e37acda67e4860d17e2dc716fbe",
     "bin": "wcat-max",
     "bins": ["max", "wcat-max"],
@@ -787,7 +787,7 @@
     }
   },
   "notion": {
-    "version": "0.12.0",
+    "version": "0.13.0",
     "manifestSha256": "dfdf0137ff4607fa5062eb1fccf1419a641708bb65075302b6025058311258f7",
     "bin": "wcat-notion",
     "bins": ["notion", "wcat-notion"],
@@ -866,7 +866,7 @@
     }
   },
   "pbx": {
-    "version": "0.13.0",
+    "version": "0.14.0",
     "manifestSha256": "dc3672d883b9e61b9fad9f6260c570393f675bdeff72c2ceaaa8a86a81eb3fb5",
     "bin": "wcat-pbx",
     "bins": ["pbx", "wcat-pbx"],
@@ -961,7 +961,7 @@
     }
   },
   "slk": {
-    "version": "0.5.0",
+    "version": "0.6.0",
     "manifestSha256": "ceee472b39613ed7b4d748bc71fa4d88ff8369d42c4a1eea9557a7cfeb687e97",
     "bin": "wcat-slk",
     "bins": ["slk", "wcat-slk"],
@@ -1034,7 +1034,7 @@
     }
   },
   "tg": {
-    "version": "0.140.0",
+    "version": "0.141.0",
     "manifestSha256": "af5009973197562fb649706b5ba80c0d27b80bcba5bc5d3a4756eda20bd2f606",
     "bin": "wcat-tg",
     "bins": ["tg", "wcat-tg"],
@@ -1121,7 +1121,7 @@
     }
   },
   "wa": {
-    "version": "0.51.0",
+    "version": "0.52.0",
     "manifestSha256": "923bba646e563a9938f03539d2d09f53c28193b1050a743db495bcc259f9c62b",
     "bin": "wcat-wa",
     "bins": ["wa", "wcat-wa"],
@@ -1197,8 +1197,8 @@
     }
   },
   "wcat": {
-    "version": "1.1.0",
-    "manifestSha256": "facb675b98dfbd3b92939931eb73ffbdc40247e1d91e99c25262e68b69f7fd67",
+    "version": "3.0.0",
+    "manifestSha256": "d4749249cf32b899190bb5798bdae2580735012e1291121bd7cb70f4b598d73d",
     "bin": "wcat-wirecat",
     "bins": ["wcat-wirecat"],
     "desktop": {
@@ -1249,7 +1249,7 @@
     }
   },
   "wordpress": {
-    "version": "0.6.0",
+    "version": "0.7.0",
     "manifestSha256": "8f703d284c152571f9b4c8f8469fef5a81944defdd6b089e1a34a2bc28d17e64",
     "bin": "wcat-wordpress",
     "bins": ["wcat-wordpress", "wordpress"],
@@ -1323,7 +1323,7 @@
     }
   },
   "ydisk": {
-    "version": "0.11.0",
+    "version": "0.12.0",
     "manifestSha256": "5ed422098254037d01cc545ef239792bd5c041b03c1d24016c3e2653c7e67382",
     "bin": "wcat-ydisk",
     "bins": ["wcat-ydisk", "ydisk"],
@@ -1402,7 +1402,7 @@
     }
   },
   "zm": {
-    "version": "0.84.0",
+    "version": "0.84.1",
     "manifestSha256": "fa130cf49ebf15f5cd6d3d86241e680fb33063410ec2ef96a591c0b658df1785",
     "bin": "wcat-zm",
     "bins": ["wcat-zm", "zm"],

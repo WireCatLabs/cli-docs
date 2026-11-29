@@ -6,7 +6,7 @@ Instala wcat en unos minutos y comprueba que funciona. La instalación no inicia
 ningún servicio en segundo plano y no lee tus notas ni tu correo. wcat lee una carpeta solo después de que la añadas y
 ejecutes `wcat sync`, y la sincronización periódica es un paso aparte que activas con `wcat jobs start`.
 
-Necesitas Node.js, el programa que ejecuta wcat, en Linux. npm descarga el paquete **`@wirecat/wirecat`** y añade el
+Necesitas Node.js, el programa que ejecuta wcat, en Linux. pnpm o npm descarga el paquete **`@wirecat/wirecat`** y añade el
 comando **`wcat`** a tu ordenador. Después, un skill, un breve conjunto de instrucciones, explica a tu agente de IA
 cómo usar wcat. wcat guarda el texto en el almacén local, un archivo de base de datos en tu ordenador que comparte
 con [tg](https://github.com/WireCatLabs/tg-cli), [max](https://github.com/WireCatLabs/max-cli) y las demás
@@ -27,7 +27,7 @@ herramientas de WireCat.
 
 ## Qué necesita
 
-- **Node.js 22.16+ (rama 22.x) o 24+**, con npm. Node.js 23 no es compatible. Si no lo tienes, pide ayuda a tu agente o descárgalo de [nodejs.org](https://nodejs.org). El comando también funciona con **Bun**.
+- **Node.js 22.16+ (rama 22.x) o 24+**, con pnpm o npm. Node.js 23 no es compatible. Si no lo tienes, pide ayuda a tu agente o descárgalo de [nodejs.org](https://nodejs.org). El comando también funciona con **Bun**.
 - Linux. macOS y Windows aún no se han probado.
 - Unos 250 MB de disco para la instalación. La mayor parte es código compartido de WireCat: gráficos, reconocimiento de voz y decodificadores de audio.
 
@@ -46,23 +46,24 @@ Cada fuente necesita algo más, solo cuando vayas a utilizarla:
 **Lo más fácil: pídeselo a tu agente.**
 
 ```text prompt
-Install wcat with npm install -g @wirecat/wirecat, then run wcat skill install --for all.
-Check Node.js and npm first and help me set them up if needed.
+Install wcat with pnpm add -g @wirecat/wirecat, then run wcat-wirecat skill install --for all.
+Check Node.js and pnpm first and help me set them up if needed.
 Then run wcat --version and wcat --help and tell me if it works.
 ```
 
 **O instálalo personalmente:**
 
 ```sh
-npm install -g @wirecat/wirecat
-wcat skill install --for all     # puts wcat's skill where your agents read it
+pnpm add -g @wirecat/wirecat --config.minimumReleaseAgeExclude='@wirecat/*'
+wcat-wirecat skill install --for all   # the agent skill; this first start also adds the `wcat` command
 ```
 
-npm 11.17 y posteriores avisan de scripts de instalación no incluidos en `allowScripts`; con npm 11 todavía se ejecutan.
-npm 12 los bloquea. Ejecuta el comando `npm install -g --allow-scripts=…` que npm muestra bajo el aviso;
-permite solo los paquetes nombrados, una vez. Después ejecuta `wcat skill install --for all` para instalar el skill.
-En Windows, abre un terminal nuevo si no se encuentra `wcat`. Con pnpm o Bun, usa `pnpm add -g @wirecat/wirecat`
-o `bun add -g @wirecat/wirecat`, seguido del mismo `wcat skill install --for all`.
+pnpm guarda una sola copia de cada paquete para todas las herramientas de WireCat. Solo instala versiones publicadas
+hace al menos un día, y `minimumReleaseAgeExclude` quita esa espera para los paquetes de WireCat. wcat no tiene
+script de instalación, así que la instalación añade solo `wcat-wirecat`. El comando `wcat` lo escribe el primer
+comando de `wcat-wirecat` o de cualquier otra herramienta de WireCat; `--version` solo no cuenta, responde sin iniciar
+la herramienta. npm y Bun también sirven: `npm install -g @wirecat/wirecat` o `bun add -g @wirecat/wirecat`, y después
+la misma segunda línea. En Windows, abre un terminal nuevo si no se encuentra `wcat`.
 
 Para probarlo sin instalarlo (sigue necesitando Node.js):
 
@@ -99,7 +100,7 @@ Después, [añade más carpetas](https://wirecat.dev/en/docs/files). Tus chats l
 herramientas: configura [tg](https://github.com/WireCatLabs/tg-cli), [max](https://github.com/WireCatLabs/max-cli) o
 wa para Telegram, MAX o WhatsApp, y [mail](./mail.md) para el correo. wcat busca en ellos en cuanto se guardan.
 
-**El skill del agente.** `wcat skill install --for all` coloca el skill de wcat en las carpetas de Claude Code (`~/.claude/skills/wcat/`) y de Codex o Gemini CLI (`~/.agents/skills/wcat/`); `--for claude` o `--for agents` lo instala para un solo destino. `wcat skill show` lo muestra. Una instalación global con npm hace lo mismo solo cuando `WCAT_INSTALL_AGENT` indica dónde: `all`, `claude`, `codex`, `cursor` o `gemini`; si no está definida o vale `none`, no instala ningún skill.
+**El skill del agente.** `wcat skill install --for all` coloca el skill de wcat en las carpetas de Claude Code (`~/.claude/skills/wcat/`) y de Codex o Gemini CLI (`~/.agents/skills/wcat/`); `--for claude` o `--for agents` lo instala para un solo destino. `wcat skill show` lo muestra. Instalar el paquete no instala el skill.
 
 ## Windows
 
@@ -183,7 +184,7 @@ La desinstalación elimina el comando wcat y conserva tus datos. Sigue este orde
 
 ```sh
 wcat jobs stop                       # if you turned on the timer: removes it while wcat still exists
-npm uninstall -g @wirecat/wirecat   # or pnpm remove -g, or bun remove -g
+pnpm remove -g @wirecat/wirecat    # or npm uninstall -g, or bun remove -g
 rm -rf ~/.claude/skills/wcat ~/.agents/skills/wcat   # the agent skill
 rm -rf ~/.config/wcat ~/.local/share/wcat ~/.cache/wcat   # wcat's settings, state and cache
 ```

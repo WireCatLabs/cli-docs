@@ -139,6 +139,9 @@
       "es": "Tu correo, mensajes, reuniones y notas en un solo lugar para tu agente de IA: búsqueda, personas, tareas y recuerdos, en tu ordenador."
     },
     "docsRef": "v1.0.0",
+    "guideRefs": {
+      "installation": "40f6e9b0996428b328b51a0846021f31ddb22b85"
+    },
     "profile": false
   },
   {

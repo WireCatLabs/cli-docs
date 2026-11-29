@@ -153,13 +153,12 @@ Abre de nuevo la terminal o reinicia un agente que ya estuviera ejecutándose si
 
 ### No hay scripts de instalación que permitir
 
-Telegram, WhatsApp y MAX se instalan sin ejecutar ningún script, así que ni pnpm ni npm te piden
+Telegram, WhatsApp, MAX y wcat se instalan sin ejecutar ningún script, así que ni pnpm ni npm te piden
 aprobar nada. Las versiones antiguas mostraban `install scripts not yet covered by allowScripts` con
 npm, o `Ignored build scripts` con pnpm. Actualiza la herramienta y el aviso desaparece.
 
-wcat aún tiene un pequeño script de instalación. Con npm añade el comando `wcat`. Con pnpm, ejecuta
-una vez `wcat-wirecat skill install --for all` tras la instalación: ese primer arranque añade `wcat`
-y da a tus agentes sus instrucciones.
+Para wcat, ejecuta una vez `wcat-wirecat skill install --for all` tras la instalación: ese primer
+arranque añade el comando `wcat` y da a tus agentes sus instrucciones.
 
 <a id="several-tools" />
 

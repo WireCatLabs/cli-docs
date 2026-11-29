@@ -79,7 +79,7 @@ tg personal setup --agent codex
 
 ### Аккаунт уже подключен
 
-`tg personal setup` с выбранным агентом уже поставил навык. Если агент уже видит `tg-cli`, этот шаг можно пропустить. Глобальная установка `tg`, `max`, `wa` или `wcat` через npm ставит навык, только если переменная инструмента называет агента. Это `TG_INSTALL_AGENT`, `MAX_INSTALL_AGENT`, `WA_INSTALL_AGENT` и `WCAT_INSTALL_AGENT`, и каждая принимает `all`, `claude`, `codex`, `cursor` или `gemini`. Установщик Windows одной командой для `tg` и `max` ставит его, если не передать `-Agent none`. `zm` и `drive` ставят навык только по запросу: после `npm install -g` выполните `zm skill install` или `drive skill install`. Чтобы добавить или обновить инструкцию без повторного входа:
+`tg personal setup` с выбранным агентом уже поставил навык. Если агент уже видит `tg-cli`, этот шаг можно пропустить. Глобальная установка `tg`, `max`, `wa` или `wcat` не ставит навык: его ставит команда инструмента `skill install --for all`. Установщик Windows одной командой для `tg` и `max` ставит его, если не передать `-Agent none`. `zm` и `drive` ставят навык только по запросу: после `npm install -g` выполните `zm skill install` или `drive skill install`. Чтобы добавить или обновить инструкцию без повторного входа:
 
 ```sh
 tg skill install

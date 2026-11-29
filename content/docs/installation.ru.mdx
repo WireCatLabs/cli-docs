@@ -153,13 +153,12 @@ pnpm setup
 
 ### Разрешать скрипты установки не нужно
 
-Telegram, WhatsApp и MAX ставятся без скриптов установки, поэтому ни pnpm, ни npm не просят ничего
+Telegram, WhatsApp, MAX и wcat ставятся без скриптов установки, поэтому ни pnpm, ни npm не просят ничего
 разрешить. Старые версии писали `install scripts not yet covered by allowScripts` в npm или
 `Ignored build scripts` в pnpm. Обновите инструмент, и предупреждение исчезнет.
 
-У wcat пока остался небольшой скрипт установки. С npm он добавляет команду `wcat`. С pnpm один раз
-выполните после установки `wcat-wirecat skill install --for all`: первый запуск добавит `wcat` и
-поставит агентам инструкции.
+Для wcat один раз выполните после установки `wcat-wirecat skill install --for all`: первый запуск
+добавит команду `wcat` и поставит агентам инструкции.
 
 <a id="several-tools" />
 

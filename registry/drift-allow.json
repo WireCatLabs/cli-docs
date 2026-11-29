@@ -346,17 +346,5 @@
     "key": "signIn.methods",
     "why": "bitrix24-cli 0.30.0 names the same two methods. Desktop's local application method also has `minVersion` (0.14.0), the oldest b24 that signs in as a local application, which the manifest has no field for (cli-base 2.1.0).",
     "until": "2027-01-15"
-  },
-  {
-    "tool": "files",
-    "key": "mcpServer",
-    "why": "Desktop 0.10.0 catalog, fixed in the next Desktop release.",
-    "until": "2026-12-31"
-  },
-  {
-    "tool": "files",
-    "key": "tagline",
-    "why": "Desktop 0.10.0 catalog, fixed in the next Desktop release.",
-    "until": "2026-12-31"
   }
 ]
