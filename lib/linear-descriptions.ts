@@ -13,6 +13,8 @@ export const linearDescriptions: Record<string, Record<string, string>> = {
     security: "Where the Linear CLI keeps your personal API key, what reaches Linear and what a run record hides.",
     changelog: "Read Linear CLI release notes, including new capabilities, changes and fixes.",
     roadmap: "See what the Linear CLI does today and what it does not do yet, such as sign-in in the browser.",
+    mcp: "Give your Linear issues to an agent that cannot run commands, such as Claude Desktop, over MCP.",
+    permissions: "Choose what an agent may change in Linear and which checks hold whatever the settings say.",
   },
   ru: {
     compare:
@@ -27,6 +29,8 @@ export const linearDescriptions: Record<string, Record<string, string>> = {
     security: "Где Linear CLI хранит персональный API-ключ, что уходит в Linear и что скрывает запись запуска.",
     changelog: "История изменений Linear CLI: новые возможности, изменения и исправления.",
     roadmap: "Что Linear CLI умеет сейчас и чего пока нет, например входа через браузер.",
+    mcp: "Дайте тикеты Linear агенту, который не запускает команды, например Claude Desktop, через MCP.",
+    permissions: "Выберите, что агент может менять в Linear, и какие проверки действуют при любых настройках.",
   },
   es: {
     compare:
@@ -44,5 +48,7 @@ export const linearDescriptions: Record<string, Record<string, string>> = {
     security: "Dónde guarda la CLI de Linear tu clave de API personal, qué llega a Linear y qué oculta un registro.",
     changelog: "Lee las notas de versión de la CLI de Linear: novedades, cambios y correcciones.",
     roadmap: "Mira qué hace ya la CLI de Linear y qué no hace todavía, como iniciar sesión en el navegador.",
+    mcp: "Da tus incidencias de Linear por MCP a un agente que no ejecuta comandos, como Claude Desktop.",
+    permissions: "Elige qué puede cambiar un agente en Linear y qué controles valen digan lo que digan los ajustes.",
   },
 }
