@@ -33,7 +33,8 @@ Mover y borrar se puede deshacer, y un correo a cualquiera que no seas tú esper
 - **Un buzón ordenado, con deshacer.** Mover, marcar y borrar ocurren en el servidor de correo. Lo borrado va a la
   papelera, y un movimiento o un borrado se puede deshacer mientras siga ahí.
 - **Borradores y respuestas que apruebas.** Tu agente guarda un borrador en tu propia carpeta de Borradores, así que
-  lo ves en cualquier aplicación de correo. Un correo a cualquiera que no seas tú te pregunta antes.
+  lo ves en cualquier aplicación de correo. En una terminal, un correo a cualquiera que no seas tú espera tu sí. Por
+  MCP, el agente no puede enviarlo hasta que lo permitas.
 - **Correo junto a tus chats.** El mismo almacén guarda tu historial de Telegram, MAX y WhatsApp, así que
   [wcat](/es/docs/wcat/mail) busca en el correo junto con tus chats y notas.
 

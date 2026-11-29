@@ -3,27 +3,25 @@ title: "Google Drive: empieza aquí"
 description: "Copia en tu ordenador las carpetas de Google Drive que elijas, para que tu agente de IA busque en tus Docs, Sheets y PDF sin conexión y cite la fuente."
 ---
 
-Tus propuestas, presupuestos y actas de reuniones están en Google Docs, Sheets y archivos PDF de Google Drive. La
-herramienta de línea de comandos `drive` copia el texto de las carpetas que elijas a tu ordenador, para que tu agente
-de IA pueda buscar en ellas y usarlas como contexto, incluso sin internet.
+Pregunta a tu agente de IA dónde se escribió una decisión y obtén el pasaje exacto con un enlace al documento de Google.
+Tus propuestas, presupuestos y actas de reuniones de las carpetas de Google Drive que elijas se guardan como texto en tu
+ordenador, así que el agente busca en ellas incluso sin internet. Cada sincronización trae las ediciones más recientes.
 
-Un agente con acceso a tus documentos encuentra el pasaje donde se escribió una decisión, lo cita y te da el título del
-documento y su enlace de Google. También puede leer un árbol de carpetas, enumerar los archivos que no pudo leer y
-cambiar un archivo de Google cuando se lo permitas.
+El agente cita el pasaje y da el título del documento y su enlace de Google. Enumera los archivos que no pudo leer. Si
+se lo permites, también puede cambiar un Doc o una hoja de Sheets.
 
-`drive` guarda la copia en el almacén local, un archivo de base de datos SQLite en tu ordenador que comparten todas
-las herramientas de WireCat. Tus chats, tu correo y tus notas también están ahí, así que [wcat](/es/docs/wcat) puede
-encontrar un documento junto con la conversación sobre él. Para empezar, necesitas una cuenta de Google con acceso a
-las carpetas.
+`drive` es la herramienta de línea de comandos que copia esas carpetas. Las guarda en el almacén local, el único archivo
+de base de datos de tu ordenador que comparten todas las herramientas de WireCat, así que [wcat](/es/docs/wcat)
+encuentra un documento junto con la conversación sobre él. Necesitas una cuenta de Google con acceso a las carpetas.
+Cada cuenta conectada recibe un nombre corto, su perfil, como `personal`, y cada comando de cuenta empieza por él.
 
 **En esta página:**
 
 1. [Qué obtienes](#qué-obtienes)
-2. [Dos palabras que conviene saber](#dos-palabras-que-conviene-saber)
-3. [Conecta y copia una carpeta](#conecta-y-copia-una-carpeta)
-4. [Qué contiene la copia](#qué-contiene-la-copia)
-5. [Qué lee](#qué-lee)
-6. [Encuentra una guía para tu tarea](#encuentra-una-guía-para-tu-tarea)
+2. [Conecta y copia una carpeta](#conecta-y-copia-una-carpeta)
+3. [Qué contiene la copia](#qué-contiene-la-copia)
+4. [Qué lee](#qué-lee)
+5. [Encuentra una guía para tu tarea](#encuentra-una-guía-para-tu-tarea)
 
 ## Qué obtienes
 
@@ -40,14 +38,6 @@ las carpetas.
   aparte.
 - **Tu agente conectado.** Instala la skill de la herramienta para un agente de terminal como Claude Code, o sirve la
   herramienta por MCP a una aplicación que se conecta a servidores MCP.
-
-## Dos palabras que conviene saber
-
-Un **perfil** nombra una cuenta de Google conectada, como `personal` o `work`. Cada comando de cuenta lo indica.
-
-La **copia local** es el texto, los datos de los archivos y tus propias notas guardados en el ordenador donde se ejecuta
-`drive`. Está separada de los archivos de Google. La búsqueda lee la copia local. Una sincronización trae las ediciones
-más recientes.
 
 ## Conecta y copia una carpeta
 

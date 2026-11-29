@@ -3,26 +3,25 @@ title: "Google Drive: start here"
 description: "Copy the Google Drive folders you choose to your computer, so your AI agent searches your Docs, Sheets and PDFs offline and quotes the source."
 ---
 
-Your proposals, budgets and meeting notes live in Google Docs, Sheets and PDF files on Google Drive. The `drive`
-command-line tool copies the text of the folders you choose to your computer, so your AI agent can search them and
-use them as context, even without the internet.
+Ask your AI agent where a decision was written down, and get the exact passage with a link to the Google document. Your
+proposals, budgets and meeting notes from the Google Drive folders you choose are kept as text on your computer, so the
+agent searches them even without the internet. Each sync brings in newer edits.
 
-An agent with access to your documents finds the passage where a decision was written down, quotes it, and gives
-you the document's title and its Google link. It can also read a folder tree, list the files it could not read, and
-change a Google file when you allow it.
+The agent quotes the passage and gives the document's title and Google link. It lists the files it could not read. When
+you allow it, it can also change a Doc or a Sheet.
 
-`drive` keeps the copy in the local store, one SQLite database file on your computer that every WireCat tool shares.
-Your chats, mail and notes are there too, so [wcat](/en/docs/wcat) can find a document together with the conversation
-about it. To start, you need a Google account with access to the folders.
+`drive` is the command-line tool that copies those folders. It keeps them in the local store, the one database file on
+your computer that every WireCat tool shares, so [wcat](/en/docs/wcat) finds a document together with the chat about it.
+You need a Google account with access to the folders. Each connected account gets a short name, its profile, such as
+`personal`, and every account command starts with it.
 
 **On this page:**
 
 1. [What you get](#what-you-get)
-2. [Two words to know](#two-words-to-know)
-3. [Connect and copy a folder](#connect-and-copy-a-folder)
-4. [What the copy contains](#what-the-copy-contains)
-5. [What it reads](#what-it-reads)
-6. [Find a guide for your task](#find-a-guide-for-your-task)
+2. [Connect and copy a folder](#connect-and-copy-a-folder)
+3. [What the copy contains](#what-the-copy-contains)
+4. [What it reads](#what-it-reads)
+5. [Find a guide for your task](#find-a-guide-for-your-task)
 
 ## What you get
 
@@ -38,13 +37,6 @@ about it. To start, you need a Google account with access to the folders.
   editing an uploaded Word, Excel or text file in place, copying or moving files need a separate write grant.
 - **Your agent connected.** Install the tool's skill for a terminal agent such as Claude Code, or serve the tool over
   MCP to an app that connects to MCP servers.
-
-## Two words to know
-
-A **profile** names one connected Google account, such as `personal` or `work`. Every account command names it.
-
-The **local copy** is the text, the details and your own notes saved on the computer where `drive` runs. It is
-separate from the files on Google. Search reads the local copy. A sync brings in newer edits.
 
 ## Connect and copy a folder
 

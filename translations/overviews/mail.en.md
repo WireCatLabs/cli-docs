@@ -34,7 +34,8 @@ you. Moves and deletions can be undone, and mail to anyone but you waits for you
 - **A tidier mailbox, with undo.** Moves, flags and deletion happen on the mail server. Deleted mail goes to Trash,
   and a move or a deletion can be undone while Trash still holds it.
 - **Drafts and replies you approve.** Your agent saves a draft in your own Drafts folder, so it shows in every mail
-  app. Mail to anyone but you asks you first.
+  app. At a terminal, mail to anyone but you asks you first. Over MCP an agent's mail to anyone but you is refused
+  until you allow it.
 - **Mail beside your chats.** The same store holds your Telegram, MAX and WhatsApp history, so
   [wcat](/en/docs/wcat/mail) searches mail together with your chats and notes.
 

@@ -5,12 +5,14 @@ title: "Comparado con otras herramientas"
 <a id="features" />
 <a id="when-another-tool-fits-better" />
 
-`gcal` es una línea de comandos y un servidor MCP para el Google Calendar de tu propia cuenta. Esta página lo pone
-junto a las otras líneas de comandos, servidores MCP y conectores de asistentes que leen un Google Calendar, para que
-veas cuál encaja con tu trabajo. Las marcas de `gcal` salen de su versión 0.31.0, sus comandos y su código, revisados
-el 16 de noviembre de 2026; se revisan de nuevo en cada versión. Las marcas de las demás herramientas salen de sus
-propios README, documentación y código, revisados el 27 de octubre de 2026, y el 16 de noviembre de 2026 para las filas de Google Meet. No se inició sesión en ninguna ni se
-probó nada en vivo, y una herramienta puede hacer más de lo que dicen sus páginas.
+Elige cómo lee tu agente de IA tu Google Calendar según la tarea que necesitas. Algunas herramientas funcionan en la
+nube o dentro de un asistente y no piden nada en tu ordenador. `gcal` guarda una copia de los calendarios que eliges en
+tu ordenador, así que el agente busca en ellos incluso sin internet y reconoce a los asistentes por tus otras
+herramientas de WireCat.
+
+`gcal` encaja si quieres tu calendario en tu ordenador y decidir qué puede cambiar el agente. El conector de Claude
+encaja si quieres ayuda con tu calendario en Claude en la web o en el móvil, sin instalar nada. gcalcli encaja si
+quieres una vista de semana o de mes en la terminal.
 
 Las herramientas:
 
@@ -30,6 +32,9 @@ Las herramientas:
   integrado en Claude; no hay nada que instalar.
 
 ✅ sí · 🟡 en parte · ❌ no · ➖ no está en su documentación · n/a no aplica
+
+Las marcas salen de la documentación y el código de cada herramienta, revisados en octubre y noviembre de 2026. Una
+herramienta puede hacer más de lo que dicen sus páginas.
 
 ## Funciones
 
@@ -93,7 +98,7 @@ Notas sobre la columna de `gcal`:
   y no está cancelada, rechazada, marcada como libre ni es un bloque de lugar de trabajo. Los eventos de todo el día y
   las reuniones seguidas nunca se solapan. Con `--source all` compara reuniones entre tus cuentas de Google, así que
   encuentra una reunión de trabajo que choca con una personal.
-- **La aplicación de Google de WireCat.** Desde la versión 0.20.0, `gcal` inicia sesión con la aplicación de Google
+- **La aplicación de Google de WireCat.** `gcal` inicia sesión con la aplicación de Google
   de WireCat, así que no necesitas un proyecto de Google Cloud. Hacer pública una aplicación de Google compartida para
   Calendar es complejo, así que Google puede rechazar el inicio de sesión con ella. Por eso esta fila queda en parte. Tu
   propia aplicación lo evita, y la guía
@@ -166,7 +171,7 @@ Notas sobre la columna de `gcal`:
   calendario entero o dárselo a otra cuenta siguen rechazados hasta que los permitas. Para que te pregunte o para
   impedir escrituras, pon los permisos del perfil en `ask`, `deny`
   o `readonly` (por ejemplo `permissions.events.create ask` o `permissions.api.calendar.acl deny`), o inicia el
-  servidor con `mcp serve --permission` para endurecer una clave solo en ese servidor. Desde la versión 0.21.0, los
+  servidor con `mcp serve --permission` para endurecer una clave solo en ese servidor. Los
   métodos de eventos del `api` en bruto responden a las mismas claves `events`, así que una clave que niegas tampoco se
   alcanza con `api`.
 - **Texto de las invitaciones.** Cualquiera puede enviarte una invitación, así que su título, notas y lugar son
