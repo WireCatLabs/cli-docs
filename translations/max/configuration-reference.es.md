@@ -5,17 +5,23 @@ title: "Referencia de configuración"
 <a id="prioridad-de-los-ajustes" />
 <a id="comprobar-el-resultado" />
 
-Esta página es necesaria cuando necesita el nombre exacto, el tipo, el valor predeterminado o el alcance de una configuración, o el nombre de una variable de entorno. Esto enumera todas las configuraciones que lee `max`, todas las formas de anularlas y qué valor gana. Para cambios regulares y un archivo de ejemplo, comience con [guía de configuración](./configuration.md). El comportamiento de los comandos, códigos de salida y retorno se describe en [contrato CLI](./cli-contract.md).
+Encuentre el nombre exacto, el tipo, el valor predeterminado y el alcance de cualquier configuración de `max`, el nombre de su variable de entorno y qué valor gana. Para cambios regulares y un archivo de ejemplo, comience con [guía de configuración](./configuration.md). El comportamiento de los comandos, la salida y los códigos de retorno se describe en [contrato CLI](./cli-contract.md).
 
-Palabras que aparecen en la página:
+El archivo de configuración se divide en secciones: `defaults` es válido para todos los perfiles, `profiles.<имя>` para un perfil, `personal.*` solo para comandos de cuenta personal y `bot.*` solo para comandos de bot. Una configuración fuera de su alcance es un error. La fuente es de dónde proviene el valor actual: parámetro, variable de entorno, sección de archivo o valor integrado.
 
-- **Sección** — parte del archivo de configuración. `defaults` es válido para todos los perfiles, `profiles.<имя>` - para un perfil, `personal.*` - sólo para comandos de cuenta personal, `bot.*` - sólo para comandos de bot.
-- **Alcance**: secciones donde la configuración es válida. Configurar fuera de su alcance es un error.
-- **Fuente**: de dónde proviene el valor actual: parámetro, variable de entorno, sección de archivo o valor integrado.
+Los ajustes no deben contener secretos: el archivo no tiene campos para tokens, números de teléfono ni identificadores de chat. Un breve ejemplo de archivo y uno completo, con todos los apartados y una explicación de cada parte, lo puedes encontrar en [guía de configuración](./configuration.md#пример-файла-настроек).
 
-Los ajustes no deben contener secretos: el archivo no tiene campos para tokens, números de teléfono ni identificadores de chat.
+**En esta página:**
 
-Un breve ejemplo de archivo y uno completo, con todos los apartados y una explicación de cada parte, lo puedes encontrar en [guía de configuración](./configuration.md#пример-файла-настроек).
+1. Qué valor tiene prioridad
+2. Ajustes efectivos
+3. Archivo
+4. Permisos
+5. Cambiar sin abrir el archivo
+6. Las erratas son errores
+7. Variables de entorno
+8. Configuración temporal separada
+9. Tipos y ámbitos de las claves
 
 ## Qué valor tiene prioridad
 
@@ -108,7 +114,7 @@ Los nombres de los ajustes se escriben en snake_case: `sends_per_hour`, `keep_ru
 | `keep_successful_runs_for_days` | cuántos días se guardan los registros de ejecuciones correctas | — | `7` |
 | `keep_store_runs_for_days` | cuántos días se guardan los registros de ejecuciones correctas que cambiaron el almacén, incluso con `record: false` | — | `3` |
 | `runs_size_limit_mb` | cuántos megabytes puede ocupar la carpeta de ejecuciones; al superarlo se borran primero las correctas más antiguas | — | `200` |
-| `permissions` |niveles de derechos para recursos y comandos: `deny`, `readonly`, `ask`, `allow`; la clave más precisa tiene prioridad ([abajo](#права-доступа))|—; `--yes` y `--allow-dangerous` solo responden a `ask`, `deny` no eliminan|todo `allow`, excepto: eliminación, terminación de otras sesiones y algunos cambios irreversibles más - `ask`; respuestas automáticas `replies.send` – `deny`|
+| `permissions` |niveles de permisos para recursos y comandos: `deny`, `readonly`, `ask`, `allow`; la clave más precisa tiene prioridad ([permisos](#права-доступа))|—; `--yes` y `--allow-dangerous` solo responden a `ask`, `deny` no eliminan|todo `allow`, excepto: eliminación, terminación de otras sesiones y algunos cambios irreversibles más - `ask`; respuestas automáticas `replies.send` – `deny`|
 | `sends_per_hour` |cuántos mensajes puede enviar un perfil en una hora, junto con reenvíos, ediciones, pines con notificaciones, mensajes eliminados, personas agregadas a grupos y solicitudes aceptadas de membresía; over - falla con código `8`. **El límite de bot** se establece solo en la sección `bot`; sin él el bot no está limitado ([enviar protección](./security.md#защита-от-отправки-не-туда))| — |`30`, el bot no lo tiene|
 | `requests_per_minute` |cuántas solicitudes por minuto realiza el perfil a MAX, después de las primeras 10 seguidas, juntas en todos los procesos de este perfil; `0` - sin limitación ([límites y esperas](./limits.md))| `MAX_REQUESTS_PER_MINUTE` | `20` |
 | `serve` |¿Debo ejecutar `max personal serve` en segundo plano cuando el comando necesita MAX y no hay servidor? El servidor no comienza con `MAX_TOKEN`. Solo para cuenta personal| `--serve`, `--no-serve` | `true` |
@@ -133,7 +139,9 @@ No hay campo para `--timeout`: el presupuesto corresponde a una ejecución, no a
 
 **`--page` y `--all` no tienen campos de configuración.** Guardar una página sirve una vez y molesta después. Tampoco `--order` de `max personal contacts list` tiene un duplicado `contactOrder`. `--limit` sí, porque es una preferencia estable.
 
-## Permisos de acceso
+<a id="права-доступа"></a>
+
+## Permisos
 
 `permissions` es un objeto: cada tecla es una ruta de comando, cada valor es un nivel.
 
@@ -148,9 +156,9 @@ No hay campo para `--timeout`: el presupuesto corresponde a una ejecución, no a
 | `ask` | Pide confirmación en el terminal, con «no» por defecto ([más abajo](#вопрос-перед-изменением)) |
 | `allow` | Ejecuta la acción sin preguntar |
 
-**La clave es la ruta del comando**: `messages`, `messages.delete`, `messages.send`, `reactions`, `chats.members`, `contacts`, `account.sessions.end`. Comienza con el recurso: `messages`, `reactions`, `polls`, `topics`, `chats`, `contacts`, `account`, `bot`, `conversations`, `tags`, `mentions`, `search`, `searches`, `tasks`, `replies`, `attachments`, `stats`, `store` o `metadata`. `calls` y `stickers` solo tienen lectura y no tienen clave de permiso: `config set` responde con el código 2. Las claves del bot comienzan con `bot`, por ejemplo `bot.messages.send`. `config set` rechaza una clave de comando desconocida, incluso dentro de un objeto `permissions` completo, con el código 2. Si esa clave ya está escrita en el archivo, los comandos no se ejecutan: el `configuration_error` nombra la clave y el comando `config unset` que la quita. `config show`, `set` y `unset` siguen funcionando para que puedas reparar el archivo.
+**La clave es la ruta del comando**: `messages`, `messages.delete`, `messages.send`, `reactions`, `chats.members`, `contacts`, `account.devices.end`. Comienza con el recurso: `messages`, `reactions`, `polls`, `topics`, `chats`, `contacts`, `account`, `bot`, `conversations`, `tags`, `mentions`, `search`, `searches`, `tasks`, `replies`, `attachments`, `stats`, `store` o `metadata`. `calls` y `stickers` solo tienen lectura y no tienen clave de permiso: `config set` responde con el código 2. Las claves del bot comienzan con `bot`, por ejemplo `bot.messages.send`. `config set` rechaza una clave de comando desconocida, incluso dentro de un objeto `permissions` completo, con el código 2. Si esa clave ya está escrita en el archivo, los comandos no se ejecutan: el `configuration_error` nombra la clave y el comando `config unset` que la quita. `config show`, `set` y `unset` siguen funcionando para que puedas reparar el archivo.
 
-**Una clave más específica anula el recurso.** El ejemplo anterior permite leer y eliminar mensajes sin confirmación y desactiva otras escrituras en mensajes. Los contactos, chats, reacciones y otros recursos no se limitan a este ejemplo. `config show` muestra los derechos actuales y su fuente.
+**Una clave más específica anula el recurso.** El ejemplo anterior permite leer y eliminar mensajes sin confirmación y desactiva otras escrituras en mensajes. Los contactos, chats, reacciones y otros recursos no se limitan a este ejemplo. `config show` muestra los permisos actuales y su fuente.
 
 Los permisos de distintas secciones se combinan, pero **primero cuenta la sección más cercana y después la longitud de la clave**. Una clave del perfil sustituye esa clave y todas sus descendientes en `personal.defaults`, `bot.defaults` y `defaults`. El perfil `agent` del ejemplo no elimina mensajes: su `messages` sustituye `messages.delete` de `defaults`.
 
@@ -163,7 +171,7 @@ Los permisos de distintas secciones se combinan, pero **primero cuenta la secci�
 
 Funciona en ambos sentidos: `messages: allow` en el perfil también anula `messages.delete: deny` de `defaults`, y entonces eliminar vuelve a preguntar, como por defecto.
 
-**De forma predeterminada, todo está permitido excepto algunos cambios que son difíciles de deshacer.** Preguntado por: `messages.delete`, `bot.messages.delete`, `chats.delete`, `chats.clear`, `topics.enable`, `topics.delete` y `account.sessions.end`. Las respuestas automáticas no se envían hasta que usted permita: `replies.send` - `deny`.
+**De forma predeterminada, todo está permitido excepto algunos cambios que son difíciles de deshacer.** Preguntado por: `messages.delete`, `bot.messages.delete`, `chats.delete`, `chats.clear`, `topics.enable`, `topics.delete` y `account.devices.end`. Las respuestas automáticas no se envían hasta que usted permita: `replies.send` - `deny`.
 
 ```sh
 max personal config set permissions.messages.delete allow     # удалять без вопроса

@@ -289,7 +289,7 @@ Código de salida `3`. Otra CLI, o una `tg` más nueva, actualizó el archivo lo
 
 ### "two different copies of the store: … — nothing was moved or changed"
 
-Código de salida `3`, en el primer arranque después de una actualización. El almacén local se traslada una sola vez a la carpeta WireCat, y tanto la carpeta antigua como la carpeta WireCat contienen un `wirecat.db` con contenido distinto; normalmente porque una versión anterior de `tg`, `max` o `memo` creó un almacén nuevo en el sitio antiguo después del traslado. No se ha cambiado nada. Conserva el almacén que quieras, aparta el otro y vuelve a ejecutar el comando. Actualiza a la vez todas las CLI que comparten el almacén.
+Código de salida `3`, en el primer arranque después de una actualización. El almacén local se traslada una sola vez a la carpeta WireCat, y tanto la carpeta antigua como la carpeta WireCat contienen un `wirecat.db` con contenido distinto; normalmente porque una versión anterior de `tg`, `max` o `wcat` creó un almacén nuevo en el sitio antiguo después del traslado. No se ha cambiado nada. Conserva el almacén que quieras, aparta el otro y vuelve a ejecutar el comando. Actualiza a la vez todas las CLI que comparten el almacén.
 
 ### "nothing recorded for profile … yet — run the command once without --offline"
 

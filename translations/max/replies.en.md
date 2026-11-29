@@ -2,14 +2,9 @@
 title: "Automatic replies"
 ---
 
-Auto-replies answer MAX messages when you cannot respond yourself, such as “I'll reply in the morning” after working hours. Use this page to create a rule with your text, choose who may receive it and test what it would answer without sending. [Drafts and reply templates](https://wirecat.dev/ru/docs/drafts-and-templates) offers ready-made texts.
+Answer MAX messages automatically when you cannot answer yourself: for example, write a short “I'll reply in the morning” to people who write after working hours. You set up a rule with your own text, choose who may receive the reply and check in advance what it would answer, without sending anything. Ready-made texts are on the page [Drafts and reply templates](https://wirecat.dev/ru/docs/drafts-and-templates).
 
-Terms used below:
-
-- **Rule** — which incoming messages match and whether to reply, open a task or do both.
-- **Template** — reusable reply text with fields such as sender name and time.
-- **Audience** — the people and chats eligible for replies, regardless of what a rule matches.
-- `max personal serve` — the background process receiving new messages and applying rules.
+A rule says which incoming messages to react to and what to do: reply, open a task or both. A template is the reply text, and it can include the sender's name and the time. The audience is the people and chats that may receive replies at all, whatever a rule says. Rules are applied by `max personal serve`, the background process that receives new messages.
 
 Who receives the response and when something is sent:
 
@@ -17,6 +12,13 @@ Who receives the response and when something is sent:
 - **Nothing is sent until you enable sending.** Need `permissions.replies.send allow`; `ask` also prohibits sending, because there is no one to ask the background server. The new rule is also disabled until you enable it.
 
 See the [auto-reply command reference](./commands.md#max-replies).
+
+**On this page:**
+
+1. Create and enable a rule
+2. Edit conditions and audience
+3. Liquid templates and AI replies
+4. What rules leave alone
 
 ## Create and enable a rule
 
@@ -85,7 +87,7 @@ The first working-hours edit requires the window, days and time zone together; l
 
 Examples of response texts for common cases and when it is better to leave a draft are on the [Drafts and response templates](https://wirecat.dev/ru/docs/drafts-and-templates) page.
 
-Available variables are `sender.firstName`, `sender.name`, `chat.title`, `chat.kind` and `now` in the rule’s time zone, or UTC when no time window is set. Filters are supported, for example `{{ now | date: "%H:%M" }}`. Incoming message text is not a template variable. Unknown variables and filters are rejected; `default` handles missing values. Templates cannot read files, and time, memory and output length are limited.
+Available variables are `sender.firstName`, `sender.name`, `chat.title`, `chat.kind` and `now` in the rule’s time zone, or UTC when no time window is set. Filters are supported, for example `{{ now | date: "%H:%M" }}`. Incoming message text is not inserted into the template. Unknown variables and filters are rejected; `default` handles missing values. Templates cannot read files, and time, memory and output length are limited.
 
 AI-generated text can change only the `ai` block. Everything outside remains your template with ordinary substitutions:
 

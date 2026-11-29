@@ -3,19 +3,27 @@ title: "Vinculación, dispositivos y perfiles"
 ---
 
 
-Abre esta página para vincular `wa` por primera vez, añadir una segunda cuenta o resolver el aviso de `wa` de que un perfil no está vinculado. Aprenderás a vincular el dispositivo, comprobar la cuenta, desconectarlo y encontrar los datos con los que `wa` mantiene el acceso.
+Conecta `wa` a tu cuenta de WhatsApp en pocos minutos, de la misma manera que vinculas WhatsApp Web, y comprueba después quién es cada perfil. Escaneas un código QR o escribes un código de emparejamiento en el teléfono, y `wa` guarda el historial que envía el teléfono.
+
+`wa` en esta computadora es un dispositivo vinculado: el teléfono lo enumera en Configuración → Dispositivos vinculados. Un perfil es el nombre de un dispositivo vinculado aquí, con sus propias claves y configuraciones, así que eliges un nombre en la configuración (`wa personal setup`) y lo usas a partir de ese momento ([perfiles](#profiles)). Las claves del dispositivo se encuentran en un archivo en esta computadora. Quien tenga ese archivo puede leer y enviar como tú, así que trátalo como tu contraseña.
+
+**En esta página:**
+
+1. Primera ejecución
+2. Vinculación
+3. Comprobar y desvincular
+4. Cambia tu nombre, información y foto
+5. Una conexión por dispositivo
+6. ¿Cuánto tiempo dura un enlace?
+7. Perfiles
+8. Dónde se guardan las piezas
+9. Siguiente
 
 > ⚠️ **`wa` es un cliente no oficial de tu cuenta de WhatsApp.** WhatsApp puede bloquear estas cuentas, en particular por envíos masivos o mensajes a desconocidos. `wa` cambia datos solo cuando un comando lo pide, limita los envíos y detiene las escrituras cuando WhatsApp exige reducir el ritmo. No envíes mensajes masivos ni a desconocidos ([límites](./limits.md)).
 
-Primero, las palabras que utiliza esta página:
-
-- **Dispositivo vinculado**: `wa` en esta computadora, tal como lo ve WhatsApp. Lo vincula desde el teléfono, de la misma manera que vincula WhatsApp Web, y el teléfono lo enumera en Configuración → Dispositivos vinculados. Sus claves se encuentran en un archivo en esta computadora. Quien tenga ese archivo puede leerlo y enviarlo como ti, así que trátelo como su contraseña.
-- **Envío del historial**: la copia de tus chats que el teléfono envía una vez después de vincularse, por partes, durante varios minutos y solo mientras WhatsApp está abierto en él. `wa` se queda con lo que llega; los mensajes más antiguos de un chat se pueden solicitar al teléfono más tarde ([historial anterior](./archive.md#older-history-from-your-phone)).
-- **Perfil**: un nombre para un dispositivo vinculado en esta computadora, con sus propias claves y configuraciones. Cada comando que usa una cuenta le asigna un nombre, por lo que elige un nombre en la configuración (`wa personal setup`) y lo usa a partir de ese momento ([perfiles](#profiles)).
-
 ## Primera ejecución
 
-`wa personal setup` guía una primera ejecución en cinco pasos: las carpetas de esta computadora, el enlace, la cuenta, cinco chats del almacén local y la skill del agente (`--agent codex`, `cursor`, `claude`, `gemini`, `all` o `none`). Espere unos cinco minutos, la mayor parte de ellos dedicados a la historia. Ejecútelo en una terminal. Un perfil vinculado anteriormente se verifica sin vincularse nuevamente y no se pregunta nada. Antes del código QR o el código de emparejamiento, configure y `session start` imprima la advertencia anterior en stderr, una vez por enlace. `wa personal session start` es el comando solo para el enlace.
+`wa personal setup` guía una primera ejecución en cinco pasos: las carpetas de esta computadora, el enlace, la cuenta, cinco chats del almacén local y la skill del agente (`--agent codex`, `cursor`, `claude`, `gemini`, `all` o `none`). Espere unos cinco minutos, la mayor parte de ellos dedicados al envío del historial: la copia de tus chats que el teléfono envía una vez después de vincularse, por partes, y solo mientras WhatsApp está abierto en él. Los mensajes más antiguos de un chat se pueden solicitar al teléfono más tarde ([historial anterior](./archive.md#older-history-from-your-phone)). Ejecútelo en una terminal. Un perfil vinculado anteriormente se verifica sin vincularse nuevamente y no se pregunta nada. Antes del código QR o el código de emparejamiento, `setup` y `session start` imprimen esta advertencia en stderr, una vez por enlace. `wa personal session start` es el comando solo para el enlace.
 
 ## Vinculación
 
@@ -61,7 +69,7 @@ wa personal account update --description "Back on Monday"       # the "about" li
 wa personal account update --photo ~/me.jpg                     # the profile photo, a square JPEG
 ```
 
-`wa` envía el cambio de nombre como un ajuste de la cuenta. Un dispositivo recién vinculado puede carecer de las claves de ajustes de WhatsApp: mantén `serve` en marcha y vuelve a intentarlo más tarde.
+El nombre llega al teléfono y a tus otros dispositivos de inmediato. Es posible que otras personas lo vean solo cuando el teléfono vuelva a conectarse: un dispositivo comunica su nombre a WhatsApp cuando dice que está en línea, y `wa` nunca lo hace. Un dispositivo vinculado hace pocos minutos puede no tener aún las claves de ajustes de WhatsApp. Mantén `serve` en marcha un rato y vuelve a intentarlo.
 
 Para la foto de perfil, `wa` exige un JPEG cuadrado de 190 a 720 píxeles por lado, con la misma validación que para una foto de grupo. `wa` no convierte ni recorta imágenes y rechaza contenido PNG o WebP antes de cambiar nada. Si indicas nombre, descripción y foto juntos, se cambian en ese orden; un error posterior identifica los cambios ya realizados. Quita la foto desde el teléfono.
 

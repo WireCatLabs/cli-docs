@@ -2,15 +2,25 @@
 title: "Recipes: your agent and your conversations"
 ---
 
-Use these recipes for recurring MAX tasks with your AI agent, such as unread summaries, chat reports, commitments, unanswered requests and group checks. Each includes a ready-made request, a command and whether it changes MAX. You will learn to schedule tasks and set restrictions enforced by `max`.
+Give your AI agent (such as Claude Code, Codex, Cursor or Gemini CLI) recurring work with MAX: a morning summary, a chat report, a list of debts and promises, reminders about unanswered messages. Each recipe has a ready-made request, the commands the agent may run and whether it writes anything to MAX. You can run the agent on a schedule, with restrictions it cannot bypass.
 
-Terms used below:
+The agent learns how to work with `max` from a skill, a file that `max skill install` puts where the agent looks for it. An AI app without a terminal, such as Claude Desktop, reaches `max` through the MCP server `max personal mcp serve` instead of running commands. On a schedule the agent works without a dialog: it receives one request, runs it and exits (Claude Code `-p` mode, Codex `codex exec`), and cron, the built-in Linux and macOS scheduler, starts it.
 
-- **Agent** — your AI agent running commands on this computer.
-- **Skill** — instructions for using `max`; `max skill install` puts them where the agent looks.
-- **MCP client** — an agent application without terminal access, such as Claude Desktop; it calls `max personal mcp serve` tools instead of commands.
-- **Noninteractive mode** — the agent receives one request, executes it and exits: Claude Code `-p` or `codex exec`.
-- **cron** — the Linux/macOS scheduler running commands at specified times.
+**On this page:**
+
+1. What you can do
+2. One-time setup
+3. Agent permissions
+4. Scheduling
+5. Daily follow-up check
+6. Morning summary
+7. Weekly work-chat report
+8. Commitments and follow-ups
+9. People you have not answered
+10. Find what was said
+11. Drafting a reply
+12. A group you manage
+13. Related collections
 
 ## What you can do
 
@@ -57,7 +67,7 @@ Codex does not have such a list. Its sandbox by default closes the network and f
 for resource in messages reactions polls topics chats contacts account bot conversations; do
   max personal config set "permissions.$resource" readonly
 done
-max config show                       # проверить эффективные права
+max config show                       # проверить действующие разрешения
 max personal config set sends_per_hour 5          # или: не больше пяти сообщений в час
 max personal recipients add "Иван Петров"       # и писать только в эти чаты
 ```
@@ -192,7 +202,7 @@ Writes to MAX: **only after your confirmation**. This recipe is for an interacti
 
 > Read the last 20 messages with Ivan Petrov and suggest a reply to his latest question. Do not send it; show me the text.
 
-When you agree, the agent sends himself: `max personal messages send "Иван Петров" "…"`. The MCP client connects via `max personal mcp serve`. Don't let the client pre-approve `max_write` and he will ask you before every submission. The profile rights still limit the recording. See [MCP Server](./mcp.md).
+When you agree, the agent sends it itself: `max personal messages send "Иван Петров" "…"`. The MCP client connects through `max personal mcp serve`. Do not let the client pre-approve `max_write`, and it will ask you before every send. The profile permissions still limit writing. See [MCP Server](./mcp.md).
 
 ## A group you manage
 
@@ -205,7 +215,7 @@ With `--dry-run` command `chats moderate` only makes a plan. Without it, it acts
 
 ## Related collections
 
-There are no ready-made recipes for MAX yet. For Telegram there is; their requests are also suitable for `max`, if you replace the tools with command:
+Other collections of agent requests are written for Telegram. Their requests also work for `max` if you replace the tools with `max` commands:
 
 - [Telegram MCP: complete guide](https://mcp.directory/blog/telegram-mcp-complete-guide-2026) - morning analysis of incoming messages, draft replies, channel summary, search in several chats.
 - [pioh/tg](https://github.com/pioh/tg) - AI agent with a personal Telegram account: summary once every N minutes, “remind me if I haven’t answered my mom in 15 minutes,” monitoring people and chats.

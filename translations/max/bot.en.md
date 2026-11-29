@@ -2,14 +2,31 @@
 title: "MAX bots"
 ---
 
-A MAX bot is a separate account that can send messages, answer people and help manage a group. Use this page to connect one to `max`, find its chats, read and send on its behalf, restrict recipients and give your AI agent access to it.
+Write and reply to people as your MAX bot, watch a group and keep it in order, from the terminal or through an AI agent. A bot is a separate MAX account controlled by a program: it has its own name, its own chats and its own token (the bot's password), and it is not linked to your personal account.
 
-Terms used below:
+`max sales bot …` works with the bot through the official [MAX Bot API](https://dev.max.ru/docs-api). Here `sales` is the name you store the bot's token under, and the first word of each of its commands. `max …` without the word `bot` is your personal account ([personal account guide](./usage.md)). Create the bot at [business.max.ru](https://business.max.ru/self): MAX issues bots only to verified organisations, individual entrepreneurs and self-employed people, and moderates each bot. What the bot read, sent or received is kept in the local archive on this computer.
 
-- **Bot** — a separate MAX account controlled by a program. `max sales bot` uses the official [MAX Bot API](https://dev.max.ru/docs-api). It has its own name, chats and token. `max …` without `bot` uses your personal account ([personal account guide](./usage.md)).
-- **Token** — the bot's secret credential. Create the bot at [business.max.ru](https://business.max.ru/self). MAX issues bots to verified organisations, individual entrepreneurs and self-employed people, and moderates each bot.
-- **Bot name** — the name you save its token under, such as `sales`, placed first in every command: `max sales bot …`.
-- **Local archive** — what the bot read, sent or received, saved on this computer.
+**On this page:**
+
+1. What you can do
+2. Your first minute
+3. Finding a chat ID
+4. Multiple bots
+5. Token storage
+6. Messages
+7. Chats
+8. Local storage
+9. Updates
+10. Checking a chat against rules
+11. Comments
+12. Buttons
+13. Command menu
+14. Webhooks
+15. Who the bot may contact
+16. Any API operation
+17. If the bot fails or makes a mistake
+18. Certificate
+19. Connecting a bot to an agent (MCP)
 
 ## What you can do
 
@@ -316,7 +333,7 @@ max sales bot api answer-on-callback --callback-id f9LHodD0cOL5 --body '{"notifi
 max sales bot api send-message --user-id 4815162342 --body-file message.json
 ```
 
-Path and request parameters are flags, body is JSON in `--body`, `--body -` (from the pipe) or `--body-file`. `--body-file -` also reads stdin. The native parameter `timeout` is called `--poll-timeout`, and the global `--timeout` limits the entire command. The general option `--store-token <profile>` is not available for current MAX methods: they all reject it before performing the operation. Before sending, the body is checked against the schema, and the error message contains the field and what was expected in it, without the value itself. A list of all operations and which ones read and which ones write is [Bot API coverage](https://github.com/WireCatLabs/max-cli/blob/v0.123.0/docs/dev/bot-api-coverage.md).
+Path and request parameters are flags, body is JSON in `--body`, `--body -` (from the pipe) or `--body-file`. `--body-file -` also reads stdin. The native parameter `timeout` is called `--poll-timeout`, and the global `--timeout` limits the entire command. The general option `--store-token <profile>` is not available for current MAX methods: they all reject it before performing the operation. Before sending, the body is checked against the schema, and the error message contains the field and what was expected in it, without the value itself. A list of all operations and which ones read and which ones write is [Bot API coverage](https://github.com/WireCatLabs/max-cli/blob/main/docs/dev/bot-api-coverage.md).
 
 <a id="для-скриптов-и-агентов"></a>
 

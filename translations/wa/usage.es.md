@@ -2,7 +2,32 @@
 title: "Usar wa"
 ---
 
-Aquí aprenderás cómo se construye un comando de `wa` y de dónde proceden sus respuestas.
+Lee y responde tus chats de WhatsApp desde el terminal: ponte al día con lo que te perdiste, envía, edita y reacciona, y mantén tus chats en orden en todos tus dispositivos. Las lecturas responden desde una copia de tus chats en este ordenador, así que nunca marcan nada como leído.
+
+**En esta página:**
+
+1. Configurar un perfil
+2. Vincular un perfil
+3. Ponerse al día
+4. Enviar un mensaje
+5. Cambiar un mensaje
+6. Destacar un mensaje
+7. Silenciar un chat
+8. Archivar, fijar o marcar un chat como no leído
+9. Eliminar o vaciar un chat
+10. Dar formato a un mensaje
+11. Encuestas
+12. Privacidad
+13. Enviar, guardar y reenviar archivos
+14. Mensajes antiguos
+15. Canales
+16. Previsualizar enlaces, dispositivos y listas
+17. Leer comentarios de una comunidad
+18. Lo que falta en wa
+19. Mantener wa actualizado
+20. Qué hacer después
+
+Cada línea de comando tiene la misma forma:
 
 ```sh
 wa <profile> <resource> <verb> [arguments] [options]
@@ -38,6 +63,26 @@ wa personal session start phone    # type your number, then a pairing code on th
 Justo después de vincular, el teléfono envía tu historial una vez, por partes, mientras WhatsApp está abierto en él. `session start` lo guarda en el almacén local y termina cuando el teléfono deja de enviar datos. Después, instala `serve` para que también se guarden las partes que lleguen más tarde ([después de vincular](./installation.md#after-linking-keep-serve-running)). `wa personal session end` desvincula el dispositivo y elimina sus claves de este ordenador.
 
 Solo un comando de `wa` puede conectar un perfil a la vez: WhatsApp cortaría la primera conexión. Mientras funciona `serve`, los envíos del mismo perfil pasan por él y utilizan su conexión. Allí no puede preguntar, así que con el nivel de permiso `ask` necesita `--yes` ([una conexión por dispositivo](./sessions.md#one-connection-per-device)).
+
+## Ponerse al día
+
+```sh
+wa personal inbox                                   # other people's unread messages, in every chat
+wa personal inbox --new                             # only what arrived since the last --new run
+wa personal review 'date>2d'                        # every message, yours too, in chats that changed in two days
+wa personal messages list "Book club" --limit 20    # one chat, the newest messages
+```
+
+`inbox` omite los chats silenciados y archivados salvo que te mencionen o te respondan. `--all` los incluye. `--new` muestra cada mensaje una sola vez, así que encaja en una ejecución programada. Ninguno de estos comandos marca nada como leído: para eso usa `chats mark-read` ([archivar, fijar o marcar un chat como no leído](#archive-pin-or-mark-a-chat-unread)).
+
+## Enviar un mensaje
+
+```sh
+wa personal messages send "Book club" "See you at 8"
+wa personal messages send "Ann Lee" "On my way"
+```
+
+Un chat se nombra por su nombre, cuando solo un chat lo tiene, o por su id. Un envío pasa por los [permisos](./permissions.md) del perfil, su lista de destinatarios y el [límite de envío](./limits.md#writes) por hora. Mientras se ejecuta `serve`, el envío pasa por su conexión.
 
 ## Cambiar un mensaje
 
@@ -85,7 +130,7 @@ wa personal chats pin "Book club"           # at the top of the chat list; wa pe
 wa personal chats mark-unread "Book club"
 ```
 
-También son ajustes propios sincronizados entre tus dispositivos, sin avisar al chat. `chats pin` fija el chat, no un mensaje. Archivar también quita la fijación: la operación de archivado de whatsmeow hace ambas cosas. Las aplicaciones de WhatsApp permiten tres chats fijados; `wa` no los cuenta. Archivar, desarchivar y marcar como no leído utilizan el mensaje más reciente del almacén, como `chats delete`; se rechaza un chat sin mensajes guardados. Los canales se rechazan. Marcar como no leído no envía confirmación de lectura.
+También son ajustes propios sincronizados entre tus dispositivos, sin avisar al chat. `chats pin` fija el chat, no un mensaje. Archivar también quita la fijación. Las aplicaciones de WhatsApp permiten tres chats fijados; `wa` no los cuenta. Archivar, desarchivar y marcar como no leído utilizan el mensaje más reciente del almacén, como `chats delete`; se rechaza un chat sin mensajes guardados. Los canales se rechazan. Marcar como no leído no envía confirmación de lectura.
 
 `chats mark-read` envía primero el cambio de ajuste a «leído», hasta el mensaje guardado más reciente (o `--until-id`), y después la confirmación: una confirmación por sí sola deja la marca de no leído en el teléfono. Hasta recibir las claves de ajustes de WhatsApp, se rechaza sin enviar ninguno de los dos cambios. Un canal solo recibe la confirmación.
 
@@ -141,7 +186,7 @@ wa personal account privacy set --read-receipts off      # no read receipts sent
 - **`--last-seen`, `--profile-photo` y `--about-text`** aceptan everyone, contacts o nobody. «Mis contactos, excepto…» aparece como `contacts_except`; `set` no puede elegirlo porque la lista de excepciones permanece en el teléfono. Otro valor lo reemplaza.
 - **`--hide-online on`** oculta la última conexión a todos y muestra el estado en línea solo a quienes pueden verla: nadie. `--hide-online off` muestra la última conexión a tus contactos, ya que `wa` desconoce el valor anterior. `--last-seen everyone` permite elegir la audiencia explícitamente. Usa una de las dos opciones.
 - **`--read-receipts off`** funciona en ambos sentidos, como en el teléfono: nadie ve cuándo lees y tú tampoco ves sus lecturas. Entonces `chats mark-read` marca el chat como leído solo en tus dispositivos (whatsmeow envía la confirmación solo a tus dispositivos cuando están desactivadas).
-- **`--chat-invites`** acepta everyone o contacts. Según los informes, WhatsApp rechaza nobody y `wa` también. Un ajuste con excepciones guardado en el teléfono se omite en `show`.
+- **`--chat-invites`** acepta everyone o contacts. WhatsApp no ofrece nobody para este ajuste, así que `wa` lo rechaza. Un ajuste con excepciones guardado en el teléfono se omite en `show`.
 - **`--calls contacts`** corresponde a «silenciar llamadas de números desconocidos»: las llamadas llegan sin sonar. WhatsApp no tiene `--calls nobody` y `wa` lo rechaza.
 
 WhatsApp no permite configurar quién encuentra o ve tu número; `wa` no ofrece `--find-by-phone` ni `--phone-number`.
@@ -158,7 +203,7 @@ wa personal messages transcribe "Book club" 3EB0A1B2C3D4E5F6A7B8 --local
 wa personal messages forward "Book club" 3EB0A1B2C3D4E5F6A7B8 --to "Ann Lee"
 ```
 
-Un mensaje lleva un archivo; el texto es su pie, salvo las notas de voz, que van solas. `.mp4`, `.m4v` y `.mov` se envían como vídeo salvo con `--as-file`. `--photo` junto con un vídeo `--file` forman un álbum y el texto es el pie de la foto. Sin texto, un teléfono puede mostrarlos como dos mensajes. `--sticker-file` envía un `.webp` de hasta 500 KiB como sticker, solo y sin texto. WhatsApp no tiene conjuntos de stickers para elegir por ID, así que no hay `--sticker`. Puedes guardar y reenviar las fotos, vídeos, notas de voz, archivos y stickers que lleguen al almacén, que conserva los datos necesarios para descargarlos. WhatsApp los guarda por tiempo limitado; descargar uno que ya no conserva pide al teléfono que lo suba de nuevo, pero aún no funciona ([lo que falta en wa](#not-in-wa-yet)). También se guardan ubicaciones y tarjetas de contacto para reenviarlas, aunque no son archivos descargables. Una tarjeta de contacto muestra su nombre y teléfono, y en JSON el adjunto tiene un campo `contact`; el vCard en sí nunca se imprime. WhatsApp no reconoce voz por sí mismo: `transcribe` usa un modelo local (`wa models list kind:audio`). Consulta [archivos adjuntos](./attachments.md) para saber qué se guarda, qué se puede volver a descargar y cómo buscar dentro de archivos.
+Un mensaje lleva un archivo; el texto es su pie, salvo las notas de voz, que van solas. `.mp4`, `.m4v` y `.mov` se envían como vídeo salvo con `--as-file`. `--photo` junto con un vídeo `--file` forman un álbum y el texto es el pie de la foto. Sin texto, un teléfono puede mostrarlos como dos mensajes. `--sticker-file` envía un `.webp` de hasta 500 KiB como sticker, solo y sin texto. WhatsApp no tiene conjuntos de stickers para elegir por ID, así que no hay `--sticker`. Puedes guardar y reenviar las fotos, vídeos, notas de voz, archivos y stickers que lleguen al almacén, que conserva los datos necesarios para descargarlos. WhatsApp los guarda por tiempo limitado; descargar uno que ya no conserva pide al teléfono que lo suba de nuevo, pero aún no funciona ([lo que falta en wa](#not-in-wa-yet)). También se guardan ubicaciones y tarjetas de contacto para reenviarlas, aunque no son archivos descargables. Una tarjeta de contacto muestra su nombre y teléfono, y en JSON el adjunto tiene un campo `contact`; el vCard en sí nunca se imprime. En WhatsApp, `transcribe` siempre usa un modelo local (`wa models list kind:audio`). Consulta [archivos adjuntos](./attachments.md) para saber qué se guarda, qué se puede volver a descargar y cómo buscar dentro de archivos.
 
 ## Mensajes antiguos
 
@@ -190,7 +235,7 @@ Revisa una invitación a un grupo o canal antes de unirte, lista tus dispositivo
 
 ```sh
 wa personal chats inspect https://chat.whatsapp.com/INVITECODE
-wa personal account sessions list
+wa personal account devices list
 wa personal chats folders list
 wa personal chats folders show "Work"
 ```

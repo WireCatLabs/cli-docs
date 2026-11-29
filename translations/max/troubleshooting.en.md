@@ -2,35 +2,45 @@
 title: "Troubleshooting"
 ---
 
-Use this page when `max` reports an error or behaves unexpectedly. Find the displayed message or exit code to understand the cause and recovery steps. Most problems need one command.
+Almost any `max` failure is fixed with one command: there is no login, the profile is not named, MAX asked you to wait or the hourly send limit ran out. Find the error text among the headings: under each one it says what happened and which command to run.
 
-Terms used below:
+Start with `max personal doctor`: it checks the installation and does not connect to MAX. The exit code is the number a command ends with. Scripts and AI agents read it, and the [exit code table](#коды-возврата) leads from each code to the right section.
 
-- **Return code** - the number with which the command ends: `0` means the command completed; for batch reads check completeness, any other number indicates the type of failure. It is read by scripts and AI agents; The table below leads from each code to section.
-- **`max personal doctor`** checks installation without connecting to MAX. Launch it first.
-- **`--trace`** shows each request to MAX as it runs, without message text ([diagnostics](./diagnostics.md)).
+**On this page:**
+
+1. What usually happened
+2. How to fix it, fastest first
+3. Start with `max personal doctor`
+4. Installation
+5. Login and profiles
+6. Settings and option values
+7. Chat search
+8. Limits and permissions
+9. MAX and network
+10. After sending
+11. Local copy and search
+12. Background server
+13. Check that everything works
+14. Reporting a problem
+15. Partial results and recovery actions
+16. Exit codes
+
+## What usually happened
+
+- The login expired or was ended in the MAX app on your phone.
+- The command has no profile name, or a typo in the command was read as a profile name.
+- MAX answered “too many requests” and asked you to wait.
+- The hourly send limit or the profile's list of allowed recipients stopped the action.
+
+## How to fix it, fastest first
+
+1. Read the hint under the error: it usually names the command that fixes everything.
+2. Run `max personal doctor`. It sends nothing and does not connect to MAX.
+3. Find the error text among the page headings and run the command from that section.
+4. If the cause is not clear, repeat the command with `--trace`: it shows each request to MAX as it runs, without message text ([diagnostics](./diagnostics.md)).
+5. If that did not help, create a report: `max personal doctor reports create` ([reporting a problem](#как-сообщить-о-проблеме)).
 
 In the output of `--json`, an error that ends the command is one line in stderr, `{"error":{"code":"…","message":"…"}}`, and the return code says the same as `code`. All codes are also in the [exit-code reference](./commands.md#коды-возврата).
-
-## By exit code
-
-| Code | Name | Usual meaning | Help |
-|---|---|---|---|
-| `1` | `internal_error` | failure in `max` itself | [report](#как-сообщить-о-проблеме) |
-| `2` | `validation_error` | a value or combination of options that `max` does not accept; a typo in a command or option; name matches multiple chats | [typo](#команда-отвечает-но-профиль-не-тот), [values](#--limit-takes-a-whole-number-from-1-upwards-not-abc), [multiple chats](#matches-n-chats) |
-| `3` | `configuration_error` | error in `config.json`, or a newer version recorded the local copy | [settings](#is-an-unknown-setting), [local copy](#the-message-store-was-written-by-a-newer-version-) |
-| `4` | `authentication_error` | no login, session ended, or keyring is unavailable | [no session](#no-session-for-profile-personal), [token not readable](#no-token-found-for-profile-personal-although-it-has-logged-in-on-this-machine) |
-| `5` | `permission_error` | `permissions` profile banned | [not allowed](#profile--does-not-let--write-или-profile--denies-) |
-| `6` | `not_found` | there is no such chat, message or person; the local copy is still empty | [no chat](#no-chat-matches), [nothing saved](#nothing-recorded-for-profile--yet--run-the-command-once-without---offline) |
-| `7` | `confirmation_required` | the chat is not in the list of recipients, or the action is waiting for confirmation, and there is no one to answer | [list of recipients](#chat--is-not-on-the-recipient-list-of-profile-), [asks](#-asks-before-it-acts) |
-| `8` | `rate_limited` | profile limit per hour, or MAX asks to wait | [hour limit](#profile--has-sent-n-messages-in-the-hour-), [too many inputs](#max-refused-this-profiles-last-login-for-too-many-attempts) |
-| `9` | `timeout` | MAX did not respond in time, or `--timeout` stopped command | [command hanging](#команда-висит) |
-| `10` | `network_error` | MAX not available from here | [command hanging](#команда-висит) |
-| `11` | `provider_error` | MAX refused the request | [report](#как-сообщить-о-проблеме) |
-| `12` | `provider_unavailable` | failure on the MAX side | [report](#как-сообщить-о-проблеме) |
-| `13` | `invalid_response` | response that `max` could not read | [unexpected answer](#max-answered-with-something-we-did-not-expect) |
-| `14` | `outcome_unknown` | the connection was lost after sending, or the `max sales bot` gateway responded with 502, 503 or 504 to the change: the message could have been sent | [outcome unknown](#outcome_unknown-после-отправки) |
-| `130` | `cancelled` | pressed Ctrl-C or answered “no” to a question | [Ctrl-C](#ctrl-c) |
 
 ## Start with `max personal doctor`
 
@@ -133,7 +143,7 @@ How the request rate, waits and parallel commands work - in [constraints and exp
 
 The background server (`max personal serve`, `max personal server start`) stops after any authentication rejection rather than retrying. It still reconnects after network failures.
 
-### Command responds, but the profile is wrong
+### A typo in a command is read as a profile name
 
 The first word is a profile unless it is a command. A misspelled command can therefore become a profile name:
 
@@ -197,7 +207,7 @@ Code `2`: the name fragment matched multiple chats. The command refuses to guess
 
 Code `6`: no matching chat. Names come from login data; a direct chat uses the other person's name. If the contact is unknown, it may have no title, so use its ID from `max personal chats list`.
 
-## Limits and rights
+## Limits and permissions
 
 ### "profile... has sent N messages in the hour..."
 
@@ -280,7 +290,7 @@ Code `3`: another CLI, such as `tg`, or a newer `max`, upgraded the shared store
 
 ### “two different copies of the store: … — nothing was moved or changed”
 
-Code `3`, on the first run after an update. The shared copy moves once to the WireCat folder, but both the old folder and the WireCat folder hold a `wirecat.db` with different contents — usually because an older `max`, `tg` or `memo` created a new copy in the old place after the move. Nothing was changed. Keep the copy you need, remove the other, and run the command again. Update all CLIs that share the copy together.
+Code `3`, on the first run after an update. The shared copy moves once to the WireCat folder, but both the old folder and the WireCat folder hold a `wirecat.db` with different contents — usually because an older `max`, `tg` or `wcat` created a new copy in the old place after the move. Nothing was changed. Keep the copy you need, remove the other, and run the command again. Update all CLIs that share the copy together.
 
 ### “nothing recorded for profile … yet — run the command once without --offline”
 
@@ -311,6 +321,16 @@ Code `2`: only one `serve` per profile. `max personal server status` shows the p
 
 The reason will be shown by `max personal server logs`. The usual reason for the service is the keyring: the service starts before the keyring is open, or without `XDG_RUNTIME_DIR`. While the keyring is locked, `serve` exits with code `12`, and systemd starts it again after 30 seconds. If you transferred Node or `max`, run `max personal server install` again: the service starts the paths with which it was installed ([background server](./archive.md#новые-сообщения-сразу-max-serve-и-max-watch)).
 
+## Check that everything works
+
+```sh
+max personal doctor
+max personal account show
+max personal chats list --limit 5
+```
+
+`doctor` answers with no errors in the login line, `account show` names your account, and `chats list` shows the latest chats. None of these commands sends anything or marks anything as read.
+
 ## Reporting a problem
 
 ```sh
@@ -340,3 +360,23 @@ A failed independent file or history page returns partial results with exit code
 saved. If a provider wait is too long to finish, single-chat `messages sync` includes `issue.retry_after_ms`
 and a `resume` boundary; multi-chat fetch exposes per-chat issues and downloads use checkpoints; do not repeat requests before the wait ends. Partial background jobs have
 state `partial` and can be retried with `max personal store jobs retry`. Check completeness as well as the exit code.
+
+## Exit codes
+
+| Code | Name | Usual meaning | Help |
+|---|---|---|---|
+| `1` | `internal_error` | failure in `max` itself | [report](#как-сообщить-о-проблеме) |
+| `2` | `validation_error` | a value or combination of options that `max` does not accept; a typo in a command or option; name matches multiple chats | [typo](#опечатка-в-команде-читается-как-имя-профиля), [values](#--limit-takes-a-whole-number-from-1-upwards-not-abc), [multiple chats](#matches-n-chats) |
+| `3` | `configuration_error` | error in `config.json`, or a newer version recorded the local copy | [settings](#is-an-unknown-setting), [local copy](#the-message-store-was-written-by-a-newer-version-) |
+| `4` | `authentication_error` | no login, session ended, or keyring is unavailable | [no session](#no-session-for-profile-personal), [token not readable](#no-token-found-for-profile-personal-although-it-has-logged-in-on-this-machine) |
+| `5` | `permission_error` | `permissions` profile banned | [not allowed](#profile--does-not-let--write-или-profile--denies-) |
+| `6` | `not_found` | there is no such chat, message or person; the local copy is still empty | [no chat](#no-chat-matches), [nothing saved](#nothing-recorded-for-profile--yet--run-the-command-once-without---offline) |
+| `7` | `confirmation_required` | the chat is not in the list of recipients, or the action is waiting for confirmation, and there is no one to answer | [list of recipients](#chat--is-not-on-the-recipient-list-of-profile-), [asks](#-asks-before-it-acts) |
+| `8` | `rate_limited` | profile limit per hour, or MAX asks to wait | [hour limit](#profile--has-sent-n-messages-in-the-hour-), [too many inputs](#max-refused-this-profiles-last-login-for-too-many-attempts) |
+| `9` | `timeout` | MAX did not respond in time, or `--timeout` stopped command | [command hanging](#команда-висит) |
+| `10` | `network_error` | MAX not available from here | [command hanging](#команда-висит) |
+| `11` | `provider_error` | MAX refused the request | [report](#как-сообщить-о-проблеме) |
+| `12` | `provider_unavailable` | failure on the MAX side | [report](#как-сообщить-о-проблеме) |
+| `13` | `invalid_response` | response that `max` could not read | [unexpected answer](#max-answered-with-something-we-did-not-expect) |
+| `14` | `outcome_unknown` | the connection was lost after sending, or the `max sales bot` gateway responded with 502, 503 or 504 to the change: the message could have been sent | [outcome unknown](#outcome_unknown-после-отправки) |
+| `130` | `cancelled` | pressed Ctrl-C or answered “no” to a question | [Ctrl-C](#ctrl-c) |

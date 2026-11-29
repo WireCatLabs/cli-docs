@@ -2,15 +2,18 @@
 title: "Permissions"
 ---
 
-Read this page before letting an AI agent, a script or another person use your MAX account through `max`. For each profile, you can choose which actions are read-only, which need your approval and which can run without asking. You will learn to make a read-only profile, allow an individual action such as sending, and understand the checks that still apply.
+Decide for each profile what an AI agent, a script or another person may only read, what needs your approval first and what may run without asking. Make a profile read-only or allow one action, such as sending. The recipient list and the hourly limit apply anyway.
 
-Terms used below:
+A profile is a named set of settings for one account or bot, such as `work` ([profiles and bots](./profiles.md)). A permission key is the name of a command or command group, such as `messages` or `messages.send`. A longer key is more specific. The access level says what happens when a command runs: `deny`, `readonly`, `ask` or `allow`. Start with reading and allow changes when you need them.
 
-- **Profile** — named settings for one account or bot, such as `work` ([profiles and bots](./profiles.md)).
-- **Permission key** — a command or command-group name, such as `messages` or `messages.send`. A longer key is more specific.
-- **Access level** — what happens when a command runs: `deny`, `readonly`, `ask` or `allow`.
+**On this page:**
 
-Start with reading and allow changes as needed.
+1. Choose an access level
+2. Allow one action
+3. Bot permissions
+4. Limit recipients and repeated sends
+5. Temporarily change MCP server permissions
+6. Limitations and detailed rules
 
 ## Choose an access level
 

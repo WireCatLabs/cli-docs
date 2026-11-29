@@ -2,15 +2,19 @@
 title: "Límites, esperas y trabajos en segundo plano"
 ---
 
-Esta página es necesaria cuando el comando está en espera, se detiene con un error porque las solicitudes son demasiado frecuentes o cuando va a descargar una gran cantidad de historial o ejecutar varios comandos a la vez. Explica con qué frecuencia `max` llama a MAX, por qué a veces espera y qué hacer cuando se detiene. Después de leerlo, sabrás qué es normal esperar, cómo cambiar el ritmo y cuándo volver a intentarlo.
+Sabrás qué espera es normal, cómo cambiar el ritmo y cuándo volver a intentarlo si un comando espera o se detuvo por peticiones demasiado frecuentes. Lo mismo te servirá antes de descargar mucho historial o de ejecutar varios comandos a la vez.
 
-Palabras que aparecen en la página:
+El ritmo es cuántas peticiones por minuto envía el perfil a MAX, y `max` mantiene cada perfil dentro de esos límites. MAX no publica sus límites, responde «demasiadas peticiones» y bloquea durante un tiempo los inicios de sesión seguidos. Ante ese rechazo `max` se detiene y no repite la petición por sí mismo. Un trabajo en segundo plano es una descarga que continúa después de terminar el comando que la inició.
 
-- **Ritmo**: peticiones por minuto que el perfil puede enviar a MAX. `max` mantiene cada perfil dentro del límite.
-- **Rechazo de MAX**: respuesta «demasiadas peticiones». MAX no publica sus límites y bloquea temporalmente inicios demasiado frecuentes.
-- **Tarea en segundo plano**: descarga que continúa después de terminar el comando que la inició.
+**En esta página:**
 
-`max` se detiene ante el error MAX y no vuelve a intentar la solicitud.
+1. Un ritmo de solicitudes por perfil
+2. Cuando MAX rechaza una solicitud
+3. Enviar
+4. Descargar el historial
+5. Trabajos en segundo plano
+6. Bots
+7. Un inicio de sesión para todo
 
 ## Un ritmo de solicitudes por perfil
 

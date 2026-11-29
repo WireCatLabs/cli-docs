@@ -2,15 +2,16 @@
 title: "Límites"
 ---
 
-Usa esta página cuando un comando espera, se detiene con un error de límite de velocidad o se rechaza porque otro comando `wa` retiene la cuenta. Explica qué tan rápido `wa` habla con WhatsApp, por qué a veces espera y qué hacer cuando se detiene. Al final sabrás qué esperas son normales, cómo cambiar el ritmo y cuándo volver a intentarlo.
+Sabe qué esperas son normales, cómo cambiar el ritmo y cuándo volver a intentarlo después de un rechazo. `wa` mantiene cada perfil dentro de un ritmo (solicitudes a WhatsApp por minuto) y un límite de envío (mensajes en cualquier hora), y permite que un solo comando a la vez mantenga la única conexión del dispositivo.
 
-Palabras que utiliza esta página:
+WhatsApp prohíbe cuentas que realicen envíos masivos o escriban a desconocidos. Estos límites mantienen un script o un agente alejado de eso.
 
-- **Ritmo**: cuántas solicitudes puede enviar un perfil a WhatsApp por minuto. `wa` mantiene cada perfil dentro de ese límite.
-- **Límite de envío**: cuántos mensajes puede enviar un perfil en cualquier hora.
-- **La única conexión del dispositivo**: WhatsApp permite una conexión para cada dispositivo vinculado; `wa` permite que un comando mantenga esa conexión a la vez.
+**En esta página:**
 
-WhatsApp prohíbe cuentas que realicen envíos masivos o escriban a desconocidos. Estos límites están ahí para mantener un script o un agente alejado de eso.
+1. Una conexión por dispositivo
+2. El ritmo
+3. Escrituras
+4. Sin lecturas masivas
 
 ## Una conexión por dispositivo
 

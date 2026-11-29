@@ -8,36 +8,48 @@ title: "Solución de problemas"
 <a id="un-comando-se-queda-esperando" />
 <a id="lista-vacía-de-chats" />
 <a id="límite-recordado" />
+<a id="por-código-de-salida" />
+<a id="el-comando-responde-pero-el-perfil-está-mal" />
 
-Esta página es necesaria cuando `max` mostró un error o no hizo lo que esperaba. Busque el mensaje que ve, o su código de retorno, y la página le dirá qué significa y qué hacer a continuación. La mayoría de las veces, un comando es suficiente.
+Casi cualquier fallo de `max` se arregla con un solo comando: no hay inicio de sesión, falta el nombre del perfil, MAX pidió esperar o se agotó el límite de envíos por hora. Busca el texto del error entre los títulos: debajo de cada uno se explica qué pasó y qué comando ejecutar.
 
-Palabras que aparecen aquí:
+Empieza con `max personal doctor`: comprueba la instalación y no se conecta a MAX. El código de retorno es el número con el que termina un comando. Lo leen scripts y agentes de IA, y la [tabla de códigos](#коды-возврата) lleva de cada código a la sección correspondiente.
 
-- **Código de retorno** - el número con el que termina el comando: `0` indica que el comando terminó; en lecturas por lotes comprueba la integridad del resultado, cualquier otro número indica el tipo de falla. Lo leen scripts y agentes de IA; La siguiente tabla conduce de cada código a la sección.
-- **`max personal doctor`** comprueba la instalación sin conectarse a MAX. Ejecútelo primero.
-- **`--trace`** muestra cada solicitud a MAX mientras se ejecuta, sin texto de mensaje ([diagnóstico](./diagnostics.md)).
+**En esta página:**
+
+1. Qué suele haber pasado
+2. Cómo arreglarlo, de lo más rápido a lo más lento
+3. Primero, `max personal doctor`
+4. Instalación
+5. Inicio de sesión y perfiles
+6. Configuraciones y valores de opciones
+7. Búsqueda de chat
+8. Límites y permisos
+9. MAX y red
+10. Después de enviar
+11. Copia y búsqueda local
+12. Servidor en segundo plano
+13. Comprueba que todo funciona
+14. Informar de un problema
+15. Resultados parciales y acciones de recuperación
+16. Códigos de retorno
+
+## Qué suele haber pasado
+
+- El inicio de sesión caducó o se cerró en la aplicación MAX del teléfono.
+- El comando no lleva nombre de perfil, o una errata en el comando se leyó como nombre de perfil.
+- MAX respondió «demasiadas solicitudes» y pidió esperar.
+- Se activó el límite de envíos por hora o la lista de destinatarios permitidos del perfil.
+
+## Cómo arreglarlo, de lo más rápido a lo más lento
+
+1. Lee la pista debajo del error: suele nombrar el comando que lo arregla.
+2. Ejecuta `max personal doctor`. No envía nada y no se conecta a MAX.
+3. Busca el texto del error entre los títulos de la página y ejecuta el comando de esa sección.
+4. Si la causa no está clara, repite el comando con `--trace`: muestra cada solicitud a MAX mientras se ejecuta, sin texto de mensajes ([diagnóstico](./diagnostics.md)).
+5. Si no ayuda, crea un informe: `max personal doctor reports create` ([informar de un problema](#как-сообщить-о-проблеме)).
 
 En la salida de `--json`, un error que termina el comando es una línea en stderr, `{"error":{"code":"…","message":"…"}}`, y el código de retorno dice lo mismo que `code`. Todos los códigos también se encuentran en [directorio de códigos de retorno](./commands.md#коды-возврата).
-
-## Por código de salida
-
-|Código|Nombre|¿Qué suele significar?|Dónde|
-|---|---|---|---|
-| `1` | `internal_error` |un fallo en el propio `max`|[informe](#как-сообщить-о-проблеме)|
-| `2` | `validation_error` |un valor o combinación de opciones que `max` no acepta; una errata en un comando o una opción; el nombre se adapta a varios chats|[errata](#команда-отвечает-но-профиль-не-тот), [valores](#--limit-takes-a-whole-number-from-1-upwards-not-abc), [varios chats](#matches-n-chats)|
-| `3` | `configuration_error` |error en `config.json`, o una versión más reciente registró el archivo local|[configuración](#is-an-unknown-setting), [archivo local](#the-message-store-was-written-by-a-newer-version-)|
-| `4` | `authentication_error` |no hay inicio de sesión, la sesión finalizó o el llavero no está disponible|[sin sesión](#no-session-for-profile-personal), [token ilegible](#no-token-found-for-profile-personal-although-it-has-logged-in-on-this-machine)|
-| `5` | `permission_error` |Acción prohibida del perfil `permissions`|[no permitido](#profile--does-not-let--write-или-profile--denies-)|
-| `6` | `not_found` |no existe tal chat, mensaje o persona; el archivo local todavía está vacía|[sin chat](#no-chat-matches), [nada guardado](#nothing-recorded-for-profile--yet--run-the-command-once-without---offline)|
-| `7` | `confirmation_required` |el chat no está en la lista de destinatarios, o la acción está esperando confirmación y no hay nadie para responder|[lista de destinatarios](#chat--is-not-on-the-recipient-list-of-profile-), [pregunta](#-asks-before-it-acts)|
-| `8` | `rate_limited` |límite de perfil por hora, o MAX pide esperar|[límite de horas](#profile--has-sent-n-messages-in-the-hour-), [demasiadas entradas](#max-refused-this-profiles-last-login-for-too-many-attempts)|
-| `9` | `timeout` |MAX no respondió a tiempo o `--timeout` detuvo el comando|[el comando se bloquea](#команда-висит)|
-| `10` | `network_error` |MAX no está disponible desde aquí|[el comando se bloquea](#команда-висит)|
-| `11` | `provider_error` |MAX rechazó la solicitud|[informe](#как-сообщить-о-проблеме)|
-| `12` | `provider_unavailable` |fallo en el lado MAX|[informe](#как-сообщить-о-проблеме)|
-| `13` | `invalid_response` |respuesta que `max` no pudo leer|[respuesta inesperada](#max-answered-with-something-we-did-not-expect)|
-| `14` | `outcome_unknown` |la conexión se perdió después del envío, o la puerta de enlace `max sales bot` respondió con 502, 503 o 504 al cambio: el mensaje pudo haber sido enviado|[resultado desconocido](#outcome_unknown-после-отправки)|
-| `130` | `cancelled` |presionó Ctrl-C o respondió “no” a una pregunta| [Ctrl-C](#ctrl-c) |
 
 ## Primero, `max personal doctor`
 
@@ -140,7 +152,7 @@ Cómo se estructura el ritmo de las solicitudes, esperas y comandos paralelos - 
 
 `max personal serve` y `max personal server start` se detienen ante rechazos de autenticación, aunque sí reconectan por fallos de red.
 
-### El comando responde, pero el perfil está mal
+### Una errata en el comando se lee como nombre de perfil
 
 Una primera palabra desconocida se interpreta como perfil; una errata puede cambiarlo:
 
@@ -203,7 +215,7 @@ Código `2`: varios chats coinciden. No adivina porque enviar al equivocado no s
 
 Código `6`: no existe ese nombre. Un chat personal usa el nombre de la persona; sin contacto conocido puede no tener título. Usa ID de `max personal chats list`.
 
-## Límites y derechos
+## Límites y permisos
 
 ### «profile … has sent N messages in the hour …»
 
@@ -215,7 +227,7 @@ Código `7`. El perfil tiene habilitada una lista de destinatarios, pero este ch
 
 ### «profile … does not let … write» o «profile … denies …»
 
-Código `5`, antes de que nada pasara a MAX. El perfil `permissions` fue rechazado: `deny` prohíbe la lectura, `readonly` prohíbe la modificación. El error dice cuál es la clave, dónde se especifica y qué comando la resolverá ([permissions](./configuration-reference.md#права-доступа)). El agente debería detenerse y preguntarle, no cambiar la configuración.
+Código `5`, antes de que nada pasara a MAX. El perfil `permissions` fue rechazado: `deny` prohíbe la lectura, `readonly` prohíbe la modificación. El error dice cuál es la clave, dónde se especifica y qué comando la resolverá ([permisos](./configuration-reference.md#права-доступа)). El agente debería detenerse y preguntarle, no cambiar la configuración.
 
 ### «… asks before it acts»
 
@@ -286,7 +298,7 @@ Código `3`: `tg` o un `max` más reciente actualizó el almacén común. Ejecut
 
 ### «two different copies of the store: … — nothing was moved or changed»
 
-Código `3`, en la primera ejecución tras una actualización. La copia común se traslada una vez a la carpeta WireCat, pero tanto en la carpeta antigua como en la carpeta WireCat hay un `wirecat.db` con contenido distinto; normalmente porque un `max`, `tg` o `memo` antiguo creó una copia nueva en el lugar antiguo después del traslado. No se ha cambiado nada. Conserva la copia que necesitas, quita la otra y vuelve a ejecutar el comando. Actualiza juntas todas las CLI que comparten la copia.
+Código `3`, en la primera ejecución tras una actualización. La copia común se traslada una vez a la carpeta WireCat, pero tanto en la carpeta antigua como en la carpeta WireCat hay un `wirecat.db` con contenido distinto; normalmente porque un `max`, `tg` o `wcat` antiguo creó una copia nueva en el lugar antiguo después del traslado. No se ha cambiado nada. Conserva la copia que necesitas, quita la otra y vuelve a ejecutar el comando. Actualiza juntas todas las CLI que comparten la copia.
 
 ### «nothing recorded for profile … yet — run the command once without --offline»
 
@@ -317,6 +329,16 @@ Código `2`: solo un `serve` por perfil. `max personal server status` muestra pr
 
 El motivo lo mostrará `max personal server logs`. El motivo habitual del servicio es el llavero: el servicio comienza antes de que se abra el llavero, o sin `XDG_RUNTIME_DIR`. Mientras el llavero está bloqueado, `serve` sale con el código `12`, y systemd lo vuelve a iniciar a los 30 segundos. Si transfirió Node o `max`, ejecute `max personal server install` nuevamente: el servicio ejecuta las rutas con las que se instaló ([servidor en segundo plano](./archive.md#новые-сообщения-сразу-max-serve-и-max-watch)).
 
+## Comprueba que todo funciona
+
+```sh
+max personal doctor
+max personal account show
+max personal chats list --limit 5
+```
+
+`doctor` responde sin errores en la línea de inicio de sesión, `account show` nombra tu cuenta y `chats list` muestra los últimos chats. Ninguno de estos comandos envía nada ni marca nada como leído.
+
 ## Informar de un problema
 
 ```sh
@@ -345,3 +367,23 @@ El fallo de un archivo independiente o una página de historial devuelve un resu
 Si la pausa del proveedor impide terminar, `messages sync` de un solo chat incluye `issue.retry_after_ms` y un límite `resume`;
 la consulta de todos los chats incluye sus respectivos `issue`, y las descargas usan checkpoints. No repitas las solicitudes antes de que termine la pausa.
 Un trabajo parcial en segundo plano tiene estado `partial` y se reintenta con `max personal store jobs retry`. Comprueba la integridad del resultado además del código de salida.
+
+## Códigos de retorno
+
+|Código|Nombre|¿Qué suele significar?|Dónde|
+|---|---|---|---|
+| `1` | `internal_error` |un fallo en el propio `max`|[informe](#как-сообщить-о-проблеме)|
+| `2` | `validation_error` |un valor o combinación de opciones que `max` no acepta; una errata en un comando o una opción; el nombre se adapta a varios chats|[errata](#опечатка-в-команде-читается-как-имя-профиля), [valores](#--limit-takes-a-whole-number-from-1-upwards-not-abc), [varios chats](#matches-n-chats)|
+| `3` | `configuration_error` |error en `config.json`, o una versión más reciente registró el archivo local|[configuración](#is-an-unknown-setting), [archivo local](#the-message-store-was-written-by-a-newer-version-)|
+| `4` | `authentication_error` |no hay inicio de sesión, la sesión finalizó o el llavero no está disponible|[sin sesión](#no-session-for-profile-personal), [token ilegible](#no-token-found-for-profile-personal-although-it-has-logged-in-on-this-machine)|
+| `5` | `permission_error` |Acción prohibida del perfil `permissions`|[no permitido](#profile--does-not-let--write-или-profile--denies-)|
+| `6` | `not_found` |no existe tal chat, mensaje o persona; el archivo local todavía está vacía|[sin chat](#no-chat-matches), [nada guardado](#nothing-recorded-for-profile--yet--run-the-command-once-without---offline)|
+| `7` | `confirmation_required` |el chat no está en la lista de destinatarios, o la acción está esperando confirmación y no hay nadie para responder|[lista de destinatarios](#chat--is-not-on-the-recipient-list-of-profile-), [pregunta](#-asks-before-it-acts)|
+| `8` | `rate_limited` |límite de perfil por hora, o MAX pide esperar|[límite de horas](#profile--has-sent-n-messages-in-the-hour-), [demasiadas entradas](#max-refused-this-profiles-last-login-for-too-many-attempts)|
+| `9` | `timeout` |MAX no respondió a tiempo o `--timeout` detuvo el comando|[el comando se bloquea](#команда-висит)|
+| `10` | `network_error` |MAX no está disponible desde aquí|[el comando se bloquea](#команда-висит)|
+| `11` | `provider_error` |MAX rechazó la solicitud|[informe](#как-сообщить-о-проблеме)|
+| `12` | `provider_unavailable` |fallo en el lado MAX|[informe](#как-сообщить-о-проблеме)|
+| `13` | `invalid_response` |respuesta que `max` no pudo leer|[respuesta inesperada](#max-answered-with-something-we-did-not-expect)|
+| `14` | `outcome_unknown` |la conexión se perdió después del envío, o la puerta de enlace `max sales bot` respondió con 502, 503 o 504 al cambio: el mensaje pudo haber sido enviado|[resultado desconocido](#outcome_unknown-после-отправки)|
+| `130` | `cancelled` |presionó Ctrl-C o respondió “no” a una pregunta| [Ctrl-C](#ctrl-c) |

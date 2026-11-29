@@ -6,14 +6,19 @@ title: "Configuración"
 <a id="ejemplo-breve" />
 <a id="qué-puedes-configurar" />
 
-Esta página es necesaria cuando escribe el mismo parámetro una y otra vez o desea que `max` se comporte de manera diferente para una cuenta. Después de leerlo, sabrá dónde está el archivo de configuración, qué hacen las configuraciones principales, cómo cambiar una de ellas y cómo verificar qué valor está vigente. No necesita un archivo para comenzar: sin uno, cada configuración tiene un valor incorporado.
+Deje de escribir el mismo parámetro una y otra vez: guárdelo en el archivo de configuración, para todos los perfiles o para una sola cuenta. No necesita un archivo para comenzar: sin uno, cada configuración tiene un valor incorporado.
 
-Palabras que aparecen en la página:
+El archivo de configuración `config.json` almacena sus selecciones guardadas. Un perfil es un conjunto de configuraciones con nombre para una cuenta MAX o un bot, por ejemplo `work`. Su nombre se coloca antes del comando: `max work chats list` ([perfiles y bots](./profiles.md)). Un parámetro, por ejemplo `--limit 5`, solo cambia una ejecución, y una variable de entorno, por ejemplo `MAX_PROFILE=work`, cambia todas las ejecuciones desde ese terminal o proceso del agente.
 
-- **Archivo de configuración** (`config.json`): un archivo de texto en el que `max` almacena sus selecciones guardadas.
-- **Perfil** es un conjunto de configuraciones con nombre para una cuenta MAX o un bot, por ejemplo `work`. Su nombre se coloca antes del comando: `max work chats list`. Ver [perfiles y bots](./profiles.md).
-- **Parámetro** (bandera): una palabra agregada a un comando, por ejemplo `--limit 5`. Sólo cambia este ejecución.
-- **Variable de entorno** es un valor con nombre que el proceso del terminal o agente pasa a `max`, por ejemplo `MAX_PROFILE=work`.
+**En esta página:**
+
+1. ¿Qué se puede configurar?
+2. Archivo de configuración de ejemplo
+3. ¿Dónde está el archivo?
+4. Tres formas de establecer un valor
+5. ¿Qué valor tiene prioridad?
+6. Cambiar valor
+7. Perfiles y bots
 
 ## ¿Qué se puede configurar?
 
@@ -27,7 +32,7 @@ Estas son las configuraciones que se cambian con más frecuencia. Una descripci�
 | `permissions` |qué puede hacer el perfil: sólo leer, preguntar antes de cambiar o hacer sin preguntar ([permisos](./permissions.md))|todo está permitido excepto: primero se solicita la eliminación y algunos cambios irreversibles más; las respuestas automáticas no se envían|
 | `record` | registrar también las ejecuciones correctas, no solo las fallidas ([diagnóstico](./diagnostics.md)) | `true` |
 | `record_input` | si el registro de ejecución guarda la línea de comandos tal como la escribiste; los secretos se ocultan siempre ([diagnóstico](./diagnostics.md#что-вы-набрали)) | `true` |
-| `keep_runs_for_days` |¿Cuántos días se almacenan los registros de ejecución?| `30` |
+| `keep_runs_for_days` |cuántos días se almacenan los registros de ejecuciones fallidas. Los de ejecuciones correctas se guardan 7 días (`keep_successful_runs_for_days`, [referencia](./configuration-reference.md))| `30` |
 | `color` |color en tablas|por terminal|
 | `sender_colors` |Cada autor tiene un color diferente en la lista de mensajes.| `false` |
 | `timeout_ms` |cuánto tiempo esperar una respuesta a **una** solicitud a MAX, en milisegundos. Para restringir todo el comando, use `--timeout`|en transporte|

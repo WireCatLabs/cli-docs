@@ -2,15 +2,31 @@
 title: "Search"
 ---
 
-Search helps you recover a message, agreement, file or old code without scrolling through chats. This page explains searching data saved on this computer—messenger messages and notes—and searching the MAX server. Mail is searched by [memo](https://github.com/WireCatLabs/cli-memo): `memo search mail`.
+Find what was written: a message, an agreement, a file someone sent, code from months ago. Search by words, people, chats, dates, files and links in everything `max` has saved on this computer, in MAX messages and in notes, and ask the MAX server too if you like. Search does not mark anything as read.
 
-After reading it, you will be able to find messages by words, people, chats, dates, files and links, save the search and run it again, count matches and distinguish between a real “not found” and a gap in the saved history. The search does not mark anything as read.
+Most searches read only the local archive, the database where `max` keeps every message it read or downloaded ([local archive](./archive.md)). Your AI agent writes queries for you. The whole language is in the [query-language reference](./query-language.md). Coverage (`coverage`) in the answer tells what the search could see: how many chats and messages are saved and which chats were never downloaded or are behind. This is how a real “not found” differs from a gap in the history. Mail is searched by [`wcat`](https://github.com/WireCatLabs/wirecat): `wcat search mail`.
 
-Terms used below:
+**On this page:**
 
-- **Local archive** — the database saving messages read or downloaded by `max` ([local archive](./archive.md)). Most searches read only this database.
-- **Query** — words and conditions such as `from:` and `date:`. Your AI agent can construct it; see the [query-language reference](./query-language.md).
-- **Coverage** (`coverage`) — which saved chats/messages were searchable and which chats were never downloaded or are out of date.
+1. When you remember the question rather than the exact words
+2. What you can do
+3. Try a focused search
+4. Prepare your archive first
+5. Words and phrases
+6. People and chats
+7. Dates
+8. Files and links
+9. Text inside files
+10. Passwords, codes and cards
+11. Tags
+12. Saved searches and history
+13. Count messages: `stats messages show`
+14. Search the MAX server: `--backend`
+15. First download new: `--sync-first`
+16. Messages around the find
+17. Result in JSON
+18. When nothing is found
+19. Pictures: search by what they show
 
 ## When you remember the question rather than the exact words
 
@@ -34,8 +50,8 @@ The entire search is in one command group, `max personal search`. Start with `se
 |---|---|
 | Search messenger messages; in one chat (without `--discover`), also on the MAX server | `max personal search messages '<запрос>'` |
 | Search wider, in notes too | `max personal search all '<запрос>'` |
-| Search mail | `memo search mail '<запрос>'` — `max` has no such command |
-| Search notes from memo or folder | `max personal search notes '<запрос>'` |
+| Search mail | `wcat search mail '<запрос>'` — `max` has no such command |
+| Search notes from `files`: written or taken from a folder | `max personal search notes '<запрос>'` |
 | Find a discussion by what it was about | `max personal search conversations '<вопрос>'` ([search by topic](./topic-search.md)) |
 | Count matches by chats, people, days or hours | `max personal stats messages show '<запрос>'` |
 | Save search and run it again | `max personal searches create`, `max personal search messages --saved <имя>` |
@@ -49,20 +65,20 @@ max personal search messages 'договор chat:Друзья'     # тольк
 ```
 
 ```sh
-memo search mail 'счёт'                                  # почта — это memo
+wcat search mail 'счёт'                                  # почта — это wcat
 ```
 
 ```sh
-max personal search notes 'бюджет source:internal'       # только заметки, написанные в memo
+max personal search notes 'бюджет source:internal'       # только заметки, написанные в files
 ```
 
 ```sh
 max personal search conversations 'переезд на дачу'      # разговоры, близкие по смыслу
 ```
 
-`search all` labels each match as a message (`msg:…`) or note (`note:…`). `max` does not search mail: neither `search messages` nor `search all` does. In `search messages`, `NOT has:attachment`, `has:voice` and `has:file` in the query keep only text, voice messages or files; `source:internal` and `source:file` in the `search notes` query select memo or folder notes. When a field does not apply, for example `chat:`/`from:` for notes, `search all` skips that source and explains why.
+`search all` labels each match as a message (`msg:…`) or note (`note:…`). `max` does not search mail: neither `search messages` nor `search all` does. In `search messages`, `NOT has:attachment`, `has:voice` and `has:file` in the query keep only text, voice messages or files; `source:internal` and `source:file` in the `search notes` query select notes written in `files` or taken by `files` from a folder. When a field does not apply, for example `chat:`/`from:` for notes, `search all` skips that source and explains why.
 
-Notes are archived via memo: `memo sync --only notes`. Without them, `search all` only looks for messages.
+Notes reach the archive through `files`: `files sync`. Without them, `search all` only looks for messages.
 
 The rest of this page covers `max personal search messages`. Without `--discover`, searches within one chat can also query the MAX server ([below](#поиск-на-сервере-max---backend)).
 
@@ -452,14 +468,6 @@ An empty answer means “not in the archive you searched”, not “never sent�
 
 **Prepare topic search while downloading.** `max personal messages sync <чат> --catch-up` builds discussions and local vectors for only that chat after download ([topic search](./topic-search.md)). It is off by default; `search_catch_up: true` enables it and `--no-catch-up` disables it for one run. Limits: `--catch-up-chunks 500 --catch-up-messages 10000 --catch-up-time 30s`. It neither downloads recognition files automatically nor calls a remote service. `prepared` reports preparation separately; downloaded history survives regardless.
 
-## Next steps
-
-- [Topic search](./topic-search.md) — find a discussion by what it was about, when you do not remember
-  its words.
-- [Query language](./query-language.md) — every field, operator, limit and the JSON answer.
-- [How search works](https://wirecat.dev/ru/docs/search-architecture) — the technical page: the word
-  index, the conversation graph, vectors and how results are ranked.
-
 ## Pictures: search by what they show
 
 Picture search is off until you turn it on. It works separately for each profile, on this computer: `max` downloads
@@ -480,3 +488,11 @@ After this, a word search returns a `pictures` list next to the results: message
 (`ref`, `score`). It is not mixed into the text ranking. The picture query must be in **English**: the text part of the
 model knows no other language, so the agent translates the query first. Without `picture_search` there is no `pictures`
 list. If the setting is on but the model is missing, `pictures_skipped` says so.
+
+## Next steps
+
+- [Topic search](./topic-search.md) — find a discussion by what it was about, when you do not remember
+  its words.
+- [Query language](./query-language.md) — every field, operator, limit and the JSON answer.
+- [How search works](https://wirecat.dev/ru/docs/search-architecture) — the technical page: the word
+  index, the conversation graph, vectors and how results are ranked.

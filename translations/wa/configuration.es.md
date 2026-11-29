@@ -2,7 +2,7 @@
 title: "Configuración de wa"
 ---
 
-Usa esta página para cambiar el comportamiento de `wa` para un perfil o para todos ellos.
+Cambia el comportamiento de `wa` para un perfil o para todos ellos con un solo comando, y mira de dónde viene cada configuración vigente.
 
 ```sh
 wa personal config show                     # each setting in force, and where it came from

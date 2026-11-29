@@ -6,20 +6,25 @@ title: "Lenguaje de consulta de la búsqueda"
 <a id="los-modos-anteriores" />
 <a id="упоминания" />
 
-Si trabaja con `max` a través de un agente de IA, no necesita aprender este idioma: diga con palabras comunes lo que está buscando y el agente creará la solicitud. Esta página es para quienes escriben la búsqueda ellos mismos y para quienes necesitan todos los filtros: operadores exactos, todos los campos, ajustes preestablecidos, reglas de fecha y límites.
+Si trabaja con `max` a través de un agente de IA, no necesita aprender este idioma: diga con palabras comunes lo que está buscando y el agente creará la solicitud. La referencia es para quienes escriben la búsqueda ellos mismos y para quienes necesitan cada filtro: operadores exactos, todos los campos, ajustes preestablecidos, reglas de fecha y límites.
 
-Esta es una ayuda para las consultas `max personal search messages`, `max personal search all`, `max personal stats messages show`, búsquedas guardadas y `--filter` [búsqueda por tema](./topic-search.md). Ejemplos para todos los días: en [búsqueda de mensajes](./search.md).
+El lenguaje funciona en `max personal search messages`, `max personal search all`, `max personal stats messages show`, las búsquedas guardadas y `--filter` de la [búsqueda por tema](./topic-search.md). Ejemplos para todos los días: en [búsqueda de mensajes](./search.md). Una consulta es el texto que buscas, como `счёт from:me date:7d`. Un campo es un nombre con dos puntos (`from:` es el remitente, `date:` es cuándo se envió). Las palabras sin campo buscan en el texto del mensaje. Los operadores `AND`, `OR` y `NOT` combinan condiciones, y una palabra también se encuentra en otras formas, como «casa» y «casas».
 
-Términos de esta página:
+Idioma: un perfil estricto de la sintaxis de Apache Lucene: palabras, frases, Y/O/NO, grupos, campos, rangos, patrones limitados y expresiones regulares. "Estricto" significa que cualquier cosa que no sea compatible es un error, no una parte que se omite silenciosamente. [La ayuda completa](https://github.com/WireCatLabs/cli-core/blob/main/docs/search/query-language.md) contiene tablas generadas de campos, operadores, ajustes preestablecidos y límites y ejemplos verificables; [La especificación técnica](https://github.com/WireCatLabs/cli-core/blob/main/docs/search/query-language-spec.md) describe la gramática y el compilador.
 
-- **Consulta**: texto de búsqueda, como `счёт from:me date:7d`.
-- **Campo**: nombre con dos puntos que filtra una propiedad: `from:` (remitente), `date:` (fecha). Las palabras sin campo buscan en el texto del mensaje.
-- **Operador**: palabra o signo que combina condiciones: `AND`, `OR`, `NOT`.
-- **Formas de palabra**: distintas terminaciones, como «casa» y «casas».
+`max` no busca en el correo: para eso está `wcat search mail`.
 
-Idioma: un perfil estricto de la sintaxis de Apache Lucene: palabras, frases, Y/O/NO, grupos, campos, rangos, patrones limitados y expresiones regulares. "Estricto" significa que cualquier cosa que no sea compatible es un error, no una parte que se omite silenciosamente. [La ayuda completa](https://github.com/WireCatLabs/cli-core/blob/v0.212.0/docs/search/query-language.md) contiene tablas generadas de campos, operadores, ajustes preestablecidos y límites y ejemplos verificables; [La especificación técnica](https://github.com/WireCatLabs/cli-core/blob/v0.212.0/docs/search/query-language-spec.md) describe la gramática y el compilador.
+**En esta página:**
 
-`max` no busca en el correo: para eso está `memo search mail`.
+1. Qué puede hacer el idioma
+2. Operadores
+3. Campos
+4. Menciones
+5. Filtros preparados
+6. Fechas
+7. Palabras, comodines y expresiones regulares
+8. La respuesta
+9. A través de MCP
 
 ## Qué puede hacer el idioma
 

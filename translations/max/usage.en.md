@@ -2,25 +2,37 @@
 title: "Personal account guide"
 ---
 
-`max` allows you or your AI agent to read and write to your personal MAX account from a terminal. This page is an overview: from login to reading, sending and groups, in the order you need it. Open it when you start working with `max`, or when you want to know what's possible before asking an agent. The bot, which works through the official Bot API, is described on the [bot](./bot.md) page.
+Read and sort out MAX chats from the terminal, yourself or through an AI agent: search, reply, run groups and get answers a script can parse. Reading and searching do not mark messages as read, and every send passes checks: a read-only profile, the list of allowed recipients and the hourly limit ([security](./security.md)). The bot, which works through the official Bot API, is described on the [bot](./bot.md) page.
 
-You will learn to identify a chat, read and search without marking messages read, send safely, and return results a script can parse. The [command reference](./commands.md) is generated from the program; this guide explains how commands fit together.
-
-Terms used below:
-
-- **Profile** — one MAX account configured here with its own login and settings, chosen as the command's first word ([profiles](#профиль--первое-слово)).
-- **Chat** — a direct chat, group, channel or Favorites.
-- **Local archive** — saved messages read by `max` on this computer ([local archive](./archive.md)).
-- **Send protections** — permissions, allowed recipients and hourly limits ([security](./security.md)).
-- **`max personal serve`** — the background process sharing one MAX connection across a profile's commands.
+The first word of a command is the profile: one MAX account on this computer, with its own login and settings ([profiles](#профиль--первое-слово)). A chat is any conversation: a direct chat, group, channel or Favorites. `max` keeps everything it read in the local archive on this computer ([local archive](./archive.md)). Every command and option is in the [command reference](./commands.md).
 
 Each command performs one task, prints its result and exits. Only [`max personal serve`](./archive.md#новые-сообщения-сразу-max-serve-и-max-watch) keeps a MAX connection open. The first command needing MAX starts it in the background; it stops after 15 minutes without use.
 
-The following is a syntax template, not a command to copy. Replace placeholders with the values shown in the examples below.
+A command template is not a command to copy: replace the placeholders in brackets with values, as in the examples.
 
 ```text
 max [профиль] [опции] <ресурс> <действие> [аргументы]
 ```
+
+**On this page:**
+
+1. What you can do
+2. Read a chat with your agent
+3. Getting started
+4. Logging in
+5. Profiles use the first word
+6. What to name the chat
+7. Reading
+8. Sending
+9. Groups and channels
+10. Output: table, JSON and return codes
+11. Connect an AI agent
+12. Conversation display
+13. New messages as they arrive
+14. What a command did
+15. Local archive
+16. Settings and what the profile can do
+17. One person
 
 ## What you can do
 
@@ -112,7 +124,7 @@ max session list                # все профили на этом компь
 ```
 
 ```sh
-max personal account sessions list       # где ещё выполнен вход
+max personal account devices list       # где ещё выполнен вход
 ```
 
 Sign out of MAX and forget the session on this computer:
@@ -177,7 +189,7 @@ max personal chats list 'unread_count>0' --offline # только чаты с н
 max personal chats show "Иван Петров"        # один чат: вид, непрочитанное, последнее сообщение, участники
 ```
 
-`chats show` returns one object containing fields from `chats list` plus `members`, excluding you. If the membership is unknown, `members` is omitted; `[]` means a known empty membership. For a channel, MAX can return only a few subscribers from thousands, which cannot represent its full membership. See [groups and channels](#группы-и-каналы).
+`chats show` returns one object containing fields from `chats list` plus `members`, excluding you. If the membership is unknown, `members` is omitted; `[]` means a known empty membership. For a channel, MAX returns only a few subscribers out of thousands, so `max` does not present them as the channel membership. See [groups and channels](#группы-и-каналы).
 
 ### Messages
 
@@ -297,7 +309,7 @@ Models live in a directory shared by MAX and Telegram; `WIRECAT_STATE_DIR` reloc
 
 Timings use one thread on a Ryzen AI 9 HX 470 laptop. Select another model for one run with `--model parakeet-v3`, or permanently with `"transcribe_model": "parakeet-v3"` in configuration `defaults`. Every download is checked against a checksum embedded in `max`; a mismatch prevents installation.
 
-Text is stored under your account in the shared local `wirecat.db`, used by `messages list`, `messages transcribe`, `inbox`, `review` and MCP. Repeating a request by chat id with the same model answers immediately, without network or model execution. Transcripts from the old profile-specific cache are not migrated; `--transcribe` recreates them. Recordings download over the reading connection, which closes before local recognition. Downloading does not need a second login. Memory usage is about 700 MB (`parakeet-v3` uses 1.3 GB).
+Text is stored under your account in the shared local `wirecat.db`, used by `messages list`, `messages transcribe`, `inbox`, `review` and MCP. Repeating a request by chat id with the same model answers immediately, without network or model execution. Recordings download over the reading connection, which closes before local recognition. Downloading does not need a second login. Memory usage is about 700 MB (`parakeet-v3` uses 1.3 GB).
 
 Transcribe the voice messages in chat or inbox results in one run:
 
@@ -325,7 +337,7 @@ max personal messages download -1000 100000000000000001 --output-dir ~/Downloads
 max personal messages download -1000 --all --output-dir ~/Downloads --pause 5s   # все файлы чата
 ```
 
-`--output` remains the compatible name `--output-dir`; You cannot specify different directories at the same time. The directory is created if it does not exist. The JSON of one message contains `{items}`; JSONL - one file entry per line. With `--all`, repeated run continues to traverse the saved progress; already saved files remain in place.
+`--output` is a second name for `--output-dir`. You cannot set different directories at the same time. The directory is created if it does not exist. The JSON of one message contains `{items}`; JSONL - one file entry per line. With `--all`, repeated run continues to traverse the saved progress; already saved files remain in place.
 
 The file retains its name, the rest - `<id сообщения>-<номер>.<расширение>`. **The existing file is not overwritten**: the failure appears in `batch` and independent files continue. The video is saved as the largest MP4; calls, links and stickers are not downloaded, and there will be a line in stderr about this. Saved files are accessible only to the owner (permission 600). Voice messages have `kind: voice` in JSON; the extension of the unnamed attachment is selected via HTTP MIME. Sending files, formats and searching by text inside files - [attachments](./attachments.md).
 
@@ -538,7 +550,7 @@ max personal stats charts synthetic-group --chart-kind messages --by day --timez
 
 The JSON is `{item}` with the chart description; when the image is saved, it also has `file` with path and size. The image is written only to a new file, without overwriting. A missing date remains a gap and incomplete data is noted in the description and image. `membership` requires online chat events and is not available with `--offline`. Via MCP `max_read` (`command: "stats charts"`) returns JSON from local storage, without connecting and writing files; `format: "png"` adds a PNG and JSON image with `chart` and size `image`. Entries and exits are not available in it. Reading is subject to permission `messages`. `--jsonl` and stdout image are not available.
 
-![Graph on fictitious data](https://raw.githubusercontent.com/WireCatLabs/max-cli/v0.123.0/docs/images/stats-charts.png)
+![Graph on fictitious data](https://raw.githubusercontent.com/WireCatLabs/max-cli/v0.124.0/docs/images/stats-charts.png)
 
 Message and author rankings: [metrics, scores and evidence](./rankings.md).
 
@@ -847,7 +859,7 @@ max personal calls list                              # звонки, новые 
 ```
 
 ```sh
-max personal account sessions end --others --yes     # выйти везде, кроме этого сеанса — и на телефоне
+max personal account devices end --others --yes     # выйти везде, кроме этого сеанса — и на телефоне
 ```
 
 ```sh
@@ -876,7 +888,7 @@ Contact changes return `{item}` with `operation_id` in JSON. `add` and `rename` 
 
 `chats folders create` and `update` return `{item: {operation_id, folder}}` in JSON; `delete` returns `{item: {operation_id, folder_id}}`. `list` returns a page of folders. `update` requires at least one change: `--title`, `--add` or `--remove`. Identify a folder by ID or exact name; if names repeat, use its ID from `list`.
 
-`account update` returns `{item: {operation_id, account}}` in JSON. The record contains `id`, `name`, `username` (`null` for MAX) and a masked `phone`. Read the description after a change with `account show`. Profile photos must be JPG, JPEG, PNG or WebP. `account sessions end --others --yes` returns `{item: {operation_id, sessions}}`, the sessions that remain. If ending sessions succeeds but saving the new token or reading remaining sessions fails, the command reports an error while the journal records the completed action.
+`account update` returns `{item: {operation_id, account}}` in JSON. The record contains `id`, `name`, `username` (`null` for MAX) and a masked `phone`. Read the description after a change with `account show`. Profile photos must be JPG, JPEG, PNG or WebP. `account devices end --others --yes` returns `{item: {operation_id, sessions}}`, the sessions that remain. If ending sessions succeeds but saving the new token or reading remaining sessions fails, the command reports an error while the journal records the completed action.
 
 ### Bot buttons
 
@@ -1041,7 +1053,7 @@ max personal chats rules unset "Поход" consent.delete          # верну
 
 Rules live on this computer beside profile settings; the response names the file. The first group `set` writes every rule and default, showing all configurable fields. You can edit the file manually; `rules show` validates it.
 
-By default, rules only report (`report`). Beyond that, a rule can `delete` a message or `remove` a person. Each action has its own consent level (`consent.delete`, `consent.remove`): `deny` means never, `readonly` means report only, `ask` means ask first (the default) and `allow` means act without asking. `--allow-dangerous` authorizes `ask` actions for this run. Old `forbid`, `flag` and `confirm` values in files are read as `deny`, `ask` and `ask`.
+By default, rules only report (`report`). Beyond that, a rule can `delete` a message or `remove` a person. Each action has its own consent level (`consent.delete`, `consent.remove`): `deny` means never, `readonly` means report only, `ask` means ask first (the default) and `allow` means act without asking. `--allow-dangerous` authorizes `ask` actions for this run. The words `forbid`, `flag` and `confirm` in the configuration file are read as `deny`, `ask` and `ask`.
 
 ### Group check
 
@@ -1090,9 +1102,9 @@ max personal chats list --json
 
 Beside it there can be `next`: commands worth running next (the `page.next` step names the next page), and `missing`: what the response lacks and why. Keys are in snake_case.
 
-`--all` and `--offline` use **the same** object; `--all` sets `has_more: false`. The shape does not encode the data source; exit codes and diagnostics already do that.
+`--all` and `--offline` use **the same** object; `--all` sets `has_more: false`.
 
-`has_more` means another page may exist, not a total count. It is exact for chats and contacts counted locally; if MAX did not provide all chats, the last page reports `has_more: true`. ⚠ **For messages, it describes our copy, not the whole chat**: MAX does not report whether older messages exist. A full page is treated as evidence of more; after a short page, `max` requests one older message, because a short page can also occur in the middle of a conversation.
+`has_more` says whether there is another page, not how many rows there are in total. It is exact for chats and contacts counted locally; if MAX did not provide all chats, the last page reports `has_more: true`. ⚠ **For messages, it describes our copy, not the whole chat**: MAX does not report whether older messages exist. A full page is treated as evidence of more; after a short page, `max` requests one older message, because a short page can also occur in the middle of a conversation.
 
 In the terminal, the line about the next page goes **to stderr**: stdout carries data in any mode, but continuation hints do not belong there.
 
@@ -1159,7 +1171,7 @@ Times are local, with separators between days. `вы` identifies your messages; 
 
 ## What a command did
 
-By default, only run that ends in error is recorded ([diagnostics](./diagnostics.md)). Two separate things involve diagnostics:
+Every run is recorded automatically: a successful one is kept for 7 days, a failed one for 30 ([diagnostics](./diagnostics.md)). `max personal config set record false` keeps only failed ones. Two flags show and save the details of one run:
 
 ```sh
 max personal chats list --trace      # показать, ничего не сохраняя
@@ -1176,7 +1188,7 @@ max personal chats list --record       # сохранить, ничего не �
 ← session.login     op 19  seq 2  213ms  48.0 kB  25 chats  6 contacts
 ```
 
-`--record` saves the same events in a run directory for 30 days:
+`--record` saves the same events in a run directory:
 
 ```sh
 max personal runs list                 # что делалось, новое сверху

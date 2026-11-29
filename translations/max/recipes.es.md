@@ -2,15 +2,25 @@
 title: "Recetas: tu agente y tus conversaciones"
 ---
 
-Esta página te ayuda a encargar tareas periódicas a tu agente de IA (como Claude Code, Codex, Cursor o Gemini CLI): resúmenes, informes, compromisos pendientes y seguimiento de grupos. Cada receta incluye una petición, comandos y si modifica MAX. Aprenderás a programar ejecuciones y limitar las acciones en una configuración que el agente no pueda modificar.
+Encarga a tu agente de IA (como Claude Code, Codex, Cursor o Gemini CLI) tareas periódicas con MAX: el resumen de la mañana, un informe de un chat, la lista de deudas y promesas, recordatorios de lo que no has respondido. Cada receta incluye una petición lista, los comandos que el agente puede ejecutar y si escribe algo en MAX. Puedes programar el agente, con límites que no puede saltarse.
 
-Palabras en esta página:
+El agente aprende a usar `max` con una skill, un archivo que `max skill install` coloca donde el agente lo busca. Una aplicación de IA sin terminal, como Claude Desktop, usa `max` a través del servidor MCP `max personal mcp serve` en lugar de ejecutar comandos. Para una ejecución programada, el agente trabaja sin diálogo: recibe una petición, la ejecuta y termina (en Claude Code es el modo `-p`, en Codex `codex exec`). Lo lanza cron, el programador integrado de Linux y macOS.
 
-- **Agente**: agente de IA que ejecuta comandos por ti en el ordenador.
-- **Skill**: archivo de instrucciones para usar `max`. `max skill install` lo coloca donde el agente lo busca.
-- **Cliente MCP**: aplicación de IA sin terminal, como Claude Desktop. Usa el servidor `max personal mcp serve` en lugar de ejecutar comandos.
-- **Modo no interactivo**: recibe una petición, la ejecuta y termina. Claude Code usa `-p`; Codex, `codex exec`.
-- **cron**: programador de Linux y macOS que ejecuta comandos a horas indicadas.
+**En esta página:**
+
+1. ¿Qué recetas pueden hacer?
+2. Preparación inicial
+3. Permisos del agente
+4. Programar ejecuciones
+5. Revisión diaria de compromisos
+6. Resumen de la mañana
+7. Informe semanal del trabajo
+8. Compromisos y seguimiento
+9. A quién no has respondido
+10. Encuentra lo que se dijo
+11. Borrador de respuesta
+12. Un grupo que administras
+13. Colecciones relacionadas
 
 ## ¿Qué recetas pueden hacer?
 
@@ -56,7 +66,7 @@ El Codex no tiene tal lista. Su zona de pruebas cierra de forma predeterminada l
 for resource in messages reactions polls topics chats contacts account bot conversations; do
   max personal config set "permissions.$resource" readonly
 done
-max config show                       # проверить эффективные права
+max config show                       # проверить действующие разрешения
 max personal config set sends_per_hour 5          # или: не больше пяти сообщений в час
 max personal recipients add "Иван Петров"       # и писать только в эти чаты
 ```
@@ -220,7 +230,7 @@ Con `--dry-run`, el comando de `chats moderate` solo está haciendo un plan. Sin
 
 ## Colecciones relacionadas
 
-Todavía no existen recetas preparadas para MAX. Para Telegram existe; sus consultas también son adecuadas para `max`, si reemplaza las herramientas con comandos:
+Las demás colecciones de peticiones para agentes están escritas para Telegram. Sus peticiones también sirven para `max` si sustituyes las herramientas por comandos de `max`:
 
 - [Telegram MCP: guía completa](https://mcp.directory/blog/telegram-mcp-complete-guide-2026) - análisis matutino de bandejas de entrada, borradores de respuestas, resumen de canales, búsqueda en varios chats.
 - [pioh/tg](https://github.com/pioh/tg) - Agente de IA con una cuenta personal de Telegram: resumen una vez cada N minutos, "recuérdame si no le respondí a mi mamá en 15 minutos", monitoreando personas y chats.

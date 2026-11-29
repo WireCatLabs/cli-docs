@@ -2,24 +2,34 @@
 title: "El almacén local"
 ---
 
-`wa` mantiene sus mensajes de WhatsApp en tu ordenador y cada lectura responde desde allí. Esta página es para cuando desea que el historial guardado esté actualizado: para buscarlo, para permitir que tu agente responda sin conectarse o para exportar un chat a un archivo.
+Guarda tu historial de WhatsApp en tu propio ordenador, donde tu agente puede buscar en él sin conectarse y tú puedes exportarlo o hacer una copia de seguridad. WhatsApp no guarda ningún historial en sus servidores, así que esta copia, llenada desde tu teléfono, es la única que controlas.
 
-Después de leerlo, sabrá qué guarda `wa` y dónde, cómo solicitarle a tu teléfono el historial anterior, cómo mantener actualizada el almacén local mientras está fuera, cómo exportarla y hacer una copia de seguridad, y cómo verificar que esté en buen estado.
+Tu agente responde desde ella qué se dijo en un chat, incluso meses después, y tú ves cuánto de cada chat se guarda sin huecos. El almacén local (también llamado archivo) es un único archivo de base de datos SQLite que contiene los chats, mensajes y personas que `wa` ha visto. Cada lectura, búsqueda y exportación responde desde él. Para mantenerlo actualizado, `serve`, un proceso `wa` que permanece conectado, guarda nuevos mensajes, ediciones y eliminaciones a medida que ocurren.
 
-Términos utilizados en esta página:
+**En esta página:**
 
-- **Almacenamiento local** (también llamado archivo): un archivo de base de datos SQLite en esta computadora que contiene los chats, mensajes y personas que `wa` ha visto. Cada uno lee, busca y exporta respuestas sin preguntarle a WhatsApp.
-- **History push**: la copia de tus chats recientes que el teléfono envía una vez, segundos después de vincularse ([linking](./sessions.md#linking)).
-- **Cobertura**: qué tramos del historial de un chat mantiene el almacén local sin espacios.
-- **`serve`**: un proceso `wa` que permanece conectado y guarda nuevos mensajes, ediciones y eliminaciones a medida que ocurren.
+1. De dónde viene la historia
+2. Qué puedes hacer
+3. Lo que guarda
+4. ¿Cuánto se guarda?
+5. Manteniéndolo actualizado: `serve`
+6. Buscar
+7. Exportar
+8. Evidencia para un resumen de chat
+9. Leer sin conectarse
+10. Su salud, una copia de seguridad, una restauración
+11. Reparación y mantenimiento de índices
+12. La tienda y otras versiones
+13. Mantén copias de medios independientes
+14. Siguiente
 
 ## De dónde viene la historia
 
 WhatsApp no tiene solicitud de "chats". Tres cosas llenan el almacén local y nada más:
 
-- **El envío del historial** después de vincular. `wa <profile> session start` y `setup` mantienen la conexión abierta y la guardan hasta que el teléfono diga que el historial está completo, o tras 5 minutos sin nada nuevo. El teléfono puede enviar más partes después; `serve` las guarda, y una parte que otro comando oyó primero espera en el archivo del dispositivo hasta que `serve` se conecte. El teléfono decide cuánto envía: normalmente cada chat con sus últimos mensajes, y los últimos meses completos.
+- **El envío del historial**: la copia de tus chats recientes que el teléfono envía una vez, justo después de vincularse ([linking](./sessions.md#linking)). `wa <profile> session start` y `setup` mantienen la conexión abierta y la guardan hasta que el teléfono diga que el historial está completo, o tras 5 minutos sin nada nuevo. El teléfono puede enviar más partes después; `serve` las guarda, y una parte que otro comando oyó primero espera en el archivo del dispositivo hasta que `serve` se conecte. El teléfono decide cuánto envía: normalmente cada chat con sus últimos mensajes, y los últimos meses completos.
 - **`serve`**, mientras se ejecuta: mensajes nuevos, ediciones, eliminaciones y reacciones, y los mensajes que envías. Una edición mantiene el tiempo, la respuesta y las reacciones del mensaje; solo la edición de un mensaje que falta en el almacén local se guarda con el tiempo de edición. Un chat que lees por teléfono obtiene un recuento de no leídos de 0 y cada mensaje nuevo de otra persona agrega uno. Se guardan archivar, silenciar (con su fin) y marcar un chat como no leído en el teléfono; fijar, eliminar o borrar un chat no lo es.
-- **`messages sync <chat>`**: mensajes antiguos de un chat, solicitados en tu teléfono ([abajo](#older-history-from-your-phone)).
+- **`messages sync <chat>`**: mensajes antiguos de un chat, solicitados en tu teléfono ([historial más antiguo desde tu teléfono](#older-history-from-your-phone)).
 
 Entonces, un chat contiene lo que el teléfono presionó y lo que llegó mientras se ejecutaba `serve`. Es posible que aún aparezca un mensaje que llegó mientras no había nada conectado cuando `serve` comience nuevamente.
 
@@ -27,7 +37,7 @@ Entonces, un chat contiene lo que el teléfono presionó y lo que llegó mientra
 
 WhatsApp no ​​guarda ninguna copia de tus chats en sus servidores: la única copia completa está en tu teléfono. Así que no hay descarga, sólo una petición al teléfono: "mándame los 50 mensajes de este chat antes de este". `wa` cuenta hacia atrás desde el mensaje más antiguo del chat que el almacén local ya contiene, por lo que no se puede preguntar sobre un chat del que el almacén local no tiene nada. Ese chat se llena a partir de su siguiente mensaje: en cuanto `serve` ha guardado uno, `messages sync` cuenta hacia atrás desde él.
 
-**El teléfono solo responde con el historial reciente.** Cuando se le piden los mensajes anteriores a uno, envía lo que tiene a mano: en una prueba del 2026-11-02 respondió con los días anteriores al mensaje más reciente de un chat y nada de un año antes, aunque el historial enviado al vincular sí tenía esos mensajes. El historial más antiguo llega una sola vez, en el envío del historial cuando se vincula el dispositivo. Así que lo que los límites del historial dejaron fuera vuelve al vincular de nuevo, no con `messages sync`.
+**El teléfono solo responde con el historial reciente**: los días anteriores al mensaje más reciente de un chat, no meses. El historial más antiguo llega una sola vez, en el envío del historial cuando se vincula el dispositivo. Así que lo que los límites del historial dejaron fuera vuelve al vincular de nuevo, no con `messages sync`.
 
 **Primero abre WhatsApp en tu teléfono.** El teléfono responde mientras la aplicación está abierta; en segundo plano mantiene la solicitud y responde la próxima vez que la abra. Una solicitud que no responde en 25 segundos falla con `timeout`; la respuesta tardía aún llega y un `serve` en ejecución la guarda, por lo que no se pierde nada. Una respuesta vacía significa que el chat comienza allí.
 
@@ -263,17 +273,11 @@ the message store was written by a newer version (schema N, needs at least M; th
 
 Actualice `wa`, `tg` y `max` juntos para que usen la misma tienda.
 
-## Siguiente
-
-- [Buscar](./search.md): encuentra lo que contiene el almacén local.
-- [Recetas](./recipes.md): busca y exporta en el trabajo diario de tu agente.
-- [Seguridad](./security.md): qué significa el almacén local para la privacidad de tus mensajes.
-
 ## Mantén copias de medios independientes
 
-Usa un archivo multimedia independiente cuando los archivos deban sobrevivir a mensajes eliminados o enlaces de descarga caducados. Mantiene los bytes en una carpeta que ti elija, con un manifiesto que registra la identidad, el tamaño y la suma de comprobación SHA-256 de cada archivo. Pregúntele a tu agente: "Haga una copia de seguridad de los archivos del grupo Ejemplo en mi archivo multimedia y luego verifique las copias".
+Guarda tus propias copias de los archivos que te enviaron, para que sobrevivan a un mensaje eliminado o a un archivo que WhatsApp ya no guarda. Las copias van a una carpeta que tú eliges, con un manifiesto que registra la identidad, el tamaño y la suma de comprobación SHA-256 de cada archivo. Pregúntele a tu agente: "Haga una copia de seguridad de los archivos del grupo Ejemplo en mi archivo multimedia y luego verifique las copias".
 
-WhatsApp sólo archiva los mensajes ya recibidos en el historial local. Mantén `wa personal serve` ejecutándose para recibir nuevos mensajes. Es posible que sea necesario volver a cargar una copia del servidor caducada en el teléfono, lo que puede fallar; no existe ninguna garantía de retención medida.
+`wa` copia archivos solo de mensajes que el almacén local ya contiene, así que mantén `wa personal serve` ejecutándose para recibir los nuevos. Copia los archivos pronto: uno que WhatsApp ya no guarda no se descarga ([archivos adjuntos](./attachments.md#what-the-store-keeps)).
 
 Guarde todos los chats disponibles o repita `--chat` para seleccionar varios. `--since-time` incluye mensajes en o después de una marca de tiempo ISO con una zona horaria:
 
@@ -284,7 +288,7 @@ wa personal attachments check ~/media-archive --offline --json
 
 El resultado informa los archivos guardados, las copias verificadas existentes y los chats visitados. Una nueva ejecución verifica todas las copias existentes y descarga las identidades faltantes. Los archivos tienen nombres `.bin` basados ​​en identidad; sus manifiestos identifican el chat, el mensaje y la posición del archivo adjunto. No se guarda ninguna URL de descarga, clave multimedia ni nombre de archivo original en un manifiesto. Estas copias independientes no se registran como rutas retenidas en el almacén de mensajes; utilice `messages download` normal para los archivos que desea que encuentre `attachments show` o extracción de texto.
 
-Una ejecución de corte mantiene los archivos completos. Ejecuta el mismo comando nuevamente: un archivo interrumpido se reinicia desde el byte cero, porque las transmisiones de Messenger no proporcionan los validadores necesarios para agregarlos de manera segura. Una descarga fallida se detiene con un error; un archivo no disponible no se cuenta como guardado. Un archivo archivado faltante o modificado hace que la verificación falle con un código de salida distinto de cero y detiene el archivado posterior. Elige un nuevo destino; Los archivos existentes nunca se sobrescriben. `complete: true` cubre el historial disponible para el lector seleccionado, no prueba que todos los archivos fuente antiguos todavía existan.
+Una ejecución de corte mantiene los archivos completos. Ejecuta el mismo comando nuevamente: un archivo interrumpido empieza de nuevo desde el principio, porque WhatsApp no ofrece forma de comprobar que un archivo parcial pueda continuarse de forma segura. Una descarga fallida se detiene con un error; un archivo no disponible no se cuenta como guardado. Un archivo archivado faltante o modificado hace que la verificación falle con un código de salida distinto de cero y detiene el archivado posterior. Elige un nuevo destino; Los archivos existentes nunca se sobrescriben. `complete: true` cubre el historial disponible para el lector seleccionado, no prueba que todos los archivos fuente antiguos todavía existan.
 
 ### Realice una copia de seguridad diaria en Linux
 
@@ -319,4 +323,10 @@ wa personal attachments check ~/media-archive --offline
 
 El límite utiliza la fecha del mensaje, no la fecha de descarga, y excluye las imágenes exactamente en el límite. Las fotos y archivos con imagen tipo MIME se mueven; otros archivos permanecen. El destino se copia y verifica antes de eliminar los bytes de la imagen local. Los registros de reubicación pequeños permanecen en la carpeta original, por lo que las comprobaciones siguen a las copias y las descargas posteriores no las recuperan nuevamente. No se contacta con ningún mensajero.
 
-Mantén el otro archivo disponible en su ruta registrada. Si está fuera de línea o una copia cambia, las comprobaciones fallan y las descargas se detienen en lugar de duplicar archivos silenciosamente. Repite un movimiento interrumpido para finalizarlo. Las imágenes de archivos borradores anteriores sin fecha de mensaje permanecen vigentes y se cuentan como `undated`; `complete: false` significa que esas imágenes no se pudieron seleccionar por edad. Los tiempos de modificación de archivos nunca se utilizan como sustitutos. La vista previa informa recuentos y bytes sin crear la carpeta de destino.
+Mantén el otro archivo disponible en su ruta registrada. Si está fuera de línea o una copia cambia, las comprobaciones fallan y las descargas se detienen en lugar de duplicar archivos silenciosamente. Repite un movimiento interrumpido para finalizarlo. Las imágenes sin fecha de mensaje permanecen vigentes y se cuentan como `undated`; `complete: false` significa que esas imágenes no se pudieron seleccionar por edad. Los tiempos de modificación de archivos nunca se utilizan como sustitutos. La vista previa informa recuentos y bytes sin crear la carpeta de destino.
+
+## Siguiente
+
+- [Buscar](./search.md): encuentra lo que contiene el almacén local.
+- [Recetas](./recipes.md): busca y exporta en el trabajo diario de tu agente.
+- [Seguridad](./security.md): qué significa el almacén local para la privacidad de tus mensajes.

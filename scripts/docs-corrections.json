@@ -128,31 +128,6 @@
   },
   {
     "tool": "max",
-    "slug": "security",
-    "reason": "Reader review: name the reader's question in the title (the shared page is already titled Security) and state the page scope before native storage details; no behavior or command change.",
-    "replacements": {
-      "en": [
-        {
-          "before": "title: \"What is stored on disk and what never is\"",
-          "after": "title: \"MAX security: what reaches the disk and the network\""
-        }
-      ],
-      "ru": [
-        {
-          "before": "title: \"Что попадает на диск, а что не попадает никогда\"",
-          "after": "title: \"Безопасность MAX: что попадает на диск и в сеть\""
-        }
-      ],
-      "es": [
-        {
-          "before": "title: \"Seguridad y datos guardados\"",
-          "after": "title: \"Seguridad en MAX: qué llega al disco y a la red\""
-        }
-      ]
-    }
-  },
-  {
-    "tool": "max",
     "slug": "changelog",
     "reason": "The source placeholders <слова>, <состояние>, <операция>, <профиль>, <чат>, <ключ> and <путь> are Russian; English and Spanish readers get placeholders in their language. Command tokens are unchanged.",
     "replacements": {
@@ -278,10 +253,6 @@
     "replacements": {
       "es": [
         {
-          "before": "todo el idioma está en [referencia del idioma de consulta]",
-          "after": "todo el lenguaje está en [referencia del lenguaje de consulta]"
-        },
-        {
           "before": "bypass limitado",
           "after": "recorrido limitado"
         },
@@ -351,44 +322,6 @@
         {
           "before": "via the link https://api.telegram.org/file/bot<token>/<file_path>, where <file_path> is taken",
           "after": "via the link `https://api.telegram.org/file/bot<token>/<file_path>`, where `<file_path>` is taken"
-        }
-      ]
-    }
-  },
-  {
-    "tool": "wa",
-    "slug": "roadmap",
-    "reason": "Docs follow-up 2026-11-27: whatsapp-cli v0.48.0 still lists \"A guide command\" under Next, but `wa guide` shipped in 0.40.0 (CHANGELOG 0.40.0, Added) and v0.48.0 publishes its scenarios page. Drop this entry once the whatsapp-cli roadmap removes the item.",
-    "replacements": {
-      "en": [
-        {
-          "before": "- **A guide command** that walks you through common tasks step by step.\n",
-          "after": ""
-        }
-      ],
-      "ru": [
-        {
-          "before": "- **Команда-гид**, которая шаг за шагом проводит через типичные задачи.\n",
-          "after": ""
-        }
-      ],
-      "es": [
-        {
-          "before": "- **Un comando guía** que te lleva paso a paso por las tareas comunes.\n",
-          "after": ""
-        }
-      ]
-    }
-  },
-  {
-    "tool": "wa",
-    "slug": "usage",
-    "reason": "Docs follow-up 2026-11-27: whatsapp-cli v0.48.0 reworded the chat-clear passage and brought back the hedge \"None of this has been checked on a phone yet.\", which the retired 2026-11-23 entry had removed. Public guides describe the released behaviour without test history (cli-docs review 2026-11-26, MW-218). Drop this entry once whatsapp-cli removes the sentence.",
-    "replacements": {
-      "en": [
-        {
-          "before": "`wa`'s local store still holds the messages afterwards. None of this has been checked on a phone\nyet.",
-          "after": "`wa`'s local store still holds the messages afterwards."
         }
       ]
     }

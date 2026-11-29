@@ -6,15 +6,31 @@ title: "Búsqueda"
 <a id="scripts-y-agentes" />
 <a id="preparar-los-archivos-y-el-historial-local" />
 
-Esta página te ayuda a encontrar mensajes, acuerdos, archivos o códigos antiguos. Explica cómo buscar en lo que `max` conserva en este ordenador: mensajes MAX y notas, y cómo consultar el servidor MAX. El correo lo busca [memo](https://github.com/WireCatLabs/cli-memo): `memo search mail`.
+Encuentra lo que se escribió: un mensaje, un acuerdo, un archivo enviado, un código de hace meses. Busca por palabras, personas, chats, fechas, archivos y enlaces en todo lo que `max` guardó en este ordenador, en los mensajes de MAX y en las notas, y si quieres, consulta también el servidor de MAX. La búsqueda no marca nada como leído.
 
-Después de leerlo, podrás encontrar mensajes por palabras, personas, chats, fechas, archivos y enlaces, guardar la búsqueda y ejecutarla nuevamente, contar coincidencias y distinguir entre un “no encontrado” real y un vacío en el historial guardado. La búsqueda no marca nada como leído.
+La mayoría de las búsquedas solo leen el archivo local, la base donde `max` guarda cada mensaje leído o descargado ([archivo local](./archive.md)). Las consultas las escribe por ti un agente de IA; todo el lenguaje está en la [referencia del lenguaje de consulta](./query-language.md). La cobertura (`coverage`) de la respuesta dice qué pudo ver la búsqueda: cuántos chats y mensajes están guardados y qué chats nunca se descargaron o se quedaron atrás. Así se distingue un «no encontrado» real de un hueco en el historial. El correo lo busca [`wcat`](https://github.com/WireCatLabs/wirecat): `wcat search mail`.
 
-Términos de esta página:
+**En esta página:**
 
-- **Archivo local** (también llamada archivo) es una base de datos en esta computadora donde `max` almacena cada mensaje leído o descargado ([archivo local](./archive.md)). La mayoría de las búsquedas solo leen esto.
-- **Consulta**: lo que busca: palabras normales o palabras con campos como `from:` y `date:`. Un agente de IA escribe solicitudes por usted; todo el idioma está en [referencia del idioma de consulta](./query-language.md).
-- **Cobertura** (`coverage`): qué pudo ver la búsqueda: cuántos chats y mensajes están guardados y qué chats nunca se descargaron o se quedaron atrás.
+1. Cuando recuerdas la pregunta y no las palabras exactas
+2. ¿Qué se puede hacer?
+3. Intenta buscar en un chat
+4. Primero, prepara el archivo
+5. Palabras y frases
+6. Personas y chats
+7. Fechas
+8. Archivos y enlaces
+9. Texto dentro de archivos
+10. Contraseñas, códigos y tarjetas
+11. Etiquetas
+12. Búsquedas guardadas e historial
+13. Contar mensajes: `stats messages show`
+14. Búsqueda en el servidor de MAX: `--backend`
+15. Primera descarga nueva: `--sync-first`
+16. Mensajes alrededor del resultado
+17. Resultado en JSON
+18. Si no se encuentra nada
+19. Imágenes: buscar por lo que muestran
 
 ## Cuando recuerdas la pregunta y no las palabras exactas
 
@@ -38,8 +54,8 @@ Toda la búsqueda se realiza en un grupo de comandos, `max personal search`. Emp
 |---|---|
 |Buscar mensajes del servicio; en un chat (sin `--discover`), también en el servidor MAX| `max personal search messages '<запрос>'` |
 |Buscar más ampliamente, también en las notas| `max personal search all '<запрос>'` |
-|Buscar en el correo| `memo search mail '<запрос>'`: `max` no tiene este comando |
-|Buscar notas desde una nota o carpeta| `max personal search notes '<запрос>'` |
+|Buscar en el correo| `wcat search mail '<запрос>'`: `max` no tiene este comando |
+|Buscar notas de `files`: escritas o tomadas de una carpeta| `max personal search notes '<запрос>'` |
 |Encuentre una discusión basada en su tema.|`max personal search conversations '<вопрос>'` ([búsqueda por temas](./topic-search.md))|
 |Contar coincidencias por chats, personas, días u horas| `max personal stats messages show '<запрос>'` |
 |Guarde la búsqueda y ejecútela nuevamente.| `max personal searches create`, `max personal search messages --saved <имя>` |
@@ -53,20 +69,20 @@ max personal search messages 'договор chat:Друзья'     # тольк
 ```
 
 ```sh
-memo search mail 'счёт'                                  # почта — это memo
+wcat search mail 'счёт'                                  # почта — это wcat
 ```
 
 ```sh
-max personal search notes 'бюджет source:internal'       # только заметки, написанные в memo
+max personal search notes 'бюджет source:internal'       # только заметки, написанные в files
 ```
 
 ```sh
 max personal search conversations 'переезд на дачу'      # разговоры, близкие по смыслу
 ```
 
-`search all` escribe para cada hallazgo que se trata de un mensaje (`msg:…`) o una nota (`note:…`). `max` no busca en el correo: ni `search messages` ni `search all`. En `search messages`, `NOT has:attachment`, `has:voice` y `has:file` en la consulta dejan solo texto, voz o archivos; `source:internal` y `source:file` en la consulta de `search notes` seleccionan notas de memo o de una carpeta. Si un campo no corresponde, por ejemplo `chat:`/`from:` para las notas, `search all` omite esa fuente y explica por qué.
+`search all` escribe para cada hallazgo que se trata de un mensaje (`msg:…`) o una nota (`note:…`). `max` no busca en el correo: ni `search messages` ni `search all`. En `search messages`, `NOT has:attachment`, `has:voice` y `has:file` en la consulta dejan solo texto, voz o archivos; `source:internal` y `source:file` en la consulta de `search notes` seleccionan notas escritas en `files` o tomadas por `files` de una carpeta. Si un campo no corresponde, por ejemplo `chat:`/`from:` para las notas, `search all` omite esa fuente y explica por qué.
 
-Las notas llegan al archivo mediante memo: `memo sync --only notes`. Sin ellas, `search all` solo busca mensajes.
+Las notas llegan al archivo mediante `files`: `files sync`. Sin ellas, `search all` solo busca mensajes.
 
 Más adelante en esta página, busque mensajes, `max personal search messages`. Sin `--discover`, una búsqueda en un chat también solicita el servidor MAX ([a continuación](#поиск-на-сервере-max---backend)).
 
@@ -450,12 +466,6 @@ Una respuesta vacía significa «no está en el archivo en el que buscaste», no
 
 **Prepare una búsqueda por tema al descargar.** `max personal messages sync <чат> --catch-up` inmediatamente después de la descarga crea conversaciones y vectores locales solo de este chat - para [búsqueda por tema](./topic-search.md). Esto está deshabilitado de forma predeterminada; La configuración del perfil `search_catch_up: true` se activa y `--no-catch-up` se desactiva para una ejecución. Fronteras: `--catch-up-chunks 500 --catch-up-messages 10000 --catch-up-time 30s`. El modelo no se descarga automáticamente y no se llama al servicio remoto. El campo `prepared` informa por separado si se ha completado la preparación; el historial descargado se guarda en cualquier caso.
 
-## Más
-
-- [Búsqueda por tema](./topic-search.md): encuentra una conversación por su tema cuando no recuerdas sus palabras.
-- [Lenguaje de consulta](./query-language.md): todos los campos, operadores y límites, y la respuesta JSON.
-- [Cómo funciona la búsqueda](https://wirecat.dev/ru/docs/search-architecture): la página técnica: el índice de palabras, el grafo de conversaciones, los vectores y cómo se ordenan los resultados.
-
 ## Imágenes: buscar por lo que muestran
 
 La búsqueda por imágenes está desactivada hasta que la actives. Funciona por separado para cada perfil, en este ordenador: `max` descarga cada imagen de MAX de una en una, la convierte en un vector de 512 números y la borra. En el archivo quedan solo el vector y la suma de control del archivo.
@@ -469,3 +479,9 @@ max personal images embed
 `images models download clip-b32` descarga el modelo una sola vez (unos 155 MB). `images embed` procesa las imágenes que aún no tienen vector y sigue desde donde se detuvo; `--chat <чат>` y `--limit <n>` limitan el volumen. No marca nada como leído.
 
 Después, la búsqueda por palabras devuelve, junto a los resultados, la lista `pictures`: los mensajes cuya imagen está más cerca de la consulta (`ref`, `score`). Esta lista no se mezcla con el orden de los resultados de texto. La consulta para imágenes debe estar **en inglés**: la parte de texto del modelo no conoce otros idiomas, por eso el agente traduce primero la consulta. Sin `picture_search` no hay lista `pictures`; si el ajuste está activado pero falta el modelo, `pictures_skipped` lo indica.
+
+## Más
+
+- [Búsqueda por tema](./topic-search.md): encuentra una conversación por su tema cuando no recuerdas sus palabras.
+- [Lenguaje de consulta](./query-language.md): todos los campos, operadores y límites, y la respuesta JSON.
+- [Cómo funciona la búsqueda](https://wirecat.dev/ru/docs/search-architecture): la página técnica: el índice de palabras, el grafo de conversaciones, los vectores y cómo se ordenan los resultados.

@@ -2,18 +2,25 @@
 title: "Topic search"
 ---
 
-Topic search helps when you remember what a chat discussed but cannot recall the wording. Ask where you talked about renting an apartment, and it can find messages about rent, deposits and a landlady without that exact phrase. It also works across languages: a Russian question can find an English or Spanish discussion.
+Find a discussion by meaning when you remember that a chat discussed something but not the words. Ask “where did we talk about renting an apartment?” and you find the conversation with “for rent”, “deposit” and “landlady”, even if nobody wrote the words “renting an apartment”. It also works across languages: a Russian question finds a discussion in English or Spanish.
 
-After reading this page, you can prepare your chat for topic searches, ask questions in your own words, read the results, and understand when a regular word search is best. Searching for topics only uses messages that `max` has already saved on this computer, so first download the history: `max personal messages sync <чат>` ([download chat history](./archive.md#скачать-историю)).
+Prepare your chat for topic search, ask questions in your own words and read the results. For exact words, a regular word search is better. Topic search uses only messages that `max` has already saved on this computer, so first download the history: `max personal messages sync "Книжный клуб"` ([download chat history](./archive.md#скачать-историю)).
 
-Terms used below:
-
-- **Discussion** — related messages within a chat, ordered oldest to newest. Several discussions can overlap in a busy group; `max` separates them.
-- **Chunk** — about 1,200 characters from a discussion. Long discussions are divided so each chunk focuses on roughly one subject.
-- **Vector** — numbers representing text meaning. Related texts have similar vectors even with different wording or languages.
-- **Embedding model** — the component turning text into vectors; it runs locally by default.
+A discussion is one conversation inside a chat. A busy group has several at once and their messages are mixed, and `max` separates them and orders each from oldest to newest. A long discussion is cut into chunks of about 1,200 characters, so each is roughly about one subject. A small model, on your computer by default, turns each chunk into a vector, a set of numbers that carries the meaning of the text. Texts about the same thing have similar vectors, even with different words or languages.
 
 Topic search differs from the `topic:` field in [message search](./search.md). That field restricts results to a discussion thread; here `max` groups related messages itself in any chat.
+
+**On this page:**
+
+1. What you can do
+2. Search by topic or search by word?
+3. Try it
+4. How it works
+5. Read what was found
+6. Examples
+7. Keeping it current
+8. Let your AI agent link messages
+9. Privacy and cost
 
 ## What you can do
 
@@ -201,7 +208,7 @@ max skill show link-conversations                     # инструкция д�
 max personal conversations batches status --chat "Книжный клуб"   # сколько сообщений и пачек, сколько текста
 ```
 
-The agent reads instructions, estimates how much text it will read and waits for approval. It reads batches through `max personal conversations batches show`, identifies earlier messages they answer, then saves links through `max personal conversations links add`. The next `build` prioritises MAX replies, agent links, then rules. `max personal conversations links clear --chat "Книжный клуб"` removes agent links; rebuild afterwards. `max` calls no AI service in this workflow. Saving links requires `conversations.links`.
+The agent reads instructions, estimates how much text it will read and waits for approval. It reads batches through `max personal conversations batches show`, identifies earlier messages they answer, then saves links through `max personal conversations links add`. The next `build` prioritises MAX replies, agent links, then rules. `max personal conversations links clear --chat "Книжный клуб"` removes agent links; rebuild afterwards. `max` calls no AI service in this workflow. Saving links needs the profile permission `conversations.links`.
 
 `max` can also send batches to an AI provider. Ordinary `build` uses rules and saved links; `max personal conversations links rebuild --chat <чат> --analyze` sends limited batches to a configured OpenAI-compatible service or Anthropic. Explicit `--chat` is required. Before first sharing, it shows volume, destination and token budget and asks for consent, saved for this account, chat and provider until revoked. Default batch size is 50 messages (`--size`), with a reserved budget of 100,000 tokens per run (`--max-tokens`); scripts confirm with `--yes`. `max personal conversations consents list` shows consent and `consents remove --chat <чат>` revokes it. Built-in analysis runs only through the CLI, not MCP; keys stay out of configuration files.
 

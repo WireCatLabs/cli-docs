@@ -1,16 +1,28 @@
 ---
-title: "What is stored on disk and what never is"
+title: "MAX security: what reaches the disk and the network"
 ---
 
-Read this page before giving an AI agent or script access to your MAX account through `max`, or to understand what it saves on your computer. It explains login storage, disk writes, network destinations, send protections and leaked-token recovery. You can then assess what a person with computer access or an agent with `max` access may do.
+Know what a person with access to this computer, or an agent with access to `max`, can do: where the login is stored, what reaches the disk, which servers `max` contacts, what stops an unwanted send and what to do if the token leaks.
 
-Terms used below:
-
-- **Token** — the credential keeping your MAX login active. Anyone holding it can use the account.
-- **Shared local archive** — the unencrypted database where `max` and `tg` save messages on your computer.
-- **Send protections** — permission, recipient-list and hourly-limit checks before changes reach MAX.
+The token is the string that keeps you signed in to MAX: whoever has it can use the account. `max` and `tg` keep the messages they read in a shared local archive on your computer, and it is not encrypted. Every change passes the send protections before it reaches MAX: permissions, the list of allowed recipients and the hourly send limit.
 
 What `max` and `tg` share — the local copy of conversations, protection against wrong sends, agent permissions, other people's text on screen, what others on the machine can see, and how to report a vulnerability — is described on the [shared security page](https://wirecat.dev/ru/docs/security). This page covers only what is specific to MAX.
+
+**On this page:**
+
+1. Safeguards at a glance
+2. Token storage
+3. Other data written to disk
+4. Preventing sends to the wrong place
+5. Actions the tool never takes on its own
+6. Untrusted text in your terminal
+7. What other processes can see
+8. Network destinations
+9. MAX rules and your account
+10. Browser login
+11. Unofficial protocol
+12. Personal use
+13. If a token leaks
 
 ## Safeguards at a glance
 
@@ -99,7 +111,7 @@ The recipient list is optional: before anything is added, any chat is allowed. A
 ## Actions the tool never takes on its own
 
 - **Does not mark read without a request.** Fetching history and marking read are separate protocol operations. Only `max personal chats mark-read` sends the latter; ordinary reading does not.
-- **Makes only requested changes.** Changes come from `messages send|edit|delete|forward|pin|unpin|press`, `reactions add|remove`, `polls vote|close|create`, `contacts add|remove|import|rename|block|unblock`, `account update`, `account sessions end`, `session end`, `chats join|leave|create|update|start|app`, `chats members|admins …`, `chats requests confirm|reject`, `chats links reset`, `chats folders create|update|delete|order`, `chats moderate` (within group rules), `chats mark-read`. Each performs the requested command-line action. `max commands --json` marks them `effects.remote: "write"`.
+- **Makes only requested changes.** Changes come from `messages send|edit|delete|forward|pin|unpin|press`, `reactions add|remove`, `polls vote|close|create`, `contacts add|remove|import|rename|block|unblock`, `account update`, `account devices end`, `session end`, `chats join|leave|create|update|start|app`, `chats members|admins …`, `chats requests confirm|reject`, `chats links reset`, `chats folders create|update|delete|order`, `chats moderate` (within group rules), `chats mark-read`. Each performs the requested command-line action. `max commands --json` marks them `effects.remote: "write"`.
 - **Deletion asks by default.** `messages.delete` at `ask` requires terminal confirmation or `--allow-dangerous`; explicit `allow` deletes without asking. Deleting for everyone also requires `--for-everyone`, which the general MCP tool does not permit.
 - **Keeps phone numbers off command lines.** `contacts lookup` reads interactively or through a pipe; `contacts import` reads a file. `ps` and shell history can expose arguments. Errors, send journals and run records omit the number; `max personal session start` and `max personal account show` mask it.
 - **Does not log messages**, including truncated text or hashes ([diagnostics](./diagnostics.md)).
@@ -175,7 +187,7 @@ max personal session end        # выйти из MAX и забыть локал
 
 `session end` ends this session on the MAX server, making a leaked token stop working. If MAX does not respond, the command reports it and keeps the token; retry the command.
 
-`max personal account sessions end --others --yes` ends **every other session**, including your phone app, which will require login again. Ending one session is unsupported because MAX provides no session ID. If MAX rotates this session's token in response, `max` saves it to the keyring before reporting success.
+`max personal account devices end --others --yes` ends **every other session**, including your phone app, which will require login again. Ending one session is unsupported because MAX provides no session ID. If MAX rotates this session's token in response, `max` saves it to the keyring before reporting success.
 
 ## Next steps
 

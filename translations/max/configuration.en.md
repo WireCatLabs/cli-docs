@@ -2,15 +2,19 @@
 title: "Configuration"
 ---
 
-Use this page when you repeatedly type the same option or want `max` to behave differently for one account. You will learn where the settings file lives, which basic settings to change, how to change one value and how to check the effective value. No file is needed to start: every setting has a built-in default.
+Stop typing the same option again and again: save it in the configuration file, for all profiles or for one account. No file is needed to start: every setting has a built-in default.
 
-Terms used below:
+The configuration file `config.json` stores your saved choices. A profile is a named set of settings for one MAX account or bot, such as `work`. Put its name before the command: `max work chats list` ([profiles and bots](./profiles.md)). An option, such as `--limit 5`, changes only one run, and an environment variable, such as `MAX_PROFILE=work`, changes every run from that terminal or agent process.
 
-- **Configuration file** (`config.json`) — the text file storing your saved choices.
-- **Profile** — named settings for one MAX account or bot, such as `work`. Put its name before the command: `max work chats list`. See [profiles and bots](./profiles.md).
-- **Option** (flag) — a word added to a command, such as `--limit 5`. It affects only that run.
-- **Environment variable** — a named value passed to `max` by a terminal or agent process, such as `MAX_PROFILE=work`.
-- **Default** — the value `max` uses when you specify no other value.
+**On this page:**
+
+1. What you can configure
+2. Example configuration file
+3. File location
+4. Three ways to set a value
+5. Which value takes precedence?
+6. Change a value
+7. Profiles and bots
 
 ## What you can configure
 
@@ -24,7 +28,7 @@ These settings are changed most often. The [configuration reference](./configura
 | `permissions` | Read, ask before changes or act without asking ([permissions](./permissions.md)) | All allowed except deletion and some other irreversible changes ask first; auto-reply sending is disabled |
 | `record` | Save successful runs too, not only failed ones ([diagnostics](./diagnostics.md)) | `true` |
 | `record_input` | Whether a run record keeps the command line as you typed it; secrets are always hidden ([diagnostics](./diagnostics.md#что-вы-набрали)) | `true` |
-| `keep_runs_for_days` | Days to retain run records | `30` |
+| `keep_runs_for_days` | Days to retain records of failed runs. Successful runs are kept for 7 days (`keep_successful_runs_for_days`, [reference](./configuration-reference.md)) | `30` |
 | `color` | Table colours | Based on terminal |
 | `sender_colors` | Different colour for each message author | `false` |
 | `timeout_ms` | Milliseconds to wait for **one** MAX response; use `--timeout` for the whole command | Transport-dependent |

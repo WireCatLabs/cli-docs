@@ -5,15 +5,20 @@ title: "Administrar tus grupos"
 <a id="historial-diario-de-miembros" />
 <a id="informe-semanal-del-grupo" />
 
-Esta página te ayuda a administrar un grupo de MAX: encontrar preguntas pendientes, ver quién entró y quién le añadió, resumir la semana, moderar spam con tus reglas y revisar los cambios realizados. Por defecto `max` solo señala infracciones; necesita tu autorización para eliminar mensajes o expulsar personas.
+Mantén el orden en un grupo de MAX donde eres administrador: encuentra preguntas pendientes, mira quién entró y quién le añadió, resume la semana, elimina el spam con tus propias reglas y lleva el historial de miembros. Por defecto `max` solo señala infracciones: puede eliminar un mensaje o a una persona solo si tú lo has permitido.
 
-Aquí todo funciona desde tu cuenta personal, en grupos donde tú eres el administrador. Unas palabras que aparecerán a continuación:
+Todo funciona desde tu cuenta personal. Los informes y las tareas toman los datos del archivo local, los mensajes que `max` guarda en este ordenador, por lo que solo ven lo descargado. Una tarea es algo que te espera, por ejemplo una pregunta sin respuesta. `max` abre y cierra las tareas por sí mismo. Las reglas dicen qué busca `max personal chats moderate`, por ejemplo enlaces o flood, y qué puede hacer. Las instantáneas de miembros de días distintos muestran quién entró y quién se fue.
 
-- **Admin**: un miembro con derechos para administrar el grupo. Algunos comandos sólo tienen en cuenta sus respuestas y las respuestas de los administradores.
-- **Archivo local**: mensajes que `max` almacena en esta computadora. Los informes y las tareas toman datos de él, por lo que solo ven lo que se descarga.
+**En esta página:**
 
-- **Las reglas** dicen qué está buscando `max personal chats moderate` (por ejemplo, enlaces o inundaciones) y qué puede hacer.
-- **Instantánea de los participantes** - lista de participantes guardada en un día. Las instantáneas de diferentes días muestran quiénes se unieron y quiénes se fueron.
+1. Qué se puede hacer
+2. Trabajar con un agente
+3. Todos los comandos para grupos
+4. Qué necesita tu respuesta
+5. Reglas
+6. Mediante un bot
+7. Límites
+8. Estadísticas para administradores de grupos
 
 ## ¿Qué se puede hacer?
 
@@ -30,7 +35,7 @@ Aquí todo funciona desde tu cuenta personal, en grupos donde tú eres el admini
 |Guarda la lista de participantes todos los días.| `max personal chats members fetch --track` |
 |Encuentra miembros que parezcan bots o spammers| `max personal chats members check` |
 
-La lista completa de comandos para grupos se encuentra [a continuación](#что-можно). Detalles sobre cada uno - [grupos y canales en el manual para usar](./usage.md#группы-и-каналы); cada opción está en [referencia de comando](./commands.md).
+La lista completa de comandos para grupos está en la sección [todos los comandos para grupos](#все-команды-для-групп). Detalles sobre cada uno - [grupos y canales en el manual para usar](./usage.md#группы-и-каналы); cada opción está en [referencia de comando](./commands.md).
 
 ## Trabajar con un agente
 
@@ -183,7 +188,9 @@ No hace falta un agente: la comprobación es una orden normal. Dos veces al día
 
 Sin `--allow-dangerous` en cron, las acciones en el nivel `ask` simplemente están planificadas y esperándote. Las líneas `PATH` y `XDG_RUNTIME_DIR`, sin las cuales `max` en cron no encontrará Node ni su entrada, se encuentran en la sección [cómo ejecutar](./recipes.md#как-запускать-по-расписанию) según una programación.
 
-## Acciones disponibles
+<a id="что-можно"></a>
+
+## Todos los comandos para grupos
 
 | Comando | Qué hace |
 |---|---|
@@ -268,7 +275,7 @@ max personal tasks claim <задача> --lease 2h
 max personal tasks release <задача>
 ```
 
-`tasks categories` muestra la lista de categorías. Es una sola para todo el almacén y la comparten `tg`, `max` y `memo`. Tiene 59 categorías por defecto y admite hasta 80. `config set task_categories.<имя>` añade o cambia una categoría: su significado y luego las palabras que usa la regla en inglés, ruso y español (`es:`):
+`tasks categories` muestra la lista de categorías. Es una sola para todo el almacén y la comparten `tg`, `max` y `wcat`. Tiene 59 categorías por defecto y admite hasta 80. `config set task_categories.<имя>` añade o cambia una categoría: su significado y luego las palabras que usa la regla en inglés, ruso y español (`es:`):
 
 ```sh
 max config set task_categories.travel "поездки и билеты | рейс, отель, es:vuelo"

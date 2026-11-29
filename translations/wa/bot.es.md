@@ -2,7 +2,16 @@
 title: "Un número de WhatsApp Business como bot"
 ---
 
-`wa <profile> bot …` habla por un número de WhatsApp Business en la [Cloud API](https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started) de Meta, no por tu WhatsApp personal. Nunca vincula un dispositivo y nunca arranca el motor que utiliza `wa <profile> chats …`. Se comunica con `graph.facebook.com` a través de HTTPS con un token que guarda en el llavero del sistema.
+Responde a tus clientes desde un número de WhatsApp Business con la misma herramienta que usas para tus propios chats. `wa` envía y recibe a través de la [Cloud API](https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started) oficial de Meta, así que un agente puede responder, enviar plantillas aprobadas y leer los mensajes entrantes. Necesitas una aplicación de desarrollador de Meta con un número de empresa o de prueba.
+
+Los comandos del bot (`wa cloudtest bot …`, donde `cloudtest` es el perfil) nunca vinculan un dispositivo y nunca arrancan el motor que usa tu WhatsApp personal. Se comunican con `graph.facebook.com` a través de HTTPS con un token guardado en el llavero del sistema.
+
+**En esta página:**
+
+1. Qué puedes hacer
+2. Configurar el número de prueba
+3. Recibir mensajes
+4. Permisos
 
 **Nunca registres tu propio número de teléfono ni ningún número cuyo WhatsApp todavía uses en un teléfono.** Registrar un número en la Cloud API elimina la cuenta de WhatsApp de ese número. Usa el número de prueba gratuito de Meta o un número que no tenga cuenta de WhatsApp.
 
@@ -59,14 +68,14 @@ Realiza estos pasos una vez, en el Panel de aplicaciones de Meta. `wa` no puede 
    El token de verificación es cualquier cadena que elijas. Escribe la misma cadena en el Panel de la aplicación en el paso 6.
 6. Abre un túnel e inicia el receptor ([recibir mensajes](#receive-messages)). Luego, en WhatsApp → Configuración, introduce la dirección del túnel como URL de devolución de llamada con el mismo token de verificación y suscríbete al campo `messages`.
 
-Compruébalo: `wa bot list` nombra `cloudtest`, `wa cloudtest bot me` indica el número de prueba y `wa cloudtest bot templates send <your verified number> hello_world` llega a tu teléfono.
+Compruébalo: `wa bot list` nombra `cloudtest`, `wa cloudtest bot me` indica el número de prueba y `wa cloudtest bot templates send 15551234567 hello_world`, con tu propio número verificado en lugar de 15551234567, llega a tu teléfono.
 
 ## Recibir mensajes
 
 Meta nunca permite que un cliente solicite mensajes nuevos. Envía cada uno a una dirección HTTPS que configuras y vuelve a intentarlo durante hasta siete días hasta que esa dirección responda. `bot watch --public-url` es el receptor de esa dirección: escucha en `127.0.0.1:8766` en tu ordenador y su túnel la publica.
 
 ```sh
-wa cloudtest bot watch --public-url https://<name>.ts.net:8443
+wa cloudtest bot watch --public-url https://laptop.tail1234.ts.net:8443
 ```
 
 - Responde a la verificación de suscripción de Meta con el token de verificación que conservaste.

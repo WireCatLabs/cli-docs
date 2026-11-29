@@ -5,7 +5,7 @@ title: "Поиск"
 <a id="для-скриптов-и-агентов" />
 <a id="файлы-подготовка-и-пробелы-в-архиве" />
 
-Вам нужно найти что-то написанное: сообщение, соглашение, отправленный кем-то файл, код, полученный несколько месяцев назад. На этой странице показано, как искать все, что tg сохранил на этом компьютере — сообщения Telegram и заметки, импортированные [memo](https://github.com/WireCatLabs/cli-memo), — и как одновременно обратиться к поиску Telegram.
+Вам нужно найти что-то написанное: сообщение, соглашение, отправленный кем-то файл, код, полученный несколько месяцев назад. На этой странице показано, как искать все, что tg сохранил на этом компьютере — сообщения Telegram и заметки, импортированные [`files`](https://github.com/WireCatLabs/files-cli), — и как одновременно обратиться к поиску Telegram.
 
 Прочитав эту страницу, вы сможете найти сообщения по словам, людям, чатам, датам, файлам и ссылкам, сохранить поиск и запустить его снова, подсчитать совпадения и отличить отсутствие совпадений от пробела в сохраненной истории. Поиск не отмечает сообщения прочитанными.
 
@@ -37,8 +37,8 @@ tg personal search messages 'What time does Helix export run? chat:990' --discov
 |---|---|
 | Поиск сообщений и заметок в одном ответе; без `--offline` также на сервере Telegram | `tg personal search all '<query>'` |
 | Искать только сообщения Telegram; без `--discover` — также на сервере Telegram | `tg personal search messages '<query>'` |
-| Поиск почты | В Memo: установите @wirecat/cli-memo и выполните `memo search mail '<query>'` |
-| Поиск заметок, созданных в memo или импортированных из папки | `tg personal search notes '<query>'` |
+| Поиск почты | установите @wirecat/wirecat и выполните `wcat search mail '<query>'` |
+| Поиск заметок, созданных или импортированных через `files` | `tg personal search notes '<query>'` |
 | Найдите обсуждение по тому, о чем оно было | `tg personal search conversations '<question>'` ([поиск по теме](./topic-search.md)) |
 | Найдите тему в группе форума по ее названию | `tg personal search topics <chat> '<words>'` |
 | Подсчитайте совпадения по чату, отправителю, дню или часу | `tg personal stats messages show '<query>'` |
@@ -58,7 +58,7 @@ tg personal search messages 'lease chat:"Book club"'  # Telegram messages only, 
 
 
 ```sh
-tg personal search notes 'budget source:internal'  # only notes written in memo
+tg personal search notes 'budget source:internal'  # only notes written in files
 ```
 
 ```sh
@@ -77,9 +77,9 @@ tg personal search topics "Hiking" "gear"         # topic titles in one forum gr
 tg personal search all 'lease agreement' --offline  # the store only; nothing is sent to Telegram
 ```
 
-`search all` сообщает тип результата — сообщение (`msg:…`) или заметку (`note:…`). tg не ищет почту: `search all --only mail` отклоняется с указанием на `memo search mail`. В `search messages` условия `NOT has:attachment`, `has:voice` и `has:file` в запросе оставляют только текст, голос или файлы; в `search notes` условия `source:internal` и `source:file` оставляют заметки, написанные в memo или импортированные из папки. Неподходящие поля — `chat:`/`from:` для заметок — заставляют `search all` пропустить источник и объяснить причину.
+`search all` сообщает тип результата — сообщение (`msg:…`) или заметку (`note:…`). tg не ищет почту: `search all --only mail` отклоняется с указанием на `wcat search mail`. В `search messages` условия `NOT has:attachment`, `has:voice` и `has:file` в запросе оставляют только текст, голос или файлы; в `search notes` условия `source:internal` и `source:file` оставляют заметки, написанные в `files` или импортированные через `files` из папки. Неподходящие поля — `chat:`/`from:` для заметок — заставляют `search all` пропустить источник и объяснить причину.
 
-Заметки попадают в архив через `memo sync --only notes`. Без импортированных заметок `search all` ищет только сообщения. Почту ищите отдельно через Memo.
+Заметки попадают в архив через `files sync`. Без импортированных заметок `search all` ищет только сообщения. Почту ищите отдельно через `wcat`.
 
 Остальная часть этой страницы посвящена поиску сообщений, `tg personal search messages`. Без `--discover` он читает локальный архив и запрашивает собственный поиск Telegram ([ниже](#asking-telegram-too---backend)).
 

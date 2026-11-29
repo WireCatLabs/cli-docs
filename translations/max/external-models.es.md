@@ -4,16 +4,21 @@ title: "Modelos externos: configuración de API"
 
 <a id="tareas-que-usan-una-api" />
 
-Esta página explica cómo configurar servicios de IA que `max` llama directamente para leer escaneos e imágenes, analizar relaciones entre temas o completar una plantilla de respuesta. Aprenderás a elegir un proveedor, guardar una clave, seleccionar el modelo para cada tarea y probarlo con pocos datos.
+Deja que `max` llame por sí mismo a un modelo de IA: leer el texto de escaneos e imágenes, analizar cómo se relacionan las conversaciones o completar una respuesta según una plantilla. Elige un proveedor, guarda una clave, asigna el modelo a una tarea y pruébalo con pocos datos.
 
-Unas palabras que aparecerán a continuación:
+Un modelo externo se ejecuta en el servidor del proveedor, por ejemplo OpenAI o Anthropic, y `max` le envía datos por la red a través de una API. El acceso lo da una clave, un secreto del proveedor. El precio, los límites y las funciones dependen del proveedor. Cada tarea (`models.ocr`, `models.analysis`, `models.replies`) puede tener su propio proveedor, su propio modelo y su propia dirección de servidor (`base_url`).
 
-- **Modelo externo**: modelo de IA que se ejecuta en el servidor del proveedor (por ejemplo, OpenAI o Anthropic). `max` le envía datos a través de la red a través de una API.
+Este no es el modelo de tu agente de IA. Cuando el agente lee un archivo por su cuenta, usa sus propias herramientas y su propio modelo, y estos ajustes no influyen en eso.
 
-- **Propósito**: tarea para la cual se seleccionó el modelo: `models.ocr`, `models.analysis`, `models.replies`. Cada tarea puede tener su propio proveedor y su propio modelo.
-- **Punto final** (`base_url`): dirección del servidor al que se envía la solicitud.
+**En esta página:**
 
-Estos ajustes no controlan a tu agente de IA. Cuando el agente lee un archivo por su cuenta, usa sus propias herramientas y configuración.
+1. Qué se puede conectar
+2. OpenAI: configurar OCR
+3. Anthropic
+4. Servidor compatible o pasarela compartida
+5. Perfil, valores comunes y una ejecución
+6. Consentimiento, datos y coste
+7. Si falla una llamada
 
 ## ¿Qué se puede conectar?
 

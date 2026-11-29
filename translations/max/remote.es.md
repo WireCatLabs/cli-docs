@@ -2,21 +2,32 @@
 title: "ChatGPT o Claude en el navegador"
 ---
 
-Esta página es necesaria si desea que una aplicación de IA en su navegador o teléfono, como ChatGPT, Codex web o Claude, lea y responda a su MAX. Una aplicación de este tipo no puede ejecutar `max` en su computadora, por lo que le proporciona una dirección de Internet. Como resultado, la aplicación se conecta a `max` mediante una dirección HTTPS privada, hace solo lo que permite el perfil y usted sabe cómo detenerla o revocar el acceso.
+Conecta a tu MAX una aplicación de IA en el navegador o en el móvil, como ChatGPT, Codex web o Claude: leerá los chats y responderá en ellos dentro de los límites que fija el perfil. Una aplicación así no puede ejecutar `max` en tu ordenador, por eso le das una dirección HTTPS privada y sabes cómo detenerla o revocar el acceso.
 
-Términos en esta página:
-
-- **MCP** (Model Context Protocol) es una forma común para que una aplicación de IA llame a herramientas externas. `max personal mcp serve`: servidor MCP, que se instala junto con `max`; Las aplicaciones en su computadora se describen en [MCP Server Manual](./mcp.md).
-- **Conexión remota** - la aplicación se conecta desde sus servidores, vía Internet, a la dirección que le hayas proporcionado. Para ello, `max personal mcp serve --http` envía las mismas herramientas vía HTTP a `127.0.0.1`.
-- **Túnel HTTPS** es un programa que le da a un puerto de su computadora una dirección HTTPS pública. Esto utiliza [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel); El túnel Cloudflare también es adecuado. No es necesario comprar un dominio para Funnel.
-- **Dirección pública**: esta dirección, por ejemplo `https://laptop.tail1234.ts.net`. Se lo pasas a `max` como `--public-url`, y a la aplicación con `/mcp` al final.
-- **Código de inicio de sesión** es un código de un solo uso que `max` imprime en su terminal. La página de inicio de sesión de la aplicación lo solicita, por lo que solo alguien que pueda ver ese terminal puede conectar la aplicación.
+La aplicación se conecta desde sus servidores a través de internet. `max personal mcp serve --http` ofrece las mismas herramientas que el [servidor MCP local](./mcp.md), por HTTP en `127.0.0.1`, y un túnel HTTPS da a ese puerto una dirección pública, por ejemplo `https://laptop.tail1234.ts.net`. Aquí se usa [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel), que no requiere comprar un dominio. También sirve Cloudflare Tunnel. Pasas la dirección a `max` como `--public-url`, y a la aplicación con `/mcp` al final. La página de inicio de sesión de la aplicación pide un código de un solo uso que `max` imprime en tu terminal, así que solo quien ve ese terminal puede conectar la aplicación.
 
 ```text
 ChatGPT / Claude ──интернет──▶ Tailscale Funnel ──▶ max personal mcp serve --http (вход) ──▶ MAX
 ```
 
-Si la conexión Tailscale ya está funcionando, manténgala: no es necesario un segundo túnel. La conexión local a través de stdin y stdout sigue funcionando como antes.
+Si la conexión Tailscale ya está funcionando, manténgala: no es necesario un segundo túnel. La conexión local a través de stdin y stdout sigue funcionando.
+
+**En esta página:**
+
+1. ¿Qué se puede hacer?
+2. Antes de empezar
+3. Preparar Tailscale
+4. Iniciar el túnel y el servidor
+5. MAX y Telegram al mismo tiempo
+6. Alternativa: Cloudflare Tunnel
+7. Añadirlo a la aplicación
+8. Permisos durante la ejecución del servidor
+9. Desconectar
+10. Solucionar problemas
+11. Transferir un archivo guardado al agente
+12. Reconocer texto y hacerlo buscable
+13. Leer un PDF sin guardar el archivo en el agente
+14. Aumentar el tamaño del archivo o de la vista previa PDF
 
 ## ¿Qué se puede hacer?
 
@@ -25,7 +36,7 @@ Si la conexión Tailscale ya está funcionando, manténgala: no es necesario un 
 |Conecte su aplicación de IA en su navegador o teléfono a MAX|[Inicie el túnel y el servidor](#2-запустить-туннель-и-сервер), luego [agregue a la aplicación](#3-добавить-в-приложение)|
 |Ejecute servidores MAX y Telegram uno al lado del otro|[MAX y Telegram al mismo tiempo](#max-и-telegram-одновременно)|
 |Utilice Cloudflare en lugar de Tailscale|[En lugar de Tailscale: Cloudflare Tunnel](#вместо-tailscale-cloudflare-tunnel)|
-|Permitir más o menos por inicio de servidor|[Derechos solo mientras el servidor está en ejecución](#права-только-на-время-работы-сервера)|
+|Permitir más o menos por inicio de servidor|[Permisos solo mientras el servidor está en ejecución](#права-только-на-время-работы-сервера)|
 |Detenga el servidor o salga de todas las aplicaciones|[Apagar](#выключить)|
 |Enviar un archivo guardado o una página PDF como imagen al agente remoto|[Transferir el archivo guardado al agente](#передача-сохранённого-файла-агенту), [leer PDF página por página](#читать-pdf-без-сохранения-файла-у-агента)|
 
@@ -34,13 +45,7 @@ Si la conexión Tailscale ya está funcionando, manténgala: no es necesario un 
 - **Quien inicia sesión puede leer tu MAX.** Necesita el código del terminal. No expongas `max personal mcp serve` mediante un túnel sin `--http`: no hay autenticación.
 - **Los permisos del perfil determinan qué puede cambiar la aplicación.** `deny` y `readonly` bloquean escrituras; `ask` y `allow` permiten la escritura solicitada por MCP sin formulario del servidor. La confirmación del cliente depende de su configuración. Siguen vigentes la lista de destinatarios y el límite horario ([permisos MCP](./mcp.md#что-может-агент), [configuración](./configuration.md)).
 - **El ordenador con `max` debe estar encendido.** Para usarlo desde un móvil u ordenador sin instalar nada, inicia todo en un servidor que permanezca encendido e inicia sesión allí (`max personal setup --agent none`). Después solo necesitas un navegador.
-- **Quién puede añadir un conector remoto:**
-
-| Aplicación | Planes | Documentación |
-|---|---|---|
-| ChatGPT | Plus, Pro, Business, Enterprise, Education: en modo desarrollador | [Modo desarrollador](https://developers.openai.com/api/docs/guides/custom-mcp-server) |
-| Claude | Cualquier plan; en el gratuito, un conector propio | [Conectores personalizados](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) |
-| Gemini | Solo para adultos en EE. UU. con una cuenta personal de Google; no disponible en Rusia ni Europa | [Aplicaciones conectadas](https://support.google.com/gemini/answer/17209137?hl=en) |
+- **No todos los planes de una aplicación aceptan un conector propio.** Quién puede añadirlo lo indica la ayuda de cada aplicación: [ChatGPT](https://developers.openai.com/api/docs/guides/custom-mcp-server), [Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), [Gemini](https://support.google.com/gemini/answer/17209137?hl=en).
 
 Si falla un paso de configuración, [abre una incidencia](https://github.com/WireCatLabs/max-cli/issues).
 
@@ -121,7 +126,7 @@ Inicia el servidor en otro terminal:
 max personal mcp serve --http --port 8765 --public-url https://mcp.example.com
 ```
 
-Agregue `https://mcp.example.com/mcp` a su aplicación de IA con OAuth y DCR como se describe en [agregar a app](#3-добавить-в-приложение). `--public-url` es el origen público para iniciar sesión, no la dirección local ni la ruta `/mcp`. El túnel no cambia los derechos del perfil. Verifique el JSON en `https://mcp.example.com/.well-known/oauth-protected-resource/mcp`, luego la entrada y la lista de herramientas. Detenga únicamente el proceso de este túnel para permitir que otras rutas sigan funcionando.
+Agregue `https://mcp.example.com/mcp` a su aplicación de IA con OAuth y DCR como se describe en [agregar a app](#3-добавить-в-приложение). `--public-url` es el origen público para iniciar sesión, no la dirección local ni la ruta `/mcp`. El túnel no cambia los permisos del perfil. Verifique el JSON en `https://mcp.example.com/.well-known/oauth-protected-resource/mcp`, luego la entrada y la lista de herramientas. Detenga únicamente el proceso de este túnel para permitir que otras rutas sigan funcionando.
 
 **El túnel rápido temporal no funciona por sí solo.** El comando `cloudflared tunnel --url http://127.0.0.1:8765` produce una dirección aleatoria `trycloudflare.com` sin cuenta ni dominio. Pero [los túneles rápidos no admiten SSE](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) (eventos enviados por el servidor, la forma en que un servidor HTTP MCP transmite respuestas). Por lo tanto, Quick Tunnel no reemplaza a Funnel para este servidor. Solo funciona con un adaptador adicional que convierte las respuestas SSE en JSON y dicho adaptador no está incluido en la CLI. Una lista de herramientas y datos de trabajo no prueban que el agente pueda leer el PDF. Además, cada vez que reinicia Quick Tunnel recibe una nueva dirección y la dirección del conector debe actualizarse. Para operación permanente, seleccione Funnel o túnel con nombre y pruebe su aplicación.
 
@@ -140,11 +145,13 @@ La aplicación permanece conectada siempre que utilice la conexión al menos una
 
 Los comandos disponibles los decide el perfil `permissions`. No hay formularios de confirmación en el servidor; la confirmación en la aplicación es algo independiente y depende de su configuración.
 
+<a id="права-только-на-время-работы-сервера"></a>
+
 ## Permisos durante la ejecución del servidor
 
 El servidor no ve si la aplicación le preguntó antes de llamar. Si la aplicación siempre permite la herramienta, la siguiente llamada puede realizarse sin una nueva pregunta.
 
-`--permission ключ=уровень` repetido endurece los derechos solo para este proceso de servidor. Niveles: `deny`, `readonly`, `ask`, `allow`. Por ejemplo, `--permission messages.send=deny` prohibirá enviar, y `--permission messages=readonly` dejará al agente solo la lectura de mensajes. La opción no puede relajar los derechos: un servidor con `messages.send=allow` para un perfil con `readonly` no se iniciará y nombrará la clave. Para permitir más, cambie los derechos del perfil. El archivo de configuración, la lista de destinatarios y el límite de envío por hora no cambian. Las claves de permiso se enumeran en la [Guía de configuración de](./configuration.md).
+`--permission ключ=уровень` repetido endurece los permisos solo para este proceso de servidor. Niveles: `deny`, `readonly`, `ask`, `allow`. Por ejemplo, `--permission messages.send=deny` prohibirá enviar, y `--permission messages=readonly` dejará al agente solo la lectura de mensajes. La opción no puede relajar los permisos: un servidor con `messages.send=allow` para un perfil con `readonly` no se iniciará y nombrará la clave. Para permitir más, cambie los permisos del perfil. El archivo de configuración, la lista de destinatarios y el límite de envío por hora no cambian. Las claves de permiso se enumeran en la [Guía de configuración de](./configuration.md).
 
 Con permisos sustituidos temporalmente, MCP se conecta directamente a MAX: una instancia de `max personal serve` ya en marcha sigue utilizando los permisos guardados de su perfil.
 
@@ -167,7 +174,7 @@ Estas aplicaciones deberán iniciar sesión nuevamente con un nuevo código. La 
 - **La aplicación dice que no se puede conectar:** abra `https://<устройство>.<сеть>.ts.net/.well-known/oauth-protected-resource/mcp` en el navegador; debería haber un JSON corto allí. Si no está allí, Funnel no se está ejecutando, no está habilitado en la red Tailscale o está buscando en un puerto diferente.
 - **La página de inicio de sesión dice "Demasiados códigos incorrectos":** después de cinco códigos incorrectos, se cierra hasta que se reinicia `max personal mcp serve --http`. Si no lo ingresó, alguien encontró su dirección: reinicie el servidor y piense en un nuevo nombre de dispositivo en Tailscale.
 - **Se conecta, pero no hay herramientas:** `max personal mcp check` comprueba que el servidor MCP se esté iniciando y proporciona una lista de herramientas. No controla la entrada al MAX ni al túnel. La conexión de la cuenta se verifica mediante el comando que va a MAX, por ejemplo `max personal account show`.
-- **La lectura funciona, la escritura no funciona:** verifique los derechos del perfil y el temporal `--permission`. `deny` y `readonly` prohíben la grabación, sin importar lo que confirme la aplicación.
+- **La lectura funciona, la escritura no funciona:** verifique los permisos del perfil y el temporal `--permission`. `deny` y `readonly` prohíben la grabación, sin importar lo que confirme la aplicación.
 - **Se necesita grabación de llamadas:** la muestra `max personal runs list`. Cada llamada se registra de forma predeterminada; con `"record": false` solo quedan los errores, con `--no-record`, nada ([manual de diagnóstico](./diagnostics.md)).
 
 ## Transferir un archivo guardado al agente
@@ -188,7 +195,7 @@ El comando lee solo el archivo adjunto guardado de la cuenta activa. No descarga
 
 ### Transferir un archivo grande
 
-Una respuesta lleva 512 KiB por defecto; `--chunk-bytes` permite hasta 1 MiB. Por defecto el archivo puede tener hasta 50 MiB; se configura con `MESSAGING_ATTACHMENT_MAX_MIB`. El JSON es `{item}` con los campos `base64`, `offset_bytes`, `read_bytes`, `total_bytes`, `next_offset_bytes`, `complete` y SHA256 de todo el archivo. `complete: true` significa que todo el archivo cabe en esta respuesta, no que se reconoció su texto.
+Una respuesta lleva 512 KiB por defecto; `--chunk-bytes` lo sube hasta 1 MiB. Por defecto el archivo puede tener hasta 50 MiB; se configura con `MESSAGING_ATTACHMENT_MAX_MIB`. El JSON es `{item}` con los campos `base64`, `offset_bytes`, `read_bytes`, `total_bytes`, `next_offset_bytes`, `complete` y SHA256 de todo el archivo. `complete: true` significa que todo el archivo cabe en esta respuesta, no que se reconoció su texto.
 
 Decodifica cada parte base64, conecta las partes en el desplazamiento y camina por `next_offset_bytes` hasta que sea nulo. En las siguientes solicitudes, pase el primer SHA256 como `--expected-fingerprint`: si el archivo fuente ha cambiado, la solicitud fallará y no devolverá los bytes modificados. Verifique el archivo recopilado con este hash.
 
@@ -200,7 +207,7 @@ max personal attachments show msg:max/511/7/204 --attachment 1 --offset-bytes 52
 
 `attachments show` se localiza con las tres herramientas habituales. Argumentos: `message` (localizador o id junto con `chat`), `attachment`, `offset_bytes`, `chunk_bytes` y `expected_fingerprint`. Una imagen completa PNG, JPEG o WebP de hasta 8000 píxeles en cada lado y hasta 20 millones de píxeles en total viene como imagen; el resto de los archivos son un recurso binario integrado. Un recurso parcial es una colección de bytes en lugar de un PDF o una imagen completos. El URI del recurso es el nombre, no la dirección de descarga.
 
-La aplicación debe pasar estos bytes a las herramientas de archivos del agente. Que el agente pueda abrir un PDF o guardar un archivo depende de la aplicación. Si la aplicación no muestra recursos integrados, solicite `format: "base64"` y decodifique el JSON usando el agente. Un perfil con prohibición `messages` o `attachments.show` se niega a transmitir; `readonly` le permite leer archivos guardados.
+La aplicación debe pasar estos bytes a las herramientas de archivos del agente. Que el agente pueda abrir un PDF o guardar un archivo depende de la aplicación. Si la aplicación no muestra recursos integrados, solicite `format: "base64"` y decodifique el JSON usando el agente. Un perfil con prohibición `messages` o `attachments.show` se niega a transmitir; con `readonly` se pueden leer los archivos guardados.
 
 ## Reconocer texto y hacerlo buscable
 

@@ -2,14 +2,24 @@
 title: "Diagnóstico"
 ---
 
-Usa esta página cuando un comando falle, se cuelgue o tarde demasiado y quiera ver por qué. Al final, puede observar las operaciones de un comando a medida que ocurren, mantener un registro de una ejecución, verificar su instalación y enviar un informe de problema que no contenga ningún mensaje de texto.
+Mira por qué un comando falló, se colgó o tardó demasiado, y envía un informe de problema que no contenga ningún texto de mensaje. Puedes observar las operaciones de un comando mientras se ejecuta, volver a leer lo que hizo una ejecución anterior y verificar tu instalación sin conectarte.
 
-Algunas palabras que utiliza esta página:
+Cada ejecución, una llamada de `wa` desde el inicio hasta la salida, deja un registro de ejecución: una carpeta con su línea de comando, su resultado y una línea por operación, nunca texto de mensajes, nombres o títulos de chat. `wa personal doctor` comprueba la versión, el perfil, la configuración, el almacén local y las partes propias de WhatsApp: el motor, las claves del dispositivo y la cerradura. Un informe de problema es un archivo JSON creado a partir de `doctor` y una ejecución fallida, para que lo adjuntes a un problema.
 
-- Una **ejecución** es una llamada de `wa`, desde el inicio hasta la salida.
-- Un **registro de ejecución** es una carpeta que guarda lo que hizo una ejecución: su línea de comando, su resultado y una línea por operación. Esas líneas nunca contienen texto de mensajes, nombres o títulos de chat. Lo que guarda de la línea de comando que escribiste está en [Lo que escribiste](#what-you-typed).
-- **`wa personal doctor`** comprueba la instalación: la versión, el perfil, la configuración, el almacén local y las partes propias de WhatsApp: el motor, las claves del dispositivo y la cerradura.
-- Un **informe de problema** es un archivo JSON creado a partir de `wa personal doctor` y una ejecución fallida. Lo adjuntas a un problema.
+**En esta página:**
+
+1. Qué puedes hacer
+2. Muéstralo: `--trace` y `--debug`
+3. Guárdalo: `--record`
+4. Se mantiene cada ejecución
+5. Cuándo mantener solo las ejecuciones fallidas
+6. ¿Cuánto tiempo vive?
+7. Lo que nunca está en un registro
+8. Verifique la instalación: `wa doctor`
+9. Un informe de problema
+10. Qué hacer con las carreras
+11. Errores de búsqueda y ejecuciones parciales
+12. Siguiente
 
 ## Qué puedes hacer
 
@@ -52,9 +62,8 @@ Un registro de ejecución es una carpeta bajo `runs/<day>/` en la carpeta de est
 
 ## Se mantiene cada ejecución
 
-Cada ejecución se mantiene sin `--record`, también la que funcionó. Una ejecución fallida se mantiene para cada comando y cada error: una mala opción, un comando desconocido, una verificación antes de cualquier trabajo, un rechazo porque otro comando retiene el dispositivo. Lo que el registro guarda de la línea de comando está en [Lo que escribiste](#what-you-typed); una ejecución cuya configuración no cargó oculta todo valor escrito que pueda ser texto.
-
-Cada ejecución se registra, también las que funcionaron, por lo que un informe de problema siempre tiene la ejecución que adjuntar. `--no-record` no guarda nada en una ejecución; `"record": false` en la configuración guarda solo las ejecuciones fallidas.
+Cada ejecución se mantiene sin `--record`, también la que funcionó, por lo que un informe de problema siempre tiene la ejecución que adjuntar. Una ejecución fallida se mantiene para cada comando y cada error: una mala opción, un comando desconocido, una verificación antes de cualquier trabajo, un rechazo porque otro comando retiene el dispositivo. Lo que el registro guarda de la línea de comando está en [lo que escribiste](#what-you-typed); una ejecución cuya configuración no cargó oculta todo valor escrito que pueda ser texto.
+`--no-record` no guarda nada en una ejecución; `"record": false` en la configuración guarda solo las ejecuciones fallidas.
 
 Las búsquedas exitosas mantienen su propio historial, aparte de los registros de ejecución: consulte [búsqueda](./search.md).
 
@@ -81,17 +90,13 @@ Los eventos de una ejecución y `--trace` contienen el nombre, los identificador
 
 ### Lo que escribiste
 
-`run.json` también guarda la línea de comando. Lo que guarda depende de tu versión de `wa`:
+`run.json` también guarda la línea de comando tal como la escribiste (el nombre de un chat, una búsqueda, el texto de un mensaje) para que puedas leer lo que ejecutaste. Un secreto siempre es `[redacted]`: el valor de una opción llamada token, password, passphrase, secret, credential, cookie, authorization o API key; una contraseña dentro de una URL; una cadena larga que parece un token. Para ocultar todo valor escrito que pueda ser texto:
 
-- **Una versión que lista `record_input` en `wa personal config show`** guarda la línea de comando tal como la escribiste (el nombre de un chat, una búsqueda, el texto de un mensaje) para que puedas leer lo que ejecutaste. Un secreto siempre es `[redacted]`: el valor de una opción llamada token, password, passphrase, secret, credential, cookie, authorization o API key; una contraseña dentro de una URL; una cadena larga que parece un token. Para volver a ocultar todo valor escrito que pueda ser texto:
+```sh
+wa personal config set record_input false
+```
 
-  ```sh
-  wa personal config set record_input false
-  ```
-
-- **Una versión anterior** guarda las palabras del comando y los nombres de las opciones, como `messages send --md`. Todo valor que pueda ser texto, como lo que escribiste como `<chat>`, es `[redacted]`.
-
-Un informe de problema hecho a partir de una ejecución oculta esos valores escritos en todas las versiones.
+Un informe de problema hecho a partir de una ejecución siempre oculta esos valores escritos.
 
 ## Verifique la instalación: `wa doctor`
 

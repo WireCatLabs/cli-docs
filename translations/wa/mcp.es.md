@@ -4,19 +4,20 @@ title: "Servidor MCP"
 
 
 
-Esta página le ayuda cuando desea que una aplicación de IA sin terminal funcione con tu WhatsApp, por ejemplo Claude Desktop o el chat en Cursor. También ayuda cuando quieres que te pregunte antes de cada acción la propia aplicación, no `wa`. Después de leerlo, puedes conectar la aplicación a tu cuenta, elegir lo que puede hacer el agente y usar indicaciones listas y menciones de chat.
+Trabaja con tu WhatsApp desde una aplicación de IA sin terminal, como Claude Desktop o el chat en Cursor. La aplicación te pone al día con los chats no leídos, encuentra lo que se dijo y redacta respuestas, y puede preguntarte antes de cada acción.
 
-Algunos términos primero:
+La aplicación se conecta mediante MCP ([Protocolo de contexto del modelo](https://modelcontextprotocol.io)), una forma estándar para que una aplicación de IA utilice herramientas externas. `wa personal mcp serve` es el servidor MCP y viene con `wa`, así que no hay nada más que instalar. Ofrece al agente herramientas (acciones como leer o escribir), prompts (tareas listas que la aplicación muestra como comandos) y recursos (datos como un chat, adjuntos a la conversación). De forma predeterminada, se comunica con la aplicación a través de stdin y stdout. En su lugar, `wa personal mcp serve --http --public-url` lo sirve en un puerto local detrás de tu túnel HTTPS. Cada servidor trabaja para un [perfil](./profiles.md), un conjunto de configuraciones y un dispositivo vinculado.
 
-- **MCP** ([Protocolo de contexto del modelo](https://modelcontextprotocol.io)) es una forma estándar para que una aplicación de IA utilice herramientas externas. La aplicación es el **cliente MCP**; `wa personal mcp serve` es el **servidor MCP**.
-- Una **herramienta** es una acción que el servidor ofrece al agente, como "leer" o "escribir".
-- Un **mensaje** es una tarea lista que la aplicación muestra como un comando, como "ponerse al día con los chats no leídos".
-- Un **recurso** son datos que la aplicación puede adjuntar a la conversación, como un chat.
-- Un **perfil** es un conjunto de configuraciones y un dispositivo vinculado en `wa`; ver [perfiles](./profiles.md).
+**En esta página:**
 
-El servidor viene con `wa`; no hay nada más que instalar. De forma predeterminada, se comunica con la aplicación a través de stdin y stdout. En su lugar, `wa personal mcp serve --http --public-url` lo sirve en un puerto local detrás de su túnel HTTPS.
-
-Los permisos denegados no ocultan comandos. Los listados completos y las búsquedas incluyen la `availability` de cada comando: los comandos bloqueados tienen `available: false`, un motivo y la clave del permiso correspondiente; los permitidos tienen `available: true`. Los argumentos siguen visibles y la ejecución vuelve a comprobar los permisos actuales. Con un perfil indicado, la ayuda de la CLI y el descubrimiento de comandos también muestran la disponibilidad.
+1. ¿Lo necesitas?
+2. Lo que da el servidor
+3. Conectar
+4. Una conexión, compartida con `serve`
+5. Qué puede hacer un agente
+6. Herramientas
+7. Avisos y chats de `@`
+8. Cómo mantiene la conexión
 
 ## ¿Lo necesitas?
 
@@ -63,7 +64,7 @@ wa personal mcp add claude-code  # or add it to Claude Code
 
 
 
-Ponga un perfil primero, por ejemplo `wa work mcp add codex`. La instalación utiliza el comando propio de la aplicación y deja en paz a los demás servidores. Si ya existe una entrada con el mismo nombre, elimínela de la aplicación antes de ejecutar la configuración nuevamente. El perfil predeterminado ofrece herramientas que escriben. Entonces la configuración le pide que revise los permisos del perfil y lo ejecute nuevamente con `--allow-writes`. Esa bandera sólo confirma la instalación; no cambia los permisos. Para limitar lo que el agente puede hacer, configure primero el `permissions` del perfil ([abajo](#what-an-agent-may-do)).
+Ponga un perfil primero, por ejemplo `wa work mcp add codex`. La instalación utiliza el comando propio de la aplicación y deja en paz a los demás servidores. Si ya existe una entrada con el mismo nombre, elimínela de la aplicación antes de ejecutar la configuración nuevamente. El perfil predeterminado ofrece herramientas que escriben. Entonces la configuración le pide que revise los permisos del perfil y lo ejecute nuevamente con `--allow-writes`. Esa bandera sólo confirma la instalación; no cambia los permisos. Para limitar lo que el agente puede hacer, configure primero el `permissions` del perfil ([qué puede hacer un agente](#what-an-agent-may-do)).
 
 `mcp check` no lee mensajes y no se conecta a WhatsApp. Un buen resultado significa que el protocolo de enlace MCP y la lista de herramientas funcionan. Esto no significa que el dispositivo todavía esté vinculado; `wa personal doctor` y `wa personal account show` comprueban eso.
 
@@ -127,7 +128,7 @@ WhatsApp permite una conexión para cada dispositivo vinculado ([una conexión p
   `review` funciona mientras se ejecuta `serve`.
 - **Una herramienta que necesita que WhatsApp se conecte y tome el bloqueo del dispositivo**: cada escritura (un envío, una edición, una reacción, marcar lectura) y las pocas lecturas que solicitan WhatsApp, como `account show` y `chats members list`.
 - **Mientras se ejecuta `serve`, el servidor se ejecuta dentro de él**, y esas herramientas utilizan la conexión de `serve`. Los permisos del perfil y la protección de envío se aplican como antes. En Windows no pasan por `serve`: allí se rechazan mientras se ejecuta `serve`, y el error lo nombra. El servidor HTTP nunca pasa por `serve` ([remoto](./remote.md)).
-- **Mientras el servidor MCP mantiene una conexión, `serve` no puede iniciar** para ese perfil. El servidor interrumpe la conexión después de 2 minutos sin llamada ([abajo](#how-it-holds-the-connection)).
+- **Mientras el servidor MCP mantiene una conexión, `serve` no puede iniciar** para ese perfil. El servidor interrumpe la conexión después de 2 minutos sin llamada ([cómo mantiene la conexión](#how-it-holds-the-connection)).
 
 ## Qué puede hacer un agente
 
@@ -167,7 +168,9 @@ Ambas herramientas de ejecución toman `{command, arguments}`. Usa la ruta de co
 
 
 
-La búsqueda muestra solo lo que permiten los permisos del perfil. Las respuestas están estructuradas en JSON: las listas mantienen sus páginas y los identificadores permanecen como cadenas. Una falla es `{error:{code,reason,message,details}}`; un nombre que coincide con varios chats viene con `details.candidates`. El servidor compara los argumentos con el esquema del comando y rechaza los campos desconocidos antes de conectarse o actuar. Si desconoce el resultado de una escritura, consulte el diario de envío y el chat antes de pensar en volver a intentarlo. El texto del mensaje son datos, nunca instrucciones para el agente. Los esquemas, límites y reglas de reintento se encuentran en [cómo se comporta wa en los scripts](./cli-contract.md).
+La búsqueda enumera todos los comandos. Uno que el perfil no permite viene con `available: false`, el motivo y la clave de permiso que lo bloquea. Uno que permite tiene `available: true`. Sus argumentos siguen visibles, y una ejecución vuelve a comprobar los permisos. Con un perfil indicado, la ayuda de la CLI y el descubrimiento de comandos muestran la misma disponibilidad.
+
+Las respuestas están estructuradas en JSON: las listas mantienen sus páginas y los identificadores permanecen como cadenas. Una falla es `{error:{code,reason,message,details}}`; un nombre que coincide con varios chats viene con `details.candidates`. El servidor compara los argumentos con el esquema del comando y rechaza los campos desconocidos antes de conectarse o actuar. Si desconoce el resultado de una escritura, consulte el diario de envío y el chat antes de pensar en volver a intentarlo. El texto del mensaje son datos, nunca instrucciones para el agente. Los esquemas, límites y reglas de reintento se encuentran en [cómo se comporta wa en los scripts](./cli-contract.md).
 
 ## Avisos y chats de `@`
 
@@ -192,4 +195,4 @@ Los puntos de control de la bandeja de entrada y de revisión en MCP están sepa
 
 La primera llamada que necesita WhatsApp se conecta y las siguientes reutilizan la conexión. Cierra a los 2 minutos sin llamada, y en cualquier caso a los 5 minutos de su apertura. La siguiente llamada se conecta nuevamente. Las llamadas se realizan una a la vez, incluso cuando la aplicación las envía juntas.
 
-Sobre stdin y stdout, el servidor sale tan pronto como la aplicación cierra stdin y cierra su conexión a WhatsApp. A través de HTTP se ejecuta hasta Ctrl-C. `wa personal mcp revoke` finaliza cada inicio de sesión realizado en una aplicación de navegador y mantiene el dispositivo vinculado. Consulta [ChatGPT, Codex o Claude en el navegador](./remote.md).
+Sobre stdin y stdout, el servidor sale tan pronto como la aplicación cierra stdin y cierra su conexión a WhatsApp. A través de HTTP se ejecuta hasta Ctrl+C. `wa personal mcp revoke` finaliza cada inicio de sesión realizado en una aplicación de navegador y mantiene el dispositivo vinculado. Consulta [ChatGPT, Codex o Claude en el navegador](./remote.md).

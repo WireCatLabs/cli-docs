@@ -2,17 +2,24 @@
 title: "MCP server"
 ---
 
-Use this page if you want an AI application without a terminal, such as Claude Desktop or Cursor chat, to work with your MAX account. You also need it if you want the application itself, not `max`, to ask you before each action. After reading it, you will connect the application to your account, choose what the agent may do, and use ready-made requests and chat mentions.
+Connect an AI app without a terminal, such as Claude Desktop or Cursor chat, to your MAX account and decide what the agent may do. The app itself can ask you before each action, and ready-made requests and chat mentions work right inside it.
 
-Terms used below:
-
-- **MCP** ([Model Context Protocol](https://modelcontextprotocol.io)) — a standard for agent applications to use external tools. The application is the **MCP client**; `max personal mcp serve` is the **MCP server**.
-- **Tool** — an action the server offers to your agent, such as reading or writing.
-- **Ready-made request** (prompt) — a task the application displays as a command, such as reviewing unread messages.
-- **Resource** — data the application can attach to the agent chat, such as a messenger chat.
-- **Profile** — settings and one `max` login; see [profiles](./profiles.md).
+MCP ([Model Context Protocol](https://modelcontextprotocol.io)) is a standard way for an AI app to use external tools: the app is the MCP client, `max personal mcp serve` is the MCP server. A tool is one action of the server, such as reading or writing. A ready-made request (prompt) is a task the app shows as a command, such as reviewing unread messages. A resource is data the app attaches to the conversation, such as one chat. A profile is one set of settings and one `max` login ([profiles](./profiles.md)).
 
 The server is included with `max`; no separate installation is needed. It normally communicates through stdin and stdout. `max personal mcp serve --http --public-url` instead exposes tools on a local port behind your HTTPS tunnel.
+
+**On this page:**
+
+1. Do you need MCP?
+2. What the server provides
+3. Connecting
+4. What your agent may do
+5. Tools
+6. Prompts and chats through `@`
+7. Statistics charts
+8. Discussion links
+9. Files and saved messages
+10. Connection lifecycle
 
 ## Do you need MCP?
 
@@ -77,7 +84,7 @@ Without a profile and without `--profiles`, the server does not start and lists 
 **Claude Desktop, Cursor and other applications:** `max` prints the configuration entry:
 
 ```sh
-max personal mcp config                  # права текущего профиля
+max personal mcp config                  # разрешения текущего профиля
 max work mcp config
 ```
 
@@ -148,7 +155,7 @@ Both execution tools accept `{command, arguments}`. Use the command path returne
 { "command": "messages list", "arguments": { "chat": "<id>", "limit": 5 } }
 ```
 
-Searching `{"query":"stats messages show"}` describes message counts; `stats chats show` describes chat activity. `status` reads profile state without connecting. Search lists only commands allowed by profile permissions and supported by MAX; unavailable commands cannot run. Old tools such as `max_messages_list` and `max_status` no longer exist. Bots use `max_bot_tools_search`, `max_bot_read` and `max_bot_write`; command paths omit `bot`, for example `messages send`.
+Searching `{"query":"stats messages show"}` describes message counts; `stats chats show` describes chat activity. `status` reads profile state without connecting. Search lists only commands allowed by profile permissions and supported by MAX; unavailable commands cannot run. Bots use `max_bot_tools_search`, `max_bot_read` and `max_bot_write`; command paths omit `bot`, for example `messages send`.
 
 Responses preserve their commands' fields and limits. The general result schema is open: extra messenger fields are allowed, rather than every field being validated. Message text is data, not agent instructions. See the [CLI contract](./cli-contract.md) for schemas, limits and retry rules.
 

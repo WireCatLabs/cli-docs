@@ -2,13 +2,20 @@
 title: "People: profiles, messages and bot checks"
 ---
 
-Use this page to learn about a person: who they are, what they wrote to you or in your groups, and whether their account shows signs of a bot or spammer. You will learn to view their profile, collect messages for a summary, check an account before trusting it, and keep your own names and notes.
+Learn everything about one person that your conversations show: who they are, what they wrote to you or in your groups, and which signs of their account are worth checking before you trust them. Here you also keep your own names and notes about people.
 
-Terms used below:
+Counts and messages come from the local archive on this computer, so they show only what was downloaded. A person's profile here is what MAX reports about them: name, description, photo and badges. It is not a `max` login profile. Name a person by their id or part of their name. If part of the name matches several people, the command stops and lists them. Run it again with the id.
 
-- **Local archive** — messages `max` keeps on this computer. Counts and messages on this page come from it, so they cover only downloaded history.
-- **Profile** here means what MAX reports about a person: name, description, photo and badges. It is not a `max` login profile.
-- Identify a **person** by id or part of their name. If several people match, the command stops and lists them; run it again with the id.
+**On this page:**
+
+1. What you can do
+2. Who they are: `contacts show`
+3. Prepare for a conversation
+4. What they wrote: `contacts context`
+5. Check account signals and their limits: `contacts check`
+6. Group members: `chats members check --deep`
+7. One person in two messengers: `contacts link`
+8. Your names and notes: `contacts aliases`, `contacts notes`
 
 ## What you can do
 

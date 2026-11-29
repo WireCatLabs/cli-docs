@@ -132,7 +132,7 @@ tg session list                # every profile on this computer and the account 
 ```
 
 ```sh
-tg personal account sessions list  # every device and app logged in to the account; ends nothing
+tg personal account devices list  # every device and app logged in to the account; ends nothing
 ```
 
 ```sh
@@ -414,10 +414,10 @@ tg personal account update --first-name Ann --description "about me" --photo me.
 ```
 
 ```sh
-tg personal account sessions end --others  # logs out every other device, your phone too; asks first
+tg personal account devices end --others  # logs out every other device, your phone too; asks first
 ```
 
-`contacts import` возвращает количество и найденных Telegram людей, без телефонов. `account sessions
+`contacts import` возвращает количество и найденных Telegram людей, без телефонов. `account devices
 end` спрашивает подтверждение; `--yes` подтверждает в скрипте.
 
 ### Страницы

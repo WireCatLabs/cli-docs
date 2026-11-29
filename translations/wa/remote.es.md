@@ -2,17 +2,22 @@
 title: "WhatsApp desde el navegador"
 ---
 
-Conecta una aplicación MCP del navegador o del teléfono, como ChatGPT o Claude, a `wa` en un ordenador que controlas. Configurarás un túnel HTTPS con inicio de sesión, comprobarás qué acciones permite el perfil de `wa` y aprenderás a detener la conexión o revocar el acceso.
+Usa tu WhatsApp desde ChatGPT o Claude en el navegador o en tu teléfono. La aplicación llega a `wa` en un ordenador que controlas a través de una dirección HTTPS privada con un código de inicio de sesión, y solo puede hacer lo que tu perfil permite.
 
-Términos utilizados en esta página:
+La aplicación se comunica con `wa` mediante MCP (Protocolo de contexto modelo), la forma estándar en que una aplicación de IA llama a herramientas externas. Se conecta desde sus propios servidores, a través de Internet, así que `wa personal mcp serve --http` ofrece las herramientas a través de HTTP en `127.0.0.1`, y un túnel HTTPS le da a ese puerto una dirección pública. Los ejemplos usan [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel), que no necesita un dominio propio. El túnel Cloudflare también funciona. La dirección pública, como `https://laptop.tail1234.ts.net`, se pasa a `wa` como `--public-url`, y la aplicación la obtiene con `/mcp` al final. La página de inicio de sesión de la aplicación pide un código de acceso de un solo uso que `wa` imprime en tu terminal, por lo que solo una persona que vea ese terminal puede conectar una aplicación. Para aplicaciones en tu propio ordenador, lee en cambio la [guía del servidor MCP](./mcp.md).
 
-- **MCP** (Protocolo de contexto modelo) es la forma estándar en que una aplicación de IA llama a herramientas externas. `wa personal mcp serve` es el servidor MCP que viene con `wa`; la [guía del servidor MCP](./mcp.md) cubre aplicaciones en su propia computadora.
-- **Conexión remota** significa que la aplicación se conecta desde sus propios servidores, a través de Internet, a la dirección que ti le proporcione.
-  `wa personal mcp serve --http` ofrece las mismas herramientas a través de HTTP en `127.0.0.1` para esto.
-- **Túnel HTTPS** es un programa que le da a un puerto de tu ordenador una dirección HTTPS pública. Esta página utiliza [Embudo de escala de cola](https://tailscale.com/docs/features/tailscale-funnel); El túnel Cloudflare también funciona. No es necesario comprar un dominio para Funnel.
-- **URL pública** es esa dirección, por ejemplo `https://laptop.tail1234.ts.net`. Se lo pasas a `wa` como
-  `--public-url`, y la aplicación lo obtiene con `/mcp` al final.
-- **Código de acceso** es un código de un solo uso que `wa` imprime en tu terminal. La página de inicio de sesión de la aplicación lo solicita, por lo que solo una persona que vea ese terminal puede conectar una aplicación.
+**En esta página:**
+
+1. Qué puedes hacer
+2. Antes de empezar
+3. Inicie el túnel y el servidor
+4. Ejecuta varios servidores juntos
+5. Receptor de webhook para un bot
+6. Alternativa: Túnel Cloudflare
+7. Conecta la aplicación
+8. Permisos para este proceso de servidor
+9. Detener o revocar el acceso
+10. Si no funciona
 
 ```text
 ChatGPT / Claude ──internet──▶ Tailscale Funnel ──▶ wa personal mcp serve --http (login) ──▶ WhatsApp
@@ -34,9 +39,7 @@ ChatGPT / Claude ──internet──▶ Tailscale Funnel ──▶ wa personal 
 - **Los permisos de perfil deciden qué puede cambiar la aplicación.** `deny` y `readonly` bloquean escrituras; `ask` y `allow` permiten que una escritura MCP solicitada se realice sin un formulario en el servidor. La aprobación de la aplicación es independiente y depende de tu configuración. La lista de destinatarios y el límite por horas aún se aplican ([lo que puede hacer un agente](./mcp.md#what-an-agent-may-do), [permisos](./permissions.md)).
 - **El servidor comparte la única conexión del dispositivo con `serve`.** Las lecturas del almacén local funcionan mientras se ejecuta `serve`. A diferencia del terminal y `wa personal mcp serve`, el servidor HTTP no pasa por `serve`: un envío, una edición o una reacción de la aplicación se rechaza hasta que `serve` se detiene, y `serve` no puede iniciarse mientras el servidor mantiene una conexión ([una conexión, compartida con `serve`](./mcp.md#one-connection-shared-with-serve)).
 - **La computadora que ejecuta `wa` debe permanecer encendida.** Para usarlo desde un teléfono, o desde una computadora portátil sin nada instalado, ejecute todo esto en un servidor pequeño que esté siempre encendido y vincule allí `wa` (`wa personal setup --agent none`). Ese es un dispositivo vinculado más en tu teléfono.
-- **Quién puede agregar un conector remoto:**
-
-Tu cuenta debe permitir añadir un conector MCP remoto. Comprueba los requisitos actuales de cuenta y región antes de iniciar el túnel.
+- **La cuenta de tu aplicación debe poder añadir un conector MCP remoto.** Comprueba los requisitos actuales de cuenta y región de la aplicación antes de iniciar el túnel.
 
 | Aplicación | Requisitos de conexión |
 |---|---|
@@ -115,7 +118,7 @@ Un número de WhatsApp Business en la Cloud API recibe sus mensajes solo mediant
 
 ```sh
 tailscale funnel --bg --https=10000 8766
-wa cloudtest bot watch --public-url https://<name>.ts.net:10000
+wa cloudtest bot watch --public-url https://laptop.tail1234.ts.net:10000
 ```
 
 Ejecuta primero `tailscale funnel status` para ver qué puertos públicos están ocupados. Con un túnel de Cloudflare con nombre, agregue un segundo nombre de host público cuyo servicio local sea `http://127.0.0.1:8766`. Ingrese el mismo origen que la URL de devolución de llamada en el Panel de aplicaciones de Meta. El receptor solo guarda las entregas con una firma válida de tu aplicación.
@@ -156,9 +159,9 @@ El `permissions` del perfil decide qué puede hacer la aplicación. Repita `--pe
 
 ## Detener o revocar el acceso
 
-Pulsa Ctrl-C en ambas ventanas de terminal para detener el servidor y este túnel. Inícielos nuevamente con los mismos comandos; Los inicios de sesión de la aplicación sobreviven a un reinicio normal del servidor. Al detener el servidor también se interrumpe la conexión del dispositivo, por lo que `serve` puede comenzar de nuevo.
+Pulsa Ctrl+C en ambas ventanas de terminal para detener el servidor y este túnel. Inícielos nuevamente con los mismos comandos; Los inicios de sesión de la aplicación sobreviven a un reinicio normal del servidor. Al detener el servidor también se interrumpe la conexión del dispositivo, por lo que `serve` puede comenzar de nuevo.
 
-Si inició Funnel con `--bg`, Ctrl-C no detiene esa ruta en segundo plano. Verifique `tailscale funnel status` y apague solo su puerto público, por ejemplo `tailscale funnel --https=443 off`. No utilice `funnel reset` cuando otro servidor utilice Funnel: borra todas las rutas.
+Si inició Funnel con `--bg`, Ctrl+C no detiene esa ruta en segundo plano. Verifique `tailscale funnel status` y apague solo su puerto público, por ejemplo `tailscale funnel --https=443 off`. No utilice `funnel reset` cuando otro servidor utilice Funnel: borra todas las rutas.
 
 Revocar el acceso de las aplicaciones es independiente de detener un proceso. Para cerrar sesión en todas las aplicaciones de un perfil:
 

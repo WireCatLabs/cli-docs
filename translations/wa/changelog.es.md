@@ -5,6 +5,27 @@ title: "Historial de cambios"
 Cambios destacados de `@wirecat/whatsapp-cli`. Una sección por versión, la más reciente primero. Las versiones siguen
 el [versionado semántico](https://semver.org), así que antes de `1.0.0` la interfaz de comandos aún puede cambiar.
 
+## 0.50.0 — 29.11.2026
+
+### Novedades
+
+- **WireCat Desktop lee de wa lo que necesita para wa.** El manifiesto (`wa --wcat-describe`) ahora indica el puerto
+  del servidor MCP (8768) y las dos formas de iniciar sesión (código QR y número de teléfono). La lista propia de
+  Desktop queda solo como respaldo. De cli-base 1.2.0 (antes 1.0.0).
+
+### Cambios — pueden romper scripts
+
+- **`wa <profile> account sessions` es ahora `wa <profile> account devices`, sin alias.** `account sessions list` es
+  ahora `account devices list`, y `account sessions end --others` es ahora `account devices end --others`. La clave
+  de permiso `account.sessions.end` es ahora `account.devices.end`: un perfil que guardó la clave antigua se rechaza
+  con un mensaje que indica la nueva.
+
+### Corregido
+
+- El paquete de whatsapp-cli es más pequeño: ya no lleva su propia copia de cli-core. Construido sobre
+  @wirecat/cli-core 3.0.0 y @wirecat/cli-base 2.1.0. Necesario para la versión 79 del almacén de WireCat (memo pasó a
+  ser wcat).
+
 ## 0.49.0 — 27.11.2026
 
 ### Cambios — pueden romper scripts

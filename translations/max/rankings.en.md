@@ -2,13 +2,23 @@
 title: "Statistics"
 ---
 
-Use this page when you manage or follow a group or channel and want facts: which messages attract attention, who answers questions, which questions still need replies, and whether newcomers stay. You will learn what to ask your AI agent, which command it uses, what the answer looks like and where counts can mislead you.
+Get facts, not impressions, about a group or channel you manage or read: which messages attracted attention, who answers questions, which questions still wait and whether newcomers stay. Ask your AI agent in your own words, and it runs the right command.
 
-Terms used below:
+Every report counts only saved history, the copy of messages on this computer. If the messages you need are not there yet, [download history](./archive.md) first. A reply, join or reaction that was not downloaded is not counted: such a value is unknown, rather than zero. Counters, such as views or reactions, are stored by MAX with the message itself.
 
-- **Saved history** — the messages `max` keeps on this computer. Every report counts only these messages. If the period you need is missing, [download history](./archive.md) first.
-- **Observed** — seen in saved history. Undownloaded replies, joins or reactions are not counted: a missing value is unknown, rather than zero.
-- **Counter** — a count MAX stores with a message, such as views or reactions.
+**On this page:**
+
+1. What you can find out
+2. Messages people react to
+3. Who answers questions
+4. Questions waiting for an answer
+5. How quickly someone replies
+6. Help for newcomers
+7. Do newcomers stay?
+8. Posts without discussion
+9. How fresh are the counts?
+10. If a name or history is unknown
+11. More control
 
 ## What you can find out
 

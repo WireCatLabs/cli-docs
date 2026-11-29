@@ -2,9 +2,16 @@
 title: "Profiles and bots"
 ---
 
-A **profile** names one `max` login on this computer: a personal MAX account or a bot, with its own session and settings. You choose the name at the first login — `max personal setup` — and repeat it in every command: `max` never picks a profile by itself, not even the only one. To avoid typing the name each time, set `MAX_PROFILE` for the shell session.
+Keep a second account, a bot or an agent with fewer permissions apart from your own sign-in. A profile is a name for one `max` login on this computer: a personal MAX account or a bot, with its own session and settings.
 
-Use this page when you need a second account, want your AI agent to have fewer permissions than you, or want to run a bot. You will learn to select a profile for a command, give it its own settings and switch to a bot.
+You choose the name at the first login — `max personal setup` — and repeat it in every command: `max` never picks a profile by itself, not even the only one. To avoid typing the name each time, set `MAX_PROFILE` for the shell session.
+
+**On this page:**
+
+1. What profiles let you do
+2. Choose a profile
+3. Switch to a bot
+4. Settings and access
 
 ## What profiles let you do
 

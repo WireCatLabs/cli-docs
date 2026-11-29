@@ -4,6 +4,20 @@ title: "Changelog"
 
 Notable changes to `@wirecat/max-cli`, one section per version, newest first. Versions follow [Semantic Versioning](https://semver.org/lang/ru/); the command interface may still change before `1.0.0`.
 
+## 0.124.0 — 29.11.2026
+
+### What's new
+
+- **WireCat Desktop learns what it needs from max from max itself.** The manifest (`max --wcat-describe`) now has the MCP server port (8766), two ways to sign in (QR code and token), the sync that Desktop starts (`messages sync --all --timeout 120m`) and its timer (once an hour by default, from 15 minutes to a day). Desktop uses its own list only as a fallback. Needs cli-base 1.2.0 (was 1.1.0).
+
+### Changed — may break scripts
+
+- **`max <профиль> account sessions` is now `max <профиль> account devices`, with no old name.** The group shows the devices and apps where the MAX account is signed in. `account sessions list` is now `account devices list`, `account sessions end --others` is now `account devices end --others`. The permission key `account.sessions.end` is now `account.devices.end`: a profile with the old key will not start, and the message names the new one.
+
+### Fixed
+
+- The max-cli package is smaller: it no longer has its own copy of cli-core. Built on @wirecat/cli-core 3.0.0 and @wirecat/cli-base 2.1.0. Needed for WireCat store version 79 (memo became wcat).
+
 ## 0.123.0 — 27.11.2026
 
 ### Changed — may break scripts
@@ -2492,7 +2506,7 @@ Commands follow one naming rule: subject first, then action. Old names no longer
 
 ### New
 
-- **`max bot` uses the official Bot API.** `max bot auth set` verifies and stores its token separately in the keyring. Profiles go first: `max рабочий bot me`. `max bot me` shows the bot; `max bot api <операция>` calls any of 33 operations with parameter flags and JSON bodies, generated from the [official schema](https://github.com/WireCatLabs/max-cli/blob/v0.123.0/docs/dev/bot-api-coverage.md). IDs above 2^53 are strings; scripts must treat them accordingly.
+- **`max bot` uses the official Bot API.** `max bot auth set` verifies and stores its token separately in the keyring. Profiles go first: `max рабочий bot me`. `max bot me` shows the bot; `max bot api <операция>` calls any of 33 operations with parameter flags and JSON bodies, generated from the [official schema](https://github.com/WireCatLabs/max-cli/blob/v0.124.0/docs/dev/bot-api-coverage.md). IDs above 2^53 are strings; scripts must treat them accordingly.
 - **Convenient bot commands.** `max <имя> bot messages send <чат> <текст>` sends to a chat by number, to a person as `user:<номер>`, or by the title of a chat the bot has seen; `edit`, `delete`, `list` and `get` are also available. `max <имя> bot chats list` shows chats the bot has seen, alongside `chats get|pin|unpin|leave|action`. `max bot list` shows every name with a bot token.
   Why “has seen”: MAX has no bot chat list, so `max` remembers chats itself.
 - **Bot recipients and logs:** `max <имя> bot recipients add|list|remove|off`, `max <имя> bot sends list`. Every write, including `bot api`, checks recipients. No hourly bot limit existed until 0.17.0. See [Bots](./bot.md).

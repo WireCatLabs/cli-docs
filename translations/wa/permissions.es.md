@@ -2,15 +2,20 @@
 title: "Permisos"
 ---
 
-Usa esta página antes de permitir que un agente de IA, un script u otra persona trabaje con tu cuenta de WhatsApp a través de `wa`. Muestra cómo decidir, para cada perfil, qué solo se puede leer, qué se le pregunta primero y qué puede seguir adelante sin hacer preguntas. Al final, puede hacer que un perfil sea de solo lectura, permitir una acción como enviar y saber qué otras comprobaciones aún se aplican.
+Decide qué puede hacer un agente de IA, un script u otra persona con tu WhatsApp a través de `wa`: qué solo se puede leer, qué te pregunta primero y qué puede seguir adelante sin preguntar. Puedes hacer que un perfil sea de solo lectura, permitir una acción como enviar y seguir manteniendo la lista de destinatarios y el límite por hora.
 
-Palabras que utiliza esta página:
-
-- **Perfil**: un conjunto de configuraciones con nombre para una cuenta vinculada, como `work` ([perfiles](./profiles.md)).
-- **Clave de permiso**: el nombre de un comando o un grupo de comandos, como `messages` o `messages.send`. Una clave más larga es más específica.
-- **Nivel de acceso**: qué sucede cuando se ejecuta ese comando: `deny`, `readonly`, `ask` o `allow`.
+Cada [perfil](./profiles.md), como `work`, tiene sus propios permisos. Una clave de permiso nombra un comando o un grupo de comandos, como `messages` o `messages.send`. Una clave más larga es más específica. Su nivel de acceso es `deny`, `readonly`, `ask` o `allow`.
 
 Empieza leyendo y permite cambios solo cuando los necesites.
+
+**En esta página:**
+
+1. Elige un nivel de acceso
+2. Permitir una acción
+3. Confirmaciones en scripts
+4. Restringir destinatarios y envíos repetidos
+5. Un cambio temporal para un servidor MCP
+6. Límites y reglas detalladas
 
 ## Elige un nivel de acceso
 

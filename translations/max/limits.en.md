@@ -2,15 +2,19 @@
 title: "Limits, waits and background jobs"
 ---
 
-Use this page when a command waits, stops because of too many requests, or when you plan to download a large amount of history or run several commands at once. It explains how often `max` contacts MAX, why it sometimes waits and what to do when it stops. You will learn which waits are normal, how to adjust the pace and when to try again.
+Know which waits are normal, how to adjust the pace and when to try again if a command waits or stops because of too many requests. The same helps before you download a lot of history or run several commands at once.
 
-Terms used below:
+The request rate is how many requests a profile sends to MAX per minute, and `max` keeps each profile within these limits. MAX does not publish its limits, answers "too many requests" and blocks repeated sign-ins for a while. On such a rejection `max` stops and does not retry the request itself. A background job is a download that continues after the command that started it exits.
 
-- **Request rate** — how many requests a profile can send to MAX per minute. `max` keeps each profile within this limit.
-- **MAX rate-limit response** — a “too many requests” response. MAX does not publish its limits and temporarily blocks repeated logins.
-- **Background job** — a download that continues after the command that started it exits.
+**On this page:**
 
-`max` stops when MAX rejects a request and does not retry automatically.
+1. One request rate per profile
+2. When MAX rejects a request
+3. Sending
+4. Download history
+5. Background jobs
+6. Bots
+7. One sign-in for everything
 
 ## One request rate per profile
 

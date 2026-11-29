@@ -2,17 +2,20 @@
 title: "Login, sessions and profiles"
 ---
 
-Use this page when connecting `max` to a MAX account for the first time, adding a second account or recovering from “no session”. You will learn to log in, check which account is connected, log out, and locate the saved data that keeps the login available.
+Connect your MAX account once and do not sign in again after every reboot: the login is kept in the system keyring (the password store: Keychain on macOS, Secret Service on Linux, Credential Manager on Windows). Here you can also check which account you are signed in with, add a second account and log out so that no token is left on the computer.
 
-Terms used below:
+Signing in adds the computer as one more device of the account. You can see it in the MAX app among the devices and end it there too. The token is the string MAX issues at login. It can read your chats, so treat it as a password and enter it only in the terminal. `max` always identifies itself to MAX as the same device, not a new one for every command.
 
-- **Session** — this computer's `max` login to your MAX account, consisting of a token and device identity. MAX lists it as another device in the app.
-- **Token** — the credential MAX issues at login. It can read your chats; treat it as a password. `max` keeps it in the keyring.
-- **Device identity** — how `max` identifies itself to MAX, consistently across commands. It is saved beside other state files.
-- **Keyring** — the operating system's password storage: Keychain on macOS, Secret Service (GNOME Keyring, KWallet) on Linux, Credential Manager on Windows.
-- **Profile** — a named login with its own token, state and settings. The name is given in every command (`max personal …`) or by `MAX_PROFILE`; `max` never picks a profile by itself. You need another profile for another account or separate restrictions ([profiles](#профили)).
+Every command names the profile as its first word (`max personal …`): a profile is the name of one login on this computer, with its own token and settings. `max` never picks a profile by itself.
 
-Do not confuse `max personal session` and `max personal account sessions`. `max personal session` — login of `max` itself; `max personal account sessions` lists all other devices and applications signed into your account.
+**On this page:**
+
+1. First run
+2. Log in
+3. Check and exit
+4. How long does a session last?
+5. Profiles
+6. Storage locations
 
 ## First run
 
@@ -31,6 +34,31 @@ Allow about five minutes. History downloads separately after you choose a chat a
 | `qr-chrome` | web.max.ru opens in a separate browser window; scan its QR code | Chrome, Chromium, Edge or Brave |
 | `sms` | The same web.max.ru window; choose phone-number login on the page | Chrome, Chromium, Edge or Brave |
 
+**`qr-chrome` and `sms` are the most cautious methods.** web.max.ru handles login in a real browser, so MAX sees its own web client. The browser uses a separate temporary profile, not yours. Once web.max.ru is logged in, the window closes and the profile is deleted, including when you press Ctrl-C. Closing the window does not end the session; it is like closing a tab. The browser is detected automatically; set `MAX_BROWSER` to use another. Snap-packaged browsers are unsupported because they use their own `/tmp` directory.
+
+**`qr` requests a MAX code over `max`'s own connection**, identifying as a web client. It works without a browser, but is not the actual web client.
+
+**SMS login works only through the browser.** When SMS asks for a `max` connection, MAX requires a captcha, and it can only be completed on the page.
+
+After any of these three methods, a new device appears in the MAX app's session list. If your account has a cloud password, `qr` prompts for it without showing what you type, up to three times. After that, you must scan the code again.
+
+`qr-chrome` and `sms` require a person at the terminal; otherwise they return code 2. Without a terminal, `qr` prints the code as text, and the agent pastes it into the chat ([login through an agent](#вход-через-агента)). The cloud password cannot be entered this way. A program that shows the questions in its own window, such as WireCat Desktop, runs `max personal session start qr --json --answer-stdin`: the cloud password is asked as a `needs` line on stderr, and the answer is one line on stdin. While `MAX_TOKEN` is set, these three methods also refuse: it overrides the keyring and would hide the new session.
+
+### By QR code
+
+```sh
+max personal session start qr
+```
+
+1. Keep the QR code visible on your computer, in the terminal or browser window opened by the command.
+2. Open MAX on your phone and select the account you want to connect.
+3. Go to **Settings → Devices** and open its QR login scanner. Labels can vary by app version.
+4. Scan the computer’s QR code using the scanner inside MAX and confirm the connection if asked.
+5. If MAX asks for an additional account password, enter it at the terminal prompt; input is hidden.
+6. Wait for the command to finish successfully, then run `max personal account show` to verify the account and `max personal chats list --limit 5` to read a few chats.
+
+[Official MAX login instructions](https://help.max.ru/help/account/dostup_k_prophilyu/kak_voiti_v_prophil_max_esli_on_uzhe_est).
+
 ### Login through an agent
 
 Without a terminal (an agent runs the command through its shell tool), `max <профиль> session start qr`
@@ -46,29 +74,6 @@ With `--json` each code is also one JSON line on stderr: `{"event":"qr","qr":{"t
 MAX issues one code per run; when it expires, run the command again. The MAX cloud password cannot be entered this
 way: it is asked for only in a terminal. Login is not available through MCP (`session` is not published to MCP, and
 login does not go through `serve`): an agent with only MCP has to ask the owner to run the command, or use a shell.
-
-```sh
-max personal session start qr
-```
-
-1. Keep the QR code visible on your computer, in the terminal or browser window opened by the command.
-2. Open MAX on your phone and select the account you want to connect.
-3. Go to **Settings → Devices** and open its QR login scanner. Labels can vary by app version.
-4. Scan the computer’s QR code using the scanner inside MAX and confirm the connection if asked.
-5. If MAX asks for an additional account password, enter it at the terminal prompt; input is hidden.
-6. Wait for the command to finish successfully, then run `max personal account show` to verify the account and `max personal chats list --limit 5` to read a few chats.
-
-[Official MAX login instructions](https://help.max.ru/help/account/dostup_k_prophilyu/kak_voiti_v_prophil_max_esli_on_uzhe_est).
-
-**`qr-chrome` and `sms` are the most cautious methods.** web.max.ru handles login in a real browser, so MAX sees its own web client. The browser uses a separate temporary profile, not yours. Once web.max.ru is logged in, the window closes and the profile is deleted, including when you press Ctrl-C. Closing the window does not end the session; it is like closing a tab. The browser is detected automatically; set `MAX_BROWSER` to use another. Snap-packaged browsers are unsupported because they use their own `/tmp` directory.
-
-**`qr` requests a MAX code over `max`'s own connection**, identifying as a web client. It works without a browser, but is not the actual web client.
-
-**login via SMS - only through the browser.** When SMS asks for a `max` connection, MAX requires a captcha, and it can only be completed on the page.
-
-After any of these three methods, a new device appears in the MAX app's session list. If your account has a cloud password, `qr` prompts for it without showing what you type, up to three times. After that, you must scan the code again.
-
-All three require a person at the terminal; otherwise they return code 2. An AI agent without a terminal can use `token`. A program that shows the questions in its own window, such as WireCat Desktop, runs `max personal session start qr --json --answer-stdin`: the cloud password is asked as a `needs` line on stderr, and the answer is one line on stdin. While `MAX_TOKEN` is set, these three methods also refuse: it overrides the keyring and would hide the new session.
 
 ### Importing a token manually
 
@@ -93,10 +98,12 @@ MAX_TOKEN="$(cat /path/to/token)" max personal chats list --json
 
 ## Check and exit
 
+Do not confuse `max personal session` and `max personal account devices`. `max personal session` is the login of `max` itself. `max personal account devices` lists all other devices and apps signed in to your account.
+
 ```sh
 max personal account show             # под кем выполнен вход: id, имя, последние четыре цифры телефона
 max session list             # все профили на этом компьютере и аккаунт каждого
-max personal account sessions list    # все устройства и приложения, вошедшие в аккаунт; ничего не завершает
+max personal account devices list    # все устройства и приложения, вошедшие в аккаунт; ничего не завершает
 max personal session end              # выйти из MAX и забыть токен на этой машине
 ```
 
@@ -116,7 +123,7 @@ A run with moved folders (`MAX_CONFIG_DIR` and the related variables, a differen
 
 ## How long does a session last?
 
-MAX does not report a fixed token expiration time, so the CLI cannot promise a number of days. Closing the web.max.ru tab does not end the authorization. If MAX rejects the saved token, reconnect by QR:
+MAX does not say how long a token lasts. Closing the web.max.ru tab does not end the login. If MAX rejects the saved token, reconnect by QR:
 
 ```sh
 max personal session start qr
@@ -173,10 +180,10 @@ Directories for macOS and Windows are listed in the section [where everything go
 
 On a machine without a keyring (a typical container), recording fails - then the token is placed in the file `credentials.json` next to the settings, with the rights `0600`, and command says this in one line on stderr. In CI, it is more correct not to rely on either one or the other and pass `MAX_TOKEN`.
 
-> ⚠ `MAX_CONFIG_DIR`, `MAX_STATE_DIR` and `MAX_CACHE_DIR` also change the keyring service name. A session saved with these variables is **not visible** to a command run without them, and vice versa. Set them consistently or leave them unset everywhere.
+A run with `MAX_CONFIG_DIR`, `MAX_STATE_DIR` or `MAX_CACHE_DIR` reads the same login from the keyring as a normal run. A login made in such a run goes to a separate temporary entry (`max-cli:` and the path to the settings folder): a normal command does not see it, and `session end` in the same run deletes that entry.
 
 ## Next steps
 
 - [Read the first chats](./usage.md)
 - [Settings and the order in which they are applied](./configuration.md)
-- [What gets on the disk and what never gets](./security.md)
+- [MAX security: what reaches the disk and the network](./security.md)

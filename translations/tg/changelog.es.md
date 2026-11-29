@@ -4,6 +4,32 @@ title: "Historial de cambios"
 
 Cambios destacados de `@wirecat/tg-cli`, con una sección por versión, de la más reciente a la más antigua. Se utiliza [versionado semántico](https://semver.org); antes de `1.0.0`, la interfaz de comandos todavía puede cambiar.
 
+## 0.139.0 — 29.11.2026
+
+### Added
+
+- **WireCat Desktop lee de tg lo que necesita para tg.** El manifiesto (`tg --wcat-describe`) ahora indica el
+  puerto del servidor MCP (8765), las dos formas de iniciar sesión (código QR y número de teléfono), la
+  sincronización que ejecuta Desktop (`messages sync --all --timeout 120m`) y su temporizador (cada hora por defecto,
+  de 15 minutos a un día). La lista propia de Desktop queda solo como respaldo. Desde cli-base 1.2.0 (antes 1.0.0).
+
+### Changed — may break callers
+
+- **`tg <profile> account sessions` ahora es `tg <profile> account devices`, sin alias.** Muestra los dispositivos y
+  las aplicaciones con sesión iniciada en tu cuenta de Telegram, la misma palabra que usa Telegram.
+  `account sessions list` ahora es `account devices list`, y `account sessions end --others` ahora es
+  `account devices end --others`. La clave de permiso `account.sessions.end` ahora es `account.devices.end`: un
+  perfil que guardó la clave antigua se rechaza con un mensaje que nombra la nueva.
+
+### Fixed
+
+- El paquete de tg-cli es más pequeño: ya no lleva su propia copia de cli-core. Construido sobre
+  @wirecat/cli-core 3.0.0 y @wirecat/cli-base 2.1.0. Necesario para el almacén de WireCat versión 79 (memo pasó a
+  ser wcat).
+- **Un bot que te escribe se guarda como bot.** Los mensajes sincronizados ahora indican cuándo el remitente es un
+  bot de Telegram, así el almacén clasifica el bot en Bots, no en People. Surte efecto con la versión de cli-core
+  que lee esa marca ([#932](https://github.com/WireCatLabs/tg-cli/issues/932)).
+
 ## 0.138.0 — 27.11.2026
 
 ### Changed — may break callers

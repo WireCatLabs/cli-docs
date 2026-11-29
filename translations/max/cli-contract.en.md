@@ -2,17 +2,21 @@
 title: "How max behaves in scripts"
 ---
 
-Use this page when another program runs `max`: a script, scheduled task or AI agent issuing terminal commands. It explains shared command rules so the program can read results, identify failures and decide when to retry.
+Run `max` from a script, a scheduled task or an AI agent and get a predictable result: exact JSON, a clear error code and a clear answer on whether a retry is safe. The rules are the same for all commands.
 
-You will learn to receive precise JSON from any command, select the fields you need, run without interactive questions, and handle writes whose outcomes are unknown.
+The result goes to stdout, and progress messages, warnings and errors go to stderr. The exit code is the number a command returns when it exits: `0` means success, any other number names the kind of failure. Machine mode is JSON output for programs rather than text for people. A one-shot command, such as `max personal messages list`, performs one action and exits. `watch`, `serve` and `mcp serve` run until they are stopped. A write is any command that changes something in MAX: sends, edits, deletes or marks as read.
 
-Terms used below:
+**On this page:**
 
-- **stdout** and **stderr** are the command's two output streams. Results go to stdout; progress, warnings and errors go to stderr.
-- **Exit code** — the number returned when a command exits. `0` means success; other numbers identify the failure type.
-- **Machine mode** — JSON output for programs rather than text for people.
-- A **one-shot command** performs one action and exits, such as `max personal messages list`. A **long-running command** continues until stopped: `watch`, `serve` and `mcp serve`.
-- **Write** — an action changing something in MAX: sending, editing, deleting or marking read.
+1. What you can rely on
+2. Command names
+3. Output and errors
+4. Noninteractive runs and limits
+5. Short results and accepted inputs
+6. Preview and safe retries
+7. Names instead of ids
+8. Check an agent's statistics answer
+9. Rules we follow
 
 ## What you can rely on
 
@@ -91,6 +95,6 @@ Ask your agent to show the messages counted and the saved history coverage. An u
 
 ## Rules we follow
 
-`max` follows applicable parts of [POSIX](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html), [GNU](https://www.gnu.org/prep/standards/html_node/Command_002dLine-Interfaces.html) and [Command Line Interface Guidelines](https://clig.dev/), as well as [JSON Schema](https://json-schema.org/specification), [MCP](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) and [Agent Skills](https://agentskills.io/specification). The [architecture](https://github.com/WireCatLabs/max-cli/blob/v0.123.0/docs/dev/ARCHITECTURE.md) and [shared CLI standard](https://github.com/WireCatLabs/cli-core/blob/main/docs/dev/STANDARD.md) explain how these apply and intentional exceptions. We do not claim full third-party certification.
+`max` follows applicable parts of [POSIX](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html), [GNU](https://www.gnu.org/prep/standards/html_node/Command_002dLine-Interfaces.html) and [Command Line Interface Guidelines](https://clig.dev/), as well as [JSON Schema](https://json-schema.org/specification), [MCP](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) and [Agent Skills](https://agentskills.io/specification). The [architecture](https://github.com/WireCatLabs/max-cli/blob/main/docs/dev/ARCHITECTURE.md) and [shared CLI standard](https://github.com/WireCatLabs/cli-core/blob/main/docs/dev/STANDARD.md) explain how these apply and intentional exceptions. We do not claim full third-party certification.
 
 See [configuration](./configuration.md) for setup steps and the [configuration reference](./configuration-reference.md) for all keys and environment variables.

@@ -4,13 +4,20 @@ title: "Personas: perfiles, mensajes y comprobación de bots"
 
 <a id="para-agentes" />
 
-Esta página es necesaria cuando desea obtener más información sobre una persona: quién es, qué le escribió a usted o en sus grupos, y si su cuenta parece un bot o un spammer. Aprenderá cómo mirar el perfil de una persona, recopilar sus mensajes para volver a contarlos, verificar una cuenta antes de confiar en ella y conservar sus nombres y notas sobre las personas.
+Descubre sobre una persona todo lo que se ve en tus conversaciones: quién es, qué te escribió a ti o en tus grupos y qué señales de su cuenta conviene comprobar antes de confiar en ella. Aquí también llevas tus propios nombres y notas sobre las personas.
 
-Unas palabras que aparecerán a continuación:
+Los números y los mensajes se toman del archivo local de este ordenador, por lo que solo muestran lo descargado. El perfil de una persona es aquí lo que MAX informa sobre ella: nombre, descripción, foto, marcas. No es el perfil de inicio de sesión de `max`. A una persona se la indica por su id o por parte de su nombre. Si parte del nombre coincide con más de una persona, el comando se detiene y las enumera. Repítelo con el id.
 
-- **Archivo local**: mensajes que `max` almacena en esta computadora. Los números y mensajes de esta página están tomados de ella, por lo que solo muestran lo que se ha descargado.
-- **Perfil** esto es lo que MAX informa sobre una persona: nombre, descripción, foto, marcas. Este no es el perfil de inicio de sesión de `max`.
-- **Persona** se indica por su id o parte de su nombre. Si parte del nombre coincide con más de una persona, el comando se detiene y las enumera; repítelo con id.
+**En esta página:**
+
+1. Qué se puede hacer
+2. Quién es: `contacts show`
+3. Preparar una conversación
+4. Qué escribió: `contacts context`
+5. Comprobar señales de la cuenta y sus límites: `contacts check`
+6. Miembros del grupo: `chats members check --deep`
+7. Una persona en dos servicios de mensajería: `contacts link`
+8. Sus nombres y notas: `contacts aliases`, `contacts notes`
 
 ## ¿Qué se puede hacer?
 
