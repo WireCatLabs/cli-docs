@@ -78,7 +78,7 @@ Use an <DocTerm term="local-agent" lang="en" label="AI agent" /> with terminal a
 CLI. Tell it which tool and source you chose, then copy this request:
 
 ```text prompt
-Help set up my chosen WireCat tool using its installation guide. Check Node.js and npm first.
+Help set up my chosen WireCat tool using its installation guide. Check Node.js and pnpm first.
 Connect only my chosen account or folder; I will approve login myself.
 Install the tool's instructions for my agent and prepare a small amount of data.
 Test one read-only question, show its source and say what data is missing.
@@ -114,16 +114,23 @@ It still needs a tool running on a computer you control.
 
 ## Node.js, npm and finding the command
 
-<DocTerm term="nodejs" lang="en" label="Node.js" /> runs the tools; npm installs them. The supported
-Node.js lines are **22.16+ within 22.x, or 24+**; tg needs **22.19+** within 22.x. Follow the chosen
-tool's guide for other runtime options. In Terminal or PowerShell, run:
+<DocTerm term="nodejs" lang="en" label="Node.js" /> runs the tools, and pnpm installs them. npm works
+too. The supported Node.js lines are **22.16+ within 22.x, or 24+**. tg needs **22.19+** within 22.x.
+Follow the chosen tool's guide for other runtime options. In Terminal or PowerShell, run:
 
 ```sh
 node --version
-npm --version
+pnpm --version
 ```
 
-If either is missing or the version is too old, ask your agent to prepare it:
+If pnpm is missing, install it once with npm, which comes with Node.js, and open a new terminal:
+
+```sh
+npm install -g pnpm
+pnpm setup
+```
+
+If Node.js is missing or too old, ask your agent to prepare it:
 
 <NodeSetupPrompt lang="en" />
 
@@ -133,39 +140,30 @@ restart an already-running agent if it cannot find the new command.
 
 <a id="npm-install-scripts" />
 
-### npm's warning about install scripts
+### No install scripts to allow
 
-npm 11.17 and later warn after a fresh global install of `tg`, `max`, `wa` or `memo`:
-`install scripts not yet covered by allowScripts`. It names the tool's own setup script and its
-database driver. With npm 11 both scripts still run and the tool works, so you can ignore the
-warning. npm 12 blocks them instead. Run the `npm install -g --allow-scripts=…` command that npm
-prints under the warning: it allows only the packages it names, once.
+Telegram, WhatsApp and MAX install without running any script, so neither pnpm nor npm asks you to
+approve one. Older versions printed `install scripts not yet covered by allowScripts` with npm, or
+`Ignored build scripts` with pnpm. Update the tool and the warning goes away.
+
+Memo still has a small install script. With npm it adds the `wcat` command. With pnpm, run
+`wcat-wirecat skill install --for all` once after the install: this first start adds `wcat` and gives
+your agents its instructions.
 
 <a id="several-tools" />
 
-### Three tools or more without Desktop
+### One copy of the shared files
 
-Installing several tools from the terminal? Save disk space with pnpm, another package manager for
-Node.js. npm gives each tool its own copy of the shared files, about 340 MB per tool. pnpm keeps
-identical files once: Telegram, WhatsApp and MAX together take about 480 MB. WireCat Desktop
-installs tools this way by itself and needs no separate pnpm.
-
-Install pnpm once, then open a new terminal:
+npm gives each tool its own copy of the shared files, about 340 MB per tool. pnpm keeps identical
+files once: Telegram, WhatsApp and MAX together take about 480 MB. WireCat Desktop installs tools
+this way by itself.
 
 ```sh
-npm install -g pnpm
-pnpm setup
+pnpm add -g @wirecat/tg-cli @wirecat/whatsapp-cli @wirecat/max-cli
 ```
 
-Then install the tools:
-
-```sh
-pnpm add -g @wirecat/tg-cli @wirecat/whatsapp-cli @wirecat/max-cli --allow-build=better-sqlite3
-```
-
-The `--allow-build=better-sqlite3` flag lets pnpm build the database driver Telegram needs. Without
-it, pnpm skips the build and says nothing. Forgot the flag? Run the same command with it. Update all
-tools with `pnpm update -g`. Remove a tool you installed with npm first, with
+Update all tools with `pnpm update -g`. A tool's own `upgrade` command uses the package manager
+that installed it. Remove a tool you installed with npm first, with
 `npm uninstall -g @wirecat/tg-cli`, or the terminal finds two copies.
 
 <a id="what-the-windows-installer-changes" />
