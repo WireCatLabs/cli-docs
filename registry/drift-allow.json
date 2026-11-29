@@ -122,7 +122,7 @@
   {
     "tool": "bitrix",
     "key": "signIn.asks",
-    "why": "Desktop now names the same seven scopes as bitrix24-cli 0.27.0 (wirecat-desktop #483, NEED-2938 A). The text still differs in Desktop's own words: Incoming webhook and Developer resources, Other, where b24 says Inbound webhook under Common use cases, Other (bitrix24-cli src/identity.ts:35), and b24's text has a semicolon. Which wording wins is the owner's open call, like the tagline lines (wirecat-desktop journal FIND-282).",
+    "why": "Desktop now names the same seven scopes as bitrix24-cli 0.27.0 (wirecat-desktop #483, NEED-2938 A). The text still differs in Desktop's own words: Incoming webhook and Developer resources, Other, where b24 says Inbound webhook under Common use cases, Other (bitrix24-cli 0.30.0 src/identity.ts), and Desktop also names the local application's menu path. Which wording wins is the owner's open call, like the tagline lines (wirecat-desktop journal FIND-282).",
     "until": "2027-01-15"
   },
   {
@@ -339,6 +339,12 @@
     "tool": "email",
     "key": "signIn.methods",
     "why": "mail-cli 0.39.0 names the same three methods. Desktop's Gmail method also has `oauthMinVersion` (0.22.0), the oldest mail that signs in to Gmail with OAuth, which the manifest has no field for (cli-base 2.1.0).",
+    "until": "2027-01-15"
+  },
+  {
+    "tool": "bitrix",
+    "key": "signIn.methods",
+    "why": "bitrix24-cli 0.30.0 names the same two methods. Desktop's local application method also has `minVersion` (0.14.0), the oldest b24 that signs in as a local application, which the manifest has no field for (cli-base 2.1.0).",
     "until": "2027-01-15"
   }
 ]

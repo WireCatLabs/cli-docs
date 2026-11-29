@@ -48,10 +48,10 @@
     "conclusion": "Reviewed mail v0.37.0 to v0.39.0 from the changelog and the docs diff. 0.38.0 counts Gmail \"send as\" addresses as yours and moves to cli-core 2.0.0 (store version 78); 0.39.0 names the MCP port, sign-in methods and timer in the manifest for WireCat Desktop and reads memo's old cleanup runs from the wcat folder. The roadmap's one planned item, a live test of Gmail over OAuth, is gone and \"Nothing else is planned yet.\" is the status. Four corrections are retired (index title, usage `memo mail delete`, oauth-google project name and recommended sign-in): upstream carries them. RU/ES of every changed page updated."
   },
   "b24": {
-    "version": "v0.29.0",
+    "version": "v0.30.0",
     "roadmapSha256": "9b214a8e757074496aefba6c4bf9e5e1981b4b6f451e795ccaf820dd4badbe0a",
     "reviewedAt": "2026-11-29",
-    "conclusion": "Reviewed Bitrix24 v0.28.0 to v0.29.0 from the changelog and the docs diff. b24 is built on cli-core 2.0.0 (store version 78), `session list` rows carry `state`, and request deadlines come from cli-core. Only the changelog page changed; RU/ES changelog updated. The docs-review merge (bitrix24-cli#174) is not in this tag. Roadmap unchanged: contacts and companies from the local store and their custom fields are still under Next and did not ship."
+    "conclusion": "Reviewed Bitrix24 v0.29.0 to v0.30.0 from the changelog and the docs diff. The tag carries the docs-review merge (bitrix24-cli#174): the sign-in steps move from usage to installation with a check and profile removal, troubleshooting is split by where the problem is, every scenario step names the profile and a sync copies your own deals by default. The manifest names the MCP port and both sign-in methods for WireCat Desktop; b24 builds on cli-core 3.0.0. RU/ES of calls, changelog, installation, scenarios, security, troubleshooting and usage updated. Roadmap unchanged: contacts and companies from the local store and their custom fields are still under Next and did not ship."
   },
   "pbx": {
     "version": "v0.13.0",

@@ -63,7 +63,6 @@ aparece la vez siguiente. Un temporizador que ejecuta `sync` también mantiene l
 La misma regla que para las negociaciones: una copia nunca es todo el portal. `meetings sync` copia las llamadas del
 usuario que inició sesión, o de los usuarios que elegiste en `crm.bitrix24:<portal>.unassigned`
 (consulta [De quién son las negociaciones y los prospectos](./usage.md#whose-deals-and-leads)).
-Un perfil cuyo `scope` es `all` se niega a sincronizar llamadas hasta que lo pongas en `mine`.
 
 ## El cliente y el empleado
 
@@ -84,7 +83,7 @@ Telegram, o a las llamadas de otra centralita que tienen el mismo número. Un fi
 línea de oficina es de todos los que trabajan allí.
 
 ```sh
-memo context person:12        # the client's history: messages, mail and calls, newest first
+wcat context person:12        # the client's history: messages, mail and calls, newest first
 ```
 
 ## Grabaciones
@@ -139,7 +138,7 @@ Las llamadas de otra centralita, como pbx, pueden llegar al contacto del cliente
 muestre junto a las llamadas del propio portal. Está desactivado hasta que lo actives, y escribe cada llamada una vez.
 
 Bitrix24 solo deja escribir una llamada a una aplicación, no a un webhook. Primero inicia la sesión del perfil como
-aplicación local ([con una aplicación local](./usage.md#with-a-local-application)), con el host de tu portal y tu
+aplicación local ([con una aplicación local](./installation.md#with-a-local-application)), con el host de tu portal y tu
 Application ID en lugar de estos ejemplos:
 
 ```sh
@@ -157,7 +156,7 @@ b24 work calls export --since-time 7d
 ```
 
 Una llamada llega solo cuando su cliente está vinculado a exactamente un contacto de este portal, y su empleado a un
-usuario del portal (`memo people link` los vincula). Cualquier otra llamada aparece como omitida, con el motivo. Las
+usuario del portal (`wcat people link` los vincula). Cualquier otra llamada aparece como omitida, con el motivo. Las
 llamadas del propio portal se omiten: ya están en Bitrix24.
 
 Cada llamada se registra y se termina con `telephony.externalCall.register` y `telephony.externalCall.finish`, sin un

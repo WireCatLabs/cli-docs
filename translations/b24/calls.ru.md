@@ -62,7 +62,6 @@ b24 work meetings show 12                                # one call: who, when, 
 Правило то же, что для сделок: копия никогда не бывает всем порталом. `meetings sync` копирует звонки пользователя,
 который вошел, или пользователей, которых вы выбрали в `crm.bitrix24:<portal>.unassigned`
 (см. [Чьи сделки и лиды](./usage.md#whose-deals-and-leads)).
-Профиль, у которого `scope` равен `all`, отказывается синхронизировать звонки, пока вы не зададите `mine`.
 
 ## Клиент и сотрудник
 
@@ -82,7 +81,7 @@ b24 work meetings sync --rescan            # read the calls again with it
 линия принадлежит всем, кто там работает.
 
 ```sh
-memo context person:12        # the client's history: messages, mail and calls, newest first
+wcat context person:12        # the client's history: messages, mail and calls, newest first
 ```
 
 ## Записи разговоров
@@ -138,7 +137,7 @@ b24 work config set permissions.meetings.sync deny
 записывается один раз.
 
 Битрикс24 разрешает записывать звонок только приложению, а не вебхуку. Сначала войдите в профиль как локальное
-приложение ([с локальным приложением](./usage.md#with-a-local-application)), подставив вместо примеров адрес своего
+приложение ([с локальным приложением](./installation.md#with-a-local-application)), подставив вместо примеров адрес своего
 портала и код приложения:
 
 ```sh
@@ -156,7 +155,7 @@ b24 work calls export --since-time 7d
 ```
 
 Звонок попадает в портал, только когда его клиент связан ровно с одним контактом этого портала, а его сотрудник с
-одним пользователем портала (их связывает `memo people link`). Любой другой звонок попадает в список пропущенных с
+одним пользователем портала (их связывает `wcat people link`). Любой другой звонок попадает в список пропущенных с
 причиной. Собственные звонки портала пропускаются: они уже есть в Битрикс24.
 
 Каждый звонок регистрируется и завершается через `telephony.externalCall.register` и `telephony.externalCall.finish`,

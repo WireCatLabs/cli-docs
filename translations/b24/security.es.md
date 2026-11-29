@@ -68,9 +68,8 @@ obtiene el archivo. Un archivo sin id y un enlace al portal con un token dentro 
 `/rest/<user>/<code>/` de un webhook) se muestran como `[link removed]`. Un sitio web o un campo de enlace que
 escribiste tú se queda como está. `api call` imprime `[link removed]` en lugar de cada enlace de descarga, cada enlace
 público de un documento generado (`publicUrl`), cada enlace al portal con un token y cualquier enlace que lleve
-`auth=`, `access_token=`, `api_token=` o `X-Amz-Signature=`, sea cual sea su dirección. Una copia sincronizada antes de
-esta regla aún puede contener esos enlaces. `b24 work sync --rescan` reescribe cada elemento que el portal todavía
-lista para el perfil. Una copia grande puede necesitar varias ejecuciones, y `b24 work store status` muestra cuánto
+`auth=`, `access_token=`, `api_token=` o `X-Amz-Signature=`, sea cual sea su dirección. Si tu copia aún
+contiene esos enlaces, `b24 work sync --rescan` reescribe cada elemento que el portal todavía lista para el perfil. Una copia grande puede necesitar varias ejecuciones, y `b24 work store status` muestra cuánto
 lleva hecho. Un elemento borrado en el portal, o fuera del alcance de la sincronización, conserva lo que tenía.
 `b24 work account remove --delete-data` elimina toda la copia de la cuenta, y la siguiente sincronización después de
 volver a iniciar sesión la crea de nuevo. SQLite puede conservar bytes antiguos en el espacio libre del archivo del
