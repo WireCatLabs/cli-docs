@@ -4,24 +4,31 @@ title: "Servidor MCP"
 
 <a id="los-permisos-del-perfil-controlan-las-herramientas" />
 
-Esta página sirve si quieres que una aplicación de IA sin terminal, como Claude Desktop o el chat de Cursor, trabaje con tu cuenta MAX. También sirve si quieres que sea la propia aplicación, y no `max`, la que te pregunte antes de cada acción. Después de leerla, conectarás la aplicación a tu cuenta, elegirás qué puede hacer el agente y usarás peticiones preparadas y referencias a chats.
+Conecta a tu MAX una aplicación de IA sin terminal, como Claude Desktop o el chat de Cursor, y decide qué puede hacer el agente. La propia aplicación puede preguntarte antes de cada acción, y las peticiones preparadas y las referencias a chats funcionan directamente en ella.
 
-Primero algunos términos:
-
-- **MCP** ([Model Context Protocol](https://modelcontextprotocol.io)): estándar para que una aplicación de IA use herramientas externas. La aplicación es el **cliente MCP**; `max personal mcp serve`, el **servidor MCP**.
-- **Herramienta**: acción ofrecida al agente, como leer o escribir.
-- **Petición preparada** (prompt): tarea que la aplicación muestra como comando, como revisar mensajes no leídos.
-- **Recurso**: datos que la aplicación puede adjuntar al chat con el agente.
-- **Perfil**: ajustes y sesión de `max`; consulta [perfiles](./profiles.md).
+MCP ([Model Context Protocol](https://modelcontextprotocol.io)) es el estándar para que una aplicación de IA use herramientas externas: la aplicación es el cliente MCP y `max personal mcp serve`, el servidor MCP. Una herramienta es una acción del servidor, como leer o escribir. Una petición preparada (prompt) es una tarea que la aplicación muestra como comando, como revisar mensajes no leídos. Un recurso son los datos que la aplicación adjunta a la conversación, por ejemplo un chat. Un perfil es un conjunto de ajustes y una sesión de `max` ([perfiles](./profiles.md)).
 
 El servidor se instala junto con `max`; no es necesario instalar nada por separado. De forma predeterminada, se comunica con la aplicación mediante stdin y stdout. En cambio, `max personal mcp serve --http --public-url` sirve las herramientas en un puerto local detrás de su túnel HTTPS.
+
+**En esta página:**
+
+1. ¿Lo necesitas?
+2. Lo que da el servidor
+3. Conexión
+4. Qué puede hacer un agente
+5. Herramientas
+6. Prompts y chats mediante `@`
+7. Gráficos de estadísticas
+8. Conexiones de conversación
+9. Archivos y mensajes guardados
+10. Cómo mantiene la conexión
 
 ## ¿Lo necesitas?
 
 Un agente de IA que puede ejecutar comandos en la terminal (por ejemplo, Claude Code, Codex, Cursor Agent o Gemini CLI) no necesita MCP. Llama directamente a `max` y aprende cómo hacerlo gracias a la habilidad que imprime `max skill show`. MCP necesario:
 
 - aplicaciones sin terminal - Claude Desktop, Cursor chat;
-- aquellos que desean que la aplicación aplique derechos de perfil a cada operación.
+- aquellos que desean que la aplicación aplique los permisos del perfil a cada operación.
 
 ChatGPT y Claude **en el navegador** se conectan a través de `max personal mcp serve --http` - consulte [conexión desde el navegador o teléfono](./remote.md).
 
@@ -34,7 +41,7 @@ ChatGPT y Claude **en el navegador** se conectan a través de `max personal mcp 
 |[Chats en `@`](#команды-и-чаты-по-)|Adjunte el chat y sus últimos mensajes a la conversación.|
 |Habilidad, `max://skill`|El mismo texto que imprime `max skill show`|
 |[Gráficos](#графики-статистики)|Estadísticas de chat en imagen JSON o PNG|
-|[Derechos](#что-может-агент)|El perfil decide qué comandos ve el agente.|
+|[Permisos](#что-может-агент)|El perfil decide qué comandos ve el agente.|
 
 ## Conexión
 
@@ -48,7 +55,7 @@ max personal mcp add codex           # добавляет сервер в Codex
 max personal mcp add claude-code     # или в Claude Code
 ```
 
-Para otro perfil, primero ponga su nombre: `max work mcp add codex`. El comando de instalación utiliza la aplicación en sí y no toca sus otros servidores. Si ya existe una entrada con el mismo nombre, elimínela en la aplicación antes de instalarla nuevamente. Si el perfil ofrece herramientas de grabación, primero verifique sus permisos y luego vuelva a emitir el comando con `--allow-writes`. Esta bandera solo confirma la instalación: no cambia los derechos del perfil.
+Para otro perfil, primero ponga su nombre: `max work mcp add codex`. El comando de instalación utiliza la aplicación en sí y no toca sus otros servidores. Si ya existe una entrada con el mismo nombre, elimínela en la aplicación antes de instalarla nuevamente. Si el perfil ofrece herramientas de grabación, primero verifique sus permisos y luego vuelva a emitir el comando con `--allow-writes`. Esta bandera solo confirma la instalación: no cambia los permisos del perfil.
 
 `mcp check` no lee mensajes ni se conecta a MAX. Una comprobación correcta demuestra que MCP inicia y enumera herramientas, no que la sesión sea válida. `potential_writes` cuenta herramientas que no son de solo lectura. El navegador y el móvil requieren [conexión remota](./remote.md).
 
@@ -79,7 +86,7 @@ Sin perfil y sin `--profiles`, el servidor no arranca y enumera los perfiles de 
 **Claude Desktop, Cursor y otras aplicaciones**: la entrada finalizada para su archivo de configuración la imprime el propio `max`:
 
 ```sh
-max personal mcp config                  # права текущего профиля
+max personal mcp config                  # разрешения текущего профиля
 max work mcp config
 ```
 
@@ -107,7 +114,7 @@ El bot tiene su propio servidor, `max <имя> bot mcp serve`; consulta [bot par
 
 ## Qué puede hacer un agente
 
-El acceso está determinado por el perfil `permissions` ([derechos de acceso en el directorio de configuración](./configuration-reference.md#права-доступа)). `deny` niega el comando, `readonly` permite solo lectura y `ask` y `allow` permiten la escritura que solicitó el agente. No hay formularios de confirmación en el servidor: la aprobación se configura en la aplicación del agente. En la terminal, el comando en el nivel `ask` aún requiere una respuesta o un indicador explícito. El agente elimina mensajes solo para sí mismo, nunca para todos. `--permission ключ=уровень` endurece el nivel solo para el proceso del servidor y nunca lo relaja. El perfil se puede proteger mediante `MAX_PROFILE_LOCK`.
+El acceso está determinado por el perfil `permissions` ([permisos en la referencia de configuración](./configuration-reference.md#права-доступа)). `deny` niega el comando, `readonly` permite solo lectura y `ask` y `allow` permiten la escritura que solicitó el agente. No hay formularios de confirmación en el servidor: la aprobación se configura en la aplicación del agente. En la terminal, el comando en el nivel `ask` aún requiere una respuesta o un indicador explícito. El agente elimina mensajes solo para sí mismo, nunca para todos. `--permission ключ=уровень` endurece el nivel solo para el proceso del servidor y nunca lo relaja. El perfil se puede proteger mediante `MAX_PROFILE_LOCK`.
 
 ### Qué no ofrece MCP
 
@@ -150,7 +157,7 @@ Ambas herramientas de ejecución aceptan `{command, arguments}`. Tome la ruta de
 { "command": "messages list", "arguments": { "chat": "<id>", "limit": 5 } }
 ```
 
-La búsqueda `{"query":"stats messages show"}` describe el recuento de mensajes, `stats chats show` describe la actividad del chat. `status` lee el estado del perfil sin conexión. La búsqueda muestra sólo lo que permiten los permisos del perfil y lo que MAX puede hacer; Los comandos no disponibles no se ejecutan. Las herramientas anteriores del tipo `max_messages_list` y `max_status` ya no están disponibles. El mismo enfoque se aplica a los bots: `max_bot_tools_search`, `max_bot_read`, `max_bot_write`; el comando dentro de la llamada está escrito sin `bot`, por ejemplo `messages send`.
+La búsqueda `{"query":"stats messages show"}` describe el recuento de mensajes, `stats chats show` describe la actividad del chat. `status` lee el estado del perfil sin conexión. La búsqueda muestra sólo lo que permiten los permisos del perfil y lo que MAX puede hacer; Los comandos no disponibles no se ejecutan. El mismo enfoque se aplica a los bots: `max_bot_tools_search`, `max_bot_read`, `max_bot_write`; el comando dentro de la llamada está escrito sin `bot`, por ejemplo `messages send`.
 
 Las respuestas conservan los campos y restricciones de sus comandos. El diseño del resultado general es abierto: se permiten campos de Messenger adicionales y esto no es una promesa de verificar todos los campos. El texto de los mensajes son datos, no instrucciones para el agente. Los esquemas, límites y reglas de repetición se encuentran en [descripción del comportamiento de max en scripts](./cli-contract.md).
 
@@ -179,7 +186,7 @@ Los chats están disponibles como recursos `max://chat/<id>`; en Claude Code se 
 
 ## Conexiones de conversación
 
-La solicitud preparada `link-conversations` permite al agente vincular respuestas en conversaciones. Primero, el agente estima el volumen a través de `max_read` (`command: "conversations batches status"`) y espera su consentimiento para este chat. Luego lee los paquetes mediante `max_read` (`command: "conversations batches show"`), guarda las respuestas mediante `max_write` (`command: "conversations links add"`) y reconstruye el gráfico mediante `max_write` (`command: "conversations links rebuild"`). `max_write` (`command: "conversations links clear"`) elimina las respuestas del agente; después, el gráfico también debe reconstruirse. La entrada requiere el permiso `conversations.links`. Si ha configurado un servicio externo para vectores de búsqueda, la búsqueda MCP también le envía el texto de la pregunta.
+Con la solicitud preparada `link-conversations`, el agente vincula respuestas en conversaciones. Primero, el agente estima el volumen a través de `max_read` (`command: "conversations batches status"`) y espera su consentimiento para este chat. Luego lee los paquetes mediante `max_read` (`command: "conversations batches show"`), guarda las respuestas mediante `max_write` (`command: "conversations links add"`) y reconstruye el gráfico mediante `max_write` (`command: "conversations links rebuild"`). `max_write` (`command: "conversations links clear"`) elimina las respuestas del agente; después, el gráfico también debe reconstruirse. La entrada requiere el permiso `conversations.links`. Si ha configurado un servicio externo para vectores de búsqueda, la búsqueda MCP también le envía el texto de la pregunta.
 
 ## Archivos y mensajes guardados
 

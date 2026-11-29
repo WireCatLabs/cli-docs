@@ -2,13 +2,18 @@
 title: "Voice messages: speech recognition"
 ---
 
-Use this page when a voice message arrives in a MAX chat and you or your AI agent would rather read it as text. You will learn to choose a speech-recognition model for the recording's language, download it once, and transcribe one voice message or all voice messages in a displayed list.
+Read MAX voice messages as text, yourself or through an AI agent, without sending the recording anywhere off your computer. A speech-recognition model is a file that turns audio into text. You download it once, then it works without the internet and does not use external API limits.
 
-Terms used below:
+Choose a model for the recording's language, download it and turn one voice message or all voice messages in a message list into text. `max` saves the finished transcript so it does not recognise the same recording a second time.
 
-- **Speech-recognition model** — a file that turns audio into text. Download it once; it then works without the internet.
-- **Local transcription** — recognition runs on your computer. The recording goes neither to an external service nor to your agent's AI service, and does not use external API limits.
-- **Transcript** — the resulting voice-message text. `max` saves it to avoid recognising the same recording again.
+**On this page:**
+
+1. What you can do
+2. Quick start
+3. Choose a model
+4. Multiple messages
+5. Formats and limits
+6. Quality
 
 ## What you can do
 

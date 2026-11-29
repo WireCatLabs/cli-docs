@@ -2,14 +2,9 @@
 title: "Respuestas automáticas"
 ---
 
-Las respuestas automáticas contestan en MAX cuando no puedes hacerlo, por ejemplo «Te responderé por la mañana» fuera del horario de trabajo. Esta página te ayuda a crear una regla con tu texto, elegir la audiencia y probar lo que respondería sin enviar nada. Encontrarás textos reutilizables en [Borradores y plantillas](https://wirecat.dev/ru/docs/drafts-and-templates).
+Responde automáticamente a los mensajes en MAX cuando no puedas hacerlo tú, por ejemplo con un breve «Te responderé por la mañana» a quien escribe fuera del horario de trabajo. Crearás una regla con tu texto, elegirás quién puede recibir la respuesta y comprobarás de antemano qué respondería, sin enviar nada. Hay textos listos en la página [Borradores y plantillas](https://wirecat.dev/ru/docs/drafts-and-templates).
 
-Unas palabras que aparecerán a continuación:
-
-- **Regla** indica a qué mensajes entrantes responder y qué hacer: responder, abrir una tarea o ambas cosas.
-- **Plantilla** — texto de respuesta. Puede ingresar el nombre y la hora del remitente.
-- **Audiencia**: personas y chats a los que generalmente puedes responder, sin importar lo que diga la regla.
-- `max personal serve` es un proceso en segundo plano que recibe nuevos mensajes y aplica reglas.
+La regla indica a qué mensajes entrantes reaccionar y qué hacer: responder, abrir una tarea o ambas cosas. La plantilla es el texto de la respuesta, y en ella se pueden sustituir el nombre del remitente y la hora. La audiencia son las personas y los chats a los que se puede responder, diga lo que diga la regla. Las reglas las aplica `max personal serve`, un proceso en segundo plano que recibe los mensajes nuevos.
 
 Quién recibe la respuesta y cuándo se envía algo:
 
@@ -17,6 +12,13 @@ Quién recibe la respuesta y cuándo se envía algo:
 - **No se envía nada hasta que habilites el envío.** Necesita `permissions.replies.send allow`; `ask` también prohíbe el envío, porque no hay nadie a quien preguntarle al servidor en segundo plano. La nueva regla también estará deshabilitada hasta que la habilites.
 
 Ayuda completa: [comandos de respuesta automática](./commands.md#max-replies).
+
+**En esta página:**
+
+1. Crear y activar una regla
+2. Editar las condiciones y la audiencia
+3. Plantillas Liquid y modelos
+4. Qué omiten las reglas
 
 ## Crear y activar una regla
 
@@ -85,7 +87,7 @@ La primera especificación horaria requiere ventana, días y zona horaria juntos
 
 Ejemplos de textos de respuesta para casos frecuentes y cuándo es mejor dejar un borrador se encuentran en la página [Borradores y plantillas de respuesta](https://wirecat.dev/ru/docs/drafts-and-templates).
 
-Las variables disponibles son `sender.firstName`, `sender.name`, `chat.title`, `chat.kind` y `now` en la zona horaria de la regla, o UTC si no hay franja horaria. Se admiten filtros, por ejemplo `{{ now | date: "%H:%M" }}`. El texto del mensaje entrante no es una variable de plantilla. Se rechazan las variables y los filtros desconocidos; `default` gestiona los valores ausentes. Las plantillas no pueden leer archivos y tienen límites de tiempo, memoria y longitud de salida.
+Las variables disponibles son `sender.firstName`, `sender.name`, `chat.title`, `chat.kind` y `now` en la zona horaria de la regla, o UTC si no hay franja horaria. Se admiten filtros, por ejemplo `{{ now | date: "%H:%M" }}`. El texto del mensaje entrante no se sustituye en la plantilla. Se rechazan las variables y los filtros desconocidos; `default` gestiona los valores ausentes. Las plantillas no pueden leer archivos y tienen límites de tiempo, memoria y longitud de salida.
 
 Un modelo solo puede cambiar el bloque `ai`; el texto fuera de él sigue siendo tu texto con las sustituciones habituales:
 

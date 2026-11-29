@@ -7,17 +7,20 @@ title: "Inicio de sesión, sesiones y perfiles"
 <a id="si-no-hay-llavero" />
 <a id="cuánto-dura-el-token" />
 
-Lea esta página cuando conecte `max` por primera vez a una cuenta MAX, agregue una segunda cuenta o `max` diga que no hay inicio de sesión. Al final, usted sabe cómo iniciar sesión, cómo comprobar quién ha iniciado sesión, cómo cerrar sesión y dónde almacena `max` lo que necesita para mantener su inicio de sesión en su lugar.
+Conecta tu cuenta de MAX una sola vez y no vuelvas a iniciar sesión después de cada reinicio: el acceso se guarda en el llavero del sistema (el almacén de contraseñas: Keychain en macOS, Secret Service en Linux, Administrador de credenciales en Windows). Aquí también puedes comprobar con qué cuenta has iniciado sesión, añadir una segunda cuenta y cerrar sesión sin dejar el token en el ordenador.
 
-Primero, las palabras que aparecen aquí:
+El inicio de sesión añade el ordenador como un dispositivo más de la cuenta. Se ve en la aplicación MAX entre los dispositivos, y allí también se puede cerrar. El token es la cadena que MAX entrega al iniciar sesión. Permite leer tus chats, así que trátalo como una contraseña e introdúcelo solo en la terminal. `max` siempre se presenta ante MAX como el mismo dispositivo, no como uno nuevo en cada comando.
 
-- **Sesión**: acceso de `max` a tu cuenta MAX en este ordenador. Incluye un token y una identidad de dispositivo; aparece como otro dispositivo en la aplicación.
-- **Token**: cadena que MAX entrega al iniciar sesión. Permite leer tus chats: trátala como una contraseña. `max` la guarda en el llavero.
-- **Identidad de dispositivo**: cómo se identifica `max` ante MAX; mantiene el mismo dispositivo entre comandos. Se guarda junto al estado.
-- **Llavero**: almacén de contraseñas del sistema operativo: Keychain en macOS, Secret Service (GNOME Keyring, KWallet) en Linux, Administrador de credenciales en Windows.
-- **Perfil**: nombre de una sesión local con su token, estado y ajustes. El nombre se indica en cada comando (`max personal …`) o con `MAX_PROFILE`; `max` nunca elige un perfil por sí mismo. Necesitas otro perfil para otra cuenta o restricciones distintas ([perfiles](#профили)).
+Cada comando nombra el perfil con su primera palabra (`max personal …`): un perfil es el nombre de un inicio de sesión en este ordenador, con su propio token y sus ajustes. `max` nunca elige un perfil por sí mismo.
 
-No confunda `max personal session` y `max personal account sessions`. `max personal session` — entrada del propio `max`; `max personal account sessions` enumera todos los demás dispositivos y aplicaciones que hayan iniciado sesión en su cuenta.
+**En esta página:**
+
+1. Primer inicio
+2. Entrada
+3. Verificar y salir
+4. ¿Cuánto dura una sesión?
+5. Perfiles
+6. Dónde se guarda cada dato
 
 ## Primer inicio
 
@@ -36,6 +39,31 @@ Tarda unos cinco minutos. La historia se descarga por separado luego de seleccio
 | `qr-chrome` | Abre web.max.ru en una ventana separada; escaneas su QR | Chrome, Chromium, Edge o Brave |
 | `sms` | Abre la misma ventana de web.max.ru; elige acceso por teléfono en la página | Chrome, Chromium, Edge o Brave |
 
+**`qr-chrome` y `sms` son los métodos más conservadores.** El acceso lo realiza web.max.ru en un navegador real: MAX ve su propio cliente web. Se utiliza un perfil temporal separado del tuyo. Cuando termina el acceso, se cierra la ventana y se elimina el perfil, también al pulsar Ctrl-C. Cerrar la ventana no termina la sesión: es como cerrar una pestaña. El navegador se detecta automáticamente; puedes elegir otro con `MAX_BROWSER`. Los navegadores instalados por snap no sirven porque tienen su propio directorio `/tmp`.
+
+**`qr` solicita código de MAX con su propia conexión `max`**, haciéndose pasar por un cliente web. Funciona sin navegador, pero ya no es un cliente web real.
+
+**Inicie sesión mediante SMS: solo a través del navegador.** Cuando el SMS solicita una conexión `max`, MAX requiere un captcha y solo se puede completar en la página.
+
+Tras cualquiera de esos tres métodos, aparece un dispositivo nuevo en la lista de sesiones de MAX. Si la cuenta tiene una contraseña en la nube, `qr` la solicita sin mostrarla, con hasta tres intentos; después hay que volver a escanear el código.
+
+`qr-chrome` y `sms` requieren una persona ante el terminal; sin ella, fallan con código 2. Sin terminal, `qr` imprime el código como texto y el agente lo pega en el chat ([acceso a través de un agente](#вход-через-агента)). Así no se puede introducir la contraseña en la nube. Un programa que muestra las preguntas en su propia ventana, como WireCat Desktop, ejecuta `max personal session start qr --json --answer-stdin`: la contraseña en la nube se pide con una línea `needs` en stderr y la respuesta es una línea en stdin. Si está definido `MAX_TOKEN`, los tres también fallan: tiene prioridad sobre el llavero e impediría usar la sesión nueva.
+
+### Con código QR
+
+```sh
+max personal session start qr
+```
+
+1. Mantén visible el QR en el ordenador, en la terminal o en la ventana del navegador abierta por el comando.
+2. Abre MAX en el teléfono y selecciona la cuenta que quieres conectar.
+3. Ve a **Ajustes → Dispositivos** y abre el escáner de acceso por QR. Los nombres pueden variar según la versión.
+4. Escanea el QR del ordenador desde MAX y confirma la conexión si se solicita.
+5. Si MAX pide una contraseña adicional de la cuenta, introdúcela en la terminal; los caracteres se ocultan.
+6. Espera a que termine el comando, comprueba la cuenta con `max personal account show` y lee algunos chats con `max personal chats list --limit 5`.
+
+[Instrucciones oficiales de MAX](https://help.max.ru/help/account/dostup_k_prophilyu/kak_voiti_v_prophil_max_esli_on_uzhe_est).
+
 ### Acceso a través de un agente
 
 Sin terminal (el agente ejecuta el comando con su herramienta de shell), `max <профиль> session start qr`
@@ -52,29 +80,6 @@ MAX emite un código por ejecución; si caduca, vuelve a ejecutar el comando. La
 puede introducir así: solo se pide en una terminal. El acceso no está disponible por MCP (`session` no se publica en
 MCP y el acceso no pasa por `serve`): un agente que solo tiene MCP debe pedir al propietario que ejecute el comando,
 o usar una shell.
-
-```sh
-max personal session start qr
-```
-
-1. Mantén visible el QR en el ordenador, en la terminal o en la ventana del navegador abierta por el comando.
-2. Abre MAX en el teléfono y selecciona la cuenta que quieres conectar.
-3. Ve a **Ajustes → Dispositivos** y abre el escáner de acceso por QR. Los nombres pueden variar según la versión.
-4. Escanea el QR del ordenador desde MAX y confirma la conexión si se solicita.
-5. Si MAX pide una contraseña adicional de la cuenta, introdúcela en la terminal; los caracteres se ocultan.
-6. Espera a que termine el comando, comprueba la cuenta con `max personal account show` y lee algunos chats con `max personal chats list --limit 5`.
-
-[Instrucciones oficiales de MAX](https://help.max.ru/help/account/dostup_k_prophilyu/kak_voiti_v_prophil_max_esli_on_uzhe_est).
-
-**`qr-chrome` y `sms` son los métodos más conservadores.** El acceso lo realiza web.max.ru en un navegador real: MAX ve su propio cliente web. Se utiliza un perfil temporal separado del tuyo. Cuando termina el acceso, se cierra la ventana y se elimina el perfil, también al pulsar Ctrl-C. Cerrar la ventana no termina la sesión: es como cerrar una pestaña. El navegador se detecta automáticamente; puedes elegir otro con `MAX_BROWSER`. Los navegadores instalados por snap no sirven porque tienen su propio directorio `/tmp`.
-
-**`qr` solicita código de MAX con su propia conexión `max`**, haciéndose pasar por un cliente web. Funciona sin navegador, pero ya no es un cliente web real.
-
-**Inicie sesión mediante SMS: solo a través del navegador.** Cuando el SMS solicita una conexión `max`, MAX requiere un captcha y solo se puede completar en la página.
-
-Tras cualquiera de esos tres métodos, aparece un dispositivo nuevo en la lista de sesiones de MAX. Si la cuenta tiene una contraseña en la nube, `qr` la solicita sin mostrarla, con hasta tres intentos; después hay que volver a escanear el código.
-
-Los tres métodos requieren una persona ante el terminal; sin ella, fallan con código 2. Un agente sin terminal debe usar `token`. Un programa que muestra las preguntas en su propia ventana, como WireCat Desktop, ejecuta `max personal session start qr --json --answer-stdin`: la contraseña en la nube se pide con una línea `needs` en stderr y la respuesta es una línea en stdin. Si está definido `MAX_TOKEN`, los tres también fallan: tiene prioridad sobre el llavero e impediría usar la sesión nueva.
 
 ### Introducir el token manualmente
 
@@ -99,10 +104,12 @@ MAX_TOKEN="$(cat /path/to/token)" max personal chats list --json
 
 ## Verificar y salir
 
+No confundas `max personal session` con `max personal account devices`. `max personal session` es el inicio de sesión del propio `max`; `max personal account devices` enumera todos los demás dispositivos y aplicaciones que han iniciado sesión en tu cuenta.
+
 ```sh
 max personal account show             # под кем выполнен вход: id, имя, последние четыре цифры телефона
 max session list             # все профили на этом компьютере и аккаунт каждого
-max personal account sessions list    # все устройства и приложения, вошедшие в аккаунт; ничего не завершает
+max personal account devices list    # все устройства и приложения, вошедшие в аккаунт; ничего не завершает
 max personal session end              # выйти из MAX и забыть токен на этой машине
 ```
 
@@ -122,7 +129,7 @@ Una ejecución con carpetas movidas (`MAX_CONFIG_DIR` y las variables relacionad
 
 ## ¿Cuánto dura una sesión?
 
-MAX no informa de una fecha fija de caducidad del token; el CLI no puede prometer un número de días. Cerrar web.max.ru no termina la autorización. Si MAX rechaza el token guardado, vuelve a conectar por QR:
+MAX no informa de cuánto dura el token. Cerrar la pestaña de web.max.ru no cierra la sesión. Si MAX rechaza el token guardado, vuelve a conectar por QR:
 
 ```sh
 max personal session start qr
@@ -179,12 +186,10 @@ Los directorios para macOS y Windows se enumeran en la sección [donde todo va](
 
 En una máquina sin un llavero (un contenedor típico), la grabación falla; luego el token se coloca en el archivo `credentials.json` al lado de la configuración, con los derechos `0600`, y el comando dice esto en una línea en stderr. En CI, es mejor no confiar ni en uno ni en el otro y pasar `MAX_TOKEN`.
 
-> ⚠ `MAX_CONFIG_DIR`, `MAX_STATE_DIR` y `MAX_CACHE_DIR` también transfieren la entrada en el porta llaves: el nombre cambia
-> servicios. Una sesión guardada con estas variables **no es visible** para un comando iniciado sin ellas, y
-> viceversa. O instálalos siempre o nunca.
+Una ejecución con `MAX_CONFIG_DIR`, `MAX_STATE_DIR` o `MAX_CACHE_DIR` lee del llavero el mismo inicio de sesión que una ejecución normal. Un inicio de sesión hecho en esa ejecución va a una entrada temporal aparte (`max-cli:` y la ruta de la carpeta de configuración): un comando normal no lo ve, y `session end` en esa misma ejecución borra esa entrada.
 
 ## Siguiente paso
 
 - [Leer los primeros chats de](./usage.md)
 - [Configuraciones y el orden en que se aplican](./configuration.md)
-- [Lo que termina en el disco y lo que nunca termina](./security.md)
+- [Seguridad en MAX: qué llega al disco y a la red](./security.md)

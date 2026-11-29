@@ -2,17 +2,21 @@
 title: "Contrato de la línea de comandos"
 ---
 
-Esta página es para ti cuando otro programa ejecuta `wa`: un script de shell, un trabajo programado o un agente de IA que llama comandos en una terminal. Describe las reglas que sigue cada comando, para que el programa pueda leer el resultado, reconocer un error y saber cuándo es seguro volver a intentarlo.
+Ejecuta `wa` desde un script de shell, un trabajo programado o un agente de IA y sabe qué esperar: JSON exacto de cualquier comando, errores que un programa puede reconocer, ninguna pregunta y una regla clara sobre cuándo es seguro reintentar, incluso después de un envío cuyo resultado se desconoce.
 
-Después de leerlo, puedes obtener JSON exacto de cualquier comando, mantenerlo pequeño, ejecutar comandos sin preguntas y manejar un envío cuyo resultado se desconoce.
+Un comando escribe su resultado en stdout y los mensajes sobre la ejecución, como advertencias y errores, en stderr. En el modo máquina, el resultado es JSON para un programa en lugar de texto para una persona. El código de salida, el número que devuelve un comando cuando finaliza, es `0` en caso de éxito, y cualquier otro número indica el tipo de falla. Un comando de una sola vez, como `wa personal messages list`, hace una cosa y sale. `watch`, `serve` y `mcp serve` siguen ejecutándose hasta que los detienes. Una escritura es cualquier comando que cambia algo en WhatsApp: envía, edita, elimina, reacciona o marca como leído.
 
-Algunos términos que utiliza la página:
+**En esta página:**
 
-- **stdout** y **stderr** son los dos flujos de salida de un comando. stdout lleva el resultado; stderr transporta mensajes sobre la ejecución, como advertencias y errores.
-- **Código de salida** es el número que devuelve un comando cuando finaliza. `0` significa éxito; cualquier otro número indica el tipo de falla.
-- El **modo máquina** se genera como JSON para un programa, en lugar de texto para una persona.
-- **Comando de una sola vez** hace una cosa y sale, por ejemplo `wa personal messages list`. Un **comando persistente** sigue ejecutándose hasta que lo detienes: `watch`, `serve` y `mcp serve`.
-- **Escribir** es cualquier comando que cambia algo en WhatsApp: envía, edita, elimina, reacciona o marca como leído.
+1. En qué puedes confiar
+2. Cómo se nombran los comandos
+3. Salida y errores
+4. Códigos de salida
+5. Ejecutar sin preguntas, y límites
+6. Resultados más pequeños y qué acepta un comando
+7. Vistas previas y reintentos seguros
+8. Nombres en lugar de identificadores
+9. Estándares que seguimos
 
 ## En qué puedes confiar
 
@@ -60,19 +64,19 @@ Un error que finaliza el comando en modo máquina es un objeto en stderr: `{"err
 | `11` | `provider_error` | WhatsApp rechazó la solicitud; el teléfono respondió error al solicitar un archivo que WhatsApp ya no guarda (`media.phone-failed`, `media.phone-answer-unreadable`), o lo volvió a subir y no descargó la nueva copia (`media.retry-failed`); WhatsApp rechazó el mensaje en sí (`message.rejected`, sus códigos 421 y 479); el mensaje termina con por qué |
 | `12` | `provider_unavailable` | otro comando `wa` mantiene la única conexión del dispositivo (`device.in-use`) o se hace cargo de ella (`device.replaced`), el motor se detiene (`engine.stopped`), WhatsApp ya no acepta esta versión de `wa` (`client.outdated`), o aún no ha enviado a este dispositivo las claves que necesita un cambio de configuración (`settings.keys-missing`: mantenga funcionando `serve` unos minutos) |
 | `13` | `invalid_response` | WhatsApp respondió algo que `wa` no entiende |
-| `14` | `outcome_unknown` | una escritura puede haber ocurrido o no, también cuando el motor se detuvo durante la misma (`engine.stopped-mid-write`) ([abajo](#previews-and-safe-retries)) |
+| `14` | `outcome_unknown` | una escritura puede haber ocurrido o no, también cuando el motor se detuvo durante la misma (`engine.stopped-mid-write`) ([vistas previas y reintentos seguros](#previews-and-safe-retries)) |
 | `15` | `conflict` | una escritura rechazada porque lo que cambiaría ha cambiado desde que se leyó; ningún comando de `wa` lo devuelve todavía |
-| `130` | `cancelled` | Ctrl-C |
+| `130` | `cancelled` | Ctrl+C |
 
 `wa commands --json` proporciona la misma tabla en `exit_codes`. En scripts, comprueba el código y `reason` entre paréntesis; no dependas del texto del mensaje.
 
-## Corriendo sin preguntas y sin límites
+## Ejecutar sin preguntas, y límites
 
 `--no-input` prohíbe la entrada interactiva. JSON, JSONL y una ejecución sin terminal tampoco hacen nunca una pregunta ni inician un enlace interactivo. La entrada que ingresa a propósito todavía funciona: el texto del mensaje de varias líneas pasa por la entrada estándar (`printf 'first\n\nthird' | wa personal messages send 100000000000001@lid`). `setup` y `session start` verifican un enlace existente sin terminal; para vincular uno, el código QR se imprime como texto sin formato para que un agente lo pegue en el chat, y se rechaza un código de emparejamiento, ya que es necesario que ti escriba su número.
 
 Una escritura en el nivel de permiso `ask` necesita un `--yes` explícito; una eliminación necesita `--allow-dangerous`. Estas banderas sólo responden a la pregunta. Todas las demás comprobaciones de permisos aún se aplican.
 
-Un comando de un solo disparo tiene 30 segundos. `--timeout 2m` cambia eso, y el tiempo dedicado a esperar la entrada estándar también cuenta. Los comandos persistentes y un enlace en una terminal no tienen límite predeterminado; un enlace sin terminal (el `session start qr` de un agente) tiene 5 minutos, para que una persona escanee el código en otro lugar; lo que hace `setup` después de presionar el historial tiene los 30 segundos habituales. Ctrl-C (SIGINT) detiene un comando de una sola vez con el código de salida 130 y normalmente finaliza un comando persistente con 0. SIGTERM sale con 143. Si el programa que lee la salida cierra la tubería, `wa` finaliza silenciosamente. Lo que sea que haya iniciado el motor lo detiene en cada ruta de salida, por lo que ningún motor sobrevive a la orden.
+Un comando de un solo disparo tiene 30 segundos. `--timeout 2m` cambia eso, y el tiempo dedicado a esperar la entrada estándar también cuenta. Los comandos persistentes y un enlace en una terminal no tienen límite predeterminado; un enlace sin terminal (el `session start qr` de un agente) tiene 5 minutos, para que una persona escanee el código en otro lugar; lo que hace `setup` después de presionar el historial tiene los 30 segundos habituales. Ctrl+C (SIGINT) detiene un comando de una sola vez con el código de salida 130 y normalmente finaliza un comando persistente con 0. SIGTERM sale con 143. Si el programa que lee la salida cierra la tubería, `wa` finaliza silenciosamente. Lo que sea que haya iniciado el motor lo detiene en cada ruta de salida, por lo que ningún motor sobrevive a la orden.
 
 La entrada leída desde stdin está limitada a 16 MiB; `--max-input-bytes 33554432` eleva el límite. La salida de la máquina en stdout está limitada a 4 MiB; `--max-output-bytes 8388608` lo cambia y `0` elimina el límite. Cuando se excede un límite, aparece un error visible, JSON nunca roto ni cortado silenciosamente. En JSONL, las líneas ya impresas permanecen completas y el error dice que la salida es parcial. Se puede alcanzar un límite de salida después de realizar una escritura: no repita la escritura automáticamente.
 

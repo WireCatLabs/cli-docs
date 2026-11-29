@@ -1018,8 +1018,8 @@
     }
   },
   "tg": {
-    "version": "0.138.0",
-    "manifestSha256": "feee8c13b38f8850804a23eee70b3391fb03aed7c58976fd2a4ace9cd53831c0",
+    "version": "0.139.0",
+    "manifestSha256": "af5009973197562fb649706b5ba80c0d27b80bcba5bc5d3a4756eda20bd2f606",
     "bin": "wcat-tg",
     "bins": ["tg", "wcat-tg"],
     "desktop": {
@@ -1037,7 +1037,19 @@
       "setup": ["{profile}", "setup"],
       "signIn": {
         "gives": "Lets your agent read your Telegram chats, and send messages when you allow it.",
-        "asks": "Your phone number and the code Telegram sends, and an app ID from my.telegram.org."
+        "asks": "Your phone number and the code Telegram sends, and an app ID from my.telegram.org.",
+        "methods": [
+          {
+            "id": "qr",
+            "label": "QR code",
+            "words": ["{profile}", "session", "start", "qr", "--json", "--answer-stdin"]
+          },
+          {
+            "id": "phone",
+            "label": "Phone number",
+            "words": ["{profile}", "session", "start", "phone", "--json", "--answer-stdin"]
+          }
+        ]
       },
       "skill": {
         "status": ["skill", "status", "--no-record", "--json"],
@@ -1045,6 +1057,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8765,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
         "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
         "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
@@ -1052,7 +1065,18 @@
         "config": ["mcp", "config", "--profiles", "all", "--no-record", "--json"]
       },
       "tasks": null,
-      "sync": null,
+      "sync": {
+        "run": ["{profile}", "messages", "sync", "--all", "--timeout", "120m", "--record", "--json"],
+        "last": ["runs", "list", "command:\"messages sync\" status:success", "--limit", "200", "--no-record", "--json"],
+        "lastShape": "runs",
+        "what": "chats and their messages",
+        "note": null,
+        "schedule": {
+          "every": "1h",
+          "choices": ["15m", "30m", "1h", "2h", "3h", "4h", "8h", "24h"],
+          "args": ["messages", "sync", "--all", "--timeout", "50m"]
+        }
+      },
       "storeInfo": null,
       "storeTables": null,
       "storeTableSizes": null,
@@ -1081,8 +1105,8 @@
     }
   },
   "wa": {
-    "version": "0.49.0",
-    "manifestSha256": "0ad63c1d3d3c86128be265203c8982e80f0daa148d4b7d25094bdcd2a62b0672",
+    "version": "0.50.0",
+    "manifestSha256": "923bba646e563a9938f03539d2d09f53c28193b1050a743db495bcc259f9c62b",
     "bin": "wcat-wa",
     "bins": ["wa", "wcat-wa"],
     "desktop": {
@@ -1100,7 +1124,19 @@
       "setup": ["{profile}", "setup"],
       "signIn": {
         "gives": "Lets your agent read your WhatsApp chats, and send messages when you allow it.",
-        "asks": "Your phone: scan a QR code, or type a pairing code in WhatsApp's Linked devices."
+        "asks": "Your phone: scan a QR code, or type a pairing code in WhatsApp's Linked devices.",
+        "methods": [
+          {
+            "id": "qr",
+            "label": "QR code",
+            "words": ["{profile}", "session", "start", "qr", "--json"]
+          },
+          {
+            "id": "phone",
+            "label": "Phone number",
+            "words": ["{profile}", "session", "start", "phone", "--json", "--answer-stdin"]
+          }
+        ]
       },
       "skill": {
         "status": ["skill", "status", "--no-record", "--json"],
@@ -1108,6 +1144,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8768,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
         "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
         "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],

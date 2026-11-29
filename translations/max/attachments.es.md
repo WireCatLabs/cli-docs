@@ -5,13 +5,23 @@ title: "Archivos adjuntos"
 <a id="agente-leer-y-guardar" />
 <a id="api-procesamiento-en-lote-elegido-explícitamente" />
 
-Esta página te ayuda a enviar documentos, descargar adjuntos o encontrar texto dentro de un archivo recibido. Aprenderás qué archivos puedes enviar y descargar, qué formatos lee `max` directamente, cuándo debe leerlos tu agente de IA y cómo guardar el texto para encontrar el mensaje original con la búsqueda.
+Envía documentos, descarga adjuntos y encuentra un mensaje por el texto de dentro de un archivo recibido. El texto de un PDF, un documento o un escaneo entra en el índice de búsqueda junto al mensaje, y la búsqueda con `content:` encuentra el mensaje original.
 
-Términos que encontrarás más abajo:
+Enviar, descargar y leer son pasos distintos: un escaneo descargado sigue siendo una imagen hasta que algo lo lee. `max` lee muchos formatos por sí mismo. El texto de imágenes y escaneos (OCR, reconocimiento de texto) lo lee por defecto tu agente de IA con sus propias herramientas, y una API externa de modelo solo se usa si lo pides expresamente.
 
-- **Enviar** transfiere un archivo al chat. **Descargar** guarda sus bytes en este ordenador. **Leer** (extraer) obtiene el texto del archivo. Son pasos distintos: un escaneo descargado sigue siendo una imagen hasta que se reconoce su texto.
-- **OCR** (reconocimiento óptico de caracteres) lee texto de imágenes o escaneos. Por defecto lo hace el agente con sus propias herramientas. Solo se usa una API externa si lo pides expresamente.
-- **Índice de búsqueda**: guarda el texto de cada adjunto junto a su mensaje. La búsqueda con `content:` encuentra el mensaje mediante ese texto.
+**En esta página:**
+
+1. Qué puedes hacer
+2. Qué puedes enviar
+3. Qué puedes descargar
+4. Archivos para un agente remoto
+5. Cómo se lee el contenido
+6. Dependencias necesarias
+7. Agente: leer y guardar para la búsqueda
+8. De qué depende la calidad
+9. OCR por API para lotes, cuando lo eliges
+10. Recuperar un lote de archivos incompleto
+11. Copias después de borrar un mensaje
 
 ## Qué puedes hacer
 
@@ -128,7 +138,7 @@ max personal search messages 'content:умножение chat:"Учебная г
 
 ### Qué hace exactamente el agente
 
-Un agente no puede abrir automáticamente cualquier archivo. Necesita acceso a `local_path`, un programa para leer o convertir el formato y, para imágenes, un modelo con visión. Elige un método disponible, comprueba que el resultado esté completo y guarda el texto mediante `text set`.
+Un agente no puede abrir automáticamente cualquier archivo. Necesita acceso a `local_path`, un programa para leer o convertir el formato y, para imágenes, un modelo con visión. Elige un método disponible, comprueba que el resultado esté completo y guarda el texto mediante `max personal attachments update`.
 
 | Archivo original | Cómo puede obtener texto el agente |
 | --- | --- |
@@ -170,10 +180,6 @@ Los reintentos usan el hash del archivo y el destino del modelo; ante errores, c
 
 La extracción admite por defecto archivos de hasta 50 MiB, configurable mediante `MESSAGING_ATTACHMENT_MAX_MIB` y texto local de hasta 2 millones de caracteres. La API OCR acepta PDF de hasta 20 páginas, imágenes de hasta 4 MiB y 20 millones de píxeles (máximo 8000 por lado). Procesa 1–8 archivos en paralelo, 4 por defecto; las páginas de cada archivo van en serie. Por defecto procesa hasta 100 archivos; `--limit` acepta 1–500. Continúa con el `cursor` devuelto. Si el proveedor responde 429 (demasiadas peticiones), detiene las llamadas de esta ejecución sin reintentar. Devuelve estados y referencias a mensajes, no el texto completo.
 
-## Qué hacer después
-
-Busca una frase del archivo y abre el mensaje encontrado. Más información sobre descarga, extracción y búsqueda de contenido en [búsqueda](./search.md).
-
 ## Recuperar un lote de archivos incompleto
 
 Un fallo aislado conserva los archivos terminados y permite continuar con los siguientes archivos independientes.
@@ -196,3 +202,7 @@ Busca registros parciales con `max personal search runs status:partial --json` o
 ## Copias después de borrar un mensaje
 
 Consulta [copias independientes de archivos](./archive.md#независимые-копии-файлов) para crear archivos verificados y copias diarias.
+
+## Qué hacer después
+
+Busca una frase del archivo y abre el mensaje encontrado. Más información sobre descarga, extracción y búsqueda de contenido en [búsqueda](./search.md).

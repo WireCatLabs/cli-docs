@@ -2,14 +2,24 @@
 title: "Diagnostics: what a command did"
 ---
 
-Use this page when a command fails, hangs or takes too long and you want to know why. You will learn to inspect requests as they happen, save a run record, check installation and submit a problem report without message text.
+Find out why a command failed, hung or takes too long: watch its requests to MAX as it works, keep a record of every run and send a problem report that contains no message text.
 
-Terms used below:
+A run is one invocation of `max`, from start to exit. A run record is a directory with the command, the outcome and one line per request to MAX. The request lines never contain message text, people's names or chat names. The record may keep the command line as you typed it, but without secrets ([more](#что-вы-набрали)). `max personal doctor` checks the installation: version, login, settings and local archive. A problem report is one JSON file from the `doctor` answer and a failed run, and you attach it to a GitHub issue.
 
-- **Run** — one invocation of `max`, from startup to exit.
-- **Run record** — a directory describing one run: command, outcome and one line per MAX request. The request lines never contain message text, people's names or chat names. The record may keep the command line as you typed it, without secrets ([more](#что-вы-набрали)).
-- **`max personal doctor`** checks installation: version, login, settings and local archive.
-- **Problem report** — a JSON file combining `max personal doctor` results and a failed run, for a GitHub issue.
+**On this page:**
+
+1. What you can do
+2. Show: `--trace`
+3. Save: `--record`
+4. Every run is saved automatically
+5. Recording less
+6. Retention
+7. What you typed
+8. What is never recorded
+9. Check installation: `max personal doctor`
+10. Problem Report
+11. What to do with the recordings
+12. Search errors and partial runs
 
 ## What you can do
 
@@ -221,11 +231,6 @@ done
 
 `max personal runs show` displays the same events as a table without repeated bookkeeping fields, keeping durations on screen. The full file, including those fields, is in the directory printed by `max personal runs path`.
 
-## Next steps
-
-- [Errors and recovery](./troubleshooting.md)
-- [What is saved on disk](./security.md)
-
 ## Search errors and partial runs
 
 ```sh
@@ -242,3 +247,8 @@ records are kept by default unless recording was explicitly disabled. Search doe
 MCP `max_read` with `command: "search runs"` accepts these `arguments`: `query` (including conditions and time bounds), `limit` and `page`. It reads only the active profile's diagnostic runs, does not connect to MAX and does not open
 raw background-job logs. The original partial result names the failed items and their error codes; diagnostic records
 keep only safe identifiers and codes.
+
+## Next steps
+
+- [Errors and recovery](./troubleshooting.md)
+- [What is saved on disk](./security.md)

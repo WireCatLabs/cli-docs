@@ -2,7 +2,14 @@
 title: "Referencia de configuración"
 ---
 
-Usa esta página cuando necesite el nombre exacto, el valor predeterminado o el alcance de una configuración, o el nombre de una variable de entorno. Enumera todas las configuraciones que lee `wa` y qué valor gana.
+Encuentra el nombre exacto, el valor predeterminado y el alcance de cada configuración que lee `wa`, la variable de entorno que la reemplaza y qué valor gana cuando hay varios.
+
+**En esta página:**
+
+1. ¿Qué valor gana?
+2. El archivo
+3. Un perfil de bot
+4. Variables de entorno
 
 Ninguna configuración puede contener un secreto: el archivo no tiene campos para las claves del dispositivo, un número de teléfono o una identificación de chat.
 
@@ -43,7 +50,7 @@ Cinco, el valor predeterminado incorporado
 | `runs_size_limit_mb` | `200` | el límite de tamaño de la carpeta de ejecuciones; al superarlo, se eliminan primero las ejecuciones más antiguas que funcionaron | ninguno |
 | `permissions` | todo permitido, excepto eliminar y algunos otros cambios preguntar | qué puede hacer el perfil, por comando | ninguno; `--yes` solo responde `ask`, nunca levanta `deny` |
 | `sends_per_hour` | `30` | la mayor cantidad de envíos en cualquier hora | ninguno |
-| `requests_per_minute` | el ritmo del CLI | solicita un minuto, compartido por cada proceso del perfil; `0` lo apaga | `WA_REQUESTS_PER_MINUTE` |
+| `requests_per_minute` | `20` | solicitudes por minuto, compartido por cada proceso del perfil; `0` lo apaga | `WA_REQUESTS_PER_MINUTE` |
 | `transcribe_with` | `auto` | quién convierte la voz en texto: `auto`, `messenger` o `local` | `--local` o `--model` |
 | `speech_model` | ninguno | que utiliza el modelo de voz descargado `--local` | `--model` |
 | `read_other_bots` | `false` | aceptar mensajes identificados como provenientes de otros bots; Sólo perfiles de bots | ninguno |

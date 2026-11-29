@@ -2,15 +2,22 @@
 title: "Administrar grupos"
 ---
 
-Usa esta página cuando participe en grupos de WhatsApp, o ejecute uno, y necesite ayuda para mantenerse al día: encuentre preguntas que nadie respondió, resuma una semana, mantenga una lista de lo que le espera y cuente la actividad del grupo. La lectura marca nada leído, por lo que verificar un grupo no les dice a sus miembros que ti miró.
+Mantente al día con tus grupos de WhatsApp sin recorrerlos. Tu agente encuentra las preguntas que nadie respondió, resume la semana y mantiene una lista de lo que te espera, y nadie ve que miraste: la lectura no marca nada como leído.
 
-Algunas palabras en esta página:
+Los informes y las tareas responden desde el almacén local, la copia de los mensajes que `wa` mantiene en esta computadora, completada por el historial que envía el teléfono y por `serve`, así que solo ven lo que llegó. Una tarea es algo que te espera, como una pregunta que nadie respondió. `wa` abre y cierra tareas en el almacén local. Algunos comandos cuentan solo tus respuestas y las de los administradores del grupo.
 
-- **Un ID de grupo** termina en `@g.us` (`120363000000000001@g.us`). `wa personal chats list 'kind:group' --offline` enumera sus grupos con sus identificadores; El nombre de un grupo también funciona cuando solo lo tiene un chat.
-- **Un administrador** es un miembro con derechos para administrar el grupo. Algunos comandos cuentan solo sus respuestas y las de los administradores.
-- **El almacén local** es la copia de los mensajes que `wa` mantiene en esta computadora, completada por el historial del teléfono y por
-  `serve`. Los informes y las tareas lo utilizan, por lo que solo ven lo que llegó.
-- **Una tarea** es algo que espera de ti, como una pregunta que nadie respondió. `wa` abre y cierra tareas en el almacén local.
+Un ID de grupo termina en `@g.us` (`120363000000000001@g.us`). `wa personal chats list 'kind:group' --offline` enumera tus grupos con sus identificadores. El nombre de un grupo también funciona cuando solo lo tiene un chat.
+
+**En esta página:**
+
+1. Qué puedes hacer
+2. Con un agente
+3. Lo que te espera
+4. Los números del grupo
+5. Un grupo y quién está en él
+6. Eliminando para todos
+7. Ejecutar un grupo
+8. Comunidades
 
 ## Qué puedes hacer
 
@@ -198,7 +205,7 @@ wa personal chats leave 120363000000000001@g.us
 - **Los miembros ven cada uno de estos**, por lo que cada uno pasa por los [permisos](./permissions.md) y el límite por hora del perfil, como un envío, y se conecta (a través de `serve` mientras se ejecuta).
 - **Solo se agregan personas que conoces.** `chats create` y `members add` toman a alguien en tu libreta de direcciones o a quien le hayas escrito, y rechazan a cualquier otra persona: WhatsApp prohíbe las cuentas que agregan extraños.
 - **Un administrador tiene todos los derechos.** WhatsApp tiene un tipo de administrador, por lo que `admins add` no acepta ningún `--can` y se los da a todos.
-- **Un enlace de invitación.** Un grupo tiene un enlace; `link reset` lo reemplaza y el anterior deja de funcionar. Sólo los administradores lo ven.
+- **Un enlace de invitación.** Un grupo tiene un enlace; `chats links reset` lo reemplaza y el anterior deja de funcionar. Sólo los administradores lo ven.
 - **Configuración.** `update` cambia el nombre, la descripción, `--only-admins-add`, `--join-approval`,
   `--only-admins-send`, `--only-admins-edit-info` y `--disappear-after`. Los mensajes desaparecen a las 24h, 7d o 90d, los tiempos que ofrece WhatsApp; cualquier otro es rechazado, y `off` se queda con ellos.
 - **La foto.** `update --photo` toma un JPEG cuadrado de 190 a 720 píxeles por lado, el único tipo que WhatsApp toma como foto grupal. `wa` no convierte ni recorta uno: primero expórtelo como JPEG. Un archivo que no se llame `.jpg` o `.jpeg`, o un PNG o WebP renombrado a uno, se rechaza antes de conectarse. `update --remove-photo` le quita la foto y la rechaza junto a `--photo`. La foto se configura o elimina primero: si el título, la descripción o una configuración dada con ella falla, el error así lo indica.
@@ -212,7 +219,7 @@ wa personal chats events 120363000000000001@g.us --offline
 wa personal chats events 120363000000000001@g.us 'time>=30d' --json
 ```
 
-`chats events` enumera quién se unió, se fue, fue agregado, eliminado, ascendido o degradado, y cada título nuevo, el más antiguo primero, durante 7 días, a menos que la consulta indique una hora (`time>=30d`). Responde desdel almacén local y nunca se conecta. `wa` mantiene ahí lo que el teléfono empuja con el historial de un grupo (los mensajes de servicio que muestra en el chat) y, mientras se ejecuta `wa serve` o `wa watch`, cada cambio sucede; un cambio visto en ambos sentidos se mantiene una vez. Alguien que entró o salió por tu cuenta `join` o `leave`; alguien más está haciendo `add` o `remove`. Un cambio desde antes del enlace que el teléfono no envió no está allí, por lo que una lista vacía no prueba que nadie se haya unido.
+`chats events` enumera quién se unió, se fue, fue agregado, eliminado, ascendido o degradado, y cada título nuevo, el más antiguo primero, durante 7 días, a menos que la consulta indique una hora (`time>=30d`). Responde desdel almacén local y nunca se conecta. `wa` mantiene ahí lo que el teléfono empuja con el historial de un grupo (los mensajes de servicio que muestra en el chat) y, mientras se ejecuta `wa serve` o `wa watch`, cada cambio sucede; un cambio visto en ambos sentidos se mantiene una vez. Un miembro que se unió o salió por sí mismo aparece como `join` o `leave`, y uno agregado o eliminado por otra persona aparece como `add` o `remove`. Un cambio desde antes del enlace que el teléfono no envió no está allí, por lo que una lista vacía no prueba que nadie se haya unido.
 
 Un agente conectado a través del [servidor MCP](./mcp.md) puede ejecutar los mismos comandos, hasta donde lo permitan los [permisos](./permissions.md) del perfil.
 

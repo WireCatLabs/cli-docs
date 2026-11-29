@@ -4,20 +4,25 @@ title: "Search query language"
 
 <a id="упоминания" />
 
-When using `max` through an AI agent, describe what you want in ordinary words and let the agent form the search query. Use this reference when typing searches yourself or looking up exact operators, every field, presets, date rules and limits.
+When using `max` through an AI agent, you do not need to learn this language: describe what you want in ordinary words and the agent forms the query. The reference is for those who type searches themselves and those who need every filter: exact operators, every field, presets, date rules and limits.
 
-This is help for the queries `max personal search messages`, `max personal search all`, `max personal stats messages show`, saved searches and `--filter` [search by topic](./topic-search.md). Examples for every day - in [message search](./search.md).
+The language works in `max personal search messages`, `max personal search all`, `max personal stats messages show`, saved searches and `--filter` [search by topic](./topic-search.md). Everyday examples are in [message search](./search.md). A query is the text you search for, such as `счёт from:me date:7d`. A field is a name with a colon (`from:` is the sender, `date:` is when it was sent). Words without a field are searched in the message text. The operators `AND`, `OR`, `NOT` combine conditions, and a word is also found in its other forms, such as “apartment” and “apartments”.
 
-Terms used below:
+This language implements a strict subset of Apache Lucene syntax: words, phrases, AND/OR/NOT, groups, fields, ranges, limited patterns and regular expressions. Unsupported syntax causes an error rather than being silently skipped. The [full reference](https://github.com/WireCatLabs/cli-core/blob/main/docs/search/query-language.md) contains generated field/operator/preset/limit tables and verified examples; the [technical specification](https://github.com/WireCatLabs/cli-core/blob/main/docs/search/query-language-spec.md) describes grammar and compilation.
 
-- **Query** — what you search for, such as `счёт from:me date:7d`.
-- **Field** — a name followed by a colon, targeting a message property: `from:` for sender or `date:` for date. Unqualified words search message text.
-- **Operator** — a word or symbol combining conditions: `AND`, `OR`, `NOT`.
-- **Word forms** — variations of one word, such as “apartment” and “apartments”.
+`max` does not search mail: that is `wcat search mail`.
 
-This language implements a strict subset of Apache Lucene syntax: words, phrases, AND/OR/NOT, groups, fields, ranges, limited patterns and regular expressions. Unsupported syntax causes an error rather than being silently skipped. The [full reference](https://github.com/WireCatLabs/cli-core/blob/v0.212.0/docs/search/query-language.md) contains generated field/operator/preset/limit tables and verified examples; the [technical specification](https://github.com/WireCatLabs/cli-core/blob/v0.212.0/docs/search/query-language-spec.md) describes grammar and compilation.
+**On this page:**
 
-`max` does not search mail: that is `memo search mail`.
+1. What the language can do
+2. Operators
+3. Fields
+4. Mentions
+5. Presets
+6. Dates
+7. Words, wildcards and regular expressions
+8. The answer
+9. Via MCP
 
 ## What the language can do
 

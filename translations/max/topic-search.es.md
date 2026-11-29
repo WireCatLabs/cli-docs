@@ -6,18 +6,25 @@ title: "Búsqueda por tema"
 <a id="construir-vectorizar-buscar" />
 <a id="para-agentes" />
 
-Recuerdas que discutiste algo en el chat, pero no recuerdas con qué palabras. Una búsqueda por tema encuentra dicha discusión por tema. Pregunte "¿dónde hablamos sobre alquilar un apartamento?" - y encontrará una conversación en la que estaban "alquiler", "depósito" y "arrendadora", aunque nadie escribió las palabras "alquilar un apartamento". También funciona entre idiomas: una pregunta en ruso se discute en inglés o español.
+Encuentra una discusión por su sentido cuando recuerdas que en el chat se habló de algo, pero no con qué palabras. Pregunta "¿dónde hablamos sobre alquilar un apartamento?" y aparecerá una conversación en la que estaban "alquiler", "depósito" y "arrendadora", aunque nadie escribió las palabras "alquilar un apartamento". También funciona entre idiomas: una pregunta en ruso encuentra una discusión en inglés o español.
 
-Después de leer esta página, puede preparar su chat para búsquedas de temas, hacer preguntas con sus propias palabras, leer los resultados y comprender cuándo es mejor realizar una búsqueda de palabras normal. La búsqueda de temas solo utiliza mensajes que `max` ya ha guardado en esta computadora, así que primero descargue el historial: `max personal messages sync <чат>` ([descargar historial de chat](./archive.md#скачать-историю)).
+Prepara el chat para la búsqueda por tema, haz preguntas con tus propias palabras y lee los resultados. Para palabras exactas es mejor la búsqueda normal. La búsqueda por tema solo usa mensajes que `max` ya guardó en este ordenador, así que primero descarga el historial: `max personal messages sync "Книжный клуб"` ([descargar historial de chat](./archive.md#скачать-историю)).
 
-Términos de esta página:
-
-- **Conversación**: discusión dentro de un chat. En un grupo activo, los mensajes de varias discusiones se intercalan. `max` las separa en listas de mensajes relacionados, del más antiguo al reciente.
-- **Fragmento**: parte de una conversación de unos 1200 caracteres. Las largas se dividen para que cada parte trate un tema.
-- **Vector**: números que representan el significado. Textos del mismo tema tienen vectores cercanos aunque cambien palabras o idioma.
-- **Modelo de búsqueda**: programa que transforma texto en vectores. Por defecto funciona en tu ordenador.
+Una conversación es una discusión dentro de un chat. En un grupo activo hay varias a la vez y sus mensajes se mezclan. `max` las separa y ordena del más antiguo al más reciente. Una conversación larga se corta en fragmentos de unos 1200 caracteres, para que cada uno trate más o menos de una sola cosa. Un modelo pequeño, por defecto en tu ordenador, convierte cada fragmento en un vector: un conjunto de números que representa el sentido del texto. Los textos sobre lo mismo tienen vectores parecidos, aunque cambien las palabras o el idioma.
 
 La búsqueda por tema no es un campo `topic:` [búsqueda de mensajes](./search.md). `topic:` deja un hilo de discusión. La conversación aquí es la que se encuentra `max`, en cualquier chat.
+
+**En esta página:**
+
+1. ¿Qué se puede hacer?
+2. ¿Buscar por tema o buscar por palabra?
+3. Pruébalo
+4. Cómo funciona
+5. Leer lo encontrado
+6. Ejemplos
+7. Mantenerlo al día
+8. Deja que tu agente de IA enlace mensajes
+9. Privacidad y coste
 
 ## ¿Qué se puede hacer?
 
@@ -205,7 +212,7 @@ max skill show link-conversations                     # инструкция д�
 max personal conversations batches status --chat "Книжный клуб"   # сколько сообщений и пачек, сколько текста
 ```
 
-El agente lee instrucciones, estima cuánto texto procesará y espera tu aprobación. Lee lotes (`max personal conversations batches show`), decide a qué mensaje anterior responde cada uno y guarda los enlaces (`max personal conversations links add`). El siguiente `build` los incorpora después de las respuestas de MAX y antes de las reglas. `max personal conversations links clear --chat "Книжный клуб"` los elimina; reconstruye después el chat. En este flujo, `max` no llama a un modelo directamente. El permiso `conversations.links` permite guardar enlaces.
+El agente lee instrucciones, estima cuánto texto procesará y espera tu aprobación. Lee lotes (`max personal conversations batches show`), decide a qué mensaje anterior responde cada uno y guarda los enlaces (`max personal conversations links add`). El siguiente `build` los incorpora después de las respuestas de MAX y antes de las reglas. `max personal conversations links clear --chat "Книжный клуб"` los elimina; reconstruye después el chat. En este flujo, `max` no llama a un modelo directamente. Guardar enlaces es posible con el permiso de perfil `conversations.links`.
 
 `max` puede enviar él mismo los paquetes al servicio de modelos. Normal `build` utiliza reglas y conexiones guardadas; `max personal conversations links rebuild --chat <чат> --analyze` transfiere paquetes limitados a un servicio personalizado compatible con OpenAI o Anthropic. Se necesita un `--chat` explícito. Antes de la primera transferencia, el comando muestra el volumen, la dirección y el límite de tokens y solicita consentimiento; se guarda para la cuenta, el chat y el servicio seleccionado hasta su revocación. De forma predeterminada, el paquete es de 50 mensajes (`--size`), el límite de reserva es de 100.000 tokens por ejecución (`--max-tokens`); `--yes` da consentimiento en los guiones. `max personal conversations consents list` muestra su consentimiento, `consents remove --chat <чат>` los retira. El análisis integrado sólo está disponible desde la línea de comandos, no a través de MCP; las claves no se escriben en el archivo de configuración.
 

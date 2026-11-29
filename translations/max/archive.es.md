@@ -2,16 +2,27 @@
 title: "Archivo local: contenido, actualización y exportación"
 ---
 
-`max` guarda en el ordenador cada mensaje que lee. Esta página te ayuda a mantener un historial local completo y actualizado: buscar mensajes de hace meses, dejar que el agente responda sin conexión o exportar un chat a un archivo.
+Busca mensajes de hace meses, deja que el agente responda sin conexión a MAX y exporta un chat a un archivo: todo esto funciona con el archivo local. `max` guarda en el ordenador cada mensaje que lee, y aquí harás que esa copia esté completa y actualizada.
 
-Aprenderás qué guarda `max` y dónde, cómo descargar el historial antiguo, mantenerlo actualizado mientras no estás, exportarlo, hacer copias de seguridad y comprobar su estado.
+El archivo local es un archivo de base de datos SQLite con los chats, mensajes y contactos que `max` ha visto. La búsqueda, la exportación y `--offline` lo usan sin consultar MAX. Leer un chat solo guarda lo leído, y `messages sync` incorpora los mensajes antiguos página por página. La cobertura son los períodos del historial que el archivo guarda sin huecos. Los mensajes nuevos, las ediciones y las eliminaciones los guarda a medida que llegan `max personal serve`: un proceso que mantiene una conexión con MAX.
 
-Términos de esta página:
+**En esta página:**
 
-- **Archivo local**: un archivo de base de datos SQLite en este ordenador con los chats, mensajes y contactos que `max` ha visto. La búsqueda, la exportación y `--offline` usan este archivo sin consultar MAX.
-- **Descargar el historial** (`messages sync`): incorporar mensajes antiguos del chat, página por página. Leer un chat solo guarda lo leído; descargarlo completa el resto.
-- **Cobertura**: períodos del historial guardados sin huecos.
-- **`max personal serve`**: proceso que mantiene una conexión con MAX y guarda mensajes nuevos, ediciones y eliminaciones a medida que llegan.
+1. Qué puedes hacer
+2. Comprueba y completa un chat
+3. Qué se guarda
+4. Cuánto historial está guardado
+5. Descargar el historial
+6. Buscar
+7. Conversaciones dentro de un grupo
+8. Exportar a un archivo
+9. Material para resumir un chat
+10. Responder sin conexión: `--offline`
+11. Mensajes en directo: `max serve` y `max watch`
+12. Estado, copia de seguridad y restauración
+13. Mantenimiento del archivo
+14. El archivo y otras versiones
+15. Copias independientes de archivos
 
 ## Qué puedes hacer
 
@@ -65,7 +76,7 @@ Si la descarga se detiene por un límite o una espera del servidor, repítela pa
 
 ## Qué se guarda
 
-`chats list|show` y `contacts list|show` guardan lo leído en el archivo común que también usa `tg`. Allí se guardan los mensajes leídos y lo descargado con `max personal messages sync`. `max personal store info` muestra la ruta. El archivo empieza a llenarse con la primera ejecución sin `--offline` después de actualizar: el archivo anterior de `max` no se importa al común; vuelve a descargar el historial. La antigua caché del perfil ya no se abre; `max personal doctor` muestra su ruta si todavía existe.
+`chats list|show` y `contacts list|show` guardan lo leído en el archivo común que también usa `tg`. Allí se guardan los mensajes leídos y lo descargado con `max personal messages sync`. `max personal store info` muestra la ruta. El archivo se completa en cada ejecución sin `--offline`.
 
 Los comandos habituales siguen consultando MAX: la respuesta de inicio de sesión ya incluye chats y contactos, de modo que usar el archivo implica renunciar a conocer los cambios recientes. `chats show` solo obtiene de MAX los ajustes de grupo (`description`, `access`, `settings`), por lo que no los devuelve con `--offline`.
 
@@ -103,7 +114,7 @@ max personal messages sync --all                    # все чаты, самы�
 
 Recorre el historial hacia atrás como al desplazarte hacia arriba en la versión web: 30 mensajes por página, desde el mensaje descargado más antiguo. Entre páginas espera desde `--pause` hasta el doble de ese tiempo (valor predeterminado `5s`, es decir, de 5 a 10 segundos, aproximadamente el ritmo de una persona que recorre el chat en una pestaña). Cada ejecución descarga como máximo `--limit` mensajes (1200 de forma predeterminada, o 40 páginas). Al repetir el mismo comando, continúa donde se detuvo y omite los mensajes ya descargados. Sin `--since-time` ni `--last`, las ejecuciones continúan hasta el principio del chat; `--since-time` y `--last` no se pueden combinar. `--since-time` acepta una fecha ISO 8601 o una duración relativa (`30d`). Ctrl-C o `--timeout` detienen la descarga después de la página actual y conservan lo descargado.
 
-Si MAX responde que hay demasiadas peticiones, el comando se detiene: MAX no indica cuánto esperar, por lo que `max` no espera ni reintenta. También se detiene ante cualquier otro error. Lo descargado se conserva y la siguiente ejecución continúa desde el mismo punto ([límites de MAX](./limits.md)). `messages sync` no lee reacciones ni marca nada como leído. `--dry-run` no funciona con MAX: sus identificadores de mensaje no permiten contar lo que falta.
+Si MAX responde que hay demasiadas peticiones, el comando se detiene: MAX no indica cuánto esperar, por lo que `max` no espera ni reintenta. También se detiene ante cualquier otro error. Lo descargado se conserva y la siguiente ejecución continúa desde el mismo punto ([límites de MAX](./limits.md)). `messages sync` no lee reacciones ni marca nada como leído. `--dry-run` no funciona con MAX: con sus identificadores de mensaje no se puede contar lo que falta.
 
 La sección [si no hay resultados](./search.md#если-ничего-не-нашлось) explica cómo completar huecos y preparar la búsqueda por temas a la vez (`--catch-up`).
 
@@ -259,7 +270,7 @@ En `watch --jsonl`, cada registro de datos tiene la forma `{"type":"item","data"
 
 - **Tras actualizar `max`**, el servidor automático se sustituye solo. Uno manual mantiene la versión hasta reiniciar; `max personal server status` lo muestra y `max personal server restart` lo resuelve.
 - **Usar un servicio.** Después de `max personal server install`, `max personal server start` inicia el servidor mediante systemd o launchd y `max personal server stop` lo detiene allí. El servicio ejecuta `max personal serve`, un servidor iniciado manualmente sin cierre por inactividad. Si MAX rechaza el inicio de sesión, el servicio **no** reinicia el servidor: cada reintento supondría otro inicio de sesión. Si el llavero aún está bloqueado (justo después de arrancar, antes de iniciar sesión en el sistema), el servidor sale con el código 12 y el servicio lo vuelve a intentar cada 30 segundos. `max personal server status` muestra el servicio, dónde está su registro y `starts_at_login`.
-- **El servicio queda habilitado.** `max personal server install` lo habilita, y el servidor arranca en cada inicio de sesión y después de reiniciar el equipo. Para habilitar un servicio que instaló una versión anterior de `max`, repita `max personal server install`. Un servicio de una copia de trabajo del código de max (con sus propias carpetas `MAX_*_DIR`) se escribe, pero no se habilita.
+- **El servicio queda habilitado.** `max personal server install` lo habilita, y el servidor arranca en cada inicio de sesión y después de reiniciar el equipo. Un servicio de una copia de trabajo del código de max (con sus propias carpetas `MAX_*_DIR`) se escribe, pero no se habilita.
 - **Tras un tiempo parado, el servidor recupera lo que se perdió.** 30 segundos después de conectarse, lee los chats que tienen mensajes más nuevos que los que había en la copia local cuando arrancó: no más de 7 días atrás, hasta 500 mensajes por chat y durante 5 minutos como máximo. Si estuvo parado más de una semana, ejecute una vez `max personal messages sync --all`.
 - **Uno por perfil.** Un segundo `max personal serve` rechaza iniciarse. El socket junto al estado tiene 600, accesible solo al propietario.
 - **Su comportamiento en la red es como el de una pestaña de web.max.ru:** un ping cada 30 segundos, respuestas a los pings de MAX y confirmaciones de recepción de cada mensaje entrante. **No marca nada como leído** ni envía mensajes.
@@ -320,20 +331,10 @@ La estructura del archivo tiene una versión. Un `max` más reciente u otro prog
 the message store was written by a newer version (schema N, needs at least M; this one speaks K) — upgrade this tool
 ```
 
-**La copia local compartida usa `wirecat.db`.** El antiguo `messages.db` no se migra: al abrir el almacén predeterminado se elimina junto con sus archivos `-wal` y `-shm`.
-Si necesitas notas, alias, etiquetas, tareas o transcripciones antiguas, cierra los programas que usan ese archivo y cópialo, con los archivos auxiliares que tenga, a otra carpeta **antes de ejecutar la nueva versión por primera vez**.
-Definir `MESSAGING_STORE` desactiva esta limpieza; un archivo abierto por otro proceso permanece hasta una apertura posterior del almacén.
-`max personal messages sync --all` recupera mensajes de MAX; los datos que solo existían localmente no se pueden descargar del servidor. El inicio de sesión se conserva por separado.
+**La copia local compartida usa `wirecat.db`.** Cómo pasar del antiguo `messages.db` sin perder las notas locales se explica en la sección [actualización](./installation.md#обновление).
 Actualiza `max` y `tg` juntos para que usen el mismo almacén.
 
 Para actualizar el esquema de `wirecat.db`, ejecuta `max upgrade` después de conservar cualquier archivo antiguo necesario.
-
-## Siguiente paso
-
-- [Búsqueda de mensajes](./search.md): encontrar información del archivo.
-- [Uso](./usage.md): leer y enviar.
-- [Qué hizo el comando](./diagnostics.md): diagnosticar ejecuciones.
-- [Referencia de comandos](./commands.md): todas las opciones de `store`, `serve` y `watch`.
 
 ## Copias independientes de archivos
 
@@ -346,7 +347,7 @@ max personal attachments check ~/media-archive --offline --json
 
 Sin `--chat`, el comando recorre todos los chats disponibles. Repite `--chat` para elegir varios. `--since-time` incluye mensajes desde ese instante y exige una zona horaria. El resultado cuenta los archivos guardados, las copias existentes verificadas y los chats recorridos.
 
-Los nombres se calculan a partir de los identificadores y terminan en `.bin`. Un manifiesto junto a cada archivo identifica su chat, mensaje y posición del adjunto. No contiene enlaces de descarga, claves de medios ni nombres originales. Las rutas no se escriben en el almacén de mensajes: borrar el historial conserva estas copias. Para `attachments show` y la extracción de texto, sigue usando `messages download`.
+Los nombres se calculan a partir de los identificadores y terminan en `.bin`. Con el manifiesto junto a cada archivo se encuentran su chat, su mensaje y la posición del adjunto. No contiene enlaces de descarga, claves de medios ni nombres originales. Las rutas no se escriben en el almacén de mensajes: borrar el historial conserva estas copias. Para `attachments show` y la extracción de texto, sigue usando `messages download`.
 
 Repetir el comando verifica las copias existentes y descarga lo que falta. Un archivo interrumpido se descarga de nuevo: los flujos del mensajero no dan la confirmación necesaria para continuar con seguridad desde un byte concreto. Los archivos completos sobreviven a errores e interrupciones. Un archivo no disponible provoca un error y no cuenta como guardado. Si una copia desaparece o cambia, la comprobación devuelve un código distinto de cero y la descarga se detiene. Elige otra carpeta: los archivos existentes no se sobrescriben. `complete: true` describe el historial disponible para el origen elegido; no demuestra que se conserven todos los mensajes antiguos del servidor.
 
@@ -384,3 +385,10 @@ max personal attachments check ~/media-archive --offline
 La antigüedad procede de la fecha del mensaje, no de la descarga; las imágenes justo en el límite se quedan. Se mueven fotos y archivos con tipo MIME de imagen; los demás permanecen. La copia de destino se verifica antes de borrar los bytes locales. En el origen queda un pequeño registro de la nueva ubicación: la comprobación lo sigue y otra descarga no duplica el archivo. No se consulta al mensajero.
 
 Mantén el otro archivo disponible en la ruta registrada. Si se desconecta o cambia una copia, la comprobación falla y la descarga se detiene sin crear duplicados silenciosos. Repite el comando para continuar un traslado interrumpido. Las imágenes de archivos preliminares sin fecha de mensaje permanecen y cuentan como `undated`; `complete: false` indica que no se pudieron seleccionar por antigüedad. No se sustituye la fecha del mensaje por la de modificación del archivo. La vista `--dry-run` no crea la carpeta de destino y muestra el número de archivos y el tamaño.
+
+## Siguiente paso
+
+- [Búsqueda de mensajes](./search.md): encontrar información del archivo.
+- [Uso](./usage.md): leer y enviar.
+- [Qué hizo el comando](./diagnostics.md): diagnosticar ejecuciones.
+- [Referencia de comandos](./commands.md): todas las opciones de `store`, `serve` y `watch`.

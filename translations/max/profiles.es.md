@@ -2,9 +2,16 @@
 title: "Perfiles y bots"
 ---
 
-**Perfil** es el nombre de un inicio de sesión `max` en esta computadora: una cuenta MAX personal o un bot, con su propia sesión y su propia configuración. El nombre lo eliges tú en el primer inicio de sesión —`max personal setup`— y lo repites en cada comando: `max` nunca elige un perfil por sí mismo, ni siquiera si solo hay uno. Para no escribir el nombre cada vez, define `MAX_PROFILE` para la sesión de la terminal.
+Mantén una segunda cuenta, un bot o un agente con menos permisos separados de tu propio inicio de sesión. Un perfil es el nombre de un inicio de sesión de `max` en este ordenador: una cuenta MAX personal o un bot, con su propia sesión y su propia configuración.
 
-Lea esta página si necesita una segunda cuenta, si el agente de IA necesita menos derechos que usted o si desea ejecutar un bot. Al final, sabes cómo elegir un perfil para el comando, cómo configurarlo y cómo cambiar a un bot.
+El nombre lo eliges tú en el primer inicio de sesión —`max personal setup`— y lo repites en cada comando: `max` nunca elige un perfil por sí mismo, ni siquiera si solo hay uno. Para no escribir el nombre cada vez, define `MAX_PROFILE` para la sesión de la terminal.
+
+**En esta página:**
+
+1. Qué perfiles dan
+2. Elegir un perfil
+3. Cambiar a un bot
+4. Ajustes y acceso
 
 ## ¿Qué perfiles dan?
 
@@ -38,10 +45,10 @@ Coloque `bot` después del nombre del perfil:
 max support bot api get-my-info --json
 ```
 
-Estos comandos requieren un perfil de bot ya conectado. Su cuenta y sus derechos los determina MAX, no su cuenta personal. [El bot MAX](./bot.md) explica la conexión y los ejemplos.
+Estos comandos requieren un perfil de bot ya conectado. Su cuenta y sus permisos los determina MAX, no su cuenta personal. [El bot MAX](./bot.md) explica la conexión y los ejemplos.
 
 ## Ajustes y acceso
 
-- [Configuración](./configuration.md) explical archivo, las variables de entorno y las opciones.
+- [Configuración](./configuration.md) explica el archivo, las variables de entorno y las opciones.
 - [Permisos](./permissions.md) determinan las acciones de cada perfil.
 - [Inicio de sesión, sesiones y perfiles](./sessions.md) explica cómo iniciar sesión en un perfil.

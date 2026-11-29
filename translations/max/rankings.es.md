@@ -11,13 +11,23 @@ title: "Estadísticas"
 <a id="métricas-y-puntuaciones" />
 <a id="mensajes-originales" />
 
-Esta página es necesaria cuando diriges o sigues un grupo o canal y quieres datos, no sensaciones: qué mensajes llamaron la atención, quién responde preguntas, qué preguntas aún están esperando y si quedan algún recién llegado. Aprenderá qué preguntarle al agente de IA, qué comando ejecutará, cómo será la respuesta y dónde los números pueden ser engañosos.
+Obtén datos, no sensaciones, sobre un grupo o canal que diriges o lees: qué mensajes llamaron la atención, quién responde preguntas, qué preguntas aún esperan y si se quedan los recién llegados. Pregunta al agente de IA con tus propias palabras y ejecutará el comando adecuado.
 
-Unas palabras que aparecerán a continuación:
+Cada informe cuenta solo el historial guardado, la copia de los mensajes en este ordenador. Si faltan los mensajes necesarios, primero [descarga el historial](./archive.md). Una respuesta, entrada o reacción que no está en lo descargado no se cuenta: ese valor es desconocido, no cero. Los contadores, como vistas o reacciones, MAX los guarda en el propio mensaje.
 
-- **Historial guardado**: mensajes que `max` conserva en este ordenador. Cada informe solo cuenta estos datos. Si faltan los necesarios, [descarga el historial](./archive.md).
-- **Observado**: visto en ese historial. Una respuesta, entrada o reacción no descargada no se cuenta: un valor ausente es desconocido, no cero.
-- **Contador**: cifra que MAX guarda para un mensaje, como vistas o reacciones.
+**En esta página:**
+
+1. Lo que puedes descubrir
+2. Mensajes que reciben reacciones
+3. Quién responde preguntas
+4. Preguntas pendientes
+5. Cuánto tarda una persona en responder
+6. Ayuda a los nuevos miembros
+7. ¿Se quedan los nuevos miembros?
+8. Publicaciones sin conversación
+9. Antigüedad de los recuentos
+10. Cuando faltan datos o no se reconoce un nombre
+11. Más opciones
 
 ## Lo que puedes descubrir
 

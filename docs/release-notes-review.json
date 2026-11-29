@@ -1,15 +1,15 @@
 {
   "tg": {
-    "version": "v0.138.0",
+    "version": "v0.139.0",
     "roadmapSha256": "9423668a054c46ed025340b9b39d91e14c841591e5866c6efe58663409a091a7",
     "reviewedAt": "2026-11-29",
-    "conclusion": "Reviewed Telegram v0.137.0 to v0.138.0 from the changelog and the docs diff. tg builds on cli-core 2.0.0: the store moves to version 78 on first open and tools on cli-core 1.x refuse it; an AI agent is `agent:<id>` and a sender bot `bot:<id>`. Only the changelog page changed; RU/ES changelog updated. Roadmap unchanged and none of its planned items shipped."
+    "conclusion": "Reviewed Telegram v0.138.0 to v0.139.0 from the changelog and the docs diff. cli-core 3.0.0 renames `account sessions` to `account devices` with no alias (permission key `account.devices.end`), memo becomes wcat, and the manifest names the MCP port, sign-in ways and Desktop's sync. RU/ES of every changed page updated. Roadmap unchanged and none of its planned items shipped."
   },
   "max": {
-    "version": "v0.123.0",
-    "roadmapSha256": "5ce856622a37d01139be39d96f86a89a334c83e4430ecc1a958c17402022d95d",
+    "version": "v0.124.0",
+    "roadmapSha256": "8456579c3d7cce9732e8104530af66a8d62a5eb73a452087002578b11b289ba3",
     "reviewedAt": "2026-11-29",
-    "conclusion": "Reviewed MAX v0.111.0 to v0.123.0 from the changelog and the docs diff (Russian source). The roadmap's in-progress item, the attachment archive, is now listed as available (verified archive, offline check, opt-in daily copy on Linux, moving old pictures), linking archive.md. 25 max corrections are retired: the Russian source now carries their text, and their EN/ES text is in the translations. Kept: the security title, the changelog placeholders, the commands table repair, two ES wording fixes and the sessions «ё» anchor, because max-cli#1009 is not in this tag. EN/ES of every changed page updated."
+    "conclusion": "Reviewed MAX v0.123.0 to v0.124.0 from the changelog and the docs diff (Russian source). The tag carries the docs review (max-cli#1009): new page openings, «е» spelling, `account sessions` renamed to `account devices` (cli-core 3.0.0), memo becomes wcat. The roadmap folds the shipped attachment archive into What works today; no other planned item shipped. The security title correction is retired: the source now has that title. EN/ES of every changed page updated."
   },
   "zm": {
     "version": "v0.84.0",
@@ -30,10 +30,10 @@
     "conclusion": "Reviewed memo 0.150.0 to 0.154.0 from the changelog and the docs diff since v0.149.0. Added in these versions: `search all` reads a tracker's issues, projects and comments (Linear), with `tracker.list` to leave them out (0.150.0); deleting a person or an organization also deletes your notes about them and the people merged into that person (0.150.0); MCP no longer offers `schedule exec`, `templates preview --file`, `templates edit`, `templates reset` or `models consents set` (0.150.0); morning-digest fixes (0.151.0, 0.152.0); cli-core 1.0 and cli-base 1.0 with store version 73, and MCP refuses local paths that name credential folders, a WireCat tool's folders or the message store (0.153.0); `memo bots list|show|move` keeps bots apart from people, and `memo domain-lists update|list` (0.154.0). RU/ES configuration, mcp and people (new Bots section, what a delete removes) updated, commands and changelog follow the English reference, changelog sections kept in English, as before. Five site corrections (business, import, mail, people, usage) that memo now carries itself were retired, their RU/ES text moved into the translations. The roadmap is unchanged since v0.131.87 and none of its planned items (project evidence next steps, meetings in a person's context, faster search) shipped."
   },
   "wa": {
-    "version": "v0.49.0",
-    "roadmapSha256": "9a05f118d9783c8bb13e47439c89313ab050ae8ca0e9a229f184f0f05f5a0a6a",
+    "version": "v0.50.0",
+    "roadmapSha256": "cfd17a363957db3c55461a0e6b170326a6c760d7365292e6ea62b4f9fed75590",
     "reviewedAt": "2026-11-29",
-    "conclusion": "Reviewed WhatsApp v0.48.0 to v0.49.0 from the changelog and the docs diff. wa builds on cli-core 2.0.0 (store version 78; an agent is `agent:<id>`, a sender bot `bot:<id>`). Only the changelog page changed; RU/ES changelog updated. The docs-review fixes (whatsapp-cli#433) are not in this tag, so the roadmap correction for \"A guide command\" and the usage hedge correction still apply. Roadmap unchanged; no planned item shipped."
+    "conclusion": "Reviewed WhatsApp v0.49.0 to v0.50.0 from the changelog and the docs diff. The tag carries the docs review (whatsapp-cli#433) and cli-core 3.0.0, which renames `account sessions` to `account devices` with no alias. The roadmap drops \"A guide command\" (shipped in 0.40.0), so that correction and the usage hedge correction are retired. No other planned item shipped. RU/ES of every changed page updated."
   },
   "gcal": {
     "version": "v0.38.0",

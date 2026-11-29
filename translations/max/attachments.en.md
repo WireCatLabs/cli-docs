@@ -2,13 +2,23 @@
 title: "File attachments"
 ---
 
-Use this page to send a document, download an attachment or find text inside a file you received. You will learn which files can be sent and downloaded, which formats `max` reads itself, when your AI agent needs to read a file, and how to save its text so search finds the original message.
+Send documents, download attachments and find a message by the text inside a file you received. Text from a PDF, document or scan goes into the search index next to its message, and a `content:` search finds the original message.
 
-Terms used below:
+Sending, downloading and reading are separate steps: a downloaded scan stays an image until something reads it. `max` reads many formats itself. Text from images and scans (OCR, text recognition) is read by your AI agent with its own tools by default, and by an external model API only when you explicitly ask for it.
 
-- **Sending** transfers a file to a chat. **Downloading** saves its bytes on this computer. **Reading** (extraction) gets the text inside it. These are separate steps: a downloaded scan remains an image until something reads it.
-- **OCR** (text recognition) reads text from an image or scan. By default, your agent uses its own tools. An external AI API is used only when you explicitly request it.
-- **Search index** stores each attachment's text alongside its message. A `content:` search finds the message using that text.
+**On this page:**
+
+1. What you can do
+2. What you can send
+3. What you can download
+4. Files for a remote agent
+5. How content is read
+6. Required dependencies
+7. Agent: read and save text for search
+8. What affects quality
+9. Bulk OCR API when you choose it
+10. Recover a partial file batch
+11. Copies after a message is deleted
 
 ## What you can do
 
@@ -125,7 +135,7 @@ max personal search messages 'content:умножение chat:"Учебная г
 
 ### What the agent actually does
 
-An agent cannot automatically open every file. It needs access to `local_path`, a program to read or convert the format and, for images, a model with vision. It chooses an available method, checks that the result is complete and saves the text through `text set`.
+An agent cannot automatically open every file. It needs the file bytes or access to `local_path`, a program to read or convert the format and, for images, a model with vision. It chooses an available method, checks that the result is complete and saves the text through `max personal attachments update`.
 
 | Source file | How an agent can obtain text |
 | --- | --- |
@@ -167,10 +177,6 @@ Repeat processing uses the file hash and model target. Previously saved good tex
 
 The default extraction budget is 50 MiB per file, configurable through `MESSAGING_ATTACHMENT_MAX_MIB`; local text is limited to 2 million characters. The OCR API accepts PDFs up to 20 pages and images up to 4 MiB and 20 million pixels (at most 8,000 pixels per side). Parallel files: 1–8, default 4; pages within a file run sequentially. The API processes up to 100 files by default; `--limit` accepts 1–500. Continue with the returned `cursor`. A provider 429 response (too many requests) stops further API calls in that run without retrying. The command returns statuses and message links, not the full text.
 
-## Next steps
-
-Search for a phrase from the file and open the result. See [search](./search.md) for downloading, extraction and searching file contents.
-
 ## Recover a partial file batch
 
 An isolated error keeps completed files and allows independent later files to continue.
@@ -193,3 +199,7 @@ Search partial diagnostic records with `max personal search runs status:partial 
 ## Copies after a message is deleted
 
 See [independent file copies](./archive.md#независимые-копии-файлов) for verified archives and daily copying.
+
+## Next steps
+
+Search for a phrase from the file and open the result. See [search](./search.md) for downloading, extraction and searching file contents.

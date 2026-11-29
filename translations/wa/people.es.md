@@ -2,14 +2,21 @@
 title: "Contexto de una persona"
 ---
 
-Usa esta página cuando quiera saber más sobre una persona: qué chats comparte, qué le escribieron a ti o en sus grupos, y sus propios nombres y notas sobre ella. Aprenderá a leer lo que contiene el almacén local sobre una persona, recopilar sus mensajes para obtener un resumen y mantener nombres y notas privados.
+Conoce mejor a una persona a partir de lo que ya contienen tus chats: qué chats compartes, qué te escribió a ti o en tus grupos, y los nombres y notas que guardas sobre ella. Tu agente puede recopilar sus mensajes para un resumen sin conectarse.
 
-Algunas palabras en esta página:
+Todo lo de aquí proviene del almacén local, la copia de tus mensajes que `wa` guarda en esta computadora, completada por el historial que envía el teléfono y por `serve`, así que muestra solo lo que llegó. Los comandos agregan `--offline` donde podrían preguntar a WhatsApp: así nunca se conectan y funcionan mientras se ejecuta `serve`.
 
-- **El almacén local** es la copia de tus mensajes que `wa` guarda en esta computadora, completada por el historial del teléfono y por `serve`. Todo lo que aparece en esta página proviene de él, por lo que muestra solo lo que llegó.
-- **Una persona** se nombra por su ID de WhatsApp o parte de su nombre. WhatsApp nombra a la mayoría de las personas mediante una identificación oculta que termina en `@lid` (`100000000000001@lid`), no por su número de teléfono. Cuando parte de un nombre coincide con más de una persona, el comando se detiene y las enumera; ejecútelo nuevamente con el id.
+Una persona se nombra por su ID de WhatsApp o parte de su nombre. WhatsApp nombra a la mayoría de las personas mediante una identificación oculta que termina en `@lid` (`100000000000001@lid`), no por su número de teléfono. Cuando parte de un nombre coincide con más de una persona, el comando se detiene y las enumera. Ejecútelo nuevamente con el id.
 
-Los siguientes comandos agregan `--offline` donde el comando podría preguntar a WhatsApp: los mantiene en el almacén local, por lo que nunca se conectan ni funcionan mientras se ejecuta `serve`.
+**En esta página:**
+
+1. Qué puedes hacer
+2. Quiénes son: `contacts show`
+3. Lo que dijeron: `contacts context`
+4. Una persona en dos mensajeros: `contacts link`
+5. Tus propios nombres y notas: `contacts aliases`, `contacts notes`
+6. Preguntar a WhatsApp sobre una persona
+7. Siguiente paso
 
 ## Qué puedes hacer
 
@@ -65,7 +72,7 @@ Para deshacer un enlace, nombra la cuenta y la persona de la que sale. Sin `--fr
 wa personal contacts unlink 100000000000001@lid --from person:12
 ```
 
-## Sus propios nombres y notas: `contacts aliases`, `contacts notes`
+## Tus propios nombres y notas: `contacts aliases`, `contacts notes`
 
 ```sh
 wa personal contacts aliases set 100000000000001@lid Ana    # your own name for a person, on this computer only
@@ -78,7 +85,7 @@ wa personal contacts notes list 100000000000001@lid
 
 Los alias y notas permanecen en el almacén local y nunca llegan a WhatsApp ni al teléfono de la persona. Un alias se aplica sólo en la cuenta que usas ahora; Se muestra una nota sobre una persona en cada perfil de esta computadora que la ve. Un comando busca a una persona por su alias a menos que coincida con el nombre de otra persona; entonces necesita la identificación. `--revision` detiene la edición de una nota que cambió desde que la leyó.
 
-## Preguntar por WhatsApp sobre una persona
+## Preguntar a WhatsApp sobre una persona
 
 Estos se conectan; Mientras se ejecuta `serve`, pasan por la conexión de `serve`.
 

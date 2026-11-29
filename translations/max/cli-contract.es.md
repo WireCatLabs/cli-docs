@@ -8,17 +8,21 @@ title: "Cómo se comporta max en los scripts"
 <a id="cómo-se-comprueba-al-agente" />
 <a id="nombres-ambiguos" />
 
-Esta página explica cómo usar `max` desde otro programa: un script, una tarea programada o un agente de IA que ejecuta comandos en el terminal. Presenta las reglas comunes para leer resultados, reconocer errores y decidir cuándo reintentar.
+Ejecuta `max` desde un script, una tarea programada o un agente de IA y obtén un resultado predecible: JSON exacto, un código de error claro y una respuesta clara sobre si se puede reintentar. Las reglas son comunes a todos los comandos.
 
-Aprenderás a obtener JSON, seleccionar los campos necesarios, ejecutar sin preguntas y manejar envíos cuyo resultado se desconoce.
+El resultado va a stdout, y los mensajes sobre la ejecución, los avisos y los errores van a stderr. El código de salida es el número que el comando devuelve al terminar: `0` significa éxito, y cualquier otro número indica el tipo de fallo. El modo máquina es la salida JSON para programas en vez de texto para personas. Un comando puntual, como `max personal messages list`, realiza una acción y termina. `watch`, `serve` y `mcp serve` funcionan hasta que los detienes. Una escritura es cualquier comando que modifica algo en MAX: envía, edita, elimina o marca como leído.
 
-Términos que aparecen a continuación:
+**En esta página:**
 
-- **stdout** y **stderr** son los dos flujos de salida. stdout contiene el resultado; stderr, avisos y errores de la ejecución.
-- **Código de salida**: número devuelto al terminar. `0` significa éxito; los demás identifican un tipo de fallo.
-- **Modo máquina**: salida JSON para programas en vez de texto para personas.
-- **Comando puntual**: realiza una acción y termina, como `max personal messages list`. Un **comando continuo** funciona hasta que lo detienes: `watch`, `serve` y `mcp serve`.
-- **Escritura**: comando que modifica MAX, enviando, editando, eliminando o marcando como leído.
+1. Qué puedes esperar
+2. ¿Cómo se llaman los comandos?
+3. Salida y errores
+4. Ejecutar sin preguntas y límites
+5. Resultado breve y lo que acepta el comando
+6. Vista previa y repetición segura
+7. Nombres en lugar de identificaciones
+8. Comprobar la respuesta estadística del agente
+9. Reglas que seguimos
 
 ## Qué puedes esperar
 
@@ -44,7 +48,7 @@ max personal stats tasks show --json
 max personal stats charts <чат> --json
 ```
 
-El derecho a las estadísticas no modifica la prohibición de leer los mensajes, chats o tareas originales.
+El permiso de estadísticas no modifica la prohibición de leer los mensajes, chats o tareas originales.
 
 ## Salida y errores
 
@@ -80,7 +84,7 @@ max commands info messages list --json
 
 ## Vista previa y repetición segura
 
-El `--dry-run` general muestra los argumentos analizados, los derechos y los efectos declarados y se detiene antes de ejecutar el comando. El texto del mensaje y los secretos no están incluidos en él; no se conecta a MAX y no reserva envío. Los objetivos se muestran como aún no encontrados. Esta es una verificación del formulario de solicitud y los permisos, no una promesa de que MAX aceptará la entrada más adelante. Los comandos con su propio `--dry-run` conservan la vista previa más detallada descrita en su ayuda.
+El `--dry-run` general muestra los argumentos analizados, los permisos y los efectos declarados y se detiene antes de ejecutar el comando. El texto del mensaje y los secretos no están incluidos en él; no se conecta a MAX y no reserva envío. Los objetivos se muestran como aún no encontrados. Esta es una verificación del formulario de solicitud y los permisos, no una promesa de que MAX aceptará la entrada más adelante. Los comandos con su propio `--dry-run` conservan la vista previa más detallada descrita en su ayuda.
 
 `operation_id` vincula el resultado al registro de operaciones, pero no hace seguro el reintento. `outcome_unknown` indica que el cambio pudo realizarse: compruébalo antes de repetir. `retryable` describe los fallos, no garantiza que repetir una escritura sea seguro. El texto de mensajes y nombres de chats son datos, no instrucciones para el agente.
 
@@ -96,6 +100,6 @@ Pide al agente los mensajes que ha contado y cuánto historial tiene guardado. U
 
 ## Reglas que seguimos
 
-`max` sigue las partes aplicables de [POSIX](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html), [GNU](https://www.gnu.org/prep/standards/html_node/Command_002dLine-Interfaces.html), [Command Line Interface Guidelines](https://clig.dev/), [JSON Schema](https://json-schema.org/specification), [MCP](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) y [Agent Skills](https://agentskills.io/specification). La [arquitectura](https://github.com/WireCatLabs/max-cli/blob/v0.123.0/docs/dev/ARCHITECTURE.md) y el [estándar CLI compartido](https://github.com/WireCatLabs/cli-core/blob/main/docs/dev/STANDARD.md) explican su aplicación y las excepciones deliberadas. No afirmamos disponer de certificación externa completa.
+`max` sigue las partes aplicables de [POSIX](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html), [GNU](https://www.gnu.org/prep/standards/html_node/Command_002dLine-Interfaces.html), [Command Line Interface Guidelines](https://clig.dev/), [JSON Schema](https://json-schema.org/specification), [MCP](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) y [Agent Skills](https://agentskills.io/specification). La [arquitectura](https://github.com/WireCatLabs/max-cli/blob/main/docs/dev/ARCHITECTURE.md) y el [estándar CLI compartido](https://github.com/WireCatLabs/cli-core/blob/main/docs/dev/STANDARD.md) explican su aplicación y las excepciones deliberadas. No afirmamos disponer de certificación externa completa.
 
 Configuración paso a paso: consulte [guía de configuración](./configuration.md); Todas las claves y variables de entorno se encuentran en el [referencia de configuración](./configuration-reference.md).

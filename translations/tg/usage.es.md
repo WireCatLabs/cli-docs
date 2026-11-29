@@ -132,7 +132,7 @@ tg session list                # every profile on this computer and the account 
 ```
 
 ```sh
-tg personal account sessions list  # every device and app logged in to the account; ends nothing
+tg personal account devices list  # every device and app logged in to the account; ends nothing
 ```
 
 ```sh
@@ -412,10 +412,10 @@ tg personal account update --first-name Ann --description "about me" --photo me.
 ```
 
 ```sh
-tg personal account sessions end --others  # logs out every other device, your phone too; asks first
+tg personal account devices end --others  # logs out every other device, your phone too; asks first
 ```
 
-`contacts import` indica cuántos envió y a quién reconoció Telegram, nunca teléfonos. `account sessions
+`contacts import` indica cuántos envió y a quién reconoció Telegram, nunca teléfonos. `account devices
 end` pregunta antes de actuar; `--yes` aprueba en un script.
 
 ### Páginas

@@ -2,13 +2,18 @@
 title: "Mensajes de voz: reconocimiento de voz"
 ---
 
-Esta página te ayuda cuando recibes una nota de voz en MAX y tú o tu agente de IA preferís leerla. Aprenderás a elegir un modelo adecuado al idioma, descargarlo una vez y convertir en texto un mensaje de voz o los de una lista.
+Lee como texto los mensajes de voz de MAX, tú mismo o mediante tu agente de IA, sin enviar la grabación fuera del ordenador. El modelo de voz es un archivo que convierte audio en texto: se descarga una vez, después funciona sin internet y no consume límites de una API externa.
 
-Términos que encontrarás más abajo:
+Elige un modelo adecuado al idioma de la grabación, descárgalo y convierte en texto un mensaje de voz o todos los de una lista de mensajes. `max` guarda la transcripción terminada para no volver a procesar la misma grabación.
 
-- **Modelo de voz**: archivo que convierte audio en texto. Se descarga una vez y después funciona sin internet.
-- **Transcripción local**: el modelo funciona en tu ordenador. La grabación no sale a un servicio externo ni al proveedor del agente y no consume límites de API.
-- **Transcripción**: texto del mensaje de voz. `max` lo guarda para no volver a procesar la misma grabación.
+**En esta página:**
+
+1. Qué puedes hacer
+2. Inicio rápido
+3. Elegir un modelo
+4. Varios mensajes
+5. Formatos y límites
+6. Calidad
 
 ## Qué puedes hacer
 

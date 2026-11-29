@@ -2,16 +2,21 @@
 title: "External models: API setup"
 ---
 
-Use this page when `max` needs to call an AI service itself: to read text from scans and images, analyse relationships between discussions or complete a reply template. You will learn to choose a provider, save its key, select a model for one task and test it on a small amount of data.
+Let `max` call an AI model itself: read text from scans and images, analyse how discussions are related, or complete a reply from a template. Choose a provider, save its key, set a model for one task and test it on a small amount of data.
 
-Terms used below:
+An external model runs on a provider's server, such as OpenAI or Anthropic, and `max` sends data to it over the network through an API. A key, a secret from the provider, grants access. Pricing, limits and capabilities depend on the provider. Each task (`models.ocr`, `models.analysis`, `models.replies`) can have its own provider, its own model and its own server address (`base_url`).
 
-- **External model** — an AI component running on a provider's server, such as OpenAI or Anthropic. `max` sends data to it over an API.
-- **API** — how a program calls a service. A **key** is the provider's secret that grants access. Pricing, limits and capabilities depend on the provider.
-- **Purpose** — the task for which a model is selected: `models.ocr`, `models.analysis` or `models.replies`. Each can have its own provider and model.
-- **Endpoint** (`base_url`) — the server address receiving the request.
+This is not your AI agent's model. When the agent reads a file itself, it uses its own tools and its own model, and these settings do not affect that.
 
-These settings do not control your AI agent. When the agent reads a file itself, it uses its own tools and AI configuration.
+**On this page:**
+
+1. What you can connect
+2. OpenAI: configure OCR
+3. Anthropic
+4. Compatible server or shared gateway
+5. Profile, shared defaults and one run
+6. Consent, data and cost
+7. If a call fails
 
 ## What you can connect
 

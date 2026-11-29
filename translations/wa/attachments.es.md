@@ -2,13 +2,22 @@
 title: "Archivos adjuntos"
 ---
 
-Usa esta página cuando necesite enviar una foto o un documento, guardar un archivo que alguien envió, escuchar una nota de voz como texto o buscar un mensaje por el texto dentro de su archivo. Aprenderá qué envía `wa`, qué guarda, qué puede recuperar más tarde y qué no.
+Envía fotos y documentos desde el terminal, guarda los archivos que te enviaron, escucha notas de voz como texto y encuentra un mensaje por las palabras dentro de su archivo. Así tu agente puede responder a partir de un PDF o un escaneo que llegó a un chat hace semanas.
 
-Algunas palabras en esta página:
+Enviar, descargar y leer son pasos separados. Una descarga guarda el archivo en esta computadora, y la lectura (extracción) lleva su texto al índice de búsqueda, así que un escaneo descargado sigue siendo una imagen hasta que algo lo lee. El almacén local nunca guarda el archivo en sí, solo sus claves: dónde lo tiene WhatsApp y cómo descifrarlo.
 
-- **Enviando** entrega un archivo a un chat. **La descarga** guarda los bytes del archivo en esta computadora. **Leer** (extraer) obtiene el texto dentro de un archivo guardado. Estos son pasos separados: un escaneo descargado sigue siendo una imagen hasta que algo lo lee.
-- **Las claves del archivo** son lo que WhatsApp necesita para recuperar un archivo: dónde está y cómo descifrarlo. El almacén local los guarda, nunca el archivo en sí.
-- **El índice de búsqueda** mantiene el texto de cada archivo leído junto a su mensaje. Una búsqueda con `content:` encuentra el mensaje por ese texto.
+**En esta página:**
+
+1. Qué puedes hacer
+2. Lo que puedes enviar
+3. Lo que guarda el almacén local
+4. Descargar
+5. Reenviar
+6. Notas de voz y archivos de audio como texto
+7. Leer el texto de los archivos
+8. Archivos para un agente remoto
+9. Conservar copias después de eliminar la fuente
+10. Siguiente paso
 
 ## Qué puedes hacer
 
@@ -52,9 +61,7 @@ Dos tipos de mensajes no tienen claves, por lo que `wa` no puede guardar ni reen
 - **Una foto o un vídeo que se puede ver una vez.** Las propias aplicaciones de WhatsApp no guardan ni reenvían uno, por lo que `wa` deja caer sus claves cuando llega.
 - **Un mensaje almacenado antes de que `wa` manejara los archivos.** Nombra su archivo, pero no puede recuperarlo.
 
-WhatsApp mantiene un archivo en sus servidores sólo por un tiempo limitado. Cuando una descarga descubre que ya no existe, `wa` le pide a tu teléfono que la cargue nuevamente, como lo hacen las propias aplicaciones de WhatsApp, e intenta descargar la nueva copia. Su teléfono debe estar en línea y aún contener el archivo: uno eliminado del teléfono desaparecerá para siempre.
-
-**Limitación conocida: un archivo antiguo aún no se descarga.** En los teléfonos probados, el teléfono carga el archivo nuevamente pero cifra la nueva copia con una nueva clave que no envía a los dispositivos vinculados, por lo que `wa` no puede leerlo. La descarga finaliza con `media.retry-failed` ("el teléfono cargó este archivo nuevamente, pero la nueva copia no se descargó") y no guarda nada, en lugar de un archivo roto. Abra el archivo en el teléfono o pídale al remitente que lo envíe nuevamente.
+WhatsApp mantiene un archivo en sus servidores solo por un tiempo limitado, y un archivo que ya no guarda no se descarga. `wa` le pide a tu teléfono que lo cargue nuevamente, como lo hacen las propias aplicaciones de WhatsApp, pero el teléfono cifra la nueva copia con una clave que no comparte con los dispositivos vinculados. La descarga entonces finaliza con `media.retry-failed` ("el teléfono cargó este archivo nuevamente, pero la nueva copia no se descargó") y no guarda nada, en lugar de un archivo roto. Abra el archivo en el teléfono o pídale al remitente que lo envíe nuevamente.
 
 ## Descargar
 
@@ -65,9 +72,9 @@ wa personal messages download "Book club" 3EB0A1B2C3D4E5F6A7B8 --output-dir ~/Do
 wa personal messages download "Book club" --all --output-dir ./book-club
 ```
 
-Una descarga recupera el archivo con las claves en el almacén local; el mensaje debe estar ahí, así que mantenga `serve` ejecutándose. Un lugar, una tarjeta de contacto o un archivo sin claves se nombra en `skipped` y no se guarda nada para ello. Se vuelve a solicitar a tu teléfono un archivo que WhatsApp ya no guarda y hasta ahora falla ([limitación conocida](#what-the-store-keeps)). El teléfono tiene unos 20 segundos para responder, por lo que, con un teléfono lento, dé la orden con un `--timeout` más largo. La tienda conserva la dirección de la nueva copia, por lo que se puede descargar más tarde y `messages forward` usarla sin volver a preguntar al teléfono, también después de vincular el dispositivo nuevamente y el teléfono envía la dirección anterior. Si el teléfono ya no tiene el archivo, la descarga finaliza con la salida `6`; Pídale al remitente que lo envíe nuevamente. `--all` guarda todos los archivos del chat, el más nuevo primero; ejecútelo nuevamente para continuar donde se detuvo. Mientras se ejecuta `serve`, se realiza una descarga a través de su conexión ([una conexión por dispositivo](./sessions.md#one-connection-per-device)).
+Una descarga recupera el archivo con las claves en el almacén local; el mensaje debe estar ahí, así que mantenga `serve` ejecutándose. Un lugar, una tarjeta de contacto o un archivo sin claves se nombra en `skipped` y no se guarda nada para ello. Un archivo que WhatsApp ya no guarda no se descarga ([lo que guarda el almacén local](#what-the-store-keeps)), y si el teléfono tampoco lo tiene, la descarga finaliza con la salida `6`. `--all` guarda todos los archivos del chat, el más nuevo primero; ejecútelo nuevamente para continuar donde se detuvo. Mientras se ejecuta `serve`, se realiza una descarga a través de su conexión ([una conexión por dispositivo](./sessions.md#one-connection-per-device)).
 
-## Adelante
+## Reenviar
 
 ```sh
 wa personal messages forward "Book club" 3EB0A1B2C3D4E5F6A7B8 --to "Ann Lee"
@@ -85,7 +92,7 @@ wa personal models download parakeet-v3    # once, about 670 MB
 wa personal messages transcribe "Book club" 3EB0A1B2C3D4E5F6A7B8 --local
 ```
 
-WhatsApp no tiene reconocimiento de voz propio, por lo que `transcribe` siempre utiliza un modelo en esta máquina; `--local` lo dice explícitamente y `--model` elige uno. La grabación no sale de tu computadora. Sin un modelo descargado, el comando se detiene con la salida `6` y nombra el modelo a descargar.
+En WhatsApp, `transcribe` siempre utiliza un modelo en esta máquina; `--local` lo dice explícitamente y `--model` elige uno. La grabación no sale de tu computadora. Sin un modelo descargado, el comando se detiene con la salida `6` y nombra el modelo a descargar.
 
 Un archivo de audio que alguien envió se escucha de la misma manera: una grabación hecha en otra app, como las Notas de voz del iPhone, llega como archivo, no como nota de voz. Los archivos MP3, FLAC y Ogg no necesitan nada más. AAC y M4A, el formato del iPhone, necesitan `ffmpeg` instalado en esta máquina; sin él, el comando lo indica. Se rechaza el audio de más de una hora.
 
@@ -114,10 +121,10 @@ Para leer escaneos de forma masiva con la API de un modelo, configura `models.oc
 
 Un agente en esta computadora abre la ruta guardada. Un agente en otra computadora obtiene los bytes de un archivo con `attachments show`, un fragmento de tamaño limitado cada vez, como base64 en JSON; `--page` convierte una página PDF en una imagen, con el paquete opcional `@napi-rs/canvas` instalado donde `wa` puede cargarlo. Consulta [desde el navegador](./remote.md) para conectar dicho agente.
 
+## Conservar copias después de eliminar la fuente
+
+Para conservar un archivo después de que el remitente lo elimine, guarda copias verificadas en el [archivo multimedia independiente](./archive.md#keep-independent-media-copies), con copias de seguridad diarias si las activas.
+
 ## Siguiente paso
 
 Busca un mensaje por su archivo con `has:file`, `filename:` o `content:` ([búsqueda](./search.md#files)) y consulta todas las opciones en la [página de comandos](./commands.md).
-
-## Conservar copias después de eliminar la fuente
-
-Para copias de archivos verificadas y copias de seguridad diarias voluntarias, utilice el [archivo multimedia independiente](./archive.md#keep-independent-media-copies).

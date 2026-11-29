@@ -2,29 +2,29 @@
 title: "Buscar mensajes"
 ---
 
-Necesitas encontrar algo que estuvo escrito: un mensaje, un acuerdo, una dirección de hace meses. Esta página muestra cómo buscar todo lo que `wa` ha guardado en esta computadora: mensajes de WhatsApp y las notas que [memo](https://github.com/WireCatLabs/cli-memo) importó.
+Encuentra cualquier cosa que se haya escrito, incluso hace meses: un mensaje, un acuerdo, una dirección. Buscas en todo lo que `wa` ha guardado en esta computadora, los mensajes de WhatsApp y las notas que [`files`](https://github.com/WireCatLabs/files-cli) importó, y puedes distinguir un "no encontrado" real de un hueco en el historial guardado.
 
-Después de leerlo, puedes encontrar mensajes por palabras, personas, chats y fechas, guardar una búsqueda y ejecutarla nuevamente, contar coincidencias y distinguir un "no encontrado" real de un espacio en el historial guardado. Al buscar nunca se conecta a WhatsApp y no marca nada leído.
+La búsqueda lee solo el almacén local, la base de datos donde `wa` guarda cada mensaje que el teléfono envió y que recibió `serve` ([el almacén local](./archive.md)), así que nunca se conecta a WhatsApp y no marca nada como leído. Una consulta pueden ser palabras simples o palabras con campos como `from:` y `date:`. Tu agente de IA escribe consultas por ti. El lenguaje completo se encuentra en la [referencia del lenguaje de consulta](./query-language.md).
 
-Términos utilizados en esta página:
+**En esta página:**
 
-- **Almacenamiento local** (también llamado archivo): la base de datos en esta computadora donde `wa` guarda cada mensaje que el teléfono envió y recibió `serve` ([el almacén local](./archive.md)). Cada búsqueda lee sólo esto.
-- **Consulta**: lo que buscas. Pueden ser palabras simples o palabras con campos como `from:` y `date:`. Su agente de IA escribe consultas por ti; el idioma completo se encuentra en la [referencia del idioma de consulta](./query-language.md).
-- **Cobertura**: qué se pudo ver en una búsqueda: cuántos chats y mensajes se guardaron.
-
-## Cuando recuerdas la pregunta en lugar de su redacción
-
-Pídale a tu agente que busque mensajes que respondan una pregunta y le muestre los mensajes de apoyo. Por ejemplo: "Busque cuándo se ejecuta la exportación diaria de Helix en el chat del proyecto y verifique si el cronograma cambió". El agente puede utilizar el descubrimiento de archivos para encontrar coincidencias parciales de palabras y respuestas directas, y luego inspeccionar esos mensajes antes de responder. No descarga un modelo.
-
-Para control de línea de comando:
-
-```sh
-wa personal search messages 'What time does Helix export run? chat:120363000000000001@g.us' --discover --json
-```
-
-Se siguen aplicando filtros de chat, remitente y fecha. A través de MCP, pase `discover: true` a `wa_read` (`command: "search messages"`). El `discovery` de cada elemento indica qué parte de la consulta coincidió: `missing_terms` nombra términos no coincidentes y `parent` vincula una respuesta a su elemento principal coincidente. Una puntuación alta no implica confianza en la respuesta: una pregunta, propuesta o decisión anterior puede ocupar el primer lugar. Lee la evidencia y verifique [lo que contiene el almacén local](./archive.md#how-much-is-kept) antes de concluir que falta un hecho.
-
-Sin `--discover`, se mantiene la estricta búsqueda habitual. La sintaxis booleana, las frases entre comillas, los comodines, `--exact` y `--newest` mantienen un comportamiento estricto.
+1. Qué puedes hacer
+2. Cuando recuerdas la pregunta en lugar de su redacción
+3. Pruebe una búsqueda enfocada
+4. Qué puede responder el almacén local
+5. Palabras y frases
+6. Personas y chats
+7. Fechas
+8. Enlaces, teléfonos y direcciones
+9. Archivos
+10. Contraseñas, códigos y tarjetas
+11. Etiquetas
+12. Búsquedas guardadas e historial
+13. Contando: `stats messages show`
+14. Mensajes sobre un hit
+15. Resultados como JSON
+16. Cuando no se encuentra nada
+17. Siguiente
 
 ## Qué puedes hacer
 
@@ -34,8 +34,8 @@ Cada búsqueda se realiza bajo un grupo de comandos, `wa personal search`. Cuand
 |---|---|
 | Busca mensajes y notas en una sola respuesta | `wa personal search all '<query>'` |
 | Buscar solo mensajes de WhatsApp | `wa personal search messages '<query>'` |
-| Buscar correo | notas: instale @wirecat/cli-memo, luego `memo search mail '<query>'` |
-| Buscar notas escritas en memo o importadas desde una carpeta | `wa personal search notes '<query>'` |
+| Buscar correo | instale @wirecat/wirecat, luego `wcat search mail '<query>'` |
+| Buscar notas escritas o importadas por `files` | `wa personal search notes '<query>'` |
 | Contar coincidencias por chat, remitente, día u hora | `wa personal stats messages show '<query>'` |
 | Guarde una búsqueda y ejecútela nuevamente más tarde | `wa personal searches create`, `wa personal search messages --saved <name>` |
 
@@ -52,14 +52,28 @@ wa personal search messages 'lease chat:"Book club"'  # WhatsApp messages only, 
 ```
 
 ```sh
-wa personal search notes 'budget source:internal'  # only notes written in memo
+wa personal search notes 'budget source:internal'  # only notes written in files
 ```
 
-`search all` dice qué es cada visita: un mensaje (`msg:…`) o una nota (`note:…`). `wa` nunca busca correo: `memo search mail` sí. Cuando un campo no se aplica (`chat:`/`from:` para notas), `search all` omite ese recurso y explica por qué. El correo y las notas llegan a el almacén local mediante memo: `memo sync --only mail` y `memo sync --only notes`. Sin ellos, `search all` busca únicamente mensajes.
+`search all` dice qué es cada visita: un mensaje (`msg:…`) o una nota (`note:…`). `wa` nunca busca correo: `wcat search mail` sí. Cuando un campo no se aplica (`chat:`/`from:` para notas), `search all` omite ese recurso y explica por qué. El correo llega al almacén local mediante `wcat sync --only mail`, y las notas mediante `files sync`. Sin ellos, `search all` busca únicamente mensajes.
 
 Las notas coinciden con cualquier parte de una palabra, en cualquier caso de letra, y también se buscan sus títulos. Una búsqueda de uno o dos caracteres se rechaza con "search needs at least three characters".
 
 El resto de esta página trata sobre la búsqueda de mensajes, `wa personal search messages`.
+
+## Cuando recuerdas la pregunta en lugar de su redacción
+
+Pídale a tu agente que busque mensajes que respondan una pregunta y le muestre los mensajes de apoyo. Por ejemplo: "Busque cuándo se ejecuta la exportación diaria de Helix en el chat del proyecto y verifique si el cronograma cambió". El agente puede utilizar la búsqueda por descubrimiento (`--discover`) para encontrar coincidencias parciales de palabras y respuestas directas, y luego inspeccionar esos mensajes antes de responder. No descarga un modelo.
+
+Para control de línea de comando:
+
+```sh
+wa personal search messages 'What time does Helix export run? chat:120363000000000001@g.us' --discover --json
+```
+
+Se siguen aplicando filtros de chat, remitente y fecha. A través de MCP, pase `discover: true` a `wa_read` (`command: "search messages"`). El `discovery` de cada elemento indica qué parte de la consulta coincidió: `missing_terms` nombra términos no coincidentes y `parent` vincula una respuesta a su elemento principal coincidente. Una puntuación alta no implica confianza en la respuesta: una pregunta, propuesta o decisión anterior puede ocupar el primer lugar. Lee la evidencia y verifique [lo que contiene el almacén local](./archive.md#how-much-is-kept) antes de concluir que falta un hecho.
+
+Sin `--discover`, se mantiene la estricta búsqueda habitual. La sintaxis booleana, las frases entre comillas, los comodines, `--exact` y `--newest` mantienen un comportamiento estricto.
 
 ## Pruebe una búsqueda enfocada
 

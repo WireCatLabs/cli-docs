@@ -2,21 +2,32 @@
 title: "ChatGPT or Claude in a browser"
 ---
 
-Connect an AI chat in your browser or on your phone, such as ChatGPT, Codex web or Claude, to read and reply in MAX. The app cannot run `max` on your computer, so you give it a public HTTPS address. It connects to `max` at that address within the profile's permissions; you can stop the connection or revoke access.
+Connect an AI app in your browser or on your phone, such as ChatGPT, Codex web or Claude, to your MAX: it reads chats and replies in them within the limits the profile sets. Such an app cannot run `max` on your computer, so you give it a personal HTTPS address and you know how to stop it or revoke access.
 
-Terms used here:
-
-- **MCP** (Model Context Protocol) is a standard way for an AI app to call external tools. `max personal mcp serve` is the MCP server installed with `max`; apps on your computer are covered in the [MCP server guide](./mcp.md).
-- **Remote connection** means the app connects from its servers, over the internet, to the address you provide. `max personal mcp serve --http` serves the same tools over HTTP on `127.0.0.1`.
-- **HTTPS tunnel** is a program that gives a port on your computer a public HTTPS address. This guide uses [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel); Cloudflare Tunnel also works. Funnel does not require you to buy a domain.
-- **Public address** is that address, for example `https://laptop.tail1234.ts.net`. Pass it to `max` as `--public-url` and to the app with `/mcp` appended.
-- **Login code** is the one-time code `max` prints in your terminal. The app's login page asks for it, so connecting an app requires access to that terminal.
+The app connects from its own servers over the internet. `max personal mcp serve --http` serves the same tools as the [local MCP server](./mcp.md) over HTTP on `127.0.0.1`, and an HTTPS tunnel gives this port a public address, for example `https://laptop.tail1234.ts.net`. This guide uses [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel), which does not require you to buy a domain. Cloudflare Tunnel also works. Pass the address to `max` as `--public-url` and to the app with `/mcp` appended. The app's login page asks for a one-time code that `max` prints in your terminal, so only someone who sees that terminal can connect an app.
 
 ```text
 ChatGPT / Claude ──интернет──▶ Tailscale Funnel ──▶ max personal mcp serve --http (вход) ──▶ MAX
 ```
 
-If your Tailscale connection already works, keep it; you do not need a second tunnel. Local connections through stdin and stdout continue to work as before.
+If your Tailscale connection already works, keep it; you do not need a second tunnel. Local connections through stdin and stdout continue to work.
+
+**On this page:**
+
+1. What you can do
+2. Before you begin
+3. Prepare Tailscale
+4. Start the tunnel and server
+5. MAX and Telegram at the same time
+6. Alternative: Cloudflare Tunnel
+7. Add it to your app
+8. Permissions for the server’s lifetime
+9. Turning it off
+10. Troubleshooting
+11. Transfer a retained file to an agent
+12. Recognise text and make it searchable
+13. Read a PDF without handing the file to the agent
+14. Increase file or PDF preview size
 
 ## What you can do
 
@@ -34,13 +45,7 @@ If your Tailscale connection already works, keep it; you do not need a second tu
 - **Anyone who logs in can read your MAX.** Login requires the code from your terminal. Never put a tunnel in front of `max personal mcp serve` without `--http`: that mode has no login protection.
 - **Profile permissions decide what the app may change.** `deny` and `readonly` refuse changes; `ask` and `allow` let the requested change proceed through MCP without a server confirmation form. Approval inside the app is a separate control and depends on its settings. Recipient restrictions and the hourly send limit still apply ([agent permissions in MCP](./mcp.md#что-может-агент), [configuration guide](./configuration.md)).
 - **The computer running `max` must stay on.** To connect from a phone or a laptop with nothing installed, run the tool and tunnel on a small server that stays on, and log into `max` there (`max personal setup --agent none`). You then need only a browser on your device.
-- **Who can add a remote connector:**
-
-| App | Plans | Documentation |
-|---|---|---|
-| ChatGPT | Plus, Pro, Business, Enterprise, Education, in developer mode | [Developer mode](https://developers.openai.com/api/docs/guides/custom-mcp-server) |
-| Claude | Any plan; free accounts allow one custom connector | [Custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) |
-| Gemini | Only adults in the US with a personal Google account; unavailable in Russia and Europe | [Connected apps](https://support.google.com/gemini/answer/17209137?hl=en) |
+- **Not every app plan accepts a custom connector.** Who can add one is described in each app's help: [ChatGPT](https://developers.openai.com/api/docs/guides/custom-mcp-server), [Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), [Gemini](https://support.google.com/gemini/answer/17209137?hl=en).
 
 If a setup step fails, [open an issue](https://github.com/WireCatLabs/max-cli/issues).
 
@@ -140,6 +145,8 @@ The app stays connected while it uses the connection at least once every 30 days
 
 The profile's `permissions` determine which commands are available. The server has no confirmation forms; approval inside the app is a separate control that depends on its settings.
 
+<a id="права-только-на-время-работы-сервера"></a>
+
 ## Permissions for the server’s lifetime
 
 The server cannot see whether the app asked you before calling a tool. If you always allow the tool in the app, the next call can proceed without a new question.
@@ -188,7 +195,7 @@ The command reads only a saved attachment belonging to the active account. It do
 
 ### Transfer a large file
 
-One response carries 512 KiB by default; `--chunk-bytes` allows up to 1 MiB. The file default is 50 MiB, configurable through `MESSAGING_ATTACHMENT_MAX_MIB`. JSON is `{item}` with the fields `base64`, `offset_bytes`, `read_bytes`, `total_bytes`, `next_offset_bytes`, `complete` and the whole file's SHA256. `complete: true` means the entire file fits in this response, not that its text has been recognised.
+One response carries 512 KiB by default; `--chunk-bytes` raises it to 1 MiB. The file default is 50 MiB, configurable through `MESSAGING_ATTACHMENT_MAX_MIB`. JSON is `{item}` with the fields `base64`, `offset_bytes`, `read_bytes`, `total_bytes`, `next_offset_bytes`, `complete` and the whole file's SHA256. `complete: true` means the entire file fits in this response, not that its text has been recognised.
 
 Decode each base64 chunk, join the chunks at their offsets and follow `next_offset_bytes` until it is null. On later requests, pass the first SHA256 as `--expected-fingerprint`: if the source file changes, the request fails without returning changed bytes. Compare the assembled file with that hash.
 
@@ -200,7 +207,7 @@ max personal attachments show msg:max/511/7/204 --attachment 1 --offset-bytes 52
 
 Find `attachments show` through the usual three tools. Its arguments are `message` (a locator, or an ID with `chat`), `attachment`, `offset_bytes`, `chunk_bytes` and `expected_fingerprint`. A complete PNG, JPEG or WebP image up to 8000 pixels per side and 20 million pixels overall arrives as an image; other files arrive as an embedded binary resource. A partial resource is a chunk of bytes, not a complete PDF or image. The resource URI is a name, not a download address.
 
-The app must pass these bytes to the agent's file tools. Whether the agent can open a PDF or save a file depends on the app. If it does not expose embedded resources, request `format: "base64"` and decode the JSON with the agent's tools. A profile denying `messages` or `attachments.show` refuses transfer; `readonly` allows reading saved files.
+The app must pass these bytes to the agent's file tools. Whether the agent can open a PDF or save a file depends on the app. If it does not expose embedded resources, request `format: "base64"` and decode the JSON with the agent's tools. A profile denying `messages` or `attachments.show` refuses transfer; with `readonly`, saved files can be read.
 
 ## Recognise text and make it searchable
 

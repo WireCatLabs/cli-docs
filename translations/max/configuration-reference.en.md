@@ -2,17 +2,23 @@
 title: "Configuration reference"
 ---
 
-Use this reference to look up setting names, types, defaults, scopes, environment variables and precedence. For ordinary changes and file examples, start with [configuration](./configuration.md). The [CLI contract](./cli-contract.md) covers command behaviour, output and exit codes.
+Find the exact name, type, default and scope of any `max` setting, the name of its environment variable and which value wins. For ordinary changes and file examples, start with [configuration](./configuration.md). The [CLI contract](./cli-contract.md) covers command behaviour, output and exit codes.
 
-Terms used below:
+The configuration file is divided into sections: `defaults` applies to all profiles, `profiles.<имя>` to one profile, `personal.*` only to personal-account commands, `bot.*` only to bot commands. A setting outside its scope is an error. The source is where the effective value came from: option, environment variable, file section or built-in default.
 
-- **Section** — part of the configuration file. `defaults` applies to all profiles; `profiles.<имя>` to one profile; `personal.*` only to personal-account commands; `bot.*` only to bot commands.
-- **Scope** — the sections accepting a setting. Using it elsewhere is an error.
-- **Source** — the origin of the effective value: option, environment variable, file section or built-in default.
+The file has no secret fields: it cannot hold a token, phone number or chat id. A short example file and a complete one, with all sections and an explanation of each part, can be found in the [Settings Guide](./configuration.md#пример-файла-настроек).
 
-The file has no secret fields: it cannot hold a token, phone number or chat id.
+**On this page:**
 
-A short example file and a complete one, with all sections and an explanation of each part, can be found in the [Settings Guide](./configuration.md#пример-файла-настроек).
+1. Which value wins
+2. Current effective settings
+3. Configuration file
+4. Permissions
+5. Changing settings without opening the file
+6. Typos are errors, not ignored settings
+7. Environment variables
+8. Temporary separate configuration
+9. Key types and scopes
 
 ## Which value wins
 
@@ -105,7 +111,7 @@ Setting names are written in snake_case: `sends_per_hour`, `keep_runs_for_days`,
 | `keep_successful_runs_for_days` | How many days successful-run records are kept | None | `7` |
 | `keep_store_runs_for_days` | How many days records of successful runs that changed the store are kept, even with `record: false` | None | `3` |
 | `runs_size_limit_mb` | How many megabytes the runs folder may use; above it the oldest successful runs go first | None | `200` |
-| `permissions` | `deny`, `readonly`, `ask`, `allow` by resource/command; more specific keys win ([below](#права-доступа)) | None; `--yes` and `--allow-dangerous` answer `ask`, never override `deny` | `allow` except deletion, ending other sessions and some irreversible actions use `ask`; auto-reply `replies.send` uses `deny` |
+| `permissions` | `deny`, `readonly`, `ask`, `allow` by resource/command; more specific keys win ([permissions](#права-доступа)) | None; `--yes` and `--allow-dangerous` answer `ask`, never override `deny` | `allow` except deletion, ending other sessions and some irreversible actions use `ask`; auto-reply `replies.send` uses `deny` |
 | `sends_per_hour` | Hourly sends including forwards, edits, notifying pins, deletions, member additions and accepted join requests; excess returns code `8`. Bot limits must be set in `bot` ([send protection](./security.md#защита-от-отправки-не-туда)) | None | `30`; no default bot limit |
 | `requests_per_minute` | Shared profile request rate after the initial 10-request burst; `0` disables pacing ([limits](./limits.md)) | `MAX_REQUESTS_PER_MINUTE` | `20` |
 | `serve` | Start `max personal serve` when needed and absent. Disabled with `MAX_TOKEN`. Personal accounts only | `--serve`, `--no-serve` | `true` |
@@ -130,7 +136,9 @@ There is no file setting for `--timeout`: a command budget belongs to a specific
 
 **`--page` and `--all` deliberately have no file settings.** A saved page number is useful once, then disrupts later runs. The same applies to `--order` for `max personal contacts list`: `contactOrder` would duplicate the same option. `--limit` has a setting because how much to show is a lasting preference.
 
-## Access permissions
+<a id="права-доступа"></a>
+
+## Permissions
 
 `permissions` is an object: each key is a command path, each value is a level.
 
@@ -145,7 +153,7 @@ There is no file setting for `--timeout`: a command budget belongs to a specific
 | `ask` | question in the terminal, the default answer is “no” ([below](#вопрос-перед-изменением)) |
 | `allow` | action is performed without question |
 
-**The key is the command path**: `messages`, `messages.delete`, `messages.send`, `reactions`, `chats.members`, `contacts`, `account.sessions.end`. It starts with a resource - `messages`, `reactions`, `polls`, `topics`, `chats`, `contacts`, `account`, `bot`, `conversations`, `tags`, `mentions`, `search`, `searches`, `tasks`, `replies`, `attachments`, `stats`, `store` or `metadata`. `calls` and `stickers` are read-only and have no permission key: `config set` answers with code 2. The bot's keys start with `bot`, for example `bot.messages.send`. `config set` rejects the unknown command key, including inside the entire `permissions` object, with code 2. If such a key is already in the file, commands do not run: the `configuration_error` names the key and the `config unset` command that removes it. `config show`, `set` and `unset` still work, so the file can be repaired.
+**The key is the command path**: `messages`, `messages.delete`, `messages.send`, `reactions`, `chats.members`, `contacts`, `account.devices.end`. It starts with a resource - `messages`, `reactions`, `polls`, `topics`, `chats`, `contacts`, `account`, `bot`, `conversations`, `tags`, `mentions`, `search`, `searches`, `tasks`, `replies`, `attachments`, `stats`, `store` or `metadata`. `calls` and `stickers` are read-only and have no permission key: `config set` answers with code 2. The bot's keys start with `bot`, for example `bot.messages.send`. `config set` rejects the unknown command key, including inside the entire `permissions` object, with code 2. If such a key is already in the file, commands do not run: the `configuration_error` names the key and the `config unset` command that removes it. `config show`, `set` and `unset` still work, so the file can be repaired.
 
 **A more specific key overrides its resource.** The example allows reading and deleting messages without confirmation, while denying other message writes. It does not restrict contacts, chats, reactions or other resources. `config show` displays effective permissions and their sources.
 
@@ -160,7 +168,7 @@ Permissions from file sections combine, but **the nearest section takes preceden
 
 This works both ways: `messages: allow` on a profile also overrides `messages.delete: deny` from `defaults`, and then deletion asks again, as by default.
 
-**By default, everything is allowed except for a few changes that are difficult to undo.** Asking: `messages.delete`, `bot.messages.delete`, `chats.delete`, `chats.clear`, `topics.enable`, `topics.delete`, and `account.sessions.end`. Automatic replies are not sent until you allow: `replies.send` - `deny`.
+**By default, everything is allowed except for a few changes that are difficult to undo.** Asking: `messages.delete`, `bot.messages.delete`, `chats.delete`, `chats.clear`, `topics.enable`, `topics.delete`, and `account.devices.end`. Automatic replies are not sent until you allow: `replies.send` - `deny`.
 
 ```sh
 max personal config set permissions.messages.delete allow     # удалять без вопроса

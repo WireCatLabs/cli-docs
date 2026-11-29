@@ -20,25 +20,37 @@ title: "Cómo usar tu cuenta personal"
 <a id="personas" />
 <a id="gráficos-de-estadísticas" />
 
-`max` le permite a usted o a su agente de IA leer y escribir en su cuenta MAX personal desde la terminal. Esta página es una descripción general, desde el inicio de sesión hasta la lectura, el envío y los grupos, en el orden en que lo necesita. Ábrelo cuando empieces a trabajar con `max`, o cuando quieras saber qué es posible antes de solicitar un agente. El bot, que funciona a través de la API oficial de Bot, se describe en la página [bot](./bot.md).
+Lee y ordena los chats de MAX desde la terminal, tú mismo o con un agente de IA: busca, responde, gestiona grupos y obtén resultados que un script puede procesar. Leer y buscar no marca los mensajes como leídos, y cada envío pasa comprobaciones: perfil de solo lectura, lista de destinatarios permitidos y límite por hora ([seguridad](./security.md)). El bot, que funciona a través de la API oficial de Bot, se describe en la página [bot](./bot.md).
 
-Aprenderás a identificar chats, leer y buscar sin marcar mensajes como leídos, enviar de forma segura y obtener resultados para scripts. La [referencia de comandos](./commands.md) enumera todos los comandos y opciones desde el programa; esta página explica cómo usarlos juntos.
-
-Términos de esta página:
-
-- **Perfil**: ajustes y sesión de una cuenta MAX local; se elige con la primera palabra ([perfil](#профиль--первое-слово)).
-- **Chat**: chat privado, grupo, canal o «Favoritos».
-- **Archivo local**: base de datos donde `max` guarda lo leído ([archivo local](./archive.md)).
-- **Comprobaciones de envío**: perfil de solo lectura, destinatarios permitidos y límite horario ([seguridad](./security.md)).
-- **`max personal serve`**: proceso que mantiene una conexión para los comandos del perfil.
+La primera palabra del comando es el perfil: una cuenta MAX en este ordenador, con su propio inicio de sesión y ajustes ([perfil](#профиль--первое-слово)). Un chat es cualquier conversación: chat privado, grupo, canal o «Favoritos». Todo lo leído lo guarda `max` en el archivo local de este ordenador ([archivo local](./archive.md)). Cada comando y opción está en la [referencia de comandos](./commands.md).
 
 Cada comando realiza una tarea, imprime el resultado y termina. Solo [`max personal serve`](./archive.md#новые-сообщения-сразу-max-serve-и-max-watch) mantiene conexión: lo inicia en segundo plano el primer comando que necesita MAX y se detiene tras 15 minutos sin actividad.
 
-Esto es una plantilla de sintaxis, no un comando para copiar. Sustituye los marcadores por los valores de los ejemplos siguientes.
+La plantilla de un comando no es un comando para copiar: sustituye los marcadores entre corchetes por valores, como en los ejemplos.
 
 ```text
 max [профиль] [опции] <ресурс> <действие> [аргументы]
 ```
+
+**En esta página:**
+
+1. ¿Qué se puede hacer?
+2. Lee un chat con tu agente
+3. Inicio
+4. Iniciar sesión
+5. El perfil es la primera palabra
+6. Cómo nombrar el chat
+7. Leer
+8. Enviar
+9. Grupos y canales
+10. Salida: tabla, JSON y códigos de retorno
+11. Conectar agente de IA
+12. Cómo se muestra una conversación
+13. Nuevos mensajes a medida que llegan
+14. Qué hizo el comando
+15. Archivo local
+16. Configuración y qué puede hacer el perfil
+17. Una persona
 
 ## ¿Qué se puede hacer?
 
@@ -96,7 +108,7 @@ La configuración puede tardar unos cinco minutos. El comando comprueba hasta ci
 
 ## Iniciar sesión
 
-Primer ejecución: `max personal setup`. Para reingreso explícito - `max personal session start qr`: aparecerá un código QR en el terminal, lo escanearás con la aplicación MAX y el token irá al llavero. Todos los métodos de inicio de sesión: [inicio de sesión, sesiones y perfiles](./sessions.md). Sin método, `max personal session start` **importa el token** recibido en el cliente oficial y lo coloca en el llavero del sistema operativo.
+Primer ejecución: `max personal setup`. Para reingreso explícito - `max personal session start qr`: aparecerá un código QR en el terminal, lo escanearás con la aplicación MAX y el token irá al llavero. Todos los métodos de inicio de sesión: [inicio de sesión, sesiones y perfiles](./sessions.md). Sin método, `max personal session start` **importa el token** recibido en el cliente oficial y lo coloca en el llavero del sistema.
 
 ```sh
 max personal session start
@@ -109,7 +121,7 @@ MAX token: ▏               # ввод не отображается
 pass show max/token | max personal session start
 ```
 
-Para CI y ejecuciones puntuales, `MAX_TOKEN` tiene prioridad sobre el almacén:
+Para CI y ejecuciones puntuales, `MAX_TOKEN` tiene prioridad sobre el llavero:
 
 ```sh
 MAX_TOKEN="$(cat /path/to/token)" max personal chats list
@@ -130,7 +142,7 @@ max session list                # все профили на этом компь
 ```
 
 ```sh
-max personal account sessions list       # где ещё выполнен вход
+max personal account devices list       # где ещё выполнен вход
 ```
 
 Cerrar sesión en MAX y olvidar la sesión en este ordenador:
@@ -195,7 +207,7 @@ max personal chats list 'unread_count>0' --offline # только чаты с н
 max personal chats show "Иван Петров"        # один чат: вид, непрочитанное, последнее сообщение, участники
 ```
 
-`chats show` responde con un objeto: campos de cadena de `chats list` y `members`: quién está en el chat excepto usted. Si no se conoce la composición, `members` se omite; `[]` significa una composición conocida y vacía. En un canal, MAX envía cuatro suscriptores entre miles, y hacerlos pasar por la composición del canal sería mentir. Grupos y canales - en [su sección](#группы-и-каналы).
+`chats show` responde con un objeto: campos de cadena de `chats list` y `members`: quién está en el chat excepto usted. Si no se conoce la composición, `members` se omite; `[]` significa una composición conocida y vacía. En un canal, MAX envía solo unos pocos suscriptores entre miles, así que `max` no los presenta como la composición del canal. Grupos y canales - en [su sección](#группы-и-каналы).
 
 ### Mensajes
 
@@ -315,7 +327,7 @@ Los modelos se guardan en un directorio compartido por MAX y Telegram; `WIRECAT_
 
 Tiempos en un portátil Ryzen AI 9 HX 470 con un hilo. Elige otro modelo para un comando con `--model parakeet-v3` o como predeterminado con `"transcribe_model": "parakeet-v3"` en `defaults`. Cada descarga se comprueba contra la suma incluida en `max`; si no coincide, no se instala.
 
-El texto se guarda bajo tu cuenta en la base compartida `wirecat.db`, usada por `messages list`, `messages transcribe`, `inbox`, `review` y MCP. Repetir con el id del chat y el mismo modelo responde de inmediato, sin red ni reconocimiento. Las transcripciones del antiguo caché de perfil no se migran; `--transcribe` las genera de nuevo. La grabación se descarga mediante la conexión de lectura y esta se cierra antes del reconocimiento local. No hace falta un segundo acceso. Se necesitan unos 700 MB de memoria (`parakeet-v3`, 1,3 GB).
+El texto se guarda bajo tu cuenta en la base compartida `wirecat.db`, usada por `messages list`, `messages transcribe`, `inbox`, `review` y MCP. Repetir con el id del chat y el mismo modelo responde de inmediato, sin red ni reconocimiento. La grabación se descarga mediante la conexión de lectura y esta se cierra antes del reconocimiento local. No hace falta un segundo acceso. Se necesitan unos 700 MB de memoria (`parakeet-v3`, 1,3 GB).
 
 Transcribir los mensajes de voz de los resultados del chat o de la bandeja de entrada en una ejecución:
 
@@ -343,7 +355,7 @@ max personal messages download -1000 100000000000000001 --output-dir ~/Downloads
 max personal messages download -1000 --all --output-dir ~/Downloads --pause 5s   # все файлы чата
 ```
 
-`--output` sigue siendo un nombre compatible para `--output-dir`; No puede especificar diferentes directorios al mismo tiempo. El directorio se crea si no existe. El JSON de un mensaje contiene `{items}`; JSONL: una entrada de archivo por línea. Con `--all`, el reinicio continúa omitiendo el progreso guardado; Los archivos ya guardados permanecen en su lugar.
+`--output` es un segundo nombre de `--output-dir`; No puede especificar diferentes directorios al mismo tiempo. El directorio se crea si no existe. El JSON de un mensaje contiene `{items}`; JSONL: una entrada de archivo por línea. Con `--all`, el reinicio continúa omitiendo el progreso guardado; Los archivos ya guardados permanecen en su lugar.
 
 El archivo conserva su nombre, el resto: `<id сообщения>-<номер>.<расширение>`. **El archivo existente no se sobrescribe**: el fallo aparece en `batch` y continúan los archivos independientes. El vídeo se guarda como MP4 más grande; Las llamadas, enlaces y stickers no se descargan, y habrá una línea sobre esto en stderr. Solo el propietario puede acceder a los archivos guardados (permiso 600). Las voces tienen `kind: voice` en JSON; la extensión del archivo adjunto sin nombre se selecciona mediante HTTP MIME. Envío de archivos, formatos y búsqueda por texto dentro de archivos - [adjuntos](./attachments.md).
 
@@ -555,7 +567,7 @@ max personal stats charts synthetic-group --chart-kind messages --by day --timez
 
 El JSON es `{item}` con la descripción del gráfico y, al guardar la imagen, también `file` con ruta y tamaño. La imagen se escribe solo en un archivo nuevo, sin sobrescribirla. Una fecha que falta sigue siendo un vacío y se indican datos incompletos en la descripción y la imagen. `membership` requiere eventos de chat en línea y no está disponible con `--offline`. A través de MCP `max_read` (`command: "stats charts"`) devuelve JSON desde el almacenamiento local, sin conectarse ni escribir archivos; `format: "png"` agrega una imagen PNG y JSON con `chart` y tamaño `image`. Las entradas y salidas no están disponibles en el mismo. La lectura está sujeta al permiso `messages`. `--jsonl` y la imagen de salida estándar no están disponibles.
 
-![Gráfico sobre datos ficticios](https://raw.githubusercontent.com/WireCatLabs/max-cli/v0.123.0/docs/images/stats-charts.png)
+![Gráfico sobre datos ficticios](https://raw.githubusercontent.com/WireCatLabs/max-cli/v0.124.0/docs/images/stats-charts.png)
 
 Clasificaciones de mensajes y autores: [métricas, puntuaciones y evidence](./rankings.md).
 
@@ -707,7 +719,7 @@ chosen}], closed, multiple, anonymous, voters}` en `item`; para `vote` y `close`
 
 web.max.ru no muestra encuestas: en lugar de una encuesta, dice "Actualizar MAX...". Cualquiera que lea el chat en un navegador no verá su encuesta, solo en la aplicación de su teléfono o computadora.
 
-Los demás ven tu voto si la encuesta no es anónima. El comando rechaza sin consultar MAX las encuestas cerradas, varias opciones donde solo se permite una, volver a votar si no está permitido y opciones desconocidas. Votar pasa las comprobaciones de una reacción; cerrar, las de una edición; crear, las de un mensaje. Crear y cerrar cuentan en `sends_per_hour`; votar y reaccionar no. No reintenta votos automáticamente. En `max personal mcp serve`, votar (`max_write`, `command: "polls vote"`) y crear (`command: "polls create"`) dependen de `permissions`; cerrar (`command: "polls close"`) requiere escritura en `polls.close` ([servidor MCP](./mcp.md)).
+Los demás ven tu voto si la encuesta no es anónima. El comando rechaza sin consultar MAX las encuestas cerradas, varias opciones donde solo se permite una, volver a votar si no está permitido y opciones desconocidas. Votar pasa las comprobaciones de una reacción; cerrar, las de una edición; crear, las de un mensaje. Crear y cerrar cuentan en `sends_per_hour`; votar y reaccionar no. No reintenta votos automáticamente. En `max personal mcp serve`, votar (`max_write`, `command: "polls vote"`) y crear (`command: "polls create"`) dependen de `permissions`; cerrar (`command: "polls close"`) requiere el permiso de escritura `polls.close` ([servidor MCP](./mcp.md)).
 
 ### Editar, reenviar, anclar, eliminar
 
@@ -862,7 +874,7 @@ max personal calls list                              # звонки, новые 
 ```
 
 ```sh
-max personal account sessions end --others --yes     # выйти везде, кроме этого сеанса — и на телефоне
+max personal account devices end --others --yes     # выйти везде, кроме этого сеанса — и на телефоне
 ```
 
 ```sh
@@ -891,7 +903,7 @@ Los cambios en los contactos en JSON devuelven `{item}` con `operation_id`: `add
 
 `chats folders create` y `update` en JSON corresponden a `{item: {operation_id, folder}}` y `delete` corresponden a `{item: {operation_id, folder_id}}`. `list` devuelve una página con carpetas. Para `update` debe especificar al menos una edición: `--title`, `--add` o `--remove`. La carpeta se puede llamar por su identificación o nombre exacto; si los nombres se repiten, use la identificación de `list`.
 
-`account update` en JSON corresponde a `{item: {operation_id, account}}`: la tarjeta contiene `id`, `name`, `username` (para MAX - `null`) y un `phone` enmascarado. La descripción posterior al cambio se puede leer a través de `account show`. Se acepta foto de perfil en JPG, JPEG, PNG o WebP. `account sessions end --others --yes` devuelve `{item: {operation_id, sessions}}`: las sesiones que quedan. Si la finalización se realiza correctamente y no se puede guardar un nuevo token o leer las sesiones restantes, el comando informa un error, pero el registro indica que la acción ya se completó.
+`account update` en JSON corresponde a `{item: {operation_id, account}}`: la tarjeta contiene `id`, `name`, `username` (para MAX - `null`) y un `phone` enmascarado. La descripción posterior al cambio se puede leer a través de `account show`. Se acepta foto de perfil en JPG, JPEG, PNG o WebP. `account devices end --others --yes` devuelve `{item: {operation_id, sessions}}`: las sesiones que quedan. Si la finalización se realiza correctamente y no se puede guardar un nuevo token o leer las sesiones restantes, el comando informa un error, pero el registro indica que la acción ya se completó.
 
 ### Botones de bot
 
@@ -1062,7 +1074,7 @@ max personal chats rules unset "Поход" consent.delete          # верну
 
 Las reglas se guardan localmente junto a la configuración; la respuesta indica el archivo. El primer `set` guarda todas las reglas predeterminadas. Puedes editarlo manualmente; `rules show` avisa si hay errores.
 
-De forma predeterminada, ninguna regla actúa; solo informa (`report`). Una regla también puede hacer lo siguiente: `delete` elimina un mensaje y `remove` elimina a una persona. El nivel de permiso se establece por separado para cada acción (`consent.delete`, `consent.remove`): `deny`, nunca; `readonly`, solo informar; `ask`, preguntar (predeterminado); `allow`, sin preguntar. `--allow-dangerous` permite acciones de nivel `ask` durante esa ejecución. Los antiguos `forbid`, `flag` y `confirm` de los archivos se leen como `deny`, `ask` y `ask`.
+De forma predeterminada, ninguna regla actúa; solo informa (`report`). Una regla también puede hacer lo siguiente: `delete` elimina un mensaje y `remove` elimina a una persona. El nivel de permiso se establece por separado para cada acción (`consent.delete`, `consent.remove`): `deny`, nunca; `readonly`, solo informar; `ask`, preguntar (predeterminado); `allow`, sin preguntar. `--allow-dangerous` permite acciones de nivel `ask` durante esa ejecución. Las palabras `forbid`, `flag` y `confirm` del archivo de configuración se leen como `deny`, `ask` y `ask`.
 
 ### Verificación grupal
 
@@ -1110,9 +1122,9 @@ max personal chats list --json
 
 Junto a ellas pueden aparecer `next`, los comandos que conviene ejecutar después (la página siguiente la indica el paso `page.next`), y `missing`, lo que falta en la respuesta y por qué. Las claves van en snake_case.
 
-`--all` y `--offline` usan **el mismo** objeto; `--all` incluye `has_more: false`. La forma no indica el origen: eso corresponde a códigos y diagnóstico.
+`--all` y `--offline` usan **el mismo** objeto; `--all` incluye `has_more: false`.
 
-`has_more` indica si puede haber otra página, no el total. Es exacto para chats y contactos contados localmente; si MAX no proporcionó todos los chats, la última página indica `has_more: true`. ⚠ **En mensajes describe nuestra copia, no todo el chat**: MAX no informa de si existen mensajes anteriores. Una página completa se toma como indicio de que hay más; tras una página corta, `max` solicita un mensaje anterior, porque una página corta también puede aparecer en medio de una conversación.
+`has_more` indica si hay otra página, no cuántas filas hay en total. Es exacto para chats y contactos contados localmente; si MAX no proporcionó todos los chats, la última página indica `has_more: true`. ⚠ **En mensajes describe nuestra copia, no todo el chat**: MAX no informa de si existen mensajes anteriores. Una página completa se toma como indicio de que hay más; tras una página corta, `max` solicita un mensaje anterior, porque una página corta también puede aparecer en medio de una conversación.
 
 En la terminal, la línea sobre la página siguiente va **a stderr**: stdout transporta datos en cualquier modo, pero la punta de la hoja no transporta datos.
 
@@ -1179,7 +1191,7 @@ Las horas son locales y separadores por día. `вы` son tus mensajes; si falta 
 
 ## Qué hizo el comando
 
-De forma predeterminada, solo se registran los inicios que terminan con error ([diagnostic](./diagnostics.md)). Dos cosas distintas implican el diagnóstico:
+Cada ejecución se registra sola: una correcta se guarda 7 días, una fallida 30 ([diagnostic](./diagnostics.md)). `max personal config set record false` deja solo las fallidas. Dos opciones muestran y guardan los detalles de una ejecución:
 
 ```sh
 max personal chats list --trace      # показать, ничего не сохраняя
@@ -1196,7 +1208,7 @@ max personal chats list --record       # сохранить, ничего не �
 ← session.login     op 19  seq 2  213ms  48.0 kB  25 chats  6 contacts
 ```
 
-`--record` guarda lo mismo durante 30 días:
+`--record` guarda lo mismo en el directorio de la ejecución:
 
 ```sh
 max personal runs list                 # что делалось, новое сверху

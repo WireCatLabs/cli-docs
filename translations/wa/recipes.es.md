@@ -2,21 +2,26 @@
 title: "Tareas para tu agente"
 ---
 
-Usa esta página cuando desee que tu agente de IA (por ejemplo, Claude Code, Codex, Cursor o Gemini CLI) realice un trabajo regular con tu WhatsApp: un resumen matutino, un informe sobre un chat, quién debe qué, qué no ha respondido. Cada receta le proporciona una solicitud para copiar, los comandos que el agente puede ejecutar y si escribe algo en WhatsApp. Al final, puede ejecutar el agente según una programación, con límites que no puede eludir.
+Deja que tu agente de IA haga un trabajo regular con tu WhatsApp: un resumen matutino, un informe sobre un chat, quién debe qué, qué no has respondido. Cada receta te da una solicitud para copiar, los comandos que el agente puede ejecutar y si escribe algo en WhatsApp, y puedes ejecutar el agente según una programación, con límites que no puede eludir.
 
-Términos en esta página:
+El agente, como Claude Code, Codex, Cursor o Gemini CLI, aprende `wa` gracias a su skill, un archivo que `wa skill install` pone donde el agente lo busca. Una aplicación sin terminal, como Claude Desktop, llega a `wa` en cambio a través del servidor MCP `wa personal mcp serve`. Para una programación, el agente se ejecuta en modo sin interfaz: toma una solicitud, la ejecuta y sale (`claude -p` o `codex exec`), iniciado por cron, el programador integrado en Linux y macOS.
 
-- **Agente**: un programa de inteligencia artificial que ejecuta comandos en tu ordenador por ti.
-- **Habilidad**: un archivo que le indica al agente cómo usar `wa`. `wa skill install` lo pone donde el agente lo busca.
-- **Cliente MCP**: una aplicación de IA sin terminal, como Claude Desktop. Llega a `wa` a través del servidor MCP
-  `wa personal mcp serve` en lugar de ejecutar comandos.
-- **Modo sin cabeza**: el agente toma una solicitud, la ejecuta y sale, sin conversación. Código Claude lo llama
-  Modo `-p`; El Códice lo llama `codex exec`.
-- **cron**: el programador integrado en Linux y macOS. Inicia un comando en momentos establecidos.
+**En esta página:**
+
+1. Qué hacen las recetas
+2. Una vez, primero
+3. Qué puede hacer el agente
+4. Ejecutando según un horario
+5. Resumen de la mañana
+6. Informe semanal sobre un chat
+7. ¿Quién debe qué?
+8. Lo que no has respondido
+9. Encuentra algo que se dijo
+10. Redactar una respuesta
 
 ## Qué hacen las recetas
 
-Cada receta a continuación lee el almacén local, que `wa personal serve` mantiene completa desde tu teléfono. Las lecturas nunca se conectan a WhatsApp, por lo que se ejecutan junto a `serve`.
+Cada receta lee el almacén local, que `wa personal serve` mantiene completa desde tu teléfono. Las lecturas nunca se conectan a WhatsApp, por lo que se ejecutan junto a `serve`.
 
 | Receta | Escribe a WhatsApp | Se adapta a un horario |
 |---|---|---|
@@ -70,7 +75,7 @@ wa personal recipients add 100000000000001@lid   # and only to the chats on this
 
 **Nunca de forma masiva, nunca a extraños.** WhatsApp prohíbe las cuentas que envían a muchas personas a la vez o a números que nunca les escribieron. Ninguna receta aquí se envía sola.
 
-**La lectura no revela nada.** Ningún comando en las recetas siguientes marca nada leído: nadie ve que el agente abrió un chat. Solo `chats mark-read` envía un recibo de lectura.
+**La lectura no revela nada.** Ningún comando en estas recetas marca nada leído: nadie ve que el agente abrió un chat. Solo `chats mark-read` envía un recibo de lectura.
 
 ## Ejecutando según un horario
 

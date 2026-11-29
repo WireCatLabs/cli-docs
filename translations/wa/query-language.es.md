@@ -2,18 +2,24 @@
 title: "Lenguaje de consultas"
 ---
 
-Si utilizas un agente de IA con `wa`, no necesitas aprender este lenguaje: describe lo que quieres con palabras sencillas y el agente escribe la consulta. Esta página es para personas que escriben búsquedas por sí mismas y para cualquiera que desee todos los filtros: operadores exactos, todos los campos, ajustes preestablecidos, reglas de fecha y límites.
+Escribe tú mismo búsquedas exactas, con todos los filtros: operadores, campos, ajustes preestablecidos, reglas de fecha y límites. Con un agente de IA no necesitas nada de esto: describe lo que quieres con palabras sencillas y el agente escribe la consulta.
 
-Es la referencia para las consultas de `wa personal search messages`, `wa personal search all`, `wa personal stats messages show` y búsquedas guardadas. Para ejemplos cotidianos, comience con [búsqueda](./search.md).
-
-Términos utilizados en esta página:
-
-- **Consulta**: el texto que buscas, por ejemplo `invoice from:me date:7d`.
-- **Campo**: un nombre y dos puntos que limitan una parte de la consulta a una propiedad de un mensaje, como `from:` (el remitente) o `date:` (cuando se envió). Las palabras sin campo buscan en el texto del mensaje.
-- **Operador**: palabra o signo que une condiciones, como `AND`, `OR` y `NOT`.
-- **Formas de palabras**: la misma palabra con diferentes terminaciones. `piso` y `pisos` son formas de una palabra.
+Una consulta como `invoice from:me date:7d` funciona en `wa personal search messages`, `wa personal search all`, `wa personal stats messages show` y las búsquedas guardadas. Las palabras sin campo buscan en el texto del mensaje. Un campo es un nombre y dos puntos, como `from:` (el remitente) o `date:` (cuando se envió), y limita una parte de la consulta a una propiedad de un mensaje. Los operadores como `AND`, `OR` y `NOT` unen condiciones, y una búsqueda también encuentra las otras formas de una palabra, así que `piso` también encuentra `pisos`. Para ejemplos cotidianos, comience con [búsqueda](./search.md).
 
 El idioma es compartido por cada CLI de WireCat. Es un perfil estricto de la sintaxis de consulta de Apache Lucene: palabras, frases, Y/O/NO, grupos, campos, rangos, comodines acotados y expresiones regulares. "Estricto" significa que cualquier cosa que no admita es un error y nunca se ignora silenciosamente. La [referencia completa](https://github.com/WireCatLabs/cli-core/blob/main/docs/search/query-language.md) (en ruso) tiene las tablas generadas de campos, operadores, ajustes preestablecidos y límites, y ejemplos ejecutables.
+
+**En esta página:**
+
+1. Qué puede hacer
+2. Operadores
+3. Campos
+4. Menciones
+5. Preajustes
+6. Fechas
+7. Palabras, comodines y expresiones regulares
+8. La respuesta
+9. Sobre MCP
+10. Siguiente
 
 ## Qué puede hacer
 

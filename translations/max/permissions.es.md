@@ -2,15 +2,18 @@
 title: "Permisos"
 ---
 
-Esta página es necesaria antes de permitir que un agente de IA, script u otra persona trabaje con su cuenta MAX a través de `max`. Te muestra cómo decidir para cada perfil qué sólo se puede leer, qué se puede preguntar antes y qué se puede hacer sin que te lo pregunten. Después de leerlo, puedes hacer que el perfil sea de solo lectura, permitir una acción, como enviar, y sabrás qué controles siguen vigentes.
+Decide para cada perfil qué puede solo leer un agente de IA, un script u otra persona, antes de qué debe preguntarte y qué puede hacer sin preguntar. Haz que el perfil sea de solo lectura o permite una sola acción, como enviar. La lista de destinatarios y el límite por hora se aplican igualmente.
 
-Palabras que aparecen en la página:
+Un perfil es un conjunto de ajustes con nombre para una cuenta o un bot, por ejemplo `work` ([perfiles y bots](./profiles.md)). Una clave de permiso es el nombre de un comando o grupo de comandos, por ejemplo `messages` o `messages.send`. Cuanto más larga es la clave, más precisa es. El nivel de acceso dice qué pasa al ejecutar el comando: `deny`, `readonly`, `ask` o `allow`. Empieza por la lectura y permite los cambios cuando los necesites.
 
-- **Perfil** es un conjunto de configuraciones con nombre para una cuenta o bot, por ejemplo `work` ([perfiles y bots](./profiles.md)).
-- **Clave de permiso**: el nombre de un comando o grupo de comandos, por ejemplo `messages` o `messages.send`. Cuanto más larga sea la clave, más precisa será.
-- **Nivel de acceso** - qué sucede cuando se ejecuta el comando: `deny`, `readonly`, `ask` o `allow`.
+**En esta página:**
 
-Comience leyendo y permita cambios según sea necesario.
+1. Elegir un nivel de acceso
+2. Permitir una acción
+3. Permisos del bot
+4. Limitar los destinatarios y los envíos repetidos
+5. Cambiar temporalmente los permisos del servidor MCP
+6. Limitaciones y reglas detalladas
 
 ## Elegir un nivel de acceso
 
@@ -37,7 +40,7 @@ max work config set permissions.messages readonly
 
 Una clave más específica tiene prioridad: `permissions.messages.send ask` mantiene la confirmación antes de enviar en el terminal. Por MCP no hay pregunta, y el envío del agente sigue adelante. Para prohibir el envío, establece esta clave en `readonly`. Comprueba las demás excepciones con `config show`.
 
-Estos son derechos de mensajes. Las reacciones y la gestión del chat tienen claves independientes. Todas las claves y un perfil de solo lectura de ejemplo se encuentran en [directorio de derechos de acceso](./configuration-reference.md#права-доступа).
+Estos son los permisos de mensajes. Las reacciones y la gestión del chat tienen claves independientes. Todas las claves y un perfil de solo lectura de ejemplo se encuentran en la [referencia de permisos](./configuration-reference.md#права-доступа).
 
 ## Permisos del bot
 

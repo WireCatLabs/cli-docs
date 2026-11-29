@@ -2,9 +2,9 @@
 title: "Perfiles"
 ---
 
-Un **perfil** es el nombre de un dispositivo vinculado de `wa` en esta computadora: una cuenta de WhatsApp, con sus propias claves y su propia configuración. `wa` nunca elige uno por ti: un comando que usa una cuenta nombra tu perfil como la primera palabra (`wa personal chats list`) o mediante `WA_PROFILE`, siempre, incluso con una sola cuenta.
+Usa una segunda cuenta de WhatsApp, o da a tu agente de IA menos permisos que los tuyos, dándole a cada uno su propio perfil. Un perfil es el nombre de un dispositivo vinculado de `wa` en esta computadora: una cuenta de WhatsApp, con sus propias claves y su propia configuración.
 
-Lee esta página si quieres una segunda cuenta o que tu agente de IA tenga menos permisos que tú. Al terminar, sabrás cómo elegir un perfil para un comando y cómo darle su propia configuración.
+`wa` nunca elige uno por ti: un comando que usa una cuenta nombra su perfil como la primera palabra (`wa personal chats list`) o mediante `WA_PROFILE`, siempre, incluso con una sola cuenta.
 
 ## Qué puedes hacer con perfiles
 

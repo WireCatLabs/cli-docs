@@ -172,7 +172,7 @@ tg agent config set permissions.messages.send allow
   сохраненное расписание по имени.
 
 У команд `store backup|restore`, `server start|stop|restart`, загрузки моделей,
-`schedule run`, `doctor reports create` и `account sessions end` есть собственные ключи разрешений со значением `ask` по умолчанию. Сервер предлагает их
+`schedule run`, `doctor reports create` и `account devices end` есть собственные ключи разрешений со значением `ask` по умолчанию. Сервер предлагает их
 агенту; подтверждениями управляет приложение MCP. В `tg commands --json` команда, не предлагаемая через MCP, отмечена
 `mcp: false`, а у долгой команды вместо этого есть поле `lifetime`. Прямым операциям `bot api` требуется отдельное [разрешение](./permissions.md#raw-bot-api-calls).
 

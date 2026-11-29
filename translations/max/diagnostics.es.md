@@ -7,14 +7,24 @@ title: "Diagnóstico: qué hizo un comando"
 <a id="usar-los-registros" />
 <a id="referencia-para-scripts" />
 
-Esta página es necesaria cuando un comando falla, se congela o tarda demasiado y desea comprender por qué. Una vez que lo haya leído, podrá ver las solicitudes del comando mientras funcionan, guardar un registro de ejecución, probar la instalación y enviar un informe de problemas que no incluya ningún texto de mensaje.
+Entiende por qué un comando falló, se congeló o tarda demasiado: mira sus solicitudes a MAX mientras funciona, guarda un registro de cada ejecución y envía un informe de problemas que no incluye ningún texto de mensaje.
 
-Palabras que aparecen aquí:
+Una ejecución es una llamada a `max`, desde el inicio hasta la salida. Un registro de ejecución es un directorio con el comando, el resultado y una línea para cada solicitud a MAX. Las líneas de las solicitudes nunca contienen textos de mensajes, nombres ni títulos. La línea de comandos el registro puede guardarla tal como la escribiste, pero sin secretos ([más detalles](#что-вы-набрали)). `max personal doctor` comprueba la instalación: versión, inicio de sesión, configuración y archivo local. Un informe de problema es un archivo JSON de la respuesta de `doctor` y de una ejecución fallida, y se adjunta a un problema en GitHub.
 
-- **Ejecución** - una llamada `max`, desde el inicio hasta la salida.
-- **Registro de ejecución**: el directorio donde se almacena lo que hizo un ejecución: comando, total y una línea para cada solicitud a MAX. Las líneas de las solicitudes nunca contienen textos de mensajes, nombres ni títulos. La línea de comandos el registro puede guardarla tal como la escribiste, pero sin secretos ([más detalles](#что-вы-набрали)).
-- **`max personal doctor`** comprueba la instalación: versión, entrada, configuración y archivo local.
-- **Informe de problema**: un archivo JSON de la respuesta `max personal doctor` y un inicio fallido. Está adjunto a un problema en GitHub.
+**En esta página:**
+
+1. Qué se puede hacer
+2. Mostrar: `--trace`
+3. Guardar: `--record`
+4. Cada ejecución se guarda sola
+5. Cómo registrar menos
+6. Conservación
+7. Lo que escribiste
+8. Lo que nunca se registra
+9. Verificar instalación: `max personal doctor`
+10. Informe de problemas
+11. Qué hacer con los registros
+12. Buscar errores y ejecuciones parciales
 
 ## ¿Qué se puede hacer?
 
@@ -226,11 +236,6 @@ done
 
 `max personal runs show` imprime los mismos eventos en una tabla, sin campos de servicio, que se repiten en cada línea; de lo contrario, la tabla se sale del borde derecho de la pantalla antes de alcanzar las duraciones. El archivo completo, con los campos de servicio, se encuentra en el directorio que imprime `max personal runs path`.
 
-## Siguiente paso
-
-- [Qué significa el error y qué hacer](./troubleshooting.md)
-- [Lo que generalmente termina en el disco](./security.md)
-
 ## Buscar errores y ejecuciones parciales
 
 ```sh
@@ -248,3 +253,8 @@ Las ejecuciones parciales se conservan por defecto salvo que se desactive explí
 En MCP llama a `max_read` con `command: "search runs"`; `arguments` acepta `query` (con las condiciones y los límites de tiempo), `limit` y `page`.
 Solo lee registros del perfil activo, no conecta con MAX ni abre los logs sin filtrar de trabajos en segundo plano.
 El resultado completo del comando parcial nombra los elementos fallidos y sus códigos de error; el registro conserva solo identificadores y códigos seguros.
+
+## Siguiente paso
+
+- [Qué significa el error y qué hacer](./troubleshooting.md)
+- [Lo que generalmente termina en el disco](./security.md)

@@ -172,7 +172,7 @@ ofrecen nunca, y los ejecutas en una terminal:
   ejecuta una programación guardada por su nombre.
 
 Los comandos `store backup|restore`, `server start|stop|restart`, las descargas de modelos,
-`schedule run`, `doctor reports create` y `account sessions end` tienen claves de permisos propias, con `ask` por defecto. Se ofrecen al agente;
+`schedule run`, `doctor reports create` y `account devices end` tienen claves de permisos propias, con `ask` por defecto. Se ofrecen al agente;
 la aplicación MCP controla la aprobación. En `tg commands --json`, un comando que MCP no ofrece lleva
 `mcp: false`, y uno de larga duración lleva un `lifetime` en su lugar. Las operaciones directas de `bot api` necesitan un [permiso](./permissions.md#raw-bot-api-calls) explícito.
 

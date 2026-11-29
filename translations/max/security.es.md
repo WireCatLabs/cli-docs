@@ -1,18 +1,30 @@
 ---
-title: "Seguridad y datos guardados"
+title: "Seguridad en MAX: qué llega al disco y a la red"
 ---
 
 <a id="si-el-equipo-cae-en-otras-manos" />
 
-Lea esta página antes de darle acceso a un agente o script de IA a su cuenta MAX a través de `max`, o cuando quiera saber qué almacena `max` en su computadora. Ella explica dónde se almacena la entrada, qué escribe `max` en el disco, con qué servidores contacta, qué detiene el envío no deseado y qué hacer si se filtra el token. Después de leerlo, podrás evaluar lo que puede hacer alguien con acceso a esta computadora, o un agente con acceso a `max`.
+Conoce lo que puede hacer alguien con acceso a este ordenador, o un agente con acceso a `max`: dónde se guarda el inicio de sesión, qué llega al disco, con qué servidores se conecta `max`, qué detiene un envío no deseado y qué hacer si se filtra el token.
 
-Palabras que aparecen en la página:
-
-- **Token** es una cadena que te mantiene en tu cuenta MAX. Quien la tiene usa la cuenta.
-- **Archivo local compartida**: una base de datos en su computadora donde `max` y `tg` almacenan los mensajes leídos. Es común a ambas herramientas y no está cifrado.
-- **Protección contra envío**: verifica que cada cambio se realice antes de ingresar a MAX: derechos, lista de destinatarios permitidos y límite de envío por hora.
+El token es la cadena que te mantiene en la cuenta de MAX: quien lo tiene usa la cuenta. `max` y `tg` guardan los mensajes leídos en un archivo local compartido en tu ordenador, y no está cifrado. Cada cambio pasa por la protección de envíos antes de llegar a MAX: los permisos, la lista de destinatarios permitidos y el límite de envíos por hora.
 
 Lo común a `max` y `tg` (el archivo local de las conversaciones, la protección de envíos, los permisos del agente, el texto ajeno en pantalla, lo que ven otros en el comando y cómo informar de una vulnerabilidad) se describe en la [página común de seguridad](https://wirecat.dev/ru/docs/security). Aquí está lo que afecta solo a MAX.
+
+**En esta página:**
+
+1. Resumen: qué protege
+2. Dónde se guarda el token
+3. Otros datos en disco
+4. Protección de envíos
+5. Qué no hace la herramienta
+6. Texto ajeno en pantalla
+7. Qué ven otros procesos
+8. Qué sale por la red
+9. Condiciones de MAX y tu cuenta
+10. Inicio de sesión con navegador
+11. Protocolo no oficial
+12. Uso personal
+13. Si se filtra el token
 
 ## Resumen: qué protege
 
@@ -86,7 +98,7 @@ En los ejemplos de abajo, `agent` es el nombre de un perfil que creaste aparte p
 en el registro es más corta: la clave del comando (`messages.send`) y el tipo de escritura, y el chat solo si el comando indica su id numérico.
 `--dry-run` con `MAX_READ_ONLY` da la misma negativa y no escribe en el registro.
 
-**Los bots tienen claves propias `bot.*`, como `bot.messages.send`.** Usan los mismos niveles. Los ajustes comunes y las capas `bot.defaults`/`bot.profiles` se resuelven en el mismo orden; `config show --bot` muestra los permisos efectivos.
+**Los bots tienen claves propias `bot.*`, como `bot.messages.send`.** Usan los mismos niveles. Los ajustes comunes y las capas `bot.defaults`/`bot.profiles` se resuelven en el mismo orden; `config show --bot` muestra los permisos vigentes.
 
 Cada bot tiene destinatarios (`max <имя> bot recipients add <чат>`) y registro (`max <имя> bot sends list`) propios. **Toda** escritura pasa por ellos, incluidos `messages send`, `messages pin` y `bot api`, para evitar eludir controles con API genérica. Edición y eliminación reciben primero el chat; `max` consulta el mensaje y rechaza si pertenece a otro. No hace esa comprobación para `user:<id>`. Registra chat, tipo, resultado y longitud, nunca texto. No hay límite por hora de bots hasta definirlo en `bot`: `max <имя> config set --bot sends_per_hour 200`.
 
@@ -101,7 +113,7 @@ La lista es opcional: sin destinatarios añadidos, cualquier chat; activa pero v
 ## Qué no hace la herramienta
 
 - **No marca como leído sin preguntar.** “Obtener historial” y “marcar como leído” son operaciones de protocolo diferentes. El segundo lo envían únicamente `max personal chats mark-read`; leerlo no lo envía.
-- **No envía cambios sin que se soliciten.** Las operaciones que cambian el estado remoto son `messages send|edit|delete|forward|pin|unpin|press`, `reactions add|remove`, `polls vote|close|create`, `contacts add|remove|import|rename|block|unblock`, `account update`, `account sessions end`, `session end`, `chats join|leave|create|update|start|app`, `chats members|admins …`, `chats requests confirm|reject`, `chats links reset`, `chats folders create|update|delete|order`, `chats moderate` (dentro de las reglas del grupo) y `chats mark-read`. Cada una realiza la acción indicada. `max commands --json` las identifica mediante `effects.remote: "write"`.
+- **No envía cambios sin que se soliciten.** Las operaciones que cambian el estado remoto son `messages send|edit|delete|forward|pin|unpin|press`, `reactions add|remove`, `polls vote|close|create`, `contacts add|remove|import|rename|block|unblock`, `account update`, `account devices end`, `session end`, `chats join|leave|create|update|start|app`, `chats members|admins …`, `chats requests confirm|reject`, `chats links reset`, `chats folders create|update|delete|order`, `chats moderate` (dentro de las reglas del grupo) y `chats mark-read`. Cada una realiza la acción indicada. `max commands --json` las identifica mediante `effects.remote: "write"`.
 - **La eliminación por defecto requiere confirmación.** El nivel `ask` para `messages.delete` requiere una respuesta en el terminal o `--allow-dangerous`; explícito `allow` realiza la eliminación sin lugar a dudas. Para eliminar a todos también necesitas `--for-everyone`; La herramienta MCP general no lo permite.
 - **No toma el número de teléfono de la línea de comando.** `contacts lookup` lo solicita o lo lee desde la tubería, `contacts import` - desde el archivo: la línea de comando es vista por `ps` y el historial del shell. No hay ningún número en los errores, el registro de envío y los registros de inicio, y `max personal session start` y `max personal account show` lo muestran oculto.
 - **No escribe mensajes en el registro.** Ni en forma recortada ni en hash - consulte [diagnóstico](./diagnostics.md).
@@ -177,7 +189,7 @@ max personal session end        # выйти из MAX и забыть локал
 
 `session end` termina esta sesión en el servidor de MAX, por lo que un token filtrado deja de funcionar. Si MAX no responde, el comando lo indica y conserva el token; repite el comando.
 
-`max personal account sessions end --others --yes` cierra **todas las demás** sesiones, también el móvil, donde tendrás que iniciar sesión otra vez. No permite cerrar una concreta: MAX no les da identificador. Si MAX renueva el token actual, `max` lo guarda antes de confirmar.
+`max personal account devices end --others --yes` cierra **todas las demás** sesiones, también el móvil, donde tendrás que iniciar sesión otra vez. No permite cerrar una concreta: MAX no les da identificador. Si MAX renueva el token actual, `max` lo guarda antes de confirmar.
 
 ## Siguiente paso
 

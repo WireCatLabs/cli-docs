@@ -2,16 +2,27 @@
 title: "Local storage: contents, updates and exports"
 ---
 
-`max` saves every message it reads on your computer. Use this page to keep saved history complete and current: search months back, let an agent answer without a connection, or export a chat to a file.
+Search months back, let an agent answer without a connection to MAX and export a chat to a file: all of this works from the local archive. `max` saves every message it reads on your computer, and here you make that copy complete and current.
 
-You will learn what `max` saves and where, how to download older chat history, keep the local archive current while you are away, export and back it up, and check its condition.
+The local archive is one SQLite database file with the chats, messages and contacts that `max` has seen. Search, export and `--offline` answer from it without asking MAX. Reading a chat saves only what was read, and `messages sync` fills in older messages page by page. Coverage is the periods of chat history the archive holds without gaps. New messages, edits and deletions are saved as they arrive by `max personal serve`, a process that keeps one connection to MAX.
 
-Terms used below:
+**On this page:**
 
-- **Local archive** — a SQLite database file on this computer containing chats, messages and contacts seen by `max`. Search, export and `--offline` read it without contacting MAX.
-- **Download history** (`messages sync`) — fill the archive with older chat messages, page by page. Reading a chat saves only the messages read; downloading fills the rest.
-- **Coverage** — which periods of chat history the archive holds without gaps.
-- **`max personal serve`** — a `max` process that keeps one connection to MAX and saves new messages, edits and deletions as they arrive.
+1. What you can do
+2. Check and fill one chat
+3. What is stored
+4. How much is saved
+5. Download history
+6. Search
+7. Conversations within a group
+8. Export to a file
+9. Messages for a chat summary
+10. Answer without connecting: `--offline`
+11. Live messages: `max serve` and `max watch`
+12. Status, backup and recovery
+13. Archive maintenance
+14. Archive compatibility with other versions
+15. Independent file copies
 
 ## What you can do
 
@@ -65,7 +76,7 @@ If the download stops at a limit or a provider wait, run it again to continue, t
 
 ## What is stored
 
-`chats list|show` and `contacts list|show` save retrieved data in the shared local archive also used by `tg`. Messages read or downloaded by `max personal messages sync` go there too. `max personal store info` shows its path. It starts filling on the first run without `--offline` after the update. The earlier, separate `max` archive is not migrated: download its history again. The old profile cache is no longer opened; `max personal doctor` shows its path if the file remains.
+`chats list|show` and `contacts list|show` save retrieved data in the shared local archive also used by `tg`. Messages read or downloaded by `max personal messages sync` go there too. `max personal store info` shows its path. The archive grows with every run without `--offline`.
 
 Normal commands still query MAX: login already returns chats and contacts, so answering only from the archive would deliberately miss changes. `chats show` obtains group settings (`description`, `access`, `settings`) only from MAX, so `--offline` responses omit them.
 
@@ -259,12 +270,12 @@ In `watch --jsonl`, each data record has the form `{"type":"item","data":…}`. 
 
 - **After updating `max`**, an automatically started server replaces itself with the new version. A manually started server keeps its old version until restarted. `max personal server status` shows this; `max personal server restart` fixes it.
 - **Running as a service.** After `max personal server install`, `max personal server start` and `max personal server stop` control the server through systemd or launchd. The service runs `max personal serve` as a manual server, without an idle timeout. If MAX rejects login, the service **does not** restart it: every retry would be another account login. If the keyring is still locked (right after boot, before you log in), the server exits with code 12 and the service retries every 30 seconds. `max personal server status` shows the service, where its log is, and `starts_at_login`.
-- **The service is enabled.** `max personal server install` enables it, so the server starts at every login and after a reboot. To enable a service that an earlier `max` installed, run `max personal server install` again. A service from a max source checkout (with its own `MAX_*_DIR` folders) is written but not enabled.
+- **The service is enabled.** `max personal server install` enables it, so the server starts at every login and after a reboot. A service from a max source checkout (with its own `MAX_*_DIR` folders) is written but not enabled.
 - **After downtime, the server catches up on what it missed.** 30 seconds after it connects, it reads the chats that have messages newer than the ones in the local copy when it started: no more than 7 days back, up to 500 messages per chat, and for at most 5 minutes. After more than a week of downtime, run `max personal messages sync --all` once.
 - **One server per profile.** A second `max personal serve` for that profile refuses to start. The socket lives beside profile state with permissions 600, so only the owner can listen.
 - **Network behavior matches a web.max.ru tab:** a ping every 30 seconds, replies to MAX pings and acknowledgements for incoming messages. It **does not mark messages as read** or send messages.
 - **If MAX disconnects**, the server reconnects after 1, 2, 4… seconds, with the delay capped at one minute. `max personal watch` reports this on stderr. If MAX no longer accepts the token, the server stops with an authentication error.
-- **All clients share one MAX connection per profile.** Commands, `max personal mcp serve` and `max personal watch` do not log in independently: reads, sends and reactions use the server's connection. Send safeguards still run in the command. If no server exists, the command starts one and waits. With `serve: false` and no server, the command connects itself. A second server refuses before logging in.
+- **All clients share one MAX connection per profile.** Commands, `max personal mcp serve` and `max personal watch` do not log in independently: reads, sends and reactions use the server's connection. Send safeguards run in the command itself. If no server exists, the command starts one and waits. With `serve: false` and no server, the command connects itself. A second server refuses before logging in.
 - The server keeps its session state current when messages arrive, a chat is read on your phone or a chat changes. If MAX reports something it cannot apply, such as deleted messages, it logs in again in the background, at most once a minute.
 - **With `--events`, the `data` field holds an event:** `{"event": "message", "message": …}`, `{"event": "edit", "message": …}`, `{"event": "delete", "chat_id", "chat_title", "message_id"}`, `{"event": "reaction", "chat_id", "chat_title", "message_id", "reactions"}`, `{"event": "read", "chat_id", "chat_title", "user_id", "up_to_time", "unread_count"}` records who read through that message time, including the owner on another device; `{"event": "chat", "chat"}` records chat-name, membership or departure changes. Marking a chat unread is not a read event. Without the flag, `data` holds a message. `max personal watch` cannot show who is typing: MAX sends typing notifications only to a client with that chat open.
 - **`max personal watch` sees only messages arriving while it and the server are connected.** Messages during an outage are missed. Connection state goes to stderr; there is no `status` record on stdout. Keep your own time boundary and, once the connection is back, fetch what was missed with `inbox`.
@@ -320,20 +331,10 @@ The archive schema has a version number. A newer `max` or another program may up
 the message store was written by a newer version (schema N, needs at least M; this one speaks K) — upgrade this tool
 ```
 
-**The shared local store uses `wirecat.db`.** The old `messages.db` is not migrated: opening the default store deletes it and its `-wal` and `-shm` files.
-If you need old notes, aliases, tags, tasks or transcriptions, close programs using that file and copy it and any companion files to another folder **before first running the new version**.
-An explicit `MESSAGING_STORE` disables this cleanup; a file held by another process stays until a later store open.
-`max personal messages sync --all` can fetch messages from MAX again; data that existed only locally cannot be fetched from the server. Login stays separate.
+**The shared local store uses `wirecat.db`.** How to move from the old `messages.db` without losing local notes is described in [updating](./installation.md#обновление).
 Update `max` and `tg` together so they use the same store.
 
 For a `wirecat.db` schema update, run `max upgrade` after preserving any needed old file.
-
-## Next steps
-
-- [Message search](./search.md) — find saved messages.
-- [Personal account guide](./usage.md) — reading and sending.
-- [Diagnostics](./diagnostics.md) — what a command did.
-- [Command reference](./commands.md) — every `store`, `serve` and `watch` option.
 
 ## Independent file copies
 
@@ -384,3 +385,10 @@ max personal attachments check ~/media-archive --offline
 Age comes from the message date, not the download date; images exactly on the boundary remain. Photos and files with image MIME types are moved; other files stay. The destination copy is verified before local bytes are removed. A small record of the new location remains in the source folder: checking follows it, and downloading again does not duplicate the file. The messenger is not contacted.
 
 Keep the other archive available at its recorded path. If disconnected or changed, checking fails and downloading stops without silently making duplicates. Repeat the command to resume an interrupted move. Images from early draft archives without message dates remain and are counted as `undated`; `complete: false` means they could not be selected by age. File modification time is not substituted for message time. A `--dry-run` preview creates no destination folder and reports file counts and size.
+
+## Next steps
+
+- [Message search](./search.md) — find saved messages.
+- [Personal account guide](./usage.md) — reading and sending.
+- [Diagnostics](./diagnostics.md) — what a command did.
+- [Command reference](./commands.md) — every `store`, `serve` and `watch` option.

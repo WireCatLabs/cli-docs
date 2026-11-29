@@ -2,15 +2,20 @@
 title: "Managing your groups"
 ---
 
-Use this page when you administer a MAX group and want help managing it. You will learn to find unanswered questions, inspect joins and who added members, summarise the week, handle spam under your rules and track membership history. By default, `max` flags violations; deleting a message or removing someone requires your permission.
+Keep order in a MAX group you administer: find unanswered questions, see who joined and who added them, sum up the week, remove spam by your own rules and keep a history of the membership. By default `max` only flags violations: it deletes a message or removes a person only if you allowed it.
 
-These actions use your personal account in groups you administer. Terms used below:
+Everything works from your personal account. Reports and tasks take their data from the local archive, the messages `max` keeps on this computer, so they see only what was downloaded. A task is something that waits for you, such as an unanswered question. `max` opens and closes tasks itself. Rules say what `max personal chats moderate` looks for, such as links or flooding, and what it may do. Member snapshots from different days show who joined and who left.
 
-- **Administrator** — a member permitted to manage a group. Some commands count only your replies and administrator replies.
-- **Local archive** — messages saved on this computer. Reports and tasks see only downloaded history.
-- **Task** — something awaiting you, such as an unanswered question. `max` opens and closes tasks locally.
-- **Rules** — what `max personal chats moderate` checks, such as links or flooding, and which actions it may take.
-- **Member snapshot** — a list saved on one day. Comparing snapshots shows joins and departures.
+**On this page:**
+
+1. What you can do
+2. Working with an agent
+3. All group commands
+4. What needs your reply
+5. Rules
+6. Using a bot
+7. Limitations
+8. Statistics for group administrators
 
 ## What you can do
 
@@ -27,7 +32,7 @@ These actions use your personal account in groups you administer. Terms used bel
 | Save list of participants every day | `max personal chats members fetch --track` |
 | Find members who look like bots or spammers | `max personal chats members check` |
 
-The full list of commands for groups is [below](#что-можно). Details about each - [groups and channels in the user manual](./usage.md#группы-и-каналы); each option is in the [command reference](./commands.md).
+The full list of commands for groups is in [all group commands](#все-команды-для-групп). Details about each are in [groups and channels in the user manual](./usage.md#группы-и-каналы); each option is in the [command reference](./commands.md).
 
 ## Working with an agent
 
@@ -184,7 +189,9 @@ No agent is required: moderation is an ordinary command. Run it twice a day, all
 
 Without `--allow-dangerous` in cron, actions at level `ask` are just planned and waiting for you. The lines `PATH` and `XDG_RUNTIME_DIR`, without which `max` will not find Node and your login in cron, are in the section [how to run on a schedule](./recipes.md#как-запускать-по-расписанию).
 
-## Available actions
+<a id="что-можно"></a>
+
+## All group commands
 
 | command | What does |
 |---|---|
@@ -203,7 +210,7 @@ Without `--allow-dangerous` in cron, actions at level `ask` are just planned and
 | `max personal chats update` | settings, title, description, photo, who can pin (`--all-can-pin`) and add people (`--only-admins-add`); read settings - `max personal chats show` |
 | `max personal messages delete --for-everyone`, `pin`, `unpin` | delete for everyone, pin |
 
-An agent connected via [MCP server](./mcp.md) can execute the same commands within the scope of profile rights.
+An agent connected via [MCP server](./mcp.md) can execute the same commands within the profile permissions.
 
 Group-changing commands return `operation_id` in JSON. After creating, joining, updating or resetting a link, the chat record is in `chat`. If the title or description changed but the settings request did not complete, the result is `outcome_unknown`. Read the group with `chats show` before retrying: the change may have applied partially.
 
@@ -269,7 +276,7 @@ max personal tasks claim <задача> --lease 2h
 max personal tasks release <задача>
 ```
 
-`tasks categories` shows the category list. One list serves the whole store, shared by `tg`, `max` and `memo`. It has 59 categories by default and supports up to 80. `config set task_categories.<имя>` adds or changes a category — its meaning, then words used by the rule in English, Russian and Spanish (`es:`):
+`tasks categories` shows the category list. One list serves the whole store, shared by `tg`, `max` and `wcat`. It has 59 categories by default and supports up to 80. `config set task_categories.<имя>` adds or changes a category — its meaning, then words used by the rule in English, Russian and Spanish (`es:`):
 
 ```sh
 max config set task_categories.travel "поездки и билеты | рейс, отель, es:vuelo"
