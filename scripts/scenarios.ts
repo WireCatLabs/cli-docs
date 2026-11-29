@@ -82,6 +82,19 @@ export function scenarioPage(
       `Commands that use an account start with your profile, the name you gave the account at login, such as \`${cli} personal …\`.`,
       "",
     )
+  const crossToolTitle = "Works with other tools"
+  const sections = [
+    ...scenarios.map((scenario) => ({ title: heading(scenario.title), anchor: scenario.name })),
+    ...(crossTool.length > 0 ? [{ title: crossToolTitle, anchor: "works-with-other-tools" }] : []),
+  ]
+  // The site's page rules want contents above the first section once a page has more than three.
+  if (sections.length > 3)
+    lines.push(
+      "**On this page:**",
+      "",
+      ...sections.map(({ title, anchor }, index) => `${index + 1}. [${title}](#${anchor})`),
+      "",
+    )
   for (const scenario of scenarios) {
     lines.push(`<a id="${scenario.name}" />`, "", `## ${heading(scenario.title)}`, "", prose(scenario.goal), "")
     scenario.steps.forEach((step, index) => {
@@ -94,7 +107,7 @@ export function scenarioPage(
     lines.push(`In the terminal: \`${cli} guide ${scenario.name}\``, "")
   }
   if (crossTool.length > 0) {
-    lines.push("## Works with other tools", "", `These wcat scenarios also use \`${cli}\`:`, "")
+    lines.push(`## ${crossToolTitle}`, "", `These wcat scenarios also use \`${cli}\`:`, "")
     for (const scenario of crossTool)
       lines.push(
         `- [${heading(scenario.title)}](https://wirecat.dev/en/docs/wcat/scenarios#${scenario.name}): \`wcat guide ${scenario.name}\``,

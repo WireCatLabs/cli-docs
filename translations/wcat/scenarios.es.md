@@ -4,6 +4,15 @@ title: "Escenarios paso a paso"
 
 Cada escenario es una tarea habitual en orden: los comandos que hay que ejecutar, para qué sirve cada uno y qué mirar en la respuesta. Los mismos escenarios están en la terminal: `wcat guide` los enumera y `wcat guide decision-trail` muestra uno.
 
+**En esta página:**
+
+1. [Qué decidimos sobre X, en todas las fuentes](#decision-trail)
+2. [Una persona en todas las herramientas](#person-brief)
+3. [Preparar una reunión](#prepare-meeting)
+4. [En qué punto está este proyecto](#project-state)
+5. [Configurar wcat](#set-up)
+6. [Empezar el día](#start-the-day)
+
 <a id="decision-trail" />
 
 ## Qué decidimos sobre X, en todas las fuentes

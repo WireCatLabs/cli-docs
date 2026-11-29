@@ -6,6 +6,14 @@ Cada escenario es una tarea habitual en orden: los comandos que hay que ejecutar
 
 Los comandos que usan una cuenta empiezan por tu perfil, el nombre que diste a la cuenta al iniciar sesión, por ejemplo `max personal …`.
 
+**En esta página:**
+
+1. [Un agente lee MAX según un horario](#agent-on-a-timer)
+2. [Ponerse al día tras un día fuera](#catch-up)
+3. [Encontrar lo que alguien dijo](#find-what-was-said)
+4. [Publicar como tu bot](#post-as-a-bot)
+5. [Con otras herramientas](#works-with-other-tools)
+
 <a id="agent-on-a-timer" />
 
 ## Un agente lee MAX según un horario

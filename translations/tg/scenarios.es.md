@@ -6,6 +6,14 @@ Cada escenario es una tarea habitual en orden: los comandos que hay que ejecutar
 
 Los comandos que usan una cuenta empiezan por tu perfil, el nombre que diste a la cuenta al iniciar sesión, por ejemplo `tg personal …`.
 
+**En esta página:**
+
+1. [Dar al agente tu cuenta, nunca el botón de enviar](#agent-without-send)
+2. [Ponerse al día tras un día fuera](#catch-up)
+3. [Encontrar lo que alguien dijo](#find-what-was-said)
+4. [Hacer que los archivos de un chat se puedan buscar](#searchable-files)
+5. [Con otras herramientas](#works-with-other-tools)
+
 <a id="agent-without-send" />
 
 ## Dar al agente tu cuenta, nunca el botón de enviar

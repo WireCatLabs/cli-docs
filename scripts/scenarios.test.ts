@@ -48,6 +48,15 @@ describe("scenarioPage", () => {
     expect(page).toContain("(https://wirecat.dev/en/docs/wcat/scenarios#person-brief): `wcat guide person-brief`")
   })
 
+  it("lists the sections above the first one only when there are more than three", () => {
+    const more = ["a-one", "b-two", "c-three"].map((name) => ({ ...scenario, name }))
+    expect(scenarioPage({ name: "tg" }, more)).not.toContain("**On this page:**")
+    expect(scenarioPage({ name: "tg" }, more, [wcat])).toContain(
+      "**On this page:**\n\n1. [Catch up after a day away](#a-one)\n2. [Catch up after a day away](#b-two)\n" +
+        '3. [Catch up after a day away](#c-three)\n4. [Works with other tools](#works-with-other-tools)\n\n<a id="a-one" />',
+    )
+  })
+
   it("leaves out the profile line for a tool without profiles", () => {
     expect(scenarioPage({ name: "tg", profile: false }, [scenario])).not.toContain("tg personal")
   })
