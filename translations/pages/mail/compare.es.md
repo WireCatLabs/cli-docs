@@ -5,13 +5,12 @@ title: "Comparado con otras herramientas"
 <a id="features" />
 <a id="when-another-tool-fits-better" />
 
-`mail` es una línea de comandos y un servidor MCP que copia tu buzón por IMAP en el almacén compartido de WireCat en tu
-ordenador, busca en él y organiza el buzón en el servidor. Esta página lo pone junto a otras líneas de comandos y
-servidores MCP de correo para que veas cuál se ajusta a tu trabajo. Las marcas de `mail` provienen de su documentación
-y su código fuente para la versión 0.17.0, revisadas el 6 de noviembre de 2026. Las marcas de las demás herramientas
-provienen de sus propios README y documentación, revisadas el 28 de octubre de 2026. El inicio de sesión, la
-sincronización y el envío de `mail` también se probaron con un buzón real de Outlook.com el 2 de noviembre de 2026. En
-ningún otro buzón real se inició sesión ni se probó nada, y una herramienta puede hacer más de lo que dicen sus páginas.
+Elige la herramienta de correo que encaja con tu tarea. `mail` guarda una copia de tu buzón en tu ordenador, así que tu
+agente de IA busca en ella incluso sin internet, y ordena el buzón en el servidor con un deshacer para cada cambio.
+
+`mail` encaja si quieres buscar en tu correo junto con tus chats y notas, y decidir qué puede cambiar el agente.
+Himalaya encaja con un proveedor que no es IMAP, como JMAP o Microsoft Graph. Microsoft 365 MCP encaja si tu
+organización desactiva IMAP en tu buzón.
 
 Las herramientas:
 
@@ -33,6 +32,9 @@ Las herramientas:
 terminal, y sus páginas dicen poco sobre agentes. Se nombra más abajo.
 
 ✅ sí · 🟡 en parte · ❌ no · ➖ no figura en su documentación · n/a no aplica
+
+Las marcas salen de la documentación y el código de cada herramienta, revisados en octubre y noviembre de 2026. Una
+herramienta puede hacer más de lo que dicen sus páginas.
 
 ## Funciones
 
@@ -106,7 +108,7 @@ sesión. El correo a cualquiera que no seas tú pregunta primero, cada destinata
 defecto), y una copia va a Enviados y al almacén. `--file` rechaza carpetas de credenciales y de WireCat salvo que el
 propietario pase `--allow-any-file`.
 
-⁸ `mail` lee «Todos los mensajes» en Gmail. Desde la 0.22.0, `session start --method oauth` conecta un perfil nuevo
+⁸ `mail` lee «Todos los mensajes» en Gmail. `session start --method oauth` conecta un perfil nuevo
 de Gmail con la aplicación de Google de WireCat, sin crear nada antes. Sin `--method oauth`, un perfil nuevo de Gmail
 sigue usando una contraseña de aplicación. Hasta que Google termine de revisar la aplicación de WireCat, puede mostrar
 una pantalla de "aplicación no verificada" y deja entrar a 100 usuarios nuevos, compartidos con `gcal` y `drive`.
@@ -124,9 +126,11 @@ necesitar tu propia aplicación de Google (nota 8).
 ¹⁰ Por MCP, `mail` ofrece todos los comandos, y los permisos del perfil deciden cuáles se ejecutan. Un agente por MCP escribe solo a ti hasta que el propietario fije `permissions.messages.send.others`,
 y no puede cambiar los servidores de correo, el inicio de sesión ni esa clave. `MAIL_READ_ONLY=1` rechaza todo cambio.
 
-¹¹ Una eliminación, borrar una carpeta con correo y un cambio de muchos mensajes preguntan por defecto, y `deny` los
-prohíbe. Sin `--yes` responden con una vista previa y el comando para repetir. Por MCP no hay nadie que responda a un
-`ask`, así que `ask` deja que el comando se ejecute; `deny` sigue rechazando. `--dry-run` muestra cualquier comando antes.
+¹¹ Una eliminación, borrar una carpeta y un cambio de muchos mensajes preguntan por defecto, y `deny` los prohíbe. Sin
+`--yes` responden con una vista previa y el comando para repetir. Por MCP no hay nadie que responda a un `ask`, así que
+`ask` deja que el comando se ejecute, y `deny` sigue rechazando. Una carpeta con correo solo se borra con
+`--allow-dangerous`, que solo pasas tú en una terminal, así que un agente por MCP nunca borra una. `--dry-run` muestra
+cualquier comando antes.
 
 ¹² `mail` solo lee IMAP: ni JMAP, ni Microsoft Graph, ni filtros Sieve en el servidor, ni PGP.
 

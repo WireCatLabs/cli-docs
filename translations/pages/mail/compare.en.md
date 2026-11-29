@@ -2,13 +2,12 @@
 title: "Compared with other tools"
 ---
 
-`mail` is a command line and an MCP server that copies your mailbox over IMAP into the shared WireCat store on your
-computer, searches it, and organises the mailbox on the server. This page puts it next to the other mail command lines
-and MCP servers, so you can see which one fits your job. The marks for `mail` come from its documentation and source for
-release 0.17.0, checked on 6 November 2026. The
-marks for the other tools come from their own READMEs and documentation, checked on 28 October 2026. Sign-in, sync and
-sending of `mail` were also run against a real Outlook.com mailbox on 2 November 2026. Nothing else was logged in to or
-tested against a real mailbox, and a tool may do more than its pages say.
+Choose the mail tool that fits your job. `mail` keeps a copy of your mailbox on your computer, so your AI agent searches
+it even without the internet, and it tidies the mailbox on the server with an undo for each change.
+
+`mail` fits when you want your mail searched together with your chats and notes, and a say in what the agent may change.
+Himalaya fits a provider that is not IMAP, such as JMAP or Microsoft Graph. Microsoft 365 MCP fits when your
+organisation turns IMAP off for your mailbox.
 
 The tools:
 
@@ -30,6 +29,9 @@ The tools:
 and its pages say little about agents. It is named below.
 
 ✅ yes · 🟡 partly · ❌ no · ➖ not in its documentation · n/a does not apply
+
+The marks come from each tool's own documentation and source, checked in October and November 2026. A tool may do more
+than its pages say.
 
 ## Features
 
@@ -101,7 +103,7 @@ password. Mail to anyone but you asks first, each recipient counts toward an hou
 copy goes to Sent and into the store. `--file` refuses credential and WireCat folders unless the owner passes
 `--allow-any-file`.
 
-⁸ `mail` reads All Mail in Gmail. Since 0.22.0, `session start --method oauth` signs a new Gmail profile in with
+⁸ `mail` reads All Mail in Gmail. `session start --method oauth` signs a new Gmail profile in with
 WireCat's Google app, and nothing has to be made first. Without `--method oauth`, a new Gmail profile still uses an app
 password. Until Google finishes reviewing WireCat's app, it may show an "unverified app" screen and lets 100 new users
 in, shared with `gcal` and `drive`. A Google app you create yourself
@@ -117,9 +119,10 @@ Outlook.com also needs IMAP turned on in its settings. Gmail over OAuth may need
 mails only you until the owner sets `permissions.messages.send.others`, and it
 cannot change the mail servers, the login or that key. `MAIL_READ_ONLY=1` refuses every change.
 
-¹¹ A deletion, deleting a folder that holds mail, and a change of many messages ask by default, and `deny` forbids
-them. Without `--yes` they answer with a preview and the command to repeat. Over MCP there is no one to answer an
-`ask`, so `ask` lets the command run; `deny` still refuses. `--dry-run` previews any command.
+¹¹ A deletion, deleting a folder and a change of many messages ask by default, and `deny` forbids them. Without `--yes`
+they answer with a preview and the command to repeat. Over MCP there is no one to answer an `ask`, so `ask` lets the
+command run, and `deny` still refuses. A folder that holds mail is deleted only with `--allow-dangerous`, which only you
+pass at a terminal, so an agent over MCP never deletes one. `--dry-run` previews any command.
 
 ¹² `mail` reads IMAP only: no JMAP, no Microsoft Graph, no Sieve filters on the server, no PGP.
 

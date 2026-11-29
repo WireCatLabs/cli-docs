@@ -2,9 +2,9 @@
 title: "Escenarios paso a paso"
 ---
 
-Cada escenario es una tarea habitual en orden: los comandos que hay que ejecutar, para qué sirve cada uno y qué mirar en la respuesta. Los mismos escenarios están en la terminal: `wa guide` los enumera y `wa guide <name>` muestra uno.
+Cada escenario es una tarea habitual en orden: los comandos que hay que ejecutar, para qué sirve cada uno y qué mirar en la respuesta. Los mismos escenarios están en la terminal: `wa guide` los enumera y `wa guide agent-without-send` muestra uno.
 
-Los comandos que usan una cuenta empiezan por tu perfil, el nombre que diste a la cuenta al iniciar sesión: `wa <profile> …`.
+Los comandos que usan una cuenta empiezan por tu perfil, el nombre que diste a la cuenta al iniciar sesión, por ejemplo `wa personal …`.
 
 <a id="agent-without-send" />
 

@@ -67,10 +67,11 @@ export function scenarioPage(
   crossTool: Scenario[] = [],
 ): string {
   const cli = tool.name
+  const example = scenarios[0]?.name
   const lines = [
     "# Step-by-step scenarios",
     "",
-    `Each scenario is a common task in order: the commands to run, why each one runs and what to look at in the answer. The same scenarios are in the terminal: \`${cli} guide\` lists them and \`${cli} guide <name>\` prints one.`,
+    `Each scenario is a common task in order: the commands to run, why each one runs and what to look at in the answer. The same scenarios are in the terminal: \`${cli} guide\` lists them${example ? `, and \`${cli} guide ${example}\` prints one` : ""}.`,
     "",
   ]
   if (
@@ -78,7 +79,7 @@ export function scenarioPage(
     scenarios.some((scenario) => scenario.steps.some((step) => step.run.startsWith(`${cli} `)))
   )
     lines.push(
-      `Commands that use an account start with your profile, the name you gave the account at login: \`${cli} <profile> …\`.`,
+      `Commands that use an account start with your profile, the name you gave the account at login, such as \`${cli} personal …\`.`,
       "",
     )
   for (const scenario of scenarios) {

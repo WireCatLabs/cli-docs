@@ -2,12 +2,13 @@
 title: "Compared with other tools"
 ---
 
-`gcal` is a command line and an MCP server for the Google Calendar of your own account. This page puts it next to the
-other command lines, MCP servers and assistant connectors that read a Google Calendar, so you can see which one fits
-your job. The marks for `gcal` come from its release 0.31.0, its commands and its source, checked on 16 November 2026;
-they are checked again at each release. The marks for the other tools come from their own
-READMEs, documentation and source, checked on 27 October 2026, and on 16 November 2026 for the Google Meet rows. Nothing was signed in to or tested live, and a tool may
-do more than its pages say.
+Choose how your AI agent reads your Google Calendar by the job you need done. Some tools run in the cloud or inside an
+assistant and need nothing on your computer. `gcal` keeps a copy of the calendars you choose on your computer, so the
+agent searches them even without the internet and knows the attendees from your other WireCat tools.
+
+`gcal` fits when you want your calendar on your computer and a say in each change the agent makes. Claude's connector
+fits when you want help with your calendar in Claude on the web or the phone, with nothing to install. gcalcli fits when
+you want a week or a month view in the terminal.
 
 The tools:
 
@@ -26,6 +27,9 @@ The tools:
   built into Claude; nothing to install.
 
 ✅ yes · 🟡 partly · ❌ no · ➖ not in its documentation · n/a cannot apply
+
+The marks come from each tool's own documentation and source, checked in October and November 2026. A tool may do more
+than its pages say.
 
 ## Features
 
@@ -87,7 +91,7 @@ Notes on the `gcal` column:
   cancelled, declined, marked free or a working-location block. All-day events and back-to-back meetings never
   overlap. With `--source all` it compares meetings across your Google accounts, so a work meeting that clashes with a
   personal one is found.
-- **WireCat's Google app.** Since 0.20.0, `gcal` signs in through WireCat's own Google app, so you need no Google
+- **WireCat's Google app.** `gcal` signs in through WireCat's own Google app, so you need no Google
   Cloud project. Making a shared Google app public for Calendar is complex, so Google may refuse the sign-in with it.
   So this row is partly. Your own app avoids that, and the guide
   [Make your own Google app](./installation.md#make-your-own-google-app) walks through Google Cloud Console step by
@@ -155,7 +159,7 @@ Notes on the `gcal` column:
   it to another account stay refused until you allow them. To be asked, or to stop writes, set the profile's
   permissions to `ask`, `deny` or `readonly` (for example
   `permissions.events.create ask` or `permissions.api.calendar.acl deny`), or start the server with
-  `mcp serve --permission` to make one key stricter for that server. Since 0.21.0 the raw `api` methods for events
+  `mcp serve --permission` to make one key stricter for that server. The raw `api` methods for events
   answer to the same `events` keys, so a key you deny cannot be reached through `api` either.
 - **Text from invitations.** Anyone can send you an invitation, so its title, notes and place are someone else's
   words. Each answer with events lists these fields under `untrusted`, and the MCP server and the agent instructions
