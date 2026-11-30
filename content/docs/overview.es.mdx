@@ -1,154 +1,170 @@
 ---
 title: "Cómo encaja todo"
 sidebarTitle: "Resumen"
-description: "Las partes de WireCat y cómo trabajan juntas: una herramienta por fuente, un almacén local, búsqueda en todo a la vez, resúmenes y tareas, y lo que puedes construir encima."
+description: "Las partes de WireCat y cómo trabajan juntas: una herramienta por servicio, un núcleo común, un almacén en tu ordenador, búsqueda en todo a la vez y Desktop."
 ---
 
-Guarda tus chats, correo, llamadas y documentos en un solo lugar de tu ordenador, a mano para el agente de IA que
-elijas. Normalmente cada servicio guarda su parte y solo le enseña esa parte al agente. Algunos no te dejan exportar
-nada y otros borran tus datos al cabo de un tiempo. WireCat copia tus fuentes a tu ordenador y las vincula entre sí,
-así que tu historial ya no depende de una sola aplicación.
+WireCat reúne tus datos de muchos servicios en un solo almacén en tu ordenador, también de los sitios que normalmente
+no los dejan salir. Allí tus chats, correo, llamadas y documentos se enlazan entre sí y se ordenan por personas y
+proyectos. Así tu agente de IA busca en todo a la vez y no tiene que sacar cada vez el historial completo de cada
+servicio.
 
-Preguntas «¿qué acordamos con Ana?» o «¿quién espera mi respuesta?» y recibes una sola respuesta con todas tus
-fuentes, junto al mensaje, el correo o el fragmento de la llamada en que se apoya cada parte. Tu agente también puede
-actuar por ti en un servicio, dentro de los límites que tú pongas. Y sobre los mismos datos puedes construir tus propias
-herramientas y aplicaciones.
-
-Unas pocas partes hacen el trabajo. Una herramienta de fuente, como `tg` para Telegram o `mail` para el correo, inicia
-sesión en un servicio y copia sus datos a tu ordenador. wcat busca en todo lo que copiaron las herramientas y reconoce a
-cada persona en todas tus cuentas. Para empezar te basta una herramienta para la fuente que más usas y un agente
-conectado a ella.
+WireCat es un conjunto de herramientas de línea de comandos (CLI) separadas. Cada servicio tiene la suya, como `tg`
+para Telegram o `mail` para el correo, y `wcat` busca en todo lo que han reunido. Todas se construyen sobre un mismo
+núcleo y escriben en un mismo almacén, así que funcionan igual y encajan entre sí. Verás de qué partes se compone
+WireCat, qué hace cada una y cómo llegan tus datos a tu agente. Para instalar tu primera herramienta y conectar un
+agente, consulta [Primeros pasos](./index.mdx).
 
 **En esta página:**
 
-1. [De tus fuentes a tu agente](#de-tus-fuentes-a-tu-agente)
-2. [Qué hace cada parte](#qué-hace-cada-parte)
+1. [De qué se compone WireCat](#de-qué-se-compone-wirecat)
+2. [Cómo llegan tus datos a tu agente](#cómo-llegan-tus-datos-a-tu-agente)
 3. [Por dónde empieza tu agente](#por-dónde-empieza-tu-agente)
 4. [Principios](#principios)
 5. [No es un agente ni un CRM](#no-es-un-agente-ni-un-crm)
 6. [Hacia dónde vamos](#hacia-dónde-vamos)
 
-## De tus fuentes a tu agente
+## De qué se compone WireCat
 
-Tus datos pasan por varias capas antes de llegar al agente. Cada capa añade algo a la anterior y cada una tiene su
-propia página con los detalles. La lista completa de lo que puedes hacer está en [Funciones](./features.mdx).
+Algunas partes las instalas y las usas tú. Otras están debajo, y solo las necesitas para crear tu propia herramienta.
 
-### Reunir
+### Lo que instalas
 
-Cada fuente tiene su herramienta, que copia sus datos a tu ordenador, como tus chats de Telegram, tu correo o las
-negociaciones de tu CRM. La lista de herramientas está en [Primeros pasos](./index.mdx). La herramienta guarda también
-lo que el servicio conserva poco tiempo. Google Meet, por ejemplo, borra la transcripción 30 días después de la
-llamada, y la copia de tu ordenador se queda ([Google Meet](./google-meet.mdx)).
+- **Herramientas de fuentes** (`tg`, `mail`, `gcal` y otras). Cada una entra en su servicio, copia sus datos al
+  almacén y puede actuar allí, por ejemplo responder a un mensaje o mover un trato. Busca en su propia fuente
+  ([Instalación](./installation.mdx)).
+- **wcat.** Busca en todas tus fuentes a la vez, reúne todo lo que se sabe de una persona o un proyecto y guarda
+  tareas y memoria. Tu agente lo ejecuta desde la terminal, y las aplicaciones sin terminal se conectan a su servidor
+  MCP ([Instalar wcat](./wcat/installation.md)).
+- **files.** Conecta carpetas de notas, bóvedas de Obsidian y documentos PDF y Word
+  ([Notas y archivos](./files/index.md)).
+- **WireCat Desktop.** Una aplicación para quien prefiere no usar la terminal. Instala las herramientas, conecta
+  cuentas y agentes, configura la sincronización y muestra cómo se ordenaron tus contactos y tu correo. También puedes
+  buscar en ella, pero es más bien un panel de control del propio sistema: el trabajo con los datos lo hace tu agente
+  ([WireCat Desktop](./desktop/index.mdx)).
 
-Si un servicio aún no tiene herramienta, puedes crearla. La plantilla convierte la descripción de la API del servicio
-en una herramienta con un comando por operación, un servidor MCP y una prueba para cada operación
-([Crea tu CLI](./build-create-cli.md)). Los datos que no vienen de ningún servicio, como un extracto bancario o una hoja
-de pedidos, entran con un único formato JSON ([Importar datos de negocio](./build-import-data.md)).
+### Sobre qué se construye
 
-### Juntar
+- **cli-core.** El núcleo de WireCat, común a todas las herramientas. Contiene el almacén, la búsqueda, las personas y
+  sus cuentas, la protección contra envíos por error, los comandos comunes y el servidor MCP. Por eso `tg`, `max` y
+  `mail` buscan, responden e informan de errores de la misma forma ([Arquitectura](./architecture.mdx)).
+- **cli-base.** La base bajo el núcleo para cualquier herramienta de línea de comandos: salida para personas y en
+  JSON, errores claros, contraseñas en el llavero del sistema, ajustes, un cliente HTTP y autoactualización. No sabe
+  nada de mensajes ni de personas, así que en ella funcionan también herramientas que no tienen nada que ver con chats.
+- **cli-template.** Una plantilla para una herramienta nueva. Si tu servicio aún no tiene herramienta, la plantilla
+  convierte la descripción de su API en una CLI con un comando por operación, un servidor MCP y pruebas. Obtienes una
+  herramienta sólida sobre el mismo núcleo, que escribe en el mismo almacén, y no un script de un solo uso
+  ([Crea tu CLI](./build-create-cli.md)).
 
-Todo lo que copian las herramientas va a un almacén local, un único archivo de base de datos en tu ordenador. Ahí se
-encuentran los registros de fuentes distintas:
+## Cómo llegan tus datos a tu agente
 
-- **Una persona en todas sus cuentas.** El Telegram de Ana, su correo y su contacto en el CRM pasan a ser una sola
-  persona cuando confirmas el vínculo. Que coincida el nombre nunca basta para unir a dos personas
-  ([Personas](./people.md)).
-- **Las personas, aparte del resto.** Los bots, los boletines y las notificaciones quedan separados de las personas de
-  verdad, y los posibles duplicados esperan a que los confirmes o los separes
-  ([Contactos en Desktop](./desktop/contacts.mdx)).
-- **Organizaciones, proyectos y etiquetas.** Agrupas personas y documentos bajo una empresa o un proyecto, y marcas
-  cualquier registro con una etiqueta ([Organizar tus fuentes](./organize.md)).
+El camino es sencillo. Las herramientas reúnen los datos de tus servicios, el almacén los ordena por personas y
+proyectos, la búsqueda encuentra lo que necesitas, y encima se construyen tareas, resúmenes y memoria. La lista
+completa de capacidades está en [Funciones](./features.mdx).
 
-Qué registros se vinculan y quién crea cada vínculo lo tienes en [Cómo se vincula todo](./how-things-are-linked.md).
-Las tablas del almacén están en [Modelo de datos](./data-model.mdx).
+### Acceso a cualquier fuente
 
-### Encontrar
+Las herramientas copian a tu ordenador chats, correo, llamadas, calendarios y tratos del CRM, también de servicios sin
+exportación o que borran los registros pasado un tiempo. La copia se queda contigo, y tu historial ya no depende de
+una sola aplicación. Todas las herramientas están en [Primeros pasos](./index.mdx).
 
-Buscas en todas tus fuentes a la vez, y los mensajes, los correos y las reuniones salen juntos, ordenados por
-relevancia. Encuentras una palabra en cualquiera de sus formas, o una conversación por su significado aunque no
-contenga ninguna de tus palabras. La búsqueda por significado funciona con un modelo en tu ordenador.
+Si un servicio aún no tiene herramienta, puedes crearla con la plantilla ([Crea tu CLI](./build-create-cli.md)). Los
+datos que no vienen de ningún servicio, como un extracto bancario o una hoja de pedidos, entran en un mismo formato
+JSON ([Importar datos de negocio](./build-import-data.md)).
 
-Cada resultado lleva a su fuente, como el mensaje con los mensajes cercanos o el fragmento de la transcripción. Cómo
-buscar lo tienes en [Buscar](./search.mdx), y cómo funciona por dentro, en
-[Cómo funciona la búsqueda](./search-architecture.mdx).
+### Personas y proyectos
 
-### Estar al día
+En el almacén, los registros de distintos servicios se ordenan en dos ejes principales: personas y proyectos. Así tu
+agente reúne todo sobre una persona o un trabajo a partir de todos tus chats, correos y reuniones, y no de un solo
+chat.
 
-Las herramientas pueden sincronizarse según un horario, así que la copia de tu ordenador se mantiene al día. Sobre ella
-sigues lo que ha cambiado:
+- **Personas.** El Telegram de Anna, su correo y su ficha en el CRM se convierten en una sola persona cuando confirmas
+  el enlace. Un nombre que coincide nunca une por sí solo a dos personas distintas. Los bots, boletines y
+  notificaciones se guardan aparte de las personas reales, y los posibles duplicados esperan a que los confirmes o los
+  separes ([Personas](./people.md), [Contactos en Desktop](./desktop/contacts.mdx)).
+- **Proyectos y empresas.** Un proyecto reúne a las personas con sus roles, los chats, las reuniones y los documentos
+  de un mismo trabajo. Una empresa reúne del mismo modo a sus empleados y contactos. Además puedes etiquetar cualquier
+  registro ([Organizar tus fuentes](./organize.md)).
 
-- **Lo que te espera.** Las preguntas sin responder, las peticiones y las promesas se convierten en tareas, y también
-  ves lo que otros te deben ([Tareas](./tasks.md)).
-- **Resúmenes.** Un resumen breve de lo que ha llegado y de lo que te espera te llega cada mañana o cada semana
-  ([Resúmenes](./desktop/digests.mdx)).
+Qué registros están enlazados y de dónde sale cada enlace se explica en
+[Cómo se vincula todo](./how-things-are-linked.md). Las tablas del almacén están en el
+[Modelo de datos](./data-model.mdx).
 
-### Memoria con fuentes
+### Búsqueda rápida en todo
 
-Revisas los recuerdos y hechos que propone tu agente, cada uno con los mensajes o documentos en que se apoya
-([Recuerdos](./wcat/memories.md)). Después queremos que los hechos se extraigan de tus fuentes y se vinculen solos, y
-que un recuerdo quede marcado cuando cambie su fuente. Así nadie tendrá que mantener la memoria a mano
-([Hoja de ruta](./roadmap.md)).
+Buscas en todas tus fuentes a la vez, y mensajes, correos y reuniones llegan en una sola lista. Una palabra se
+encuentra en cualquier forma, y una conversación se encuentra por su sentido, aunque no contenga ninguna de tus
+palabras. La búsqueda por sentido funciona con un modelo en tu propio ordenador.
 
-### Construir encima
+Cada resultado lleva a su fuente, como el mensaje con los que lo rodean o un fragmento de la transcripción de una
+llamada. Así puedes comprobar cualquier respuesta de tu agente. Cómo buscar está en [Buscar](./search.mdx), y cómo
+funciona la búsqueda por dentro, en [Cómo funciona la búsqueda](./search-architecture.mdx).
 
-Con tu agente construyes escenarios sobre estos datos, como el seguimiento después de una llamada de venta o cómo va
-un cliente antes de la siguiente. Tienes ejemplos listos en [Escenarios](./wcat/scenarios.md).
+### Mantente al día
 
-Los datos están abiertos a tus propias herramientas. El almacén es un archivo SQLite que puedes consultar, los comandos
-responden en JSON para agentes y scripts, y un servidor MCP permite conectar aplicaciones
-([Conecta tu agente de IA](./agents.mdx)). Sobre el mismo almacén puedes construir tu propia API o aplicación.
+Las herramientas se sincronizan según un horario, y la copia en tu ordenador se mantiene al día. No tienes que leerlo
+todo, porque lo importante acaba solo en tareas y resúmenes.
 
-## Qué hace cada parte
+- **Lo que te espera.** Las preguntas sin respuesta, las peticiones y las promesas se convierten en tareas. También ves
+  lo que otros te deben ([Tareas](./tasks.md)).
+- **Resúmenes.** Cada mañana o una vez por semana recibes una página corta sobre lo que llegó y lo que te espera.
+  Puede llegar a la aplicación, a Telegram o por correo ([Resúmenes](./desktop/digests.mdx)).
 
-| Parte | Qué hace | Detalles |
-| --- | --- | --- |
-| Herramientas de fuente (`tg`, `mail`, `gcal` y otras) | Inician sesión en un servicio, copian sus datos, actúan en él (enviar, responder, mover una negociación) y buscan en esa fuente | [Instalación](./installation.mdx) |
-| `wcat` | Busca en todas las fuentes, reúne lo que sabes de una persona, guarda tareas y recuerdos, y ofrece un solo servidor MCP para todo ello | [Instalar wcat](./wcat/installation.md) |
-| `files` | Trae carpetas de notas, bóvedas de Obsidian y documentos PDF y Word | [Notas y archivos](./files/index.md) |
-| WireCat Desktop | Instala las herramientas sin terminal, conecta tus cuentas y agentes, enseña cada sincronización y cómo se ordenaron los contactos y el correo, y te deja buscar a mano. El usuario principal sigue siendo el agente | [WireCat Desktop](./desktop/index.mdx) |
-| cli-core | La biblioteca común bajo todas las herramientas. Solo te la encuentras si construyes una herramienta | [Arquitectura](./architecture.mdx) |
+### Memoria que muestra sus fuentes
+
+Tu agente propone entradas de memoria y hechos, y tú los revisas. Cada hecho muestra los mensajes o documentos en los
+que se apoya ([Recuerdos](./wcat/memories.md)). Lo siguiente es que los hechos se extraigan de tus fuentes y se
+enlacen solos, y que una entrada de memoria se marque cuando cambie su fuente. Así nadie tendrá que mantener la
+memoria a mano ([Hoja de ruta](./roadmap.md)).
+
+### Tus propios escenarios y aplicaciones
+
+Con tu agente puedes construir tus propios escenarios sobre estos datos, como un recordatorio a un cliente después de
+una reunión o un resumen del cliente antes de una llamada. Hay ejemplos listos en [Escenarios](./wcat/scenarios.md).
+
+Los datos también están abiertos a tus propios programas. El almacén es un archivo SQLite que puedes consultar, los
+comandos responden en JSON para agentes y scripts, y las aplicaciones se conectan por el servidor MCP
+([Conecta tu agente de IA](./agents.mdx)). Encima puedes construir tu propia API o aplicación.
 
 ## Por dónde empieza tu agente
 
-- **Una pregunta sobre varias fuentes** («¿qué sé de Ana?», «¿dónde hablamos del presupuesto?») va a `wcat`.
-- **Una acción en un servicio** (responder, descargar historial antiguo, mover una negociación) va a la herramienta
-  de ese servicio.
-- **El trabajo en una sola fuente** puede quedarse en su herramienta. `tg`, por ejemplo, busca en sus propios chats y
-  guarda notas, etiquetas y tareas sin `wcat`.
-
-Una aplicación sin terminal se conecta por MCP. El servidor MCP de `wcat` cubre todas las fuentes a la vez, y el de una
-herramienta de fuente cubre solo su servicio.
+- **Una pregunta sobre varias fuentes** («¿qué sé de Anna?», «¿dónde hablamos del presupuesto?») va a `wcat`.
+- **Una acción en un servicio** (responder, descargar historial antiguo, mover un trato) pasa por la herramienta de
+  ese servicio.
+- **El trabajo dentro de una sola fuente** puede quedarse en su herramienta. `tg`, por ejemplo, busca en sus propios
+  chats y guarda notas, etiquetas y tareas sin `wcat`.
 
 ## Principios
 
-- **Tus datos se quedan en tu ordenador.** Las herramientas los guardan en el almacén local y nada va a un servidor de
-  WireCat.
-- **Tú eliges qué modelo los ve.** La búsqueda por significado funciona en local, y un modelo en la nube recibe tu
-  texto solo cuando lo activas. Puedes llevar cada función a un modelo en tu ordenador, y
-  [Modelos locales](./desktop/local-models.mdx) indica las pocas partes que aún envían datos fuera.
-- **Sin datos de uso.** Las herramientas y WireCat Desktop no envían estadísticas de uso.
-- **Secretos en el llavero del sistema.** Los inicios de sesión y los tokens se guardan en el almacén de contraseñas de
-  tu sistema operativo.
+- **Tus datos se quedan en tu ordenador.** Las herramientas los guardan en el almacén local, y nada va a un servidor
+  de WireCat.
+- **Tú eliges qué modelo los ve.** La búsqueda por sentido funciona en local, y un modelo en la nube recibe tu texto
+  solo cuando lo activas. Cada función puede pasar a un modelo en tu propio ordenador, y lo que aun así sale se
+  enumera en [Modelos locales](./desktop/local-models.mdx).
+- **Sin estadísticas de uso.** Las herramientas y WireCat Desktop no envían datos de uso.
+- **Contraseñas en el llavero del sistema.** Los datos de acceso y los tokens se guardan en el almacén de contraseñas
+  de tu sistema operativo.
 - **Sin ataduras.** Las herramientas son de código abierto, el almacén es un archivo en un formato abierto, y puedes
   cambiar de agente sin perder tus datos.
-- **Respuestas breves y completas para agentes.** Cada resultado lleva una referencia a su fuente, y una respuesta dice
-  dónde no pudo buscar.
-- **Auditorías de seguridad.** Cómo revisamos las herramientas y de qué no protegen los controles lo tienes en
+- **Respuestas cortas y completas para agentes.** Cada resultado enlaza a su fuente, y cuando una búsqueda no pudo
+  llegar a algún sitio, la respuesta lo dice.
+- **Auditorías de seguridad.** Cómo revisamos las herramientas y de qué no protege la seguridad está en
   [Seguridad](./security.mdx).
 
 ## No es un agente ni un CRM
 
-- **No es un agente.** Lo que hay que hacer lo decide tu agente. WireCat sabe qué es cierto, de dónde salió y qué ha
-  cambiado ([Comparación](./compare.mdx)).
-- **No es un constructor de flujos.** No hay automatizaciones que montar. Le pides las cosas a tu agente con tus
-  palabras.
-- **No es un CRM que tengas que mantener.** No rellenas nada a mano. El CRM que ya usas es una fuente más. La página
-  [Clientes](./desktop/clients.mdx) de Desktop muestra tus negociaciones por etapa, y tu agente lee las mismas.
+- **No es un agente.** Tu agente decide qué hacer. WireCat sabe qué es cierto, de dónde se sabe y qué ha cambiado
+  ([Comparación](./compare.mdx)).
+- **No es un constructor de automatizaciones.** No hay cadenas de acciones que montar. Le pides a tu agente lo que
+  quieres con tus propias palabras.
+- **No es un CRM que tengas que mantener.** No hay que rellenar nada a mano. El CRM que ya usas se convierte en una
+  fuente más. La página [Clientes](./desktop/clients.mdx) de Desktop muestra los tratos por etapa, y tu agente lee los
+  mismos tratos.
 
 ## Hacia dónde vamos
 
-Lo siguiente es una memoria que se mantiene sola, mejores respuestas a preguntas hechas con tus palabras y más fuentes
-([Hoja de ruta](./roadmap.md)).
+Por delante están una memoria que se actualiza sola, respuestas más precisas a preguntas hechas con tus propias
+palabras y nuevas fuentes ([Hoja de ruta](./roadmap.md)).
 
-Para empezar, instala la herramienta de la fuente que más usas ([Instalación](./installation.mdx)) y conecta tu agente
-a ella ([Conecta tu agente de IA](./agents.mdx)).
+Empieza con una herramienta para el servicio que más usas ([Instalación](./installation.mdx)) y conecta tu agente a
+ella ([Conecta tu agente de IA](./agents.mdx)).
