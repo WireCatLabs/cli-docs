@@ -55,7 +55,7 @@ Bots stay apart, as before, in `wcat bots list`.
 
 **ONNX Runtime telemetry is off.** Search by meaning runs on your computer with ONNX Runtime, a library from Microsoft. Once you downloaded the models (`models download`), the library turned on its own telemetry by default. It created a folder with a device id and an event queue, and tried to send events to a Microsoft server. I tested it with the network blocked, and in two 45 second runs the library tried to connect 8 times. WireCat tools now turn the telemetry off before the library loads, and the same test showed no folder and no connection.
 
-I ran it on Linux. On macOS the code is the same, and Windows I checked by reading the source only. Every WireCat tool has the fix except amo, which doesn't have it yet. What was written and where it went is in [the measurement on GitHub](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
+I ran it on Linux. On macOS the code is the same, and Windows I checked by reading the source only. Every WireCat tool has the fix except amo, which doesn't have it yet. The old memo doesn't have it either, so if you haven't moved to wcat yet, now is a good time. What was written and where it tried to go is in [the measurement on GitHub](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
 
 A folder written before the update stays until you delete it. On Linux it is `~/.cache/Microsoft/DeveloperTools/.onnxruntime/`, on macOS `~/Library/Application Support/Microsoft/DeveloperTools/.onnxruntime/`. Any program with ONNX Runtime creates the same folder, so yours may not come from WireCat.
 
