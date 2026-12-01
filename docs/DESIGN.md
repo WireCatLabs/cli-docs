@@ -185,7 +185,9 @@ beside the posts own every id a post may name, and the build fails on an unknown
 Front matter: `title`, `description`, `date`, `tags` (required); `cover` + `coverAlt` (one image per post, shared by
 its languages; alt text quoted when it holds a colon), `updated` (only for a real update — the post then shows
 it), `author`, `series`, `glance`, `canonical`, `draft`. `glance` is a list of `{ value, label, href }`: the post's
-key numbers, `href` the heading they come from (`#act-two-…`, the ids `github-slugger` gives).
+key numbers, `href` the heading they come from (`#act-two-…`, the ids `github-slugger` gives). A post whose `date` is
+still ahead stays out of production like a draft (`isPublished` in `lib/blog-schema.ts`). The daily Deploy run (05:17
+UTC) publishes it on its date, so a post can be merged days early.
 
 **Components** — `components/blog/`, one job each; reuse them, and add a new one here when you add it.
 

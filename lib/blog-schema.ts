@@ -5,6 +5,11 @@ import registry from "../content/blog/tags.json" with { type: "json" }
 export const blogLocales = ["en", "ru", "es"] as const
 export type BlogLocale = (typeof blogLocales)[number]
 
+// A post dated ahead stays hidden until the daily Deploy run builds on or after its date (UTC), so posts can be merged
+// early and appear on their day.
+export const isPublished = (post: { draft: boolean; date: string }, today = new Date().toISOString().slice(0, 10)) =>
+  !post.draft && post.date <= today
+
 export type BlogTag = {
   id: string
   aliases: string[]

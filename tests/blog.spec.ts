@@ -1,11 +1,12 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
+import { isPublished } from "../lib/blog-schema.ts"
 import { blogFrontmatters } from "../scripts/blog-tags.ts"
 
-// Production exports leave drafts out; the dev server and BLOG_DRAFTS=1 builds show them.
+// Production exports leave drafts and posts dated ahead out; the dev server and BLOG_DRAFTS=1 builds show them.
 const exported = process.env.PLAYWRIGHT_EXPORT === "1" && process.env.BLOG_DRAFTS !== "1"
 const posts = blogFrontmatters()
-  .filter((post) => post.value && (!exported || !post.value.draft))
+  .filter((post) => post.value && (!exported || isPublished(post.value)))
   .map((post) => {
     const [slug, name] = post.file.split(/[\\/]/)
     return { slug, lang: /index\.(ru|es)\./.exec(name ?? "")?.[1] ?? "en", tags: post.value?.tags ?? [] }
@@ -24,7 +25,7 @@ for (const lang of ["en", "ru", "es"]) {
     expect(feed.ok()).toBe(true)
     const xml = await feed.text()
     expect(xml).toContain(`<link>https://wirecat.dev/${lang}/blog</link>`)
-    for (const draft of blogFrontmatters().filter((entry) => entry.value?.draft))
+    for (const draft of blogFrontmatters().filter((entry) => entry.value && !isPublished(entry.value)))
       expect(xml).not.toContain(`/blog/${draft.file.split(/[\\/]/)[0]}<`)
     const index = await request.get(`/llms.mdx/blog/${lang}/content.md`)
     expect(index.ok()).toBe(true)

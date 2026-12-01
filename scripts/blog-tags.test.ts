@@ -4,6 +4,7 @@ import {
   blogSeries,
   blogTags,
   frontmatterProblems,
+  isPublished,
   postTagProblems,
   registryProblems,
   seriesProblems,
@@ -91,5 +92,13 @@ describe("blog tag registry", () => {
     expect(usage.map((entry) => entry.id)).toEqual(blogTags.map((entry) => entry.id))
     const slugs = new Set(posts.map((entry) => entry.file.split(/[\\/]/)[0]))
     for (const entry of usage) expect(entry.uses).toBeLessThanOrEqual(slugs.size)
+  })
+})
+
+describe("blog publishing", () => {
+  it("hides a draft and a post dated after today", () => {
+    expect(isPublished({ draft: false, date: "2026-12-03" }, "2026-12-03")).toBe(true)
+    expect(isPublished({ draft: false, date: "2026-12-04" }, "2026-12-03")).toBe(false)
+    expect(isPublished({ draft: true, date: "2026-12-01" }, "2026-12-03")).toBe(false)
   })
 })
