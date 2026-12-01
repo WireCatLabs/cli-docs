@@ -54,7 +54,8 @@ pongas nunca una exportación en la cuenta propia de un servicio de mensajería.
 | Una carpeta de tablas | `wcat records import ./crm-export --account import:crm` |
 
 Ejecuta antes `wcat records check` con los mismos argumentos, y `tg personal import` con `--dry-run` en lugar de
-`--yes`. `wcat` reconoce el tipo de exportación por los nombres de los archivos y sus primeras líneas.
+`--yes`. `wcat` reconoce el tipo de exportación por los nombres de los archivos y sus primeras líneas. Si no lo reconoce,
+añade `--format`, como `--format whatsapp`.
 
 ## LinkedIn
 
@@ -120,8 +121,8 @@ wcat records import contacts.csv --account import:google --region es
 
 **Qué no se guarda.** Prefijos y sufijos del nombre, nombres fonéticos, el departamento, las relaciones, las fechas
 salvo el cumpleaños, los nombres de mensajería, los campos personalizados, la foto y los cargos después del primero.
-La exportación no da un identificador a cada contacto, así que un contacto al que le cambias el número vuelve como una
-entrada nueva en la siguiente exportación.
+La exportación no da un identificador a cada contacto, así que un contacto al que le cambias el número llega como un
+registro nuevo en la siguiente exportación, y como una segunda persona si ningún correo coincide.
 
 Los contactos de Google Takeout llegan como archivo vCard: cárgalos como [un archivo vCard](#contactos-en-un-archivo-vcard).
 
@@ -171,7 +172,8 @@ wcat records import calendar-export.zip --account import:calendar
 
 **Qué no se guarda.** Los eventos cancelados, los recordatorios, las respuestas de los asistentes y los adjuntos. Las
 tareas y los asistentes sin correo, como las salas. Un evento cuya zona horaria no se puede leer se deja fuera, y
-`check` lo nombra. Un evento que comparten dos calendarios se guarda una vez.
+`check` lo nombra. Un evento que comparten dos calendarios se guarda una vez. Un evento cargado antes y cancelado después se queda:
+bórralo con su importación ([Quitar una importación](#quitar-una-importación)).
 
 ## Chat de WhatsApp
 
@@ -193,7 +195,7 @@ wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --account import:whatsap
 
 **En qué se convierte.** Una conversación por archivo, con sus mensajes y una persona por remitente. Un remitente se
 conoce por el nombre que muestra el chat, solo dentro de esta cuenta de importación. Un remitente que aparece como
-número de teléfono también se encuentra por ese número.
+número de teléfono también se encuentra por ese número, si empieza por `+` o das `--region`.
 
 **Qué no se guarda.** Los avisos, como que alguien se unió o el aviso de cifrado. Las reacciones, las citas de las
 respuestas, las ediciones y los borrados, que la exportación no incluye. Los archivos multimedia se nombran, no se
@@ -243,13 +245,12 @@ wcat records templates list
 wcat records templates show person > people.csv
 ```
 
-Rellena una fila por entrada. En `external_id` va tu propio identificador de la fila. Una columna que apunta a otra
-fila lleva el `external_id` de esa fila:
+Rellena una fila por entrada. En `external_id` va tu propio identificador de la fila:
 
 ```csv
-external_id,name,email,position,organization
-p-mira,Mira Olsen,mira@acme-test.org,Project lead,c-harbour
-p-tomas,Tomas Berg,tomas@acme-test.org,Engineer,c-harbour
+external_id,name,email,position
+p-mira,Mira Olsen,mira@acme-test.org,Project lead
+p-tomas,Tomas Berg,tomas@acme-test.org,Engineer
 ```
 
 ```sh
@@ -257,7 +258,9 @@ wcat records check people.csv --type person --account import:crm
 wcat records import people.csv --type person --account import:crm
 ```
 
-- **Enlaces entre filas.** Una columna que puede apuntar a varios tipos lleva el tipo y el identificador, como
+- **Enlaces entre filas.** Una columna que apunta a otra fila lleva su `external_id`, como `organization` =
+  `c-harbour` en una persona. Esa fila tiene que estar en la misma importación o cargada antes: un enlace a una fila
+  de otro archivo funciona si [cargas la carpeta](#una-carpeta-de-tablas). Una columna que puede apuntar a varios tipos lleva el tipo y el identificador, como
   `organization:c-harbour`. Una columna con varios valores los separa con `|`, como `p-mira|p-tomas`.
 - **Las personas se comparan por correo, teléfono o página de perfil.** Una fila sin ninguno de ellos es una persona
   nueva. Un nombre solo nunca coincide.
@@ -278,7 +281,8 @@ wcat records check ./crm-export --account import:crm
 wcat records import ./crm-export --account import:crm
 ```
 
-Un enlace de `messages.csv` a una persona de `people.csv` funciona en la misma ejecución. Un archivo cuyo nombre no
+Un enlace de `messages.csv` a una persona de `people.csv`, o de la columna `organization` de una persona a una fila
+de `companies.csv`, funciona en la misma ejecución. Un archivo cuyo nombre no
 nombra ningún tipo, como `README.txt`, detiene toda la carpeta antes de escribir nada: sácalo primero.
 
 ## Encontrarlo después

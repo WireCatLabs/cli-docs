@@ -52,7 +52,8 @@ messenger's own account.
 | A folder of tables | `wcat records import ./crm-export --account import:crm` |
 
 Run `wcat records check` with the same arguments first, and `tg personal import` with `--dry-run` in place of `--yes`.
-`wcat` tells the kind of export from the file names and their first lines.
+`wcat` tells the kind of export from the file names and their first lines. When it cannot, add `--format`, such as
+`--format whatsapp`.
 
 ## LinkedIn
 
@@ -115,7 +116,8 @@ wcat records import contacts.csv --account import:google --region es
 
 **Not kept.** Name prefixes and suffixes, phonetic names, the department, relations, dates other than the birthday,
 messenger names, custom fields, the photo and every title after the first. The export gives a contact no id, so a
-contact whose number you change comes back as a new entry in the next export.
+contact whose number you change comes in as a new record from the next export, and as a second person when no
+e-mail address matches.
 
 Contacts from Google Takeout come as a vCard file instead: load them as [a vCard file](#contacts-as-a-vcard-file).
 
@@ -162,7 +164,8 @@ wcat records import calendar-export.zip --account import:calendar
 
 **Not kept.** Cancelled events, reminders, attendees' answers and attachments. Tasks and attendees without an e-mail
 address, such as rooms. An event whose time zone cannot be read is left out, and `check` names it. An event that two
-calendars share is kept once.
+calendars share is kept once. An event loaded before and cancelled later stays: remove it with its import
+([Remove an import](#remove-an-import)).
 
 ## WhatsApp chat
 
@@ -184,7 +187,7 @@ wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --account import:whatsap
 
 **What it becomes.** One conversation per file, with its messages and one person per sender. A sender is known by
 the name the chat shows, within this import account only. A sender shown as a phone number is also found by that
-number.
+number, when it starts with `+` or you give `--region`.
 
 **Not kept.** Notices such as someone joining or the encryption notice. Reactions, quoted replies, edits and
 deletions, which the export does not hold. Media are named, not copied. The export has no message ids, so a message
@@ -231,13 +234,12 @@ wcat records templates list
 wcat records templates show person > people.csv
 ```
 
-Fill one row per entry. `external_id` is your own id for the row. A column that points at another row takes that
-row's `external_id`:
+Fill one row per entry. `external_id` is your own id for the row:
 
 ```csv
-external_id,name,email,position,organization
-p-mira,Mira Olsen,mira@acme-test.org,Project lead,c-harbour
-p-tomas,Tomas Berg,tomas@acme-test.org,Engineer,c-harbour
+external_id,name,email,position
+p-mira,Mira Olsen,mira@acme-test.org,Project lead
+p-tomas,Tomas Berg,tomas@acme-test.org,Engineer
 ```
 
 ```sh
@@ -245,7 +247,9 @@ wcat records check people.csv --type person --account import:crm
 wcat records import people.csv --type person --account import:crm
 ```
 
-- **Links between rows.** A column that may point at several kinds takes the kind and the id, such as
+- **Links between rows.** A column that points at another row takes that row's `external_id`, such as
+  `organization` = `c-harbour` on a person. The row it points at must be in the same import or already loaded: a link
+  to a row of another file works when you [load the folder](#a-folder-of-tables). A column that may point at several kinds takes the kind and the id, such as
   `organization:c-harbour`. A column that takes many values splits them with `|`, such as `p-mira|p-tomas`.
 - **People are matched by e-mail address, phone number or profile page.** A row with none of them is a new person.
   A name alone never matches.
@@ -266,7 +270,8 @@ wcat records check ./crm-export --account import:crm
 wcat records import ./crm-export --account import:crm
 ```
 
-A link from `messages.csv` to a person in `people.csv` works in the same run. A file whose name names no kind, such as
+A link from `messages.csv` to a person in `people.csv`, or from a person's `organization` column to a row of
+`companies.csv`, works in the same run. A file whose name names no kind, such as
 `README.txt`, stops the whole folder before anything is written: move it out first.
 
 ## Find it afterwards
