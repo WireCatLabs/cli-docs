@@ -48,7 +48,7 @@ pongas nunca una exportación en la cuenta propia de un servicio de mensajería.
 | Google Contactos (CSV de Google) | `wcat records import contacts.csv --account import:google --region es` |
 | Contactos en vCard (`.vcf`) | `wcat records import contacts.vcf --account import:contacts --region gb` |
 | Calendario (`.ics`, o un `.zip` con ellos) | `wcat records import calendar-export.zip --account import:calendar` |
-| Chat de WhatsApp (`.txt` o su `.zip`) | `wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --account import:whatsapp --me 'Noor Haddad'` |
+| Chat de WhatsApp (`.txt` o su `.zip`) | `wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --format whatsapp --account import:whatsapp --me 'Noor Haddad'` |
 | Telegram Desktop (`result.json`) | `tg personal import ~/Downloads/Telegram/result.json --yes` |
 | Tu propia tabla (`.csv` o `.json`) | `wcat records import people.csv --type person --account import:crm` |
 | Una carpeta de tablas | `wcat records import ./crm-export --account import:crm` |
@@ -184,10 +184,12 @@ Envía el archivo a tu ordenador. La importación lee solo el texto, así que no
 Sin él, todos los mensajes cuentan como recibidos.
 
 ```sh
-wcat records check 'WhatsApp Chat with Lena Ortiz.txt' --account import:whatsapp --me 'Noor Haddad'
-wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --account import:whatsapp --me 'Noor Haddad'
+wcat records check 'WhatsApp Chat with Lena Ortiz.txt' --format whatsapp --account import:whatsapp --me 'Noor Haddad'
+wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --format whatsapp --account import:whatsapp --me 'Noor Haddad'
 ```
 
+- **`--format whatsapp`** indica que el archivo es un chat de WhatsApp. Mantenlo: en wcat 3.10.4 una exportación de
+  iPhone, cuyas líneas empiezan por `[`, no se reconoce sin él.
 - **Fechas.** Si va primero el día o el mes se lee del archivo. Cuando el archivo no lo aclara, `check` lo rechaza:
   añade `--date-order dmy` (primero el día) o `--date-order mdy` (primero el mes). Nunca lo adivina.
 - **Zona horaria.** La exportación no indica ninguna, así que las horas se leen en la zona de tu ordenador. Para un
@@ -301,8 +303,10 @@ Busca en todo, o solo en una importación:
 wcat search all 'harbour drawings'
 wcat search all 'harbour drawings' --source import:linkedin
 wcat search messages 'harbour drawings'
-wcat events list account:import:calendar
+wcat events list account:import:calendar 'starts_at:[2025-01-01 TO 2025-12-31]'
 ```
+
+Sin un rango de fechas, `wcat events list` muestra solo las semanas cercanas a hoy. Por eso la última línea lo indica.
 
 Cada resultado nombra la cuenta de la que sale, como `import:linkedin`. Tu agente puede preguntar igual:
 

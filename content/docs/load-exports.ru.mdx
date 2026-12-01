@@ -47,7 +47,7 @@ Telegram, читает выгрузку Telegram Desktop в ваш профил�
 | Google Контакты (Google CSV) | `wcat records import contacts.csv --account import:google --region es` |
 | Контакты в vCard (`.vcf`) | `wcat records import contacts.vcf --account import:contacts --region gb` |
 | Календарь (`.ics` или `.zip` с ними) | `wcat records import calendar-export.zip --account import:calendar` |
-| Чат WhatsApp (`.txt` или его `.zip`) | `wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --account import:whatsapp --me 'Noor Haddad'` |
+| Чат WhatsApp (`.txt` или его `.zip`) | `wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --format whatsapp --account import:whatsapp --me 'Noor Haddad'` |
 | Telegram Desktop (`result.json`) | `tg personal import ~/Downloads/Telegram/result.json --yes` |
 | Ваша таблица (`.csv` или `.json`) | `wcat records import people.csv --type person --account import:crm` |
 | Папка с таблицами | `wcat records import ./crm-export --account import:crm` |
@@ -180,10 +180,12 @@ wcat records import calendar-export.zip --account import:calendar
 вами. Без него все сообщения считаются входящими.
 
 ```sh
-wcat records check 'WhatsApp Chat with Lena Ortiz.txt' --account import:whatsapp --me 'Noor Haddad'
-wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --account import:whatsapp --me 'Noor Haddad'
+wcat records check 'WhatsApp Chat with Lena Ortiz.txt' --format whatsapp --account import:whatsapp --me 'Noor Haddad'
+wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --format whatsapp --account import:whatsapp --me 'Noor Haddad'
 ```
 
+- **`--format whatsapp`** говорит, что это чат WhatsApp. Не убирайте его: в wcat 3.10.4 выгрузка с iPhone, где
+  строки начинаются с `[`, без него не распознается.
 - **Даты.** Что стоит первым, день или месяц, определяется по файлу. Если по файлу этого не понять, `check` его не
   примет: добавьте `--date-order dmy` (сначала день) или `--date-order mdy` (сначала месяц). Загрузка никогда не
   угадывает.
@@ -297,8 +299,10 @@ wcat context person:12
 wcat search all 'harbour drawings'
 wcat search all 'harbour drawings' --source import:linkedin
 wcat search messages 'harbour drawings'
-wcat events list account:import:calendar
+wcat events list account:import:calendar 'starts_at:[2025-01-01 TO 2025-12-31]'
 ```
+
+Без диапазона дат `wcat events list` показывает только недели вокруг сегодняшнего дня, поэтому в последней строке он указан.
 
 Каждый результат называет аккаунт, из которого он взят, например `import:linkedin`. Агент спросит так же:
 
