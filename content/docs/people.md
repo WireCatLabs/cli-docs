@@ -47,6 +47,9 @@ until you **link** them: you record on your computer that both accounts belong t
 an overview of what they wrote includes their messages from both messengers. See
 [the same person in both messengers](#link-your-accounts).
 
+People from LinkedIn, Google Contacts, a phone's address book or a WhatsApp chat come in from those apps' exports:
+see [Load your exports](./load-exports.mdx).
+
 ## Phones and emails in messages
 
 A phone number or an email address in a message belongs to someone, but the tools do not guess who. They list each one as a mention, and you say whose it is. Replace `1` with an id from the list:
