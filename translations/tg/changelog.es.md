@@ -4,6 +4,121 @@ title: "Historial de cambios"
 
 Cambios destacados de `@wirecat/tg-cli`, con una sección por versión, de la más reciente a la más antigua. Se utiliza [versionado semántico](https://semver.org); antes de `1.0.0`, la interfaz de comandos todavía puede cambiar.
 
+## 0.144.1 — 01.12.2026
+
+### Added
+
+- **`search all --quick`** busca solo palabras e inicios de palabra, para buscar mientras escribes: sin significado,
+  sin corrección de erratas, y no escribe nada. Construido sobre @wirecat/cli-core 3.6.0 y @wirecat/cli-base 3.1.4
+  (antes 3.4.1 y 2.1.0).
+- **`tg <profile> import <result.json>`** carga una exportación JSON de Telegram Desktop, completa o de un solo chat,
+  en el almacén local del perfil, con las mismas claves de chats y mensajes que una sincronización: una segunda
+  importación o una sincronización posterior no añaden copias, y lo que el almacén ya tiene se deja como está. Los
+  chats que la cuenta había dejado se marcan como abandonados. Los mensajes de servicio se omiten, los adjuntos se
+  nombran y nunca se copian, y `--dry-run` cuenta lo que añadiría y omitiría.
+  Escribir pide `--yes` (`permissions.store.import`, `ask` por defecto).
+
+### Fixed
+
+- **Una búsqueda nunca escribe en el almacén local**, así que también se puede buscar en un almacén en el que este
+  CLI no puede escribir. Un comando que escribe indexa lo que guardó al cerrar el almacén.
+- **Las comprobaciones de la versión siguen pasando después del 2026-12-11.** La auditoría de cli-base 2.x señalaba
+  diferencias compartidas con fecha 2026-11-27, que cli-base 3.1.4 ya ha revisado.
+- **cli-core 3.8.10** (antes 3.8.7). Una hoja importada puede nombrar a las personas de un mensaje por e-mail,
+  teléfono, página o alias, y una persona que una importación creó sin nombre toma el primer nombre que da un registro
+  posterior.
+- **Los comandos que solo leen el almacén local lo abren en modo de solo lectura.** `tg tasks list`, `tasks related`,
+  `tasks categories`, `tags list`, `store status`, `conversations list`, `mentions list`, `searches list`,
+  `config show` y las demás lecturas locales lo abrían con escritura. En un almacén que dejó una versión anterior, cada
+  uno lo actualizaba y construía índices primero, también cuando se enviaba a `tg commands --serve`. Ahora leen el
+  almacén tal como está; `tg store migrate`, una sincronización o un comando que escribe hace ese trabajo. Construido
+  sobre @wirecat/cli-core 3.8.3 (antes 3.6.0).
+- **`search all` lee más rápido, y una palabra corriente en una pregunta ya no nombra un contacto** (cli-core 3.8.4,
+  antes 3.8.3). En "when is the cupping at the shop?", "shop" ya no coincide con un contacto guardado como "Small
+  appliance shop".
+- **`messages press` rechaza los botones de revisión de un solo uso del propietario.** tg ahora pasa a cli-core lo
+  que un botón de callback envía al bot, para que cli-core pueda rechazar un botón pensado para la mano del propio
+  propietario (motivo `press.owner-hand-only`). Esos datos nunca se imprimen; los datos que no son texto UTF-8 se
+  dejan fuera.
+
+### Security
+
+- **cli-base 3.1.7** (antes 3.1.4), cuyo cross-spawn 7.1.0 ya está corregido para GHSA-ghv9-86vm-4v8m (crítica), y
+  **cli-core 3.8.7** (antes 3.8.4). La auditoría de la versión instala el paquete empaquetado con npm, al que no llega
+  un override de pnpm.
+
+## 0.144.0 — 29.11.2026
+
+### Added
+
+- **`tg <profile> messages sync --query <query>`** guarda lo que la búsqueda de Telegram encuentra para una consulta,
+  como antes lo guardaba la búsqueda.
+
+### Fixed
+
+- **Una búsqueda ya no escribe en el almacén** (cli-core 3.4.1, antes 3.4.0). `search messages` y `search all`
+  guardaban lo que encontraba la búsqueda propia de Telegram. Ahora un resultado que el almacén no tiene se muestra
+  primero, marcado con `· server` en su línea (`found_in: "server"` en `--json`), y no se conserva. La respuesta
+  nombra el comando que lo guarda.
+
+## 0.143.0 — 29.11.2026
+
+### Security
+
+- **La búsqueda por significado ya no deja que ONNX Runtime informe a Microsoft** (cli-core 3.4.0, antes 3.3.0). ONNX
+  Runtime de Microsoft ejecuta los modelos de significado una vez que `tg models download` los instaló. Su telemetría
+  de uso está activada por defecto: en Linux y macOS guardaba un id de dispositivo y una cola de eventos en
+  `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` (macOS:
+  `~/Library/Application Support/Microsoft/DeveloperTools/.onnxruntime/`) y enviaba eventos de uso a Microsoft. Ahora
+  tg la desactiva antes de que se cargue el runtime. Una carpeta escrita antes de esta versión sigue ahí hasta que la
+  borres. Medido antes y después en
+  [cli-testing](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
+
+## 0.142.0 — 29.11.2026
+
+### Fixed
+
+- **Una búsqueda de contactos o personas de una o dos letras encuentra nombres** (cli-core 3.3.0, antes 3.2.0). Antes
+  se rechazaba esa consulta. Ahora coincide con el inicio de cualquier palabra de un nombre, un nombre de usuario o un
+  alias, sin distinguir mayúsculas: `ан` encuentra `Анна` e `Иван Андреев`, no `Светлана`. Con tres letras o más
+  sigue coincidiendo en cualquier posición.
+- **El mensaje de un bot nunca es una pregunta que espera tu respuesta.** `review --unanswered`, las reglas de tareas
+  y las estadísticas de chats ahora omiten los mensajes de bots, también cuando los leen del almacén. Las tareas
+  abiertas antes para el mensaje de un bot siguen abiertas; ciérralas a mano.
+- **El servidor MCP y la ayuda de tg nombran solo tg.** Las instrucciones que recibe un agente empiezan una búsqueda de
+  texto con `search messages` y ya no lo envían a `search all`, a la búsqueda de correo de wcat ni a `wcat facts add`.
+- **`search all` lee menos de un almacén grande**, así que una búsqueda en caliente es un poco más rápida. Los
+  resultados son los mismos. Detalles en el
+  [historial de cambios de cli-core](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+- **La skill del agente ahora se activa solo para peticiones sobre Telegram**: un chat o contacto de Telegram con
+  nombre, un mensaje allí, un envío o un cambio, configurar o sincronizar Telegram. Ya no reclama cualquier pregunta
+  que los chats podrían responder, así que un agente al que preguntan "what did Alex say about the contract" sin
+  nombrar un canal va a la búsqueda de WireCat en todas las fuentes en lugar de buscar solo en Telegram. La skill ya
+  no apunta a notas, documentos de Drive ni correo.
+
+## 0.141.0 — 29.11.2026
+
+### Added
+
+- **Un agente recibe respuestas más cortas de tg por MCP** (cli-core 3.2.0, antes 3.0.0). `tg_tools_search` devuelve
+  como máximo 5 comandos, argumentos completos solo para los dos primeros y sin esquema de respuesta (el nombre exacto
+  con `schema: true` lo da). `availability` aparece solo en un comando que se rechaza o que pregunta primero. Un
+  listado sin consulta nombra los comandos de mantenimiento y `api *` una vez por grupo. Los registros que un agente
+  lee por MCP omiten los campos vacíos (`null`, `[]`, `{}`). La terminal, `--json` y `--full` no cambian. Detalles en
+  el [historial de cambios de cli-core](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+
+## 0.140.0 — 29.11.2026
+
+### Fixed
+
+- **Una instalación global no ejecuta ningún script de instalación, así que pnpm y npm no tienen nada que pedirte
+  aprobar.** tg ya no depende de `@mtcute/node`, que traía el `better-sqlite3` nativo y su script de compilación. tg
+  nunca lo usó: su sesión vive en el SQLite propio del runtime. El postinstall propio de tg también desaparece.
+  `tg skill install --for all` instala la skill del agente, y el instalador de Windows sigue configurando el PATH.
+  `TG_INSTALL_AGENT` ya no hace nada.
+- **pnpm es el primer comando de instalación en la documentación**, `pnpm add -g @wirecat/tg-cli`, con npm como
+  alternativa. pnpm comparte una sola copia de cada paquete entre todas las herramientas de WireCat.
+
 ## 0.139.0 — 29.11.2026
 
 ### Added

@@ -163,5 +163,5 @@ notas, personas (`context`), organizaciones, proyectos, tareas, hechos, recuerdo
 pipelines, productos, contratos, suscripciones, carteras, movimientos y eventos (`events.show`).
 
 Los permisos cambiados se aplican en la siguiente búsqueda de comandos y llamada, también en las
-conexiones abiertas. `wcat mcp serve --permission notes.edit=deny` restringe una clave para ese servidor sin cambiar
+conexiones abiertas. `wcat mcp serve --permission memories.add=deny` restringe una clave para ese servidor sin cambiar
 el archivo; se rechaza cualquier modificación que relaje una clave guardada.

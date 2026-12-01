@@ -64,6 +64,11 @@ wcat memories confirm memory:3
 wcat memories invalidate memory:3
 ```
 
+`wcat search memories` находит записи памяти так же, как любой другой поиск находит свои записи: сначала целые слова,
+потом начала слов, другие формы и близкие написания, с `"phrases"`, `OR` и `-word`. Вопрос («where do I buy coffee beans?»)
+находит записи, в которых есть часть его слов. Когда `wcat sync` подготовил их к поиску по смыслу, он находит записи и по
+смыслу; `--exact` ищет слова в точности как написаны.
+
 Память, которую вы добавляете командой `wcat`, подтверждается сразу. Запись агента остается `proposed`, пока вы не проверите основания и не выполните `confirm`. Если основания устарели, например Kai теперь предпочитает понедельники, пометьте запись `stale`. `--subject person:…` задает предмет записи. `--project SYH` относит запись к проекту по ключу или `project:<id>`; `memories update memory:4 --project LHT` переносит ее, а `--project none` убирает из проекта.
 `memories list` фильтруется полями `kind`, `status`, `scope`, `subject` и `project` запроса: `subject:"person:42"`, `project:SYH`.
 У каждой записи есть `subject_name` — как называется ее предмет, `subject_is_owner`, если запись о вас, и `project_name` рядом с `project`.

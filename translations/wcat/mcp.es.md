@@ -25,17 +25,17 @@ wcat usa la interfaz MCP compartida de cli-core. Presenta tres herramientas:
 
 | Herramienta | Función |
 |---|---|
-| `memo_tools_search` | Buscar comandos por palabras y consultar sus argumentos y respuesta; sin consulta muestra el catálogo completo con su disponibilidad actual |
-| `memo_read` | Ejecutar un comando de lectura por su ruta CLI |
-| `memo_write` | Ejecutar un comando de escritura por su ruta CLI; comprueba los permisos antes de ejecutarlo |
+| `wcat_tools_search` | Buscar comandos por palabras y consultar sus argumentos y respuesta; sin consulta muestra el catálogo completo con su disponibilidad actual |
+| `wcat_read` | Ejecutar un comando de lectura por su ruta CLI |
+| `wcat_write` | Ejecutar un comando de escritura por su ruta CLI; comprueba los permisos antes de ejecutarlo |
 
-Por ejemplo, busca cómo leer una nota con `memo_tools_search {"query":"notes show"}` y llama después a
-`memo_read {"command":"notes show","arguments":{"note":"note:12"}}`.
+Por ejemplo, busca cómo leer un mensaje con `wcat_tools_search {"query":"messages show"}` y llama después a
+`wcat_read {"command":"messages show","arguments":{"message":"msg:telegram/1/77/42"}}`.
 Los argumentos usan los nombres posicionales del CLI y sus opciones en snake_case. Se rechazan los argumentos desconocidos.
 Los comandos ejecutan el propio CLI en el mismo proceso, con los mismos servicios, respuestas y errores.
 
 Configura `permissions` en la [configuración](./configuration.md#permissions) para limitar lo que hace la aplicación.
-La clave es una ruta con puntos, como `notes.edit`; una clave superior como `notes` cubre sus comandos.
+La clave es una ruta con puntos, como `memories.add`; una clave superior como `memories` cubre sus comandos.
 `deny` marca el comando como no disponible, `readonly` permite lecturas y `ask` o `allow` permite escrituras.
 Por MCP, `ask` se ejecuta sin una pregunta en el terminal; las preguntas de aprobación dependen de la aplicación cliente. Las escrituras sin nivel guardado usan `ask`.
 Los cambios en carpetas de origen necesitan `mcp.authority`, cuyo valor inicial es `deny`.
@@ -49,7 +49,7 @@ mensajes, correo, notas, eventos, CRM, datos de negocio e incidencias de un gest
 `meetings passage`. Cuando `search.meetings` o `meetings.passage` está en `deny` o `ask`, search all deja fuera las
 reuniones y lo dice en `missing`: un resultado que el agente no puede abrir sin preguntar no se le entrega.
 
-`wcat mcp serve --permission notes.edit=deny` restringe un permiso para ese servidor; repite la opción para más claves.
+`wcat mcp serve --permission memories.add=deny` restringe un permiso para ese servidor; repite la opción para más claves.
 No puede ampliar los permisos guardados, incluidas las claves más específicas.
 `WCAT_READ_ONLY=1` marca todos los comandos de escritura como no disponibles y los rechaza en una conexión abierta.
 La búsqueda conserva los comandos bloqueados con su `availability` actual y el motivo, como hace cli-core.
@@ -64,7 +64,7 @@ y ante cualquier fallo el bloqueo cierra el acceso en lugar de abrirlo. Con él 
 | lecturas | `context`, `show`, `messages show`, `search all`, `messages`, `mail`, `notes` y `people` |
 | grupos | `groups list`. `groups add`, `remove` y `move` se rechazan |
 | CRM | todos los comandos `deals` y `leads`, todos los comandos `organizations`, `pipelines list` y `pipelines show` |
-| personas y notas | `people list`, `people add`, `notes list`, `notes show` |
+| personas | `people list`, `people add` |
 | lo tuyo | todos los comandos `memories`, `facts`, `actions`, `review` y `tasks`. `projects list`, `add`, `context`, `status` y `key-documents` |
 | etiquetas y vínculos | `tags add`, `tags remove`, `relationships list`, `relationships add`, `relationships roles list` |
 | servidor | `mcp serve` |
@@ -116,9 +116,12 @@ MCP: una llamada por MCP siempre es del agente.
 
 ## Abrir una fuente citada
 
-Pasa el `ref` del resultado a `notes show` como `note`, o una referencia de mensaje o correo a `messages show`
-como `message`. `notes show` devuelve la nota completa; `messages show`, el mensaje o correo guardado, y con
-`full: true` todo el texto de los adjuntos. `tags list`
+Pasa las referencias de los resultados a `show` como `ref`, una lista: una nota o un documento llega con sus primeros 2000
+caracteres, y `max_chars` pide más. Pasa una referencia de mensaje o correo a `messages show` como `message`, y la de un
+resultado de reunión a `meetings passage` como `reference`. `documents show`, `messages show`, `people show`,
+`organizations show`, `review show`, `records show` y los comandos `show` de negocio (productos, contratos, suscripciones,
+carteras, transacciones, embudos) también reciben su referencia como `ref`; `tasks show` y `meetings show` todavía no.
+`messages show` devuelve el mensaje o correo guardado, y con `full: true` todo el texto de los adjuntos. `tags list`
 lista etiquetas. Los mensajes usan la cuenta y el chat de la referencia; no se consulta al proveedor.
 
 ## Conectar una aplicación

@@ -70,7 +70,7 @@ El resumen anterior es ficticio. Pídale al agente que abra los mensajes fuente 
 ## Primeros pasos
 
 ```sh
-npm install -g @wirecat/tg-cli
+pnpm add -g @wirecat/tg-cli   # or: npm install -g @wirecat/tg-cli
 ```
 
 ```sh

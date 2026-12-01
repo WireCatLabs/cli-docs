@@ -32,7 +32,7 @@ Cita el texto coincidente, muestra la fuente de cada resultado e indica dónde n
 ```
 
 Tu agente elige la búsqueda, lee el texto que coincide y te muestra las fuentes. Puedes comprobar
-cada una con `files notes show` o en la aplicación original.
+cada una con `wcat show <ref>`, que da el texto de una nota o de un documento, o en la aplicación original.
 
 ## Elegir dónde buscar
 
@@ -213,7 +213,7 @@ así que suma los recuentos entre ejecuciones con `--cursor`.
 
 Un resultado de documento incluye párrafos breves alrededor del primer párrafo con una palabra buscada.
 Ayudan a localizar el pasaje, pero no prueban una conclusión. Si `oversized` enumera un documento,
-la recopilación no leyó su texto: abre su referencia con `files notes show` cuando lo necesites.
+la recopilación no leyó su texto: abre su referencia con `wcat show` cuando lo necesites.
 Mantén la fuente sin leer en el resultado en vez de afirmar que no hay evidencia.
 
 Si `units` indica un índice de reuniones pendiente, ejecuta `wcat search meetings` para esa misma

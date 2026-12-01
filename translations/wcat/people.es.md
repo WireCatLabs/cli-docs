@@ -2,107 +2,32 @@
 title: "Personas y proyectos"
 ---
 
-Esta página te ayuda a responder a «¿qué sé de esta persona?» antes de contestarle o de reunirte con
-ella, y a llevar el control de las empresas, los equipos y los proyectos a los que pertenece. wcat
-reúne en una sola respuesta los mensajes de la persona, su correo y tus notas, cada cosa con su
-fuente. Nunca decide que dos cuentas son una sola persona porque los nombres coinciden: las enlazas
-tú.
+Antes de contestar a alguien o de reunirte con esa persona, ve todo lo que sabes de ella en una sola respuesta: sus
+mensajes y su correo recientes, tus notas sobre ella y las tareas que siguen abiertas entre vosotros. Cada cosa llega con
+su fuente, para que puedas abrirla y comprobarla.
 
-## Buscar a una persona por su nombre
+Pregunta a tu agente qué sigue abierto con un cliente y recibe una respuesta de todas sus cuentas a la vez: un chat de
+Telegram, un buzón y un contacto del CRM por igual. También puedes llevar el control de las empresas, los equipos y los
+proyectos a los que pertenecen las personas.
 
-```sh
-wcat search people kai
-wcat search people 'Kai Sample' --source telegram --json
-```
+Los mensajes vienen de las herramientas de mensajería, como `tg` y `max`, y el correo de [mail](./mail.md); wcat lee lo
+que guardaron en tu ordenador. Las cuentas de una persona se unen cuando comparten una dirección de correo o un número de
+teléfono, nunca porque los nombres coincidan, y una coincidencia dudosa te espera.
 
-Lee todas las cuentas del almacén, salvo que `--source` nombre algunas, y dice cuáles leyó. Una persona coincide
-cuando su nombre, su usuario o el alias que le diste contiene todas las palabras; no importan las mayúsculas ni los
-acentos. Cada resultado muestra el `person:<id>` de la persona, que acepta `wcat projects evidence --contact`, y las
-cuentas que tiene detrás.
+**En esta página:**
 
-## Las personas que conoces
-
-```sh
-wcat people list                          # people, the ones who write to you most first
-wcat people list kind:organization        # companies, shops, airlines
-wcat people list kind:all --sort recent --page 2
-wcat people list name:ivan --json
-wcat people check ivan petrov             # before adding a person: who already has this name
-```
-
-`people list` muestra un tipo cada vez. Lo decide la primera regla que se cumple, y `kind_signals` dice cuál:
-
-1. **person**: tú, las personas que añadiste a mano y cualquiera con una tarea asignada, siempre.
-2. **automated**: una persona cuyo correo está casi todo en la bandeja de envíos masivos o a cuyo correo nunca
-   respondes, o un nombre como «Notifications» o «Рассылка». Los bots no son personas, así que `people list` nunca los
-   muestra: consulta [Bots](#bots).
-3. **organization**: una cuenta que posee una organización, una dirección compartida como `info@`, o una forma
-   jurídica o una palabra de empresa en el nombre (ООО, LLC, Airlines, Hotel, Team…).
-4. **person**: un nombre legible y un lazo contigo: un chat uno a uno o un grupo de 10 personas como máximo en el que
-   está o escribió, correo que le escribiste, una reunión, una oportunidad o un lead del CRM cuyo propietario es tu
-   usuario del CRM (vincula ese usuario contigo con `wcat people link`), los propios usuarios de un CRM, o la agenda de
-   tu teléfono.
-5. **stranger**: un nombre legible y ningún lazo, como autores que solo se ven en grupos grandes y contactos del CRM
-   sin ninguna oportunidad tuya.
-6. **unsorted**: ningún nombre legible.
-
-`kind:person` es el predeterminado, y `kind:all` lista todos los tipos. En la respuesta, el paso `next` llamado `people.kinds`
-dice cuántas hay en cada uno de los otros tipos. Cada persona tiene `display_name` (el nombre sin comillas ni espacios
-alrededor. Un marcador como «Без имени» cede su lugar al usuario, el teléfono o el correo, y `name` queda como está
-guardado), `contact` (el teléfono, si no el correo, si no el usuario. `username_source` nombra el servicio de mensajería
-al que pertenece el usuario), `messages_from` (los mensajes y correos que envió), `last_contact` y `ties`. `--sort` es
-`interactions` (el predeterminado), `recent`, `name` o `tasks`. Ejecuta `contacts sync` una vez en cada servicio de
-mensajería, o nadie tendrá el lazo de la agenda.
-
-`people check` lista las personas cuyos nombres empiezan como las palabras que escribes, en cualquier orden y en
-alfabeto latino o cirílico, primero el mismo nombre (`same_name`): «Светлана» encuentra también Svetlana. Las búsquedas
-`name:` también encuentran un nombre en cualquiera de los dos alfabetos. wcat nunca une personas solo por el nombre:
-vincúlalas como se explica abajo.
-
-wcat nunca une a nadie contigo por su cuenta. Una cuenta que conectas a nombre de otra persona, como el buzón de tu
-pareja o el mensajero de tu cónyuge que lees, espera en `people review` como coincidencia con la señal `account`, igual
-que cualquiera cuyo teléfono o dirección también es tuyo. El teléfono de una empresa y el número de un bot no unen ni
-proponen a nadie. Un buzón compartido como `info@` no une a nadie, pero sugiere cada par de sus personas, como se
-explica abajo.
-
-## Bots
-
-Un bot es un programa que te escribe: una dirección no-reply o de avisos, el correo de un servicio, el bot de un
-mensajero. Se guarda aparte de las personas. Tiene un nombre, sus identidades y, si hace falta, una organización, y no
-tiene vínculos, tareas ni revisión de uniones. Su referencia es `bot:<id>` (`sender-bot:<id>` antes de wcat sobre cli-core 2.0, que se sigue leyendo). Los
-agentes son otra cosa: `agent:<id>`, y los muestra `wcat agents list`.
-
-```sh
-wcat bots list                            # every bot, by name
-wcat bots list name:shop                  # a part of a name, address or username, 3 characters or more
-wcat bots list 'organization:"organization:3"' --page 2
-wcat bots list type:receipts              # bots that send orders, bills or shipping notices
-wcat bots show bot:3                      # its identities and every move to or from it
-```
-
-`type:` es lo que envía un bot, un tipo cada vez: `alerts` (códigos de seguridad, avisos de inicio de sesión y del
-sistema, avisos de la cuenta), `receipts` (pedidos, facturas, envíos), `newsletters`, `marketing` (promociones) o
-`messenger` (un bot en un mensajero). Lee el tipo de cada correo, así que la primera lista de este tipo tras llegar
-correo nuevo puede tardar unos segundos.
-
-
-Cada bot tiene `name`, `display_name`, `organization`, `author` (`rules`, u `owner` cuando lo moviste tú), `reason`,
-`identities`, `messages_from` (los mensajes y el correo que envió), `last_contact`, `reach` (`direct`, `group` o
-`broadcast`) y `signals`. Las reglas deciden que algo es un bot por lo que llevan sus mensajes. Puedes corregirlas:
-
-```sh
-wcat bots move noreply@shop.example --kind bot                # this address is a program
-wcat bots move bot:3 --kind person                     # this bot is a person after all
-wcat bots move telegram:12345 --kind bot --into bot:3  # this account is the same program as bot:3
-```
-
-Mover un remitente se lleva toda su historia, pasada y futura. Sus mensajes y su correo se quedan donde están y cuentan
-para el bot o para la persona, y ninguna regla lo vuelve a mover. `bots show` lista cada movimiento. Moverlo en sentido
-contrario lo deshace, y una persona que vuelve conserva su `person:<uid>`. Solo tú puedes mover un remitente: un
-`bots move` de un agente se rechaza. `<who>` se escribe exactamente: `bot:<id>`, `person:<uid>`, una dirección o
-`<messenger>:<id>` tal como lo muestra `wcat people show`, nunca un nombre.
-
-Los comandos de bots cuentan sobre todas las cuentas, así que no se ejecutan en un grupo de cuentas.
+1. Todo sobre una persona
+2. Buscar a una persona por su nombre
+3. Enlazar las cuentas de una persona
+4. Las personas que conoces
+5. Bots
+6. Importar los contactos de un teléfono
+7. Organizaciones y proyectos
+8. Documentos clave de un proyecto
+9. Quién pertenece a dónde
+10. Reuniones en un proyecto
+11. Otros nombres para proyectos y etiquetas
+12. Tipos de personas y sus campos
 
 ## Todo sobre una persona
 
@@ -123,7 +48,7 @@ wcat context person:7
 ```
 
 Nombra a la persona por su cuenta: `telegram:` o `max:` con un nombre o un ID, o `email:` con una
-dirección, o como `person:<id>` (lo da `wcat search people`). `person:<id>` lee cada cuenta que la vio, también un
+dirección, o como `person:<id>` (lo da [Buscar a una persona por su nombre](#find-a-person-by-name)). `person:<id>` lee cada cuenta que la vio, también un
 contacto del CRM o un nombre que solo añadiste tú (`wcat people add`), y `coverage` nombra cada cuenta que leyó y cada
 fuente que no leyó, con el motivo. La respuesta reúne:
 
@@ -154,6 +79,18 @@ agente.
 Si tienes varias cuentas en el mismo servicio de mensajería, añade `--source` a una referencia `<messenger>:<name>`,
 por ejemplo `wcat context telegram:101 --source telegram:1`. Para `person:<id>`, `--source` solo limita las cuentas
 que se leen.
+
+## Buscar a una persona por su nombre
+
+```sh
+wcat search people kai
+wcat search people 'Kai Sample' --source telegram --json
+```
+
+Lee todas las cuentas del almacén, salvo que `--source` nombre algunas, y dice cuáles leyó. Una persona coincide
+cuando su nombre, su usuario o el alias que le diste contiene todas las palabras; no importan las mayúsculas ni los
+acentos. Cada resultado muestra el `person:<id>` de la persona, que acepta `wcat projects evidence --contact`, y las
+cuentas que tiene detrás.
 
 ## Enlazar las cuentas de una persona
 
@@ -295,7 +232,8 @@ Lo tuyo se aplica al momento, en un terminal o en WireCat Desktop. Después, nin
 unir a esas personas. Un `unlink` o `unmerge` de un agente necesita `--reason` y solo propone la separación: espera en
 `wcat people review` con el motivo, y solo tu `wcat people confirm` la lleva a cabo. Una separación que rechazas no se
 vuelve a proponer mientras esas identidades sigan en esa persona, y `people links check` deja de listarlas. Un
-`wcat people link … --reason` de un agente espera igual, salvo que wcat encuentre una prueba fuerte (ver arriba).
+`wcat people link … --reason` de un agente espera igual, salvo que wcat encuentre una prueba fuerte, como explica
+[Enlazar las cuentas de una persona](#link-a-persons-accounts).
 
 ### Eliminar a una persona
 
@@ -316,6 +254,69 @@ Desktop.
 
 Para elegir la nota principal sobre la persona, consulta [la nota sobre una persona](https://wirecat.dev/en/docs/files).
 
+## Las personas que conoces
+
+```sh
+wcat people list                          # people, the ones who write to you most first
+wcat people list kind:organization        # companies, shops, airlines
+wcat people list kind:all --sort recent --page 2
+wcat people list name:ivan --json
+wcat people check ivan petrov             # before adding a person: who already has this name
+```
+
+`people list` muestra un tipo cada vez, personas por defecto, primero las que más te escriben. Cómo se decide cada tipo
+y qué contiene cada fila está en [Tipos de personas y sus campos](#kinds-of-people-and-their-fields).
+
+`people check` lista las personas cuyos nombres empiezan como las palabras que escribes, en cualquier orden y en
+alfabeto latino o cirílico, primero el mismo nombre (`same_name`): «Светлана» encuentra también Svetlana. Las búsquedas
+`name:` también encuentran un nombre en cualquiera de los dos alfabetos. wcat nunca une personas solo por el nombre:
+[vincúlalas](#link-a-persons-accounts) tú.
+
+wcat nunca une a nadie contigo por su cuenta. Una cuenta que conectas a nombre de otra persona, como el buzón de tu
+pareja o el mensajero de tu cónyuge que lees, espera en `people review` como coincidencia con la señal `account`, igual
+que cualquiera cuyo teléfono o dirección también es tuyo. El teléfono de una empresa y el número de un bot no unen ni
+proponen a nadie. Un buzón compartido como `info@` no une a nadie, pero sugiere cada par de sus personas
+([Enlazar las cuentas de una persona](#link-a-persons-accounts)).
+
+## Bots
+
+Un bot es un programa que te escribe: una dirección no-reply o de avisos, el correo de un servicio, el bot de un
+mensajero. Se guarda aparte de las personas. Tiene un nombre, sus identidades y, si hace falta, una organización, y no
+tiene vínculos, tareas ni revisión de uniones. Su referencia es `bot:<id>` (`sender-bot:<id>` antes de wcat sobre cli-core 2.0, que se sigue leyendo). Los
+agentes son otra cosa: `agent:<id>`, y los muestra `wcat agents list`.
+
+```sh
+wcat bots list                            # every bot, by name
+wcat bots list name:shop                  # a part of a name, address or username, 3 characters or more
+wcat bots list 'organization:"organization:3"' --page 2
+wcat bots list type:receipts              # bots that send orders, bills or shipping notices
+wcat bots show bot:3                      # its identities and every move to or from it
+```
+
+`type:` es lo que envía un bot, un tipo cada vez: `alerts` (códigos de seguridad, avisos de inicio de sesión y del
+sistema, avisos de la cuenta), `receipts` (pedidos, facturas, envíos), `newsletters`, `marketing` (promociones) o
+`messenger` (un bot en un mensajero). Lee el tipo de cada correo, así que la primera lista de este tipo tras llegar
+correo nuevo puede tardar unos segundos.
+
+
+Cada bot tiene `name`, `display_name`, `organization`, `author` (`rules`, u `owner` cuando lo moviste tú), `reason`,
+`identities`, `messages_from` (los mensajes y el correo que envió), `last_contact`, `reach` (`direct`, `group` o
+`broadcast`) y `signals`. Las reglas deciden que algo es un bot por lo que llevan sus mensajes. Puedes corregirlas:
+
+```sh
+wcat bots move noreply@shop.example --kind bot                # this address is a program
+wcat bots move bot:3 --kind person                     # this bot is a person after all
+wcat bots move telegram:12345 --kind bot --into bot:3  # this account is the same program as bot:3
+```
+
+Mover un remitente se lleva toda su historia, pasada y futura. Sus mensajes y su correo se quedan donde están y cuentan
+para el bot o para la persona, y ninguna regla lo vuelve a mover. `bots show` lista cada movimiento. Moverlo en sentido
+contrario lo deshace, y una persona que vuelve conserva su `person:<uid>`. Solo tú puedes mover un remitente: un
+`bots move` de un agente se rechaza. `<who>` se escribe exactamente: `bot:<id>`, `person:<uid>`, una dirección o
+`<messenger>:<id>` tal como lo muestra `wcat people show`, nunca un nombre.
+
+Los comandos de bots cuentan sobre todas las cuentas, así que no se ejecutan en un grupo de cuentas.
+
 ## Importar los contactos de un teléfono
 
 Exporta los contactos de tu teléfono como un archivo vCard (`.vcf`) e impórtalos con el nombre del teléfono:
@@ -325,10 +326,19 @@ wcat records check contacts.vcf --account phone:pixel --region ru
 wcat records import contacts.vcf --account phone:pixel --region ru
 ```
 
+Un archivo vCard de otro sitio, como una libreta de direcciones o un CRM, va en cambio a la cuenta de una importación:
+`wcat records import contacts.vcf --account import:contacts`. La nota de una tarjeta se conserva, y la búsqueda encuentra
+sus palabras.
+
 Un contacto se vincula a la persona que ya tiene una de sus direcciones de e-mail o números de teléfono, o se crea
 como persona nueva. Un número escrito sin `+`, como `8 900 000-00-02`, se lee en el país que nombra `--region` (`ru`,
 `gb`, `de`, etc., en mayúsculas o minúsculas). Sin `--region`, ese número se guarda pero no se busca, así que el
 contacto puede convertirse en una segunda entrada de alguien que ya tienes. La importación dice qué tarjetas son.
+
+`wcat search people <name>` encuentra a una persona que creó una importación, por su nombre o por su dirección de
+e-mail. Una tabla de personas, o una carpeta de tablas con sus empresas, mensajes y reuniones, entra de la misma forma:
+consulta [Traer datos de otro sistema](./business.md#bring-data-in-from-another-system). Igual entran las exportaciones de
+LinkedIn, Google Contacts, un calendario y WhatsApp: consulta [Exportaciones de otras aplicaciones](./business.md#exports-of-other-apps).
 
 ## Organizaciones y proyectos
 
@@ -508,5 +518,33 @@ comprobación. Pasa ese valor a `--fingerprint` cuando añadas o quites un nombr
 mientras tanto, wcat se niega y vuelves a mirar. `wcat vocabulary check 'on-boarding'` muestra
 etiquetas parecidas que ya existen antes de que crees una nueva, para que no acabes con `onboarding`
 y `on-boarding`.
+
+## Tipos de personas y sus campos
+
+`people list` muestra un tipo cada vez. Lo decide la primera regla que se cumple, y `kind_signals` dice cuál:
+
+1. **person**: tú, las personas que añadiste a mano y cualquiera con una tarea asignada, siempre.
+2. **automated**: una persona cuyo correo está casi todo en la bandeja de envíos masivos o a cuyo correo nunca
+   respondes, o un nombre como «Notifications» o «Рассылка». Los bots no son personas, así que `people list` nunca los
+   muestra: consulta [Bots](#bots).
+3. **organization**: una cuenta que posee una organización, una dirección compartida como `info@`, o una forma
+   jurídica o una palabra de empresa en el nombre (ООО, LLC, Airlines, Hotel, Team…).
+4. **person**: un nombre legible y un lazo contigo: un chat uno a uno en el que escribiste al menos una vez (o uno sin
+   ningún mensaje suyo todavía), un grupo de 10 personas como máximo en el que está o escribió, correo que le
+   escribiste, una reunión, una oportunidad o un lead del CRM cuyo propietario es tu usuario del CRM (vincula ese
+   usuario contigo con `wcat people link`), los propios usuarios de un CRM, la agenda de tu teléfono, o un alias o una
+   nota privada que le pusiste.
+5. **stranger**: un nombre legible y ningún lazo, como autores que solo se ven en grupos grandes, contactos del CRM
+   sin ninguna oportunidad tuya y alguien que te escribe en un chat privado al que nunca respondiste. Tu primera
+   respuesta ahí lo convierte en persona.
+6. **unsorted**: ningún nombre legible.
+
+`kind:person` es el predeterminado, y `kind:all` lista todos los tipos. En la respuesta, el paso `next` llamado `people.kinds`
+dice cuántas hay en cada uno de los otros tipos. Cada persona tiene `display_name` (el nombre sin comillas ni espacios
+alrededor. Un marcador como «Без имени» cede su lugar al usuario, el teléfono o el correo, y `name` queda como está
+guardado), `contact` (el teléfono, si no el correo, si no el usuario. `username_source` nombra el servicio de mensajería
+al que pertenece el usuario), `messages_from` (los mensajes y correos que envió), `last_contact` y `ties`. `--sort` es
+`interactions` (el predeterminado), `recent`, `name` o `tasks`. Ejecuta `contacts sync` una vez en cada servicio de
+mensajería, o nadie tendrá el lazo de la agenda.
 
 Siguiente: [escribe una nota sobre una de ellas](https://wirecat.dev/en/docs/files).

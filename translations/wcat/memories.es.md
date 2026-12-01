@@ -67,6 +67,11 @@ wcat memories confirm memory:3
 wcat memories invalidate memory:3
 ```
 
+`wcat search memories` encuentra recuerdos igual que cualquier otra búsqueda encuentra sus registros: primero palabras completas,
+luego comienzos de palabra, otras formas y grafías parecidas, con `"phrases"`, `OR` y `-word`. Una pregunta ("¿dónde compro café en grano?") encuentra
+los recuerdos que contienen algunas de sus palabras. Cuando `wcat sync` los ha incrustado, también encuentra recuerdos por su significado; `--exact`
+busca las palabras tal como están escritas.
+
 Un recuerdo que añades con `wcat` se confirma al instante. El de un agente queda `proposed` hasta que revises las fuentes y lo marques con `confirm`. Si la evidencia deja de ser válida, por ejemplo Kai prefiere ahora los lunes, márcalo `stale`. `--subject person:…` indica de quién o de qué trata.
 `--project SYH` lo pone en un proyecto, por clave o `project:<id>`; `memories update memory:4 --project LHT` lo mueve, y
 `--project none` lo saca. `memories list` filtra por `kind`, `status`, `scope`, `subject` y `project` en la consulta:
