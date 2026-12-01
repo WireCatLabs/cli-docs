@@ -46,7 +46,7 @@ messenger's own account.
 | Google Contacts (Google CSV) | `wcat records import contacts.csv --account import:google --region es` |
 | Contacts as vCard (`.vcf`) | `wcat records import contacts.vcf --account import:contacts --region gb` |
 | Calendar (`.ics`, or a `.zip` of them) | `wcat records import calendar-export.zip --account import:calendar` |
-| WhatsApp chat (`.txt` or its `.zip`) | `wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --format whatsapp --account import:whatsapp --me 'Noor Haddad'` |
+| WhatsApp chat (`.txt` or its `.zip`) | `wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --account import:whatsapp --me 'Noor Haddad'` |
 | Telegram Desktop (`result.json`) | `tg personal import ~/Downloads/Telegram/result.json --yes` |
 | Your own table (`.csv` or `.json`) | `wcat records import people.csv --type person --account import:crm` |
 | A folder of tables | `wcat records import ./crm-export --account import:crm` |
@@ -176,12 +176,12 @@ file to your computer. The import reads the text only, so media are not needed.
 every message counts as received.
 
 ```sh
-wcat records check 'WhatsApp Chat with Lena Ortiz.txt' --format whatsapp --account import:whatsapp --me 'Noor Haddad'
-wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --format whatsapp --account import:whatsapp --me 'Noor Haddad'
+wcat records check 'WhatsApp Chat with Lena Ortiz.txt' --account import:whatsapp --me 'Noor Haddad'
+wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --account import:whatsapp --me 'Noor Haddad'
 ```
 
-- **`--format whatsapp`** says the file is a WhatsApp chat. Keep it: in wcat 3.10.4 an iPhone export, whose lines
-  start with `[`, is not recognised without it.
+- **A `.txt` without the archive.** A chat exported as `.txt` from iPhone or Android loads with the same command,
+  no flag needed. This works since wcat 3.10.5.
 - **Dates.** Whether the day or the month comes first is read from the file. When the file cannot tell, `check`
   refuses it: add `--date-order dmy` (day first) or `--date-order mdy` (month first). It never guesses.
 - **Time zone.** The export names none, so the times are read in your computer's zone. For a chat written in another
