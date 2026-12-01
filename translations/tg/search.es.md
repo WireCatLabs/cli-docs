@@ -473,7 +473,7 @@ tg personal search messages 'invoice chat:"Book club" from:Olga' --backend both
 tg personal search messages 'invoice date:2026-09' --backend server --server-time 10s
 ```
 
-Telegram decide por sí solo qué coincide con una palabra y no la documenta. Entonces tg trata su respuesta como candidatos: los guarda en el archivo local y ejecuta su consulta sobre ellos con las propias reglas del archivo local. `exact:`, `-word`, las comillas y la clasificación significan lo mismo que sin `--backend`, y un mensaje nunca aparece dos veces. Un mensaje devuelto por Telegram que no coincide con tu consulta no se muestra, pero se conserva en el archivo local.
+Telegram decide por sí solo qué coincide con una palabra y no lo documenta. Entonces tg trata su respuesta como candidatos y ejecuta tu consulta sobre ellos con las propias reglas del archivo local. `exact:`, `-word`, las comillas y la clasificación significan lo mismo que sin `--backend`, y un mensaje nunca aparece dos veces. **Una búsqueda nunca escribe en el archivo local**: un mensaje que el archivo local no tiene se muestra primero, marcado con `· server` en su línea (`found_in: "server"` en `--json`), y luego se olvida. `tg personal messages sync --query 'invoice'` guarda lo que Telegram encuentra para una consulta.
 
 Telegram recibe solo las palabras que exige tu consulta, un chat, un remitente junto con un chat y las fechas.
 `OR` genera hasta tres búsquedas. tg aplica después las negaciones, los comodines, `has:`, `tag:` y las búsquedas predefinidas.

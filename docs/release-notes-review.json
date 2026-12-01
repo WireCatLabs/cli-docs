@@ -1,9 +1,9 @@
 {
   "tg": {
-    "version": "v0.139.0",
+    "version": "v0.144.1",
     "roadmapSha256": "9423668a054c46ed025340b9b39d91e14c841591e5866c6efe58663409a091a7",
-    "reviewedAt": "2026-11-29",
-    "conclusion": "Reviewed Telegram v0.138.0 to v0.139.0 from the changelog and the docs diff. cli-core 3.0.0 renames `account sessions` to `account devices` with no alias (permission key `account.devices.end`), memo becomes wcat, and the manifest names the MCP port, sign-in ways and Desktop's sync. RU/ES of every changed page updated. Roadmap unchanged and none of its planned items shipped."
+    "reviewedAt": "2026-12-01",
+    "conclusion": "Reviewed Telegram v0.139.0 to v0.144.1 from the changelog and the docs diff. New: `tg <profile> import <result.json>` loads a Telegram Desktop JSON export, `messages sync --query`, `search all --quick`, searches never write to the store, no install script and pnpm first. RU/ES of every changed page updated. Roadmap unchanged and none of its planned items shipped."
   },
   "max": {
     "version": "v0.124.0",
@@ -24,10 +24,10 @@
     "conclusion": "Reviewed Google Drive v0.79.0 to v0.81.0 from the changelog and the docs diff. The roadmap's opening and \"What works today\" are rewritten as a short list (local copy with OCR, search and notes, changes in Google, mirrors, remote MCP); the planned items are unchanged and none shipped. The usage correction for `ai set` is retired: upstream no longer has the corrected text and names `wcat models ai set` (memo's command). RU/ES of every changed page updated."
   },
   "wcat": {
-    "version": "v1.0.0",
+    "version": "v3.10.5",
     "roadmapSha256": "2f31c893a680c81748f5d387bd90f5e7da4a9b6db480977f41124492c7ff120c",
-    "reviewedAt": "2026-11-29",
-    "conclusion": "memo is renamed to wcat (@wirecat/wirecat 1.0.0), and notes folders, sources and import move to Files (@wirecat/files-cli 0.2.0). Reviewed against memo v0.154.0 from the docs diff. The roadmap only renames memo to wcat and drops the empty \"In progress\" section. Its planned items are unchanged and none shipped. RU/ES of every changed wcat page updated, and the new Files pages translated."
+    "reviewedAt": "2026-12-01",
+    "conclusion": "Reviewed wcat v1.0.0 to v3.10.5 from the changelog and the docs diff. New: `wcat records import`/`check` read app exports (LinkedIn, Google Contacts, vCard, calendar, WhatsApp with `--me`), `search all --quick` and `later` lines, read-only searches, `store migrate`, business stages. RU/ES of every changed page updated; the installation page stays at its reviewed guideRef. Roadmap unchanged; \"Faster search\" moved forward (fewer SQL statements per search) but is not done, so no planned item shipped."
   },
   "wa": {
     "version": "v0.50.0",

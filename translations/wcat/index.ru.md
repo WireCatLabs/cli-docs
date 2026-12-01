@@ -110,14 +110,14 @@ You:    Yes.
 Вставьте это в чат с агентом:
 
 ```text prompt
-Установи wcat командами npm install -g @wirecat/wirecat и wcat skill install --for all. Потом помоги мне добавить папку с заметками, которую я выберу, импортировать ее и найти в ней слово, которое я назову, с источником каждого результата.
+Установи wcat командами pnpm add -g @wirecat/wirecat и wcat-wirecat skill install --for all. Потом помоги мне добавить папку с заметками, которую я выберу, импортировать ее и найти в ней слово, которое я назову, с источником каждого результата.
 ```
 
 Или в терминале. Замените `/path/to/notes` на папку на вашем компьютере:
 
 ```sh
-npm install -g @wirecat/wirecat
-wcat skill install --for all       # puts wcat's skill where your agents read it
+pnpm add -g @wirecat/wirecat       # or: npm install -g @wirecat/wirecat
+wcat-wirecat skill install --for all  # the agent skill; this first start also adds `wcat`
 files folders add /path/to/notes    # Obsidian format when it is a vault
 wcat sync --only notes             # reads the notes, their links and tags
 wcat search notes budget

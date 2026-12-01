@@ -8,6 +8,389 @@ de `1.0.0`, una versión menor puede cambiar la API.
 
 Las notas técnicas exactas de las nuevas versiones se conservan en inglés. Las instrucciones de uso están traducidas en sus guías.
 
+## 3.10.5 — 01.12.2026
+
+### Fixed
+
+- **`wcat records import` tells an iOS WhatsApp chat `.txt` without `--format`.** Its lines start with
+  `[13/4/26, 10:01:02]`, and the leading `[` made wcat read the file as JSON rows and ask for `--type`.
+
+## 3.10.4 — 01.12.2026
+
+### Added
+
+- **cli-core 3.8.9: a message's or an event's people by e-mail, phone, page or handle.** In `wcat records import`, a
+  `sender`, `recipients`, `organizer` or `attendees` cell may hold `zorvia@acme-test.org`, `Name <address>`, `+34…`,
+  a profile page or `handle:<name>`: the person is matched or made by it, never by name, so a `messages.csv` needs no
+  `people.csv`. `records templates show message|event --format json` now gives an envelope that imports as it is.
+
+## 3.10.3 — 01.12.2026
+
+### Added
+
+- **`wcat records import` reads the exports of other apps as they are**: a LinkedIn archive (the zip or its folder),
+  a Google Contacts CSV, an `.ics` calendar (a file, or a folder or zip of them) and a WhatsApp chat (`.txt` or its
+  zip). The kind is told from the files' names and shape;
+  `--format linkedin|google-contacts|vcard|ics|whatsapp|tables|envelope`
+  names it instead. Each goes into an import account you name (`--account import:linkedin`), and `records check`
+  reads it in one dry run. The receipt prints what the export held but the import left out or read differently, one
+  `notice <file>:<line>: …` each (cli-core).
+- **WhatsApp options**: `--me "<your name in the chat>"` makes your messages outgoing, `--date-order dmy|mdy` reads a
+  chat whose dates cannot tell day from month (such a chat is refused without it, never guessed), and `--timezone`
+  names the zone of its times, this computer's by default; the receipt says which. A chat comes from its file or
+  zip, not stdin, so it never becomes a second thread.
+
+### Fixed
+
+- **Built on @wirecat/cli-core 3.8.7** (was 3.8.6).
+
+### Security
+
+- **cross-spawn 7.1.2 instead of 7.0.6** (GHSA-ghv9-86vm-4v8m, critical). cli-base and the MCP client pin 7.0.6
+  exactly, so a pnpm override lifts every copy until cli-base ships the bump.
+- **cli-base 3.1.7**, whose cross-spawn 7.1.0 is past GHSA-ghv9-86vm-4v8m (critical). The release audit installs
+  the packed package with npm, where the pnpm override does not reach.
+
+## 3.10.2 — 01.12.2026
+
+### Added
+
+- **`wcat records import <folder>` imports a folder of tables in one run.** Each `.csv` or `.json` file's name gives
+  its type (`people.csv`, `companies.csv`, `messages.csv`, `events.csv`), so a message's sender in `people.csv` or a
+  person's company in `companies.csv` resolves in the same run. `records check <folder>` checks every file in one dry
+  run. A file whose name names no table, or another kind of file, refuses the whole folder before anything is
+  written, and each refusal names its file, line and column (`refused people.csv:14 email: …`) (cli-core). `--type`
+  is not for a folder.
+- **A JSON file that holds an array of rows is read as a table** of `--type`, its keys the template's column names
+  (`wcat records import people.json --type person --account import:crm`) (cli-core).
+- **Messages of any kind and meetings have tables and templates**: a LinkedIn message, a chat or an e-mail with its
+  thread, sender and recipients, a meeting with its attendees. They go into an `import:<name>` account (cli-core).
+- **A vCard file goes into an import's account** (`--account import:contacts`) as well as a phone's. A card's note is
+  kept and found by search (cli-core).
+
+### Fixed
+
+- **`wcat search people <name>` finds a person a records import made.** Before, only a search by e-mail address found
+  them (cli-core).
+- **A JSON array given without `--type` is refused with a hint to pass it**, instead of an `envelope.invalid` error
+  about the envelope. A `--type` sheet saved as `.json` is read as JSON rows, not as CSV. `--region` now also reads a
+  table's phone numbers instead of being ignored.
+- **A refusal of `records import`, `check` and `match` reads `refused <where>: <message> (<code>)`**, with `:` in place
+  of ` · `. With `--json`, a table's refusal names its place in `meta.issues` (`people.csv:14 email`), not `/`.
+- **Built on @wirecat/cli-core 3.8.5** (was 3.8.4).
+- **`search all` runs about 340 fewer SQL statements per search.** The notes it ranks were read one statement per
+  note, three times a search; now one statement per table (cli-core). On a synthetic test store a search runs 360 to
+  550 statements instead of 705 to 890, and every hit and its order are the same.
+- **Built on @wirecat/cli-core 3.8.6** (was 3.8.5).
+
+## 3.10.1 — 01.12.2026
+
+### Added
+
+- **The morning digest keeps what it found on its own in `internal.gaps`.** For each lead that showed something the
+  agenda did not, the report keeps one line in the owner's language with the section it belonged in and its
+  references. The digest never shows it. The Monday digest sends the week's gaps along the digest's own routes as one
+  message (cli-core). Nothing to set up: the routes and the schedule stay as they are.
+
+### Fixed
+
+- **`search all` runs about 130 fewer SQL statements when the question names a person, and about 60 fewer when it
+  names nobody.** Each step read the index state and the named chat again; now once per search (cli-core). The hits,
+  their order and their `later` records are the same.
+- **An ordinary word no longer names a contact.** In "when is the coffee cupping at Boss Shen's shop?", "shop" matched
+  a contact saved as "Small appliance shop" and added a hit from that chat (cli-core).
+- **`wcat --help` lists hubspot under "Works with"** (cli-core).
+- **Built on @wirecat/cli-core 3.8.4** (was 3.8.1).
+- **`search people <address>` finds the person who has that e-mail address**, a person a records import made among
+  them. A search by name read only the people an account had seen in a chat or mail, so it found no imported person;
+  that part comes with the next cli-core, which lists an import's people under its account.
+
+## 3.10.0 — 01.12.2026
+
+### Fixed
+
+- **`search all --compact` keeps 200 characters of a `later:` line, not 120.** At 120 an agent read "We'll do it on
+  Sunday, May 25, at 3" and lost the "pm".
+- **`search all` costs less when the question names a person**: about 60 to 80 fewer SQL statements per named
+  person, same hits in the same order (cli-core).
+- **Built on @wirecat/cli-core 3.8.1** (was 3.8.0).
+
+## 3.9.0 — 30.11.2026
+
+### Added
+
+- **`search all --compact` shows `later`.** Each newer record that may change a hit prints as one indented line under
+  it: `  later: <ref> · <time> · <start of its text>`, cut to 120 characters (whole with `--full`). The wcat skill
+  tells agents to read with `--compact`, so before this they never saw it.
+- **A person named in the question brings up their private chat.** "when is the cupping at Boss Shen's shop?" now
+  puts the first hits of the chat with Shen Xinyi on top, the name left out of the search there (cli-core). On a
+  synthetic store, 4 questions whose fact and correction were not in the top 50 show both at rank 1 or 2.
+
+### Fixed
+
+- **`search all --quick` leaves out `later`.** Search while typing reads words only.
+- **Built on @wirecat/cli-core 3.8.0** (was 3.7.0).
+
+## 3.8.0 — 30.11.2026
+
+### Added
+
+- **`wcat search all --json` shows the newer records that may correct a hit, under it.** Each of the first five hits
+  can carry `later`: up to 2 newer records that mention the same rare words or follow in the same chat, so a plan
+  that changed shows its update. Search ranks by match, not by date, so an old booking often came first and its
+  cancellation far below or not at all. On by default; `--no-later` leaves them out. `--compact` does not show them
+  yet.
+
+### Fixed
+
+- **A note hit's excerpt goes on past a short line.** A heading such as "Note: New parking space" now shows the lines
+  after it, up to about 240 characters, so the answer is in the hit.
+- **Built on @wirecat/cli-core 3.7.0** (was 3.6.3).
+
+## 3.7.0 — 30.11.2026
+
+### Fixed
+
+- **Every command that only reads opens the store read-only**, as `wcat search all` does. `wcat search memories`,
+  `wcat memories list`, `show`, `context`, `tasks list|show|agenda`, `projects list`, `people list` and the other
+  reads opened it writable. On a store an older wcat left at version 81 each of them upgraded it to version 82 and
+  built six indexes first, also when sent to `wcat commands --serve`, so WireCat Desktop's search waited for it. They
+  now read the store as it is; `wcat store migrate` or the next `wcat sync` builds the indexes.
+- **`wcat <group> …` reads the group's accounts read-only** before the command runs.
+- **On a store where no base set of stages was made yet, `wcat stages show` lists the default columns without refs**
+  instead of making the set. The first change to the stages makes it.
+- **Built on @wirecat/cli-core 3.6.3** (was 3.6.2). Its `tasks show|agenda`, `stats tasks show`, `templates` and
+  `models consents show`, which wcat mounts, read the store read-only too.
+
+## 3.6.0 — 30.11.2026
+
+### Added
+
+- **`wcat search all` says which period each messenger and mail account holds, and how to fill a gap.** When the
+  query names a period (`date:`, or in words: "in March 2024") or nothing is found, `missing` has one
+  `{ field: "coverage", why }` entry per account read, and the terminal prints the same lines. A gap names the sync
+  that fills it in the account's own tool, such as `mail personal sync --query 'invoice date:[2024-03-01 TO 2024-04-01}'`
+  or `tg <profile> messages sync --all --since-time 2024-03-01`. The wcat skill tells agents to read these lines
+  before answering "nothing there", and to run the sync only after the owner agrees. From cli-core's
+  `periodGaps` and `heldPeriodLines`.
+- **`wcat sync` embeds memories for search by meaning**, beside mail, bounded per run like mail.
+
+### Fixed
+
+- **`wcat search memories` searches as every other search does.** It held a memory only when it had every word, so a
+  question such as "Where do I buy my coffee beans these days?" found none. Now it takes the query language (`OR`,
+  `-word`, `"phrases"`, `word*`), ranks by bm25, finds the memories holding some words of a question, and, once
+  `wcat sync` has embedded them, memories close in meaning. Each hit says `found_by`. `--exact` searches the words as
+  written. `--limit` says its real cap, 200. See [memories](./memories.md).
+- **A note's front matter no longer shows as its text** in a project's evidence context, a key document's title and
+  the notes an answer reads, and the cited text a source review shows.
+- **Your notes in `wcat context` show what they say, not their front matter**, in text, `--compact` and JSON alike;
+  `wcat notes show` keeps the whole note.
+- **`wcat search all` says when memories were searched by words only**, as it says for notes and events.
+- **A query of dates alone names no lane it could not ask.** `wcat search all 'date:[2024-03-01 TO 2024-04-01}'`
+  printed eight "not searched" lines for people, tags, projects, organizations, memories, posts, CRM and business
+  records; they are named now only when `--only` asks for them.
+
+## 3.5.0 — 30.11.2026
+
+### Added
+
+- **`wcat search all --quick` searches while you type**. It finds words, word starts and 3+ letter pieces of titles
+  only: no meaning, no typo fixes, nothing written to the store. WireCat Desktop's quick search sends it through
+  `wcat commands --serve`.
+- **`search all` finds people, tags, topics, wcat's projects, organizations, memories and content posts** beside
+  messages, mail and the rest. `--only people,tags` keeps to some of them. Each is left out where the MCP server
+  denies its list (`people.list`, `tags.list`, `projects.list`, `organizations.list`, `memories.list`, and
+  `posts.list` for content posts).
+- **`search all` finds meeting passages by meaning** too (cli-core 3.6), with the model the other sources use, in each
+  meeting account whose passages have its vectors. A broad title or name piece no longer hides the account's older
+  meetings.
+- **`wcat store migrate`** brings the store up to this build and builds every search index. `search all` names it
+  when rows synced since the last build are not found by their words yet.
+
+### Fixed
+
+- **Searches open the store read-only and never write to it.** A store wcat may not write is
+  still searched. Rows written since the index was last built are counted in the answer, with `wcat store migrate`
+  as the next step.
+- **`search all`'s step for meetings not indexed yet is `wcat store migrate`**, not `search meetings`, which no longer
+  builds the index.
+
+## 3.4.0 — 30.11.2026
+
+### Changed — may break callers
+
+- **Renumbered from 4.0.0, same code.** `bin/release` raised the major on its own for the new search default
+  below, and only the owner picks a major
+  ([WC-REL-7](https://github.com/WireCatLabs/cli-base/blob/main/docs/standards/releases.md#wc-rel-7--versions-are-xyz-a-break-raises-the-minor-anything-else-the-patch-and-only-the-owner-picks-a-major)).
+  4.0.0 is deprecated on npm. npm never lets a number be published twice, so 4.0.0 stays taken and is not reused: a
+  store that 4.0.0 moved to version 81 opens with 3.4.0 as it is. The 4.0.0 section below is this release under its
+  old number.
+
+- **`wcat search` returns 10 hits by default,** not 20: the skill's one search, and the right record is nearly
+  always in the first five.
+
+### Fixed
+
+- **`wcat search … --compact` prints the hits and `# more`, not what the store lacks.** The same `# missing:
+  coverage`, `# missing: found_by` and `# complete: false` lines ended every search, about a fifth of its output,
+  and agents read them as a reason to search again. They still explain an empty answer, and `--json` keeps them in
+  `missing` and `meta`.
+- **`wcat sync` says when notes and documents still lack vectors.** It read the files CLI's answer in camelCase while
+  the files CLI writes snake_case, so the files' embedding count, folder ids and unread files were lost. A run that
+  leaves chunks for the next one now says so and answers a `sync.embed-more` next step.
+- **The skill has a short read path.** One search with the default limit, a second only when no hit is about the
+  question, and the write and owner rules in topic `proposals`.
+- **`wcat commands` lists the groups;** `wcat commands <group>` lists one group's commands. Every command at once
+  was about 37,000 characters. `--json` is unchanged.
+- **`wcat search all --help` describes `--compact`.**
+- **`search all` prints `# more` only when more records hold your words** (cli-core 3.5.0, was 3.4.1). It followed
+  every search, since search by meaning always has a next neighbour. A note or document hit shows a line of its text,
+  not `---` or its heading, and a compact line says a sender who is the chat's title, or a mail's subject, once.
+  cli-core 3.5.0 also finds word starts from 3 letters and corrects typos beyond chat messages (store version 81).
+- **`wcat --help` and `wcat help options` show wcat's own help** (cli-base 3.1.3, was 3.0.0), not the tool list.
+- **The wcat skill description names the entry command.** Agents that searched before reading the skill guessed
+  `wcat search "<words>"`, which fails because `search` is a group. The description now says to start with
+  `wcat search all '<a few words>'`.
+- **An unknown word after a command group names the group's commands and the search meant.** `wcat search MBA`
+  failed with only `unknown command 'MBA'`. It now lists the commands of `search` and adds
+  `wcat search all 'MBA'`, quoted for a shell and with the account group typed, also as the error's `next` step.
+  The command is never run. The code, reason and exit code are unchanged.
+
+## 4.0.0 — 30.11.2026
+
+### Changed — may break callers
+
+- **`wcat search` returns 10 hits by default,** not 20: the skill's one search, and the right record is nearly
+  always in the first five.
+
+### Fixed
+
+- **`wcat search … --compact` prints the hits and `# more`, not what the store lacks.** The same `# missing:
+  coverage`, `# missing: found_by` and `# complete: false` lines ended every search, about a fifth of its output,
+  and agents read them as a reason to search again. They still explain an empty answer, and `--json` keeps them in
+  `missing` and `meta`.
+- **`wcat sync` says when notes and documents still lack vectors.** It read the files CLI's answer in camelCase while
+  the files CLI writes snake_case, so the files' embedding count, folder ids and unread files were lost. A run that
+  leaves chunks for the next one now says so and answers a `sync.embed-more` next step.
+- **The skill has a short read path.** One search with the default limit, a second only when no hit is about the
+  question, and the write and owner rules in topic `proposals`.
+- **`wcat commands` lists the groups;** `wcat commands <group>` lists one group's commands. Every command at once
+  was about 37,000 characters. `--json` is unchanged.
+- **`wcat search all --help` describes `--compact`.**
+- **`search all` prints `# more` only when more records hold your words** (cli-core 3.5.0, was 3.4.1). It followed
+  every search, since search by meaning always has a next neighbour. A note or document hit shows a line of its text,
+  not `---` or its heading, and a compact line says a sender who is the chat's title, or a mail's subject, once.
+  cli-core 3.5.0 also finds word starts from 3 letters and corrects typos beyond chat messages (store version 81).
+- **`wcat --help` and `wcat help options` show wcat's own help** (cli-base 3.1.3, was 3.0.0), not the tool list.
+
+## 3.3.0 — 29.11.2026
+
+### Fixed
+
+- **A message hit no longer carries `ingested`** (cli-core 3.4.1, was 3.4.0). 3.4.0 added it for mail the server found
+  but the store lacks. `found_in: "server"` alone says that now, for mail and messengers alike, and wcat reads only
+  the store, so its hits never have it. `search all` hits name `found_in` too.
+
+## 3.2.0 — 29.11.2026
+
+### Fixed
+
+- **Someone who writes to you in a Telegram, WhatsApp or MAX private chat you never answered is a stranger in
+  `people list`**, as the owner ruled on 2026-11-29. Mail already worked this way. Your first reply there brings them back as
+  a person, and so does a reply in another messenger, mail you wrote them, a meeting, a CRM deal, the address book, a
+  small group, a task, or an alias or note you set yourself. `kind:all` and `kind:stranger` still list them. The first
+  `people list` after the upgrade works out every kind again. The store moves to version 80, and tools on cli-core 3.0
+  to 3.3 still open it.
+
+### Security
+
+- **Search by meaning no longer lets ONNX Runtime report to Microsoft** (cli-core 3.4.0, was 3.3.0). Microsoft's ONNX
+  Runtime runs the meaning models once `wcat models download` placed it. Its usage telemetry is on by default: on
+  Linux and macOS it kept a device id and an event queue in `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` (macOS:
+  `~/Library/Application Support/Microsoft/DeveloperTools/.onnxruntime/`) and sent usage events to Microsoft. wcat now
+  turns it off before the runtime loads, for `search all` and every other search by meaning. A folder written before
+  this release stays until you delete it. Measured before and after in
+  [cli-testing](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
+
+## 3.1.0 — 29.11.2026
+
+### Fixed
+
+- **The agent skill is now the first stop for any question about the owner's past, people, agreements or files that
+  names no channel**: who said what, what was agreed, find the document, what do I know about someone. It starts with
+  `wcat search all` and sends an agent to the channel's own tool (`tg`, `max`, `wa`, `mail`) only to send, sync or
+  read a chat the owner named. The channel tools' skills now start only for requests about their own channel.
+- **`wcat-wirecat --version` adds the `wcat` command.** Built with cli-base 3.0.0, whose bundle loader starts the tool
+  after it prints the version, so the first start that `upgrade` and Desktop run after an install leaves `wcat` in
+  place. The installation page no longer says `--version` alone does not count. Uses `@wirecat/cli-core` 3.3.0.
+
+## 3.0.0 — 29.11.2026
+
+### Fixed
+
+- **A global install runs no install script.** pnpm 10 and later answered `pnpm add -g @wirecat/wirecat` with
+  "Ignored build scripts … Run pnpm approve-builds -g", and npm 12 blocks the script with a warning. The script
+  only wrote the `wcat` command and, when asked, the agent skill. `wcat-wirecat skill install --for all` does both,
+  as the install steps already said.
+
+### Removed
+
+- **`WCAT_INSTALL_AGENT`.** It asked the install script for the agent skill; `wcat skill install --for all` installs it.
+
+## 2.0.0 — 29.11.2026
+
+### Added
+
+- **`wcat show` gives a note's or a document's text.** It showed only the title and the `files notes show` command,
+  so an agent opened each note a second time. The first 2000 characters come with the reference; `--max-chars`
+  asks for more, and a cut text has a `show.whole` next step that reads all of it. A document's text is marked
+  `untrusted`, as its title is.
+- **Over MCP, a command that shows one record takes its reference as `ref` too.** `documents show`,
+  `messages show`, `people show`, `organizations show`, `projects annotations show`, `review show` and the business
+  `show` commands take `ref` as the same value as their own argument, which keeps its name. Agents called
+  `documents show` with `ref` 55 times in one evaluation run. The command line takes the argument, as before.
+  `records show` now takes its `record` over MCP at all; the server left it out.
+- **`wcat sync` names its pointers as next steps.** New people matches give a `people review` step and memories
+  whose sources changed a `review list kind:memory_source_review` step, so a JSON answer says what the text says.
+
+### Changed — may break callers
+
+- **cli-core 3.2.0.** `wcat_tools_search` gives at most 5 matches, with full arguments for the first 2 and no
+  `output` schema (`schema: true` with an exact name gives it). A match shows `availability` only when the command is
+  refused or asks first. A listing with no words gives each command one line.
+- **A pipe gets JSON, as from every other WireCat CLI.** Without `--json`, wcat printed text when its output went
+  to a pipe or a file, so an agent running it in a shell read text meant for a person. Now a terminal gets text and
+  anything else gets the JSON answer, the rule every CLI on cli-core follows. A script that reads wcat's text from a
+  pipe gets JSON now; `--compact` still prints one line per item.
+- **`search all`, `search notes` and `search people` print their `searched:`, `not searched:` and `by words only`
+  lines only to a person at a terminal.** A JSON answer already names the accounts read in `meta.accounts` and each
+  source left out in `meta.issues`; the sentence why a source was not searched is now in `missing` too, so it is no
+  longer lost. `search notes` names a source it could not read in `meta.issues` as well, and says
+  `complete: false` then.
+
+### Fixed
+
+- **The MCP server tells an agent to open a note with `show`, and names each argument.** Its instructions named
+  `notes show`, which wcat no longer has, and no argument names. The server now answers through cli-core's
+  `answered`: each next step is judged by the command it names, and a read of records (messages, notes, documents,
+  deals…) goes out without its empty fields, as every cli-core server answers.
+- **The MCP Registry entry fits the registry's limit.** Its description was 108 characters and the registry takes
+  at most 100, so 1.1.0 reached npm but not the MCP Registry. The next release publishes it there.
+
+## 1.1.0 — 29.11.2026
+
+### Fixed
+
+- **The install steps show pnpm first**, `pnpm add -g @wirecat/wirecat`, with npm as the alternative. pnpm does not
+  run wcat's install script, so the second step is now `wcat-wirecat skill install --for all`: it installs the agent
+  skill, and this first start adds the `wcat` command.
+- **Hints name the files CLI for notes folders, sources and their readers.** An error about a notes folder or a
+  source reader, `context`'s line for a person with no note, and the account error for notes said `wcat folders`,
+  `wcat sources` or `wcat notes`. Those commands moved to `files` in 1.0.0, so the hints now say `files folders`,
+  `files sources readers` and `files notes`.
+- **The skill's MCP topic opens a cited note with `show`.** wcat has no `notes show` since 1.0.0.
+
 ## 1.0.0 — 28.11.2026
 
 ### Changed — may break callers
@@ -87,7 +470,7 @@ Las notas técnicas exactas de las nuevas versiones se conservan en inglés. Las
 ### Fixed
 
 - **`memo import`, notes folders and `sources add` read a file up to 10 GB, not 50 MiB.** The limit is cli-core's
-  shared file budget: `MESSAGING_ATTACHMENT_MAX_MIB` sets another one, in MiB ([import](https://github.com/WireCatLabs/wirecat/blob/v1.0.0/docs/import.md#limits)).
+  shared file budget: `MESSAGING_ATTACHMENT_MAX_MIB` sets another one, in MiB ([import](https://github.com/WireCatLabs/wirecat/blob/v3.10.5/docs/import.md#limits)).
   A notes file skipped for its size is read on the next import. A file is read whole into memory, so a large one
   needs that much free memory. A recording is heard up to 2 GiB, not 256 MiB, and still up to an hour.
 
@@ -335,7 +718,7 @@ Las notas técnicas exactas de las nuevas versiones se conservan en inglés. Las
   direction, length, the employee who took it and the start of what was said, in one list (`history` in JSON). `--limit`
   ends the page; `history.before_time` gives the time for `--before-time` to read the page before it, and `--since-time` bounds
   it (`30d`, a date). A recorded call or meeting under `meetings` has `snippet`, the start of its transcript. The texts
-  are other people's words: `untrusted` names them. See [the person-brief scenario](https://github.com/WireCatLabs/wirecat/blob/v1.0.0/scenarios/person-brief.md).
+  are other people's words: `untrusted` names them. See [the person-brief scenario](https://github.com/WireCatLabs/wirecat/blob/v3.10.5/scenarios/person-brief.md).
 
 ### Fixed
 
@@ -442,10 +825,10 @@ Las notas técnicas exactas de las nuevas versiones se conservan en inglés. Las
   `obsidian`, so a `#word` in plain Markdown became a tag. The `--json` answer names where the format came from
   (`format_from`: `detected`, `option` or `saved`). `--format` still wins, and a folder memo already knows keeps
   its format. A bare path written before folder ids counts as never chosen, so it is detected too.
-  See [Add a folder](https://github.com/WireCatLabs/wirecat/blob/v1.0.0/docs/notes.md#add-a-folder).
+  See [Add a folder](https://github.com/WireCatLabs/wirecat/blob/v3.10.5/docs/notes.md#add-a-folder).
 - **`memo folders add` refuses a folder inside or around one memo already reads.** Each file under both would be
   two notes. The `validation_error` names both folders, with reason `folder.overlap`; `memo doctor` reports such a
-  pair in an existing config. See [Add a folder](https://github.com/WireCatLabs/wirecat/blob/v1.0.0/docs/notes.md#add-a-folder).
+  pair in an existing config. See [Add a folder](https://github.com/WireCatLabs/wirecat/blob/v3.10.5/docs/notes.md#add-a-folder).
 - **A `readonly` level no longer stops a sync** (cli-core 0.662.0, was 0.661.0). A command that only fetches from a
   service into the local store runs at `readonly`; `deny` still refuses it. Commands that write the owner's files or
   call another service stay blocked by `readonly`.
@@ -461,7 +844,7 @@ Las notas técnicas exactas de las nuevas versiones se conservan en inglés. Las
 - **Changing a folder's format reads its notes again.** After `memo folders add --format` or `memo folders update
   --format` with another format, the next `memo sync --only notes` parses every note of that folder again, even
   unchanged ones, so tags and links read in the old format are replaced. See
-  [Markdown or Obsidian](https://github.com/WireCatLabs/wirecat/blob/v1.0.0/docs/notes.md#markdown-or-obsidian).
+  [Markdown or Obsidian](https://github.com/WireCatLabs/wirecat/blob/v3.10.5/docs/notes.md#markdown-or-obsidian).
 
 ## 0.133.0 — 14.11.2026
 
@@ -488,11 +871,11 @@ Las notas técnicas exactas de las nuevas versiones se conservan en inglés. Las
   `phone:<exchange>`, keyed by its path in the folder: the same folder twice changes nothing, an edited file updates
   its own document, a recording is heard once, and a file gone from the folder is kept. A `.json` or `.jsonl` file
   goes to the records import. Links are not followed, nothing leaves the computer, and `--dry-run` writes nothing
-  ([Import files and records](https://github.com/WireCatLabs/wirecat/blob/v1.0.0/docs/import.md)).
+  ([Import files and records](https://github.com/WireCatLabs/wirecat/blob/v3.10.5/docs/import.md)).
 - **`memo sources add` keeps meeting transcripts.** A `.vtt` (WebVTT) or `.srt` (SubRip) file exported from a video
   call is kept as searchable text, one `Name: text` line per turn without the timings; before, it was refused as
   `source.unsupported`. WireCat Desktop's "Add to memory" takes them too
-  ([Sources you add by hand](https://github.com/WireCatLabs/wirecat/blob/v1.0.0/docs/sources.md#add-a-source)).
+  ([Sources you add by hand](https://github.com/WireCatLabs/wirecat/blob/v3.10.5/docs/sources.md#add-a-source)).
 - **An agent over MCP may run a schedule you made.** `schedule list`, `agents list`, `run` and `exec` are offered, as
   in every WireCat CLI. Making, removing, pausing or resuming a schedule needs `mcp.authority`, which defaults to
   `deny`. See [MCP](./mcp.md).
@@ -810,7 +1193,7 @@ Las notas técnicas exactas de las nuevas versiones se conservan en inglés. Las
   or an example envelope (`--format json`); **`records templates list`** lists the types and their columns. WireCat Desktop's Storage import uses both.
 - **`memo sources preview <url>`: a web page as `sources add` would read it, with nothing kept.** It answers the
   title, site, description, the first lines of the text and its size, and refuses what `sources add` refuses. WireCat
-  Desktop shows it in "Add to memory" before you save ([Sources you add by hand](https://github.com/WireCatLabs/wirecat/blob/v1.0.0/docs/sources.md#look-at-a-page-before-adding-it)).
+  Desktop shows it in "Add to memory" before you save ([Sources you add by hand](https://github.com/WireCatLabs/wirecat/blob/v3.10.5/docs/sources.md#look-at-a-page-before-adding-it)).
 
 ### Changed — may break callers
 

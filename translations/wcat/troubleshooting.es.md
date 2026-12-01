@@ -16,20 +16,23 @@ wcat.
 6. Una importación no borró nada y mostró un aviso
 7. Aparece "no mail account"
 8. Aparece "wcat sync no longer imports mail"
-9. Añadir una fuente
-10. Leer una fuente para sacar hechos
-11. Se rechaza la edición de una nota
-12. El contexto de una persona está vacío o le falta algo
-13. Aparece "give --account", "give --source" o "names 2 accounts; give one"
-14. Faltan datos de una versión anterior
-15. La ayuda muestra todos los comandos
-16. Si sigues sin solución
+9. Un comando `memo mail` de una guía antigua
+10. El agente de correo no añade reglas de sobre
+11. Añadir una fuente
+12. Leer una fuente para sacar hechos
+13. Se rechaza la edición de una nota
+14. El contexto de una persona está vacío o le falta algo
+15. Aparece "give --account", "give --source" o "names 2 accounts; give one"
+16. Faltan datos de una versión anterior
+17. La ayuda muestra todos los comandos
+18. Si sigues sin solución
 
 ## `wcat: command not found`
 
 wcat no está instalado, o la terminal se abrió antes de instalarlo. Cierra la terminal, abre una nueva
-y ejecuta `wcat --help`. Si sigue fallando, instala wcat de nuevo:
-`npm install -g @wirecat/wirecat` ([instalación](./installation.md)).
+y ejecuta `wcat --help`. Con pnpm, `wcat` aparece tras el primer arranque de una herramienta de WireCat: ejecuta
+`wcat-wirecat --help` una vez. Si sigue fallando, instala wcat de nuevo: `pnpm add -g @wirecat/wirecat`
+([instalación](./installation.md)).
 
 ## Una nota o un archivo no aparece en la búsqueda
 
@@ -82,6 +85,30 @@ La configuración aún tiene los antiguos ajustes `mail` de wcat, que nada lee. 
 sincroniza cada uno con `mail <profile> session start --address <address>` y después `mail <profile> sync`. El correo que
 importó wcat se queda en el almacén. `wcat config unset mail` elimina los ajustes antiguos y el mensaje.
 
+<a id="commands-that-moved-to-mail" />
+
+## Un comando `memo mail` de una guía antigua
+
+Memo, el nombre anterior de wcat, leía antes los buzones por sí mismo. wcat ya no lo hace, y sus comandos de buzón son
+ahora comandos del programa independiente [mail](./mail.md#bring-mail-in-with-mail). `personal` representa tu perfil de
+`mail`, el nombre que diste al buzón; `mail session list` los enumera.
+
+| Comando antiguo | Ejecuta en su lugar |
+|---|---|
+| `memo mail add …` | `mail personal session start --address me@example.com` y después `mail personal sync` |
+| `memo mail check …` | `mail personal account check` |
+| `memo mail inspect …` | `mail personal account inspect`, con las mismas opciones, sin cuenta |
+| `memo mail rules list\|add\|remove\|apply\|export\|import …` | `mail personal rules list\|add\|remove\|apply\|export\|import …`, con las mismas opciones, sin cuenta |
+| `memo mail delete …` | `mail personal messages delete --rules` (una vista previa; `--yes` mueve el correo) |
+| `memo mail restore …` | `mail personal messages restore --run 12`; ahí sirven los ids de ejecución antiguos |
+| `memo mail runs list …` | `mail doctor`, que nombra las ejecuciones que se detuvieron a medias o cuya papelera de Gmail se vacía pronto; cada ejecución es un archivo en la carpeta de estado de wcat, en `mail-trash/personal/` |
+
+## El agente de correo no añade reglas de sobre
+
+Una programación de clasificación de correo guardada por una versión anterior deja al agente ejecutar solo `wcat`, así
+que no puede añadir reglas de sobre (`mail personal rules add`). Vuelve a ejecutar la línea `wcat schedule agent mail-triage …`
+de [el agente de correo](./mail.md#an-agent-that-reads-new-mail-and-proposes-tasks) para sustituirla.
+
 ## Añadir una fuente
 
 `files sources add` se niega con un motivo en `--json` (`error.reason`) y dice qué hacer después. Cuando se niega, no
@@ -92,7 +119,7 @@ se guarda nada.
 | `source.unsupported` | Ningún lector acepta este tipo de archivo o página | Guárdalo como PDF, Word o texto plano y añade ese archivo |
 | `source.no-text` | El archivo, la página o el texto pegado no tienen texto | Añade un archivo con texto o pega el texto con `files sources add -` |
 | `source.unreadable` | El lector no pudo leerlo, está dañado o bloqueado | Ábrelo, guárdalo de nuevo o como PDF o texto plano y añade ese |
-| `source.engine-missing` | El lector de este tipo de archivo no está instalado | Reinstala wcat: `npm install -g @wirecat/wirecat` |
+| `source.engine-missing` | El lector de este tipo de archivo no está instalado | Reinstala wcat: `pnpm add -g @wirecat/wirecat` |
 | `source.too-large` | Pasa de 10 GiB (`MESSAGING_ATTACHMENT_MAX_MIB`), o de lo que lee su lector | Añade una parte más pequeña o guarda solo su texto y añádelo |
 | `source.url-refused` | No es una dirección `http` o `https` de internet público. Por ejemplo `localhost`, una dirección de la red de casa, un enlace `file:`, un enlace con usuario o contraseña o una redirección de `https` a `http` sin cifrar | Da la dirección de una página pública |
 | `source.url-status` | El sitio respondió con un error, como 404 | Comprueba la dirección en un navegador. Si solo se abre para ti, guarda la página como archivo y añádelo |

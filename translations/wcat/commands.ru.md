@@ -44,7 +44,7 @@ wcat context <person> [options]
 
 ## `wcat show`
 
-what any reference names, and the command that opens it
+what any reference names, and the command that opens it; a note or document with its text
 
 ```sh
 wcat show <ref> [options]
@@ -56,6 +56,7 @@ wcat show <ref> [options]
 
 | Option | What it does |
 |---|---|
+| `--max-chars <n>` | characters of a note's or document's text at most, 1–200000. Default: `2000`. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat show chat:max/500/-1001 document:413`, `wcat show note:12 msg:telegram/1/77/42 --json`, `wcat show contract:2 invoice:4 --json`
@@ -4430,54 +4431,62 @@ what a source said, kept per account; what it says about money waits for your re
 
 ### `wcat records import`
 
-bring a source's records into the store, once: the same file twice changes nothing, a lower revision is refused, and anything that feeds money totals becomes a proposal for you, never confirmed money. Each refusal is also printed on stderr as it happens, one line each, past the receipt's 1000
+bring a source's records into the store, once: an envelope, a table, a folder of tables, a vCard or an export of LinkedIn, Google Contacts, a calendar or WhatsApp. The same file twice changes nothing, a lower revision is refused, and anything that feeds money totals becomes a proposal for you, never confirmed money. Each refusal is also printed on stderr as it happens, one line each, past the receipt's 1000
 
 This command changes the local store or your files.
 
 ```sh
-wcat records import <file> [options]
+wcat records import <path> [options]
 ```
 
 | Argument | | What it is |
 |---|---|---|
-| `file` | required | a records envelope as JSON, JSONL (a header line, then a record per line, read as it streams), a CSV sheet of one --type, or a vCard address book (.vcf, into phone:<device>); - for stdin. |
+| `path` | required | a records envelope as JSON or JSONL (a header line, then a record per line, read as it streams); a table of one --type: a CSV sheet or a JSON array of rows; a folder of tables (people.csv, companies.csv, messages.csv, events.csv: each file's name gives its type), imported in one run; a vCard address book (.vcf); an export of another app, told by its files: a LinkedIn archive (zip or folder), a Google Contacts CSV, an .ics calendar or a WhatsApp chat (.txt or zip); - for stdin. |
 
 | Option | What it does |
 |---|---|
 | `--dry-run` | check and plan the import; write nothing. a dry run holds the store's write lock and grows the write-ahead log for its length. |
-| `--type <type>` | the one type a CSV sheet holds: invoice, payment, person, organization, project, order, product, contract, subscription, wallet, transaction, deal, lead, document, pipeline. |
-| `--account <account>` | the source the envelope is for: <provider>:<account> (sheet:rentals) or its source.account alone; phone:<device> for a vCard file. |
-| `--region <country>` | a vCard file's country for phone numbers without +, such as ru or gb; without it they are kept, not matched. |
+| `--format <format>` | what the path holds, instead of telling it from its files: linkedin, google-contacts, vcard, ics, whatsapp, tables, envelope; needed for an export on stdin. |
+| `--type <type>` | the one type a CSV sheet or JSON rows file holds, not for a folder: invoice, payment, person, organization, project, order, product, contract, subscription, wallet, transaction, deal, lead, message, event, document, pipeline. |
+| `--account <account>` | the source the records are for: <provider>:<account> (sheet:rentals) or its source.account alone; messages and events go to import:<name>; an export of another app to import:<name>; a vCard file to phone:<device> or import:<name>. |
+| `--region <country>` | the country for phone numbers without + in a vCard, a Google Contacts CSV, a WhatsApp chat or a table, such as ru or gb; without it they are kept, not matched. |
+| `--me <name>` | a WhatsApp chat: your name as the chat writes it, so your messages are outgoing. |
+| `--date-order <order>` | a WhatsApp chat whose dates cannot tell: dmy (day first) or mdy (month first); never guessed. |
+| `--timezone <zone>` | a WhatsApp chat: the zone its times were written in, such as Europe/Madrid; this machine's by default. |
 | `--json` | print JSON; --json=created,errors keeps only those fields. |
 
-**Example:** `wcat records import payments.jsonl --account rentals --dry-run`, `wcat records import envelope.json --account rentals --json`, `wcat records import contacts.vcf --account phone:pixel --region gb`
+**Example:** `wcat records import payments.jsonl --account rentals --dry-run`, `wcat records import Basic_LinkedInDataExport.zip --account import:linkedin`, `wcat records import 'WhatsApp Chat with Lena.txt' --account import:whatsapp --me 'Noor Haddad' --date-order dmy`
 
 ### `wcat records check`
 
-what records import would do with the file, as its receipt, writing nothing; a dry run holds the store's write lock and grows the write-ahead log for its length
+what records import would do with the file, folder or export, as its receipt, writing nothing; a folder or an export is checked in one run, so a relation between its files resolves; a dry run holds the store's write lock and grows the write-ahead log for its length
 
 This command changes the local store or your files.
 
 ```sh
-wcat records check <file> [options]
+wcat records check <path> [options]
 ```
 
 | Argument | | What it is |
 |---|---|---|
-| `file` | required | a records envelope as JSON, JSONL (a header line, then a record per line, read as it streams), a CSV sheet of one --type, or a vCard address book (.vcf, into phone:<device>); - for stdin. |
+| `path` | required | a records envelope as JSON or JSONL (a header line, then a record per line, read as it streams); a table of one --type: a CSV sheet or a JSON array of rows; a folder of tables (people.csv, companies.csv, messages.csv, events.csv: each file's name gives its type), imported in one run; a vCard address book (.vcf); an export of another app, told by its files: a LinkedIn archive (zip or folder), a Google Contacts CSV, an .ics calendar or a WhatsApp chat (.txt or zip); - for stdin. |
 
 | Option | What it does |
 |---|---|
-| `--type <type>` | the one type a CSV sheet holds: invoice, payment, person, organization, project, order, product, contract, subscription, wallet, transaction, deal, lead, document, pipeline. |
-| `--account <account>` | the source the envelope is for: <provider>:<account> (sheet:rentals) or its source.account alone; phone:<device> for a vCard file. |
-| `--region <country>` | a vCard file's country for phone numbers without +, such as ru or gb; without it they are kept, not matched. |
+| `--format <format>` | what the path holds, instead of telling it from its files: linkedin, google-contacts, vcard, ics, whatsapp, tables, envelope; needed for an export on stdin. |
+| `--type <type>` | the one type a CSV sheet or JSON rows file holds, not for a folder: invoice, payment, person, organization, project, order, product, contract, subscription, wallet, transaction, deal, lead, message, event, document, pipeline. |
+| `--account <account>` | the source the records are for: <provider>:<account> (sheet:rentals) or its source.account alone; messages and events go to import:<name>; an export of another app to import:<name>; a vCard file to phone:<device> or import:<name>. |
+| `--region <country>` | the country for phone numbers without + in a vCard, a Google Contacts CSV, a WhatsApp chat or a table, such as ru or gb; without it they are kept, not matched. |
+| `--me <name>` | a WhatsApp chat: your name as the chat writes it, so your messages are outgoing. |
+| `--date-order <order>` | a WhatsApp chat whose dates cannot tell: dmy (day first) or mdy (month first); never guessed. |
+| `--timezone <zone>` | a WhatsApp chat: the zone its times were written in, such as Europe/Madrid; this machine's by default. |
 | `--json` | print JSON; --json=created,errors keeps only those fields. |
 
-**Example:** `wcat records check - --account rentals`, `wcat records check invoices.csv --type invoice --account sheet:rentals`
+**Example:** `wcat records check ./crm-export --account import:crm`, `wcat records check google-contacts.csv --account import:google --region es`, `wcat records check calendar.ics --account import:calendar`
 
 ### `wcat records templates`
 
-files to fill for records import: a CSV header row or a JSON envelope, one type each
+files to fill for records import: a CSV header row or a JSON envelope, one type each, messages and events among them
 
 #### `wcat records templates list`
 
@@ -4507,7 +4516,7 @@ wcat records templates show <type> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `type` | required | one of invoice, payment, person, organization, project, order, product, contract, subscription, wallet, transaction, deal, lead, document, pipeline. |
+| `type` | required | one of invoice, payment, person, organization, project, order, product, contract, subscription, wallet, transaction, deal, lead, message, event, document, pipeline. |
 
 | Option | What it does |
 |---|---|
@@ -6044,7 +6053,7 @@ search messages, mail, notes, memories and people; search all when unsure where
 
 ### `wcat search all`
 
-messages, mail, notes, calendar events, deals, leads, business data, meeting passages from every meeting account and tracker issues and projects, ranked together; not people, memories, wcat's projects or decisions. A kind you know reads better with its own search, with all its fields
+messages, mail, notes, calendar events, deals, leads, business data, meeting passages from every meeting account, tracker issues and projects, people, tags, wcat's projects, organizations, memories and content posts, ranked together; not decisions. A kind you know reads better with its own search, with all its fields
 
 ```sh
 wcat search all <query> [options]
@@ -6056,17 +6065,19 @@ wcat search all <query> [options]
 
 | Option | What it does |
 |---|---|
-| `--limit <n>` | most results, at most 100. Default: `20`. |
+| `--limit <n>` | most results, at most 100. Default: `10`. |
 | `--exact` | words as written; skip meaning search. |
 | `--timezone <zone>` | IANA timezone for calendar date boundaries. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
-| `--only <resources>` | messages,mail,notes,events,crm,business,meetings,tracker, separated by commas. |
+| `--only <resources>` | messages,mail,notes,events,crm,business,meetings,tracker,people,tags,projects,organizations,memories,posts, separated by commas. |
 | `--source <accounts>` | only these accounts, separated by commas: provider:account as a hit shows it, a provider, a kind or group:<name>; each resource reads the ones of its kind, and one it names none of is left out. |
 | `--plain-order` | best first by the words alone, without moving mail from suspicious senders down. |
+| `--quick` | words and word starts only, for typing as you go: no meaning, no typo fixes, nothing written. |
 | `--harder` | a hosted model reorders the first 30 hits; sends the question and those hits to the provider you chose with wcat models search-consents set <provider> --yes, only after that. |
 | `--project <project>` | rank the key documents of this project (id, project:<id>, key, exact name or alias) first; nothing is left out. |
+| `--no-later` | leave out the newer records under the first hits. |
 
-**Returns:** hit — kind, ref, provider, account, title, timestamp, excerpt, url, and 19 more; every field: wcat commands info search all
+**Returns:** hit — kind, ref, provider, account, title, timestamp, excerpt, url, and 21 more; every field: wcat commands info search all
 
 **Example:** `wcat search all 'budget harbour'`, `wcat search all 'Rental agreement' --only business`, `wcat search all 'release date' --source zoom:work,notes --json`
 
@@ -6084,7 +6095,7 @@ wcat search messages <query> [options]
 
 | Option | What it does |
 |---|---|
-| `--limit <n>` | most results, at most 100. Default: `20`. |
+| `--limit <n>` | most results, at most 100. Default: `10`. |
 | `--exact` | words as written; skip meaning search. |
 | `--timezone <zone>` | IANA timezone for calendar date boundaries. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
@@ -6111,7 +6122,7 @@ wcat search mail <query> [options]
 
 | Option | What it does |
 |---|---|
-| `--limit <n>` | most results, at most 100. Default: `20`. |
+| `--limit <n>` | most results, at most 100. Default: `10`. |
 | `--exact` | words as written; skip meaning search. |
 | `--timezone <zone>` | IANA timezone for calendar date boundaries. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
@@ -6140,7 +6151,7 @@ wcat search notes <query> [options]
 
 | Option | What it does |
 |---|---|
-| `--limit <n>` | most results, at most 100. Default: `20`. |
+| `--limit <n>` | most results, at most 100. Default: `10`. |
 | `--exact` | words as written; skip meaning search. |
 | `--timezone <zone>` | IANA timezone for calendar date boundaries. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
@@ -6155,7 +6166,7 @@ wcat search notes <query> [options]
 
 ### `wcat search memories`
 
-memories holding every word, best first
+memories by their words and meaning, best first; a question finds those holding some of its words
 
 ```sh
 wcat search memories <query> [options]
@@ -6163,11 +6174,12 @@ wcat search memories <query> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `query` | required | the words to find; scope:personal or scope:work narrows them. |
+| `query` | required | words, a question or the query language; scope:personal or scope:work narrows them. |
 
 | Option | What it does |
 |---|---|
-| `--limit <n>` | most memories, up to 500. Default: `20`. |
+| `--limit <n>` | most memories, up to 200. Default: `20`. |
+| `--exact` | words as written; skip meaning search. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
 **Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 13 more; every field: wcat commands info search memories
@@ -6176,7 +6188,7 @@ wcat search memories <query> [options]
 
 ### `wcat search people`
 
-people whose name, username or alias holds every word, in every account unless --source narrows it; each with its person:<id> for --contact and its identities
+people whose name, username or alias holds every word, or who have the one e-mail address given, in every account unless --source narrows it; each with its person:<id> for --contact and its identities
 
 ```sh
 wcat search people <name> [options]
@@ -6184,7 +6196,7 @@ wcat search people <name> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `name` | required | parts of the name, username or alias; case and accents do not matter. |
+| `name` | required | parts of the name, username or alias, or one e-mail address; case and accents do not matter. |
 
 | Option | What it does |
 |---|---|
@@ -6200,7 +6212,7 @@ wcat search people <name> [options]
 
 ### `wcat search meetings`
 
-find words in stored meetings, indexing new ones first
+find words in stored meetings
 
 ```sh
 wcat search meetings <query> [options]
@@ -6344,6 +6356,25 @@ wcat store info [options]
 **Returns:** store info — path, exists, schema, opens, error, bytes, journal_mode, pages, and 12 more; every field: wcat commands info store info
 
 **Example:** `wcat store info`, `wcat store info --json`
+
+### `wcat store migrate`
+
+bring the store up to this build's schema, then normalize, index and stem the messages and notes stored before it
+
+This command changes the local store or your files.
+
+```sh
+wcat store migrate [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--no-backup` | migrate even when no rollback copy can be written; older tools then cannot open the store again. |
+| `--json` | print JSON; --json=id,title keeps only those fields. |
+
+**Returns:** store migration — path, exists, from, to, normalized, indexed, terms, stemmed, and 2 more; every field: wcat commands info store migrate
+
+**Example:** `wcat store migrate`, `wcat store migrate --json`
 
 ### `wcat store recover`
 
@@ -6616,7 +6647,7 @@ wcat config unset <key> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `key` | required | the setting's dotted path, as wcat doctor names it, e.g. permissions.notes.edit. |
+| `key` | required | the setting's dotted path, as wcat doctor names it, e.g. permissions.memories.add. |
 
 | Option | What it does |
 |---|---|
