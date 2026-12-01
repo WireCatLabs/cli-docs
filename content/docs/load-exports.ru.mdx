@@ -47,7 +47,7 @@ Telegram, читает выгрузку Telegram Desktop в ваш профил�
 | Google Контакты (Google CSV) | `wcat records import contacts.csv --account import:google --region es` |
 | Контакты в vCard (`.vcf`) | `wcat records import contacts.vcf --account import:contacts --region gb` |
 | Календарь (`.ics` или `.zip` с ними) | `wcat records import calendar-export.zip --account import:calendar` |
-| Чат WhatsApp (`.txt` или его `.zip`) | `wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --format whatsapp --account import:whatsapp --me 'Noor Haddad'` |
+| Чат WhatsApp (`.txt` или его `.zip`) | `wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --account import:whatsapp --me 'Noor Haddad'` |
 | Telegram Desktop (`result.json`) | `tg personal import ~/Downloads/Telegram/result.json --yes` |
 | Ваша таблица (`.csv` или `.json`) | `wcat records import people.csv --type person --account import:crm` |
 | Папка с таблицами | `wcat records import ./crm-export --account import:crm` |
@@ -180,12 +180,12 @@ wcat records import calendar-export.zip --account import:calendar
 вами. Без него все сообщения считаются входящими.
 
 ```sh
-wcat records check 'WhatsApp Chat with Lena Ortiz.txt' --format whatsapp --account import:whatsapp --me 'Noor Haddad'
-wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --format whatsapp --account import:whatsapp --me 'Noor Haddad'
+wcat records check 'WhatsApp Chat with Lena Ortiz.txt' --account import:whatsapp --me 'Noor Haddad'
+wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --account import:whatsapp --me 'Noor Haddad'
 ```
 
-- **`--format whatsapp`** говорит, что это чат WhatsApp. Не убирайте его: в wcat 3.10.4 выгрузка с iPhone, где
-  строки начинаются с `[`, без него не распознается.
+- **`.txt` без архива.** Чат, выгруженный в `.txt` с iPhone или Android, загружается той же командой, без флагов.
+  Так работает начиная с wcat 3.10.5.
 - **Даты.** Что стоит первым, день или месяц, определяется по файлу. Если по файлу этого не понять, `check` его не
   примет: добавьте `--date-order dmy` (сначала день) или `--date-order mdy` (сначала месяц). Загрузка никогда не
   угадывает.
