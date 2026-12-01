@@ -1,0 +1,322 @@
+---
+title: "Carga tus exportaciones"
+description: "Lleva tus contactos de LinkedIn y Google, tus calendarios, tus chats de WhatsApp y Telegram y tus propias tablas al almacén local, y encuéntralos con tu agente."
+---
+
+Guarda tus contactos, chats y calendarios de otras aplicaciones en tu ordenador, en un solo lugar donde tu agente de
+IA puede buscarlos. Muchas aplicaciones no dejan que una herramienta lea tus datos, pero casi todas te permiten
+descargar una copia: una exportación. Cárgala una vez y seguirás encontrándola aquí, también cuando dejes la
+aplicación.
+
+Después encontrarás a un contacto de LinkedIn por su nombre y verás dónde trabaja, leerás un chat antiguo de WhatsApp
+junto a tus mensajes de Telegram o sabrás quién vino a una reunión la primavera pasada. Tu agente responde a las mismas
+preguntas y muestra de qué importación sale cada respuesta.
+
+La carga la hacen dos herramientas de línea de comandos. `wcat`, la herramienta que busca en todas tus fuentes, lee
+las exportaciones de LinkedIn, Google y WhatsApp, las agendas, los calendarios y las tablas que preparas tú. `tg`, la
+herramienta de Telegram, lee una exportación de Telegram Desktop en tu perfil de Telegram. Las dos leen los archivos en
+tu ordenador y no los envían a ningún sitio. Necesitas `wcat` instalado ([instalación](./wcat/installation.md)) y,
+para Telegram, un perfil de `tg` con la sesión iniciada.
+
+**En esta página:**
+
+1. [Versión corta](#versión-corta)
+2. [LinkedIn](#linkedin)
+3. [Google Contactos](#google-contactos)
+4. [Contactos en un archivo vCard](#contactos-en-un-archivo-vcard)
+5. [Calendario](#calendario)
+6. [Chat de WhatsApp](#chat-de-whatsapp)
+7. [Telegram](#telegram)
+8. [Tus propias tablas](#tus-propias-tablas)
+9. [Una carpeta de tablas](#una-carpeta-de-tablas)
+10. [Encontrarlo después](#encontrarlo-después)
+11. [Quitar una importación](#quitar-una-importación)
+
+## Versión corta
+
+Cada exportación se carga en dos pasos. `check` lee el archivo y no escribe nada: muestra lo que añadiría la
+importación y una línea por cada cosa que dejaría fuera. Después `import` lo escribe. Cargar el mismo archivo otra vez
+no cambia nada.
+
+`--account import:linkedin` da nombre a una **cuenta de importación**: una etiqueta que eliges tú y bajo la que se
+guardan los datos cargados. Usa un nombre por exportación, así puedes buscar en ella sola y quitarla de una vez. No
+pongas nunca una exportación en la cuenta propia de un servicio de mensajería.
+
+| Exportación | Comprobar y luego importar |
+| --- | --- |
+| Archivo de LinkedIn (`.zip` o su carpeta) | `wcat records import Basic_LinkedInDataExport.zip --account import:linkedin` |
+| Google Contactos (CSV de Google) | `wcat records import contacts.csv --account import:google --region es` |
+| Contactos en vCard (`.vcf`) | `wcat records import contacts.vcf --account import:contacts --region gb` |
+| Calendario (`.ics`, o un `.zip` con ellos) | `wcat records import calendar-export.zip --account import:calendar` |
+| Chat de WhatsApp (`.txt` o su `.zip`) | `wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --account import:whatsapp --me 'Noor Haddad'` |
+| Telegram Desktop (`result.json`) | `tg personal import ~/Downloads/Telegram/result.json --yes` |
+| Tu propia tabla (`.csv` o `.json`) | `wcat records import people.csv --type person --account import:crm` |
+| Una carpeta de tablas | `wcat records import ./crm-export --account import:crm` |
+
+Ejecuta antes `wcat records check` con los mismos argumentos, y `tg personal import` con `--dry-run` en lugar de
+`--yes`. `wcat` reconoce el tipo de exportación por los nombres de los archivos y sus primeras líneas.
+
+## LinkedIn
+
+**Cómo obtenerla.** En LinkedIn, desde un ordenador, haz clic en **Me** y luego en **Settings & Privacy** →
+**Data Privacy** → **Download your data**. Elige el archivo completo o solo los datos que necesitas, como los contactos
+y los mensajes, y haz clic en **Request archive**. LinkedIn te envía un enlace por correo: en unos 10 minutos si
+eliges algunos tipos de datos, y en 24 horas como máximo para el archivo completo. El enlace funciona 72 horas
+([ayuda de LinkedIn](https://www.linkedin.com/help/linkedin/answer/a1339364)).
+
+**Desde el 20 de diciembre de 2026, LinkedIn deja fuera del archivo de contactos las direcciones de correo, las
+empresas y los cargos.** Si puedes, pide tu archivo antes de esa fecha: un archivo anterior todavía los incluye.
+
+**Cómo cargarla.** Pasa el `.zip` tal como llegó, o la carpeta donde lo descomprimiste:
+
+```sh
+wcat records check Basic_LinkedInDataExport.zip --account import:linkedin
+wcat records import Basic_LinkedInDataExport.zip --account import:linkedin
+```
+
+**En qué se convierte:**
+
+- **Cada contacto es una persona**, con su nombre, su página de perfil, la fecha en que conectasteis, y su correo y su
+  cargo cuando el archivo los tiene. Una persona que ya tienes con el mismo correo se enlaza, no se repite. El nombre
+  nunca decide una coincidencia.
+- **Cada empresa es una organización**, y la persona es miembro de ella con su cargo.
+- **Los mensajes y las invitaciones con nota** se convierten en mensajes, una conversación por cada conversación de
+  LinkedIn. Tus propios mensajes figuran como enviados por ti cuando el archivo muestra cuál es tu perfil. Si no, todos
+  cuentan como recibidos, y `check` lo dice.
+- **Las demás tablas**, como tu perfil y tus puestos, se guardan como documentos, así que la búsqueda encuentra sus
+  palabras.
+
+**Qué no se guarda.** Los adjuntos se nombran, no se copian. Las reacciones, las validaciones de aptitudes y las demás
+tablas quedan como texto, no como personas ni mensajes. Una empresa es solo un nombre, así que queda separada de la
+misma empresa en tu CRM.
+
+**Un archivo posterior va a una cuenta de importación nueva**, como `import:linkedin-2027`. Un archivo posterior al
+20 de diciembre de 2026, cargado en la cuenta de uno anterior, quita las empresas a tus contactos.
+
+Carga el archivo solo con `wcat`. La herramienta `files` lee otras tablas del archivo como documentos, y si lo cargas
+con las dos, las mismas palabras se guardan dos veces.
+
+## Google Contactos
+
+**Cómo obtenerla.** Abre [Google Contactos](https://contacts.google.com) en un ordenador. Marca cualquier contacto y
+elige **Acciones de selección** → **Todo**. Haz clic en **Más acciones** → **Exportar**, elige **Formato CSV de
+Google** y haz clic en **Exportar** ([ayuda de Google](https://support.google.com/contacts/answer/7199294?hl=es)).
+
+**Cómo cargarla.** `--region` es el país de los números escritos sin `+`, como `es`, `gb` o `ru`. Sin él, ese número
+se guarda pero no sirve para encontrar a la persona.
+
+```sh
+wcat records check contacts.csv --account import:google --region es
+wcat records import contacts.csv --account import:google --region es
+```
+
+**En qué se convierte:**
+
+- **Cada contacto es una persona** con todos sus correos y teléfonos. Alguien que ya tienes con el mismo correo o
+  número se enlaza, no se repite.
+- **Cada empresa es una organización**, con la persona como miembro y el primer cargo como su puesto.
+- **Las notas del contacto** se guardan como un documento sobre la persona, así que la búsqueda encuentra sus
+  palabras. Las direcciones, las webs, las etiquetas y el cumpleaños se guardan con el contacto.
+
+**Qué no se guarda.** Prefijos y sufijos del nombre, nombres fonéticos, el departamento, las relaciones, las fechas
+salvo el cumpleaños, los nombres de mensajería, los campos personalizados, la foto y los cargos después del primero.
+La exportación no da un identificador a cada contacto, así que un contacto al que le cambias el número vuelve como una
+entrada nueva en la siguiente exportación.
+
+Los contactos de Google Takeout llegan como archivo vCard: cárgalos como [un archivo vCard](#contactos-en-un-archivo-vcard).
+
+## Contactos en un archivo vCard
+
+**Cómo obtenerla.** Un teléfono, una agenda o un CRM pueden guardar sus contactos en un solo archivo `.vcf`. Usa su
+opción de exportar o compartir todos los contactos.
+
+**Cómo cargarla** en una cuenta de importación, o con el nombre de tu teléfono, como `phone:pixel`, junto a sus SMS y
+llamadas:
+
+```sh
+wcat records check contacts.vcf --account import:contacts --region gb
+wcat records import contacts.vcf --account import:contacts --region gb
+```
+
+**En qué se convierte.** Cada tarjeta es una persona: se enlaza con quien ya tiene uno de sus correos o teléfonos, o es
+una persona nueva. Su empresa se convierte en organización, su cargo en el puesto, y su nota se guarda para que la
+búsqueda encuentre sus palabras.
+
+**Qué no se compara.** Un número sin `+`, cargado sin `--region`, se guarda pero no se compara. Esa tarjeta puede
+acabar como una segunda entrada de alguien que ya tienes, y `check` nombra esas tarjetas.
+
+## Calendario
+
+**Cómo obtenerla.** En [Google Calendar](https://calendar.google.com), desde un ordenador, haz clic en el icono de la
+rueda dentada → **Configuración** → **Importar y exportar** → **Exportar**. Recibes un `.zip` con un archivo `.ics`
+por calendario. Para un solo calendario, abre su **Configurar y compartir** y haz clic en **Exportar calendario**
+([ayuda de Google](https://support.google.com/calendar/answer/37111?hl=es)). Google Takeout da los mismos archivos.
+Otras aplicaciones de calendario también exportan `.ics`.
+
+**Cómo cargarla.** Pasa el `.zip`, la carpeta o un archivo `.ics`:
+
+```sh
+wcat records check calendar-export.zip --account import:calendar
+wcat records import calendar-export.zip --account import:calendar
+```
+
+**En qué se convierte:**
+
+- **Cada evento** conserva su título, inicio y fin, lugar, descripción y enlace, en un calendario con el nombre de la
+  exportación.
+- **El organizador y cada asistente con correo** se convierten en personas, enlazadas con las que ya tienes con ese
+  correo.
+- **Un evento periódico es un solo evento** con su regla guardada. No se copia en cada fecha. Una repetición
+  modificada es un evento propio.
+
+**Qué no se guarda.** Los eventos cancelados, los recordatorios, las respuestas de los asistentes y los adjuntos. Las
+tareas y los asistentes sin correo, como las salas. Un evento cuya zona horaria no se puede leer se deja fuera, y
+`check` lo nombra. Un evento que comparten dos calendarios se guarda una vez.
+
+## Chat de WhatsApp
+
+**Cómo obtenerla.** En WhatsApp, en tu teléfono, abre el chat, abre su menú y elige **Más** → **Exportar chat**.
+Envía el archivo a tu ordenador. La importación lee solo el texto, así que no hacen falta los archivos multimedia.
+
+**Cómo cargarla.** `--me` es tu nombre tal como lo escribe el chat. Con él, tus mensajes figuran como enviados por ti.
+Sin él, todos los mensajes cuentan como recibidos.
+
+```sh
+wcat records check 'WhatsApp Chat with Lena Ortiz.txt' --account import:whatsapp --me 'Noor Haddad'
+wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --account import:whatsapp --me 'Noor Haddad'
+```
+
+- **Fechas.** Si va primero el día o el mes se lee del archivo. Cuando el archivo no lo aclara, `check` lo rechaza:
+  añade `--date-order dmy` (primero el día) o `--date-order mdy` (primero el mes). Nunca lo adivina.
+- **Zona horaria.** La exportación no indica ninguna, así que las horas se leen en la zona de tu ordenador. Para un
+  chat escrito en otra zona, añade `--timezone Europe/Madrid`. `check` dice qué zona usó.
+
+**En qué se convierte.** Una conversación por archivo, con sus mensajes y una persona por remitente. Un remitente se
+conoce por el nombre que muestra el chat, solo dentro de esta cuenta de importación. Un remitente que aparece como
+número de teléfono también se encuentra por ese número.
+
+**Qué no se guarda.** Los avisos, como que alguien se unió o el aviso de cifrado. Las reacciones, las citas de las
+respuestas, las ediciones y los borrados, que la exportación no incluye. Los archivos multimedia se nombran, no se
+copian. La exportación no tiene identificadores de mensaje, así que un mensaje editado antes de una exportación
+posterior entra como un mensaje nuevo junto al antiguo.
+
+El chat queda en su cuenta de importación, aparte del historial que sincroniza la
+[herramienta de WhatsApp](./wa/index.md).
+
+## Telegram
+
+**Cómo obtenerla.** En Telegram Desktop, abre **Ajustes** → **Avanzados** → **Exportar datos de Telegram**, elige los
+chats y el formato **JSON**. Para un solo chat, abre su menú y elige **Exportar historial del chat**
+([Telegram](https://telegram.org/blog/export-and-more)).
+
+**Cómo cargarla** en el perfil de Telegram de la cuenta que exportaste. En los ejemplos el perfil es `personal`: el
+nombre que diste a tu cuenta de Telegram en `tg`. Pon el tuyo.
+
+```sh
+tg personal import ~/Downloads/Telegram/result.json --dry-run
+tg personal import ~/Downloads/Telegram/result.json --yes
+```
+
+`--dry-run` cuenta los chats y mensajes que añadiría y lo que dejaría fuera. `--yes` los escribe. No se conecta nada a
+Telegram.
+
+**En qué se convierte.** Chats y mensajes en tu historial de Telegram, guardados igual que los guarda una
+sincronización. Un mensaje que ya tienes se queda como está, y una sincronización posterior no añade copias. Los chats
+que dejaste se encuentran al buscar, pero no aparecen en tu lista de chats.
+
+**Qué no se guarda.** Los mensajes de servicio, como que alguien se unió, y los mensajes de un grupo de antes de que
+se convirtiera en supergrupo. Los temas de los foros, las reacciones y las visualizaciones. Los adjuntos se nombran,
+no se copian: guarda la carpeta de la exportación si quieres los archivos.
+
+- **La exportación de otra cuenta** se rechaza. La exportación de un solo chat no lleva los datos de la cuenta, así
+  que cárgala solo en el perfil que la hizo.
+- **Tamaño.** Se lee un archivo de hasta 256 MB. Exporta un chat grande por separado, o un periodo más corto, y carga
+  cada archivo.
+
+## Tus propias tablas
+
+Una tabla que preparas en una hoja de cálculo también sirve: personas, empresas, mensajes, reuniones, negociaciones o
+documentos, un tipo por archivo. Toma sus columnas de una plantilla:
+
+```sh
+wcat records templates list
+wcat records templates show person > people.csv
+```
+
+Rellena una fila por entrada. En `external_id` va tu propio identificador de la fila. Una columna que apunta a otra
+fila lleva el `external_id` de esa fila:
+
+```csv
+external_id,name,email,position,organization
+p-mira,Mira Olsen,mira@acme-test.org,Project lead,c-harbour
+p-tomas,Tomas Berg,tomas@acme-test.org,Engineer,c-harbour
+```
+
+```sh
+wcat records check people.csv --type person --account import:crm
+wcat records import people.csv --type person --account import:crm
+```
+
+- **Enlaces entre filas.** Una columna que puede apuntar a varios tipos lleva el tipo y el identificador, como
+  `organization:c-harbour`. Una columna con varios valores los separa con `|`, como `p-mira|p-tomas`.
+- **Las personas se comparan por correo, teléfono o página de perfil.** Una fila sin ninguno de ellos es una persona
+  nueva. Un nombre solo nunca coincide.
+- **Un archivo JSON** con una lista de filas con los mismos nombres de columna funciona como una tabla:
+  `wcat records import people.json --type person --account import:crm`.
+- **Cada rechazo nombra la línea y la columna**, para que corrijas la celda y compruebes otra vez.
+
+Una fila de mensaje nombra su conversación (`thread`), su remitente (`sender`) y sus destinatarios (`recipients`). Una
+fila de reunión nombra sus asistentes (`attendees`). Las dos apuntan a filas de personas, nunca a nombres.
+
+## Una carpeta de tablas
+
+Pon varias tablas en una carpeta y cárgalas juntas. El nombre de cada archivo da su tipo: `people.csv` o
+`contacts.csv`, `companies.csv`, `messages.csv`, `meetings.csv` o `events.csv`, `deals.csv` y así con los demás.
+
+```sh
+wcat records check ./crm-export --account import:crm
+wcat records import ./crm-export --account import:crm
+```
+
+Un enlace de `messages.csv` a una persona de `people.csv` funciona en la misma ejecución. Un archivo cuyo nombre no
+nombra ningún tipo, como `README.txt`, detiene toda la carpeta antes de escribir nada: sácalo primero.
+
+## Encontrarlo después
+
+Busca a una persona por su nombre o su correo y luego mira todo sobre ella:
+
+```sh
+wcat search people 'Mira Olsen'
+wcat search people mira@acme-test.org
+wcat context person:12
+```
+
+Busca en todo, o solo en una importación:
+
+```sh
+wcat search all 'harbour drawings'
+wcat search all 'harbour drawings' --source import:linkedin
+wcat search messages 'harbour drawings'
+wcat events list account:import:calendar
+```
+
+Cada resultado nombra la cuenta de la que sale, como `import:linkedin`. Tu agente puede preguntar igual:
+
+```text prompt
+Usa wcat CLI. ¿Quién de mis contactos de LinkedIn trabaja en Harbour Works y qué nos escribimos la última vez?
+```
+
+Más formas de preguntar: [Búsqueda](./search.mdx) y [Personas](./people.md).
+
+## Quitar una importación
+
+Una carga de prueba, o una en la cuenta equivocada, se quita de una vez: todo lo que tiene esa cuenta de importación y
+las personas que solo ella creó.
+
+```sh
+wcat records clear --account import:whatsapp
+wcat records clear --account import:whatsapp --yes
+```
+
+Sin `--yes` solo cuenta lo que quitaría. Una persona a la que diste una etiqueta o una tarea, o que conoce otra fuente,
+se queda. Una exportación de Telegram pasa a ser parte de tu historial de Telegram, así que no se quita de esta forma.

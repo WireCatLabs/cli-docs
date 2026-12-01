@@ -34,6 +34,9 @@ con más detalle.
 - Escribes un script puntual que lleva una exportación al almacén.
 - Eres un agente de IA y te piden importar un archivo, o encontrar lo que trajo una importación.
 
+Para cargar una exportación de LinkedIn, Google, WhatsApp o Telegram tal cual, sin código, consulta
+[Carga tus exportaciones](./load-exports.mdx).
+
 ## Un formato, tres entradas
 
 Toda importación lee el mismo sobre, `schema_version: 1`, descrito por el

@@ -33,6 +33,8 @@ The [concepts page](./build-concepts.md) explains entities and source records in
 - You write a one-off script that moves an export into the store.
 - You are an AI agent asked to import a file, or to find what an import brought in.
 
+To load a LinkedIn, Google, WhatsApp or Telegram export as it is, with no code, see [Load your exports](./load-exports.mdx).
+
 ## One format, three ways in
 
 Every import reads the same envelope, `schema_version: 1`, described by the

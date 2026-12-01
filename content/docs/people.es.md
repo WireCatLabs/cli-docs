@@ -46,6 +46,9 @@ dos personas hasta que las **vinculas**: registras en tu ordenador que ambas cue
 persona. Después, el resumen de lo que escribió incluye sus mensajes de los dos mensajeros.
 Consulta [la misma persona en los dos mensajeros](#link-your-accounts).
 
+Las personas de LinkedIn, Google Contactos, la agenda de un teléfono o un chat de WhatsApp llegan desde las
+exportaciones de esas aplicaciones: consulta [Carga tus exportaciones](./load-exports.mdx).
+
 <a id="pídeselo-a-tu-agente" />
 
 ## Teléfonos y correos en mensajes
