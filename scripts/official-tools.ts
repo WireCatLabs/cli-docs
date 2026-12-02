@@ -312,9 +312,13 @@ const isWords = (v: unknown): v is string[] =>
   Array.isArray(v) &&
   v.length > 0 &&
   v.every((w) => typeof w === "string") &&
+  !v[0].startsWith("-") &&
   (v[0] === "{profile}" || v.some((w) => w.startsWith("--")))
 
-/** Every command line a catalog entry runs, by the key it sits under. */
+/**
+ * Every command line a catalog entry runs, by the key it sits under. A list that starts with a flag (`typing: ["--quick"]`)
+ * is arguments Desktop puts into another line, not a command of its own.
+ */
 export function commandLines(v: unknown, path = ""): [string, string[]][] {
   if (isWords(v)) return [[path, v]]
   const r = record(v)
