@@ -118,23 +118,26 @@ de tus empresas con sus dominios, tu papel y tu cargo, su texto, sus archivos y 
 ```sh
 wcat owner show
 wcat owner update --name 'Noor Haddad' --text-file about-me.md
-wcat owner companies add 'Acme Test' --domain acme-test.org --role founder --position CEO
-wcat owner companies list
-wcat owner companies update organization:12 --text-file acme-test.md
-wcat owner companies remove organization:12
+wcat owner organizations add 'Acme Test' --domain acme-test.org --role founder --position CEO
+wcat owner organizations list
+wcat owner organizations update organization:12 --text-file acme-test.md
+wcat owner organizations remove organization:12
 ```
 
 - **`wcat owner update`** cambia tu nombre, o el texto sobre ti con `--text` o `--text-file`. Un texto nuevo sustituye
   al anterior, y el anterior se guarda como una versión previa. Indica la ruta del archivo: un texto que llega por una
   tubería en tu propio terminal se rechaza.
-- **`wcat owner companies add`** busca primero la empresa que tiene el dominio, luego una con exactamente ese nombre, y
+- **`wcat owner organizations add`** busca primero la empresa que tiene el dominio, luego una con exactamente ese nombre, y
   crea una empresa nueva solo cuando ninguna coincide. Si coinciden varias, las enumera: ejecuta el comando otra vez
-  con la que quieres, como `wcat owner companies add organization:12`.
+  con la que quieres, como `wcat owner organizations add organization:12`.
 - **`--role`** acepta `owner`, `founder`, `employee`, `contractor`, `manager`, `adviser` o `contact`. Un papel o un
   cargo nuevo sustituye al que tenías, nunca añade un segundo.
-- **`wcat owner companies update`** añade dominios y cambia tu papel, tu cargo y el texto sobre la empresa. El nombre
-  de la empresa cambia con `wcat organizations rename organization:12 'Acme Test Ltd'`.
-- **`wcat owner companies remove`** dice que una empresa ya no es tuya. La empresa, sus notas y sus vínculos se
+- **`wcat owner organizations update`** añade dominios con `--domain`, quita uno con `--remove-domain` y cambia tu
+  papel, tu cargo y el texto sobre la empresa:
+  `wcat owner organizations update organization:12 --remove-domain old-acme-test.org`. Las direcciones de un dominio
+  quitado que el correo ya vinculó a la empresa siguen vinculadas. El nombre de la empresa cambia con
+  `wcat organizations rename organization:12 'Acme Test Ltd'`.
+- **`wcat owner organizations remove`** dice que una empresa ya no es tuya. La empresa, sus notas y sus vínculos se
   quedan, y un CRM que la marca como tuya no la recupera.
 
 Los archivos y las carpetas se añaden con `files`. Tu propia referencia, como `person:1`, está en la primera línea de
@@ -151,7 +154,7 @@ de cambiar sus archivos. La carpeta de una empresa cuenta como trabajo, así que
 
 ## Varias empresas
 
-Puedes tener más de una empresa propia. `wcat owner companies add` añade cada una, y los agentes las leen todas. La
+Puedes tener más de una empresa propia. `wcat owner organizations add` añade cada una, y los agentes las leen todas. La
 pestaña **Tus datos** edita la primera. Las demás aparecen en **Tus otras empresas**: cámbialas con los comandos de
 [Desde la línea de comandos](#desde-la-línea-de-comandos).
 
@@ -162,15 +165,15 @@ Solo tú. Un agente lee tus datos, pero no puede cambiarlos por su cuenta:
 - Un agente que ejecuta `wcat` o `files` en tu terminal añade `--as-owner`, y el comando te pide confirmarlo allí con
   y o N.
 - Un agente conectado por MCP, una forma en que una aplicación de IA usa las herramientas, solo puede leer:
-  `wcat owner show` y `wcat owner companies list`.
+  `wcat owner show` y `wcat owner organizations list`.
 - Lo que cambias en WireCat Desktop se guarda como tuyo.
 
 Un agente que descubre algo nuevo sobre ti lo propone como un hecho para que lo confirmes, y aquí no cambia nada.
 
 ## Lo que aún no puedes cambiar
 
-- **Un dominio del sitio web no se puede quitar.** La pestaña **Tus datos** y `wcat owner companies update` solo
-  añaden dominios.
+- **Un dominio del sitio web no se puede quitar en WireCat Desktop.** Se quita con `--remove-domain`, como en
+  [Desde la línea de comandos](#desde-la-línea-de-comandos).
 - **Una carpeta no se puede quitar en WireCat Desktop.** Sus documentos siguen en WireCat.
 
 Siguiente: [Personas](./people.md) muestra lo que los agentes saben de las personas con las que trabajas, y

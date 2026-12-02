@@ -50,7 +50,11 @@ aplicación original. `wcat messages show <ref> --before-n 5 --after-n 5` añade
 
 `search all` busca en mensajes, correo, notas, eventos de calendario, negociaciones y leads del CRM,
 [datos de negocio](./business.md#find-it-again) y reuniones a la vez. Las negociaciones y los leads se encuentran por las palabras
-de su título, y `--only crm` busca solo en ellos. Cuando los [`permissions`](./configuration.md#permissions) de wcat
+de su título, su empresa y sus contactos, por las notas, llamadas, correos y tareas que un CLI de CRM copió en ellos
+(con su ajuste `activities` activado) y por el texto de los archivos del CRM que descargó. Cuando el `sync --embed` del
+CLI de CRM creó sus vectores, también por el significado de esas actividades. Los campos personalizados del CRM no se
+buscan. `--only crm` busca solo en ellos. Las tareas no son un tipo que liste `search all`: cuando tareas abiertas
+tienen las palabras en su título o descripción, su `next` nombra `wcat tasks list <words>`, que las lista. Cuando los [`permissions`](./configuration.md#permissions) de wcat
 niegan `deals` o `leads`, `search all` los deja fuera y lo dice. Una pregunta sobre quién es alguien o cómo se
 relacionan las cosas se responde mejor primero con `wcat context person:<id>`, `wcat organizations context` o
 `wcat relationships list`, y después buscas las pruebas. Los eventos vienen de cada calendario

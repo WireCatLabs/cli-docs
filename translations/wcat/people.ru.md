@@ -395,10 +395,11 @@ MCP и запуску без человека у терминала отказы
 ```sh
 wcat owner show
 wcat owner update --name 'Noor Test' --text-file bio.md
-wcat owner companies add Northwind --domain northwind.example --role founder --position CEO
-wcat owner companies update organization:12 --text-file company.md --domain northwind.example
-wcat owner companies list
-wcat owner companies remove organization:12
+wcat owner organizations add Northwind --domain northwind.example --role founder --position CEO
+wcat owner organizations update organization:12 --text-file company.md --domain northwind.example
+wcat owner organizations update organization:12 --remove-domain old-northwind.example
+wcat owner organizations list
+wcat owner organizations remove organization:12
 ```
 
 `owner show` за одно чтение выдает ваше имя и аккаунты, текст о вас, файлы и папки о вас, а также каждую вашу
@@ -406,27 +407,29 @@ wcat owner companies remove organization:12
 20 000 символов обрезается с `truncated: true`, а `next` называет `wcat show <note>`, чтобы прочитать его целиком.
 `next` также называет `organizations context` каждой компании и поиск по папке каждой компании.
 
-- **`companies add <name>` сначала ищет, потом создает.** Сначала ищется организация, у которой есть один из доменов
+- **`organizations add <name>` сначала ищет, потом создает.** Сначала ищется организация, у которой есть один из доменов
   `--domain`, как домен или как адрес на нем, затем организация с точно таким названием. Одно совпадение становится
   вашей компанией, ни одного создает новую компанию, а при нескольких команда отказывает с `organization.ambiguous` и
-  списком кандидатов, чтобы вы передали `organization:<id>`. `companies add organization:12` отмечает эту организацию,
+  списком кандидатов, чтобы вы передали `organization:<id>`. `organizations add organization:12` отмечает эту организацию,
   как это делает `organizations update --own on`.
 - **Домен** отклоняется, если это бесплатная почта (`organization.domain-free-mail`) или если он есть у другой
   организации (`organization.domain-held`, с названием этой организации).
+- **`--remove-domain`** убирает домен у компании, домен, которого у нее нет, пропускается. Адреса на этом домене,
+  которые почта связала с компанией, остаются, поэтому другой организации он по-прежнему не достанется.
 - **`--text` и `--text-file`** заменяют текст о вас или о компании и сохраняют старый как ревизию.
   `--text-file -` читает stdin для WireCat Desktop (`--from-app`). В вашей собственной оболочке запуск, у которого stdin
   не терминал, считается запуском без человека и отклоняется, поэтому передайте путь к файлу. `--revision` называет ревизию,
   которую вы прочитали: если с тех пор текст изменили, правка отклоняется и ничего из команды не записывается.
 - **`--role`** (`owner`, `founder`, `employee` и другие роли в организации) и **`--position`** меняют вашу единственную
   связь с компанией и никогда не добавляют вторую.
-- **`companies remove`** говорит, что компания больше не ваша, что бы ни сообщала CRM. Организация, ее заметки и связи
+- **`organizations remove`** говорит, что компания больше не ваша, что бы ни сообщала CRM. Организация, ее заметки и связи
   остаются. Переименовать компанию можно командой `wcat organizations rename`.
 - **Файлы и папки** берутся из files CLI: `files sources add <file> --subject person:<id>` или
   `--subject organization:<id>` добавляет файл, а папка документов, которую files CLI импортирует о вас или о компании,
   выводится с путем, числом документов и временем последнего чтения. `owner show` перечисляет и то и другое.
 - **Записываете это только вы.** Агенту через MCP и запуску без человека у терминала отказывают. В терминале агента
   отказ приходит с `proposal.owner-only`, если вы не ответите y на вопрос `--as-owner` в терминале, а WireCat Desktop
-  передает `--from-app`. Агент, который узнал что-то о вас, вместо этого предлагает факт. `show` и `companies list`
+  передает `--from-app`. Агент, который узнал что-то о вас, вместо этого предлагает факт. `show` и `organizations list`
   только читают.
 - **При `WCAT_GROUP_LOCK`** тексты и компании видны каждой группе, как и ваши заметки. Файлы и папки видны, только
   если их аккаунт входит в группу: поместите папку компании в группу `work`

@@ -103,7 +103,7 @@ wcat documents tree [options]
 
 ### `wcat documents show`
 
-one document: a part of its text, its tags, the people it names and its meetings
+one document: a part of its text, its tags, the people and organizations it names and its meetings
 
 ```sh
 wcat documents show <document> [options]
@@ -166,7 +166,7 @@ wcat messages list <chat> [query] [options]
 | `--cursor <cursor>` | the next_cursor of the last page: reads the messages before it. |
 | `--json` | print JSON; --json=ref,text keeps only those fields. |
 
-**Returns:** message — ref, id, chat_id, sender_id, sender_name, sender_is_me, timestamp, edited_at, and 31 more; every field: wcat commands info messages list
+**Returns:** message — ref, id, chat_id, sender_id, sender_name, sender_is_me, timestamp, edited_at, and 34 more; every field: wcat commands info messages list
 
 **Next usually:** `wcat messages show <message>`
 
@@ -189,7 +189,7 @@ wcat messages acknowledge [options]
 | `--source <accounts>` | the one mailbox: email:<address>, email or group:<name>; may be left out when the store holds one mailbox. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Returns:** mail mark — holder, through_id, through_received_at, held, read, skipped, updated_at; every field: wcat commands info messages acknowledge
+**Returns:** mail mark — holder, through_id, through_received_at, held, read, skipped, updated_at, through_received_at_local, and 1 more; every field: wcat commands info messages acknowledge
 
 **Example:** `wcat messages acknowledge --holder mail-triage --cursor 9123.1762090000000 --source email:work`, `wcat messages acknowledge --holder mail-triage --cursor 9123.1762090000000 --source email:me@example.com --json`, `wcat messages acknowledge --holder backfill --cursor 870.1762090000000 --source email:personal`
 
@@ -490,8 +490,8 @@ wcat people link <identity> <other> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `identity` | required | <messenger>:<name or id>. |
-| `other` | required | <messenger>:<name or id> of the person it joins. |
+| `identity` | required | <messenger>:<name or id>, or person:<uid>. |
+| `other` | required | <messenger>:<name or id> or person:<uid> of the person it joins; me: it is you, yours only. |
 
 | Option | What it does |
 |---|---|
@@ -823,7 +823,7 @@ wcat tasks list [query] [options]
 | `--desc` | the --sort order reversed. |
 | `--cursor <cursor>` | the next page of every task, from page.next_cursor, with the same query and order. |
 
-**Returns:** task — ref, id, title, kind, state, created_at, key, description, and 26 more; every field: wcat commands info tasks list
+**Returns:** task — ref, id, title, kind, state, created_at, key, description, and 31 more; every field: wcat commands info tasks list
 
 **Next usually:** `wcat tasks links <task>`, `wcat tasks status <task>`, `wcat tasks show <task>`
 
@@ -845,7 +845,7 @@ wcat tasks counts [query] [options]
 |---|---|
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Returns:** task — ref, id, title, kind, state, created_at, key, description, and 26 more; every field: wcat commands info tasks counts
+**Returns:** task — ref, id, title, kind, state, created_at, key, description, and 31 more; every field: wcat commands info tasks counts
 
 **Next usually:** `wcat tasks links <task>`, `wcat tasks status <task>`, `wcat tasks show <task>`
 
@@ -1007,7 +1007,7 @@ wcat tasks agenda [query] [options]
 | `--source <accounts>` | the account: telegram:<account>, email:<account>, notes:<id>, or group:<name> of one. |
 | `--json` | print JSON. |
 
-**Returns:** agenda — at, account, stored_at, stale, tasks, owed, waiting, unsynced, and 2 more; every field: wcat commands info tasks agenda
+**Returns:** agenda — at, account, stored_at, stale, tasks, owed, waiting, unsynced, and 4 more; every field: wcat commands info tasks agenda
 
 **Example:** `wcat tasks agenda --source telegram:1`, `wcat tasks agenda --source max:1 --waiting 3d --within 90d --json`
 
@@ -1043,7 +1043,7 @@ wcat tasks update <task> [options]
 | `--revision <n>` | refuse the write unless the task is still at this revision (conflict, task.stale, exit 15). |
 | `--status <state>` | the task's state: open, todo, in_progress, done, dismissed; a closed one reopens. |
 
-**Returns:** task card — id, ref, key, project, project_key, project_name, created_by, title, and 26 more; every field: wcat commands info tasks update
+**Returns:** task card — id, ref, key, project, project_key, project_name, created_by, title, and 32 more; every field: wcat commands info tasks update
 
 **Example:** `wcat tasks update HRB-1 --title 'Send the budget' --priority high --account telegram:1`, `wcat tasks update 1a2b3c4d --due 2d --title 'Send the revised budget' --account telegram:1`
 
@@ -1064,7 +1064,7 @@ wcat tasks show <task> [options]
 | `--source <accounts>` | the account: telegram:<account>, email:<account>, notes:<id>, or group:<name> of one. |
 | `--json` | print JSON. |
 
-**Returns:** task card — id, ref, key, project, project_key, project_name, created_by, title, and 26 more; every field: wcat commands info tasks show
+**Returns:** task card — id, ref, key, project, project_key, project_name, created_by, title, and 32 more; every field: wcat commands info tasks show
 
 **Example:** `wcat tasks show 1a2b3c4d --source telegram:1 --json`
 
@@ -1090,7 +1090,7 @@ wcat tasks link <task> [targets] [options]
 | `--account <account>` | the account it acts as: telegram:<account>, email:<account>, notes:<id>. |
 | `--json` | print JSON. |
 
-**Returns:** task links — id, ref, key, project, project_key, project_name, created_by, title, and 28 more; every field: wcat commands info tasks link
+**Returns:** task links — id, ref, key, project, project_key, project_name, created_by, title, and 34 more; every field: wcat commands info tasks link
 
 **Example:** `wcat tasks link HRB-2 HRB-1 --kind blocked-by`
 
@@ -1115,7 +1115,7 @@ wcat tasks claim <task> [options]
 | `--account <account>` | the account it acts as: telegram:<account>, email:<account>, notes:<id>. |
 | `--json` | print JSON. |
 
-**Returns:** task card — id, ref, key, project, project_key, project_name, created_by, title, and 26 more; every field: wcat commands info tasks claim
+**Returns:** task card — id, ref, key, project, project_key, project_name, created_by, title, and 32 more; every field: wcat commands info tasks claim
 
 **Example:** `wcat tasks claim HRB-1 --lease 2h --account telegram:1`
 
@@ -1139,7 +1139,7 @@ wcat tasks release <task> [options]
 | `--account <account>` | the account it acts as: telegram:<account>, email:<account>, notes:<id>. |
 | `--json` | print JSON. |
 
-**Returns:** task card — id, ref, key, project, project_key, project_name, created_by, title, and 26 more; every field: wcat commands info tasks release
+**Returns:** task card — id, ref, key, project, project_key, project_name, created_by, title, and 32 more; every field: wcat commands info tasks release
 
 **Example:** `wcat tasks release HRB-1 --account telegram:1`
 
@@ -1171,7 +1171,7 @@ wcat stats tasks show [query] [options]
 | `--source <accounts>` | the account: telegram:<account>, email:<account>, notes:<id>, or group:<name> of one. |
 | `--json` | print JSON. |
 
-**Returns:** task — ref, id, title, kind, state, created_at, key, description, and 26 more; every field: wcat commands info stats tasks show
+**Returns:** task — ref, id, title, kind, state, created_at, key, description, and 31 more; every field: wcat commands info stats tasks show
 
 **Next usually:** `wcat tasks links <task>`, `wcat tasks status <task>`, `wcat tasks show <task>`
 
@@ -1325,7 +1325,7 @@ wcat organizations list [query] [options]
 |---|---|
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Returns:** organization — id, ref, kind, name, scope, sector, own, own_by, and 1 more; every field: wcat commands info organizations list
+**Returns:** organization — id, ref, kind, name, scope, sector, own, own_by, and 2 more; every field: wcat commands info organizations list
 
 **Example:** `wcat organizations list name:*harbour*`, `wcat organizations list category:client`, `wcat organizations list --json`
 
@@ -1442,7 +1442,7 @@ wcat projects list [query] [options]
 |---|---|
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Returns:** project — id, ref, key, name, kind, type, organization_id, scope, and 1 more; every field: wcat commands info projects list
+**Returns:** project — id, ref, key, name, kind, type, organization_id, scope, and 2 more; every field: wcat commands info projects list
 
 **Example:** `wcat projects list`
 
@@ -1788,7 +1788,7 @@ wcat projects key-documents list <project> [query] [options]
 |---|---|
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Returns:** memo key document — id, ref, title, path, reason, available, confirmed, origin, and 2 more; every field: wcat commands info projects key-documents list
+**Returns:** memo key document — id, ref, title, path, reason, available, confirmed, origin, and 3 more; every field: wcat commands info projects key-documents list
 
 **Example:** `wcat projects key-documents list HRB`
 
@@ -1845,7 +1845,7 @@ wcat relationships list [query] [options]
 | `--page <n>` | which page, from 1. Default: `1`. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Returns:** relationship — id, from, to, kind, role, purpose, evidence, confirmed, and 9 more; every field: wcat commands info relationships list
+**Returns:** relationship — id, from, to, kind, role, purpose, evidence, confirmed, and 12 more; every field: wcat commands info relationships list
 
 **Example:** `wcat relationships list about:"person:3"`, `wcat relationships list kind:reports-to to:"person:5"`, `wcat relationships list standing:reported include:ended --limit 50`
 
@@ -2084,7 +2084,7 @@ wcat reminders list [query] [options]
 | `--source <accounts>` | which accounts, separated by commas: provider:account (email:personal), a provider (email), a kind (mail, notes, documents) or group:<name>. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Returns:** reminder — id, task, due_at, timezone, state, revision, receipt; every field: wcat commands info reminders list
+**Returns:** reminder — id, task, due_at, timezone, state, revision, receipt, due_at_local; every field: wcat commands info reminders list
 
 **Example:** `wcat reminders list --source telegram:1`
 
@@ -2212,16 +2212,16 @@ wcat owner update [options]
 
 **Example:** `wcat owner update --name 'Noor Test' --text-file bio.md`, `wcat owner update --text 'Founder of Northwind' --revision 2`
 
-### `wcat owner companies`
+### `wcat owner organizations`
 
 your own companies, one or several
 
-#### `wcat owner companies list`
+#### `wcat owner organizations list`
 
 your own companies by id, each with its domains, your role, its text, files and folders
 
 ```sh
-wcat owner companies list [query] [options]
+wcat owner organizations list [query] [options]
 ```
 
 | Argument | | What it is |
@@ -2232,18 +2232,18 @@ wcat owner companies list [query] [options]
 |---|---|
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Returns:** organization — id, ref, kind, name, scope, sector, own, own_by, and 1 more; every field: wcat commands info owner companies list
+**Returns:** organization — id, ref, kind, name, scope, sector, own, own_by, and 2 more; every field: wcat commands info owner organizations list
 
-**Example:** `wcat owner companies list`, `wcat owner companies list 'name:north*' --json`
+**Example:** `wcat owner organizations list`, `wcat owner organizations list 'name:north*' --json`
 
-#### `wcat owner companies add`
+#### `wcat owner organizations add`
 
 mark a company as one of yours: organization:<id>, or a name, found first by --domain, then by that exact name, and made only when none matches. Only you say it; an agent's terminal asks with --as-owner
 
 This command changes the local store or your files.
 
 ```sh
-wcat owner companies add <company> [options]
+wcat owner organizations add <company> [options]
 ```
 
 | Argument | | What it is |
@@ -2262,16 +2262,16 @@ wcat owner companies add <company> [options]
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
 | `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
-**Example:** `wcat owner companies add Northwind --domain northwind.example --role founder --position CEO`, `wcat owner companies add organization:12`
+**Example:** `wcat owner organizations add Northwind --domain northwind.example --role founder --position CEO`, `wcat owner organizations add organization:12`
 
-#### `wcat owner companies update`
+#### `wcat owner organizations update`
 
-add domains, set your role and position, or the text about one of your own companies; its name changes with wcat organizations rename
+add or remove domains, set your role and position, or the text about one of your own companies; its name changes with wcat organizations rename
 
 This command changes the local store or your files.
 
 ```sh
-wcat owner companies update <organization> [options]
+wcat owner organizations update <organization> [options]
 ```
 
 | Argument | | What it is |
@@ -2281,6 +2281,7 @@ wcat owner companies update <organization> [options]
 | Option | What it does |
 |---|---|
 | `--domain <domain>` | a website domain of the company, such as northwind.example; repeat for more. |
+| `--remove-domain <domain>` | a domain the company no longer has; repeat for more. |
 | `--role <role>` | your part in it: employee, contractor, founder, owner, manager, adviser, contact. |
 | `--position <title>` | your job title there, such as CEO. |
 | `--text <text>` | what the company does, for agents to read; it replaces the text there was. |
@@ -2290,16 +2291,16 @@ wcat owner companies update <organization> [options]
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
 | `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
-**Example:** `wcat owner companies update organization:12 --text-file company.md --domain northwind.example`
+**Example:** `wcat owner organizations update organization:12 --text-file company.md --domain northwind.example`
 
-#### `wcat owner companies remove`
+#### `wcat owner organizations remove`
 
 say a company is not one of yours any more, whatever a CRM says; the organization, its notes and links stay
 
 This command changes the local store or your files.
 
 ```sh
-wcat owner companies remove <organization> [options]
+wcat owner organizations remove <organization> [options]
 ```
 
 | Argument | | What it is |
@@ -2312,7 +2313,7 @@ wcat owner companies remove <organization> [options]
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
 | `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
-**Example:** `wcat owner companies remove organization:12`
+**Example:** `wcat owner organizations remove organization:12`
 
 ## `wcat vocabulary`
 
@@ -2509,7 +2510,7 @@ wcat memories add <text> [options]
 | `--supersedes <ref>` | the memory this one corrects, superseded once this one is confirmed; an agent's waits until you confirm it. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 13 more; every field: wcat commands info memories add
+**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 16 more; every field: wcat commands info memories add
 
 **Example:** `wcat memories add 'Kai prefers Friday meetings' --kind preference --scope work --evidence note:12`
 
@@ -2531,7 +2532,7 @@ wcat memories list [query] [options]
 | `--page <n>` | which page, from 1. Default: `1`. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 13 more; every field: wcat commands info memories list
+**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 16 more; every field: wcat commands info memories list
 
 **Example:** `wcat memories list status:proposed kind:preference`
 
@@ -2552,7 +2553,7 @@ wcat memories show <ref> [options]
 | `--sources` | read each piece of evidence back: who, when, a short excerpt, and whether it is gone. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 13 more; every field: wcat commands info memories show
+**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 16 more; every field: wcat commands info memories show
 
 **Example:** `wcat memories show memory:4 --sources`
 
@@ -2575,7 +2576,7 @@ wcat memories update <ref> [options]
 | `--project <project>` | the project's key or project:<id>; none takes it out of its project. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 13 more; every field: wcat commands info memories update
+**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 16 more; every field: wcat commands info memories update
 
 **Example:** `wcat memories update memory:4 --project SYH`, `wcat memories update memory:4 --project none`
 
@@ -2600,7 +2601,7 @@ wcat memories confirm <ref> [options]
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 
-**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 13 more; every field: wcat commands info memories confirm
+**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 16 more; every field: wcat commands info memories confirm
 
 **Example:** `wcat memories confirm memory:4`
 
@@ -2625,7 +2626,7 @@ wcat memories invalidate <ref> [options]
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 
-**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 13 more; every field: wcat commands info memories invalidate
+**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 16 more; every field: wcat commands info memories invalidate
 
 **Example:** `wcat memories invalidate memory:4`
 
@@ -2819,7 +2820,7 @@ wcat facts add <statement> [options]
 | `--supersedes <ref>` | the proposed or accepted fact this one corrects; it stays, marked superseded once this one is accepted. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 14 more; every field: wcat commands info facts add
+**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 17 more; every field: wcat commands info facts add
 
 **Example:** `wcat facts add 'We moved the launch to spring' --kind decision --evidence 'msg:telegram/1/77/42' --project HRB`
 
@@ -2841,7 +2842,7 @@ wcat facts list [query] [options]
 | `--page <n>` | which page, from 1. Default: `1`. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 14 more; every field: wcat commands info facts list
+**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 17 more; every field: wcat commands info facts list
 
 **Example:** `wcat facts list kind:decision project:HRB`
 
@@ -2862,7 +2863,7 @@ wcat facts show <ref> [options]
 | `--sources` | read each piece of evidence back: who, when, a short excerpt, and whether it is gone. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 14 more; every field: wcat commands info facts show
+**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 17 more; every field: wcat commands info facts show
 
 **Example:** `wcat facts show fact:4 --sources`
 
@@ -2887,7 +2888,7 @@ wcat facts confirm <ref> [options]
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 
-**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 14 more; every field: wcat commands info facts confirm
+**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 17 more; every field: wcat commands info facts confirm
 
 **Example:** `wcat facts confirm fact:4`
 
@@ -2912,7 +2913,7 @@ wcat facts revoke <ref> [options]
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 
-**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 14 more; every field: wcat commands info facts revoke
+**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 17 more; every field: wcat commands info facts revoke
 
 **Example:** `wcat facts revoke fact:4`
 
@@ -2937,7 +2938,7 @@ wcat facts reverse <ref> [options]
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 
-**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 14 more; every field: wcat commands info facts reverse
+**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 17 more; every field: wcat commands info facts reverse
 
 **Example:** `wcat facts reverse fact:4`
 
@@ -2962,7 +2963,7 @@ wcat facts reject <ref> [options]
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 
-**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 14 more; every field: wcat commands info facts reject
+**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 17 more; every field: wcat commands info facts reject
 
 **Example:** `wcat facts reject fact:4`
 
@@ -3423,7 +3424,7 @@ wcat pipelines list [query] [options]
 |---|---|
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
-**Returns:** pipeline — id, ref, name, kind, account, external_id, stages, created_at, and 9 more; every field: wcat commands info pipelines list
+**Returns:** pipeline — id, ref, name, kind, account, external_id, stages, created_at, and 11 more; every field: wcat commands info pipelines list
 
 **Example:** `wcat pipelines list`, `wcat pipelines list kind:lead --json`
 
@@ -3444,7 +3445,7 @@ wcat pipelines show <pipeline> [options]
 | `--since-time <time>` | count only deals or leads made since this day, such as 2026-09-01. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
-**Returns:** pipeline — id, ref, name, kind, account, external_id, stages, created_at, and 9 more; every field: wcat commands info pipelines show
+**Returns:** pipeline — id, ref, name, kind, account, external_id, stages, created_at, and 11 more; every field: wcat commands info pipelines show
 
 **Example:** `wcat pipelines show pipeline:2`, `wcat pipelines show Sales --since-time 2026-09-01`
 
@@ -3491,7 +3492,7 @@ wcat deals list [query] [options]
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 | `--limit <n>` | most deals, up to 500. Default: `100`. |
 
-**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: wcat commands info deals list
+**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: wcat commands info deals list
 
 **Example:** `wcat deals list status:open project:HRB`, `wcat deals list stage:Quote --json`
 
@@ -3511,7 +3512,7 @@ wcat deals show <ref> [options]
 |---|---|
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
-**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: wcat commands info deals show
+**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: wcat commands info deals show
 
 **Example:** `wcat deals show deal:5`
 
@@ -3556,7 +3557,7 @@ wcat deals update <ref> [options]
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 | `--project <project>` | the project: its key or project:<id>. |
 
-**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: wcat commands info deals update
+**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: wcat commands info deals update
 
 **Example:** `wcat deals update deal:5 --project HRB`
 
@@ -3588,7 +3589,7 @@ wcat deals add <title> <stage> [amount] [currency] [options]
 | `--evidence <ref...>` | what shows it, up to 8: msg:, note:, document: or another reference. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
-**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: wcat commands info deals add
+**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: wcat commands info deals add
 
 **Example:** `wcat deals add 'Site for the clinic' Call 500000.00 RUB --organization organization:3 --project HRB`, `wcat deals add 'Support contract' Sales/Quote --person person:7 --role decision-maker --due 2026-12-01`
 
@@ -3611,7 +3612,7 @@ wcat deals move <ref> <stage> [options]
 |---|---|
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
-**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: wcat commands info deals move
+**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: wcat commands info deals move
 
 **Example:** `wcat deals move deal:5 Quote`, `wcat deals move deal:5 stage:5`
 
@@ -3636,7 +3637,7 @@ wcat deals close <ref> <outcome> [options]
 | `--reason <text>` | why it was won or lost, kept with it. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
-**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: wcat commands info deals close
+**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: wcat commands info deals close
 
 **Example:** `wcat deals close deal:5 won`, `wcat deals close deal:6 lost --reason 'chose a cheaper studio'`
 
@@ -3661,7 +3662,7 @@ wcat leads list [query] [options]
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 | `--limit <n>` | most leads, up to 500. Default: `100`. |
 
-**Returns:** lead — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: wcat commands info leads list
+**Returns:** lead — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: wcat commands info leads list
 
 **Example:** `wcat leads list status:open`
 
@@ -3681,7 +3682,7 @@ wcat leads show <ref> [options]
 |---|---|
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
-**Returns:** lead — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: wcat commands info leads show
+**Returns:** lead — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: wcat commands info leads show
 
 **Example:** `wcat leads show lead:3`
 
@@ -3726,7 +3727,7 @@ wcat leads update <ref> [options]
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 | `--project <project>` | the project: its key or project:<id>. |
 
-**Returns:** lead — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: wcat commands info leads update
+**Returns:** lead — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: wcat commands info leads update
 
 **Example:** `wcat leads update lead:3 --project HRB`
 
@@ -3758,7 +3759,7 @@ wcat leads add <title> [stage] [amount] [currency] [options]
 | `--evidence <ref...>` | what shows it, up to 8: msg:, note:, document: or another reference. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
-**Returns:** lead — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: wcat commands info leads add
+**Returns:** lead — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: wcat commands info leads add
 
 **Example:** `wcat leads add 'Call from the site'`, `wcat leads add 'Clinic in Kazan' contacted --person person:9`
 
@@ -3781,7 +3782,7 @@ wcat leads move <ref> <stage> [options]
 |---|---|
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
-**Returns:** lead — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: wcat commands info leads move
+**Returns:** lead — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: wcat commands info leads move
 
 **Example:** `wcat leads move lead:3 qualified`, `wcat leads move lead:3 stage:5`
 
@@ -3806,7 +3807,7 @@ wcat leads close <ref> <outcome> [options]
 | `--reason <text>` | why it was won or lost, kept with it. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
-**Returns:** lead — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: wcat commands info leads close
+**Returns:** lead — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: wcat commands info leads close
 
 **Example:** `wcat leads close lead:3 lost --reason 'no budget'`
 
@@ -4863,7 +4864,7 @@ wcat meetings actions add <file> [options]
 | `--account <account>` | the meeting account it acts as: provider:account, such as zoom:me@example.com. |
 | `--json` | print JSON; --json=id,status keeps only those fields. |
 
-**Returns:** meeting findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 2 more; every field: wcat commands info meetings actions add
+**Returns:** meeting findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 3 more; every field: wcat commands info meetings actions add
 
 **Example:** `wcat meetings actions add findings.json --account zoom:me@example.com`
 
@@ -4884,7 +4885,7 @@ wcat meetings actions show <id> [options]
 | `--source <accounts>` | the meeting account: provider:account (zoom:me@example.com), or a provider that has one. |
 | `--json` | print JSON; --json=id,status keeps only those fields. |
 
-**Returns:** meeting findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 2 more; every field: wcat commands info meetings actions show
+**Returns:** meeting findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 3 more; every field: wcat commands info meetings actions show
 
 **Example:** `wcat meetings actions show 5 --source zoom:me@example.com`
 
@@ -4907,7 +4908,7 @@ wcat meetings actions list [query] [options]
 | `--limit <n>` | batches per page, at most 50. Default: `20`. |
 | `--page <n>` | which page, from 1. Default: `1`. |
 
-**Returns:** meeting findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 2 more; every field: wcat commands info meetings actions list
+**Returns:** meeting findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 3 more; every field: wcat commands info meetings actions list
 
 **Example:** `wcat meetings actions list status:proposed --source zoom:me@example.com`
 
@@ -4934,7 +4935,7 @@ wcat meetings actions confirm <id> <ids> [options]
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
 | `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
-**Returns:** meeting findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 2 more; every field: wcat commands info meetings actions confirm
+**Returns:** meeting findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 3 more; every field: wcat commands info meetings actions confirm
 
 **Example:** `wcat meetings actions confirm 5 decision --fingerprint aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --account zoom:me@example.com`
 
@@ -4960,7 +4961,7 @@ wcat meetings actions reject <id> [options]
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
 | `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
-**Returns:** meeting findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 2 more; every field: wcat commands info meetings actions reject
+**Returns:** meeting findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 3 more; every field: wcat commands info meetings actions reject
 
 **Example:** `wcat meetings actions reject 5 --fingerprint aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --account zoom:me@example.com`
 
@@ -5232,7 +5233,7 @@ wcat review list [query] [options]
 | `--page <n>` | which page, from 1. Default: `1`. |
 | `--compact` | one line per proposal. |
 
-**Returns:** memo proposal — id, kind, status, title, project, project_title, source, owner_only, and 11 more; every field: wcat commands info review list
+**Returns:** memo proposal — id, kind, status, title, project, project_title, source, owner_only, and 12 more; every field: wcat commands info review list
 
 **Example:** `wcat review list project:HRB`, `wcat review list kind:relationship,fact by:agent`, `wcat review list via:chat:max/1/-100`
 
@@ -5368,7 +5369,7 @@ wcat review findings add <file> [options]
 | `--key <key>` | the findings key `review mail --holder` gave in its mail-findings.add step. |
 | `--dry-run` | check the batch as staging would, invoices, payments and orders tried and rolled back, and stage nothing; answers valid and every finding's problem at once. |
 
-**Returns:** mail findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 2 more; every field: wcat commands info review findings add
+**Returns:** mail findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 3 more; every field: wcat commands info review findings add
 
 **Example:** `wcat review findings add findings.json --source email:work`, `wcat review findings add findings.json --source email:work --key mail-triage:9123 --dry-run --json`, `wcat review findings add '{"schema_version":1,"key":"mail-triage:9123","extractor":"mail-triage/1","findings":[…]}' --source email:me@example.com --json`
 
@@ -5388,7 +5389,7 @@ wcat review findings show <id> [options]
 |---|---|
 | `--json` | print JSON; --json=id,status keeps only those fields. |
 
-**Returns:** mail findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 2 more; every field: wcat commands info review findings show
+**Returns:** mail findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 3 more; every field: wcat commands info review findings show
 
 **Example:** `wcat review findings show 41`, `wcat review findings show 41 --json`, `wcat review findings show 41 --json=id,input.findings`
 
@@ -5411,7 +5412,7 @@ wcat review findings list [query] [options]
 | `--limit <n>` | batches per page, at most 50. Default: `20`. |
 | `--page <n>` | which page, from 1. Default: `1`. |
 
-**Returns:** mail findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 2 more; every field: wcat commands info review findings list
+**Returns:** mail findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 3 more; every field: wcat commands info review findings list
 
 **Example:** `wcat review findings list status:proposed`, `wcat review findings list --source email:work --json`, `wcat review findings list status:reviewed --limit 50 --page 2`
 
@@ -5436,7 +5437,7 @@ wcat review mail [query] [options]
 | `--source <accounts>` | the one mailbox: email:<address>, email or group:<name>; may be left out when the store holds one mailbox. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Returns:** message summary — ref, chat_id, timestamp, sender_name, sender_is_me, outgoing, text, attachments, and 4 more; every field: wcat commands info review mail
+**Returns:** message summary — ref, chat_id, timestamp, sender_name, sender_is_me, outgoing, text, attachments, and 5 more; every field: wcat commands info review mail
 
 **Next usually:** `wcat messages show <message>`
 
@@ -6018,7 +6019,7 @@ wcat models chats show [options]
 |---|---|
 | `--json` | print JSON. |
 
-**Returns:** chat sending — mode, meaning, since, changed; every field: wcat commands info models chats show
+**Returns:** chat sending — mode, meaning, since, since_local, changed; every field: wcat commands info models chats show
 
 **Example:** `wcat models chats show`
 
@@ -6041,7 +6042,7 @@ wcat models chats set <mode> [options]
 | `--from-app` | you did this in WireCat Desktop. |
 | `--json` | print JSON. |
 
-**Returns:** chat sending — mode, meaning, since, changed; every field: wcat commands info models chats set
+**Returns:** chat sending — mode, meaning, since, since_local, changed; every field: wcat commands info models chats set
 
 **Example:** `wcat models chats set allowed`, `wcat models chats set ask`, `wcat models chats set denied`
 
@@ -6102,7 +6103,7 @@ wcat domain-lists list [options]
 |---|---|
 | `--json` | print JSON. |
 
-**Returns:** domain list — id, title, signal, class, licence, licence_url, attribution, homepage, and 7 more; every field: wcat commands info domain-lists list
+**Returns:** domain list — id, title, signal, class, licence, licence_url, attribution, homepage, and 8 more; every field: wcat commands info domain-lists list
 
 **Example:** `wcat domain-lists list`, `wcat domain-lists list --json`
 
@@ -6122,7 +6123,7 @@ wcat domain-lists update [options]
 | `--offline` | refuse a download that needs the network. |
 | `--json` | print JSON. |
 
-**Returns:** domain list — id, title, signal, class, licence, licence_url, attribution, homepage, and 7 more; every field: wcat commands info domain-lists update
+**Returns:** domain list — id, title, signal, class, licence, licence_url, attribution, homepage, and 8 more; every field: wcat commands info domain-lists update
 
 **Example:** `wcat domain-lists update`, `wcat domain-lists update --commercial-only`
 
@@ -6146,7 +6147,7 @@ wcat templates list [query] [options]
 |---|---|
 | `--json` | print JSON. |
 
-**Returns:** template — key, channel, language, about, renders, source, updated_at, updated_by; every field: wcat commands info templates list
+**Returns:** template — key, channel, language, about, renders, source, updated_at, updated_by, and 1 more; every field: wcat commands info templates list
 
 **Example:** `wcat templates list`, `wcat templates list channel:telegram source:stored --json`
 
@@ -6267,7 +6268,7 @@ wcat search all <query> [options]
 | `--project <project>` | rank the key documents of this project (id, project:<id>, key, exact name or alias) first; nothing is left out. |
 | `--no-later` | leave out the newer records under the first hits. |
 
-**Returns:** hit — kind, ref, provider, account, title, timestamp, excerpt, url, and 21 more; every field: wcat commands info search all
+**Returns:** hit — kind, ref, provider, account, title, timestamp, excerpt, url, and 22 more; every field: wcat commands info search all
 
 **Example:** `wcat search all 'budget harbour'`, `wcat search all 'Rental agreement' --only business`, `wcat search all 'release date' --source zoom:work,notes --json`
 
@@ -6292,7 +6293,7 @@ wcat search messages <query> [options]
 | `--brief` | each message as reference, time, sender and excerpt only. |
 | `--full` | each message with its whole text; --json still gives the excerpt. |
 
-**Returns:** message hit — ref, timestamp, sender_name, sender_is_me, chat_title, excerpt, matched_in, score, and 9 more; every field: wcat commands info search messages
+**Returns:** message hit — ref, timestamp, sender_name, sender_is_me, chat_title, timestamp_local, excerpt, matched_in, and 10 more; every field: wcat commands info search messages
 
 **Next usually:** `wcat messages show <message>`
 
@@ -6321,7 +6322,7 @@ wcat search mail <query> [options]
 | `--source <accounts>` | the mailboxes to search (default: every one): email:<address>, email or group:<name>. |
 | `--plain-order` | best first by the words alone, without moving mail from suspicious senders down. |
 
-**Returns:** message hit — ref, timestamp, sender_name, sender_is_me, chat_title, excerpt, matched_in, score, and 9 more; every field: wcat commands info search mail
+**Returns:** message hit — ref, timestamp, sender_name, sender_is_me, chat_title, timestamp_local, excerpt, matched_in, and 10 more; every field: wcat commands info search mail
 
 **Next usually:** `wcat messages show <message>`
 
@@ -6350,7 +6351,7 @@ wcat search notes <query> [options]
 | `--page <n>` | which page, from 1. Default: `1`. |
 | `--project <project>` | rank the key documents of this project (id, project:<id>, key, exact name or alias) first, labelled key; nothing is left out. |
 
-**Returns:** note hit — ref, source, folder_id, path, title, updated_at, kind, provider, and 6 more; every field: wcat commands info search notes
+**Returns:** note hit — ref, source, folder_id, path, title, updated_at, kind, provider, and 7 more; every field: wcat commands info search notes
 
 **Example:** `wcat search notes budget notes:2`, `wcat search notes kickoff --project HRB --json`
 
@@ -6372,7 +6373,7 @@ wcat search memories <query> [options]
 | `--exact` | words as written; skip meaning search. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 13 more; every field: wcat commands info search memories
+**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 16 more; every field: wcat commands info search memories
 
 **Example:** `wcat search memories friday meetings scope:work`
 
@@ -6456,7 +6457,7 @@ wcat events list [query] [options]
 | `--limit <n>` | events at most, 1–1000. Default: `100`. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
-**Returns:** event — id, event_series_id, title, description, location, starts_at, ends_at, timezone, and 13 more; every field: wcat commands info events list
+**Returns:** event — id, event_series_id, title, description, location, starts_at, ends_at, timezone, and 20 more; every field: wcat commands info events list
 
 **Example:** `wcat events list event_type:call`, `wcat events list account:phone:pixel 'starts_at:[2026-11-02 TO 2026-11-07}' --json`
 
@@ -6476,7 +6477,7 @@ wcat events show <ref> [options]
 |---|---|
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
-**Returns:** event — id, event_series_id, title, description, location, starts_at, ends_at, timezone, and 13 more; every field: wcat commands info events show
+**Returns:** event — id, event_series_id, title, description, location, starts_at, ends_at, timezone, and 20 more; every field: wcat commands info events show
 
 **Example:** `wcat events show event:42`
 
@@ -7130,7 +7131,7 @@ your digests: each a name, its times, what it reads, where it is sent and your b
 
 ### `wcat digest brief`
 
-your own instructions on what the morning digest collects: projects, people, topics, what to skip, how many items. The morning-digest skill ends with them, and where they contradict its rules they win; the run stays read only, with wcat as its only tool and the schedule's cost cap. At most 4000 characters
+your own instructions on what the morning digest collects: projects, people, topics, what to skip, how many items. The morning-digest skill's report part ends with them, and where they contradict its rules they win; the run stays read only, with wcat as its only tool and the schedule's cost cap. At most 4000 characters
 
 #### `wcat digest brief show`
 
@@ -7435,7 +7436,7 @@ the instructions an agent is given for this tool
 
 ### `wcat skill show`
 
-print SKILL.md — `wcat skill install` puts it where Claude Code, Codex, Gemini CLI and OpenClaw look for it, and where Hermes does on request; --for prints the copy already there; morning-digest ends with your brief from `wcat digest brief` when you wrote one
+print SKILL.md — `wcat skill install` puts it where Claude Code, Codex, Gemini CLI and OpenClaw look for it, and where Hermes does on request; --for prints the copy already there; morning-digest-report ends with your brief from `wcat digest brief` when you wrote one
 
 ```sh
 wcat skill show [name] [options]
@@ -7443,7 +7444,7 @@ wcat skill show [name] [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `name` | optional | a part of this skill, or a skill shipped for a task: vocabulary, search, proposals, projects, money, meetings, mcp, mail, mail-triage, morning-digest, task-triage. |
+| `name` | optional | a part of this skill, or a skill shipped for a task: vocabulary, search, proposals, projects, money, meetings, mcp, mail, mail-triage, mail-triage-keep, mail-triage-propose, mail-triage-stage, morning-digest, morning-digest-compare, morning-digest-report, task-triage. |
 
 | Option | What it does |
 |---|---|
@@ -7523,7 +7524,7 @@ wcat runs list [query] [options]
 | `--page <n>` | which page, starting at 1. |
 | `--json` | print JSON. |
 
-**Returns:** run — run_id, command, started_at, status, cli_version, profile, completed_at, requests, and 23 more; every field: wcat commands info runs list
+**Returns:** run — run_id, command, started_at, status, cli_version, profile, started_at_local, completed_at, and 25 more; every field: wcat commands info runs list
 
 **Example:** `wcat runs list status:failed --limit 10`, `wcat runs list --page 2 --json`
 
@@ -7544,7 +7545,7 @@ wcat runs show <run-id> [options]
 | `--problems` | only failed responses, warnings and crashes. |
 | `--json` | print JSON. |
 
-**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 22 more; every field: wcat commands info runs show
+**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 24 more; every field: wcat commands info runs show
 
 **Example:** `wcat runs show 20261025T090000Z-mail-sync-a81f2c --json`
 

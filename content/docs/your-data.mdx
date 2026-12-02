@@ -116,23 +116,26 @@ companies with its domains, your role and position, its text, files and folders.
 ```sh
 wcat owner show
 wcat owner update --name 'Noor Haddad' --text-file about-me.md
-wcat owner companies add 'Acme Test' --domain acme-test.org --role founder --position CEO
-wcat owner companies list
-wcat owner companies update organization:12 --text-file acme-test.md
-wcat owner companies remove organization:12
+wcat owner organizations add 'Acme Test' --domain acme-test.org --role founder --position CEO
+wcat owner organizations list
+wcat owner organizations update organization:12 --text-file acme-test.md
+wcat owner organizations remove organization:12
 ```
 
 - **`wcat owner update`** changes your name, or the text about you with `--text` or `--text-file`. A new text
   replaces the old one, and the old one is kept as an earlier version. Give the file's path: a text piped in at
   your own terminal is refused.
-- **`wcat owner companies add`** first looks for the company that has the domain, then for one with exactly that
+- **`wcat owner organizations add`** first looks for the company that has the domain, then for one with exactly that
   name, and makes a new company only when none matches. When several match, it lists them: run the command again with
-  the one you mean, such as `wcat owner companies add organization:12`.
+  the one you mean, such as `wcat owner organizations add organization:12`.
 - **`--role`** takes `owner`, `founder`, `employee`, `contractor`, `manager`, `adviser` or `contact`. A new role or
   position replaces the one you had, it never adds a second.
-- **`wcat owner companies update`** adds domains and changes your role, position and the text about the company.
-  The company's name changes with `wcat organizations rename organization:12 'Acme Test Ltd'`.
-- **`wcat owner companies remove`** says a company is not yours any more. The company, its notes and its links stay,
+- **`wcat owner organizations update`** adds domains with `--domain`, takes one back with `--remove-domain`, and
+  changes your role, position and the text about the company:
+  `wcat owner organizations update organization:12 --remove-domain old-acme-test.org`. Addresses at a removed domain
+  that mail already linked to the company stay linked. The company's name changes with
+  `wcat organizations rename organization:12 'Acme Test Ltd'`.
+- **`wcat owner organizations remove`** says a company is not yours any more. The company, its notes and its links stay,
   and a CRM that marks it as yours does not bring it back.
 
 Files and folders are added with `files`. Your own reference, such as `person:1`, is on the first line of
@@ -149,7 +152,7 @@ files. A company's folder counts as work, so it stays with your work accounts.
 
 ## Several companies
 
-You can have more than one company of your own. `wcat owner companies add` adds each of them, and agents read them
+You can have more than one company of your own. `wcat owner organizations add` adds each of them, and agents read them
 all. The **Your data** tab edits the first one. The others are listed under **Your other companies**: change them
 with the commands in [From the command line](#from-the-command-line).
 
@@ -160,14 +163,15 @@ Only you. An agent reads your data, but cannot change it on its own:
 - An agent that runs `wcat` or `files` in your terminal adds `--as-owner`, and the command asks you to confirm it
   there with y or N.
 - An agent connected over MCP, a way for an AI app to use the tools, can only read: `wcat owner show` and
-  `wcat owner companies list`.
+  `wcat owner organizations list`.
 - What you change in WireCat Desktop is saved as yours.
 
 An agent that learns something new about you proposes it as a fact for you to confirm, and changes nothing here.
 
 ## What you cannot change yet
 
-- **A website domain cannot be removed.** The **Your data** tab and `wcat owner companies update` only add domains.
+- **A website domain cannot be removed in WireCat Desktop.** Remove it with `--remove-domain`, as in
+  [From the command line](#from-the-command-line).
 - **A folder cannot be removed in WireCat Desktop.** Its documents stay in WireCat.
 
 Next: [People](./people.md) shows what agents learn about the people you work with, and
