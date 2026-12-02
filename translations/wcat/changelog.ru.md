@@ -8,6 +8,59 @@ title: "История изменений"
 
 Точные технические записи новых выпусков сохранены на английском. Инструкции по использованию переведены в соответствующих руководствах.
 
+## 3.10.9 — 02.12.2026
+
+### Added
+
+- **`wcat owner organizations update --remove-domain <domain>` takes a website domain back from one of your own
+  companies**, repeat it for more. A domain the company does not have is skipped. Addresses at that domain that mail
+  linked to the company stay. See [people](./people.md).
+- **`wcat owner companies` is now `wcat owner organizations`** (`list`, `add`, `update`, `remove`), the same word as
+  `wcat organizations`. The old name still works and is no longer listed, so WireCat Desktop 0.12 keeps working. A
+  saved permission for `owner.companies.*` now covers only the old name: save it again as `owner.organizations.*`.
+
+### Fixed
+
+- **wcat moves to cli-core 3.10.0 and cli-base 3.2.2**, for `removeOrganizationDomains` and the `--remove-domain` flag.
+
+### Security
+
+- **`search all` honours the CRM CLIs' `files.list` and `activities.list` keys.** Set to `deny` in wcat's config file
+  or on `wcat mcp serve --permission`, they leave the text of downloaded CRM files out, and find no deal by its
+  activities: the meaning search stops now, and the word search stops once wcat moves to the next cli-core. An agent
+  sent from a CRM CLI to wcat reads no more than its CRM profile allows; the owner at a terminal still reads
+  everything ([configuration](./configuration.md)).
+- **`transactions.list` set to `deny` keeps wallet transactions out of `search all`**, ready for the cli-core that
+  finds them.
+
+## 3.10.8 — 02.12.2026
+
+### Added
+
+- **`wcat search all` points at the tasks that hold your words.** Tasks are not a kind it ranks, so when open tasks
+  hold the words in their title or description, `next` names `wcat tasks list <words>`, which lists them. See
+  [search](./search.md).
+- **`wcat documents show` names the organizations a document names**, matched by their whole name in all of its text,
+  as `files sources mentions` matches them; the people it names were already there.
+- **`wcat people link` takes `person:<uid>` and `me`.** `wcat people link telegram:<your id> me` marks you, and
+  `wcat people link email:<address> person:<uid>` joins a mail address to a person. Only you mark who you are. The
+  hints of `wcat context` and of `person:me` now name these commands instead of `tg <profile> contacts link`.
+- **The `mail-triage` and `morning-digest` skills are under 6 KB each**, with the rest in parts that
+  `wcat skill show mail-triage-keep`, `mail-triage-propose`, `mail-triage-stage`, `morning-digest-compare` and
+  `morning-digest-report` print. A scheduled mail-triage run still gets the whole skill in its input.
+
+### Fixed
+
+- **A `--compact` row prints the whole date with its year and your time zone's offset**, now that cli-core 3.9.0
+  draws it (wcat moves to cli-core 3.9.0 and cli-base 3.2.0): `2025-06-03 20:15 +02:00` instead of `06-03 18:15`,
+  and a day as `2025-06-03`, so an agent no longer reads `06-10` as 6 October. `--json` keeps every UTC field and the
+  `<field>_local` beside it, as before.
+- **A search answer with more hits says `# more: change the words`**, not `raise --limit`: a wider limit only pays
+  for more of the same hits.
+- **`wcat search all --help` and the search guide say what CRM search reads.** Deals and leads are found by their
+  title, company, contacts, the notes, calls, emails and tasks a CRM CLI copied onto them, and the text of downloaded
+  CRM files; the help said "title only".
+
 ## 3.10.7 — 02.12.2026
 
 ### Added
@@ -525,7 +578,7 @@ title: "История изменений"
 ### Fixed
 
 - **`memo import`, notes folders and `sources add` read a file up to 10 GB, not 50 MiB.** The limit is cli-core's
-  shared file budget: `MESSAGING_ATTACHMENT_MAX_MIB` sets another one, in MiB ([import](https://github.com/WireCatLabs/wirecat/blob/v3.10.7/docs/import.md#limits)).
+  shared file budget: `MESSAGING_ATTACHMENT_MAX_MIB` sets another one, in MiB ([import](https://github.com/WireCatLabs/wirecat/blob/v3.10.9/docs/import.md#limits)).
   A notes file skipped for its size is read on the next import. A file is read whole into memory, so a large one
   needs that much free memory. A recording is heard up to 2 GiB, not 256 MiB, and still up to an hour.
 
@@ -773,7 +826,7 @@ title: "История изменений"
   direction, length, the employee who took it and the start of what was said, in one list (`history` in JSON). `--limit`
   ends the page; `history.before_time` gives the time for `--before-time` to read the page before it, and `--since-time` bounds
   it (`30d`, a date). A recorded call or meeting under `meetings` has `snippet`, the start of its transcript. The texts
-  are other people's words: `untrusted` names them. See [the person-brief scenario](https://github.com/WireCatLabs/wirecat/blob/v3.10.7/scenarios/person-brief.md).
+  are other people's words: `untrusted` names them. See [the person-brief scenario](https://github.com/WireCatLabs/wirecat/blob/v3.10.9/scenarios/person-brief.md).
 
 ### Fixed
 
@@ -880,10 +933,10 @@ title: "История изменений"
   `obsidian`, so a `#word` in plain Markdown became a tag. The `--json` answer names where the format came from
   (`format_from`: `detected`, `option` or `saved`). `--format` still wins, and a folder memo already knows keeps
   its format. A bare path written before folder ids counts as never chosen, so it is detected too.
-  See [Add a folder](https://github.com/WireCatLabs/wirecat/blob/v3.10.7/docs/notes.md#add-a-folder).
+  See [Add a folder](https://github.com/WireCatLabs/wirecat/blob/v3.10.9/docs/notes.md#add-a-folder).
 - **`memo folders add` refuses a folder inside or around one memo already reads.** Each file under both would be
   two notes. The `validation_error` names both folders, with reason `folder.overlap`; `memo doctor` reports such a
-  pair in an existing config. See [Add a folder](https://github.com/WireCatLabs/wirecat/blob/v3.10.7/docs/notes.md#add-a-folder).
+  pair in an existing config. See [Add a folder](https://github.com/WireCatLabs/wirecat/blob/v3.10.9/docs/notes.md#add-a-folder).
 - **A `readonly` level no longer stops a sync** (cli-core 0.662.0, was 0.661.0). A command that only fetches from a
   service into the local store runs at `readonly`; `deny` still refuses it. Commands that write the owner's files or
   call another service stay blocked by `readonly`.
@@ -899,7 +952,7 @@ title: "История изменений"
 - **Changing a folder's format reads its notes again.** After `memo folders add --format` or `memo folders update
   --format` with another format, the next `memo sync --only notes` parses every note of that folder again, even
   unchanged ones, so tags and links read in the old format are replaced. See
-  [Markdown or Obsidian](https://github.com/WireCatLabs/wirecat/blob/v3.10.7/docs/notes.md#markdown-or-obsidian).
+  [Markdown or Obsidian](https://github.com/WireCatLabs/wirecat/blob/v3.10.9/docs/notes.md#markdown-or-obsidian).
 
 ## 0.133.0 — 14.11.2026
 
@@ -926,11 +979,11 @@ title: "История изменений"
   `phone:<exchange>`, keyed by its path in the folder: the same folder twice changes nothing, an edited file updates
   its own document, a recording is heard once, and a file gone from the folder is kept. A `.json` or `.jsonl` file
   goes to the records import. Links are not followed, nothing leaves the computer, and `--dry-run` writes nothing
-  ([Import files and records](https://github.com/WireCatLabs/wirecat/blob/v3.10.7/docs/import.md)).
+  ([Import files and records](https://github.com/WireCatLabs/wirecat/blob/v3.10.9/docs/import.md)).
 - **`memo sources add` keeps meeting transcripts.** A `.vtt` (WebVTT) or `.srt` (SubRip) file exported from a video
   call is kept as searchable text, one `Name: text` line per turn without the timings; before, it was refused as
   `source.unsupported`. WireCat Desktop's "Add to memory" takes them too
-  ([Sources you add by hand](https://github.com/WireCatLabs/wirecat/blob/v3.10.7/docs/sources.md#add-a-source)).
+  ([Sources you add by hand](https://github.com/WireCatLabs/wirecat/blob/v3.10.9/docs/sources.md#add-a-source)).
 - **An agent over MCP may run a schedule you made.** `schedule list`, `agents list`, `run` and `exec` are offered, as
   in every WireCat CLI. Making, removing, pausing or resuming a schedule needs `mcp.authority`, which defaults to
   `deny`. See [MCP](./mcp.md).
@@ -1248,7 +1301,7 @@ title: "История изменений"
   or an example envelope (`--format json`); **`records templates list`** lists the types and their columns. WireCat Desktop's Storage import uses both.
 - **`memo sources preview <url>`: a web page as `sources add` would read it, with nothing kept.** It answers the
   title, site, description, the first lines of the text and its size, and refuses what `sources add` refuses. WireCat
-  Desktop shows it in "Add to memory" before you save ([Sources you add by hand](https://github.com/WireCatLabs/wirecat/blob/v3.10.7/docs/sources.md#look-at-a-page-before-adding-it)).
+  Desktop shows it in "Add to memory" before you save ([Sources you add by hand](https://github.com/WireCatLabs/wirecat/blob/v3.10.9/docs/sources.md#look-at-a-page-before-adding-it)).
 
 ### Changed — may break callers
 

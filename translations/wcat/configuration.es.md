@@ -151,9 +151,13 @@ de WireCat y `WCAT_READ_ONLY` restringen todos los permisos.
 `search all` muestra a un agente los datos de negocio solo hasta donde se permiten sus listas: con `"invoices": "deny"` (o
 `invoices.list`, `payments.list`, `orders.list`) deja fuera esos resultados y lo indica en sus avisos.
 `business.list`, una clave que no nombra ningún comando, en `deny` lo deja todo fuera: facturas, pagos, pedidos,
-contratos, suscripciones, productos y carteras.
+contratos, suscripciones, productos, carteras y movimientos de las carteras (`transactions.list` por sí sola).
 Las negociaciones y los leads siguen `deals.list` y `leads.list` del mismo modo, y `crm.list` en `deny` deja fuera toda la parte
-del CRM. `events.list` en `deny` rechaza `wcat events list` y deja fuera de `search all` los eventos del calendario y las llamadas
+del CRM. `files.list` y `activities.list` son las claves propias de los CLI de CRM, y wcat las toma igual: `files.list`
+en `deny` deja fuera el texto de los archivos del CRM descargados, y `activities.list` en `deny` no encuentra ninguna
+negociación por las palabras o el significado de sus actividades. Así un agente enviado desde un CLI de CRM a wcat no
+lee más de lo que permite su perfil del CRM. Una denegación guardada también obliga a un agente en la línea de
+comandos, y tú en un terminal lo lees todo. `events.list` en `deny` rechaza `wcat events list` y deja fuera de `search all` los eventos del calendario y las llamadas
 de teléfono. `tracker.list` en `deny` deja fuera de `search all` las incidencias, los proyectos y los comentarios de un gestor de
 incidencias (Linear).
 

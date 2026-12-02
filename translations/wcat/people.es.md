@@ -398,10 +398,11 @@ escribir una propuesta, responder a un cliente o preparar una reunión por ti. S
 ```sh
 wcat owner show
 wcat owner update --name 'Noor Test' --text-file bio.md
-wcat owner companies add Northwind --domain northwind.example --role founder --position CEO
-wcat owner companies update organization:12 --text-file company.md --domain northwind.example
-wcat owner companies list
-wcat owner companies remove organization:12
+wcat owner organizations add Northwind --domain northwind.example --role founder --position CEO
+wcat owner organizations update organization:12 --text-file company.md --domain northwind.example
+wcat owner organizations update organization:12 --remove-domain old-northwind.example
+wcat owner organizations list
+wcat owner organizations remove organization:12
 ```
 
 `owner show` da, en una sola lectura: tu nombre y tus cuentas, el texto sobre ti, los archivos y carpetas sobre ti, y
@@ -410,27 +411,29 @@ sus carpetas. Un texto de más de 20 000 caracteres se corta, con `truncated: tr
 para leerlo entero. `next` también indica el `organizations context` de cada empresa y una búsqueda en la carpeta de
 cada una.
 
-- **`companies add <name>` busca antes de crear.** Primero la organización que tiene uno de los valores de
+- **`organizations add <name>` busca antes de crear.** Primero la organización que tiene uno de los valores de
   `--domain`, como dominio o como una dirección en él, después la que tiene exactamente ese nombre. Una coincidencia
   pasa a ser tuya, ninguna crea una empresa nueva, y más de una se rechaza con `organization.ambiguous` y los
-  candidatos, para que pases `organization:<id>`. `companies add organization:12` marca esa, como hace
+  candidatos, para que pases `organization:<id>`. `organizations add organization:12` marca esa, como hace
   `organizations update --own on`.
 - **Un dominio** se rechaza si es de correo gratuito (`organization.domain-free-mail`) o si otra organización lo tiene
   (`organization.domain-held`, que nombra esa organización).
+- **`--remove-domain`** quita un dominio a la empresa, y uno que no tiene se omite. Las direcciones de ese dominio que
+  el correo vinculó a la empresa se quedan, así que a otra organización se le sigue rechazando.
 - **`--text` y `--text-file`** sustituyen el texto sobre ti o sobre la empresa y guardan el anterior como revisión.
   `--text-file -` lee stdin, para WireCat Desktop (`--from-app`). En tu propia terminal, una ejecución cuyo stdin no es
   la terminal cuenta como desatendida y se rechaza, así que indica la ruta del archivo. `--revision` es la revisión que
   leíste: si alguien editó después, se rechaza y no se escribe nada del comando.
 - **`--role`** (`owner`, `founder`, `employee` y los demás roles en una organización) y **`--position`** cambian tu
   única relación con la empresa, nunca añaden una segunda.
-- **`companies remove`** dice que una de tus empresas ya no es tuya, diga lo que diga un CRM. La organización, sus notas
+- **`organizations remove`** dice que una de tus empresas ya no es tuya, diga lo que diga un CRM. La organización, sus notas
   y sus vínculos se quedan. Para renombrar una empresa, usa `wcat organizations rename`.
 - **Los archivos y las carpetas** vienen del files CLI: `files sources add <file> --subject person:<id>` o
   `--subject organization:<id>` añade un archivo, y una carpeta de documentos que el files CLI importa sobre ti o sobre
   una empresa aparece con su ruta, el número de documentos y la última lectura. `owner show` muestra ambos.
 - **Solo tú lo escribes.** Un agente por MCP y una ejecución sin nadie en la terminal se rechazan, la terminal de un
   agente con `proposal.owner-only` salvo que `--as-owner` reciba un sí en la terminal, y WireCat Desktop pasa
-  `--from-app`. Un agente que descubre algo sobre ti propone un hecho en su lugar. `show` y `companies list` son
+  `--from-app`. Un agente que descubre algo sobre ti propone un hecho en su lugar. `show` y `organizations list` son
   lecturas.
 - **Con `WCAT_GROUP_LOCK`** los textos y las empresas se muestran a todos los grupos, igual que tus propias notas. Los
   archivos y las carpetas solo se muestran cuando el grupo tiene su cuenta: pon la carpeta de una empresa en tu grupo
