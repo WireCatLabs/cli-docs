@@ -249,6 +249,12 @@ cada tipo.
 
 Las respuestas JSON comparten una forma. Un objeto está en `item`; una lista en `items`, con `page` indicando si hay más (`page.has_more`). `meta` identifica la ejecución y cuentas leídas; `missing`, cuando existe, explica lo que no se pudo cubrir. `--json=a,b` conserva esos campos del objeto o de cada elemento. Las rutas con puntos recorren objetos y arrays anidados. Usa `--json=ref,excerpt` para resultados compactos de `wcat search all`. Parten del contenido de la respuesta; se conservan paginación, cobertura, siguientes pasos, datos ausentes y metadatos. Elegir campos reduce la salida, no el trabajo examinado.
 
+Las horas se guardan en UTC y una respuesta JSON las conserva así, terminadas en `Z`. Junto a cada una está el mismo
+momento en tu zona horaria con su desfase, con el mismo nombre más `_local` (`timestamp_local`), y `meta.timezone`
+nombra esa zona: la del ordenador, o la que indica `--timezone` donde un comando la acepta. Toma el día del campo
+`_local`: un mensaje enviado a las 00:30 en Madrid es a las 23:30 del día anterior en UTC. Las respuestas de texto
+muestran la hora local con su desfase, `2026-01-15 00:30 +01:00`.
+
 Dónde están las referencias de búsqueda:
 
 | Comando | Referencia de cada resultado |

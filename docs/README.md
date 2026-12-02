@@ -34,6 +34,7 @@ These pages and shared interface/Markdown behavior belong to this repository.
 | Why does my agent not see the tool? | `agents.mdx` | Setup/recovery | Preserve the “usually already connected” distinction |
 | What should I ask first? | `first-tasks.mdx` | Tutorial/task hub | Pilot catch-up, older-history search and draft workflows here |
 | What do my accounts know about a person? | `people.md` | Task guide | Review source and data boundaries |
+| How do I tell agents who I am and which company is mine? | `your-data.mdx` | Task guide | Keep Desktop labels and the `wcat owner` and `files` commands in step with their releases |
 | How should I connect documents, people and work? | `organize.md` | Explanation and worked task | Distinguish tags, notes, memories, projects/tasks and source-folder scope |
 | How do I find a message or agreement? | `search.mdx` | Task guide | Lead with an agent request; keep terminal syntax optional |
 | How do I keep track of what waits on me in my chats? | `tasks.md` | Task guide and explanation | Keep planned sections marked until cli-core ships them |

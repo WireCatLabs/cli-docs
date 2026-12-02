@@ -61,7 +61,7 @@ y ante cualquier fallo el bloqueo cierra el acceso en lugar de abrirlo. Con él 
 
 | Grupo | Comandos |
 |---|---|
-| lecturas | `context`, `show`, `messages show`, `search all`, `messages`, `mail`, `notes` y `people` |
+| lecturas | `context`, `show`, `messages show`, `messages list`, `search all`, `messages`, `mail`, `notes` y `people` |
 | grupos | `groups list`. `groups add`, `remove` y `move` se rechazan |
 | CRM | todos los comandos `deals` y `leads`, todos los comandos `organizations`, `pipelines list` y `pipelines show` |
 | personas | `people list`, `people add` |
@@ -116,9 +116,11 @@ MCP: una llamada por MCP siempre es del agente.
 
 ## Abrir una fuente citada
 
-Pasa las referencias de los resultados a `show` como `ref`, una lista: una nota o un documento llega con sus primeros 2000
-caracteres, y `max_chars` pide más. Pasa una referencia de mensaje o correo a `messages show` como `message`, y la de un
-resultado de reunión a `meetings passage` como `reference`. `documents show`, `messages show`, `people show`,
+Pasa las referencias de los resultados a `show` como `ref`, una lista: un mensaje, un correo, una nota, un documento o
+una incidencia de un gestor de incidencias llega con sus primeros 2000 caracteres, y `max_chars` pide más. Pasa una referencia de mensaje o
+correo a `messages show` como `message`, con `before_n` y `after_n` para los mensajes guardados de alrededor, la de un
+chat a `messages list` como `chat`, y la de un resultado de reunión a `meetings passage` como `reference`. Cada uno lee
+el almacén de wcat, así que no importa si falta el CLI de mensajería o si su sesión está cerrada. `documents show`, `messages show`, `people show`,
 `organizations show`, `review show`, `records show` y los comandos `show` de negocio (productos, contratos, suscripciones,
 carteras, transacciones, embudos) también reciben su referencia como `ref`; `tasks show` y `meetings show` todavía no.
 `messages show` devuelve el mensaje o correo guardado, y con `full: true` todo el texto de los adjuntos. `tags list`

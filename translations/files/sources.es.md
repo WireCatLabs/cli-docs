@@ -152,7 +152,7 @@ instrucciones. Después comprueba cada respuesta:
 - un hecho ya guardado desde esta fuente se descarta y se nombra como `duplicate_of`, y un hecho repetido en la
   respuesta se queda una vez.
 
-Lo que queda es un lote de hallazgos que cita la fuente, cada hecho con su cita, preparado por `memo-reader` con el
+Lo que queda es un lote de hallazgos que cita la fuente, cada hecho con su cita, preparado por `files-reader` con el
 lector y el modelo como su modelo. **Solo tú lo confirmas**, incluso con `agent_decisions` activado.
 `wcat actions confirm <batch> [fact ids] --fingerprint <fingerprint>` crea los hechos que nombras y rechaza el resto.
 Un hecho confirmado conserva su cita en su evidencia, así que una comprobación posterior de la fuente sabe en qué

@@ -23,11 +23,12 @@ teléfono, nunca porque los nombres coincidan, y una coincidencia dudosa te espe
 5. Bots
 6. Importar los contactos de un teléfono
 7. Organizaciones y proyectos
-8. Documentos clave de un proyecto
-9. Quién pertenece a dónde
-10. Reuniones en un proyecto
-11. Otros nombres para proyectos y etiquetas
-12. Tipos de personas y sus campos
+8. Tú y tus empresas
+9. Documentos clave de un proyecto
+10. Quién pertenece a dónde
+11. Reuniones en un proyecto
+12. Otros nombres para proyectos y etiquetas
+13. Tipos de personas y sus campos
 
 ## Todo sobre una persona
 
@@ -354,6 +355,8 @@ wcat organizations add 'Synthetic Studio' --kind company
 wcat organizations list 'name:*studio*'
 wcat organizations show organization:1
 wcat organizations rename organization:1 'Synthetic Studio Ltd'
+wcat organizations update organization:1 --own on
+wcat organizations list own:true
 wcat projects add 'Harbour' --key HRB --scope work --organization organization:1
 wcat projects list
 wcat projects context HRB
@@ -366,7 +369,13 @@ supone eliminarla y no cambia nada. `--yes` la elimina con tus notas sobre ella 
 menciones que la nombran. Sus oportunidades, leads, proyectos y las notas que solo enlazan a ella se quedan sin ella. Solo tú eliminas una, y nunca una de tus propias
 empresas. `projects context` recibe una clave, un número, `project:<id>`, el nombre exacto o un alias.
 `projects context` muestra las personas enlazadas al proyecto, las notas que tratan sobre él o que enlazan a él, y sus
-etiquetas. `organizations context` muestra las personas de la organización por rol, sus clientes, proveedores y socios,
+etiquetas. `organizations update --own on` marca una de tus empresas, y `--own off` dice que no lo es, diga lo que
+diga un CRM: la marca de empresa propia de un CRM nunca deshace tu palabra. Solo tú lo decides: un agente por MCP y una
+ejecución sin nadie en la terminal se rechazan, la terminal de un agente con `proposal.owner-only` salvo que
+`--as-owner` reciba un sí en la terminal, y WireCat Desktop pasa `--from-app`. El campo `own` de cada organización dice
+si es una de las tuyas y `own_by` quién lo dijo (`owner` o `crm`). `own:true` lista las tuyas. Una sincronización de
+CRM convierte a sus usuarios en empleados, y a sus empresas, según su tipo, en clientes, proveedores o socios, de cada
+una de tus empresas. `organizations context` muestra las personas de la organización por rol, sus clientes, proveedores y socios,
 sus proyectos, las oportunidades y los leads abiertos, las facturas, los pagos y los pedidos tal como están guardados
 (totales por estado y moneda, solo filas confirmadas), cuánto te escribieron sus personas, las tareas abiertas de sus
 proyectos, sus categorías, las notas sobre ella y sus etiquetas. Cada relación indica su estado, y `coverage` lo que
@@ -380,6 +389,52 @@ de reuniones enlazada, en ocho cuentas. Lee un lote completo antes de revisarlo,
 
 La clave
 de un proyecto también se usa para sus tareas, como `HRB-1` ([tareas](./tasks.md#tasks-in-a-project)).
+
+## Tú y tus empresas
+
+Cuenta una vez a los agentes quién eres y a qué se dedican tus empresas, y cada agente que conectes lo leerá antes de
+escribir una propuesta, responder a un cliente o preparar una reunión por ti. Se queda en este ordenador.
+
+```sh
+wcat owner show
+wcat owner update --name 'Noor Test' --text-file bio.md
+wcat owner companies add Northwind --domain northwind.example --role founder --position CEO
+wcat owner companies update organization:12 --text-file company.md --domain northwind.example
+wcat owner companies list
+wcat owner companies remove organization:12
+```
+
+`owner show` da, en una sola lectura: tu nombre y tus cuentas, el texto sobre ti, los archivos y carpetas sobre ti, y
+cada una de tus empresas por id con sus dominios web, tu rol y tu cargo en ella, el texto sobre ella, sus archivos y
+sus carpetas. Un texto de más de 20 000 caracteres se corta, con `truncated: true`, y `next` indica `wcat show <note>`
+para leerlo entero. `next` también indica el `organizations context` de cada empresa y una búsqueda en la carpeta de
+cada una.
+
+- **`companies add <name>` busca antes de crear.** Primero la organización que tiene uno de los valores de
+  `--domain`, como dominio o como una dirección en él, después la que tiene exactamente ese nombre. Una coincidencia
+  pasa a ser tuya, ninguna crea una empresa nueva, y más de una se rechaza con `organization.ambiguous` y los
+  candidatos, para que pases `organization:<id>`. `companies add organization:12` marca esa, como hace
+  `organizations update --own on`.
+- **Un dominio** se rechaza si es de correo gratuito (`organization.domain-free-mail`) o si otra organización lo tiene
+  (`organization.domain-held`, que nombra esa organización).
+- **`--text` y `--text-file`** sustituyen el texto sobre ti o sobre la empresa y guardan el anterior como revisión.
+  `--text-file -` lee stdin, para WireCat Desktop (`--from-app`). En tu propia terminal, una ejecución cuyo stdin no es
+  la terminal cuenta como desatendida y se rechaza, así que indica la ruta del archivo. `--revision` es la revisión que
+  leíste: si alguien editó después, se rechaza y no se escribe nada del comando.
+- **`--role`** (`owner`, `founder`, `employee` y los demás roles en una organización) y **`--position`** cambian tu
+  única relación con la empresa, nunca añaden una segunda.
+- **`companies remove`** dice que una de tus empresas ya no es tuya, diga lo que diga un CRM. La organización, sus notas
+  y sus vínculos se quedan. Para renombrar una empresa, usa `wcat organizations rename`.
+- **Los archivos y las carpetas** vienen del files CLI: `files sources add <file> --subject person:<id>` o
+  `--subject organization:<id>` añade un archivo, y una carpeta de documentos que el files CLI importa sobre ti o sobre
+  una empresa aparece con su ruta, el número de documentos y la última lectura. `owner show` muestra ambos.
+- **Solo tú lo escribes.** Un agente por MCP y una ejecución sin nadie en la terminal se rechazan, la terminal de un
+  agente con `proposal.owner-only` salvo que `--as-owner` reciba un sí en la terminal, y WireCat Desktop pasa
+  `--from-app`. Un agente que descubre algo sobre ti propone un hecho en su lugar. `show` y `companies list` son
+  lecturas.
+- **Con `WCAT_GROUP_LOCK`** los textos y las empresas se muestran a todos los grupos, igual que tus propias notas. Los
+  archivos y las carpetas solo se muestran cuando el grupo tiene su cuenta: pon la carpeta de una empresa en tu grupo
+  `work` (`wcat groups add work import:<name>`).
 
 ## Documentos clave de un proyecto
 

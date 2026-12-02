@@ -45,12 +45,16 @@ notes from your folders, and notes you write here
 one note: its text, tags, what it links and what links it
 
 ```sh
-files notes show <note>
+files notes show <note> [options]
 ```
 
 | Argument | | What it is |
 |---|---|---|
 | `note` | required | note:<id>, document:<id>, or a file in a configured folder. |
+
+| Option | What it does |
+|---|---|
+| `--max-chars <n>` | characters of the text at most, 1–200000; the whole text without it. |
 
 **Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: files commands info notes show
 
@@ -525,9 +529,10 @@ files import <path> [options]
 | `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--account <account>` | the source the files belong to: import:<name> (import:handbook), or phone:<exchange> for call transcripts; never chosen for you. |
 | `--transcribe` | hear recordings (.wav, .mp3, .m4a, .ogg, .opus, .flac) with the local speech model; a recording heard before and unchanged is not heard again. Without it recordings are skipped. |
+| `--subject <ref>` | who the folder tells about: person:<id> (person:me for you) or organization:<id>. It shows in their profile with its path, and a company's folder becomes a work account of that company. |
 | `--dry-run` | read every file and plan the import; write nothing. Holds the store's write lock meanwhile. |
 
-**Returns:** import receipt — dry_run, source, created, updated, unchanged, deleted, refused, errors, and 4 more; every field: files commands info import
+**Returns:** import receipt — dry_run, source, created, updated, unchanged, deleted, refused, errors, and 5 more; every field: files commands info import
 
 **Example:** `files import <path>`
 
@@ -989,6 +994,56 @@ files runs path <run-id>
 **Returns:** run location — path; every field: files commands info runs path
 
 **Example:** `files runs path run-101`
+
+## `files store`
+
+the shared local store every WireCat tool reads
+
+### `files store info`
+
+the store file: where it is, its size, its schema against the one this tool speaks, which tools used it and how many rows it holds, by provider, chat kind, account, year (UTC) and attachment kind, over every account; changes nothing
+
+```sh
+files store info
+```
+
+**Returns:** store info — path, exists, schema, opens, error, bytes, journal_mode, pages, and 12 more; every field: files commands info store info
+
+**Example:** `files store info`
+
+### `files store recover`
+
+check every page and search index of the store, say what is damaged, what it means and the commands that recover it; changes nothing
+
+#### `files store recover run`
+
+copy every readable row into a new file with the sqlite3 program, rebuild the search indexes, mentions and vector index, check it, and put it in place of the store; the damaged file is kept beside it. Refuses while a WireCat timer or process has the store
+
+**Changes something on this computer only.**
+
+```sh
+files store recover run
+```
+
+**Example:** `files store recover run`
+
+### `files store migrate`
+
+bring the store up to this build's schema, then normalize, index and stem the messages and notes stored before it
+
+**Changes something on this computer only.**
+
+```sh
+files store migrate [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--no-backup` | migrate even when no rollback copy can be written; older tools then cannot open the store again. |
+
+**Returns:** store migration — path, exists, from, to, normalized, indexed, terms, stemmed, and 2 more; every field: files commands info store migrate
+
+**Example:** `files store migrate`
 
 ## Exit codes
 
