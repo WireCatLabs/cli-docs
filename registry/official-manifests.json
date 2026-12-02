@@ -1,6 +1,6 @@
 {
   "amo": {
-    "version": "0.7.0",
+    "version": "0.8.0",
     "manifestSha256": "2f973f1a6dc5668ec81ce55f38f3be6ce9e630f828a4e1fcd07aacf5073f2a36",
     "bin": "wcat-amo",
     "bins": ["amo", "wcat-amo"],
@@ -79,7 +79,7 @@
     }
   },
   "attio": {
-    "version": "0.11.0",
+    "version": "0.11.1",
     "manifestSha256": "a7419d9a96842dd4bc5e7f7af3ecc49a32207c152a1abc974392542c32a905e0",
     "bin": "wcat-attio",
     "bins": ["attio", "wcat-attio"],
@@ -157,8 +157,8 @@
     }
   },
   "b24": {
-    "version": "0.30.0",
-    "manifestSha256": "421c9b407179d8b0468ae4ad1da2a2c2a145a1f893331b864ada1a418dd79c7c",
+    "version": "0.33.1",
+    "manifestSha256": "f08fdc55e77ff1f7eadc475bc5cefd18dc7383d4493bb782947f962ae607d0db",
     "bin": "wcat-b24",
     "bins": ["b24", "wcat-b24"],
     "desktop": {
@@ -244,8 +244,8 @@
     }
   },
   "drive": {
-    "version": "0.81.1",
-    "manifestSha256": "dc210313bfce50ef6451e900a2e4d9956680d1aae3d3cb275b790347ae364bba",
+    "version": "0.81.3",
+    "manifestSha256": "1e00eeaef3bccb860b67cfb81e688aee7ad95f4e666ff320825cd9ca898a3a4d",
     "bin": "wcat-drive",
     "bins": ["drive", "wcat-drive"],
     "desktop": {
@@ -322,8 +322,8 @@
     }
   },
   "files": {
-    "version": "0.3.0",
-    "manifestSha256": "22d04857a6e3fa84675cce5022b6ec7d6b49c84ecf6c03feb54183f2cbe1457c",
+    "version": "0.6.3",
+    "manifestSha256": "a0f7277043a2eb8a1c260aad2c5f8eab841b5f1ac55e07a432508420e41cb8ca",
     "bin": "wcat-files",
     "bins": ["files", "wcat-files"],
     "desktop": {
@@ -373,8 +373,8 @@
     }
   },
   "gcal": {
-    "version": "0.39.0",
-    "manifestSha256": "d53f4c77a34e6bd6a769daaa19063284c9ca1f4267b3b0854fbe34dc65ab68f9",
+    "version": "0.41.0",
+    "manifestSha256": "0887a54195aa4f2e2eb52f1b26d70d1bfd0a09c917e7d9cc7561a885d33c3fe0",
     "bin": "wcat-gcal",
     "bins": ["gcal", "wcat-gcal"],
     "desktop": {
@@ -451,7 +451,7 @@
     }
   },
   "hubspot": {
-    "version": "0.11.0",
+    "version": "0.11.2",
     "manifestSha256": "0e2a89beec3c5fc11d25b1491d72dffddc951c22dfb0b92ba66f22a89dec757d",
     "bin": "wcat-hubspot",
     "bins": ["hubspot", "wcat-hubspot"],
@@ -530,8 +530,8 @@
     }
   },
   "linear": {
-    "version": "0.8.0",
-    "manifestSha256": "ca4db46f147eea3b21e8e4ee7a5f276fb3f007fbfe3b73e13be41601f5052b5c",
+    "version": "0.8.3",
+    "manifestSha256": "34c955aac9fc312498e5e233c9e1ef007a58d7c1a6cb7ff926d334913559e898",
     "bin": "wcat-linear",
     "bins": ["linear", "wcat-linear"],
     "desktop": {
@@ -602,8 +602,8 @@
     }
   },
   "mail": {
-    "version": "0.40.0",
-    "manifestSha256": "6be311f326260c24f0a1a2f0146f06f9329063d7c88ef46aa8646c7d1d557fbc",
+    "version": "0.43.1",
+    "manifestSha256": "fb1c7497d8febf64449d4931a9bf72e6cf432012c85408ee43b39f218d73875b",
     "bin": "wcat-mail",
     "bins": ["mail", "wcat-mail"],
     "desktop": {
@@ -700,7 +700,7 @@
     }
   },
   "max": {
-    "version": "0.126.0",
+    "version": "0.129.1",
     "manifestSha256": "8365ebbec4658c28f9253bdc836e448c82267e37acda67e4860d17e2dc716fbe",
     "bin": "wcat-max",
     "bins": ["max", "wcat-max"],
@@ -787,8 +787,8 @@
     }
   },
   "notion": {
-    "version": "0.13.0",
-    "manifestSha256": "dfdf0137ff4607fa5062eb1fccf1419a641708bb65075302b6025058311258f7",
+    "version": "0.16.0",
+    "manifestSha256": "698523b3306c9b4e1e3e0d5d73e6cf7ec02a46b28d832b16f9d9f1ca3a37b98f",
     "bin": "wcat-notion",
     "bins": ["notion", "wcat-notion"],
     "desktop": {
@@ -866,8 +866,8 @@
     }
   },
   "pbx": {
-    "version": "0.14.0",
-    "manifestSha256": "dc3672d883b9e61b9fad9f6260c570393f675bdeff72c2ceaaa8a86a81eb3fb5",
+    "version": "0.16.0",
+    "manifestSha256": "6218b3adee9b614151e91770b1d08b7f016520a469e5b60bc19694a6fae2d99d",
     "bin": "wcat-pbx",
     "bins": ["pbx", "wcat-pbx"],
     "desktop": {
@@ -961,7 +961,7 @@
     }
   },
   "slk": {
-    "version": "0.6.0",
+    "version": "0.8.0",
     "manifestSha256": "ceee472b39613ed7b4d748bc71fa4d88ff8369d42c4a1eea9557a7cfeb687e97",
     "bin": "wcat-slk",
     "bins": ["slk", "wcat-slk"],
@@ -1034,8 +1034,8 @@
     }
   },
   "tg": {
-    "version": "0.141.0",
-    "manifestSha256": "af5009973197562fb649706b5ba80c0d27b80bcba5bc5d3a4756eda20bd2f606",
+    "version": "0.144.1",
+    "manifestSha256": "370c495c323a6b15941f0e160f0165ee18aff9e7cf18e3c1a5d9cbefbb76b320",
     "bin": "wcat-tg",
     "bins": ["tg", "wcat-tg"],
     "desktop": {
@@ -1121,7 +1121,7 @@
     }
   },
   "wa": {
-    "version": "0.52.0",
+    "version": "0.55.0",
     "manifestSha256": "923bba646e563a9938f03539d2d09f53c28193b1050a743db495bcc259f9c62b",
     "bin": "wcat-wa",
     "bins": ["wa", "wcat-wa"],
@@ -1197,8 +1197,8 @@
     }
   },
   "wcat": {
-    "version": "3.0.0",
-    "manifestSha256": "d4749249cf32b899190bb5798bdae2580735012e1291121bd7cb70f4b598d73d",
+    "version": "3.10.9",
+    "manifestSha256": "29d77e8d32287bba482146f0fb86103a127d8b7cda5f5f2ba05ffaf6f666e6d5",
     "bin": "wcat-wirecat",
     "bins": ["wcat-wirecat"],
     "desktop": {
@@ -1249,8 +1249,8 @@
     }
   },
   "wordpress": {
-    "version": "0.7.0",
-    "manifestSha256": "8f703d284c152571f9b4c8f8469fef5a81944defdd6b089e1a34a2bc28d17e64",
+    "version": "0.8.0",
+    "manifestSha256": "d98b4c79258dd18fbe1a33a0f6663cc3ce82992397472d4c69aac56393fe9697",
     "bin": "wcat-wordpress",
     "bins": ["wcat-wordpress", "wordpress"],
     "desktop": {
@@ -1323,8 +1323,8 @@
     }
   },
   "ydisk": {
-    "version": "0.12.0",
-    "manifestSha256": "5ed422098254037d01cc545ef239792bd5c041b03c1d24016c3e2653c7e67382",
+    "version": "0.12.3",
+    "manifestSha256": "4533144c7ecf4aaf023c8a13fa2e0ccc091c650c70b643ed883804d729a26262",
     "bin": "wcat-ydisk",
     "bins": ["wcat-ydisk", "ydisk"],
     "desktop": {
@@ -1402,8 +1402,8 @@
     }
   },
   "zm": {
-    "version": "0.84.1",
-    "manifestSha256": "fa130cf49ebf15f5cd6d3d86241e680fb33063410ec2ef96a591c0b658df1785",
+    "version": "0.86.4",
+    "manifestSha256": "168a2160e0e413b5d7c69ff3486fc3bc4f91df705cad5ab96b1edd17a1c7266b",
     "bin": "wcat-zm",
     "bins": ["wcat-zm", "zm"],
     "desktop": {
