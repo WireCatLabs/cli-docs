@@ -32,7 +32,9 @@ Cita el texto coincidente, muestra la fuente de cada resultado e indica dónde n
 ```
 
 Tu agente elige la búsqueda, lee el texto que coincide y te muestra las fuentes. Puedes comprobar
-cada una con `wcat show <ref>`, que da el texto de una nota o de un documento, o en la aplicación original.
+cada una con `wcat show <ref>`, que da el texto guardado de un mensaje, un correo, una nota o un documento, o en la
+aplicación original. `wcat messages show <ref> --before-n 5 --after-n 5` añade los mensajes de alrededor, y
+`wcat messages list <chat>` lee un chat entero.
 
 ## Elegir dónde buscar
 

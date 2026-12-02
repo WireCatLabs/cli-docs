@@ -154,24 +154,30 @@ En la terminal: `wcat guide person-brief`
 Llega a una reunión periódica sabiendo qué se dijo la última vez, qué sigue abierto y qué dicen los documentos del proyecto.
 
 1. ```sh
+   wcat owner show
+   ```
+
+   quién eres y a qué se dedican tus empresas, para que la agenda hable por ti
+
+2. ```sh
    wcat meetings prepare 85012345678 --source zoom --project HRB
    ```
 
    reuniones anteriores, sus intervenciones y los mensajes y correos relacionados, cada uno con una fuente
 
-2. ```sh
+3. ```sh
    wcat meetings actions list status:proposed --source zoom
    ```
 
    seguimientos preparados a partir de reuniones anteriores que nadie revisó
 
-3. ```sh
+4. ```sh
    wcat projects context HRB
    ```
 
    primero los documentos clave del proyecto, luego sus notas, hallazgos y tareas abiertas
 
-4. ```sh
+5. ```sh
    wcat answers create "what is still open for the Harbour kickoff?" --all
    ```
 

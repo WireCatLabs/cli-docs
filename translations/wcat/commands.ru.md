@@ -44,7 +44,7 @@ wcat context <person> [options]
 
 ## `wcat show`
 
-what any reference names, and the command that opens it; a note or document with its text
+what any reference names and the wcat command that opens it, read from the store; a note, document, message, email or tracker item comes with its text
 
 ```sh
 wcat show <ref> [options]
@@ -56,7 +56,7 @@ wcat show <ref> [options]
 
 | Option | What it does |
 |---|---|
-| `--max-chars <n>` | characters of a note's or document's text at most, 1–200000. Default: `2000`. |
+| `--max-chars <n>` | characters of each text at most, 1–200000. Default: `2000`. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat show chat:max/500/-1001 document:413`, `wcat show note:12 msg:telegram/1/77/42 --json`, `wcat show contract:2 invoice:4 --json`
@@ -139,13 +139,38 @@ wcat messages show <message> [options]
 
 | Option | What it does |
 |---|---|
-| `--before-n <n>` | also this many earlier emails of its thread. Default: `0`. |
-| `--after-n <n>` | also this many later emails of its thread. Default: `0`. |
+| `--before-n <n>` | also this many earlier stored messages of its chat or emails of its thread. Default: `0`. |
+| `--after-n <n>` | also this many later stored messages of its chat or emails of its thread. Default: `0`. |
 | `--full` | whole attachment text, not the first 4000 characters of each, and the HTML and AMP versions of the body. |
 | `--trimmed` | each email's own text, without quoted earlier mail or the signature — for an agent's reads. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Example:** `wcat messages show 'msg:email/me%40example.com/thread/42' --before-n 2 --after-n 2`
+**Example:** `wcat messages show 'msg:email/me%40example.com/thread/42' --before-n 2 --after-n 2`, `wcat messages show msg:telegram/1/-1001/77 --before-n 5 --after-n 5`
+
+### `wcat messages list`
+
+one chat's or email thread's stored messages, the newest page, oldest first
+
+```sh
+wcat messages list <chat> [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `chat` | required | the chat:provider/account/chat reference a search, show or projects status gives. |
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | most messages, 1–500. Default: `50`. |
+| `--cursor <cursor>` | the next_cursor of the last page: reads the messages before it. |
+| `--json` | print JSON; --json=ref,text keeps only those fields. |
+
+**Returns:** message — ref, id, chat_id, sender_id, sender_name, sender_is_me, timestamp, edited_at, and 31 more; every field: wcat commands info messages list
+
+**Next usually:** `wcat messages show <message>`
+
+**Example:** `wcat messages list chat:telegram/1/-1001 'date>=7d'`, `wcat messages list chat:telegram/1/-1001 --limit 100 --json`
 
 ### `wcat messages acknowledge`
 
@@ -1220,6 +1245,29 @@ wcat organizations rename <organization> <name> [options]
 
 **Example:** `wcat organizations rename organization:1 'Harbour Studio Ltd'`, `wcat organizations rename 1 'Harbour Studio Ltd' --json`
 
+### `wcat organizations update`
+
+say whether an organization is one of your own companies; a CRM's word never undoes yours. Only you say it: an agent's terminal asks with --as-owner
+
+This command changes the local store or your files.
+
+```sh
+wcat organizations update <organization> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `organization` | required | its id or organization:<id>. |
+
+| Option | What it does |
+|---|---|
+| `--own <on\|off>` | on: one of your own companies; off: not, whatever a CRM says. |
+| `--json` | print JSON; --json=id,title keeps only those fields. |
+| `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
+| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
+
+**Example:** `wcat organizations update organization:1 --own on`, `wcat organizations update organization:1 --own off`
+
 ### `wcat organizations delete`
 
 delete an organization, your notes about it, the tags, links, aliases and mentions that name it, and which identities it held. A deal, lead, project, account or fact that names it stays and loses the name; a note that only links to it stays. One of your own companies is never deleted, and an invoice, order or subscription that names it must be changed first. Without --yes it shows what would go and changes nothing
@@ -1263,7 +1311,7 @@ wcat organizations show <organization> [options]
 
 ### `wcat organizations list`
 
-your organizations; category:client, supplier, partner or employer keeps those its relationships make so
+your organizations, each saying whether it is one of your own companies (own:true keeps those); category:client, supplier, partner or employer keeps those its relationships make so
 
 ```sh
 wcat organizations list [query] [options]
@@ -1277,7 +1325,7 @@ wcat organizations list [query] [options]
 |---|---|
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Returns:** organization — id, ref, kind, name, scope, sector, created_at; every field: wcat commands info organizations list
+**Returns:** organization — id, ref, kind, name, scope, sector, own, own_by, and 1 more; every field: wcat commands info organizations list
 
 **Example:** `wcat organizations list name:*harbour*`, `wcat organizations list category:client`, `wcat organizations list --json`
 
@@ -1455,7 +1503,7 @@ wcat projects evidence <project> [options]
 
 ### `wcat projects status`
 
-where a project stands, from the stored messages of every chat confirmed as the project's or its child projects', in every account those links name (meta.accounts lists them): the last message, who replies next, open questions both ways, promises, amounts found by words with their direction (only when the project has no confirmed invoice or payment), payments recorded, billed, paid and owed per currency from confirmed invoices and payments (finance), up to five open deals (deals), how long each --context-query has been quiet on their side, and how much of each chat is held. Amounts, directions and promises found by words are marked pattern: read the cited message before trusting one. Others' questions in a group with no role, and others' word-found promises in a group, are counted on the chat's row as unlisted, not listed. next names at most two chats to read, with the messenger command that reads them. No model call; nothing leaves this machine
+where a project stands, from the stored messages of every chat confirmed as the project's or its child projects', in every account those links name (meta.accounts lists them): the last message, who replies next, open questions both ways, promises, amounts found by words with their direction (only when the project has no confirmed invoice or payment), payments recorded, billed, paid and owed per currency from confirmed invoices and payments (finance), up to five open deals (deals), how long each --context-query has been quiet on their side, and how much of each chat is held. Amounts, directions and promises found by words are marked pattern: read the cited message before trusting one. Others' questions in a group with no role, and others' word-found promises in a group, are counted on the chat's row as unlisted, not listed. next names at most two chats to read, with the wcat command that reads their stored messages, or the messenger command that syncs one held in part. No model call; nothing leaves this machine
 
 ```sh
 wcat projects status <project> [options]
@@ -2123,6 +2171,148 @@ wcat reminders update <id> [options]
 | `--revision <n>` | the reminder's current revision, as reminders list gives it. |
 
 **Example:** `wcat reminders update 3 --revision 1 --at-time 2026-10-21T09:00:00+02:00 --account telegram:1`
+
+## `wcat owner`
+
+you and your own companies: what agents read before they write for you
+
+### `wcat owner show`
+
+who you are for agents: your name, the text about you, your files and folders, and each of your own companies with its domains, your role, its text, files and folders
+
+```sh
+wcat owner show [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON; --json=id,title keeps only those fields. |
+
+**Example:** `wcat owner show`, `wcat owner show --json`
+
+### `wcat owner update`
+
+change your name or the text about you that agents read; only you write it, an agent's terminal asks with --as-owner
+
+This command changes the local store or your files.
+
+```sh
+wcat owner update [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--name <name>` | your name, as agents call you. |
+| `--text <text>` | who you are, what you do, how you like to work; it replaces the text there was. |
+| `--text-file <path>` | the same text from a file; - reads stdin. |
+| `--revision <n>` | the text's revision you read, so an edit made since is not overwritten. |
+| `--json` | print JSON; --json=id,title keeps only those fields. |
+| `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
+| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
+
+**Example:** `wcat owner update --name 'Noor Test' --text-file bio.md`, `wcat owner update --text 'Founder of Northwind' --revision 2`
+
+### `wcat owner companies`
+
+your own companies, one or several
+
+#### `wcat owner companies list`
+
+your own companies by id, each with its domains, your role, its text, files and folders
+
+```sh
+wcat owner companies list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON; --json=id,title keeps only those fields. |
+
+**Returns:** organization — id, ref, kind, name, scope, sector, own, own_by, and 1 more; every field: wcat commands info owner companies list
+
+**Example:** `wcat owner companies list`, `wcat owner companies list 'name:north*' --json`
+
+#### `wcat owner companies add`
+
+mark a company as one of yours: organization:<id>, or a name, found first by --domain, then by that exact name, and made only when none matches. Only you say it; an agent's terminal asks with --as-owner
+
+This command changes the local store or your files.
+
+```sh
+wcat owner companies add <company> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `company` | required | organization:<id>, or the company's name. |
+
+| Option | What it does |
+|---|---|
+| `--domain <domain>` | a website domain of the company, such as northwind.example; repeat for more. |
+| `--role <role>` | your part in it: employee, contractor, founder, owner, manager, adviser, contact. |
+| `--position <title>` | your job title there, such as CEO. |
+| `--text <text>` | what the company does, for agents to read; it replaces the text there was. |
+| `--text-file <path>` | the same text from a file; - reads stdin. |
+| `--revision <n>` | the text's revision you read, so an edit made since is not overwritten. |
+| `--json` | print JSON; --json=id,title keeps only those fields. |
+| `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
+| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
+
+**Example:** `wcat owner companies add Northwind --domain northwind.example --role founder --position CEO`, `wcat owner companies add organization:12`
+
+#### `wcat owner companies update`
+
+add domains, set your role and position, or the text about one of your own companies; its name changes with wcat organizations rename
+
+This command changes the local store or your files.
+
+```sh
+wcat owner companies update <organization> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `organization` | required | organization:<id>, one of your own companies. |
+
+| Option | What it does |
+|---|---|
+| `--domain <domain>` | a website domain of the company, such as northwind.example; repeat for more. |
+| `--role <role>` | your part in it: employee, contractor, founder, owner, manager, adviser, contact. |
+| `--position <title>` | your job title there, such as CEO. |
+| `--text <text>` | what the company does, for agents to read; it replaces the text there was. |
+| `--text-file <path>` | the same text from a file; - reads stdin. |
+| `--revision <n>` | the text's revision you read, so an edit made since is not overwritten. |
+| `--json` | print JSON; --json=id,title keeps only those fields. |
+| `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
+| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
+
+**Example:** `wcat owner companies update organization:12 --text-file company.md --domain northwind.example`
+
+#### `wcat owner companies remove`
+
+say a company is not one of yours any more, whatever a CRM says; the organization, its notes and links stay
+
+This command changes the local store or your files.
+
+```sh
+wcat owner companies remove <organization> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `organization` | required | organization:<id>, one of your own companies. |
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON; --json=id,title keeps only those fields. |
+| `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
+| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
+
+**Example:** `wcat owner companies remove organization:12`
 
 ## `wcat vocabulary`
 
@@ -5149,7 +5339,7 @@ wcat review status [options]
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--since-time <time>` | how far back: hours or days (12h, 7d) or a start date (2026-11-01). Default: `1d`. |
 
-**Returns:** review status — since, at, mail, proposed, waiting, quiet; every field: wcat commands info review status
+**Returns:** review status — since, at, mail, proposed, waiting, quiet, since_local, at_local; every field: wcat commands info review status
 
 **Example:** `wcat review status`, `wcat review status --since-time 7d --json`
 

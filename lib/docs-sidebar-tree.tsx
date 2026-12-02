@@ -169,6 +169,7 @@ export const sidebarIcons = {
   "group-analytics": ChartColumn,
   "group-analytics-example": FileChartColumn,
   people: ContactRound,
+  "your-data": UserRoundCog,
   "load-exports": PackageOpen,
   mentions: AtSign,
   bot: Bot,

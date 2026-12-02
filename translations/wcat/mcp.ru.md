@@ -62,7 +62,7 @@ wcat использует общий интерфейс MCP из cli-core. В н
 
 | Группа | Команды |
 |---|---|
-| чтение | `context`, `show`, `messages show`, `search all`, `messages`, `mail`, `notes` и `people` |
+| чтение | `context`, `show`, `messages show`, `messages list`, `search all`, `messages`, `mail`, `notes` и `people` |
 | группы | `groups list`. `groups add`, `remove` и `move` отклоняются |
 | CRM | все команды `deals` и `leads`, все команды `organizations`, `pipelines list` и `pipelines show` |
 | люди | `people list`, `people add` |
@@ -117,9 +117,11 @@ wcat использует общий интерфейс MCP из cli-core. В н
 
 ## Откройте процитированный источник
 
-Передайте ссылки из результатов поиска в `show` как `ref`, списком: заметка или документ приходят с первыми 2000 символов,
-а `max_chars` запрашивает больше. Ссылку на сообщение или письмо передайте в `messages show` как `message`, а ссылку на
-результат из встречи — в `meetings passage` как `reference`. `documents show`, `messages show`, `people show`,
+Передайте ссылки из результатов поиска в `show` как `ref`, списком: сообщение, письмо, заметка, документ или тикет
+трекера приходят с первыми 2000 символов, а `max_chars` запрашивает больше. Ссылку на сообщение или письмо передайте в
+`messages show` как `message`, с `before_n` и `after_n` для сохраненных сообщений вокруг него, ссылку на чат в
+`messages list` как `chat`, а ссылку на результат из встречи в `meetings passage` как `reference`. Каждая из этих
+команд читает хранилище wcat, поэтому не важно, установлен ли CLI мессенджера и выполнен ли в нем вход. `documents show`, `messages show`, `people show`,
 `organizations show`, `review show`, `records show` и команды `show` для бизнес-данных (продукты, договоры, подписки,
 кошельки, транзакции, воронки) тоже принимают ссылку как `ref`; `tasks show` и `meetings show` пока нет. `messages show`
 возвращает сохраненное сообщение или письмо, а с `full: true` весь извлеченный текст вложений. `tags list` перечисляет теги. Для сообщений используется аккаунт и чат из ссылки;

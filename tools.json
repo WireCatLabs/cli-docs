@@ -138,7 +138,7 @@
       "ru": "Почта, сообщения, встречи и заметки в одном месте для вашего ИИ-агента: поиск, люди, задачи и память, на вашем компьютере.",
       "es": "Tu correo, mensajes, reuniones y notas en un solo lugar para tu agente de IA: búsqueda, personas, tareas y recuerdos, en tu ordenador."
     },
-    "docsRef": "v3.10.5",
+    "docsRef": "v3.10.7",
     "guideRefs": {
       "installation": "40f6e9b0996428b328b51a0846021f31ddb22b85"
     },
@@ -155,7 +155,7 @@
       "ru": "Папки заметок, хранилища Obsidian, файлы PDF и Word в одном месте для вашего ИИ-агента: поиск по словам и по смыслу, на вашем компьютере.",
       "es": "Tus carpetas de notas, bóvedas de Obsidian y archivos PDF y Word en un solo lugar para tu agente de IA: búscalos por palabras y por significado, en tu ordenador."
     },
-    "docsRef": "v0.2.0",
+    "docsRef": "v0.6.2",
     "profile": false
   },
   {

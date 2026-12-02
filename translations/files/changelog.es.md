@@ -6,6 +6,102 @@ Cambios destacados de `@wirecat/files-cli`, con una sección por versión, de la
 
 Las notas técnicas exactas de las versiones se conservan en inglés. Las instrucciones de uso están traducidas en sus guías.
 
+## 0.6.2 — 02.12.2026
+
+### Added
+
+- **`files import <folder> --subject <ref>`** ties a folder of documents to you (`person:me`) or to a company
+  (`organization:<id>`): it shows in `wcat owner show` with its path and document count, the account keeps the
+  folder's path so it can be read again, and a company's folder becomes a work account of that company. An agent's
+  `--subject` is a proposal. See [A folder about you or your company](./import.md#a-folder-about-you-or-your-company).
+
+### Fixed
+
+- **The agent skill starts with `wcat search all`** and follows the typical flow, boundaries and common mistakes.
+  Agents search with wcat first and use `files search notes` when wcat is not installed. It no longer sends agents
+  to the whole `files commands --json` tree.
+
+## 0.6.1 — 01.12.2026
+
+### Added
+
+- **`files import` names the command that reads a known export.** A Telegram Desktop `result.json`, an `.ics`
+  calendar, a `.vcf` and LinkedIn's `Connections.csv` are skipped with `tg <profile> import <file>` or `wcat records
+  import … --account import:<name>` as the reason, in place of "no reader" or a records file's refusal. files knows
+  them by the start of the file, read on this computer. Other CSVs and a WhatsApp `.txt` are still documents.
+  [Exports of other apps](./import.md#exports-of-other-apps).
+
+### Fixed
+
+- **Built on @wirecat/cli-core 3.8.10** (was 3.8.7).
+- **`bin/release` follows a published version with a patch.** It stepped a published `x.y.0` to the next minor, so
+  after one minor every release was a minor even with only `Added` and `Fixed` entries. Now `0.2.0` on npm is followed
+  by `0.2.1`; a break still raises the minor. `bin/release --minor` raises the minor on purpose.
+
+### Security
+
+- **Built on @wirecat/cli-core 3.8.7 and @wirecat/cli-base 3.1.7** (were 3.6.3 and 3.1.4). cli-base 3.1.7's
+  cross-spawn 7.1.0 is past GHSA-ghv9-86vm-4v8m (critical). The release audit installs the packed package with npm,
+  where a pnpm override does not reach. `files --help` now lists HubSpot among the tools it works with.
+
+## 0.6.0 — 30.11.2026
+
+### Added
+
+- **`files store migrate`, `files store info` and `files store recover`.** A search that finds the local store behind
+  this build says to run `files store migrate`, and this CLI had no such command. A damaged store now names `files
+  store recover`.
+
+### Fixed
+
+- **Built on @wirecat/cli-core 3.6.3 and @wirecat/cli-base 3.1.4** (were 3.5.1 and 2.1.0).
+- **A search never writes to the local store**, so a store this CLI may not write is searched too. A command that
+  writes indexes what it stored when it closes the store.
+- **The release checks keep passing after 2026-12-11.** cli-base 2.x's audit named shared differences due on
+  2026-11-27, which cli-base 3.1.4 has reviewed.
+- **Built on @wirecat/cli-core 3.6.3** (was 3.6.0). A read-only open no longer builds indexes, so the first search
+  after an upgrade reads the store as it is.
+
+## 0.5.0 — 30.11.2026
+
+### Fixed
+
+- **An agent can open a note by the `ref` a search hit gave it.** Over MCP, `notes show` now takes `ref` in place of
+  `note`, as the show commands of cli-core already do. The command line keeps its plain argument. Built on
+  @wirecat/cli-core 3.5.1 (was 3.4.0), whose `takesRef` makes this possible.
+
+## 0.4.0 — 29.11.2026
+
+### Fixed
+
+- **Built on cli-core 3.3.0** (was 3.2.0). files' commands, help and answers are the same; the changes in 3.3.0 are
+  in messengers, meetings and `search all`, which files does not have. Details in
+  [cli-core's changelog](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+
+### Security
+
+- **Search by meaning no longer lets ONNX Runtime report to Microsoft** (cli-core 3.4.0, was 3.3.0). Microsoft's ONNX
+  Runtime runs the meaning models once a meaning model is downloaded (`wcat models download`, for example). Its usage
+  telemetry is on by default: on Linux and macOS it kept a device id and an event queue in
+  `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` (macOS: `~/Library/Application
+  Support/Microsoft/DeveloperTools/.onnxruntime/`) and sent usage events to Microsoft. files now turns it off before
+  the runtime loads. A folder written before this release stays until you delete it. Measured before and after in
+  [cli-testing](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
+
+## 0.3.0 — 29.11.2026
+
+### Added
+
+- **`notes show --max-chars <n>` reads only the start of a long note.** Without it the whole text comes, as before.
+  A cut answer says so in `missing` and `meta.complete: false`, and gets a `show.whole` next step that reads the whole
+  note. Over MCP it is `max_chars`.
+
+### Changed — may break callers
+
+- **cli-core 3.2.0.** `files_tools_search` gives at most 5 matches, with full arguments for the first 2 and no
+  `output` schema (`schema: true` with an exact name gives it). A match shows `availability` only when the command is
+  refused or asks first. An agent's read of notes over MCP leaves out empty fields.
+
 ## 0.2.0 — 29.11.2026
 
 ### Added

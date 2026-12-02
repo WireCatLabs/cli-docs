@@ -24,10 +24,10 @@
     "conclusion": "Reviewed Google Drive v0.79.0 to v0.81.0 from the changelog and the docs diff. The roadmap's opening and \"What works today\" are rewritten as a short list (local copy with OCR, search and notes, changes in Google, mirrors, remote MCP); the planned items are unchanged and none shipped. The usage correction for `ai set` is retired: upstream no longer has the corrected text and names `wcat models ai set` (memo's command). RU/ES of every changed page updated."
   },
   "wcat": {
-    "version": "v3.10.5",
+    "version": "v3.10.7",
     "roadmapSha256": "2f31c893a680c81748f5d387bd90f5e7da4a9b6db480977f41124492c7ff120c",
-    "reviewedAt": "2026-12-01",
-    "conclusion": "Reviewed wcat v1.0.0 to v3.10.5 from the changelog and the docs diff. New: `wcat records import`/`check` read app exports (LinkedIn, Google Contacts, vCard, calendar, WhatsApp with `--me`), `search all --quick` and `later` lines, read-only searches, `store migrate`, business stages. RU/ES of every changed page updated; the installation page stays at its reviewed guideRef. Roadmap unchanged; \"Faster search\" moved forward (fewer SQL statements per search) but is not done, so no planned item shipped."
+    "reviewedAt": "2026-12-02",
+    "conclusion": "Reviewed wcat v3.10.5 to v3.10.7 from the changelog and the docs diff. New: `wcat owner show|update` and `wcat owner companies list|add|update|remove` (who the owner is and his own companies, written only by the owner), `organizations update --own`, `messages list`, and `wcat show` reads every reference from the store. RU/ES of every changed page updated. Roadmap unchanged and none of its planned items shipped."
   },
   "wa": {
     "version": "v0.50.0",
