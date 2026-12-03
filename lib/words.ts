@@ -56,22 +56,22 @@ const sessionPrompts: Record<string, (tool: string, pkg: string) => string> = {
     tool,
     pkg,
   ) => `Install ${tool} with npm install -g ${pkg}. Before that, check Node.js 22.16+ (22.x) or 24+ and npm.
-Read https://wirecat.dev/en/docs/${tool}/installation and ${tool} session start --help, then help me sign in with ${tool} personal session start (personal is a profile name; any name works).
+Read https://wirecat.dev/en/docs/${tool}/installation and ${tool} session start --help, then help me sign in with ${tool} personal session start (personal is a profile name, any name works).
 Run ${tool} doctor and suggest next steps.
 At the end, offer to install the ${tool} skill for my agent: ${tool} skill install --for all.`,
   ru: (
     tool,
     pkg,
   ) => `Установи ${tool} через npm install -g ${pkg}. Перед этим проверь Node.js 22.16+ (ветка 22.x) или 24+ и npm.
-Прочитай https://wirecat.dev/ru/docs/${tool}/installation и ${tool} session start --help, затем помоги войти командой ${tool} personal session start (personal — имя профиля, подойдет любое).
+Прочитай https://wirecat.dev/ru/docs/${tool}/installation и ${tool} session start --help, затем помоги войти командой ${tool} personal session start (personal это имя профиля, подойдет любое).
 Выполни ${tool} doctor и предложи следующие шаги.
 В конце предложи установить ${tool} skill для моего агента: ${tool} skill install --for all.`,
   es: (
     tool,
     pkg,
   ) => `Instala ${tool} con npm install -g ${pkg}. Antes, comprueba Node.js 22.16+ (rama 22.x) o 24+ y npm.
-Lee https://wirecat.dev/es/docs/${tool}/installation y ${tool} session start --help, y ayúdame a iniciar sesión con ${tool} personal session start (personal es un nombre de perfil; sirve cualquiera).
-Ejecuta ${tool} doctor y propone los siguientes pasos.
+Lee https://wirecat.dev/es/docs/${tool}/installation y ${tool} session start --help, y ayúdame a iniciar sesión con ${tool} personal session start (personal es un nombre de perfil, sirve cualquiera).
+Ejecuta ${tool} doctor y propón los siguientes pasos.
 Al terminar, ofrece instalar el skill de ${tool} para mi agente: ${tool} skill install --for all.`,
 }
 
@@ -103,7 +103,7 @@ At the end, offer to install the zm skill for my agent: zm skill install --for a
     files: (
       pkg,
     ) => `Установи files через npm install -g ${pkg}. Перед этим проверь Node.js 22.16+ (ветка 22.x) или 24+ и npm.
-Спроси, какую папку заметок или хранилище Obsidian добавить, затем выполни files folders add с ее путем и files sync.
+Спроси, какую папку заметок или хранилище Obsidian добавить, затем передай ее путь в files folders add и выполни files sync.
 Выполни files doctor и предложи следующие шаги.
 В конце предложи установить files skill для моего агента: files skill install --for all.`,
     wa: (pkg) => `Установи wa через npm install -g ${pkg}. Сначала проверь Node.js 22.16+ (ветка 22.x) или 24+ и npm.
@@ -130,7 +130,7 @@ At the end, offer to install the zm skill for my agent: zm skill install --for a
   es: {
     files: (pkg) => `Instala files con npm install -g ${pkg}. Antes, comprueba Node.js 22.16+ (rama 22.x) o 24+ y npm.
 Pregúntame qué carpeta de notas o bóveda de Obsidian añadir, y ejecuta files folders add con su ruta y files sync.
-Ejecuta files doctor y propone los siguientes pasos.
+Ejecuta files doctor y propón los siguientes pasos.
 Al terminar, ofrece instalar el skill de files para mi agente: files skill install --for all.`,
     wa: (pkg) => `Instala wa con npm install -g ${pkg}. Primero comprueba Node.js 22.16+ (rama 22.x) o 24+ y npm.
 Lee https://wirecat.dev/es/docs/wa/installation y wa personal setup --help. Explica la vinculación del dispositivo y ayúdame a elegir cuenta y nombre de perfil antes de configurar; personal es un ejemplo.
@@ -144,7 +144,7 @@ Después ayúdame a elegir una primera carpeta (drive personal folders --help) e
     wcat: (pkg) => `Instala wcat con npm install -g ${pkg}. Antes, comprueba Node.js 22.16+ (rama 22.x) o 24+ y npm.
 La instalación solo añade wcat-wirecat. Ejecuta una vez wcat-wirecat skill install --for all: ese primer arranque añade el comando wcat y da el skill a mi agente.
 Ejecuta wcat doctor: indica lo que necesita atención y el comando que lo arregla. Ayúdame a recorrer la lista.
-Lee wcat --help y propone los siguientes pasos para mis notas y mi correo.`,
+Lee wcat --help y propón los siguientes pasos para mis notas y mi correo.`,
     zm: (pkg) => `Instala zm con npm install -g ${pkg}. Antes, comprueba Node.js 22.16+ (rama 22.x) o 24+ y npm.
 Ejecuta zm doctor. Lee https://wirecat.dev/es/docs/zm/installation y zm personal session start --help, y ayúdame a iniciar sesión con zm personal session start (personal es el nombre del perfil; pregúntame si quiero otro).
 Al terminar, ofrece instalar el skill de zm para mi agente: zm skill install --for all.`,
@@ -326,7 +326,7 @@ Verifica node --version y npm --version y continúa con la configuración del se
         (sessionSignIn.has(tool) ? sessionPrompts.es(tool, pkg) : undefined) ??
         `Instala ${tool} con npm install -g ${pkg}.
 Lee ${tool} setup --help, explica los pasos y que harán falta unos cinco minutos, y ayúdame a ejecutar ${tool} personal setup (personal es un nombre de perfil; sirve cualquiera).
-Ejecuta ${tool} personal doctor y propone los siguientes pasos.
+Ejecuta ${tool} personal doctor y propón los siguientes pasos.
 Antes de instalar, comprueba Node.js ${nodeMinimum(tool)}+ (rama 22.x) o 24+ y npm; ayúdame a instalarlos si hace falta.
 Al terminar, ofrece instalar el skill de ${tool} para mi agente.`,
     },

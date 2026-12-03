@@ -4,9 +4,11 @@ import Link from "next/link"
 import { StructuredData } from "@/components/structured-data"
 import { WirecatLogo } from "@/components/wirecat-logo"
 import { aboutCopy } from "@/lib/about"
+import { isCommunity } from "@/lib/agent-docs"
 import { i18n } from "@/lib/i18n"
 import { ideasEnabled } from "@/lib/ideas/config"
 import { pageMetadata, pageStructuredData, seoWords } from "@/lib/seo"
+import { tools as allTools } from "@/lib/shared"
 import { homePath } from "@/lib/site-routes"
 import siteConfig from "@/site.config.json"
 
@@ -25,26 +27,29 @@ export default async function AboutPage({ params }: Props) {
   const [purpose, tools, future, services] = words.sections
   const external = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})
   const paragraphs = (section: typeof purpose) => section.paragraphs.map((text) => <p key={text}>{text}</p>)
-  const tool = (command: string, name: string, repo: string, pkg: string) => ({
+  const descriptions: Record<string, string> = words.toolDescriptions
+  const names: Record<string, string> = { tg: "Telegram", max: "MAX", mail: words.names.mail }
+  type Product = { name: string; command: string; description: string; docs: string; sources: [string, string][] }
+  const tool = (command: string, name: string, repo: string, pkg: string): Product => ({
     name,
     command,
-    description: words.toolDescriptions[command as keyof typeof words.toolDescriptions],
+    description: descriptions[command],
     docs: `/${lang}/docs/${command}`,
     sources: [
-      ["GitHub", `https://github.com/WireCatLabs/${repo}`],
-      ["npm", `https://www.npmjs.com/package/@wirecat/${pkg}`],
+      ["GitHub", `https://github.com/${repo}`],
+      ["npm", `https://www.npmjs.com/package/${pkg}`],
     ],
   })
-  const products = [
-    tool("tg", "Telegram", "tg-cli", "tg-cli"),
-    tool("wa", "WhatsApp", "whatsapp-cli", "whatsapp-cli"),
-    tool("max", "MAX", "max-cli", "max-cli"),
-    tool("zm", "Zoom", "zoom-cli", "zoom-cli"),
-    tool("drive", "Google Drive", "drive-cli", "drive-cli"),
-    tool("gcal", "Google Calendar", "gcal-cli", "gcal-cli"),
-    tool("mail", words.names.mail, "mail-cli", "mail-cli"),
-    tool("wcat", "wcat", "wirecat", "wirecat"),
-    tool("files", "Files", "files-cli", "files-cli"),
+  // Beeline has a Russian page only, outside tools.json.
+  const russianOnly =
+    lang === "ru" ? [tool("beeline", "Билайн", "WireCatLabs/beeline-cli", "@wirecat/beeline-cli")] : []
+  const products: Product[] = [
+    ...allTools
+      .filter((entry) => !isCommunity(entry))
+      .map((entry) =>
+        tool(entry.name, names[entry.name] ?? entry.displayName ?? entry.name, entry.repo, entry.package),
+      ),
+    ...russianOnly,
     {
       name: words.names.desktop,
       command: "",
