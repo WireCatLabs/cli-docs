@@ -2,9 +2,11 @@
 title: "Compared with other tools"
 ---
 
-`gthb` is a command line and an MCP server for GitHub that only reads: issues, comments, READMEs, and the rest of
-GitHub through its REST API. This page puts it next to the other tools that let an AI agent read GitHub, so you can
-see which one fits your job. The marks for `gthb` come from its commands, its code and its documentation, checked on
+Pick the GitHub tool that fits what your agent should do: read your issues offline with no way to change GitHub, or
+also open issues and review pull requests. The table shows, for `gthb` and three other tools, what each one finds,
+what it can change and how it keeps your token and your code safe.
+
+The marks for `gthb` come from its commands, its code and its documentation, checked on
 3 December 2026 against the code that becomes its first release, not against a live account. They are checked again
 at each release. The marks for the other tools come from their own documentation and source, linked in the table,
 checked on 3 December 2026. Nothing was signed in to or tested live, and a tool may do more than its pages say.
@@ -35,16 +37,16 @@ and its other AI products are not in the table, since they are not tools you con
 |---|:-:|:-:|:-:|:-:|
 | **Find and read** | | | | |
 | Read issues without the internet | ✅ | [❌](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L3-L5) | [❌](https://cli.github.com/manual/gh_issue_list) | [✅](https://github.com/dogsheep/github-to-sqlite/blob/39b22de7a966da9cff5f90e0982fff34948ac412/README.md?plain=1#L53-L57) |
-| Find an issue by its words | ✅ | [✅](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1129-L1138) | [✅](https://cli.github.com/manual/gh_search_issues) | ➖ |
+| Find an issue by its words | ✅ | [✅](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1129-L1138) | [✅](https://cli.github.com/manual/gh_search_issues) | [🟡](https://github.com/dogsheep/github-to-sqlite/blob/39b22de7a966da9cff5f90e0982fff34948ac412/github_to_sqlite/utils.py#L8-L20) |
 | List issues by state, label or assignee | ✅ | [✅](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1115-L1127) | [✅](https://cli.github.com/manual/gh_issue_list) | ➖ |
 | Read pull requests, commits and releases | 🟡 | [✅](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1532-L1548) | [✅](https://cli.github.com/manual/gh_pr_list) | [✅](https://github.com/dogsheep/github-to-sqlite/blob/39b22de7a966da9cff5f90e0982fff34948ac412/README.md?plain=1#L71-L130) |
 | Make an issue your own task | ✅ | ➖ | ➖ | ➖ |
 | **Change** | | | | |
 | Create and update issues and pull requests | ❌ | [✅](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1080) | [✅](https://cli.github.com/manual/gh_issue_create) | ❌ |
 | **Agents and safety** | | | | |
-| Only reads, whatever the token allows | ✅ | [🟡](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1758-L1764) | [🟡](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) | ✅ |
-| Keeps code and file contents away from the agent | ✅ | [❌](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1499) | [❌](https://cli.github.com/manual/gh_api) | ➖ |
-| The token is kept in the system keyring | ✅ | n/a | [✅](https://github.com/cli/cli/blob/88e8d7abc3e5b1429f05d6902e7da61b91f23f1b/pkg/cmd/auth/login/login.go#L81-L84) | [❌](https://github.com/dogsheep/github-to-sqlite/blob/39b22de7a966da9cff5f90e0982fff34948ac412/README.md?plain=1#L41-L51) |
+| Only reads, whatever the token allows | ✅ | [🟡](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1758-L1764) | [❌](https://cli.github.com/manual/gh_issue_create) | ✅ |
+| Keeps code away from the agent | ✅ | [❌](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1499) | [❌](https://cli.github.com/manual/gh_api) | ➖ |
+| The token is kept in the system keyring | ✅ | [❌](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L197-L199) | [✅](https://github.com/cli/cli/blob/88e8d7abc3e5b1429f05d6902e7da61b91f23f1b/pkg/cmd/auth/login/login.go#L81-L84) | [❌](https://github.com/dogsheep/github-to-sqlite/blob/39b22de7a966da9cff5f90e0982fff34948ac412/README.md?plain=1#L41-L51) |
 | An agent at a terminal works through commands, without MCP | ✅ | n/a | [✅](https://github.com/cli/cli/blob/88e8d7abc3e5b1429f05d6902e7da61b91f23f1b/README.md?plain=1#L16-L26) | 🟡 |
 | **Setup** | | | | |
 | An MCP server | ✅ | [✅](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L3-L5) | ➖ | ➖ |
@@ -71,11 +73,12 @@ Notes on the `gthb` column:
 - **Pull requests, commits and releases.** `sync` keeps them in the store too, without code or diffs, but `gthb` has
   no commands of its own to read them yet. An agent reads them live through the `api` group, so this row is partly.
 - **Your task.** After each `sync`, every open issue assigned to you is a WireCat task, and it closes when the issue
-  is closed or goes to someone else. `issues assign octo-org/app#12` makes any other issue your task. Neither changes
+  is closed, deleted or goes to someone else. `issues assign octo-org/app#12` makes any other issue your task. Neither changes
   anything on GitHub.
 - **Only reads.** No command writes to GitHub. The `api` group holds GitHub's read operations only.
 - **No code.** The `api` group leaves out every operation that returns file contents, archives, gists, logs or code
-  search, and removes diffs, a check run's report text and secrets from every answer.
+  search, and removes diffs, a check run's report text and secrets from every answer. The one file whose text `sync`
+  keeps is each repository's README.
 - **The api group.** `gthb <profile> api` has one command for each read operation it keeps, each with its own flags
   and help. `gthb skill show api` lists them by group.
 - **ChatGPT or Claude in the browser.** `mcp serve --http` serves the tool behind a tunnel that you set up and keep
@@ -86,9 +89,12 @@ Notes on the `gthb` column:
 Notes on the other columns:
 
 - **github-to-sqlite at a terminal.** An agent can run its commands, but it answers by querying the SQLite file
-  itself, with no search or list commands of the tool's own, so this row is partly.
-- **GitHub CLI and read-only.** `gh` writes as far as its token allows. A fine-grained token with read-only
-  permissions keeps it to reading, so this row is partly.
+  itself, with no search or list commands of the tool's own, so this row is partly. For the same reason its search
+  is partly: it builds a full-text index, which you query with SQL or Datasette.
+- **GitHub CLI and read-only.** `gh` has no read-only mode and writes as far as its token allows. Only a token with
+  read-only permissions keeps it to reading.
+- **GitHub MCP Server and the keyring.** Its local server keeps an OAuth sign-in in memory only, and a personal access
+  token goes into an environment variable in your MCP client's settings.
 
 ## When another tool fits better
 

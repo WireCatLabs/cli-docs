@@ -20,7 +20,7 @@ Cambios destacados de `@wirecat/github-cli`. Una sección por versión, la más 
   saca un repositorio de la selección: sus incidencias se quedan en la copia, salen de las listas y de la búsqueda, y
   vuelven cuando `repos add` lo elige otra vez.
 - `sync`, `issues list|show|search`, `milestones list` y las listas de usuarios, estados y etiquetas, de los comandos
-  de gestor de incidencias de cli-core: incidencias, comentarios, etiquetas, hitos y asignados de los repositorios
+  de gestor de incidencias de cli-core: incidencias, comentarios, etiquetas, hitos y responsables de los repositorios
   elegidos, con cuatro estados por repositorio (abierta, cerrada como completada, como no planificada, como
   duplicada). Cada repositorio tiene su propio cursor y su pasada de borrados, así que un repositorio que GitHub
   rechaza no marca nada como borrado y aparece en `scopes.refused`. Un repositorio renombrado o movido es un hueco
@@ -31,16 +31,32 @@ Cambios destacados de `@wirecat/github-cli`. Una sección por versión, la más 
   README.
 - Después de las incidencias y los README, `sync` copia el código de los repositorios elegidos en el dominio de código
   del almacén: pull requests con sus archivos, commits, revisiones, comentarios de línea y de conversación, ramas y
-  etiquetas, commits recorridos desde cada punta (nombres de archivo y número de líneas, nunca contenido ni diffs) y
+  tags, commits recorridos desde cada punta (nombres de archivo y número de líneas, nunca contenido ni diffs) y
   releases. La primera sincronización lee los últimos 30 días, y las siguientes lo amplían en pasos de 30 días hasta
   90 días. El informe está en `documents.code`.
 - `issues context` reúne una incidencia desde la copia: la ficha con los nombres de campo de `issues show`, los
-  comentarios más recientes, el hito, las etiquetas y el asignado, y lo que esta versión no copia. Encuentra una
+  comentarios más recientes, el hito, las etiquetas y el responsable, y lo que esta versión no copia. Encuentra una
   incidencia por id, clave o referencia `tracker:`.
 - El grupo `api` a partir de la descripción REST de GitHub: solo operaciones de lectura, sin las que devuelven
   contenido de archivos, archivos comprimidos, gists, registros, webhooks, variables de Actions, búsqueda de código, el
   README y la LICENSE, anotaciones de check runs, errores de CODEOWNERS o recursos de Copilot Space. Las operaciones
   cuyo parámetro de ruta se llama `version` lo aceptan como `--version-name`.
+
+### Corregido
+
+- **Las horas se muestran en tu zona horaria.** Con cli-core 3.9.0, la salida de texto imprime las horas en la zona del
+  ordenador con su desfase (`2026-06-10 14:33 +02:00`) y los días como `2026-06-10`. `--json` conserva los campos en
+  UTC y añade un `<field>_local` junto a cada uno, además de `meta.timezone`.
+- **Ayuda y referencias de la skill más cortas.** cli-core 3.9.0 da una primera pantalla de `--help` más corta.
+  cli-base 3.2.1 divide las referencias grandes de la skill para `api` en partes numeradas (`api-repos-1.md` y
+  siguientes), así que un agente carga un archivo más pequeño.
+- **La descripción de la skill envía cada lectura y búsqueda a `wcat search all`**, aunque la pregunta nombre GitHub.
+  La búsqueda y las lecturas propias de `gthb` son la alternativa cuando wcat no está instalado. En una prueba, un
+  agente eligió una skill por su descripción y nunca probó wcat.
+- **Una skill para agentes más corta.** `skill show` imprime lo básico, el flujo típico y los errores comunes. Dice que
+  se busque primero con `wcat search all` y que se use la búsqueda propia de `gthb` cuando wcat no está instalado. Ya
+  no dice que los campos de `issues list` aceptan solo ids: aceptan también un nombre, como dice `issues list --help`.
+- **`gthb --help` muestra lo que puedes hacer** con gthb, en siete líneas.
 
 ### Seguridad
 

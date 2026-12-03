@@ -208,7 +208,7 @@
       "ydisk": "Яндекс Диск: MCP-сервер и CLI с поиском без интернета",
       "wordpress": "WordPress: MCP-сервер и CLI с постами без интернета",
       "linear": "Linear: MCP-сервер и CLI с тикетами без интернета",
-      "gthb": "GitHub: MCP-сервер и CLI только для чтения, тикеты без интернета",
+      "gthb": "GitHub: MCP-сервер и CLI с тикетами без интернета",
       "slk": "Slack: MCP-сервер и CLI для вашего аккаунта",
       "attio": "Attio: MCP-сервер и CLI для CRM",
       "hubspot": "HubSpot: MCP-сервер и CLI для CRM"

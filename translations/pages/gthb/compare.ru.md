@@ -2,9 +2,11 @@
 title: "Сравнение с другими инструментами"
 ---
 
-`gthb` это командная строка и MCP-сервер для GitHub, которые только читают: тикеты, комментарии, README и остальной
-GitHub через его REST API. На этой странице он стоит рядом с другими инструментами, через которые ИИ-агент читает
-GitHub, чтобы вы увидели, какой подходит под вашу задачу. Отметки `gthb` взяты из его команд, кода и документации и
+Выберите инструмент для GitHub под то, что должен делать агент: читать ваши тикеты без интернета и без возможности
+что-то изменить в GitHub или еще и открывать тикеты и проверять pull request. Таблица показывает для `gthb` и трех
+других инструментов, что каждый находит, что может менять и как бережет ваш токен и ваш код.
+
+Отметки `gthb` взяты из его команд, кода и документации и
 проверены 3 декабря 2026 года по коду, который станет его первым выпуском, а не на живом аккаунте. Они проверяются
 заново с каждым выпуском. Отметки других инструментов взяты из их собственной документации и кода, ссылки стоят в
 таблице, проверены 3 декабря 2026 года. Ни в один инструмент мы не входили и ничего не проверяли вживую, и инструмент
@@ -38,16 +40,16 @@ GitHub пускает программу по
 |---|:-:|:-:|:-:|:-:|
 | **Найти и прочитать** | | | | |
 | Читать тикеты без интернета | ✅ | [❌](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L3-L5) | [❌](https://cli.github.com/manual/gh_issue_list) | [✅](https://github.com/dogsheep/github-to-sqlite/blob/39b22de7a966da9cff5f90e0982fff34948ac412/README.md?plain=1#L53-L57) |
-| Найти тикет по словам | ✅ | [✅](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1129-L1138) | [✅](https://cli.github.com/manual/gh_search_issues) | ➖ |
+| Найти тикет по словам | ✅ | [✅](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1129-L1138) | [✅](https://cli.github.com/manual/gh_search_issues) | [🟡](https://github.com/dogsheep/github-to-sqlite/blob/39b22de7a966da9cff5f90e0982fff34948ac412/github_to_sqlite/utils.py#L8-L20) |
 | Вывести тикеты по статусу, метке или исполнителю | ✅ | [✅](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1115-L1127) | [✅](https://cli.github.com/manual/gh_issue_list) | ➖ |
 | Читать pull request, коммиты и релизы | 🟡 | [✅](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1532-L1548) | [✅](https://cli.github.com/manual/gh_pr_list) | [✅](https://github.com/dogsheep/github-to-sqlite/blob/39b22de7a966da9cff5f90e0982fff34948ac412/README.md?plain=1#L71-L130) |
 | Сделать тикет своей задачей | ✅ | ➖ | ➖ | ➖ |
 | **Изменить** | | | | |
 | Создавать и менять тикеты и pull request | ❌ | [✅](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1080) | [✅](https://cli.github.com/manual/gh_issue_create) | ❌ |
 | **Агенты и безопасность** | | | | |
-| Только читает, что бы ни разрешал токен | ✅ | [🟡](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1758-L1764) | [🟡](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) | ✅ |
-| Не показывает агенту код и содержимое файлов | ✅ | [❌](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1499) | [❌](https://cli.github.com/manual/gh_api) | ➖ |
-| Токен хранится в системной связке ключей | ✅ | n/a | [✅](https://github.com/cli/cli/blob/88e8d7abc3e5b1429f05d6902e7da61b91f23f1b/pkg/cmd/auth/login/login.go#L81-L84) | [❌](https://github.com/dogsheep/github-to-sqlite/blob/39b22de7a966da9cff5f90e0982fff34948ac412/README.md?plain=1#L41-L51) |
+| Только читает, что бы ни разрешал токен | ✅ | [🟡](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1758-L1764) | [❌](https://cli.github.com/manual/gh_issue_create) | ✅ |
+| Не показывает агенту код | ✅ | [❌](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1499) | [❌](https://cli.github.com/manual/gh_api) | ➖ |
+| Токен хранится в системной связке ключей | ✅ | [❌](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L197-L199) | [✅](https://github.com/cli/cli/blob/88e8d7abc3e5b1429f05d6902e7da61b91f23f1b/pkg/cmd/auth/login/login.go#L81-L84) | [❌](https://github.com/dogsheep/github-to-sqlite/blob/39b22de7a966da9cff5f90e0982fff34948ac412/README.md?plain=1#L41-L51) |
 | Агент в терминале работает через команды, без MCP | ✅ | n/a | [✅](https://github.com/cli/cli/blob/88e8d7abc3e5b1429f05d6902e7da61b91f23f1b/README.md?plain=1#L16-L26) | 🟡 |
 | **Подготовка** | | | | |
 | MCP-сервер | ✅ | [✅](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L3-L5) | ➖ | ➖ |
@@ -74,11 +76,12 @@ GitHub пускает программу по
 - **Pull request, коммиты и релизы.** `sync` тоже хранит их, без кода и diff, но своих команд, чтобы их читать, у
   `gthb` пока нет. Агент читает их напрямую через группу `api`, поэтому в строке стоит «частично».
 - **Ваша задача.** После каждого `sync` каждый открытый тикет, назначенный на вас, становится задачей WireCat и
-  закрывается, когда тикет закрыт или перешел к другому. `issues assign octo-org/app#12` делает вашей задачей любой
-  другой тикет. Ни то, ни другое ничего не меняет в GitHub.
+  закрывается, когда тикет закрыт, удален или перешел к другому. `issues assign octo-org/app#12` делает вашей задачей
+  любой другой тикет. Ни то, ни другое ничего не меняет в GitHub.
 - **Только чтение.** Ни одна команда не пишет в GitHub. В группе `api` только операции чтения GitHub.
 - **Без кода.** Группа `api` не включает операции, которые возвращают содержимое файлов, архивы, gist, логи или поиск
-  по коду, и убирает из каждого ответа diff, текст отчета check run и секреты.
+  по коду, и убирает из каждого ответа diff, текст отчета check run и секреты. Единственный файл, текст которого
+  хранит `sync`, это README каждого репозитория.
 - **Группа api.** В `gthb <profile> api` по одной команде на каждую оставленную операцию чтения, у каждой свои флаги
   и справка. `gthb skill show api` перечисляет их по группам.
 - **ChatGPT или Claude в браузере.** `mcp serve --http` отдает инструмент за туннелем, который вы сами настраиваете и
@@ -89,9 +92,12 @@ GitHub пускает программу по
 Заметки к другим столбцам:
 
 - **github-to-sqlite в терминале.** Агент может запускать его команды, но отвечает запросами к файлу SQLite сам, без
-  собственных команд поиска и списков, поэтому в строке стоит «частично».
-- **GitHub CLI и только чтение.** `gh` пишет все, что разрешает его токен. Fine-grained токен с правами только на
-  чтение оставляет ему одно чтение, поэтому в строке стоит «частично».
+  собственных команд поиска и списков, поэтому в строке стоит «частично». По той же причине поиск у него частичный:
+  он строит полнотекстовый индекс, к которому вы обращаетесь через SQL или Datasette.
+- **GitHub CLI и только чтение.** У `gh` нет режима только для чтения, он пишет все, что разрешает его токен. Читать
+  и только читать его оставляет лишь токен с правами только на чтение.
+- **GitHub MCP Server и связка ключей.** Его локальный сервер держит вход OAuth только в памяти, а personal access
+  token кладется в переменную окружения в настройках вашего MCP-клиента.
 
 ## Когда другой инструмент подходит лучше
 

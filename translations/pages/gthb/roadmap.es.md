@@ -2,8 +2,9 @@
 title: "Hoja de ruta"
 ---
 
-Mira lo que `gthb` ya hace por ti y lo que todavía no hace, antes de montar un apaño para una función que falta. No hay
-fechas. Para pedir algo, abre una [incidencia en GitHub](https://github.com/WireCatLabs/github-cli/issues).
+Con `gthb` tu agente ya lee sin conexión tus incidencias y README de GitHub, y el resto de GitHub en directo. Aquí
+ves lo que funciona hoy y lo que todavía falta, antes de montar un apaño. No hay fechas. Para pedir algo, abre
+una [incidencia en GitHub](https://github.com/WireCatLabs/github-cli/issues).
 
 ## Lo que funciona hoy
 

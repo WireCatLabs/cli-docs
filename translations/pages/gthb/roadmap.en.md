@@ -2,9 +2,9 @@
 title: "Roadmap"
 ---
 
-See what `gthb` already does for you and what it does not do yet, before you build a workaround for a missing
-feature. There are no dates. To ask for something, open an
-[issue on GitHub](https://github.com/WireCatLabs/github-cli/issues).
+Your agent already reads your GitHub issues and READMEs offline with `gthb`, and the rest of GitHub live. You learn
+here what works today and what is still missing, before you build a workaround. There are no dates. To ask for
+something, open an [issue on GitHub](https://github.com/WireCatLabs/github-cli/issues).
 
 ## What works today
 

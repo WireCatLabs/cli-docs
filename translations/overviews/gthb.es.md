@@ -12,10 +12,10 @@ Tu agente te dice qué incidencias abiertas de `octo-org/app` no tienen responsa
 como `octo-org/app#12`. Una incidencia abierta asignada a ti se convierte en una [tarea](/es/docs/tasks) en el almacén
 local, junto a las tareas de tus chats.
 
-`gthb` es a la vez una CLI de GitHub para tu terminal y un servidor MCP de GitHub para las aplicaciones que se conectan
-a servidores MCP. Copia los repositorios que eliges en el almacén local de WireCat, así que `wcat` encuentra una
-incidencia junto a tu correo y tus chats. Necesitas un token fine-grained de GitHub de solo lectura, para un usuario o
-una organización. `gthb` todavía no está en WireCat Desktop, así que se instala desde npm.
+`gthb` es a la vez una herramienta de línea de comandos para tu terminal y un servidor MCP para las aplicaciones que se
+conectan a servidores MCP. Copia los repositorios que eliges en el almacén local de WireCat, así que `wcat` encuentra
+una incidencia junto a tu correo y tus chats. Necesitas un token fine-grained de GitHub de solo lectura, para un
+usuario o una organización.
 
 **En esta página:**
 
@@ -36,7 +36,7 @@ una organización. `gthb` todavía no está en WireCat Desktop, así que se inst
   recientes, su hito, sus etiquetas y su responsable, y nombra lo que la copia no tiene, como los pull requests que la
   cierran.
 - **Los README junto a las incidencias.** El README de cada repositorio que eliges es un documento en el almacén, y
-  `documents show` lo lee. Un README que no cambió no cuesta ninguna petición en la siguiente sincronización.
+  `documents show` lo lee. Un README que no cambió no gasta límite de peticiones de GitHub en la siguiente sincronización.
 - **Tus incidencias se vuelven tus tareas.** Después de cada sincronización, cada incidencia abierta asignada a ti es
   una tarea. La tarea se cierra cuando la incidencia se cierra, se borra o pasa a otra persona. `issues assign
   octo-org/app#12` convierte también cualquier otra incidencia en tu tarea. No se escribe nada en GitHub.
@@ -59,13 +59,14 @@ oculto o por stdin, nunca como argumento, así que no acaba en el historial de l
   comparten todas las herramientas de WireCat. Las listas y la búsqueda leen esta copia, no GitHub.
 - **Tú eliges los repositorios.** `repos add octo-org/app` añade un repositorio y `repos remove` lo quita. Las
   incidencias de un repositorio quitado salen de las listas y de la búsqueda, y vuelven cuando lo añades otra vez.
-- **Una sincronización trae los cambios.** La primera lo copia todo. Después lee solo lo que cambió, y una vez al día
+- **Una sincronización trae los cambios.** La primera copia todas las incidencias. Después lee solo lo que cambió, y una vez al día
   detecta lo que se borró en GitHub. Una sincronización larga se detiene antes de su límite de tiempo y la siguiente
   sigue desde ahí. Un repositorio que el token no puede leer, o uno renombrado, aparece en la respuesta, y los demás se
   siguen sincronizando.
 - **También se guardan los pull requests y los commits.** La misma sincronización guarda los pull requests con sus
-  revisiones y comentarios, las ramas, las etiquetas, los commits y las releases, nunca el código ni un diff. Los
-  commits conservan el nombre y el correo de sus autores, tal como los muestra GitHub. `gthb` todavía no tiene comandos
+  revisiones y comentarios, las ramas, los tags, los commits y las releases, nunca el código ni un diff. La
+  primera sincronización lee sus últimos 30 días, y las siguientes llegan más atrás, hasta 90 días. Los commits
+  conservan el nombre y el correo de sus autores, tal como los muestra GitHub. `gthb` todavía no tiene comandos
   propios para ellos, así que tu agente los lee con el grupo `api`.
 - **Un perfil por propietario.** Un perfil es un nombre que eliges para una cuenta de GitHub y un propietario, el
   usuario u organización cuyos repositorios lee su token, como `work`. Cada comando que usa una cuenta lo nombra
@@ -90,7 +91,7 @@ GitHub lo marca como pending y el token no lee los repositorios de esa organizac
 
 ## Conecta y copia tus repositorios
 
-1. Instala `gthb` desde npm. Necesitas Node.js 22.16 o un 22.x posterior, o 24 o posterior. Consulta
+1. Instala `gthb` desde npm. Todavía no está en WireCat Desktop. Necesitas Node.js 22.16 o un 22.x posterior, o 24 o posterior. Consulta
    [instalar](./installation.md).
 
 ```sh
