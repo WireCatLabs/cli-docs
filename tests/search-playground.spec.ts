@@ -202,9 +202,10 @@ test("general completion suggests fields; named fields offer useful sample value
   await expect(page.locator(".sp-hit")).toHaveCount(10)
 })
 
-test("simplified fields and attachment examples work in every documentation locale", async ({ page }) => {
-  for (const route of ["/en/docs/search", "/ru/docs/search", "/es/docs/search"]) {
-    await page.goto(route)
+// One case per locale: the three together took 25 to 26 s of the 30 s deadline in CI.
+for (const locale of ["en", "ru", "es"]) {
+  test(`simplified fields and attachment examples work in the ${locale} documentation`, async ({ page }) => {
+    await page.goto(`/${locale}/docs/search`)
     const input = page.locator(".sp-input:not([readonly])")
     await input.waitFor()
     await input.fill("")
@@ -232,8 +233,8 @@ test("simplified fields and attachment examples work in every documentation loca
       await expect(input).toHaveAttribute("aria-invalid", "false")
       await expect(page.locator(".sp-hit").first()).toBeVisible()
     }
-  }
-})
+  })
+}
 
 test("has and in complete values; every Space reopens fields and operators", async ({ page }) => {
   await page.goto("/en/docs/search")
