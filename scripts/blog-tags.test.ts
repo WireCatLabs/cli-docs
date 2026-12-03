@@ -54,13 +54,13 @@ describe("blog tag registry", () => {
       'tag "terminal" is an alias; use the id "cli"',
     ])
     expect(frontmatterProblems({ ...post, tags: ["cli"], cover: "./cover.png" }).problems).toEqual([
-      '"coverAlt" is required with "cover"',
+      '"coverAlt" is required with "cover": describe the picture, see design/blog-covers/README.md',
     ])
     expect(frontmatterProblems({ title: "T", tags: [] }).problems).toEqual([
       '"description" is required',
       '"date" is required',
       '"tags" needs at least one tag',
-      '"cover" is required unless "draft" is true: make one as design/blog-covers/README.md says',
+      expect.stringMatching(/^a published post needs a cover/),
     ])
   })
 
@@ -68,7 +68,8 @@ describe("blog tag registry", () => {
     const published = { ...post, tags: ["cli"], draft: false }
     expect(frontmatterProblems({ ...post, tags: ["cli"] }).problems).toEqual([])
     expect(frontmatterProblems(published).problems).toEqual([
-      '"cover" is required unless "draft" is true: make one as design/blog-covers/README.md says',
+      'a published post needs a cover: add "cover: ./cover.jpg" and "coverAlt" and put cover.jpg next to the post ' +
+        "(a release card also needs cover.ru.jpg and cover.es.jpg), see design/blog-covers/README.md",
     ])
     expect(frontmatterProblems({ ...published, cover: "./cover.jpg", coverAlt: "A" }).problems).toEqual([])
 

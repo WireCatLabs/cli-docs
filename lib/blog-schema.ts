@@ -96,6 +96,10 @@ export function postTagProblems(tags: readonly string[], registered: readonly Bl
   return problems
 }
 
+const noCover =
+  `a published post needs a cover: add "cover: ./cover.jpg" and "coverAlt" and put cover.jpg next to the post ` +
+  `(a release card also needs cover.ru.jpg and cover.es.jpg), see design/blog-covers/README.md`
+
 export function frontmatterProblems(data: unknown): { value?: BlogFrontmatter; problems: string[] } {
   const problems: string[] = []
   const input = (data ?? {}) as Record<string, unknown>
@@ -157,9 +161,9 @@ export function frontmatterProblems(data: unknown): { value?: BlogFrontmatter; p
     if (!value.tags.length) problems.push(`"tags" needs at least one tag`)
     for (const problem of postTagProblems(value.tags)) problems.push(problem)
   }
-  if (!value.draft && !value.cover)
-    problems.push(`"cover" is required unless "draft" is true: make one as design/blog-covers/README.md says`)
-  if (value.cover && !value.coverAlt) problems.push(`"coverAlt" is required with "cover"`)
+  if (!value.draft && !value.cover) problems.push(noCover)
+  if (value.cover && !value.coverAlt)
+    problems.push(`"coverAlt" is required with "cover": describe the picture, see design/blog-covers/README.md`)
   if (value.canonical && !/^https:\/\//.test(value.canonical)) problems.push(`"canonical" must be an https URL`)
   return problems.length ? { problems } : { value, problems }
 }
