@@ -3,6 +3,8 @@ title: Search remembers the old plan better than the new one
 description: "When a plan changed, WireCat search put the old version first in 13 of 20 questions. Why that happens, why I did not sort by date, how the correction now sits right under the old record, and what it took for questions that name a person."
 date: 2026-12-07
 tags: [search, benchmarks, ai-agents]
+cover: ./cover.jpg
+coverAlt: "An old paper ticket torn across, with a new violet ticket clipped right under it by a paperclip and tied to it with a violet thread. A brass magnifying glass hangs over the old ticket."
 author: viacheslav-ptsarev
 draft: false
 ---

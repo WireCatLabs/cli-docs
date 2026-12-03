@@ -3,6 +3,8 @@ title: "The index SQLite would not use: why a 3-letter search read 45 MB from th
 description: "With a cold cache, a 3-letter search in WireCat took about a second, and the people search up to 11 seconds. Time on my laptop lied, so I measured bytes read from the disk, bisected it to one commit and learned that SQLite never picks an index that starts with the rowid on its own."
 date: 2026-12-11
 tags: [search, benchmarks, cli]
+cover: ./cover.jpg
+coverAlt: "An opened hard disk with frost on its edges and a long perforated paper tape pulled out of it in a heap. Next to it a neat wooden card index box with a brass key in the lock stands untouched, with dust on its lid."
 author: viacheslav-ptsarev
 draft: false
 ---

@@ -3,9 +3,10 @@
  *
  *   pnpm blog:tags          table of id, uses, label and description
  *   pnpm blog:tags --json   the same as JSON
+ *   pnpm blog:check         every post's front matter problems, exit 1 when there are any
  */
-import { readdirSync, readFileSync } from "node:fs"
-import { join } from "node:path"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
+import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
 import { blogTags, frontmatterProblems } from "../lib/blog-schema.ts"
@@ -21,7 +22,11 @@ export function blogFrontmatters(directory = root) {
     .map((file) => {
       const text = readFileSync(join(directory, file), "utf8")
       const data = parse(/^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? "") as unknown
-      return { file, data, ...frontmatterProblems(data) }
+      const result = frontmatterProblems(data)
+      const cover = (data as { cover?: unknown } | null)?.cover
+      if (typeof cover === "string" && !existsSync(join(directory, dirname(file), cover)))
+        result.problems.push(`cover file ${join(dirname(file), cover)} is missing: see design/blog-covers/README.md`)
+      return { file, data, ...result }
     })
 }
 
@@ -37,7 +42,13 @@ export function tagUsage(posts = blogFrontmatters()) {
   }))
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes("--check")) {
+  const failing = blogFrontmatters().filter((post) => post.problems.length)
+  for (const post of failing)
+    for (const problem of post.problems) console.error(`content/blog/${post.file}: ${problem}`)
+  if (failing.length) process.exit(1)
+  console.log("Blog front matter: every post passes")
+} else if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const usage = tagUsage()
   if (process.argv.includes("--json")) console.log(JSON.stringify(usage, null, 2))
   else

@@ -3,6 +3,8 @@ title: "Search tells you which months it is missing, and finds more"
 description: "WireCat search shows which months of your chats and mail are synced, reads a query the same way in mail, notes and memories, stops counting bots as people to answer, and no longer tries to send telemetry to Microsoft."
 date: 2026-12-09
 tags: [release-notes, search, security]
+cover: ./cover.jpg
+coverAlt: "A long wooden cabinet with a row of card index drawers. Most are full of cards, but the first two on the left are open and empty. In front, a small tin toy robot sits apart from a stack of handwritten letters."
 author: viacheslav-ptsarev
 draft: false
 ---
