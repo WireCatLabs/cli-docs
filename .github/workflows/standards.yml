@@ -30,6 +30,8 @@ jobs:
       - run: pnpm standards:check
       - run: pnpm lint
       - run: pnpm docs:lint
+      # Without it a published post with no cover fails only at the deploy's docs:check, after the merge.
+      - run: pnpm blog:check
       # The deploy refuses release numbers in current guides; a pull request learns it here, not after merge.
       - run: pnpm docs:versions
       # Older pages predate the opening rules; only the pages a pull request adds or edits must pass.

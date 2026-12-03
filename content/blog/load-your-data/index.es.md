@@ -3,6 +3,8 @@ title: "Carga en WireCat casi cualquier dato tuyo"
 description: "Las exportaciones de LinkedIn y WhatsApp, tus propias tablas, carpetas de documentos y demás ahora se cargan en WireCat con un solo comando, y cargarlas otra vez no crea duplicados. Tu agente busca en ellas junto con tus chats y tu correo."
 date: 2026-12-01
 tags: [release-notes, cli]
+cover: ./cover.jpg
+coverAlt: "Un pequeño cajón de fichero de madera en el centro de una mesa oscura, al que llegan hilos violetas luminosos desde una caja de archivo con cartas, una carpeta de anillas, una hoja de cálculo doblada, tarjetas de mensajes, tarjetas de visita y una cinta de casete"
 author: viacheslav-ptsarev
 draft: false
 ---

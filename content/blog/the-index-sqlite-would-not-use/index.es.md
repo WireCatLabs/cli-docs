@@ -3,6 +3,8 @@ title: "El índice que SQLite no quería usar: por qué una búsqueda de 3 letra
 description: "Con la caché fría, una búsqueda de 3 letras en WireCat tardaba casi un segundo, y la de personas hasta 11 segundos. El tiempo en mi portátil mentía, así que medí los bytes leídos del disco, encontré con un bisect un solo commit y aprendí que SQLite nunca elige por sí mismo un índice que empieza por el rowid."
 date: 2026-12-11
 tags: [search, benchmarks, cli]
+cover: ./cover.jpg
+coverAlt: "Un disco duro abierto con escarcha en los bordes y una larga cinta de papel perforada que sale de él y se amontona. Al lado, una caja de fichero de madera con una llave de latón en la cerradura, sin tocar y con polvo en la tapa."
 author: viacheslav-ptsarev
 draft: false
 ---

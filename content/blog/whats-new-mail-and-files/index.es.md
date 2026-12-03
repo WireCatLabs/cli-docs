@@ -3,6 +3,8 @@ title: "La búsqueda solo lee, y el correo conoce todas tus direcciones"
 description: "Buscar en tg y en el correo ya no cambia tu archivo, el correo cuenta como tuyas todas tus direcciones, y los archivos de Word y Excel en Google Drive se editan en su sitio con historial."
 date: 2026-12-14
 tags: [release-notes, cli]
+cover: ./cover.jpg
+coverAlt: "Una caja de archivo gris cerrada con una lupa de latón sobre la tapa, un fajo de sobres de varios colores atado con una sola cinta violeta y una hoja de papel bajo un papel de calco translúcido con un lápiz encima"
 author: viacheslav-ptsarev
 draft: false
 ---

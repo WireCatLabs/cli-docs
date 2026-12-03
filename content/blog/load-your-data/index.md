@@ -3,6 +3,8 @@ title: "Load almost any of your data into WireCat"
 description: "LinkedIn and WhatsApp exports, your own tables, folders of documents and so on now load into WireCat with one command, and loading again adds no duplicates. Your agent searches them together with your chats and mail."
 date: 2026-12-01
 tags: [release-notes, cli]
+cover: ./cover.jpg
+coverAlt: "A small wooden card index drawer in the middle of a dark table, with glowing violet threads running into it from an archive box of letters, a binder of documents, a folded spreadsheet, chat message cards, business cards and a cassette tape"
 author: viacheslav-ptsarev
 draft: false
 ---

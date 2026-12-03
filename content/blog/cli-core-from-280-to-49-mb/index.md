@@ -3,6 +3,8 @@ title: How the cli-core install went from 280 to 49 MB
 description: The shared library under every WireCat CLI used to install at 280.4 MB, now it is 48.8 MB. What I removed, what now installs on first use, which step made it worse and what I did not measure.
 date: 2026-11-29
 tags: [cli, benchmarks]
+cover: ./cover.jpg
+coverAlt: "An old suitcase stands open and overstuffed with cables, gears, a microphone and rolled-up charts. Next to it a small dark case is packed and closed, and behind them a row of small boxes tied with violet string waits on a shelf."
 author: viacheslav-ptsarev
 draft: false
 ---

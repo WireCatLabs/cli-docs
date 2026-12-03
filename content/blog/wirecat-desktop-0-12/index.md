@@ -1,6 +1,6 @@
 ---
 title: "WireCat Desktop 0.12: your data, a page for every company, and search from any window"
-description: "Tell WireCat once who you are and which company is yours, and every agent reads it before it writes for you. Every company now has its own page, and one company from different CRMs and imports becomes one record. Search over your messages and mail opens from any program, memo is now called wcat, and tools take much less disk space."
+description: "Tell WireCat once who you are and which company is yours, and every agent reads it before it writes for you. Every company now has its own page, and one company from different imports becomes one record. Search over your messages and mail opens from any program, memo is now called wcat, and tools take much less disk space."
 date: 2026-12-03
 tags: [release-notes, search]
 cover: ./cover.jpg
@@ -11,7 +11,7 @@ draft: false
 
 WireCat Desktop installs the WireCat tools, signs you in and gives your AI agent your chats, mail, meetings, documents and notes. It all stays on your computer. You no longer have to explain to your agent every time who you are and what your company does. You write it once, and every agent you connect reads it before it writes for you.
 
-Ask your agent to draft a proposal for a client or a reply to a supplier, and it can start from your role and from that company's history: who works there, which deals are open, what was said last. And a company that sits in two CRMs, or in a CRM and an import, is now one record, and you can see what it was built from. From 0.9 to 0.12 Desktop also got quick search from any program, memo became wcat, and tools take much less disk space.
+Ask your agent to draft a proposal for a client or a reply to a supplier, and it can start from your role and from that company's history: who works there, which deals are open, what was said last. And a company that sits in your CRM and in an import is now one record, and you can see what it was built from. From 0.9 to 0.12 Desktop also got quick search from any program, memo became wcat, and tools take much less disk space.
 
 These last days I mostly worked on companies, so I start with them.
 
@@ -55,7 +55,7 @@ A person's card in Contacts now shows where they work, whom they report to and w
 
 ## 3. One company from several CRMs and imports
 
-A common case: a client is in Bitrix24, the same client is in HubSpot, and again in a spreadsheet you exported from an old CRM. Until now that was 3 companies, and your agent saw a third of the story. Now WireCat joins them into one after a CRM sync or an import. Old duplicates join at the first sync after you update wcat.
+A common case: a client is in your CRM, and the same client is again in a spreadsheet you exported from an old CRM. Until now those were 2 companies, and your agent saw half of the story. Now WireCat joins them into one at the end of every import (`wcat records import`). Duplicates you already have join at your first import after you update wcat. A CRM's own sync will join them too, once the Bitrix24, amoCRM and HubSpot tools get their next updates.
 
 The rules:
 

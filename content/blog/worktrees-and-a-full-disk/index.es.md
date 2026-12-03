@@ -3,6 +3,8 @@ title: "323 worktrees y un disco lleno: los agentes no recogen lo suyo"
 description: "WireCat lo escriben muchos agentes a la vez, cada tarea tiene su propio git worktree y ningún agente borra el suyo. El 1 de diciembre ocupaban unos 130 GB, /home llegó al 100% y las versiones se pararon. Qué ayudó, qué no y qué se saca de esto."
 date: 2026-12-16
 tags: [ai-agents, cli]
+cover: ./cover.jpg
+coverAlt: "Un pequeño armario oscuro abarrotado de decenas de bonsáis diminutos e idénticos en macetas. Las puertas ya no cierran, hay más macetas apiñadas en la mesa delante y encima del armario, y la aguja de un manómetro de latón en el lateral está al tope a la derecha."
 author: viacheslav-ptsarev
 draft: false
 ---

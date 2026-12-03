@@ -3,6 +3,8 @@ title: Haiku, Sonnet and Opus answer from personal data, and the bug the weakest
 description: "3 Claude models answer the same 50 LifeBench questions through WireCat Memo. Haiku and Sonnet show no difference at a fourteenth of the price, Opus beats both. Then Haiku failed to send one message and found a 300,000-character answer in our core that Opus had walked past."
 date: 2026-11-29
 tags: [ai-agents, benchmarks, mcp]
+cover: ./cover.jpg
+coverAlt: "Three magnifying glasses of different sizes on a dark table, small, medium and large. A very long paper tape covered in grey lines unrolls across the table in loose curls, and the smallest glass lies right on it."
 author: viacheslav-ptsarev
 draft: false
 ---
