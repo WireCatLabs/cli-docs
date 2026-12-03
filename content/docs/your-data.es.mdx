@@ -1,0 +1,179 @@
+---
+title: "Tus datos"
+description: "Escribe unas líneas sobre ti y tu empresa, añade tu CV y los documentos de la empresa y marca cuál es tu empresa, en WireCat Desktop o con wcat."
+---
+
+Cuenta una sola vez a tus agentes de IA quién eres y cuál es tu empresa. Escribe unas líneas sobre ti y sobre tu
+empresa, añade tu CV o una presentación de la empresa y elige una carpeta de documentos. Todo se queda en tu
+ordenador, y cada agente que conectes lo lee antes de escribir por ti.
+
+Pide una propuesta, una respuesta a un cliente o unas notas antes de una reunión, y tu agente parte de tu papel, tu
+experiencia y lo que hace tu empresa, no de una suposición. Tu propia empresa nunca se toma por un cliente, y WireCat
+distingue a tus clientes de tus proveedores.
+
+Lo rellenas en la pestaña **Tus datos** de **Ajustes** en WireCat Desktop, o con dos herramientas de línea de
+comandos. `wcat`, la herramienta que busca en todas tus fuentes, guarda tu nombre, los textos y tus empresas. `files`
+lee tus archivos y carpetas. Necesitas `wcat` instalado ([instalación](./wcat/installation.md)) y, para archivos y
+carpetas, `files`.
+
+**En esta página:**
+
+1. [Versión corta](#versión-corta)
+2. [Rellénalo en WireCat Desktop](#rellénalo-en-wirecat-desktop)
+3. [¿Cuál es tu empresa?](#cuál-es-tu-empresa)
+4. [Desde la línea de comandos](#desde-la-línea-de-comandos)
+5. [Varias empresas](#varias-empresas)
+6. [Quién puede cambiarlo](#quién-puede-cambiarlo)
+7. [Lo que aún no puedes cambiar](#lo-que-aún-no-puedes-cambiar)
+
+## Versión corta
+
+1. En WireCat Desktop, abre **Ajustes** y luego la pestaña **Tus datos**.
+2. En **Sobre ti**, escribe tu **Nombre** y unas líneas en **Sobre ti**: a qué te dedicas, tu experiencia, cómo
+   prefieres trabajar. Haz clic en **Guardar**.
+3. En **Tu empresa**, escribe su nombre, el dominio de su sitio web, **Tu papel**, tu **Cargo** y unas líneas en
+   **Sobre la empresa**. Haz clic en **Guardar**.
+4. Añade archivos con **Añadir archivos** y una carpeta con **Elegir una carpeta**, para ti y para la empresa.
+
+Después pide a tu agente algo que lo necesite:
+
+```text prompt
+Usa wcat CLI. Lee quién soy y a qué se dedica mi empresa, y escribe una respuesta breve a Lena Ortiz, que preguntó
+qué podemos hacer para su clínica.
+```
+
+El agente lee tus datos con `wcat owner show` y escribe la respuesta a partir de ellos. El mismo comando te muestra lo
+que ven los agentes.
+
+## Rellénalo en WireCat Desktop
+
+**Ajustes** → **Tus datos** tiene dos partes: **Sobre ti** y **Tu empresa**. Cualquier agente que conectes puede leer
+los textos de esta pestaña.
+
+<DesktopShot
+  shot="your-data"
+  folder="desktop/docs"
+  lang="es"
+  alt="Ajustes, pestaña Tus datos: Sobre ti con el nombre Noor Haddad, un texto breve sobre ella, un CV en Archivos y aún sin carpeta"
+  caption="Sobre ti: tu nombre, unas líneas sobre ti, tus archivos y una carpeta con tus documentos."
+/>
+
+**Sobre ti**
+
+- **Nombre:** cómo te llaman los agentes.
+- **Sobre ti:** a qué te dedicas, tu experiencia, cómo prefieres trabajar. Admite Markdown. **Guardar** lo escribe.
+- **Archivos:** **Añadir archivos** añade tu CV u otro archivo sobre ti. WireCat guarda una copia, así que el archivo
+  se abre aunque lo muevas. La × junto a un archivo lo quita.
+- **Carpeta con tus documentos:** **Elegir una carpeta** lee los archivos PDF, Word, Markdown y de texto que contiene.
+  La línea muestra cuántos documentos tiene y cuándo se leyó por última vez. **Leer de nuevo** la lee otra vez cuando
+  cambias sus archivos.
+
+**Tu empresa**
+
+- **Nombre de la empresa.** Una empresa que viene de tu CRM conserva el nombre del CRM: cámbialo allí.
+- **Dominios del sitio web:** escribe un dominio, como `acme-test.org`, y haz clic en **Añadir**. WireCat guarda la
+  parte principal de la dirección: `app.acme-test.org` queda como `acme-test.org`. Un dominio de correo gratuito,
+  como `gmail.com`, se rechaza, porque cualquiera puede tener una dirección allí. También se rechaza un dominio que ya
+  tiene otra empresa en WireCat. La × junto a un dominio lo quita. Si no hay ×, actualiza `wcat` en la página
+  **Herramientas**.
+- **Tu papel:** **Propietario**, **Fundador** o **Empleado**, y tu **Cargo**, como director general.
+- **Sobre la empresa:** a qué se dedica la empresa, para quién y qué la hace distinta.
+- **Archivos** y **Carpeta con los documentos de la empresa** funcionan igual que para ti: una presentación de la
+  empresa, listas de precios, propuestas anteriores.
+
+<DesktopShot
+  shot="your-company"
+  folder="desktop/docs"
+  lang="es"
+  alt="Ajustes, pestaña Tus datos: Tu empresa con el nombre Northwind Studio, el dominio northwind.example, el papel Fundador, el cargo CEO, un texto sobre la empresa, una presentación y una carpeta de 42 documentos"
+  caption="Tu empresa: sus dominios, tu papel, unas líneas sobre ella, sus archivos y su carpeta."
+/>
+
+Un texto de más de 20 000 caracteres es demasiado largo para editarlo en esta pestaña. Cámbialo desde la línea de
+comandos, como en [Desde la línea de comandos](#desde-la-línea-de-comandos).
+
+## ¿Cuál es tu empresa?
+
+Mientras WireCat no conoce tu empresa, la página **Clientes** muestra una tarjeta que pregunta **¿Cuál es tu
+empresa?** Escribe el nombre de la empresa: WireCat busca entre las empresas que ya conoce y muestra las que
+coinciden. Elige una, o deja el nombre que escribiste y WireCat añade una empresa nueva. Añade el dominio de su sitio
+web si lo tiene y haz clic en **Esta es mi empresa**.
+
+<DesktopShot
+  shot="which-company"
+  folder="desktop/docs"
+  lang="es"
+  alt="La página Clientes con una tarjeta arriba: ¿Cuál es tu empresa?, con campos para el nombre de la empresa y el dominio de su sitio web, y los botones Esta es mi empresa, Contar más en Tus datos y Ahora no"
+  caption="La página Clientes pregunta cuál es tu empresa hasta que la indicas."
+/>
+
+Desde entonces, los clientes, proveedores y socios de tu CRM cuentan como los de tu empresa, y tus agentes saben para
+quién trabajas. **Contar más en Tus datos** abre la pestaña **Tus datos**, donde añades el resto. **Ahora no** oculta
+la tarjeta en este ordenador durante 30 días.
+
+## Desde la línea de comandos
+
+`wcat owner show` muestra lo que leen los agentes: tu nombre, el texto sobre ti, tus archivos y carpetas, y cada una
+de tus empresas con sus dominios, tu papel y tu cargo, su texto, sus archivos y sus carpetas.
+
+```sh
+wcat owner show
+wcat owner update --name 'Noor Haddad' --text-file about-me.md
+wcat owner organizations add 'Acme Test' --domain acme-test.org --role founder --position CEO
+wcat owner organizations list
+wcat owner organizations update organization:12 --text-file acme-test.md
+wcat owner organizations remove organization:12
+```
+
+- **`wcat owner update`** cambia tu nombre, o el texto sobre ti con `--text` o `--text-file`. Un texto nuevo sustituye
+  al anterior, y el anterior se guarda como una versión previa. Indica la ruta del archivo: un texto que llega por una
+  tubería en tu propio terminal se rechaza.
+- **`wcat owner organizations add`** busca primero la empresa que tiene el dominio, luego una con exactamente ese nombre, y
+  crea una empresa nueva solo cuando ninguna coincide. Si coinciden varias, las enumera: ejecuta el comando otra vez
+  con la que quieres, como `wcat owner organizations add organization:12`.
+- **`--role`** acepta `owner`, `founder`, `employee`, `contractor`, `manager`, `adviser` o `contact`. Un papel o un
+  cargo nuevo sustituye al que tenías, nunca añade un segundo.
+- **`wcat owner organizations update`** añade dominios con `--domain`, quita uno con `--remove-domain` y cambia tu
+  papel, tu cargo y el texto sobre la empresa:
+  `wcat owner organizations update organization:12 --remove-domain old-acme-test.org`. Las direcciones de un dominio
+  quitado que el correo ya vinculó a la empresa siguen vinculadas. El nombre de la empresa cambia con
+  `wcat organizations rename organization:12 'Acme Test Ltd'`.
+- **`wcat owner organizations remove`** dice que una empresa ya no es tuya. La empresa, sus notas y sus vínculos se
+  quedan, y un CRM que la marca como tuya no la recupera.
+
+Los archivos y las carpetas se añaden con `files`. Tu propia referencia, como `person:1`, está en la primera línea de
+`wcat owner show`, y la de cada empresa, como `organization:12`, debajo.
+
+```sh
+files sources add ~/Documents/cv.pdf --subject person:1 --keep-copy
+files import ~/Documents/AcmeTest --account import:acme-test-docs --subject organization:12
+```
+
+`files sources add` añade un archivo, y `--keep-copy` guarda una copia. `files import` lee una carpeta entera en una
+cuenta de importación, un nombre que eliges tú. Ejecuta el mismo `files import` otra vez para leer la carpeta después
+de cambiar sus archivos. La carpeta de una empresa cuenta como trabajo, así que se queda con tus cuentas de trabajo.
+
+## Varias empresas
+
+Puedes tener más de una empresa propia. `wcat owner organizations add` añade cada una, y los agentes las leen todas. La
+pestaña **Tus datos** edita la primera. Las demás aparecen en **Tus otras empresas**: cámbialas con los comandos de
+[Desde la línea de comandos](#desde-la-línea-de-comandos).
+
+## Quién puede cambiarlo
+
+Solo tú. Un agente lee tus datos, pero no puede cambiarlos por su cuenta:
+
+- Un agente que ejecuta `wcat` o `files` en tu terminal añade `--as-owner`, y el comando te pide confirmarlo allí con
+  y o N.
+- Un agente conectado por MCP, una forma en que una aplicación de IA usa las herramientas, solo puede leer:
+  `wcat owner show` y `wcat owner organizations list`.
+- Lo que cambias en WireCat Desktop se guarda como tuyo.
+
+Un agente que descubre algo nuevo sobre ti lo propone como un hecho para que lo confirmes, y aquí no cambia nada.
+
+## Lo que aún no puedes cambiar
+
+- **Una carpeta no se puede quitar en WireCat Desktop.** Sus documentos siguen en WireCat.
+
+Siguiente: [Personas](./people.md) muestra lo que los agentes saben de las personas con las que trabajas, y
+[Clientes](./desktop/clients.mdx) muestra tus negociaciones del CRM por etapa.

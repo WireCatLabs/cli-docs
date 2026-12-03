@@ -172,6 +172,14 @@ describe("the drift check", () => {
     )
   })
 
+  it("does not take arguments Desktop puts into another command line for a command", () => {
+    const m = { ...manifest(), commands: ["search all"] }
+    const cat = {
+      tools: [{ id: "beeline", quickSearch: { args: ["search", "all", "{typing}", "--json"], typing: ["--quick"] } }],
+    }
+    expect(missingCommands([beeline], {}, { beeline: m }, cat, "main")).toEqual([])
+  })
+
   it("checks the notes setup's model steps against the tool modelsBy names", () => {
     const notes = { ...beeline, name: "notes", package: "@wirecat/notes-cli" }
     const words = ["models", "list", "--no-record", "--json"]

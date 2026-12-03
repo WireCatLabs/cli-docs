@@ -70,7 +70,7 @@ tg personal messages list "Book club" --limit 5 --json
 ## Начало работы
 
 ```sh
-npm install -g @wirecat/tg-cli
+pnpm add -g @wirecat/tg-cli   # or: npm install -g @wirecat/tg-cli
 ```
 
 ```sh

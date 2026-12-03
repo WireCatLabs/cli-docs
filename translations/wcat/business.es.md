@@ -117,6 +117,57 @@ Un rol toma el id externo del destino (`wallet` = `W-1`), o `organization:C-1` d
 organización. Una fila que repite el `external_id` de una factura le añade una línea más. `10 000,50` y `09.11.2026` se
 leen como los escribe Excel. Cada rechazo nombra la línea y la columna de la hoja.
 
+Un archivo JSON con una lista de filas, cada una un objeto con los nombres de columna de la plantilla como claves, funciona
+como una hoja: `wcat records import people.json --type person --account import:crm`. Una lista en una celda es una lista de valores.
+
+Una carpeta de tablas es una sola importación. El nombre de cada archivo `.csv` o `.json` da su tipo: `people.csv` o
+`contacts.csv` para personas, `companies.csv` u `orgs.csv` para organizaciones, `messages.csv`, `events.csv` o
+`meetings.csv`, y cualquier otro tipo por su nombre (`deals.csv`, `invoices.csv`). Una relación de un archivo a otro se
+resuelve en la misma ejecución:
+
+```sh
+wcat records check ./crm-export --account import:crm
+wcat records import ./crm-export --account import:crm
+```
+
+Un archivo cuyo nombre no nombra ninguna tabla, o cualquier otro archivo como un `README.txt`, hace que se rechace la
+carpeta entera antes de escribir nada: sácalo antes. `--type` no sirve para una carpeta.
+Cada rechazo nombra el archivo, su línea y su columna, como `people.csv:14 email`. Los archivos ocultos se omiten, y
+las subcarpetas no se leen.
+
+Los mensajes y los eventos también tienen plantillas: un mensaje de LinkedIn, un chat o un correo (`kind`, `thread`,
+`sender`, `recipients`), una reunión con sus `attendees`. Nombran a las personas por el id externo de una fila de persona
+de la misma importación, nunca por el nombre, y van a una cuenta `import:<name>`, no a la de un servicio de mensajería.
+
+### Exportaciones de otras aplicaciones
+
+Una exportación que escribió otra aplicación entra tal cual, sin columnas que asignar. La importación reconoce el tipo
+por los nombres y la forma de los archivos, sin enviarlos a ningún sitio, y `--format` lo indica cuando no puede. Cada
+exportación va a una cuenta de importación propia, que nombras tú: `--account import:<name>`.
+
+| Exportación | Ejemplo | Qué entra |
+| --- | --- | --- |
+| Archivo de LinkedIn, el zip o su carpeta | `wcat records import Basic_LinkedInDataExport.zip --account import:linkedin` | tus contactos con su empresa y su cargo, tus mensajes e invitaciones; cualquier otra tabla, como un documento que lee la búsqueda |
+| CSV de Google Contacts | `wcat records import contacts.csv --account import:google --region es` | personas, sus empresas y cargos; las notas de un contacto, como un documento |
+| vCard (`.vcf`) | `wcat records import contacts.vcf --account import:contacts` | personas, como en [Importar los contactos de un teléfono](./people.md#bring-in-a-phones-contacts) |
+| Calendario (`.ics`, un archivo o una carpeta o un zip de ellos) | `wcat records import calendar.ics --account import:calendar` | eventos con sus asistentes y su organizador; un evento que se repite, una vez, con su regla guardada |
+| Chat de WhatsApp (`.txt` o su zip) | `wcat records import 'WhatsApp Chat with Lena.txt' --account import:whatsapp --me 'Noor Haddad'` | un hilo por chat, sus mensajes y sus remitentes |
+
+`wcat records check` lee la exportación de la misma forma y no escribe nada. El recibo nombra lo que contenía la
+exportación pero la importación dejó fuera o leyó de otra forma, un `notice <file>:<line>: …` por cada cosa, como un
+evento cancelado o los avisos de un chat.
+
+- **WhatsApp.** `--me` es tu nombre tal como lo escribe el chat: tus mensajes pasan a ser salientes. Sin él todos los
+  mensajes son entrantes, y un aviso lo dice. Si va primero el día o el mes se deduce de las fechas; un chat cuyas
+  fechas no lo aclaran se rechaza hasta que pases `--date-order dmy` o `--date-order mdy`. La exportación no indica
+  zona horaria: sus horas se leen en la de este equipo, o en `--timezone Europe/Madrid`, y el recibo dice cuál.
+- **LinkedIn desde el 2026-12-20.** El `Connections.csv` de LinkedIn ya no contiene dirección, empresa ni cargo.
+  Importado en la cuenta de una exportación anterior, quita a esas personas sus empresas; impórtalo en una cuenta
+  aparte, como `import:linkedin-2026-12`, y el recibo lo dice.
+- **Stdin.** Un CSV de Google Contacts o un calendario `.ics` pueden llegar por stdin con `--format`:
+  `wcat records import - --format ics --account import:calendar < calendar.ics`. Un chat de WhatsApp llega desde su
+  archivo o su zip, cuyo nombre nombra el chat.
+
 El mismo archivo dos veces no cambia nada. Las personas y organizaciones que nombra se emparejan por un correo, un teléfono u
 otro identificador exacto, o se crean. Nunca por el nombre. Sus facturas, pagos, pedidos, contratos con importe, suscripciones y
 movimientos esperan tu decisión en `wcat review`.

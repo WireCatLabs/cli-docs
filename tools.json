@@ -21,7 +21,7 @@
       "ru": "Клиент Telegram для терминала и ИИ-агентов, с вашим собственным аккаунтом.",
       "es": "Un cliente de Telegram para la terminal y para agentes de IA, con tu propia cuenta."
     },
-    "docsRef": "v0.139.0"
+    "docsRef": "v0.144.1"
   },
   {
     "name": "wa",
@@ -57,9 +57,9 @@
     "lang": "en",
     "docsRef": "v0.81.0",
     "summary": {
-      "en": "Import selected Google folders, search documents locally and keep tags, notes and source-backed memories.",
-      "ru": "Импортируйте выбранные папки Google, ищите документы локально и сохраняйте теги, заметки и записи памяти с источниками.",
-      "es": "Importa carpetas de Google, busca documentos localmente y conserva etiquetas, notas y recuerdos con fuentes."
+      "en": "Search the Google Drive folders you choose on your computer, with a link to each document, and let your AI agent change a Doc or a Sheet when you allow it.",
+      "ru": "Ищите по выбранным папкам Google Drive на своем компьютере, со ссылкой на каждый документ, а ИИ-агент поправит документ или таблицу Google, когда вы разрешите.",
+      "es": "Busca en las carpetas de Google Drive que elijas, en tu ordenador y con el enlace a cada documento, y deja que tu agente de IA cambie un documento o una hoja de cálculo cuando lo permitas."
     }
   },
   {
@@ -138,7 +138,7 @@
       "ru": "Почта, сообщения, встречи и заметки в одном месте для вашего ИИ-агента: поиск, люди, задачи и память, на вашем компьютере.",
       "es": "Tu correo, mensajes, reuniones y notas en un solo lugar para tu agente de IA: búsqueda, personas, tareas y recuerdos, en tu ordenador."
     },
-    "docsRef": "v1.0.0",
+    "docsRef": "v3.10.9",
     "guideRefs": {
       "installation": "40f6e9b0996428b328b51a0846021f31ddb22b85"
     },
@@ -155,7 +155,7 @@
       "ru": "Папки заметок, хранилища Obsidian, файлы PDF и Word в одном месте для вашего ИИ-агента: поиск по словам и по смыслу, на вашем компьютере.",
       "es": "Tus carpetas de notas, bóvedas de Obsidian y archivos PDF y Word en un solo lugar para tu agente de IA: búscalos por palabras y por significado, en tu ordenador."
     },
-    "docsRef": "v0.2.0",
+    "docsRef": "v0.6.2",
     "profile": false
   },
   {

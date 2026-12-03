@@ -60,6 +60,8 @@ const setupPackages: Record<string, string> = {
   wcat: "@wirecat/wirecat",
   files: "@wirecat/files-cli",
 }
+// npm installs only `wcat-wirecat`; its first start adds `wcat`.
+const firstBin: Record<string, string> = { wcat: "wcat-wirecat" }
 // The general installation guide has a section for these; the others have their own installation page.
 const sharedGuide = new Set(["tg", "wa", "max", "wcat", "files"])
 const trackedTool = (tool: string | undefined) => (tool === "tg" || tool === "wa" || tool === "max" ? tool : undefined)
@@ -358,7 +360,7 @@ export function Editorial({ html, lang, className }: { html: string; lang: strin
             const command = menu.querySelector<HTMLButtonElement>(".command [data-copy]")
             if (command) {
               resetCopy(command)
-              command.dataset.copy = `npm install -g ${packageName} && ${tool} skill install --for all`
+              command.dataset.copy = `npm install -g ${packageName} && ${firstBin[tool] ?? tool} skill install --for all`
               prepareInstallationButton(command)
               const code = menu.querySelector<HTMLElement>(".command code")
               if (code) code.textContent = command.dataset.copy ?? ""

@@ -1,0 +1,177 @@
+---
+title: "Your data"
+description: "Write a few lines about yourself and your company, add your CV and company documents, and mark which company is yours, in WireCat Desktop or with wcat."
+---
+
+Tell your AI agents once who you are and which company is yours. Write a few lines about yourself and your company,
+add your CV or a company deck, and choose a folder of documents. It all stays on your computer, and every agent you
+connect reads it before it writes for you.
+
+Ask for a proposal, a reply to a client or notes before a meeting, and your agent starts from your role, your
+experience and what your company does, not from a guess. Your own company is never taken for a client, and WireCat
+can tell your clients from your suppliers.
+
+You fill it in on the **Your data** tab of **Settings** in WireCat Desktop, or with two command-line tools. `wcat`,
+the tool that answers across all your sources, keeps your name, the texts and your companies. `files` reads your
+files and folders. You need `wcat` installed ([installation](./wcat/installation.md)), and `files` for files and
+folders.
+
+**On this page:**
+
+1. [Short version](#short-version)
+2. [Fill it in WireCat Desktop](#fill-it-in-wirecat-desktop)
+3. [Which company is yours?](#which-company-is-yours)
+4. [From the command line](#from-the-command-line)
+5. [Several companies](#several-companies)
+6. [Who can change it](#who-can-change-it)
+7. [What you cannot change yet](#what-you-cannot-change-yet)
+
+## Short version
+
+1. In WireCat Desktop, open **Settings**, then the **Your data** tab.
+2. Under **About you**, enter your **Name** and a few lines in **About you**: what you do, your experience, how you
+   like to work. Click **Save**.
+3. Under **Your company**, enter its name, its website domain, **Your role**, your **Position** and a few lines in
+   **About the company**. Click **Save**.
+4. Add files with **Add files**, and a folder with **Choose a folder**, for yourself and for the company.
+
+Then ask your agent something that needs it:
+
+```text prompt
+Use wcat CLI. Read who I am and what my company does, then draft a short reply to Lena Ortiz, who asked what we can
+build for her clinic.
+```
+
+The agent reads your data with `wcat owner show` and writes the reply from it. The same command shows you what
+agents see.
+
+## Fill it in WireCat Desktop
+
+**Settings** → **Your data** has two parts: **About you** and **Your company**. Every agent you connect can read the
+texts on this tab.
+
+<DesktopShot
+  shot="your-data"
+  folder="desktop/docs"
+  lang="en"
+  alt="Settings, Your data tab: About you with the name Noor Haddad, a short text about her, a CV under Files and no folder yet"
+  caption="About you: your name, a few lines about you, your files and a folder of your documents."
+/>
+
+**About you**
+
+- **Name:** how agents call you.
+- **About you:** what you do, your experience, how you like to work. Markdown works. **Save** writes it.
+- **Files:** **Add files** adds your CV or any other file about you. WireCat keeps a copy, so the file still opens
+  after you move it. The × beside a file removes it.
+- **Folder with your documents:** **Choose a folder** reads the PDF, Word, Markdown and text files in it. The line
+  shows how many documents it holds and when it was last read. **Read again** reads it after you change its files.
+
+**Your company**
+
+- **Company name.** A company that came from your CRM keeps the CRM's name: rename it there.
+- **Website domains:** type a domain, such as `acme-test.org`, and click **Add**. WireCat keeps the main part of the
+  address: `app.acme-test.org` becomes `acme-test.org`. A free mail domain such as `gmail.com` is refused, because
+  anyone has an address there. A domain that another company in WireCat already has is refused too.
+  The × beside a domain removes it. If there is no ×, update `wcat` on the **Tools** page.
+- **Your role:** **Owner**, **Founder** or **Employee**, and your **Position**, such as CEO.
+- **About the company:** what the company does, for whom, and what makes it different.
+- **Files** and **Folder with company documents** work as they do for you: a company deck, price lists, past
+  proposals.
+
+<DesktopShot
+  shot="your-company"
+  folder="desktop/docs"
+  lang="en"
+  alt="Settings, Your data tab: Your company with the name Northwind Studio, the domain northwind.example, the role Founder, the position CEO, a text about the company, a company deck and a folder of 42 documents"
+  caption="Your company: its domains, your role, a few lines about it, its files and its folder."
+/>
+
+A text over 20,000 characters is too long to edit on this tab. Change it from the command line, as in
+[From the command line](#from-the-command-line).
+
+## Which company is yours?
+
+When WireCat does not know your company yet, the **Clients** page shows a card that asks **Which company is
+yours?** Type the company's name: WireCat looks among the companies it already knows and
+lists the ones that match. Pick one, or keep the name you typed and WireCat adds a new company. Add its website
+domain if it has one, then click **This is my company**.
+
+<DesktopShot
+  shot="which-company"
+  folder="desktop/docs"
+  lang="en"
+  alt="The Clients page with a card at the top: Which company is yours?, with fields for the company name and its website domain, and the buttons This is my company, Tell more in Your data and Not now"
+  caption="The Clients page asks which company is yours until you name one."
+/>
+
+The customers, suppliers and partners in your CRM then count as those of your company, and your agents know who you
+work for. **Tell more in Your data** opens the **Your data** tab, where you add the rest. **Not now** hides
+the card on this computer for 30 days.
+
+## From the command line
+
+`wcat owner show` prints what agents read: your name, the text about you, your files and folders, and each of your
+companies with its domains, your role and position, its text, files and folders.
+
+```sh
+wcat owner show
+wcat owner update --name 'Noor Haddad' --text-file about-me.md
+wcat owner organizations add 'Acme Test' --domain acme-test.org --role founder --position CEO
+wcat owner organizations list
+wcat owner organizations update organization:12 --text-file acme-test.md
+wcat owner organizations remove organization:12
+```
+
+- **`wcat owner update`** changes your name, or the text about you with `--text` or `--text-file`. A new text
+  replaces the old one, and the old one is kept as an earlier version. Give the file's path: a text piped in at
+  your own terminal is refused.
+- **`wcat owner organizations add`** first looks for the company that has the domain, then for one with exactly that
+  name, and makes a new company only when none matches. When several match, it lists them: run the command again with
+  the one you mean, such as `wcat owner organizations add organization:12`.
+- **`--role`** takes `owner`, `founder`, `employee`, `contractor`, `manager`, `adviser` or `contact`. A new role or
+  position replaces the one you had, it never adds a second.
+- **`wcat owner organizations update`** adds domains with `--domain`, takes one back with `--remove-domain`, and
+  changes your role, position and the text about the company:
+  `wcat owner organizations update organization:12 --remove-domain old-acme-test.org`. Addresses at a removed domain
+  that mail already linked to the company stay linked. The company's name changes with
+  `wcat organizations rename organization:12 'Acme Test Ltd'`.
+- **`wcat owner organizations remove`** says a company is not yours any more. The company, its notes and its links stay,
+  and a CRM that marks it as yours does not bring it back.
+
+Files and folders are added with `files`. Your own reference, such as `person:1`, is on the first line of
+`wcat owner show`, and each company's, such as `organization:12`, under it.
+
+```sh
+files sources add ~/Documents/cv.pdf --subject person:1 --keep-copy
+files import ~/Documents/AcmeTest --account import:acme-test-docs --subject organization:12
+```
+
+`files sources add` adds one file, and `--keep-copy` keeps a copy of it. `files import` reads a whole folder into an
+import account, a name you choose for it. Run the same `files import` again to read the folder after you change its
+files. A company's folder counts as work, so it stays with your work accounts.
+
+## Several companies
+
+You can have more than one company of your own. `wcat owner organizations add` adds each of them, and agents read them
+all. The **Your data** tab edits the first one. The others are listed under **Your other companies**: change them
+with the commands in [From the command line](#from-the-command-line).
+
+## Who can change it
+
+Only you. An agent reads your data, but cannot change it on its own:
+
+- An agent that runs `wcat` or `files` in your terminal adds `--as-owner`, and the command asks you to confirm it
+  there with y or N.
+- An agent connected over MCP, a way for an AI app to use the tools, can only read: `wcat owner show` and
+  `wcat owner organizations list`.
+- What you change in WireCat Desktop is saved as yours.
+
+An agent that learns something new about you proposes it as a fact for you to confirm, and changes nothing here.
+
+## What you cannot change yet
+
+- **A folder cannot be removed in WireCat Desktop.** Its documents stay in WireCat.
+
+Next: [People](./people.md) shows what agents learn about the people you work with, and
+[Clients](./desktop/clients.mdx) shows your CRM deals by stage.

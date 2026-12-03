@@ -15,6 +15,15 @@ describe("selected editorial production snapshots", () => {
       expect(pages.footer).toContain('href="/llms.txt"')
       expect(pages.footer).toContain("<!--email_off-->")
       expect(pages.home).toContain('class="section outcomes5 outcomes5-simple"')
+      expect(pages.home).toContain(`<a href="/${lang}/docs/wcat">`)
+      expect(pages.home).toContain(`<a href="/${lang}/docs/files">`)
+      expect(html).not.toMatch(/data-connect-provider="memo"|\/docs\/memo\b/)
+      const column = (heading: string) => pages.footer.split(`<h2>${heading}</h2>`)[1]?.split("</ul>")[0] ?? ""
+      const [guides, project] = { en: ["Guides", "Project"], ru: ["Руководства", "Проект"], es: ["Guías", "Proyecto"] }[
+        lang
+      ] as [string, string]
+      expect(column(guides)).toContain(`href="/${lang}/docs/security"`)
+      expect(column(project)).not.toContain("/docs/security")
     })
 
     it(`${lang}: offers MAX at the top of the page only in Russian, and the desktop app first`, () => {

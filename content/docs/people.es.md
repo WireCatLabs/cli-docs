@@ -46,6 +46,9 @@ dos personas hasta que las **vinculas**: registras en tu ordenador que ambas cue
 persona. Después, el resumen de lo que escribió incluye sus mensajes de los dos mensajeros.
 Consulta [la misma persona en los dos mensajeros](#link-your-accounts).
 
+Las personas de LinkedIn, Google Contactos, la agenda de un teléfono o un chat de WhatsApp llegan desde las
+exportaciones de esas aplicaciones: consulta [Carga tus exportaciones](./load-exports.mdx).
+
 <a id="pídeselo-a-tu-agente" />
 
 ## Teléfonos y correos en mensajes
@@ -237,7 +240,8 @@ y revisa el texto antes de autorizar el envío.
 Antes de una llamada con un cliente quieres verlo entero: su empresa, su papel en una negociación, de quién depende y
 de qué hablaron. `wcat` arma esa vista con tu CRM, tus chats, tu correo y tu calendario. Cada relación dice qué tan
 segura es, y la respuesta nombra lo que no pudo leer. Sincroniza antes tu CRM, por ejemplo con
-[`b24`](./b24/usage.md), para que sus contactos, empresas y negociaciones estén en el almacén local.
+[`b24`](./b24/usage.md), para que sus contactos, empresas y negociaciones estén en el almacén local. Indica cuál es
+tu empresa en [Tus datos](./your-data.mdx), para que tu propia empresa nunca se tome por un cliente.
 
 ```text prompt
 Usa wcat CLI. Antes de mi llamada con Alice de Acme Ltd, muestra su empresa, su papel en nuestras negociaciones

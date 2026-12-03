@@ -27,7 +27,7 @@ Un agente propone y tú decides: sus memorias y hechos esperan tu revisión, y n
   de notas escribe en la carpeta elegida y nunca sobrescribe un archivo que editaste. La exportación
   de anotaciones seleccionadas crea un archivo privado nuevo en la ruta elegida, como se explica abajo.
 - **Correo**: wcat nunca abre un buzón, ni envía correo, ni cambia un buzón. La sincronización y la
-  [limpieza de Gmail](./mail.md#commands-that-moved-to-mail) son comandos del programa independiente `mail`.
+  [limpieza de Gmail](./mail.md#bring-mail-in-with-mail) son comandos del programa independiente `mail`.
 - Las **etiquetas** dejan tus archivos, las etiquetas de Gmail y los indicadores del buzón tal como
   están.
 

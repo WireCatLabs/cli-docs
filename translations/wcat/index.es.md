@@ -111,14 +111,14 @@ modelo (Hindsight, mem0, Graphiti, Cognee), o un servicio de memoria alojado par
 Pega esto en el chat con tu agente:
 
 ```text prompt
-Instala wcat con npm install -g @wirecat/wirecat y wcat skill install --for all. Luego ayúdame a añadir una carpeta de notas que yo elija, importarla y buscar en ella una palabra que te dé, con la fuente de cada resultado.
+Instala wcat con pnpm add -g @wirecat/wirecat y wcat-wirecat skill install --for all. Luego ayúdame a añadir una carpeta de notas que yo elija, importarla y buscar en ella una palabra que te dé, con la fuente de cada resultado.
 ```
 
 O en una terminal. Cambia `/path/to/notes` por una carpeta de tu ordenador:
 
 ```sh
-npm install -g @wirecat/wirecat
-wcat skill install --for all       # puts wcat's skill where your agents read it
+pnpm add -g @wirecat/wirecat       # or: npm install -g @wirecat/wirecat
+wcat-wirecat skill install --for all  # the agent skill; this first start also adds `wcat`
 files folders add /path/to/notes    # Obsidian format when it is a vault
 wcat sync --only notes             # reads the notes, their links and tags
 wcat search notes budget

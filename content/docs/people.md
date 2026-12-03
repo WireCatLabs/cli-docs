@@ -47,6 +47,9 @@ until you **link** them: you record on your computer that both accounts belong t
 an overview of what they wrote includes their messages from both messengers. See
 [the same person in both messengers](#link-your-accounts).
 
+People from LinkedIn, Google Contacts, a phone's address book or a WhatsApp chat come in from those apps' exports:
+see [Load your exports](./load-exports.mdx).
+
 ## Phones and emails in messages
 
 A phone number or an email address in a message belongs to someone, but the tools do not guess who. They list each one as a mention, and you say whose it is. Replace `1` with an id from the list:
@@ -229,7 +232,8 @@ and review the wording before authorising a send.
 Before a call with a client, you want one picture of them: their company, their part in a deal, whom they report
 to, and what you discussed. `wcat` builds that picture from your CRM, your chats, your mail and your calendar. Each
 relationship in it says how sure it is, and the answer names what it could not read. Your CRM must be synced first,
-for example with [`b24`](./b24/usage.md), so its contacts, companies and deals are in the local store.
+for example with [`b24`](./b24/usage.md), so its contacts, companies and deals are in the local store. Tell WireCat
+which company is yours in [Your data](./your-data.mdx), so your own company is never taken for a client.
 
 ```text prompt
 Use wcat CLI. Before my call with Alice from Acme Ltd, show her company, her role in our open deals, whom she

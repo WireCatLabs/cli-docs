@@ -86,6 +86,19 @@ for (const lang of ["en", "ru", "es"] as const) {
     })
   }
 
+  test(`${lang}/wcat: the landing copies a command whose first start adds wcat`, async ({ page }) => {
+    await page.goto(lang === "en" ? "/" : `/${lang}`)
+    const menu = page.locator(".setup [data-connect]")
+    await menu.locator(":scope > summary").click()
+    await menu.locator(".cli-picker-button").click()
+    await menu.locator('[data-connect-provider="wcat"]').click()
+    await expect(menu.locator(".command [data-copy]")).toHaveAttribute(
+      "data-copy",
+      "npm install -g @wirecat/wirecat && wcat-wirecat skill install --for all",
+    )
+    await expect(menu.locator(".connect-guide")).toHaveAttribute("href", `/${lang}/docs/installation#wcat`)
+  })
+
   for (const tool of ["tg", "max"])
     test(`${lang}/${tool}: installation shows every step openly and matches the Markdown guide`, async ({ page }) => {
       await page.goto(`/${lang}/docs/${tool}/installation`)

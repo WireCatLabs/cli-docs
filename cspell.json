@@ -10,6 +10,7 @@
   "ignoreRegExpList": ["/<[^>]+>/g", "/^---[\\s\\S]*?^---/gm"],
   "words": [
     "ydcmd",
+    "supergrupo",
     "bisync",
     "sobrescrituras",
     "Muévelo",

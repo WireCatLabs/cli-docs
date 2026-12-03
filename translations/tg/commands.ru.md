@@ -2262,8 +2262,9 @@ tg messages sync [chat] [options]
 | `--with-muted` | with --all: also read the chats the owner muted, as history_muted true does. |
 | `--background` | run as a job that outlives this command; `store jobs show` follows it. |
 | `--dry-run` | only estimate how many messages, requests and minutes a full fetch would still take — from the store, no request. |
+| `--query <query>` | store what `search messages <query>` finds on the messenger's server and shows unstored; not with a chat or --all. |
 
-**Returns:** message sync — chat, held, ranges, missing, requests, runs, seconds, fetched, and 17 more; every field: tg commands info messages sync
+**Returns:** message sync — chat, held, ranges, missing, requests, runs, seconds, fetched, and 22 more; every field: tg commands info messages sync
 
 **Example:** `tg personal messages sync "Book club" --last 100`
 
@@ -3431,7 +3432,7 @@ tg store migrate [options]
 |---|---|
 | `--no-backup` | migrate even when no rollback copy can be written; older tools then cannot open the store again. |
 
-**Returns:** store migration — path, exists, from, to, normalized, indexed, terms, stemmed, and 1 more; every field: tg commands info store migrate
+**Returns:** store migration — path, exists, from, to, normalized, indexed, terms, stemmed, and 2 more; every field: tg commands info store migrate
 
 **Example:** `tg personal store migrate`
 
@@ -3605,6 +3606,26 @@ tg store recover run
 ```
 
 **Example:** `tg personal store recover run`
+
+## `tg import`
+
+load result.json from Telegram Desktop's export (Settings → Advanced → Export Telegram data, format JSON) or one chat's export into this profile's local store, keyed as a sync keys chats and messages: what the store already holds is left as it is, so a second import or a later sync adds no copies. Chats the account had left are marked left. Service messages are skipped; attachments are named, never copied. Nothing connects to Telegram. Asks for --yes unless permissions.store.import is allow
+
+**Changes something on this computer only.**
+
+```sh
+tg import <path> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `path` | required | result.json of a full export, or the JSON of one chat's export. |
+
+| Option | What it does |
+|---|---|
+| `--dry-run` | count what would be added and skipped; change nothing. |
+
+**Example:** `tg personal import ~/Downloads/Telegram/result.json --yes`
 
 ## `tg conversations`
 
@@ -4425,9 +4446,9 @@ tg mentions rebuild [kind]
 
 | Argument | | What it is |
 |---|---|---|
-| `kind` | optional | only this kind: person-name after people were added or renamed. One of: `phone`, `email`, `url`, `document`, `person-name`, `place`. |
+| `kind` | optional | only this kind: person-name after people were added or renamed. One of: `phone`, `email`, `url`, `document`, `person-name`, `place`, `tracker-key`. |
 
-**Returns:** mention rebuild — messages, attachments, documents, notes, emails, mentions; every field: tg commands info mentions rebuild
+**Returns:** mention rebuild — messages, attachments, documents, notes, emails, tracker_items, mentions; every field: tg commands info mentions rebuild
 
 **Example:** `tg personal mentions rebuild`, `tg personal mentions rebuild person-name`
 
@@ -5575,17 +5596,18 @@ tg search all <query> [options]
 | `--limit <n>` | how many. |
 | `--page <n>` | which page, starting at 1. |
 | `--exact` | bare words and quotes match their exact form only, as exact:word does. |
+| `--quick` | words and word starts only, for typing as you go: no meaning, no typo fixes, nothing written. |
 | `--timezone <zone>` | the IANA timezone for calendar date boundaries. |
 | `--backend <archive\|server\|both>` | where to search: the local archive, the messenger's server (default: both; message discovery uses archive only), or both. |
 | `--server-time <duration>` | stop waiting for the server after this long (default: 5s). |
 
-**Returns:** hit — kind, ref, provider, account, title, timestamp, excerpt, url, and 19 more; every field: tg commands info search all
+**Returns:** hit — kind, ref, provider, account, title, timestamp, excerpt, url, and 21 more; every field: tg commands info search all
 
 **Example:** `tg personal search all draft`
 
 ### `tg search messages`
 
-search messenger messages in the local store and on the messenger's server (--backend); optionally fetches new messages with --sync-first; --discover searches the archive only
+search messenger messages in the local store and on the messenger's server (--backend); the server's finds are shown, never stored (messages sync --query stores them); optionally fetches new messages with --sync-first; --discover searches the archive only
 
 ```sh
 tg search messages [query] [options]

@@ -36,14 +36,39 @@ cuenta por fuente, y así `files search notes budget --source import:handbook` e
 | `.vtt`, `.srt` | Una transcripción: una línea `Name: text` por intervención, como la guarda [Fuentes que añades a mano](./sources.md#add-a-source). Los tiempos y los hablantes van a `metadata.transcript` |
 | `.wav`, `.mp3`, `.m4a`, `.ogg`, `.opus`, `.flac` | Con `--transcribe`, lo que se dijo, reconocido en este ordenador ([Grabaciones](#recordings)). Sin esa opción, la grabación se omite |
 | `.json`, `.jsonl` indicado por sí solo | Registros, tal como los lee `wcat records import` ([Integraciones propias](#custom-integrations)) |
+| Una exportación conocida: Telegram, un calendario, contactos, contactos de LinkedIn | Se omite, con el comando que la lee ([Exportaciones de otras aplicaciones](#exports-of-other-apps)) |
 
 Files recorre la carpeta y sus subcarpetas. Deja fuera los nombres que empiezan por `.` (`.git`, `.obsidian`). La
-respuesta lista en `skipped` cada otro archivo que no importó, con el motivo: un tipo de archivo sin lector, un
-archivo que no es texto UTF-8, un archivo vacío o un enlace simbólico.
+respuesta lista en `skipped` cada otro archivo que no importó, con el motivo: un tipo de archivo sin lector, una
+exportación conocida que lee otro comando, un archivo que no es texto UTF-8, un archivo vacío o un enlace simbólico.
 
 En lugar de una carpeta puedes indicar un solo archivo `.txt` o `.md`. Su documento se identifica solo por el nombre
 del archivo, así que dos archivos con el mismo nombre de carpetas distintas son un solo documento. En ese caso, importa
 su carpeta.
+
+## Exportaciones de otras aplicaciones
+
+Algunas exportaciones contienen mensajes, eventos o contactos, no documentos. Files no las importa: omite cada una, y
+el motivo en `skipped`, en la respuesta de texto y en `--json`, indica el comando que la lee, con la ruta completa del
+archivo, entre comillas si contiene un espacio. Files las reconoce por el comienzo del archivo, que lee en este
+ordenador. Un archivo que no empieza como la exportación se trata como cualquier otro archivo de su tipo.
+
+| Exportación | Se reconoce por | El motivo indica |
+|---|---|---|
+| `result.json` de Telegram Desktop, en JSON | `about` y luego una sección como `personal_information` o `chats`, o `type`, `id` y `messages` de un chat | `tg <profile> import <file>` |
+| Un calendario, `.ics` | `BEGIN:VCALENDAR` | `wcat records import <file> --account import:<name>` |
+| Contactos, `.vcf` | `BEGIN:VCARD` | `wcat records import <file> --account import:<name>` |
+| Contactos de LinkedIn, un `.csv` | Una primera línea `Notes:` y la cabecera `First Name,Last Name,URL` | `wcat records import <its folder> --account import:linkedin`, o el propio archivo cuando no hay `messages.csv`, `Profile.csv` ni `Invitations.csv` a su lado |
+
+- **El perfil y el nombre de la cuenta los rellenas tú.** Files nunca elige uno.
+- **De un archivo de LinkedIn solo se omiten los contactos.** Sus otros CSV, como `messages.csv`, son documentos como
+  cualquier CSV. `wcat records import` lee todo el archivo, mensajes incluidos, así que importa el archivo con uno de
+  los dos, no con ambos, o las mismas palabras se guardan dos veces.
+- **Un chat de WhatsApp en `.txt` es un documento**, como cualquier archivo de texto.
+- **Un archivo importado antes como documento se queda.** Files conserva el documento aunque ya no importe su
+  archivo. Bórralo con un registro `delete` ([Integraciones propias](#custom-integrations)).
+- Una exportación de Telegram indicada por sí sola se omite igual, no se rechaza como archivo de registros. Un archivo
+  de stdin (`-`) siempre se lee como registros.
 
 ## Grabaciones
 
@@ -87,6 +112,26 @@ momento en que empieza en la grabación:
 
 `--dry-run` lee todos los archivos y planifica la importación sin escribir nada. Mientras se ejecuta, bloquea la
 escritura en el almacén. `--json` muestra el recibo para un script.
+
+## Una carpeta sobre ti o tu empresa
+
+```sh
+files import ~/Docs/Northwind --account import:northwind-docs --subject organization:12
+files import ~/Docs/Me --account import:my-docs --subject person:me
+```
+
+`--subject` dice de quién habla la carpeta: de ti (`person:me` o tu `person:<id>`) o de una organización. La carpeta
+aparece entonces en `wcat owner show`, bajo ti o bajo esa empresa, con su ruta y su número de documentos, así que un
+agente la encuentra antes de escribir por ti. Files guarda la ruta de la carpeta con la cuenta, y volver a ejecutar el
+mismo comando lee la carpeta de nuevo.
+
+- **La carpeta de una empresa es de trabajo.** La cuenta se une a la organización, lo que la convierte en una cuenta
+  `work`. Tu propia carpeta conserva el ámbito de la cuenta.
+- **Solo tú vinculas una carpeta.** El `--subject` de un agente se guarda como propuesta: ningún perfil lo muestra, y
+  Files no guarda ninguna ruta ni mueve ninguna cuenta hasta que ejecutes tú mismo la misma importación.
+- `--subject` acepta una carpeta importada en una cuenta `import:<name>`. Un archivo de registros (`.json`, `.jsonl`,
+  `-`), un solo archivo, otra cuenta y un sujeto que el almacén no tiene se rechazan antes de leer nada. `--dry-run` no
+  escribe ningún vínculo ni ninguna ruta.
 
 ## Qué se guarda
 
