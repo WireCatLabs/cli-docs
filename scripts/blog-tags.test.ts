@@ -1,3 +1,6 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
 import { describe, expect, it } from "vitest"
 import {
   type BlogTag,
@@ -17,7 +20,7 @@ const tag = (id: string, aliases: string[], label = id): BlogTag => ({
   label: { en: label, ru: label, es: label },
   description: { en: "d", ru: "d", es: "d" },
 })
-const post = { title: "T", description: "D", date: "2026-10-27" }
+const post = { title: "T", description: "D", date: "2026-10-27", draft: true }
 
 describe("blog tag registry", () => {
   it("is valid", () => {
@@ -57,7 +60,28 @@ describe("blog tag registry", () => {
       '"description" is required',
       '"date" is required',
       '"tags" needs at least one tag',
+      '"cover" is required unless "draft" is true: make one as design/blog-covers/README.md says',
     ])
+  })
+
+  it("refuses a published post with no cover, and a cover file that is not there", () => {
+    const published = { ...post, tags: ["cli"], draft: false }
+    expect(frontmatterProblems({ ...post, tags: ["cli"] }).problems).toEqual([])
+    expect(frontmatterProblems(published).problems).toEqual([
+      '"cover" is required unless "draft" is true: make one as design/blog-covers/README.md says',
+    ])
+    expect(frontmatterProblems({ ...published, cover: "./cover.jpg", coverAlt: "A" }).problems).toEqual([])
+
+    const directory = mkdtempSync(join(tmpdir(), "blog-covers-"))
+    mkdirSync(join(directory, "a-post"))
+    const frontMatter = `---\ntitle: T\ndescription: D\ndate: 2026-10-27\ntags: [cli]\ncover: ./cover.jpg\ncoverAlt: A\n---\n`
+    writeFileSync(join(directory, "a-post", "index.md"), frontMatter)
+    expect(blogFrontmatters(directory)[0].problems).toEqual([
+      `cover file ${join("a-post", "cover.jpg")} is missing: see design/blog-covers/README.md`,
+    ])
+    writeFileSync(join(directory, "a-post", "cover.jpg"), "")
+    expect(blogFrontmatters(directory)[0].problems).toEqual([])
+    rmSync(directory, { recursive: true })
   })
 
   it("checks author, series and glance against their registries", () => {
