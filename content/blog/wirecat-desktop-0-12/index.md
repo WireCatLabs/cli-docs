@@ -11,7 +11,7 @@ draft: false
 
 WireCat Desktop installs the WireCat tools, signs you in and gives your AI agent your chats, mail, meetings, documents and notes. It all stays on your computer. You no longer have to explain to your agent every time who you are and what your company does. You write it once, and every agent you connect reads it before it writes for you.
 
-Ask your agent to draft a proposal for a client or a reply to a supplier, and it starts from your role and from that company's history: who works there, which deals are open, what was said last. And a company that sits in two CRMs, or in a CRM and an import, is now one record, and you can see what it was built from. From 0.9 to 0.12 Desktop also got quick search from any program, memo became wcat, and tools take much less disk space.
+Ask your agent to draft a proposal for a client or a reply to a supplier, and it can start from your role and from that company's history: who works there, which deals are open, what was said last. And a company that sits in two CRMs, or in a CRM and an import, is now one record, and you can see what it was built from. From 0.9 to 0.12 Desktop also got quick search from any program, memo became wcat, and tools take much less disk space.
 
 These last days I mostly worked on companies, so I start with them.
 
@@ -41,7 +41,7 @@ The same works in the terminal. With `wcat owner show` an agent gets who you are
 wcat owner organizations update organization:12 --remove-domain old-site.example
 ```
 
-Only you can change this. An agent in a terminal has to add `--as-owner`, and the command then asks you for permission, and over MCP an agent can only read. Details are on the [Your data](/docs/your-data) page.
+Only you can change this. An agent in a terminal has to add `--as-owner`, and the command then asks you for permission, and over MCP an agent can only read. Details are on the [Your data](/en/docs/your-data) page.
 
 ## 2. Every company has its own page
 
@@ -142,6 +142,6 @@ By default everything is still transcribed locally and nothing leaves your compu
 
 If you already have Desktop, the app offers the update itself. If you're new, download WireCat from [wirecat.dev/download](/en/download) for macOS, Windows or Linux. Quick search needs wcat, and search from the first letter needs wcat 3.5 or newer. Company pages need wcat 3.10.14 or newer, and Desktop offers that update too. At a terminal, `wcat upgrade` updates wcat.
 
-The [Desktop guide](/en/docs/desktop) covers each page, every version from 0.9.0 to 0.12.6 has its own [release notes on GitHub](https://github.com/WireCatLabs/wirecat-desktop/releases), and tool changes are in their CHANGELOGs: [wcat](https://github.com/WireCatLabs/wirecat/blob/main/CHANGELOG.md), [files](https://github.com/WireCatLabs/files-cli), [Bitrix24](https://github.com/WireCatLabs/bitrix24-cli/blob/main/CHANGELOG.md), [amoCRM](https://github.com/WireCatLabs/amo-cli/blob/main/CHANGELOG.md), [Zoom](https://github.com/WireCatLabs/zoom-cli/blob/main/CHANGELOG.md) and [Beeline](https://github.com/WireCatLabs/beeline-cli/blob/main/CHANGELOG.md).
+The [Desktop guide](/en/docs/desktop) covers each page, every version from 0.9.0 to 0.12.6 has its own [release notes on GitHub](https://github.com/WireCatLabs/wirecat-desktop/releases), and tool changes are in their CHANGELOGs: [wcat](https://github.com/WireCatLabs/wirecat/blob/main/CHANGELOG.md), [files](https://github.com/WireCatLabs/files-cli/blob/main/CHANGELOG.md), [Bitrix24](https://github.com/WireCatLabs/bitrix24-cli/blob/main/CHANGELOG.md), [amoCRM](https://github.com/WireCatLabs/amo-cli/blob/main/CHANGELOG.md), [Zoom](https://github.com/WireCatLabs/zoom-cli/blob/main/CHANGELOG.md) and [Beeline](https://github.com/WireCatLabs/beeline-cli/blob/main/CHANGELOG.md).
 
 If your companies merged the wrong way, tell me on [Discord](https://discord.gg/DebENqbRrJ) or on [GitHub](https://github.com/WireCatLabs/wirecat-desktop/issues). I will tune the merge rules on real cases. Ideas for what to build next go on [the ideas page](/en/ideas). I read all of it.
