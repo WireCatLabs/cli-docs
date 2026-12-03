@@ -1,7 +1,15 @@
 import { rehypeCodeDefaultOptions } from "fumadocs-core/mdx-plugins"
 import { applyMdxPreset } from "fumadocs-mdx/config"
 import { defineCollections } from "fumadocs-mdx/macro"
-import { type BlogLocale, blogAuthors, blogFrontmatterSchema, blogLocales, blogSeries, blogTags } from "./blog-schema"
+import {
+  type BlogLocale,
+  blogAuthors,
+  blogFrontmatterSchema,
+  blogLocales,
+  blogSeries,
+  blogTags,
+  isPublished,
+} from "./blog-schema"
 import { rehypeCodeAccessibility } from "./rehype-code-accessibility"
 import { remarkBlogCover, remarkBlogFigures } from "./remark-blog-cover"
 
@@ -68,7 +76,7 @@ const all: BlogPost[] = collection.entries
   })
   .toSorted((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
 
-const visible = all.filter((post) => showDrafts || !post.draft)
+const visible = all.filter((post) => showDrafts || isPublished(post))
 
 export const blogPosts = (lang: string) => visible.filter((post) => post.lang === lang)
 export const blogPost = (lang: string, slug: string) => visible.find((post) => post.lang === lang && post.slug === slug)
