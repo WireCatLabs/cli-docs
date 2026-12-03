@@ -48,9 +48,40 @@ export type Words = {
 // From each pinned release's `engines.node`; every tool also accepts 24+.
 export const nodeMinimum = (tool: string) => (tool === "tg" ? "22.19" : "22.16")
 
-// drive, wcat and zm have no `setup`; each request follows that tool's own first steps.
+// These tools have no `setup`: they sign in with `session start`, so the default request would name a missing command.
+const sessionSignIn = new Set(["ydisk", "notion", "gcal", "mail", "attio", "wordpress", "linear"])
+
+const sessionPrompts: Record<string, (tool: string, pkg: string) => string> = {
+  en: (
+    tool,
+    pkg,
+  ) => `Install ${tool} with npm install -g ${pkg}. Before that, check Node.js 22.16+ (22.x) or 24+ and npm.
+Read https://wirecat.dev/en/docs/${tool}/installation and ${tool} session start --help, then help me sign in with ${tool} personal session start (personal is a profile name; any name works).
+Run ${tool} doctor and suggest next steps.
+At the end, offer to install the ${tool} skill for my agent: ${tool} skill install --for all.`,
+  ru: (
+    tool,
+    pkg,
+  ) => `Установи ${tool} через npm install -g ${pkg}. Перед этим проверь Node.js 22.16+ (ветка 22.x) или 24+ и npm.
+Прочитай https://wirecat.dev/ru/docs/${tool}/installation и ${tool} session start --help, затем помоги войти командой ${tool} personal session start (personal — имя профиля, подойдет любое).
+Выполни ${tool} doctor и предложи следующие шаги.
+В конце предложи установить ${tool} skill для моего агента: ${tool} skill install --for all.`,
+  es: (
+    tool,
+    pkg,
+  ) => `Instala ${tool} con npm install -g ${pkg}. Antes, comprueba Node.js 22.16+ (rama 22.x) o 24+ y npm.
+Lee https://wirecat.dev/es/docs/${tool}/installation y ${tool} session start --help, y ayúdame a iniciar sesión con ${tool} personal session start (personal es un nombre de perfil; sirve cualquiera).
+Ejecuta ${tool} doctor y propone los siguientes pasos.
+Al terminar, ofrece instalar el skill de ${tool} para mi agente: ${tool} skill install --for all.`,
+}
+
+// drive, files, wcat and zm have no `setup` either; each request follows that tool's own first steps.
 const toolPrompts: Record<string, Record<string, (pkg: string) => string>> = {
   en: {
+    files: (pkg) => `Install files with npm install -g ${pkg}. Before that, check Node.js 22.16+ (22.x) or 24+ and npm.
+Ask me which notes folder or Obsidian vault to add, then run files folders add with its path and files sync.
+Run files doctor and suggest next steps.
+At the end, offer to install the files skill for my agent: files skill install --for all.`,
     wa: (pkg) => `Install wa with npm install -g ${pkg}. First check Node.js 22.16+ (22.x) or 24+ and npm.
 Read https://wirecat.dev/en/docs/wa/installation and wa personal setup --help. Explain device linking and help me choose an account and profile name before running setup; personal is an example.
 I will scan the QR code from WhatsApp on my phone under Linked devices. The phone sends history in parts for a few minutes, only while WhatsApp is open on it: keep it open, and right after linking run wa personal server install and wa personal server start so serve saves the later parts.
@@ -61,14 +92,20 @@ Warn me first: Google may refuse the sign-in through the WireCat app or stop it 
 Check that the profile was saved with drive session list --json.
 Then help me choose a first folder (drive personal folders --help) and import it with drive personal sync.`,
     wcat: (pkg) => `Install wcat with npm install -g ${pkg}. Before that, check Node.js 22.16+ (22.x) or 24+ and npm.
+The install adds only wcat-wirecat. Run wcat-wirecat skill install --for all once: this first start adds the wcat command and gives my agent its skill.
 Run wcat doctor: it lists what needs attention and the command that fixes each. Help me work through it.
-Read wcat --help and suggest next steps for my notes and mail.
-At the end, offer to install the wcat skill for my agent: wcat skill install --for all.`,
+Read wcat --help and suggest next steps for my notes and mail.`,
     zm: (pkg) => `Install zm with npm install -g ${pkg}. Before that, check Node.js 22.16+ (22.x) or 24+ and npm.
 Run zm doctor. Read https://wirecat.dev/en/docs/zm/installation and zm personal session start --help, then help me log in with zm personal session start (personal is the profile name; ask me if I want another).
 At the end, offer to install the zm skill for my agent: zm skill install --for all.`,
   },
   ru: {
+    files: (
+      pkg,
+    ) => `Установи files через npm install -g ${pkg}. Перед этим проверь Node.js 22.16+ (ветка 22.x) или 24+ и npm.
+Спроси, какую папку заметок или хранилище Obsidian добавить, затем выполни files folders add с ее путем и files sync.
+Выполни files doctor и предложи следующие шаги.
+В конце предложи установить files skill для моего агента: files skill install --for all.`,
     wa: (pkg) => `Установи wa через npm install -g ${pkg}. Сначала проверь Node.js 22.16+ (ветка 22.x) или 24+ и npm.
 Прочитай https://wirecat.dev/ru/docs/wa/installation и wa personal setup --help. Объясни привязку устройства и помоги выбрать аккаунт и имя профиля до запуска настройки; personal — пример.
 Я отсканирую QR-код в WhatsApp на телефоне, в разделе связанных устройств. Телефон присылает историю частями несколько минут и только пока на нем открыт WhatsApp: я держу его открытым, а сразу после связывания выполни wa personal server install и wa personal server start, чтобы serve сохранил остальные части.
@@ -83,14 +120,18 @@ At the end, offer to install the zm skill for my agent: zm skill install --for a
     wcat: (
       pkg,
     ) => `Установи wcat через npm install -g ${pkg}. Перед этим проверь Node.js 22.16+ (ветка 22.x) или 24+ и npm.
+Установка добавляет только wcat-wirecat. Один раз выполни wcat-wirecat skill install --for all: первый запуск добавит команду wcat и поставит навык моему агенту.
 Выполни wcat doctor: он перечисляет, что требует внимания, и команду, которая это исправляет. Помоги пройти по списку.
-Прочитай wcat --help и предложи следующие шаги для моих заметок и почты.
-В конце предложи установить wcat skill для моего агента: wcat skill install --for all.`,
+Прочитай wcat --help и предложи следующие шаги для моих заметок и почты.`,
     zm: (pkg) => `Установи zm через npm install -g ${pkg}. Перед этим проверь Node.js 22.16+ (ветка 22.x) или 24+ и npm.
 Выполни zm doctor. Прочитай https://wirecat.dev/ru/docs/zm/installation и zm personal session start --help, затем помоги войти командой zm personal session start (personal — имя профиля; спроси, нужно ли другое).
 В конце предложи установить zm skill для моего агента: zm skill install --for all.`,
   },
   es: {
+    files: (pkg) => `Instala files con npm install -g ${pkg}. Antes, comprueba Node.js 22.16+ (rama 22.x) o 24+ y npm.
+Pregúntame qué carpeta de notas o bóveda de Obsidian añadir, y ejecuta files folders add con su ruta y files sync.
+Ejecuta files doctor y propone los siguientes pasos.
+Al terminar, ofrece instalar el skill de files para mi agente: files skill install --for all.`,
     wa: (pkg) => `Instala wa con npm install -g ${pkg}. Primero comprueba Node.js 22.16+ (rama 22.x) o 24+ y npm.
 Lee https://wirecat.dev/es/docs/wa/installation y wa personal setup --help. Explica la vinculación del dispositivo y ayúdame a elegir cuenta y nombre de perfil antes de configurar; personal es un ejemplo.
 Escanearé el QR desde Dispositivos vinculados en WhatsApp en mi teléfono. El teléfono envía el historial por partes durante unos minutos y solo mientras WhatsApp está abierto: lo mantendré abierto, y justo después de vincular ejecuta wa personal server install y wa personal server start para que serve guarde las partes que llegan después.
@@ -101,9 +142,9 @@ Avísame antes: Google puede rechazar el acceso con la aplicación de WireCat o 
 Comprueba que el perfil se guardó con drive session list --json.
 Después ayúdame a elegir una primera carpeta (drive personal folders --help) e importarla con drive personal sync.`,
     wcat: (pkg) => `Instala wcat con npm install -g ${pkg}. Antes, comprueba Node.js 22.16+ (rama 22.x) o 24+ y npm.
+La instalación solo añade wcat-wirecat. Ejecuta una vez wcat-wirecat skill install --for all: ese primer arranque añade el comando wcat y da el skill a mi agente.
 Ejecuta wcat doctor: indica lo que necesita atención y el comando que lo arregla. Ayúdame a recorrer la lista.
-Lee wcat --help y propone los siguientes pasos para mis notas y mi correo.
-Al terminar, ofrece instalar el skill de wcat para mi agente: wcat skill install --for all.`,
+Lee wcat --help y propone los siguientes pasos para mis notas y mi correo.`,
     zm: (pkg) => `Instala zm con npm install -g ${pkg}. Antes, comprueba Node.js 22.16+ (rama 22.x) o 24+ y npm.
 Ejecuta zm doctor. Lee https://wirecat.dev/es/docs/zm/installation y zm personal session start --help, y ayúdame a iniciar sesión con zm personal session start (personal es el nombre del perfil; pregúntame si quiero otro).
 Al terminar, ofrece instalar el skill de zm para mi agente: zm skill install --for all.`,
@@ -166,6 +207,7 @@ Verify node --version and npm --version, then continue setting up the messenger.
       timing: "Allow about 5 minutes for setup. Downloading chat history is a separate step and may take longer.",
       prompt: (tool, pkg) =>
         toolPrompts.en[tool]?.(pkg) ??
+        (sessionSignIn.has(tool) ? sessionPrompts.en(tool, pkg) : undefined) ??
         `Install ${tool} with npm install -g ${pkg}.
 Read ${tool} setup --help, explain the steps and allow about five minutes, then help me run ${tool} personal setup (personal is a profile name; any name works).
 Run ${tool} personal doctor and suggest next steps.
@@ -223,6 +265,7 @@ At the end, offer to install the ${tool} skill for my agent.`,
         "На настройку заложите около 5 минут. Скачивание истории чатов — отдельный шаг, который может занять больше времени.",
       prompt: (tool, pkg) =>
         toolPrompts.ru[tool]?.(pkg) ??
+        (sessionSignIn.has(tool) ? sessionPrompts.ru(tool, pkg) : undefined) ??
         `Установи ${tool} через npm install -g ${pkg}.
 Прочитай ${tool} setup --help, предупреди о шагах и что понадобится около пяти минут, затем помоги выполнить ${tool} personal setup (personal — имя профиля, подойдет любое).
 Выполни ${tool} personal doctor и предложи следующие шаги.
@@ -280,6 +323,7 @@ Verifica node --version y npm --version y continúa con la configuración del se
         "Reserva unos 5 minutos para la configuración. Descargar el historial es un paso separado y puede tardar más.",
       prompt: (tool, pkg) =>
         toolPrompts.es[tool]?.(pkg) ??
+        (sessionSignIn.has(tool) ? sessionPrompts.es(tool, pkg) : undefined) ??
         `Instala ${tool} con npm install -g ${pkg}.
 Lee ${tool} setup --help, explica los pasos y que harán falta unos cinco minutos, y ayúdame a ejecutar ${tool} personal setup (personal es un nombre de perfil; sirve cualquiera).
 Ejecuta ${tool} personal doctor y propone los siguientes pasos.
