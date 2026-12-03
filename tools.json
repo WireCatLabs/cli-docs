@@ -57,9 +57,9 @@
     "lang": "en",
     "docsRef": "v0.81.0",
     "summary": {
-      "en": "Import selected Google folders, search documents locally and keep tags, notes and source-backed memories.",
-      "ru": "Импортируйте выбранные папки Google, ищите документы локально и сохраняйте теги, заметки и записи памяти с источниками.",
-      "es": "Importa carpetas de Google, busca documentos localmente y conserva etiquetas, notas y recuerdos con fuentes."
+      "en": "Search the Google Drive folders you choose on your computer, with a link to each document, and let your AI agent change a Doc or a Sheet when you allow it.",
+      "ru": "Ищите по выбранным папкам Google Drive на своем компьютере, со ссылкой на каждый документ, а ИИ-агент поправит документ или таблицу Google, когда вы разрешите.",
+      "es": "Busca en las carpetas de Google Drive que elijas, en tu ordenador y con el enlace a cada documento, y deja que tu agente de IA cambie un documento o una hoja de cálculo cuando lo permitas."
     }
   },
   {

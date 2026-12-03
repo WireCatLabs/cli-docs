@@ -2,7 +2,7 @@ export const driveDescriptions: Record<string, Record<string, string>> = {
   en: {
     remote:
       "Connect browser agents to Google Drive through an HTTPS tunnel, with an access-code login and profile permissions.",
-    index: "Manage Google Drive, import documents and search your local copy with tags, notes and linked memories.",
+    index: "Search the Google Drive folders you choose on your computer, and let your agent change a Doc or a Sheet.",
     installation:
       "Google Drive CLI setup: agent or npm installation, WireCat browser sign-in and a first folder search.",
     usage: "Import Google Drive folders, refresh cached documents and attach local context without editing originals.",
@@ -23,7 +23,7 @@ export const driveDescriptions: Record<string, Record<string, string>> = {
   },
   ru: {
     remote: "Подключите агента в браузере к Google Drive через HTTPS-туннель с кодом входа и правами профиля.",
-    index: "Управляйте Google Drive, импортируйте документы и ищите в локальной копии с тегами, заметками и памятью.",
+    index: "Ищите по выбранным папкам Google Drive на компьютере, а агент поправит документ или таблицу Google.",
     installation: "Настройка Google Drive CLI: установка с агентом или через npm, вход через WireCat и поиск в папке.",
     usage:
       "Импортируйте папки Google Drive, обновляйте локальные документы и добавляйте контекст без изменения оригиналов.",
@@ -46,7 +46,7 @@ export const driveDescriptions: Record<string, Record<string, string>> = {
     remote:
       "Conecta agentes del navegador a Google Drive por un túnel HTTPS, con código de acceso y permisos del perfil.",
     index:
-      "Gestiona Google Drive, importa documentos y busca en tu copia local con etiquetas, notas y recuerdos vinculados.",
+      "Busca en las carpetas de Google Drive que elijas, en tu ordenador, y deja que tu agente cambie un documento o una hoja.",
     installation:
       "Configura Google Drive CLI: instalación con un agente o npm, acceso con WireCat y búsqueda en una carpeta.",
     usage: "Importa carpetas Google Drive, actualiza documentos locales y añade contexto sin editar originales.",

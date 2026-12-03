@@ -1,3 +1,4 @@
+// "memo" stays the key the ideas API stores; the board labels it wcat.
 export const ideaTools = ["tg", "max", "wa", "mail", "gcal", "drive", "zm", "memo", "desktop", "other"] as const
 export const ideaStatuses = ["new", "planned", "in_progress", "done", "not_planned"] as const
 export const ideaSorts = ["top", "trending", "new"] as const

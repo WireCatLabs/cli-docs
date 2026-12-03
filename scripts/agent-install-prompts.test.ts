@@ -19,8 +19,13 @@ describe("agent installation requests", () => {
 
     it.each([
       ["drive", "drive personal session start"],
-      ["wcat", "wcat doctor"],
+      ["wcat", "wcat-wirecat skill install --for all"],
       ["zm", "zm personal session start"],
+      ["files", "files folders add"],
+      ...["ydisk", "notion", "gcal", "mail", "attio", "wordpress", "linear"].map((tool) => [
+        tool,
+        `${tool} personal session start`,
+      ]),
     ])(`${lang}: asks %s only for commands it has`, (tool, first) => {
       const prompt = wordsFor(lang).onboarding.prompt(tool, `@wirecat/${tool}-cli`)
       expect(prompt).toContain(first)

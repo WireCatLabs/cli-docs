@@ -111,7 +111,7 @@ for (const lang of ["en", "ru", "es"]) {
     const labels =
       lang === "ru"
         ? {
-            "Switch to dark theme": "Включить тёмную тему",
+            "Switch to dark theme": "Включить темную тему",
             "Copy this request": "Скопировать запрос",
             "Show the next messages": "Показать следующие сообщения",
             "Show the final follow-up": "Показать последнее продолжение",

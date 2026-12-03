@@ -138,7 +138,6 @@
     "pageDescriptions": {
       "ydisk/compare": "Compare ydisk with the Yandex Disk MCP server, rclone, Yandex Disk for Linux and yandex-disk-mcp by the job you want done, with sources and a date.",
       "gcal": "Google Calendar MCP server and CLI. Keep your events on your computer, search them offline and let your AI agent read your schedule before it plans.",
-      "memo": "wcat is one MCP server for your notes, Obsidian vault, mail and Telegram or MAX chats. Your AI agent searches them in one place and cites each source.",
       "b24": "Bitrix24 MCP server and CLI. Your AI agent reads and updates deals, leads, contacts and companies, and a local copy lets you search the CRM offline.",
       "pbx": "Asterisk and FreePBX MCP server. Calls are transcribed on your computer, and your AI agent links each caller to their chats, mail and CRM records.",
       "tg/mcp": "Set up the Telegram MCP server in Claude Desktop, Cursor or another MCP app, choose what the agent may read or send, and check the tools it gets.",
@@ -288,7 +287,6 @@
     "pageDescriptions": {
       "ydisk/compare": "Сравнение ydisk с MCP-сервером Яндекс Диска, rclone, Яндекс Диском для Linux и yandex-disk-mcp по задачам, с источниками и датой проверки.",
       "gcal": "MCP-сервер и CLI для Google Calendar. События хранятся на вашем компьютере, поиск работает без интернета, а ИИ-агент учитывает ваше расписание.",
-      "memo": "wcat - один MCP-сервер для заметок, хранилища Obsidian, почты и чатов Telegram и MAX. ИИ-агент ищет по ним в одном месте и указывает источник.",
       "b24": "MCP-сервер и CLI для Битрикс24. ИИ-агент читает и меняет сделки, лиды, контакты и компании, а локальная копия позволяет искать по CRM без интернета.",
       "pbx": "MCP-сервер для Asterisk и FreePBX. Звонки расшифровываются на вашем компьютере, а ИИ-агент связывает звонящего с его чатами, письмами и записями в CRM.",
       "tg/mcp": "Подключите MCP-сервер Telegram к Claude Desktop, Cursor или другому MCP-приложению, выберите, что агенту можно читать и отправлять, и проверьте его инструменты.",
@@ -436,7 +434,6 @@
     "pageDescriptions": {
       "ydisk/compare": "Compara ydisk con el servidor MCP de Yandex Disk, rclone, Yandex Disk para Linux y yandex-disk-mcp según el trabajo que quieres hacer, con fuentes y fecha.",
       "gcal": "Servidor MCP y CLI para Google Calendar. Guarda tus eventos en el ordenador, búscalos sin conexión y deja que tu agente de IA consulte tu agenda antes de planificar.",
-      "memo": "wcat es un servidor MCP para tus notas, tu bóveda de Obsidian, el correo y los chats de Telegram o MAX. Tu agente de IA busca en todo a la vez y cita cada fuente.",
       "b24": "Servidor MCP y CLI para Bitrix24. Tu agente de IA lee y actualiza negocios, prospectos, contactos y empresas, y una copia local permite buscar en el CRM sin conexión.",
       "pbx": "Servidor MCP para Asterisk y FreePBX. Las llamadas se transcriben en tu ordenador y tu agente de IA vincula a cada persona con sus chats, correos y registros del CRM.",
       "tg/mcp": "Configura el servidor MCP de Telegram en Claude Desktop, Cursor u otra app MCP, elige qué puede leer o enviar el agente y revisa las herramientas que recibe.",
