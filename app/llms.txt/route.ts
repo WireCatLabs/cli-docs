@@ -57,7 +57,7 @@ export function GET() {
   const text = [
     `# ${appName}`,
     "",
-    "> Command line tools that connect an AI agent (Claude Code, Codex, Cursor, Gemini CLI) to the user's chats, mail, meetings, phone calls, CRM, issue tracker, website, documents, calendar and notes: Telegram, WhatsApp, Slack, MAX, email, Google Drive, Google Calendar, Google Meet, Zoom, Notion, Yandex Disk, Bitrix24, amoCRM, Attio, HubSpot, Asterisk, Linear, WordPress, notes folders and Obsidian vaults (Files), and wcat, which searches them together. Every link below is the page as Markdown.",
+    "> Command line tools that connect an AI agent (Claude Code, Codex, Cursor, Gemini CLI) to the user's chats, mail, meetings, phone calls, CRM, issue tracker, website, documents, calendar and notes: Telegram, WhatsApp, Slack, MAX, email, Google Drive, Google Calendar, Google Meet, Zoom, Notion, Yandex Disk, Bitrix24, amoCRM, Attio, HubSpot, Asterisk, Linear, GitHub, WordPress, notes folders and Obsidian vaults (Files), and wcat, which searches them together. Every link below is the page as Markdown.",
     "",
     `${siteUrl}/llms-full.txt is every English page in one file, without changelogs and the per-group command pages. The same pages exist in Russian and Spanish: insert the language after /llms.mdx/docs/, for example ${localized.join(" or ")}.`,
     "",

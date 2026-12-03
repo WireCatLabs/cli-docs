@@ -223,9 +223,9 @@ export async function fetchManifest(pkg: string): Promise<Manifest | null> {
   }
 }
 
-/** Four packages at a time: some are tens of megabytes. */
+/** Four packages at a time: some are tens of megabytes. A source distribution has no npm release to read yet. */
 export async function fetchManifests(tools: readonly Tool[]): Promise<Manifests> {
-  const queue = [...ours(tools)]
+  const queue = ours(tools).filter((tool) => tool.distribution !== "source")
   const out: [string, Manifest | null][] = []
   const worker = async () => {
     for (let t = queue.shift(); t; t = queue.shift()) out.push([t.name, await fetchManifest(t.package)])

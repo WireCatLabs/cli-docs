@@ -104,6 +104,7 @@ export const sidebarIcons = {
   amo: Handshake,
   wordpress: Newspaper,
   linear: SquareKanban,
+  gthb: SquareKanban,
   slk: MessageSquare,
   attio: Handshake,
   hubspot: Handshake,
@@ -271,7 +272,7 @@ const toolGroups = {
   meetingsCalls: { tools: ["zm", "google-meet", "telemost", "pbx", "beeline"], open: true, icon: Phone },
   documentsFiles: { tools: ["drive", "notion", "ydisk", "markdown"], open: true, icon: Files },
   sites: { tools: ["wordpress"], open: true, icon: Newspaper },
-  trackers: { tools: ["linear"], open: true, icon: SquareKanban },
+  trackers: { tools: ["linear", "gthb"], open: true, icon: SquareKanban },
 } as const
 
 export const toolGroupId = (group: string, lang: string) => `tools-${group}-${lang}`
@@ -362,7 +363,7 @@ export function unifiedDocsTree(tree: Root, lang = "en"): Root {
     }
     if (node.type !== "page") return node
     const slug =
-      /\/docs\/(tg|max|wa|drive|notion|gcal|mail|wcat|files|zm|ydisk|b24|amo|attio|hubspot|pbx|wordpress|linear|slk)\/?$/.test(
+      /\/docs\/(tg|max|wa|drive|notion|gcal|mail|wcat|files|zm|ydisk|b24|amo|attio|hubspot|pbx|wordpress|linear|slk|gthb)\/?$/.test(
         node.url,
       )
         ? "index"

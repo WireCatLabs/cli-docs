@@ -6,6 +6,7 @@ import { b24Descriptions } from "./b24-descriptions"
 import { driveDescriptions } from "./drive-descriptions"
 import { filesDescriptions } from "./files-descriptions"
 import { gcalDescriptions } from "./gcal-descriptions"
+import { githubDescriptions } from "./github-descriptions"
 import { hubspotDescriptions } from "./hubspot-descriptions"
 import { linearDescriptions } from "./linear-descriptions"
 import { mailDescriptions } from "./mail-descriptions"
@@ -155,6 +156,7 @@ export function documentationDescription(lang: string, slugs: string[], authored
     wcat: wcatDescriptions,
     notion: notionDescriptions,
     linear: linearDescriptions,
+    gthb: githubDescriptions,
     pbx: pbxDescriptions,
     slk: slackDescriptions,
     wa: whatsappDescriptions,

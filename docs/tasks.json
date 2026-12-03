@@ -444,6 +444,23 @@
     "families": { "linear": ["config", "doctor", "runs", "upgrade"] }
   },
   {
+    "id": "tracker-github-connect",
+    "pages": ["gthb/installation.md", "gthb/usage.md", "gthb/security.md"],
+    "families": { "gthb": ["session", "skill", "mcp"] }
+  },
+  {
+    "id": "tracker-github-read",
+    "pages": ["gthb/index.md", "gthb/commands.md"],
+    "families": {
+      "gthb": ["repos", "sync", "issues", "milestones", "users", "states", "labels", "documents", "api", "commands"]
+    }
+  },
+  {
+    "id": "tracker-github-upkeep",
+    "pages": ["gthb/configuration.md", "gthb/troubleshooting.md"],
+    "families": { "gthb": ["config", "doctor", "runs", "upgrade"] }
+  },
+  {
     "id": "messenger-slack-connect",
     "pages": ["slk/installation.md", "slk/usage.md", "slk/security.md"],
     "families": { "slk": ["session", "setup", "skill", "mcp"] }

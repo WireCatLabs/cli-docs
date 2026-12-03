@@ -1,0 +1,53 @@
+---
+title: "Historial de cambios"
+---
+
+Cambios destacados de `@wirecat/github-cli`. Una sección por versión, la más reciente primero.
+
+## 0.1.0 — 01.12.2026
+
+### Añadido
+
+- La primera versión, a partir de `@wirecat/cli-template` 0.41.0. Tres nombres de comando: `gthb`, `wcat-gthb` y
+  `wcat-github`.
+- `session start --owner <name>` acepta un token fine-grained de GitHub de solo lectura y lo comprueba con
+  `GET /user`, y antes muestra cómo crearlo. La cuenta es el host, el id de usuario y el propietario (el usuario u
+  organización cuyos repositorios lee el token). `GTHB_TOKEN` toma `GTHB_TOKEN_OWNER` a su lado. Un perfil que nunca
+  inició sesión responde `not_found` con el motivo `profile.unknown`.
+- `repos add|list|show|remove` elige los repositorios que copia un perfil. Un perfil lee un solo propietario. `repos add
+  --clone <dir>` guarda el clon del propietario para el historial de commits futuro. `repos show` responde desde este
+  ordenador: la descripción, los temas, la rama predeterminada y la ruta, la ref y el sha del README. `repos remove`
+  saca un repositorio de la selección: sus incidencias se quedan en la copia, salen de las listas y de la búsqueda, y
+  vuelven cuando `repos add` lo elige otra vez.
+- `sync`, `issues list|show|search`, `milestones list` y las listas de usuarios, estados y etiquetas, de los comandos
+  de gestor de incidencias de cli-core: incidencias, comentarios, etiquetas, hitos y asignados de los repositorios
+  elegidos, con cuatro estados por repositorio (abierta, cerrada como completada, como no planificada, como
+  duplicada). Cada repositorio tiene su propio cursor y su pasada de borrados, así que un repositorio que GitHub
+  rechaza no marca nada como borrado y aparece en `scopes.refused`. Un repositorio renombrado o movido es un hueco
+  marcado como movido, que se arregla con `repos add` y el nombre nuevo. Los demás se siguen sincronizando.
+- El README de cada repositorio elegido es un documento: `sync` lo copia junto a las incidencias y pregunta a GitHub con
+  el último ETag, así que un README sin cambios no gasta límite de peticiones. Lo leen `documents`, `search`,
+  `catalog`, las notas, las etiquetas, los recuerdos y los hechos. `status` muestra el estado de la sincronización del
+  README.
+- Después de las incidencias y los README, `sync` copia el código de los repositorios elegidos en el dominio de código
+  del almacén: pull requests con sus archivos, commits, revisiones, comentarios de línea y de conversación, ramas y
+  etiquetas, commits recorridos desde cada punta (nombres de archivo y número de líneas, nunca contenido ni diffs) y
+  releases. La primera sincronización lee los últimos 30 días, y las siguientes lo amplían en pasos de 30 días hasta
+  90 días. El informe está en `documents.code`.
+- `issues context` reúne una incidencia desde la copia: la ficha con los nombres de campo de `issues show`, los
+  comentarios más recientes, el hito, las etiquetas y el asignado, y lo que esta versión no copia. Encuentra una
+  incidencia por id, clave o referencia `tracker:`.
+- El grupo `api` a partir de la descripción REST de GitHub: solo operaciones de lectura, sin las que devuelven
+  contenido de archivos, archivos comprimidos, gists, registros, webhooks, variables de Actions, búsqueda de código, el
+  README y la LICENSE, anotaciones de check runs, errores de CODEOWNERS o recursos de Copilot Space. Las operaciones
+  cuyo parámetro de ruta se llama `version` lo aceptan como `--version-name`.
+
+### Seguridad
+
+- gthb acepta solo un fine-grained personal access token (`github_pat_`): `session start` y cada petición rechazan un
+  token clásico o de OAuth, también en `GTHB_TOKEN`, antes de enviar nada. Esos tokens pueden escribir en todos los
+  repositorios a los que el usuario tiene acceso.
+- El grupo `api` quita de cada respuesta los diffs, el texto y el resumen del informe de un check run, los secretos,
+  los enlaces de descarga, el `temp_clone_token` de un repositorio (una credencial de Git) y cualquier `payload`.
+- La descripción, la skill y la documentación dicen qué guarda `sync` de las personas: los autores de incidencias,
+  comentarios, pull requests y revisiones, y los nombres y direcciones de correo de los commits.
