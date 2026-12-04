@@ -1,6 +1,6 @@
 ---
 title: "Después de una llamada, el resumen llega solo a tu CRM, a Notion o a tu carpeta de notas"
-description: "Las reglas de grabaciones de WireCat ya se ejecutan. Una grabación nueva de una llamada o reunión pasa por tu prompt, y el resumen y las tareas salen como comentario en el CRM, página de Notion o archivo en una carpeta. WireCat Desktop tiene una página Grabaciones para ello, y dónde se transcriben las llamadas se elige ahora una sola vez para todas las herramientas."
+description: "Las reglas de grabaciones de WireCat ya se ejecutan. Una grabación nueva de una llamada o reunión pasa por tu prompt, y el resumen y las tareas salen como comentario en el CRM, página de Notion o archivo en una carpeta. WireCat Desktop tiene una página Grabaciones para ello, y dónde se transcriben las llamadas es ahora un solo ajuste compartido, que Zoom y Bitrix24 ya siguen."
 date: 2026-12-04
 tags: [release-notes, ai-agents]
 cover: ./cover.jpg
@@ -21,7 +21,7 @@ Una regla tiene 3 partes. Las fuentes son las herramientas y los perfiles cuyas 
 
 Hay 5 prompts listos, en inglés y en ruso, por ejemplo un resumen de llamada, una nota para el CRM o un acta de reunión. Puedes cambiarlos o escribir el tuyo. Un prompt es una plantilla Liquid que recibe la transcripción, los participantes, el cliente, etc.
 
-Por defecto un paso usa el modelo que elegiste en WireCat como modelo de IA compartido. También puedes dejar un paso a tu agente. Entonces WireCat no llama a ningún modelo, el paso espera al agente, y Claude Code o Codex lee el prompt y escribe la respuesta:
+Por defecto un paso usa el modelo que elegiste en WireCat como modelo de IA compartido. También puedes dejar un paso a tu agente. Entonces WireCat no llama a ningún modelo, y el paso espera hasta que tu agente lo complete. Claude Code o Codex lee el prompt y escribe la respuesta cuando se lo pides, o con un horario:
 
 ```bash
 wcat recordings list status:pending
@@ -35,11 +35,11 @@ En Desktop la regla se arma en el editor de la página **Grabaciones**, en la pe
 
 ![La pestaña Reglas de la página Grabaciones: la regla follow ups toma llamadas de Beeline, tiene 2 pasos, 4 lugares para el resultado y un límite diario de 1.000.000 de tokens](./rules.webp "El procesamiento está apagado hasta que tú lo enciendas.")
 
-Nada se ejecuta hasta que enciendes el procesamiento, con el interruptor **Procesar grabaciones automáticamente** o con `wcat recordings start`. Desde entonces, cada 15 minutos cada regla activa toma las grabaciones que llegaron después de crearla. Las grabaciones antiguas no las toca, para eso está `wcat recordings rules run "sales calls" --since 30d`. Si una llamada todavía no tiene transcripción, la hace la herramienta de la que vino la llamada.
+Nada se ejecuta hasta que enciendes el procesamiento, con el interruptor **Procesar grabaciones automáticamente** o con `wcat recordings start`. Desde entonces, cada 15 minutos cada regla activa toma las grabaciones que llegaron después de crearla. Las grabaciones antiguas no las toca, para eso está `wcat recordings rules run "sales calls" --since 30d`. Si una llamada de Beeline o Asterisk todavía no tiene transcripción, WireCat le pide a su herramienta que la haga.
 
 ## Adónde va el resumen
 
-**CRM.** El resumen se convierte en un comentario en el contacto del cliente en HubSpot, Attio, Bitrix24 o amoCRM, y con `"on": "contact+deal"` también en su trato. Las tareas de la llamada se crean en HubSpot y Attio. Bitrix24 y amoCRM, por ahora, solo aceptan el comentario. WireCat usa el contacto vinculado a la persona de la llamada. Si no hay tal contacto, o hay 2, no se envía nada, y el registro dice por qué y qué comando lista los contactos.
+**CRM.** El resumen se convierte en un comentario en el contacto del cliente en HubSpot, Attio, Bitrix24 o amoCRM. Con `"on": "contact+deal"` también va al trato, si el contacto tiene un solo trato abierto. Las tareas de la llamada se crean en HubSpot y Attio. Bitrix24 y amoCRM, por ahora, solo aceptan el comentario. WireCat usa el contacto vinculado a la persona de la llamada. Si no se sabe quién es el cliente, o no hay tal contacto, o hay más de uno, no se envía nada, y el registro dice por qué y qué comando lista los contactos. También hace falta la herramienta de WireCat para ese CRM, con permiso para crear comentarios, o el envío en segundo plano falla y el registro dice qué ajuste cambiar.
 
 **Notion.** El resumen se convierte en una página nueva bajo la página que elegiste, o en una fila nueva de una base de datos.
 
@@ -51,7 +51,7 @@ Cada comentario, página o archivo se envía una sola vez. Si un lugar no acepta
 
 Si enviar al CRM sin mirar te da reparo, activa **Preguntarme primero** en la regla. Entonces todo, salvo WireCat, te espera en la pestaña **Grabaciones**. Ves exactamente qué saldría y pulsas **Enviar** o **Descartar**. Y si el agente escribió casi lo que necesitas, puedes editar el texto antes de enviarlo, y el registro muestra que fue editado.
 
-![La ventana Editar antes de enviar: un resumen de llamada y una tarea que puedes cambiar, y un botón Enviar](./edit-proposal.webp "Editas el texto y lo envías, el registro lo marca como editado.")
+![La ventana Editar antes de enviar a una carpeta: un resumen de llamada y un próximo paso que puedes cambiar, y un botón Enviar](./edit-proposal.webp "Editas el texto y lo envías, el registro lo marca como editado.")
 
 Sin Desktop, `wcat recordings confirm 7`, `wcat recordings confirm 7 --file edited.md` y `wcat recordings reject 8` hacen lo mismo.
 
@@ -68,15 +68,15 @@ Next: 1 recording waits and runs after the limit resets at 00:00 (in 3 h 20 min)
 
 Cada error del procesamiento dice qué pasó, qué comando lo arregla y qué pasará después. Para una tarea en segundo plano eso importa, porque suele fallar cuando nadie mira.
 
-Para no gastar tokens a ciegas, una regla se puede probar. **Probar la regla** en Desktop o `wcat recordings rules test` muestra qué grabaciones de los últimos 7 días tomaría la regla, cuántos tokens necesitarían más o menos, y el prompt entero de una grabación. No se guarda ni se envía nada. Con `--draft` el modelo además escribe un borrador, y eso cuesta tokens.
+Para no gastar tokens a ciegas, una regla se puede probar. **Probar la regla** en Desktop o `wcat recordings rules test` muestra qué grabaciones de los últimos 7 días tomaría la regla, cuántos tokens necesitarían más o menos, y el prompt entero de una grabación. No se guarda ni se envía nada. Con `--draft` el modelo además escribe un borrador, que cuesta tokens y envía la transcripción a ese modelo.
 
 El procesamiento en segundo plano no puede preguntarte nada, así que un modelo que no es local necesita `wcat models chats set allowed`. Sin eso la transcripción no va a ese modelo, y el paso se detiene.
 
 Solo tú puedes crear, cambiar y ejecutar reglas. Un agente por MCP o en la terminal solo puede leerlas.
 
-## La transcripción se configura una vez para todas las herramientas
+## Un ajuste de transcripción en lugar de uno en cada perfil
 
-Antes cada herramienta configuraba la transcripción en su propio perfil. Ahora hay un solo ajuste compartido, en Desktop la sección **Transcripción** de Ajustes. Eliges **En este equipo** o **Un servicio de voz**, que es OpenAI o cualquier servicio con la misma API, también uno tuyo. La sección dice enseguida si el audio sale de tu equipo y hacia qué dirección.
+Antes cada herramienta configuraba la transcripción en su propio perfil. Ahora hay un solo ajuste compartido para todas las herramientas de WireCat, en Desktop la sección **Transcripción** de Ajustes. Eliges **En este equipo** o **Un servicio de voz**, que es OpenAI o cualquier servicio con la misma API, también uno tuyo. La sección dice enseguida si el audio sale de tu equipo y hacia qué dirección.
 
 ![La sección Transcripción en Ajustes: un servicio de voz elegido, un aviso de que el audio sale hacia api.openai.com, la dirección del servicio, el modelo gpt-transcribe y una clave en el llavero del sistema](./transcription.webp "Ves adónde va el audio antes de pulsar Guardar.")
 
@@ -88,9 +88,9 @@ wcat models speech set openai --base-url https://speech.example.com/v1 --model w
 wcat models ai keys set https://speech.example.com
 ```
 
-La clave se escribe en un campo oculto y va al llavero del sistema, nunca a los argumentos del comando. Además `keys set` no cambia el modelo de IA que elegiste. Antes, guardar una clave obligaba a elegir el modelo otra vez. Si el perfil de una herramienta fija su propia transcripción, ese ajuste gana al compartido.
+La clave se escribe en un campo oculto y va al llavero del sistema (o a un archivo que solo tú puedes leer si no hay llavero), nunca a los argumentos del comando. Además `keys set` no cambia el modelo de IA que elegiste. Antes, guardar una clave obligaba a elegir el modelo otra vez. Si el perfil de una herramienta fija su propia transcripción, ese ajuste gana al compartido.
 
-Zoom (0.86.7) y Bitrix24 (0.35.0) siguen ya el ajuste compartido. Beeline y Asterisk siguen transcribiendo como dice su perfil. Por defecto todo se transcribe en local, como antes, y nada sale de tu equipo.
+Zoom (0.86.7) y Bitrix24 (0.35.0) siguen ya el ajuste compartido. Beeline y Asterisk siguen transcribiendo como dice su perfil. Si no elegiste un servicio tú mismo, todo se transcribe en local, como antes, y nada sale de tu equipo.
 
 ## Cómo conseguirlo
 
@@ -98,6 +98,6 @@ Desktop te ofrece la actualización solo. La página Grabaciones y la sección T
 
 Además, 0.12.7 recuperó el botón de la ventana de actualización que abre una terminal con el comando de actualización cuando WireCat está instalado desde apt.wirecat.dev. Allí escribes tu contraseña.
 
-Los detalles están en las [notas de versión de Desktop](https://github.com/WireCatLabs/wirecat-desktop/releases) y en el CHANGELOG de [wcat](https://github.com/WireCatLabs/wirecat/blob/main/CHANGELOG.md), [Zoom](https://github.com/WireCatLabs/zoom-cli/blob/main/CHANGELOG.md) y [Bitrix24](https://github.com/WireCatLabs/bitrix24-cli/blob/main/CHANGELOG.md). Todos los campos de una regla están en la [documentación de las reglas](https://github.com/WireCatLabs/cli-core/blob/main/docs/recordings.md).
+Los detalles están en las [notas de versión de Desktop](https://github.com/WireCatLabs/wirecat-desktop/releases) y en el CHANGELOG de [wcat](https://github.com/WireCatLabs/wirecat/blob/main/CHANGELOG.md), [Zoom](https://github.com/WireCatLabs/zoom-cli/blob/main/CHANGELOG.md) y [Bitrix24](https://github.com/WireCatLabs/bitrix24-cli/blob/main/CHANGELOG.md).
 
 Si configuras una regla con tus propias llamadas, cuéntame en [Discord](https://discord.gg/DebENqbRrJ) qué funcionó y qué faltó.

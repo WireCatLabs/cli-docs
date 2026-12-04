@@ -1,6 +1,6 @@
 ---
 title: "After a call, its summary lands in your CRM, Notion or notes folder by itself"
-description: "WireCat's recording rules now run. A new call or meeting recording goes through your prompt, and the summary and tasks go out as a CRM comment, a Notion page or a file in a folder. WireCat Desktop has a Recordings page for it, and where calls are transcribed is now chosen once for every tool."
+description: "WireCat's recording rules now run. A new call or meeting recording goes through your prompt, and the summary and tasks go out as a CRM comment, a Notion page or a file in a folder. WireCat Desktop has a Recordings page for it, and where calls are transcribed is now one shared setting, which Zoom and Bitrix24 already follow."
 date: 2026-12-04
 tags: [release-notes, ai-agents]
 cover: ./cover.jpg
@@ -21,7 +21,7 @@ A rule has 3 parts. Sources are the tools and profiles whose recordings it takes
 
 There are 5 ready prompts in English and Russian, for example a call summary, a CRM note or meeting minutes. You can change them or write your own. A prompt is a Liquid template that gets the transcript, the participants, the client and so on.
 
-By default a step uses the model you chose in WireCat as the shared AI model. You can also leave a step to your agent. Then WireCat calls no model, the step waits for the agent, and Claude Code or Codex reads the prompt and writes the answer:
+By default a step uses the model you chose in WireCat as the shared AI model. You can also leave a step to your agent. Then WireCat calls no model, and the step waits until your agent fills it in. Claude Code or Codex reads the prompt and writes the answer when you ask it to, or on a schedule:
 
 ```bash
 wcat recordings list status:pending
@@ -35,11 +35,11 @@ In Desktop you build a rule in the editor on the **Recordings** page, on the **R
 
 ![The Rules tab of the Recordings page: the follow ups rule takes Beeline calls, has 2 steps and 4 places for its result, and a daily limit of 1,000,000 tokens](./rules.webp "Processing is off until you turn it on.")
 
-Nothing runs until you turn processing on, with the **Process recordings automatically** switch or with `wcat recordings start`. From then on, every 15 minutes each enabled rule takes the recordings that arrived after you made it. It leaves older recordings alone, `wcat recordings rules run "sales calls" --since 30d` takes them. When a call has no transcript yet, the tool the call came from makes one.
+Nothing runs until you turn processing on, with the **Process recordings automatically** switch or with `wcat recordings start`. From then on, every 15 minutes each enabled rule takes the recordings that arrived after you made it. It leaves older recordings alone, `wcat recordings rules run "sales calls" --since 30d` takes them. When a Beeline or Asterisk call has no transcript yet, WireCat asks their tool to make one.
 
 ## Where the summary goes
 
-**CRM.** The summary becomes a comment on the client's contact in HubSpot, Attio, Bitrix24 or amoCRM, and with `"on": "contact+deal"` on their deal too. Tasks from the call are created in HubSpot and Attio. Bitrix24 and amoCRM take only the comment for now. WireCat uses the contact linked to the person on the call. When there is no such contact, or there are 2, nothing is sent, and the run log says why and which command lists the contacts.
+**CRM.** The summary becomes a comment on the client's contact in HubSpot, Attio, Bitrix24 or amoCRM. With `"on": "contact+deal"` it also goes on the deal when the contact has one open deal. Tasks from the call are created in HubSpot and Attio. Bitrix24 and amoCRM take only the comment for now. WireCat uses the contact linked to the person on the call. When the client is unknown, or there is no such contact, or there is more than one, nothing is sent, and the run log says why and which command lists the contacts. You also need the WireCat tool for that CRM, allowed to create comments, or a background write fails and the run log says which setting to change.
 
 **Notion.** The summary becomes a new page under the page you chose, or a new row in a database.
 
@@ -51,7 +51,7 @@ Each comment, page or file is sent once. When one place does not take the result
 
 If sending to a CRM without a look feels risky, turn on **Ask me first** in the rule. Then everything except WireCat itself waits for you on the **Recordings** tab. You see exactly what would go out and click **Send** or **Discard**. And if the agent wrote almost what you need, you can edit the text before sending, and the run log shows it was edited.
 
-![The Edit before sending window: a call summary and a task you can change, and a Send button](./edit-proposal.webp "Edit the text and send it, the run log marks it edited.")
+![The Edit before sending window for a folder: a call summary and a next step you can change, and a Send button](./edit-proposal.webp "Edit the text and send it, the run log marks it edited.")
 
 Without Desktop, `wcat recordings confirm 7`, `wcat recordings confirm 7 --file edited.md` and `wcat recordings reject 8` do the same.
 
@@ -68,15 +68,15 @@ Next: 1 recording waits and runs after the limit resets at 00:00 (in 3 h 20 min)
 
 Every processing error says what happened, which command fixes it and what happens next. That matters for a background job, because it usually fails when nobody is watching.
 
-To avoid spending tokens blind, a rule can be tested. **Test rule** in Desktop or `wcat recordings rules test` shows which recordings from the last 7 days the rule would take, about how many tokens they need, and the whole prompt for one recording. Nothing is saved or sent. With `--draft` the model also writes a draft, and that costs tokens.
+To avoid spending tokens blind, a rule can be tested. **Test rule** in Desktop or `wcat recordings rules test` shows which recordings from the last 7 days the rule would take, about how many tokens they need, and the whole prompt for one recording. Nothing is saved or sent. With `--draft` the model also writes a draft, which costs tokens and sends the transcript to that model.
 
 Background processing cannot ask you anything, so a model that is not local needs `wcat models chats set allowed`. Without it the transcript does not go to that model, and the step stops.
 
 Only you can create, change and run rules. An agent over MCP or in a terminal can only read them.
 
-## Transcription is set once for every tool
+## One transcription setting instead of one in every profile
 
-Each tool used to set transcription in its own profile. Now there is one shared setting, in Desktop the **Transcription** section of Settings. You choose **On this computer** or **A speech service**, which is OpenAI or any service with the same API, including your own. The section says right away whether the audio leaves your computer and for which address.
+Each tool used to set transcription in its own profile. Now there is one shared setting for every WireCat tool, in Desktop the **Transcription** section of Settings. You choose **On this computer** or **A speech service**, which is OpenAI or any service with the same API, including your own. The section says right away whether the audio leaves your computer and for which address.
 
 ![The Transcription section in Settings: a speech service is chosen, a warning that audio leaves for api.openai.com, the service address, the gpt-transcribe model and a key in the system keyring](./transcription.webp "You see where the audio goes before you click Save.")
 
@@ -88,9 +88,9 @@ wcat models speech set openai --base-url https://speech.example.com/v1 --model w
 wcat models ai keys set https://speech.example.com
 ```
 
-You type the key at a hidden prompt and it goes into the system keyring, never into the command's arguments. `keys set` also leaves your chosen AI model alone. Before, saving a key meant choosing the model again. When a tool's profile sets its own transcription, that setting wins over the shared one.
+You type the key at a hidden prompt and it goes into the system keyring (or a file only you can read when there is no keyring), never into the command's arguments. `keys set` also leaves your chosen AI model alone. Before, saving a key meant choosing the model again. When a tool's profile sets its own transcription, that setting wins over the shared one.
 
-Zoom (0.86.7) and Bitrix24 (0.35.0) follow the shared setting now. Beeline and Asterisk still transcribe the way their profile says. By default everything is still transcribed locally and nothing leaves your computer.
+Zoom (0.86.7) and Bitrix24 (0.35.0) follow the shared setting now. Beeline and Asterisk still transcribe the way their profile says. Unless you chose a service yourself, everything is still transcribed locally and nothing leaves your computer.
 
 ## How to get it
 
@@ -98,6 +98,6 @@ Desktop offers the update itself. The Recordings page and the Transcription sect
 
 Also, 0.12.7 brought back the button in the update window that opens a terminal with the update command when WireCat is installed from apt.wirecat.dev. You type your password there.
 
-The details are in the [Desktop release notes](https://github.com/WireCatLabs/wirecat-desktop/releases) and the CHANGELOG of [wcat](https://github.com/WireCatLabs/wirecat/blob/main/CHANGELOG.md), [Zoom](https://github.com/WireCatLabs/zoom-cli/blob/main/CHANGELOG.md) and [Bitrix24](https://github.com/WireCatLabs/bitrix24-cli/blob/main/CHANGELOG.md). Every field of a rule is described in the [recording rules docs](https://github.com/WireCatLabs/cli-core/blob/main/docs/recordings.md).
+The details are in the [Desktop release notes](https://github.com/WireCatLabs/wirecat-desktop/releases) and the CHANGELOG of [wcat](https://github.com/WireCatLabs/wirecat/blob/main/CHANGELOG.md), [Zoom](https://github.com/WireCatLabs/zoom-cli/blob/main/CHANGELOG.md) and [Bitrix24](https://github.com/WireCatLabs/bitrix24-cli/blob/main/CHANGELOG.md).
 
 If you set up a rule on your own calls, tell me on [Discord](https://discord.gg/DebENqbRrJ) what worked and what was missing.
