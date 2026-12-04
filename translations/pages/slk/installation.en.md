@@ -19,7 +19,8 @@ sends only what you ask it to. You need the right to install apps in the workspa
 6. [Install slk](#install-slk)
 7. [Sign in](#sign-in)
 8. [Check that it works](#check-that-it-works)
-9. [Sign out](#sign-out)
+9. [Other ways to sign in](#other-ways-to-sign-in)
+10. [Sign out](#sign-out)
 
 ## In short
 
@@ -66,18 +67,29 @@ click **Copy raw file**, the button with two squares above the text, and paste.
 
 ## Install the app and copy the token
 
-1. On the app's page, in the menu on the left, click **OAuth & Permissions**. If you lost the page, open
-   [api.slack.com/apps](https://api.slack.com/apps) and click **WireCat slk**.
-2. Click **Install to Workspace**. Slack may show your workspace's name in place of "Workspace". It lists what the
+1. Open the app's settings page. You are on it right after making the app. If you lost it, open
+   [api.slack.com/apps](https://api.slack.com/apps): it lists your apps. Click your app's name, **WireCat slk**.
+   If Slack shows a page titled **Installed apps**, it is the workspace's list, not yours: click **Build** at
+   the top.
+2. In the app's menu on the left, under **Features**, click **OAuth & Permissions**. The page's address looks like
+   api.slack.com/apps/A0123456789/oauth. Slack may also open the same page at
+   app.slack.com/app-settings/T0123456789/A0123456789/oauth.
+3. Click **Install to Workspace**. Slack may show your workspace's name in place of "Workspace". It lists what the
    app may do as you: read and send messages, see people and files. Click **Allow**.
-3. You are back on **OAuth & Permissions**. Under **OAuth Tokens**, find **User OAuth Token**. It starts with
-   `xoxp-`. Click **Copy**.
+4. You are back on **OAuth & Permissions**. Under **OAuth Tokens**, find **User OAuth Token**. It starts with
+   `xoxp-` and reads and writes as you, direct messages included. Click **Copy**.
 
-If Slack offers to send a request in place of installing, only an admin may install apps in this workspace. Send the
-request. Once the admin approves it, open **OAuth & Permissions** again and click **Install to Workspace**.
+If the button reads **Request to install**, the workspace needs an admin to approve new apps. Send the request and
+wait: nothing else works around it. Once the admin approves it, open **OAuth & Permissions** again and click
+**Install to Workspace**.
+
+If the page shows only an access token and a refresh token, and the token starts with `xoxe.`, token rotation is on
+for this app. Slack then gives a token that expires in 12 hours, and `slk` cannot use it. Slack does not let you
+[turn rotation off](https://docs.slack.dev/authentication/using-token-rotation/) once it is on, so make a new app from
+[the link in the previous section](#make-your-own-slack-app): rotation is off there.
 
 Copy only the token that starts with `xoxp-`. A bot token (`xoxb-`) is refused, because a bot sees only the channels
-it is added to, while `slk` reads as you.
+it was added to and never your direct messages. [Other ways to sign in](#other-ways-to-sign-in) says more.
 
 ## Install slk
 
@@ -124,6 +136,20 @@ slk personal inbox
 
 `session status --check` asks Slack whose token it is. `chats list` shows the channels, DMs and group DMs you are in,
 and `inbox` shows what is unread.
+
+## Other ways to sign in
+
+`slk` takes only the User OAuth Token of your own app. People ask about two other tokens, and about workspaces where
+an admin approves apps:
+
+- **Bot token (`xoxb-`).** `slk` refuses it on purpose. A bot sees only the channels it was added to and never your
+  direct messages, so it does not fit a personal inbox.
+- **Browser session token (`xoxc-` with the `d` cookie of a signed-in Slack tab).** It needs no app and no admin
+  approval, which is why people ask about it. `slk` does not take it: it is not an official way to sign in to Slack,
+  it can stop working whenever Slack changes its web app, it signs out with the browser session, and many companies'
+  Slack rules forbid it.
+- **Admin approval.** If the workspace needs approval for new apps, the install step shows **Request to install**.
+  Wait for an admin to approve the app: nothing else works around it.
 
 ## Sign out
 
