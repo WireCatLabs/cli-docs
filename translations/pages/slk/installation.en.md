@@ -69,6 +69,8 @@ click **Copy raw file**, the button with two squares above the text, and paste.
 
 1. Open the app's settings page. You are on it right after making the app. If you lost it, open
    [api.slack.com/apps](https://api.slack.com/apps): it lists your apps. Click your app's name, **WireCat slk**.
+   If Slack shows a page titled **Installed apps**, it is the workspace's list, not yours: click **Build** at
+   the top.
 2. In the app's menu on the left, under **Features**, click **OAuth & Permissions**. The page's address looks like
    api.slack.com/apps/A0123456789/oauth. Slack may also open the same page at
    app.slack.com/app-settings/T0123456789/A0123456789/oauth.
