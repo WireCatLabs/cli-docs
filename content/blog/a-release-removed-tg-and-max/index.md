@@ -15,7 +15,7 @@ If your own scripts and CLIs run on a schedule, after this post a failed job wil
 - how to make any failed systemd job report itself
 - how not to miss posts when the schedule runs on timers and CI
 
-Every day at 18:00 Madrid time a digest timer starts on my laptop. It looks at what WireCat tools reached npm, Claude writes a short text about it, the text goes to Discord, and the Russian text for Telegram and a short one for X land in my Telegram Saved Messages, so I can check and post them. And the site plans a post every day or every other day since December. All of this runs on systemd timers. Agents ran the commands and wrote the fixes, I directed them.
+Every day at 18:00 Madrid time a digest timer starts on my laptop. It looks at what WireCat tools reached npm, Claude writes a short text about it, the text goes to Discord, and the Russian text for Telegram and a short one for X landed in my Telegram Saved Messages, so I could check and post them. And the site plans a post every day or every other day since December. All of this runs on systemd timers.
 
 ## 4 failures in 5 days
 
@@ -26,7 +26,7 @@ Every day at 18:00 Madrid time a digest timer starts on my laptop. It looks at w
 | 2 Dec | the digest didn't run | the same `git pull` hung, and systemd killed it after 30 minutes |
 | 3 Dec, at night | `max` and `tg` vanished | the max-cli 0.129.2 release reinstalled max through pnpm and got a 404 |
 
-The first one is the simplest. tg moved from the nvm folder to `~/.local/share/pnpm`, and a service's PATH is written when it is installed, so the service didn't see tg anymore. On 1 Dec an agent fixed the install, it now always adds the pnpm folder to PATH, and the service was installed again. But the system never said that Discord had the post while the Russian text was gone, it was only in the journal.
+The first one is the simplest. tg moved from the nvm folder to `~/.local/share/pnpm`, and a service's PATH is written when it is installed, so the service didn't see tg anymore. On 1 Dec I fixed the install, it now always adds the pnpm folder to PATH, and I installed the service again. But the system never said that Discord had the post while the Russian text was gone, it was only in the journal.
 
 Rows 2 and 3 are the same `git pull`. The digest has its own copy of the repository and updates it before every run. It updated over ssh, and on 1 Dec the ssh agent just refused (`agent refused operation`). On 2 Dec the pull didn't answer at all and hung until systemd killed it at `TimeoutStartSec=30min`. Both days there was no digest.
 
@@ -51,7 +51,7 @@ If you install something globally right after `npm publish`, I'd do the same. On
 
 All 4 times systemd wrote the error to the journal, but nobody opened the journal, and from the outside a job with `Failed with result 'exit-code'` looks just like one that worked.
 
-On top of that, 3 Dec was the day of the site post about WireCat Desktop 0.12. It wasn't merged, so in the morning it wasn't on the site, and nothing reminded anyone either. The scheduled site Deploy failed the same day. The post was merged and went out only in the evening. Before the merge I wrote to the agents that we keep missing posts and announcements, and asked them to make posts go out on schedule.
+On top of that, 3 Dec was the day of the site post about WireCat Desktop 0.12. It wasn't merged, so in the morning it wasn't on the site, and nothing reminded anyone either. The scheduled site Deploy failed the same day. The post was merged and went out only in the evening. Before the merge it was clear that we keep missing posts and announcements, and I decided to make posts go out on schedule.
 
 ## What reports itself now
 
