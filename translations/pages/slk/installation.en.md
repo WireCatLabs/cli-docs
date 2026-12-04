@@ -60,6 +60,8 @@ sending as you.
 4. Slack opens the app's **Basic Information** page. Its Client ID, Client Secret, Signing Secret and Verification
    Token are not needed. The token you need comes in the next step.
 
+   ![The app's Basic Information page in Slack, with the Settings and Features menu on the left](/screenshots/slack/slack-app-1-basic-information.png)
+
 If the link does not open the form, go to [api.slack.com/apps](https://api.slack.com/apps), click
 **Create New App**, then **From a manifest**, and choose your workspace. Replace the text there with the
 [manifest of slk](https://github.com/WireCatLabs/slack-cli/blob/main/docs/slack-app-manifest.json): on its page,
@@ -74,10 +76,17 @@ click **Copy raw file**, the button with two squares above the text, and paste.
 2. In the app's menu on the left, under **Features**, click **OAuth & Permissions**. The page's address looks like
    api.slack.com/apps/A0123456789/oauth. Slack may also open the same page at
    app.slack.com/app-settings/T0123456789/A0123456789/oauth.
+
+   ![The app's menu in Slack, with OAuth & Permissions under Features](/screenshots/slack/slack-app-2-oauth-menu.png)
+
 3. Click **Install to Workspace**. Slack may show your workspace's name in place of "Workspace". It lists what the
    app may do as you: read and send messages, see people and files. Click **Allow**.
 4. You are back on **OAuth & Permissions**. Under **OAuth Tokens**, find **User OAuth Token**. It starts with
    `xoxp-` and reads and writes as you, direct messages included. Click **Copy**.
+
+   ![The OAuth Tokens box with the User OAuth Token and its Copy button](/screenshots/slack/slack-app-3-user-oauth-token.png)
+
+   The IDs and the token in these screenshots are examples.
 
 If the button reads **Request to install**, the workspace needs an admin to approve new apps. Send the request and
 wait: nothing else works around it. Once the admin approves it, open **OAuth & Permissions** again and click

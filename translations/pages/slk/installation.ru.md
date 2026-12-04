@@ -62,6 +62,8 @@ Slack дает программе доступ к сообщениям толь�
 4. Slack откроет страницу приложения **Basic Information**. Client ID, Client Secret, Signing Secret и Verification
    Token на ней не нужны. Нужный токен появится на следующем шаге.
 
+   ![Страница приложения Basic Information в Slack, слева меню Settings и Features](/screenshots/slack/slack-app-1-basic-information.png)
+
 Если ссылка не открывает форму, перейдите на [api.slack.com/apps](https://api.slack.com/apps), нажмите
 **Create New App**, затем **From a manifest** и выберите свое пространство. Замените текст там
 [манифестом slk](https://github.com/WireCatLabs/slack-cli/blob/main/docs/slack-app-manifest.json): на его странице
@@ -76,11 +78,18 @@ Slack дает программе доступ к сообщениям толь�
 2. В меню приложения слева, в разделе **Features**, нажмите **OAuth & Permissions**. Адрес страницы выглядит так:
    api.slack.com/apps/A0123456789/oauth. Slack может открыть ту же страницу и по адресу
    app.slack.com/app-settings/T0123456789/A0123456789/oauth.
+
+   ![Меню приложения в Slack, пункт OAuth & Permissions в разделе Features](/screenshots/slack/slack-app-2-oauth-menu.png)
+
 3. Нажмите **Install to Workspace**. Вместо слова Workspace Slack может показать название вашего пространства. Он
    перечислит, что приложение может делать от вашего имени: читать и отправлять сообщения, видеть людей и файлы.
    Нажмите **Allow**.
 4. Вы снова на **OAuth & Permissions**. В разделе **OAuth Tokens** найдите **User OAuth Token**. Он начинается с
    `xoxp-` и читает и пишет от вашего имени, включая личные сообщения. Нажмите **Copy**.
+
+   ![Блок OAuth Tokens с User OAuth Token и кнопкой Copy](/screenshots/slack/slack-app-3-user-oauth-token.png)
+
+   Идентификаторы и токен на этих снимках вымышленные.
 
 Если на кнопке написано **Request to install**, новые приложения в этом пространстве одобряет администратор.
 Отправьте запрос и дождитесь ответа: обойти это нельзя. Когда администратор одобрит запрос, снова откройте
