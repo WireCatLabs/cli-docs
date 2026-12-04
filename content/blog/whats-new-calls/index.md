@@ -1,6 +1,6 @@
 ---
 title: "After a call, its summary lands in your CRM, Notion or notes folder by itself"
-description: "WireCat's recording rules now run. A new call or meeting recording goes through your prompt, and the summary and tasks go out as a CRM comment, a Notion page or a file in a folder. WireCat Desktop has a Recordings page for it, and where calls are transcribed is now one shared setting, which Zoom and Bitrix24 already follow."
+description: "WireCat's recording rules now run. A new call or meeting recording goes through your prompt, and the summary and tasks go out as a CRM comment, a Notion page or a file in a folder. WireCat Desktop has a Recordings page for it, and where calls are transcribed is now one shared setting, which Zoom, Beeline and Bitrix24 already follow."
 date: 2026-12-04
 tags: [release-notes, ai-agents]
 cover: ./cover.jpg
@@ -90,14 +90,14 @@ wcat models ai keys set https://speech.example.com
 
 You type the key at a hidden prompt and it goes into the system keyring (or a file only you can read when there is no keyring), never into the command's arguments. `keys set` also leaves your chosen AI model alone. Before, saving a key meant choosing the model again. When a tool's profile sets its own transcription, that setting wins over the shared one.
 
-Zoom (0.86.7) and Bitrix24 (0.35.0) follow the shared setting now. Beeline and Asterisk still transcribe the way their profile says. Unless you chose a service yourself, everything is still transcribed locally and nothing leaves your computer.
+Zoom (0.86.7), Beeline (0.12.1) and Bitrix24 (0.35.0) follow the shared setting now. Asterisk still transcribes the way its profile says. Unless you chose a service yourself, everything is still transcribed locally and nothing leaves your computer.
 
 ## How to get it
 
-Desktop offers the update itself. The Recordings page and the Transcription section came in 0.12.8, and 0.12.9 added editing before sending and pages in the recordings list, 50 a page. They need wcat 3.10.19 or newer, and Desktop offers to update it too. In a terminal that is `wcat upgrade`, and Zoom and Bitrix24 update with `zm upgrade` and `b24 upgrade`.
+Desktop offers the update itself. The Recordings page and the Transcription section came in 0.12.8, and 0.12.9 added editing before sending and pages in the recordings list, 50 a page. They need wcat 3.10.19 or newer, and Desktop offers to update it too. In a terminal that is `wcat upgrade`, and Zoom, Beeline and Bitrix24 update with `zm upgrade`, `beeline upgrade` and `b24 upgrade`.
 
 Also, 0.12.7 brought back the button in the update window that opens a terminal with the update command when WireCat is installed from apt.wirecat.dev. You type your password there.
 
-The details are in the [Desktop release notes](https://github.com/WireCatLabs/wirecat-desktop/releases) and the CHANGELOG of [wcat](https://github.com/WireCatLabs/wirecat/blob/main/CHANGELOG.md), [Zoom](https://github.com/WireCatLabs/zoom-cli/blob/main/CHANGELOG.md) and [Bitrix24](https://github.com/WireCatLabs/bitrix24-cli/blob/main/CHANGELOG.md).
+The details are in the [Desktop release notes](https://github.com/WireCatLabs/wirecat-desktop/releases) and the CHANGELOG of [wcat](https://github.com/WireCatLabs/wirecat/blob/main/CHANGELOG.md), [Zoom](https://github.com/WireCatLabs/zoom-cli/blob/main/CHANGELOG.md), [Beeline](https://github.com/WireCatLabs/beeline-cli/blob/main/CHANGELOG.md) and [Bitrix24](https://github.com/WireCatLabs/bitrix24-cli/blob/main/CHANGELOG.md).
 
 If you set up a rule on your own calls, tell me on [Discord](https://discord.gg/DebENqbRrJ) what worked and what was missing.

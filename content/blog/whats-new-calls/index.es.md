@@ -1,6 +1,6 @@
 ---
 title: "Después de una llamada, el resumen llega solo a tu CRM, a Notion o a tu carpeta de notas"
-description: "Las reglas de grabaciones de WireCat ya se ejecutan. Una grabación nueva de una llamada o reunión pasa por tu prompt, y el resumen y las tareas salen como comentario en el CRM, página de Notion o archivo en una carpeta. WireCat Desktop tiene una página Grabaciones para ello, y dónde se transcriben las llamadas es ahora un solo ajuste compartido, que Zoom y Bitrix24 ya siguen."
+description: "Las reglas de grabaciones de WireCat ya se ejecutan. Una grabación nueva de una llamada o reunión pasa por tu prompt, y el resumen y las tareas salen como comentario en el CRM, página de Notion o archivo en una carpeta. WireCat Desktop tiene una página Grabaciones para ello, y dónde se transcriben las llamadas es ahora un solo ajuste compartido, que Zoom, Beeline y Bitrix24 ya siguen."
 date: 2026-12-04
 tags: [release-notes, ai-agents]
 cover: ./cover.jpg
@@ -90,14 +90,14 @@ wcat models ai keys set https://speech.example.com
 
 La clave se escribe en un campo oculto y va al llavero del sistema (o a un archivo que solo tú puedes leer si no hay llavero), nunca a los argumentos del comando. Además `keys set` no cambia el modelo de IA que elegiste. Antes, guardar una clave obligaba a elegir el modelo otra vez. Si el perfil de una herramienta fija su propia transcripción, ese ajuste gana al compartido.
 
-Zoom (0.86.7) y Bitrix24 (0.35.0) siguen ya el ajuste compartido. Beeline y Asterisk siguen transcribiendo como dice su perfil. Si no elegiste un servicio tú mismo, todo se transcribe en local, como antes, y nada sale de tu equipo.
+Zoom (0.86.7), Beeline (0.12.1) y Bitrix24 (0.35.0) siguen ya el ajuste compartido. Asterisk sigue transcribiendo como dice su perfil. Si no elegiste un servicio tú mismo, todo se transcribe en local, como antes, y nada sale de tu equipo.
 
 ## Cómo conseguirlo
 
-Desktop te ofrece la actualización solo. La página Grabaciones y la sección Transcripción llegaron en 0.12.8, y 0.12.9 añadió la edición antes de enviar y páginas en la lista de grabaciones, 50 por página. Necesitan wcat 3.10.19 o más nuevo, y Desktop ofrece actualizarlo también. En la terminal es `wcat upgrade`, y Zoom y Bitrix24 se actualizan con `zm upgrade` y `b24 upgrade`.
+Desktop te ofrece la actualización solo. La página Grabaciones y la sección Transcripción llegaron en 0.12.8, y 0.12.9 añadió la edición antes de enviar y páginas en la lista de grabaciones, 50 por página. Necesitan wcat 3.10.19 o más nuevo, y Desktop ofrece actualizarlo también. En la terminal es `wcat upgrade`, y Zoom, Beeline y Bitrix24 se actualizan con `zm upgrade`, `beeline upgrade` y `b24 upgrade`.
 
 Además, 0.12.7 recuperó el botón de la ventana de actualización que abre una terminal con el comando de actualización cuando WireCat está instalado desde apt.wirecat.dev. Allí escribes tu contraseña.
 
-Los detalles están en las [notas de versión de Desktop](https://github.com/WireCatLabs/wirecat-desktop/releases) y en el CHANGELOG de [wcat](https://github.com/WireCatLabs/wirecat/blob/main/CHANGELOG.md), [Zoom](https://github.com/WireCatLabs/zoom-cli/blob/main/CHANGELOG.md) y [Bitrix24](https://github.com/WireCatLabs/bitrix24-cli/blob/main/CHANGELOG.md).
+Los detalles están en las [notas de versión de Desktop](https://github.com/WireCatLabs/wirecat-desktop/releases) y en el CHANGELOG de [wcat](https://github.com/WireCatLabs/wirecat/blob/main/CHANGELOG.md), [Zoom](https://github.com/WireCatLabs/zoom-cli/blob/main/CHANGELOG.md), [Beeline](https://github.com/WireCatLabs/beeline-cli/blob/main/CHANGELOG.md) y [Bitrix24](https://github.com/WireCatLabs/bitrix24-cli/blob/main/CHANGELOG.md).
 
 Si configuras una regla con tus propias llamadas, cuéntame en [Discord](https://discord.gg/DebENqbRrJ) qué funcionó y qué faltó.
