@@ -63,7 +63,7 @@ Además, el 3 de diciembre tocaba el post del sitio sobre WireCat Desktop 0.12. 
 
 El primer aviso real no llegó a ningún sitio. El 3 de diciembre a las 17:00, hora de Madrid, la comprobación de posts quiso mostrar una lista que empezaba con `- `, y `notify-send` lo leyó como una opción suya. Y a Telegram no llegó, porque tg aún no había vuelto. Solo quedó la línea del log, con `NOT SENT` para los dos, o sea que el log hizo justo aquello para lo que se añadió. El arreglo es `--` antes del título y del texto, un clásico.
 
-## El calendario de posts y un Deploy que llega medio día tarde
+## El calendario de posts y un Deploy con horas de retraso
 
 Los posts viven ahora en una sola tabla, `CALENDAR.md`, cada uno con su fecha, su PR del sitio y su estado. El sitio muestra un post solo desde su fecha, así que un PR se puede fusionar antes, y el post aparece solo cuando ese día pasa un Deploy.
 

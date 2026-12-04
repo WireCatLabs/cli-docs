@@ -63,7 +63,7 @@ On top of that, 3 Dec was the day of the site post about WireCat Desktop 0.12. I
 
 The very first real notice reached nobody. On 3 Dec at 17:00 Madrid time the posts check wanted to show a list that started with `- `, and `notify-send` read it as its own flag. And Telegram didn't get it, because tg wasn't back yet. Only the log line was left, with `NOT SENT` for both, so the log did exactly what it was added for. The fix is `--` before the title and the text, a classic.
 
-## The post calendar and a Deploy that runs half a day late
+## The post calendar and a Deploy that runs hours late
 
 Posts now live in one table, `CALENDAR.md`, each with its date, its site PR and its status. The site shows a post only from its date, so a PR can be merged early, and the post appears by itself once a Deploy runs on that day.
 
