@@ -21,7 +21,8 @@ apruebe la app.
 6. [Instala slk](#instala-slk)
 7. [Inicia sesión](#inicia-sesión)
 8. [Comprueba que funciona](#comprueba-que-funciona)
-9. [Cerrar sesión](#cerrar-sesión)
+9. [Otras formas de iniciar sesión](#otras-formas-de-iniciar-sesión)
+10. [Cerrar sesión](#cerrar-sesión)
 
 ## En resumen
 
@@ -68,20 +69,31 @@ haz clic en **Copy raw file**, el botón con dos cuadrados sobre el texto, y pé
 
 ## Instala la app y copia el token
 
-1. En la página de la app, en el menú de la izquierda, haz clic en **OAuth & Permissions**. Si perdiste la página,
-   abre [api.slack.com/apps](https://api.slack.com/apps) y haz clic en **WireCat slk**.
-2. Haz clic en **Install to Workspace**. Slack puede mostrar el nombre de tu espacio de trabajo en lugar de
-   Workspace. Muestra lo que la app puede hacer como tú: leer y enviar mensajes, ver personas y archivos. Haz clic en
-   **Allow**.
-3. Vuelves a **OAuth & Permissions**. En **OAuth Tokens**, busca **User OAuth Token**. Empieza por `xoxp-`. Haz clic
-   en **Copy**.
+1. Abre la página de ajustes de la app. Justo después de crearla ya estás en ella. Si la perdiste, abre
+   [api.slack.com/apps](https://api.slack.com/apps): ahí está la lista de tus apps. Haz clic en el nombre de la tuya,
+   **WireCat slk**.
+2. En el menú de la app a la izquierda, en **Features**, haz clic en **OAuth & Permissions**. La dirección de la
+   página se parece a api.slack.com/apps/A0123456789/oauth. Slack también puede abrir la misma página en
+   app.slack.com/app-settings/T0123456789/A0123456789/oauth.
+3. Haz clic en **Install to Workspace**. Slack puede mostrar el nombre de tu espacio de trabajo en lugar de
+   «Workspace». Enumera lo que la app puede hacer como tú: leer y enviar mensajes, ver personas y archivos. Haz clic
+   en **Allow**.
+4. Vuelves a **OAuth & Permissions**. En **OAuth Tokens**, busca **User OAuth Token**. Empieza por `xoxp-` y lee y
+   escribe como tú, también los mensajes directos. Haz clic en **Copy**.
 
-Si Slack te ofrece enviar una solicitud en lugar de instalar, en este espacio de trabajo solo un administrador puede
-instalar apps. Envía la solicitud. Cuando el administrador la apruebe, abre de nuevo **OAuth & Permissions** y haz
-clic en **Install to Workspace**.
+Si el botón dice **Request to install**, en este espacio de trabajo un administrador aprueba las apps nuevas. Envía
+la solicitud y espera: no hay otra forma de evitarlo. Cuando el administrador la apruebe, vuelve a abrir
+**OAuth & Permissions** y haz clic en **Install to Workspace**.
 
-Copia solo el token que empieza por `xoxp-`. Un token de bot (`xoxb-`) se rechaza, porque un bot ve solo los canales
-a los que lo añaden, y `slk` lee como tú.
+Si la página muestra solo un access token y un refresh token, y el token empieza por `xoxe.`, la app tiene activada
+la rotación de tokens. Slack da entonces un token que caduca en 12 horas, y `slk` no puede usarlo. Slack no deja
+[desactivar la rotación](https://docs.slack.dev/authentication/using-token-rotation/) una vez activada, así que crea
+una app nueva con [el enlace de la sección anterior](#crea-tu-propia-app-de-slack): ahí la rotación está
+desactivada.
+
+Copia solo el token que empieza por `xoxp-`. Un token de bot (`xoxb-`) se rechaza, porque un bot solo ve los canales
+a los que lo añadieron y nunca tus mensajes directos. Hay más en
+[Otras formas de iniciar sesión](#otras-formas-de-iniciar-sesión).
 
 ## Instala slk
 
@@ -128,6 +140,20 @@ slk personal inbox
 
 `session status --check` pregunta a Slack de quién es el token. `chats list` muestra los canales, mensajes directos y
 mensajes grupales en los que estás, e `inbox` muestra lo que no has leído.
+
+## Otras formas de iniciar sesión
+
+`slk` solo acepta el User OAuth Token de tu propia app. A menudo se pregunta por otros dos tokens y por los espacios
+de trabajo donde un administrador aprueba las apps:
+
+- **Token de bot (`xoxb-`).** `slk` lo rechaza a propósito. Un bot solo ve los canales a los que lo añadieron y nunca
+  tus mensajes directos, así que no sirve para una bandeja de entrada personal.
+- **Token de sesión del navegador (`xoxc-` con la cookie `d` de una pestaña de Slack con sesión iniciada).** No
+  necesita app ni aprobación de un administrador, y por eso se pregunta por él. `slk` no lo acepta: no es una forma
+  oficial de iniciar sesión en Slack, puede dejar de funcionar cada vez que Slack cambia su app web, se cierra con la
+  sesión del navegador y las normas de Slack de muchas empresas lo prohíben.
+- **Aprobación de un administrador.** Si el espacio de trabajo exige aprobar las apps nuevas, el paso de instalación
+  muestra **Request to install**. Espera a que un administrador apruebe la app: no hay otra forma de evitarlo.
 
 ## Cerrar sesión
 
