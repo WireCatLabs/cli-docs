@@ -15,7 +15,7 @@ Si tienes tus propios scripts y CLI programados, después de este post una tarea
 - cómo hacer que cualquier tarea de systemd que falla avise de sí misma
 - cómo no saltarse posts cuando el calendario depende de timers y de CI
 
-Cada día a las 18:00, hora de Madrid, arranca en mi portátil el timer del resumen. Mira qué herramientas de WireCat llegaron a npm, Claude escribe un texto corto sobre ello, el texto va a Discord, y el texto en ruso para Telegram y uno corto para X llegan a mis Mensajes guardados de Telegram, para que los revise y los publique. Y desde diciembre el sitio planea un post cada día o cada dos días. Todo esto funciona con timers de systemd. Los comandos los lanzaron y los arreglos los escribieron agentes, yo los dirigía.
+Cada día a las 18:00, hora de Madrid, arranca en mi portátil el timer del resumen. Mira qué herramientas de WireCat llegaron a npm, Claude escribe un texto corto sobre ello, el texto va a Discord, y el texto en ruso para Telegram y uno corto para X llegaban a mis Mensajes guardados de Telegram, para que los revisara y los publicara. Y desde diciembre el sitio planea un post cada día o cada dos días. Todo esto funciona con timers de systemd.
 
 ## 4 fallos en 5 días
 
@@ -26,7 +26,7 @@ Cada día a las 18:00, hora de Madrid, arranca en mi portátil el timer del resu
 | 2 dic | el resumen no se ejecutó | el mismo `git pull` se colgó, y systemd lo mató a los 30 minutos |
 | 3 dic, de noche | desaparecieron `max` y `tg` | la versión 0.129.2 de max-cli reinstaló max con pnpm y recibió un 404 |
 
-El primero es el más sencillo. tg se mudó de la carpeta de nvm a `~/.local/share/pnpm`, y el PATH de un servicio se escribe al instalarlo, así que el servicio ya no veía tg. El 1 de diciembre un agente arregló la instalación, ahora siempre añade la carpeta de pnpm al PATH, y el servicio se instaló de nuevo. Pero el sistema nunca dijo que Discord ya tenía el post y el texto en ruso se había perdido, solo estaba en el journal.
+El primero es el más sencillo. tg se mudó de la carpeta de nvm a `~/.local/share/pnpm`, y el PATH de un servicio se escribe al instalarlo, así que el servicio ya no veía tg. El 1 de diciembre arreglé la instalación, ahora siempre añade la carpeta de pnpm al PATH, y volví a instalar el servicio. Pero el sistema nunca dijo que Discord ya tenía el post y el texto en ruso se había perdido, solo estaba en el journal.
 
 Las filas 2 y 3 son el mismo `git pull`. El resumen tiene su propia copia del repositorio y la actualiza antes de cada ejecución. Se actualizaba por ssh, y el 1 de diciembre el agente ssh simplemente se negó (`agent refused operation`). El 2 de diciembre el pull no respondió nada y se quedó colgado hasta que systemd lo mató por `TimeoutStartSec=30min`. Esos dos días no hubo resumen.
 
@@ -51,7 +51,7 @@ Si instalas algo de forma global justo después de `npm publish`, yo haría lo m
 
 Las 4 veces systemd escribió el error en el journal, pero nadie abría el journal, y desde fuera una tarea con `Failed with result 'exit-code'` parece igual que una que funcionó.
 
-Además, el 3 de diciembre tocaba el post del sitio sobre WireCat Desktop 0.12. No estaba fusionado, así que por la mañana no estaba en el sitio, y tampoco nada lo recordó. Ese mismo día falló el Deploy programado del sitio. El post se fusionó y salió solo por la tarde. Antes de la fusión escribí a los agentes que siempre nos saltamos posts y anuncios, y les pedí que los posts salieran a su hora.
+Además, el 3 de diciembre tocaba el post del sitio sobre WireCat Desktop 0.12. No estaba fusionado, así que por la mañana no estaba en el sitio, y tampoco nada lo recordó. Ese mismo día falló el Deploy programado del sitio. El post se fusionó y salió solo por la tarde. Antes de la fusión ya estaba claro que siempre nos saltamos posts y anuncios, y decidí que los posts salieran a su hora.
 
 ## Qué avisa ahora de sí mismo
 
