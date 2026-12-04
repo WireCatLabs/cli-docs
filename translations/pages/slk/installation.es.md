@@ -62,6 +62,8 @@ fijados, buscar y enviar como tú.
 4. Slack abre la página **Basic Information** de la app. Su Client ID, Client Secret, Signing Secret y Verification
    Token no hacen falta. El token que necesitas llega en el paso siguiente.
 
+   ![La página Basic Information de la app en Slack, con el menú Settings y Features a la izquierda](/screenshots/slack/slack-app-1-basic-information.png)
+
 Si el enlace no abre el formulario, ve a [api.slack.com/apps](https://api.slack.com/apps), haz clic en
 **Create New App**, luego en **From a manifest**, y elige tu espacio de trabajo. Sustituye el texto que aparece por el
 [manifiesto de slk](https://github.com/WireCatLabs/slack-cli/blob/main/docs/slack-app-manifest.json): en su página,
@@ -76,11 +78,18 @@ haz clic en **Copy raw file**, el botón con dos cuadrados sobre el texto, y pé
 2. En el menú de la app a la izquierda, en **Features**, haz clic en **OAuth & Permissions**. La dirección de la
    página se parece a api.slack.com/apps/A0123456789/oauth. Slack también puede abrir la misma página en
    app.slack.com/app-settings/T0123456789/A0123456789/oauth.
+
+   ![El menú de la app en Slack, con OAuth & Permissions en Features](/screenshots/slack/slack-app-2-oauth-menu.png)
+
 3. Haz clic en **Install to Workspace**. Slack puede mostrar el nombre de tu espacio de trabajo en lugar de
    «Workspace». Enumera lo que la app puede hacer como tú: leer y enviar mensajes, ver personas y archivos. Haz clic
    en **Allow**.
 4. Vuelves a **OAuth & Permissions**. En **OAuth Tokens**, busca **User OAuth Token**. Empieza por `xoxp-` y lee y
    escribe como tú, también los mensajes directos. Haz clic en **Copy**.
+
+   ![El recuadro OAuth Tokens con el User OAuth Token y su botón Copy](/screenshots/slack/slack-app-3-user-oauth-token.png)
+
+   Los identificadores y el token de estas capturas son de ejemplo.
 
 Si el botón dice **Request to install**, en este espacio de trabajo un administrador aprueba las apps nuevas. Envía
 la solicitud y espera: no hay otra forma de evitarlo. Cuando el administrador la apruebe, vuelve a abrir
