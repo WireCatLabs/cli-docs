@@ -14,6 +14,8 @@ overrides:
   micromark-extension-math>katex: 0.19.1
   # markdownlint 0.42.0 (its latest) pins re2js 2.8.6 exactly (GHSA-gg6h-894w-4m9c).
   markdownlint>re2js: 2.8.7
+  # posthog-js 1.438.21 allows dompurify ^3.4.13, which resolved to 3.4.17 (GHSA-hrxw-jjj6-2g2j, fixed in 3.5.0).
+  posthog-js>dompurify: 3.5.1
 
 patchedDependencies:
   '@fumadocs/base-ui@16.17.8': patches/@fumadocs__base-ui@16.17.8.patch
