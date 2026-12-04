@@ -11,7 +11,8 @@ title: "Сравнение с другими инструментами"
 документации и проверены 4 декабря 2026 года на linear-cli 0.9.0, а не на живом рабочем пространстве. Их проверяют
 заново при каждом выпуске. Оценки для других инструментов взяты из их собственной документации и исходного кода,
 ссылки на них есть в таблице: schpet/linear-cli проверен 4 декабря
-2026 года на выпуске 4.0.0, остальные 19 ноября 2026 года. Ни в один инструмент не выполняли вход и ничего не
+2026 года на выпуске 4.0.0 и Linear MCP 4 декабря 2026 года, остальные 19 ноября 2026 года, а их строки про документы, вехи и
+сроки 4 декабря 2026 года. Ни в один инструмент не выполняли вход и ничего не
 проверяли вживую, а инструмент может уметь больше, чем говорят его страницы.
 
 Инструменты:
@@ -41,19 +42,20 @@ GraphQL API самого Linear: они для программистов, ко�
 
 ✅ да · 🟡 частично · ❌ нет · ➖ нет в документации · n/a неприменимо
 
+Каждый инструмент на этой странице находит тикеты по словам и показывает их по статусу или исполнителю. Каждый
+создает, меняет и комментирует тикеты, показывает проекты, команды, пользователей и метки, читает и пишет документы
+Linear и добавляет вехи в проекты. В таблице этого нет: она показывает, чем инструменты различаются. ➖ значит, что собственные страницы инструмента об этом молчат,
+а не что он этого не умеет.
+
 ## Функции
 
 | Задача | linear | [Linear MCP](https://linear.app/docs/mcp) | [schpet/linear-cli](https://github.com/schpet/linear-cli) | [linearis](https://github.com/linearis-oss/linearis) | [mcp-linear](https://github.com/tacticlaunch/mcp-linear) |
 |---|:-:|:-:|:-:|:-:|:-:|
 | **Найти и прочитать** | | | | | |
 | Читать тикеты без интернета | ✅ | [❌](https://linear.app/docs/mcp) | [❌](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/crates/linear-cli/src/config/options.rs#L20) | [❌](https://github.com/linearis-oss/linearis/blob/fdfa73c44cf5db46c872da5e93c952e324f8d576/src/client/graphql-client.ts#L7) | [❌](https://github.com/tacticlaunch/mcp-linear/blob/2f1d1803e3dfb1eb891278439b776ae62ad7d6a3/src/index.ts#L43-L46) |
-| Список тикетов по статусу или исполнителю | ✅ | ➖ | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/README.md?plain=1#L150-L156) | [✅](https://github.com/linearis-oss/linearis/blob/fdfa73c44cf5db46c872da5e93c952e324f8d576/src/commands/issues.ts#L693-L703) | [✅](https://github.com/tacticlaunch/mcp-linear/blob/2f1d1803e3dfb1eb891278439b776ae62ad7d6a3/src/tools/definitions/issue-tools.ts#L276-L300) |
-| Список тикетов со сроком в день или в диапазон дней | ✅ | ➖ | [❌](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/crates/linear-cli/src/cli/issue.rs#L152-L186) | ➖ | ➖ |
-| Список проектов, команд, пользователей, статусов и меток | ✅ | [🟡](https://linear.app/docs/mcp) | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/crates/linear-cli/src/cli/mod.rs#L136-L174) | [✅](https://github.com/linearis-oss/linearis/blob/fdfa73c44cf5db46c872da5e93c952e324f8d576/README.md?plain=1#L162-L170) | [✅](https://github.com/tacticlaunch/mcp-linear/blob/2f1d1803e3dfb1eb891278439b776ae62ad7d6a3/TOOLS.md?plain=1#L47-L76) |
-| Читать документы Linear | ✅ | ➖ | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/README.md?plain=1#L290-L337) | ➖ | ➖ |
+| Список тикетов со сроком в день или в диапазон дней | ✅ | ➖ | [❌](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/crates/linear-cli/src/cli/issue.rs#L152-L186) | [✅](https://github.com/linearis-oss/linearis/blob/37c90fe65326e00375cfd2b6a54f7a1eb5170d94/src/commands/issues.ts#L713-L714) | [✅](https://github.com/tacticlaunch/mcp-linear/blob/2f1d1803e3dfb1eb891278439b776ae62ad7d6a3/TOOLS.md?plain=1#L138-L160) |
 | **Изменить** | | | | | |
-| Создать и изменить документ Linear | ✅ | ➖ | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/README.md?plain=1#L290-L337) | ➖ | ➖ |
-| Добавить веху в проект | ✅ | ➖ | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/README.md?plain=1#L275-L286) | ➖ | ➖ |
+| Называть людей, команды и статусы в изменении по имени, а не по id | ✅ | [✅](https://linear.app/changelog) | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/crates/linear-cli/src/cli/issue.rs#L665-L697) | [✅](https://github.com/linearis-oss/linearis/blob/37c90fe65326e00375cfd2b6a54f7a1eb5170d94/src/resolvers/user-resolver.ts#L33-L45) | [❌](https://github.com/tacticlaunch/mcp-linear/blob/2f1d1803e3dfb1eb891278439b776ae62ad7d6a3/src/tools/definitions/issue-tools.ts#L362-L436) |
 | Каждый запрос и каждая мутация API Linear | ✅ | [🟡](https://linear.app/docs/mcp) | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/crates/linear-cli/src/cli/mod.rs#L186-L190) | [🟡](https://github.com/linearis-oss/linearis/blob/fdfa73c44cf5db46c872da5e93c952e324f8d576/README.md?plain=1#L146-L152) | [🟡](https://github.com/tacticlaunch/mcp-linear/blob/2f1d1803e3dfb1eb891278439b776ae62ad7d6a3/README.md?plain=1#L16-L30) |
 | Держать тикет в своем списке задач, не назначая его в Linear | ✅ | ➖ | ➖ | ➖ | ➖ |
 | **Агенты и безопасность** | | | | | |
@@ -74,6 +76,12 @@ GraphQL API самого Linear: они для программистов, ко�
 | Вход | персональный API-ключ | OAuth в браузере или API-ключ в заголовке | персональный API-ключ | персональный API-ключ | персональный API-ключ или OAuth-токен своего OAuth-приложения Linear |
 | Лицензия | Apache-2.0 | закрытый сервис | ISC | MIT | MIT |
 | Цена | бесплатно | не указана на его странице | бесплатно | бесплатно | бесплатно |
+
+Заметки к столбцу Linear MCP:
+
+- **Инструменты.** Страница Linear не перечисляет инструменты сервера. Она говорит, что сервер находит, создает и
+  меняет тикеты, проекты, комментарии и документы, а в ее примере он раскладывает тикеты по вехам. Оценки взяты с этой
+  страницы и из [журнала изменений Linear](https://linear.app/changelog).
 
 Заметки к столбцу `linear`:
 

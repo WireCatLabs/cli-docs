@@ -11,7 +11,8 @@ que veas cuál encaja con tu trabajo. Las marcas de `linear` salen de su versió
 documentación, comprobados el 4 de diciembre de 2026 con linear-cli 0.9.0, no con un espacio de trabajo real. Se
 comprueban otra vez en cada versión. Las marcas de las otras herramientas salen de su propia documentación y su código,
 enlazados en la tabla: schpet/linear-cli comprobada el 4 de
-diciembre de 2026 con su versión 4.0.0, las otras el 19 de noviembre de 2026. No se inició sesión en ninguna ni se probó nada en vivo,
+diciembre de 2026 con su versión 4.0.0 y Linear MCP el 4 de diciembre de 2026, las otras el 19 de noviembre de 2026, y sus filas de documentos, hitos
+y vencimientos el 4 de diciembre de 2026. No se inició sesión en ninguna ni se probó nada en vivo,
 y una herramienta puede hacer más de lo que dicen sus páginas.
 
 Las herramientas:
@@ -42,19 +43,20 @@ del propio Linear, que son para programadores que escriben su propio código.
 
 ✅ sí · 🟡 en parte · ❌ no · ➖ no está en su documentación · n/a no aplica
 
+Todas las herramientas de esta página encuentran incidencias por sus palabras y las listan por estado o persona
+asignada. Todas crean, actualizan y comentan incidencias, listan proyectos, equipos, usuarios y etiquetas, leen y
+escriben documentos de Linear y añaden hitos a proyectos. La tabla no lo repite y muestra en qué se diferencian. ➖ significa que las páginas de la herramienta
+no lo dicen, no que no pueda hacerlo.
+
 ## Funciones
 
 | Tarea | linear | [Linear MCP](https://linear.app/docs/mcp) | [schpet/linear-cli](https://github.com/schpet/linear-cli) | [linearis](https://github.com/linearis-oss/linearis) | [mcp-linear](https://github.com/tacticlaunch/mcp-linear) |
 |---|:-:|:-:|:-:|:-:|:-:|
 | **Buscar y leer** | | | | | |
 | Leer incidencias sin internet | ✅ | [❌](https://linear.app/docs/mcp) | [❌](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/crates/linear-cli/src/config/options.rs#L20) | [❌](https://github.com/linearis-oss/linearis/blob/fdfa73c44cf5db46c872da5e93c952e324f8d576/src/client/graphql-client.ts#L7) | [❌](https://github.com/tacticlaunch/mcp-linear/blob/2f1d1803e3dfb1eb891278439b776ae62ad7d6a3/src/index.ts#L43-L46) |
-| Listar incidencias por estado o persona asignada | ✅ | ➖ | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/README.md?plain=1#L150-L156) | [✅](https://github.com/linearis-oss/linearis/blob/fdfa73c44cf5db46c872da5e93c952e324f8d576/src/commands/issues.ts#L693-L703) | [✅](https://github.com/tacticlaunch/mcp-linear/blob/2f1d1803e3dfb1eb891278439b776ae62ad7d6a3/src/tools/definitions/issue-tools.ts#L276-L300) |
-| Listar incidencias que vencen un día o en un rango de días | ✅ | ➖ | [❌](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/crates/linear-cli/src/cli/issue.rs#L152-L186) | ➖ | ➖ |
-| Listar proyectos, equipos, usuarios, estados y etiquetas | ✅ | [🟡](https://linear.app/docs/mcp) | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/crates/linear-cli/src/cli/mod.rs#L136-L174) | [✅](https://github.com/linearis-oss/linearis/blob/fdfa73c44cf5db46c872da5e93c952e324f8d576/README.md?plain=1#L162-L170) | [✅](https://github.com/tacticlaunch/mcp-linear/blob/2f1d1803e3dfb1eb891278439b776ae62ad7d6a3/TOOLS.md?plain=1#L47-L76) |
-| Leer documentos de Linear | ✅ | ➖ | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/README.md?plain=1#L290-L337) | ➖ | ➖ |
+| Listar incidencias que vencen un día o en un rango de días | ✅ | ➖ | [❌](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/crates/linear-cli/src/cli/issue.rs#L152-L186) | [✅](https://github.com/linearis-oss/linearis/blob/37c90fe65326e00375cfd2b6a54f7a1eb5170d94/src/commands/issues.ts#L713-L714) | [✅](https://github.com/tacticlaunch/mcp-linear/blob/2f1d1803e3dfb1eb891278439b776ae62ad7d6a3/TOOLS.md?plain=1#L138-L160) |
 | **Cambiar** | | | | | |
-| Crear y actualizar un documento de Linear | ✅ | ➖ | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/README.md?plain=1#L290-L337) | ➖ | ➖ |
-| Añadir un hito a un proyecto | ✅ | ➖ | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/README.md?plain=1#L275-L286) | ➖ | ➖ |
+| Nombrar personas, equipos y estados en un cambio, no sus ids | ✅ | [✅](https://linear.app/changelog) | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/crates/linear-cli/src/cli/issue.rs#L665-L697) | [✅](https://github.com/linearis-oss/linearis/blob/37c90fe65326e00375cfd2b6a54f7a1eb5170d94/src/resolvers/user-resolver.ts#L33-L45) | [❌](https://github.com/tacticlaunch/mcp-linear/blob/2f1d1803e3dfb1eb891278439b776ae62ad7d6a3/src/tools/definitions/issue-tools.ts#L362-L436) |
 | Cada consulta y mutación de la API de Linear | ✅ | [🟡](https://linear.app/docs/mcp) | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/crates/linear-cli/src/cli/mod.rs#L186-L190) | [🟡](https://github.com/linearis-oss/linearis/blob/fdfa73c44cf5db46c872da5e93c952e324f8d576/README.md?plain=1#L146-L152) | [🟡](https://github.com/tacticlaunch/mcp-linear/blob/2f1d1803e3dfb1eb891278439b776ae62ad7d6a3/README.md?plain=1#L16-L30) |
 | Tener una incidencia en tu propia lista de tareas, sin asignarla en Linear | ✅ | ➖ | ➖ | ➖ | ➖ |
 | **Agentes y seguridad** | | | | | |
@@ -75,6 +77,12 @@ del propio Linear, que son para programadores que escriben su propio código.
 | Inicio de sesión | clave de API personal | OAuth en el navegador, o una clave de API en una cabecera | clave de API personal | clave de API personal | clave de API personal, o el token OAuth de tu propia app OAuth de Linear |
 | Licencia | Apache-2.0 | servicio cerrado | ISC | MIT | MIT |
 | Precio | gratis | no indicado en su página | gratis | gratis | gratis |
+
+Notas sobre la columna de Linear MCP:
+
+- **Herramientas.** La página de Linear no enumera las herramientas del servidor. Dice que el servidor encuentra, crea
+  y actualiza incidencias, proyectos, comentarios y documentos, y su ejemplo le pide organizar incidencias en hitos.
+  Las marcas siguen esa página y [el registro de cambios de Linear](https://linear.app/changelog).
 
 Notas sobre la columna de `linear`:
 

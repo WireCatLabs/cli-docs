@@ -7,7 +7,8 @@ This page puts it next to the other tools that let an AI agent read and change L
 your job. The marks for `linear` come from its release, its commands and its documentation, checked on
 4 December 2026 against linear-cli 0.9.0, not against a live workspace. They are checked again at each release. The
 marks for the other tools come from their own documentation and source, linked in the table: schpet/linear-cli
-checked on 4 December 2026 against its 4.0.0 release, the others on 19 November 2026. Nothing was signed in to or tested live, and a tool may do more than its pages say.
+checked on 4 December 2026 against its 4.0.0 release and Linear MCP on 4 December 2026, the others on 19 November 2026, and their documents, milestone and due-date rows on 4
+December 2026. Nothing was signed in to or tested live, and a tool may do more than its pages say.
 
 The tools:
 
@@ -33,19 +34,19 @@ programmers who write their own code, so they are not in the table either.
 
 ✅ yes · 🟡 partly · ❌ no · ➖ not in its documentation · n/a cannot apply
 
+Every tool on this page finds issues by their words and lists them by state or assignee. Each creates, updates and
+comments on issues, lists projects, teams, users and labels, reads and writes Linear documents, and adds milestones to
+projects. The table leaves those out and shows where the tools differ. ➖ means the tool's own pages do not say, not that it cannot.
+
 ## Features
 
 | Task | linear | [Linear MCP](https://linear.app/docs/mcp) | [schpet/linear-cli](https://github.com/schpet/linear-cli) | [linearis](https://github.com/linearis-oss/linearis) | [mcp-linear](https://github.com/tacticlaunch/mcp-linear) |
 |---|:-:|:-:|:-:|:-:|:-:|
 | **Find and read** | | | | | |
 | Read issues without the internet | ✅ | [❌](https://linear.app/docs/mcp) | [❌](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/crates/linear-cli/src/config/options.rs#L20) | [❌](https://github.com/linearis-oss/linearis/blob/fdfa73c44cf5db46c872da5e93c952e324f8d576/src/client/graphql-client.ts#L7) | [❌](https://github.com/tacticlaunch/mcp-linear/blob/2f1d1803e3dfb1eb891278439b776ae62ad7d6a3/src/index.ts#L43-L46) |
-| List issues by state or assignee | ✅ | ➖ | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/README.md?plain=1#L150-L156) | [✅](https://github.com/linearis-oss/linearis/blob/fdfa73c44cf5db46c872da5e93c952e324f8d576/src/commands/issues.ts#L693-L703) | [✅](https://github.com/tacticlaunch/mcp-linear/blob/2f1d1803e3dfb1eb891278439b776ae62ad7d6a3/src/tools/definitions/issue-tools.ts#L276-L300) |
-| List issues due on a day or within a range of days | ✅ | ➖ | [❌](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/crates/linear-cli/src/cli/issue.rs#L152-L186) | ➖ | ➖ |
-| List projects, teams, users, states and labels | ✅ | [🟡](https://linear.app/docs/mcp) | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/crates/linear-cli/src/cli/mod.rs#L136-L174) | [✅](https://github.com/linearis-oss/linearis/blob/fdfa73c44cf5db46c872da5e93c952e324f8d576/README.md?plain=1#L162-L170) | [✅](https://github.com/tacticlaunch/mcp-linear/blob/2f1d1803e3dfb1eb891278439b776ae62ad7d6a3/TOOLS.md?plain=1#L47-L76) |
-| Read Linear documents | ✅ | ➖ | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/README.md?plain=1#L290-L337) | ➖ | ➖ |
+| List issues due on a day or within a range of days | ✅ | ➖ | [❌](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/crates/linear-cli/src/cli/issue.rs#L152-L186) | [✅](https://github.com/linearis-oss/linearis/blob/37c90fe65326e00375cfd2b6a54f7a1eb5170d94/src/commands/issues.ts#L713-L714) | [✅](https://github.com/tacticlaunch/mcp-linear/blob/2f1d1803e3dfb1eb891278439b776ae62ad7d6a3/TOOLS.md?plain=1#L138-L160) |
 | **Change** | | | | | |
-| Create and update a Linear document | ✅ | ➖ | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/README.md?plain=1#L290-L337) | ➖ | ➖ |
-| Add a milestone to a project | ✅ | ➖ | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/README.md?plain=1#L275-L286) | ➖ | ➖ |
+| Name people, teams and states in a change, not their ids | ✅ | [✅](https://linear.app/changelog) | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/crates/linear-cli/src/cli/issue.rs#L665-L697) | [✅](https://github.com/linearis-oss/linearis/blob/37c90fe65326e00375cfd2b6a54f7a1eb5170d94/src/resolvers/user-resolver.ts#L33-L45) | [❌](https://github.com/tacticlaunch/mcp-linear/blob/2f1d1803e3dfb1eb891278439b776ae62ad7d6a3/src/tools/definitions/issue-tools.ts#L362-L436) |
 | Every query and mutation of Linear's API | ✅ | [🟡](https://linear.app/docs/mcp) | [✅](https://github.com/schpet/linear-cli/blob/5267916c528479f9e9f980940fca789b36bd0abb/crates/linear-cli/src/cli/mod.rs#L186-L190) | [🟡](https://github.com/linearis-oss/linearis/blob/fdfa73c44cf5db46c872da5e93c952e324f8d576/README.md?plain=1#L146-L152) | [🟡](https://github.com/tacticlaunch/mcp-linear/blob/2f1d1803e3dfb1eb891278439b776ae62ad7d6a3/README.md?plain=1#L16-L30) |
 | Keep a Linear issue on your own task list, without assigning it in Linear | ✅ | ➖ | ➖ | ➖ | ➖ |
 | **Agents and safety** | | | | | |
@@ -66,6 +67,12 @@ programmers who write their own code, so they are not in the table either.
 | Sign-in | personal API key | OAuth in the browser, or an API key in a header | personal API key | personal API key | personal API key, or the OAuth token of your own Linear OAuth app |
 | Licence | Apache-2.0 | closed service | ISC | MIT | MIT |
 | Price | free | not stated on its page | free | free | free |
+
+Notes on the Linear MCP column:
+
+- **Tools.** Linear's page does not list the server's tools. It says the server finds, creates and updates issues,
+  projects, comments and documents, and its example asks it to organize issues into milestones. The marks follow
+  that page and [Linear's changelog](https://linear.app/changelog).
 
 Notes on the `linear` column:
 
