@@ -14,6 +14,8 @@ overrides:
   micromark-extension-math>katex: 0.19.1
   # markdownlint 0.42.0 (its latest) pins re2js 2.8.6 exactly (GHSA-gg6h-894w-4m9c).
   markdownlint>re2js: 2.8.7
+  # cli-base 0.80.0 pins cross-spawn 7.0.6 exactly (GHSA-ghv9-86vm-4v8m, Windows only).
+  '@wirecat/cli-base>cross-spawn': 7.1.2
 
 patchedDependencies:
   '@fumadocs/base-ui@16.17.8': patches/@fumadocs__base-ui@16.17.8.patch
