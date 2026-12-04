@@ -39,7 +39,7 @@ Nothing runs until you turn processing on, with the **Process recordings automat
 
 ## Where the summary goes
 
-**CRM.** The summary becomes a comment on the client's contact in HubSpot, Attio, Bitrix24 or amoCRM. With `"on": "contact+deal"` it also goes on the deal when the contact has one open deal. Tasks from the call are created in HubSpot and Attio. Bitrix24 and amoCRM take only the comment for now. WireCat uses the contact linked to the person on the call. When the client is unknown, or there is no such contact, or there is more than one, nothing is sent, and the run log says why and which command lists the contacts. You also need the WireCat tool for that CRM, allowed to create comments, or a background write fails and the run log says which setting to change.
+**CRM.** The summary becomes a comment on the client's contact in HubSpot, Attio, Bitrix24 or amoCRM. With `"on": "contact+deal"` it also goes on the deal when the contact has one open deal. Tasks from the call are created in HubSpot and Attio. Bitrix24 and amoCRM take only the comment for now. WireCat uses the contact linked to the person on the call. When the client is unknown, or there is no such contact, or there is more than one, nothing is sent, and the run log says why and which command lists the contacts. You also need the WireCat tool for that CRM, allowed to create activities (comments and tasks), or a background write fails and the run log says which setting to change.
 
 **Notion.** The summary becomes a new page under the page you chose, or a new row in a database.
 

@@ -39,7 +39,7 @@ Nada se ejecuta hasta que enciendes el procesamiento, con el interruptor **Proce
 
 ## Adónde va el resumen
 
-**CRM.** El resumen se convierte en un comentario en el contacto del cliente en HubSpot, Attio, Bitrix24 o amoCRM. Con `"on": "contact+deal"` también va al trato, si el contacto tiene un solo trato abierto. Las tareas de la llamada se crean en HubSpot y Attio. Bitrix24 y amoCRM, por ahora, solo aceptan el comentario. WireCat usa el contacto vinculado a la persona de la llamada. Si no se sabe quién es el cliente, o no hay tal contacto, o hay más de uno, no se envía nada, y el registro dice por qué y qué comando lista los contactos. También hace falta la herramienta de WireCat para ese CRM, con permiso para crear comentarios, o el envío en segundo plano falla y el registro dice qué ajuste cambiar.
+**CRM.** El resumen se convierte en un comentario en el contacto del cliente en HubSpot, Attio, Bitrix24 o amoCRM. Con `"on": "contact+deal"` también va al trato, si el contacto tiene un solo trato abierto. Las tareas de la llamada se crean en HubSpot y Attio. Bitrix24 y amoCRM, por ahora, solo aceptan el comentario. WireCat usa el contacto vinculado a la persona de la llamada. Si no se sabe quién es el cliente, o no hay tal contacto, o hay más de uno, no se envía nada, y el registro dice por qué y qué comando lista los contactos. También hace falta la herramienta de WireCat para ese CRM, con permiso para crear actividades (comentarios y tareas), o el envío en segundo plano falla y el registro dice qué ajuste cambiar.
 
 **Notion.** El resumen se convierte en una página nueva bajo la página que elegiste, o en una fila nueva de una base de datos.
 
