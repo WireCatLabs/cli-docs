@@ -586,5 +586,23 @@
         }
       ]
     }
+  },
+  {
+    "tool": "b24",
+    "slug": "index",
+    "phase": "before-translation",
+    "reason": "b24 v0.30.0 says the REST API comes with a Vibe+ plan. Bitrix24's help (updated 3 Dec 2026, https://helpdesk.bitrix24.ru/open/27018478/) says cloud portals in the .ru zone need the BitrixGPT + Маркетплейс subscription for the REST API, webhooks and local applications. Fix upstream in bitrix24-cli docs/index.md, then drop this correction at the next docsRef bump.",
+    "replacements": {
+      "en": [
+        {
+          "before": "You need a Bitrix24 plan\nthat includes the REST API, which is how programs talk to the portal.\n",
+          "after": "You need REST API\naccess on the portal, which is how programs talk to it. In the .ru zone it comes with the \"BitrixGPT + Маркетплейс\"\nsubscription on a paid plan; Bitrix24's international docs tie it to the Vibe+ plans ([details](#limits)).\n"
+        },
+        {
+          "before": "- The REST API comes with Bitrix24's Vibe+ plans and the 15-day trial, not with the Essentials plans\n  ([Bitrix24's page](https://apidocs.bitrix24.com/first-steps/access-to-rest-api.html)).\n",
+          "after": "- Cloud Bitrix24 in the .ru zone needs the \"BitrixGPT + Маркетплейс\" subscription for the REST API, webhooks and\n  local applications. The subscription is available on paid plans ([Bitrix24's help, in Russian](https://helpdesk.bitrix24.ru/open/27018478/)).\n- Bitrix24's international docs give cloud portals the REST API with the Vibe+ plans and the 15-day trial, not with\n  the Essentials plans ([Bitrix24's page](https://apidocs.bitrix24.com/first-steps/access-to-rest-api.html)).\n"
+        }
+      ]
+    }
   }
 ]
