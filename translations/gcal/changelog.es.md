@@ -4,6 +4,92 @@ title: "Historial de cambios"
 
 Cambios destacados de `@wirecat/gcal-cli`. Una sección por versión, de la más reciente a la más antigua.
 
+## 0.41.2 — 04.12.2026
+
+### Corregido
+
+- **Construido sobre @wirecat/cli-core 3.12.0 y @wirecat/cli-base 3.2.5** (antes 3.9.0 y 3.2.4). Una sincronización
+  que lanza WireCat Desktop muestra allí su progreso, y este CLI lee el almacén después de que las herramientas WireCat
+  más recientes lo hayan pasado a la versión 89, así que sigue funcionando junto a ellas.
+
+## 0.41.1 — 03.12.2026
+
+### Corregido
+
+- **Las horas se muestran en tu propia zona horaria, con el desfase.** La salida de texto imprime las horas como
+  `2026-01-15 00:30 +01:00`, y una fila `--compact` imprime la fecha completa con su año, como
+  `2026-06-10 14:33 +02:00`, no `06-10 12:33`. Una respuesta `--json` conserva cada campo en UTC y añade
+  `<field>_local` a su lado, como `starts_at_local` en `calendars busy`, con la zona en `meta.timezone`. Esto llega con
+  cli-core 3.9.0 y cli-base 3.2.1, que además dan una primera pantalla de `--help` más corta y un índice para una lista
+  larga de `commands`.
+- **La skill del agente es más corta y empieza con `wcat search all`.** `SKILL.md` conserva el flujo típico, los
+  límites y los errores comunes, y remite a sus referencias (`gcal skill show events`, `prepare`, `changing`, `meet`,
+  `calendars`, `api`, `mcp`) para el resto. Los agentes buscan primero con wcat y usan la búsqueda propia de `gcal`
+  cuando wcat no está instalado.
+- **`gcal --help` nombra `events prepare`** entre las cosas que puedes hacer, en lugar de la línea de `--read-only`.
+- **La skill del agente envía cada lectura del calendario a wcat, incluso una pregunta que nombra el calendario.** Su
+  descripción deja para `gcal` la sincronización, el tiempo libre, los resúmenes, Meet y los cambios de eventos, y dice
+  que se busque o lea un evento primero con `wcat search all`; las lecturas propias de `gcal` son el recurso cuando
+  wcat no está instalado. El flujo típico empieza con `wcat search all` o `wcat events list`, y sin perfil o sin
+  calendario el agente prueba wcat antes de decir que un evento no existe.
+
+## 0.41.0 — 30.11.2026
+
+### Añadido
+
+- **`search all --quick`** encuentra solo palabras y comienzos de palabras, para buscar mientras escribes: sin
+  significado, sin corregir erratas, y no escribe nada. Construido sobre @wirecat/cli-core 3.6.0 y
+  @wirecat/cli-base 3.1.4 (antes 3.4.1 y 2.1.0).
+- **`gcal <profile> store migrate` y los demás comandos del almacén que tiene cada herramienta WireCat** (`info`,
+  `check`, `rebuild`, `backup`, `restore`, `decrypt`, `repair`, `reset`, `copies`, `tables`, `recover`). Una búsqueda
+  ya no construye sus índices, así que tras una actualización los construye `store migrate`, como indica `search all`
+  cuando hay filas aún sin indexar.
+
+### Corregido
+
+- **Una búsqueda nunca escribe en el almacén local**, así que también se busca en un almacén en el que este CLI no
+  puede escribir. Un comando que escribe indexa lo que guardó cuando cierra el almacén.
+- **`session end` después de `session start --credential-storage file` borra `credentials.json`** cuando guardaba el
+  último inicio de sesión. Antes quedaba como `{}`. Un archivo que aún guarda el inicio de sesión de otro perfil se
+  conserva.
+- **Las comprobaciones de publicación siguen pasando después del 2026-12-11.** La auditoría de cli-base 2.x nombraba
+  diferencias compartidas con fecha 2026-11-27, que cli-base 3.1.4 ya ha revisado.
+
+## 0.40.0 — 30.11.2026
+
+### Añadido
+
+- **`gcal <profile> meetings sync --query <query>` y `meetings sync --meeting <id>`** guardan lo que `meetings list
+  <query>` y `meetings show <id>` leen de Google, como antes lo guardaban esos comandos. Ninguno mueve
+  la posición desde la que sigue un `meetings sync` normal. Construido sobre @wirecat/cli-core 3.4.1 (antes 3.2.0).
+
+### Cambios — pueden romper scripts
+
+- **`meetings list` y `meetings show` ya no escriben en el almacén.** Una llamada que el almacén no tiene se muestra a
+  partir de la respuesta de Google con `found_in: server`, y su `ref` y su `id` son `null`. La respuesta nombra el
+  `meetings sync` que la guarda.
+
+### Seguridad
+
+- **La búsqueda por significado ya no deja que ONNX Runtime informe a Microsoft.** ONNX Runtime de Microsoft ejecuta
+  los modelos de significado una vez que `gcal models download` lo ha instalado. Su telemetría de uso está activada por
+  defecto: en Linux y macOS guardaba un id de dispositivo y una cola de eventos en
+  `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` (macOS: `~/Library/Application
+  Support/Microsoft/DeveloperTools/.onnxruntime/`) y enviaba eventos de uso a Microsoft. Ahora gcal la desactiva antes
+  de que se cargue el entorno de ejecución. Una carpeta escrita antes de esta versión se queda hasta que la borres.
+  Medido antes y después en
+  [cli-testing](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
+
+## 0.39.0 — 29.11.2026
+
+### Corregido
+
+- **La búsqueda de comandos de gcal por MCP de un agente de IA responde más corto.** Construido sobre
+  @wirecat/cli-core 3.2.0 (antes 3.0.0). `gcal_tools_search` da como máximo 5 coincidencias con los argumentos de las
+  2 primeras, dice la disponibilidad de un comando solo cuando se rechaza o pide confirmación, y lista los comandos
+  `api` bajo un único grupo `api` cuando no se da consulta. Una lectura de eventos por MCP omite los campos vacíos. La
+  línea de comandos, `--json` y `--full` responden como antes.
+
 ## 0.38.0 — 28.11.2026
 
 ### Añadido

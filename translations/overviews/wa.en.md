@@ -98,13 +98,13 @@ sends ([mudslide](https://github.com/robvanderleek/mudslide)).
 Paste this into your agent:
 
 ```text prompt
-Use wa CLI. Install it with npm install -g @wirecat/whatsapp-cli, help me run wa personal setup and link my phone, then show me who is waiting for my answer.
+Use wa CLI. Install it with pnpm add -g @wirecat/whatsapp-cli (or npm install -g @wirecat/whatsapp-cli), help me run wa personal setup and link my phone, then show me who is waiting for my answer.
 ```
 
 Or in a terminal:
 
 ```sh
-npm install -g @wirecat/whatsapp-cli
+pnpm add -g @wirecat/whatsapp-cli   # or: npm install -g @wirecat/whatsapp-cli
 wa personal setup     # link by QR code, check five chats, install the agent skill
 wa personal inbox     # other people's unread messages, nothing marked read
 ```

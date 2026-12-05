@@ -4,6 +4,92 @@ title: "Historial de cambios"
 
 Cambios notables en `@wirecat/yandex-disk-cli`. Una sección por versión, las más nuevas arriba.
 
+## 0.12.5 — 04.12.2026
+
+### Corregido
+
+- **ydisk lee y escribe el almacén que ahora usan las demás herramientas de WireCat.** cli-core 3.12.0 pasa el
+  almacén a la versión 89 (notificaciones), y un CLI sobre un cli-core más antiguo no puede leer un almacén que uno
+  más nuevo ya migró. Una sincronización iniciada desde WireCat Desktop imprime líneas de progreso que Desktop muestra.
+  Una nota ahora guarda su autor (`author`). Construido sobre @wirecat/cli-core 3.12.0 y @wirecat/cli-base 3.2.5
+  (antes 3.9.0 y 3.2.4).
+
+## 0.12.4 — 03.12.2026
+
+### Corregido
+
+- **Las horas se muestran en la zona de tu ordenador, con su desfase** (`2026-01-15 00:30 +01:00`), en la salida de
+  texto y en las filas compactas. `--json` conserva los campos en UTC y añade un `<field>_local` junto a cada uno, más
+  `meta.timezone`.
+- **Construido sobre @wirecat/cli-core 3.9.0 y @wirecat/cli-base 3.2.1** (antes 3.8.1 y 3.1.4). La primera pantalla
+  de `--help` es más corta, y la referencia de la skill de la API lista los comandos de cada grupo al principio.
+- **La descripción de la skill manda cada lectura y búsqueda a `wcat search all`**, aunque la pregunta nombre Yandex
+  Disk. La búsqueda y las lecturas propias de `ydisk` son la alternativa cuando wcat no está instalado. El flujo
+  típico empieza con `wcat search all`. En una prueba, un agente eligió una skill por su descripción y nunca probó
+  wcat.
+- **La skill del agente es más corta y empieza con `wcat search all`.** `SKILL.md` conserva el flujo típico, los
+  límites y los errores comunes. Editar un archivo en su sitio está en `ydisk skill show editing`, y las carpetas
+  espejo en `ydisk skill show mirrors`. Los agentes buscan primero con wcat y usan la búsqueda propia de `ydisk`
+  cuando wcat no está instalado.
+- **`ydisk --help` lista lo que puedes hacer y por dónde empezar** (`ydisk personal session start`).
+
+## 0.12.3 — 01.12.2026
+
+### Corregido
+
+- **Una sincronización y `mirrors conflicts resolve` borran o reemplazan un archivo del Disk solo mientras sigue
+  siendo el archivo que conoce el espejo.** Antes de que un archivo vaya a la papelera del Disk, su `resource_id` se
+  compara con el que el espejo guardó en la última sincronización, o con el que listó esta ejecución. Un archivo
+  distinto en esa ruta, aunque tenga el mismo contenido, se conserva y aparece como conflicto. Antes, el borrado se
+  hacía solo por ruta y md5, y una resolución que borraba el archivo del Disk se rechazaba siempre. Un reemplazo
+  también comprueba el id, otra vez después de subir el contenido nuevo. Consulta
+  [Adónde van los archivos borrados](./mirrors.md#where-deleted-files-go).
+- **Construido sobre @wirecat/cli-core 3.8.1** (antes 3.6.3), que pasa el id guardado a estas comprobaciones.
+
+## 0.12.2 — 30.11.2026
+
+### Añadido
+
+- **`ydisk store migrate`.** Una búsqueda que encuentra el almacén local por detrás de esta versión dice que ejecutes
+  `ydisk store migrate`, y ydisk no tenía ese comando.
+
+### Corregido
+
+- **Construido sobre @wirecat/cli-core 3.6.3 y @wirecat/cli-base 3.1.4** (antes 3.4.1 y 2.1.1).
+- **Una búsqueda nunca escribe en el almacén local**, así que también busca en un almacén en el que este CLI no puede
+  escribir. Un comando que escribe indexa lo que guardó cuando cierra el almacén.
+- **`session end` después de `session start --credential-storage file` borra `credentials.json`** cuando guardaba el
+  último inicio de sesión. Antes se quedaba como `{}`. Un archivo que aún guarda el inicio de sesión de otro perfil se
+  conserva.
+- **Las comprobaciones de la versión siguen pasando después del 2026-12-11.** La auditoría de cli-base 2.x nombraba
+  diferencias compartidas con fecha 2026-11-27, que cli-base 3.1.4 ya revisó.
+- **Una apertura de solo lectura ya no construye índices**, así que la primera búsqueda tras una actualización lee el
+  almacén tal como está.
+
+## 0.12.1 — 30.11.2026
+
+### Seguridad
+
+- **La búsqueda por significado ya no deja que ONNX Runtime informe a Microsoft** (cli-core 3.4.1, antes 3.2.0). ONNX
+  Runtime de Microsoft ejecuta los modelos de significado una vez que `models download` de una herramienta de WireCat
+  los ha colocado. Su telemetría de uso está activada por defecto: en Linux y macOS guardaba un id de dispositivo y una
+  cola de eventos en
+  `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` (macOS:
+  `~/Library/Application Support/Microsoft/DeveloperTools/.onnxruntime/`) y enviaba eventos de uso a Microsoft. ydisk
+  ahora la desactiva antes de que se cargue el runtime. Una carpeta escrita antes de esta versión se queda hasta que la
+  borres. Medido antes y después en
+  [cli-testing](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
+
+## 0.12.0 — 29.11.2026
+
+### Corregido
+
+- **La búsqueda de comandos de ydisk por MCP de un agente de IA responde más corto.** Construido sobre
+  @wirecat/cli-core 3.2.0 (antes 3.0.0). `ydisk_tools_search` da como mucho 5 coincidencias con los argumentos de las
+  2 primeras, y dice la disponibilidad de un comando solo cuando se rechaza o pide confirmación. Una lectura de
+  archivos y documentos por MCP omite los campos vacíos. La línea de comandos, `--json` y `--full` responden como
+  antes.
+
 ## 0.11.0 — 28.11.2026
 
 ### Añadido

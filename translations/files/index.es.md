@@ -10,5 +10,6 @@ de Obsidian, documentos PDF y Word, transcripciones y grabaciones de reuniones. 
 - [Importar archivos y registros](./import.md): una carpeta de documentos o grabaciones, bajo una cuenta que tú nombras.
 - [Fuentes que añades a mano](./sources.md): un archivo, una página web o un texto pegado.
 
-Nada sale de tu ordenador salvo que elijas un lector que lo envíe fuera. Tus archivos de notas solo se leen, nunca se
+Nada sale de tu ordenador salvo que elijas un lector o un servicio de transcripción que lo
+envíe fuera. Tus archivos de notas solo se leen, nunca se
 cambian. Empieza por la [instalación](./installation.md) y sigue con el [uso](./usage.md).

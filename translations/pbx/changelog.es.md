@@ -4,6 +4,114 @@ title: "Historial de cambios"
 
 Cambios destacados de `@wirecat/asterisk-cli`. Una sección por versión, la más reciente primero.
 
+## 0.17.1 — 04.12.2026
+
+### Corregido
+
+- **`meetings transcribe --offline` rechaza un perfil configurado para transcribir con un servicio**, antes de leer o
+  enviar ninguna grabación (`offline.refused`), e indica `pbx office config set transcribe_engine local` para
+  transcribir en este ordenador. Antes, `--offline` seguía enviando el audio al servicio (cli-core 3.12.10).
+
+## 0.17.0 — 03.12.2026
+
+### Añadido
+
+- **`transcribe_url` indica tu propio servicio de transcripción** para un perfil: https, o http simple solo en este
+  ordenador. Consulta [transcripción en la nube](./installation.md#cloud-transcription).
+- **El ajuste de voz compartido de WireCat se aplica a Asterisk.** `wcat models speech set openai …` elige el servicio
+  de transcripción para todas las herramientas de WireCat; cada uno de los tres ajustes que un perfil no define sale
+  de él. Un fallo dice si el valor vino del ajuste compartido o del perfil, y su arreglo funciona en ese nivel.
+
+### Corregido
+
+- **Una llamada que falla dice qué hacer.** `meetings transcribe` ahora funciona sobre el motor de transcripción
+  compartido de cli-core, como Beeline y Zoom: cada llamada fallida lleva `engine` (quién escuchó el audio) y `fix`
+  (el comando exacto que arregla la causa, o `null`), con la misma redacción. Una clave rechazada, la falta de saldo,
+  un modelo desconocido o un servicio inalcanzable detienen la ejecución ahí con `stopped: true`, en lugar de hacer
+  fallar cada llamada siguiente; `remaining` cuenta todas las llamadas que no se intentaron.
+- **El comando de la clave no cambia nada más.** Una clave que falta o se rechaza indica
+  `wcat models ai keys set <address>`, que guarda solo la clave; para la dirección propia de OpenAI, `OPENAI_API_KEY`
+  sigue sirviendo para una ejecución.
+- **Solo el propietario cambia `transcribe_engine`, `transcribe_model` y `transcribe_url`.** Si un agente lo intenta,
+  por MCP o en un terminal, se le rechaza.
+
+## 0.16.2 — 03.12.2026
+
+### Corregido
+
+- **Usa `@wirecat/cli-core` 3.12.0 y `@wirecat/cli-base` 3.2.5.** El almacén pasa a la versión 89, que añade
+  notificaciones, así que `pbx` sigue leyendo un almacén que otra herramienta de WireCat con 3.12.0 ya movió. Una
+  sincronización lanzada por WireCat Desktop imprime su progreso, que Desktop muestra.
+
+## 0.16.1 — 03.12.2026
+
+### Corregido
+
+- **Basado en @wirecat/cli-core 3.9.0 y @wirecat/cli-base 3.2.1** (eran 3.6.3 y 3.1.4).
+- **Las horas se muestran en la zona horaria de tu ordenador, con el desfase** (cli-core 3.9.0). Las líneas de texto
+  imprimían las horas guardadas en UTC sin marca. Ahora se leen `2026-01-15 00:30 +01:00`, y una fila `--compact` da
+  la fecha completa con su año. Una respuesta `--json` conserva cada campo UTC y añade `<field>_local` al lado, como
+  `started_at_local`, con la zona en `meta.timezone`.
+- **La primera pantalla de `--help` es más corta y envía primero a los agentes a `pbx skill show`** (cli-core 3.9.0).
+  Una búsqueda con más resultados y sin página siguiente dice `# more: change the words`.
+- **La skill envía «qué dijo quien llamó» primero a `wcat`.** Un agente elige una skill por su descripción, y la
+  anterior reclamaba para `pbx` cualquier pregunta sobre las llamadas de la empresa. La descripción ahora deja a `pbx`
+  importar, transcribir, contar y marcar llamadas, y envía la búsqueda de lo dicho a `wcat search all`. La búsqueda y
+  las lecturas propias de `pbx` siguen siendo la alternativa sin wcat.
+- **La skill del agente envía las búsquedas primero a `wcat` y da la lectura habitual en seis pasos.** Dice que
+  `wcat search all` busca en las llamadas junto con el correo, los chats y las notas, y deja a `pbx` importar,
+  transcribir, contar y marcar llamadas. Ya no dirige al agente a todo el árbol de `commands --json`.
+
+## 0.16.0 — 30.11.2026
+
+### Añadido
+
+- **`pbx store migrate`, `pbx store info` y `pbx store recover`.** Una búsqueda que encuentra el almacén local por
+  detrás de esta versión dice que ejecutes `pbx store migrate`, y este CLI no tenía ese comando. Un almacén dañado
+  ahora indica `pbx store
+  recover`.
+
+### Corregido
+
+- **Basado en @wirecat/cli-core 3.6.3 y @wirecat/cli-base 3.1.4** (eran 3.4.0 y 2.1.0).
+- **Una búsqueda nunca escribe en el almacén local**, así que también se busca en un almacén en el que este CLI no
+  puede escribir. Un comando que escribe indexa lo que guardó al cerrar el almacén.
+- **`session end` después de `session start --credential-storage file` borra `credentials.json`** cuando tenía el
+  último inicio de sesión. Antes quedaba como `{}`. Un archivo que aún tiene el inicio de sesión de otro perfil se
+  conserva.
+- **Las comprobaciones de la versión siguen pasando después del 11.12.2026.** La auditoría de cli-base 2.x nombraba
+  diferencias compartidas con fecha 27.11.2026, que cli-base 3.1.4 ya revisó.
+- **Una apertura de solo lectura ya no construye índices**, así que la primera búsqueda tras una actualización lee el
+  almacén tal como está.
+
+## 0.15.0 — 29.11.2026
+
+### Corregido
+
+- **La ayuda de `meetings show` y `meetings transcript` ya no envía al agente a wcat** (cli-core 3.3.0, era 3.2.0).
+  Terminaba con «record it with `wcat facts add` or `wcat memories add`». pbx responde solo sobre sus propias
+  llamadas.
+
+### Seguridad
+
+- **La búsqueda por significado ya no deja que ONNX Runtime informe a Microsoft** (cli-core 3.4.0, era 3.3.0). ONNX
+  Runtime de Microsoft ejecuta los modelos de significado una vez que `pbx models download` lo instaló. Su telemetría
+  de uso está activa por defecto: en Linux y macOS guardaba un id de dispositivo y una cola de eventos en
+  `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` (macOS:
+  `~/Library/Application Support/Microsoft/DeveloperTools/.onnxruntime/`) y enviaba eventos de uso a Microsoft. pbx
+  ahora la desactiva antes de que se cargue el runtime. Una carpeta escrita antes de esta versión se queda hasta que la
+  borres. Medido antes y después en
+  [cli-testing](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
+
+## 0.14.0 — 29.11.2026
+
+### Cambiado — puede romper a quien llama
+
+- **cli-core 3.2.0.** `pbx_tools_search` da como máximo 5 coincidencias, con los argumentos completos para las 2
+  primeras y sin el esquema `output` (`schema: true` con un nombre exacto lo da). Una coincidencia muestra
+  `availability` solo cuando el comando está rechazado o pregunta antes. Un listado sin palabras pone los comandos de
+  mantenimiento (config, inicio de sesión, el almacén, doctor y similares) en un solo grupo `service`.
+
 ## 0.13.0 — 28.11.2026
 
 ### Añadido
@@ -336,7 +444,7 @@ Cambios destacados de `@wirecat/asterisk-cli`. Una sección por versión, la má
   de cli-core: reintentos si se corta la conexión, tiempos de espera y cada petición en la traza de la ejecución. La
   clave del servidor se fija con `sftp_host_key` antes de enviar ninguna contraseña o clave, y el primer
   `session start` muestra la huella para comprobarla. Consulta
-  [conecta tu Asterisk](https://github.com/WireCatLabs/asterisk-cli/blob/v0.13.0/docs/asterisk.md#files-on-the-pbx-over-sftp).
+  [conecta tu Asterisk](https://github.com/WireCatLabs/asterisk-cli/blob/v0.17.1/docs/asterisk.md#files-on-the-pbx-over-sftp).
 
 ### Corregido
 

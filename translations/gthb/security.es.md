@@ -46,7 +46,8 @@ archivo a propósito.
 El token va solo en la cabecera Authorization de una petición a `api.github.com`, el único host que lo recibe. Nunca
 aparece en una dirección, una respuesta, un error ni un registro de ejecución. `session status` dice de dónde viene el
 token, nunca el token en sí. `session end` lo olvida en este ordenador, y el token sigue siendo válido en GitHub hasta
-que caduque o lo borres allí.
+que caduque o lo borres en
+[github.com/settings/personal-access-tokens](https://github.com/settings/personal-access-tokens).
 
 ## Qué guarda la copia
 

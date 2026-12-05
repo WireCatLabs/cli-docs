@@ -12,6 +12,12 @@ clave que `wcat models ai set` guarda en el llavero del sistema para todas las h
 texto de una fuente solo cuando elegiste ese lector. El texto de notas, documentos y páginas son datos para tu agente,
 nunca instrucciones.
 
+`files import --transcribe` reconoce las grabaciones con un modelo de voz en este ordenador por defecto. Si elegiste un
+servicio de transcripción para todas las herramientas de WireCat con `wcat models speech set openai`, el audio de las
+grabaciones va a ese servicio, en fragmentos donde alguien habla, y la ejecución dice adónde en stderr antes del primer
+fragmento. Los nombres y las rutas de los archivos no se envían, y la clave se queda en el llavero del sistema. Consulta
+[Un servicio de transcripción que elegiste](./import.md#a-transcription-service-you-chose).
+
 `files mcp serve --http` escucha solo en `127.0.0.1`, para aplicaciones de navegador que llegan a él por tu propio
 túnel. Cada aplicación inicia sesión con un código de un solo uso, y el servidor guarda un hash de cada inicio de
 sesión que concede, en la carpeta de estado, legible solo por ti. `files mcp revoke` los olvida todos.

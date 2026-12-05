@@ -32,6 +32,15 @@ está en la [página de seguridad común](https://wirecat.dev/en/docs/security).
 portal del webhook o de la aplicación local del perfil, y con `oauth.bitrix.info` para los tokens de la aplicación,
 por HTTPS, y nunca sigue una redirección.
 
+`b24 meetings transcribe` descarga la grabación de una llamada desde el enlace que da el portal, que lleva al servidor
+de tu proveedor de telefonía, y la transcribe en este ordenador. El audio solo sale cuando el propietario elige un
+servicio para todas las herramientas de WireCat con `wcat models speech set openai …`: a la dirección que nombra ese
+ajuste, si no a la dirección del modelo de IA compartido, si no a `api.openai.com`. La ejecución dice adónde en stderr
+antes de enviar la primera parte, y `wcat models local-only set on` la rechaza. `--offline` también rechaza el
+servicio y no descarga ninguna grabación: solo transcribe las llamadas cuyas grabaciones guardó `download_recordings`.
+La clave del servicio es la que `wcat models ai keys set <address>` guarda en el llavero del sistema; `b24` no guarda
+ninguna.
+
 La dirección del webhook lleva su secreto en la ruta, así que la dirección entera es la contraseña. `b24` la guarda en
 el llavero del sistema (servicio `bitrix24-cli`, cuenta `token:<profile>`), o en un archivo privado con
 `--credential-storage file`, y nunca la escribe en la salida, en un error, en un registro ni en un registro de

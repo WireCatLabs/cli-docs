@@ -161,7 +161,7 @@ how far each kind's sync is: rows saved, partial or complete, when it last moved
 amo store status
 ```
 
-**Returns:** crm sync progress — kind, round, id_pass, stored, job, profile, done, total, and 6 more; every field: amo commands info store status
+**Returns:** crm sync progress — kind, round, id_pass, stored, job, profile, done, total, and 7 more; every field: amo commands info store status
 
 **Example:** `amo work store status --json`
 
@@ -221,7 +221,7 @@ amo store migrate [options]
 |---|---|
 | `--no-backup` | migrate even when no rollback copy can be written; older tools then cannot open the store again. |
 
-**Returns:** store migration — path, exists, from, to, normalized, indexed, terms, stemmed, and 1 more; every field: amo commands info store migrate
+**Returns:** store migration — path, exists, from, to, normalized, indexed, terms, stemmed, and 2 more; every field: amo commands info store migrate
 
 **Example:** `amo work store migrate`
 
@@ -275,7 +275,7 @@ amo store restore <file>
 |---|---|---|
 | `file` | required | a file `store backup` wrote, or a rollback copy; one written with --encrypt asks for its password. |
 
-**Returns:** store restore — path, restored_from, kept_at, schema, rolled_back, was, tables, rebuilt, and 1 more; every field: amo commands info store restore
+**Returns:** store restore — path, restored_from, kept_at, schema, kept_at_local, rolled_back, was, tables, and 2 more; every field: amo commands info store restore
 
 **Example:** `amo work store restore ./backup.db`
 
@@ -418,7 +418,7 @@ amo deals list [query] [options]
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 | `--format <format>` | csv: this page as a table for a spreadsheet; --json=a,b picks its columns. One of: `csv`. |
 
-**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: amo commands info deals list
+**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: amo commands info deals list
 
 **Example:** `amo work deals list status:open --json`, `amo work deals list stage:"Quote sent"`, `amo work deals list status:open --format csv > deals.csv`
 
@@ -434,7 +434,7 @@ amo deals show <deal>
 |---|---|---|
 | `deal` | required | deal:<id>, as a list shows it. |
 
-**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: amo commands info deals show
+**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: amo commands info deals show
 
 **Example:** `amo work deals show deal:12`
 
@@ -550,7 +550,7 @@ amo pipelines list [query]
 |---|---|---|
 | `query` | optional | field:value terms that narrow the list — the fields are below. |
 
-**Returns:** pipeline — id, ref, name, kind, account, external_id, stages, created_at, and 9 more; every field: amo commands info pipelines list
+**Returns:** pipeline — id, ref, name, kind, account, external_id, stages, created_at, and 11 more; every field: amo commands info pipelines list
 
 **Example:** `amo work pipelines list --json`
 
@@ -571,7 +571,7 @@ amo pipelines show [pipeline] [options]
 | `--since-time <time>` | count the rows made at or after this date or time (ISO 8601, or 30d ago). |
 | `--until-time <time>` | count the rows made at or before this date or time; a date alone is that whole day. |
 
-**Returns:** pipeline — id, ref, name, kind, account, external_id, stages, created_at, and 9 more; every field: amo commands info pipelines show
+**Returns:** pipeline — id, ref, name, kind, account, external_id, stages, created_at, and 11 more; every field: amo commands info pipelines show
 
 **Example:** `amo work pipelines show pipeline:3`, `amo work pipelines show Sales --since-time 30d --json`
 
@@ -617,7 +617,7 @@ amo people list [query] [options]
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 | `--format <format>` | csv: this page as a table for a spreadsheet; --json=a,b picks its columns. One of: `csv`. |
 
-**Returns:** crm person — id, name, first_name, last_name, position, organization_ids, assigned_to, created_at, and 6 more; every field: amo commands info people list
+**Returns:** crm person — id, name, first_name, last_name, position, organization_ids, assigned_to, created_at, and 8 more; every field: amo commands info people list
 
 **Example:** `amo work people list`, `amo work people list name:anna* --json`, `amo work people list --format csv > people.csv`
 
@@ -633,7 +633,7 @@ amo people show <person>
 |---|---|---|
 | `person` | required | the CRM's id of the person, as list prints it, the person:<id> a deal gives, or its exact name. |
 
-**Returns:** crm person — id, name, first_name, last_name, position, organization_ids, assigned_to, created_at, and 6 more; every field: amo commands info people show
+**Returns:** crm person — id, name, first_name, last_name, position, organization_ids, assigned_to, created_at, and 8 more; every field: amo commands info people show
 
 **Example:** `amo work people show 42`, `amo work people show "Anna Example" --json`
 
@@ -713,7 +713,7 @@ amo organizations list [query] [options]
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 | `--format <format>` | csv: this page as a table for a spreadsheet; --json=a,b picks its columns. One of: `csv`. |
 
-**Returns:** crm organization — id, name, type, own, person_ids, assigned_to, created_at, updated_at, and 5 more; every field: amo commands info organizations list
+**Returns:** crm organization — id, name, type, own, person_ids, assigned_to, created_at, updated_at, and 7 more; every field: amo commands info organizations list
 
 **Example:** `amo work organizations list`, `amo work organizations list name:anna* --json`, `amo work organizations list --format csv > organizations.csv`
 
@@ -729,7 +729,7 @@ amo organizations show <organization>
 |---|---|---|
 | `organization` | required | the CRM's id of the organization, as list prints it, the organization:<id> a deal gives, or its exact name. |
 
-**Returns:** crm organization — id, name, type, own, person_ids, assigned_to, created_at, updated_at, and 5 more; every field: amo commands info organizations show
+**Returns:** crm organization — id, name, type, own, person_ids, assigned_to, created_at, updated_at, and 7 more; every field: amo commands info organizations show
 
 **Example:** `amo work organizations show 42`, `amo work organizations show "Anna Example" --json`
 
@@ -843,9 +843,54 @@ amo activities list [query] [options]
 | `--limit <n>` | activities per page, 1–500. Default: `50`. |
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 
-**Returns:** crm activity — external_id, kind, subject, body, due_at, done, done_at, assignee, and 4 more; every field: amo commands info activities list
+**Returns:** crm activity — external_id, kind, subject, body, due_at, done, done_at, assignee, and 8 more; every field: amo commands info activities list
 
 **Example:** `amo work activities list overdue:true`, `amo work activities list due:today --json`, `amo work activities list deal:12 status:done`
+
+### `amo activities create`
+
+add a comment or task to records of the CRM, then store the CRM's copy of it when the activities setting is on
+
+**Changes something in the service.**
+
+```sh
+amo activities create <kind> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `kind` | required | what to add. One of: `comment`, `task`. |
+
+| Option | What it does |
+|---|---|
+| `--subject <ref>` | a record it is on: deal:<id>, person:<id> or organization:<id> as a list or deals show gives it, or person:crm:<id> or organization:crm:<id> by the CRM's id as people list and organizations list print it; repeat it for more. Default: ``. |
+| `--title <title>` | a task's title, needed for a task; a comment's title where the CRM keeps one. |
+| `--text <text>` | a comment's text, needed for a comment; a task's description. |
+| `--text-file <path>` | read the text from this file; - reads stdin. |
+| `--due <time>` | a task's deadline: an ISO 8601 time, a date (its end), today, or 2h, 3d from now; in your time zone. |
+| `--owner <user>` | the CRM user a task is assigned to; anyone but the sign-in's own user checks crm.assign-others. |
+
+**Returns:** crm activity write — operation_id, stored, activity, untrusted; every field: amo commands info activities create
+
+**Example:** `amo work activities create comment --subject deal:12 --text "Example: asked for a discount"`, `amo work activities create task --subject deal:12 --title "Example: call back" --due 2026-12-01T10:00`
+
+### `amo activities close`
+
+mark a task done in the CRM, then store the CRM's copy of it when the activities setting is on
+
+**Changes something in the service.**
+
+```sh
+amo activities close <task>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `task` | required | the task's id in the CRM, as activities list prints its external_id. |
+
+**Returns:** crm activity write — operation_id, stored, activity, untrusted; every field: amo commands info activities close
+
+**Example:** `amo work activities close 42`
 
 ## `amo changes`
 
@@ -869,7 +914,7 @@ amo changes list [query] [options]
 | `--cursor <cursor>` | the next page, as the last answer's page.next gave it. |
 | `--format <format>` | csv: this page as a table; report: the window as a morning digest document, for schedule command. Run by a schedule, the report starts where that schedule's last one ended. One of: `csv`, `report`. |
 
-**Returns:** crm change — change, at, kind, ref, external_id, account, title, pipeline, and 10 more; every field: amo commands info changes list
+**Returns:** crm change — change, at, kind, ref, external_id, account, title, pipeline, and 11 more; every field: amo commands info changes list
 
 **Example:** `amo work changes list "at>=1d"`, `amo work changes list change:won at>=7d --json`, `amo work changes list "at>=1d" --format report`
 
@@ -906,7 +951,7 @@ search what the local store holds
 
 ### `amo search all`
 
-search the CRM's deals by the words of their title, company, contacts and activities, and the messages, notes, calendar events and meetings other WireCat tools stored — best match first. Use it when you do not know where something was written
+search the CRM's deals by the words of their title, company, contacts, activities and field values, and the messages, notes, calendar events and meetings other WireCat tools stored — best match first. Use it when you do not know where something was written
 
 ```sh
 amo search all <query> [options]
@@ -914,7 +959,7 @@ amo search all <query> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `query` | required | words and "phrases"; deals match the words of their title, company, contacts and activities. |
+| `query` | required | words and "phrases"; deals match the words of their title, company, contacts, activities and field values. |
 
 | Option | What it does |
 |---|---|
@@ -923,9 +968,10 @@ amo search all <query> [options]
 | `--limit <n>` | how many. |
 | `--page <n>` | which page, starting at 1. |
 | `--exact` | bare words and quotes match their exact form only, as exact:word does. |
+| `--quick` | words and word starts only, for typing as you go: no meaning, no typo fixes, nothing written. |
 | `--timezone <zone>` | the IANA timezone for calendar date boundaries. |
 
-**Returns:** hit — kind, ref, provider, account, title, timestamp, excerpt, url, and 19 more; every field: amo commands info search all
+**Returns:** hit — kind, ref, provider, account, title, timestamp, excerpt, url, and 23 more; every field: amo commands info search all
 
 **Example:** `amo work search all Example LLC`, `amo work search all website --only crm --json`
 
@@ -1610,7 +1656,7 @@ amo runs list [query] [options]
 | `--limit <n>` | how many to show. |
 | `--page <n>` | which page, starting at 1. |
 
-**Returns:** run — run_id, command, started_at, status, cli_version, profile, completed_at, requests, and 23 more; every field: amo commands info runs list
+**Returns:** run — run_id, command, started_at, status, cli_version, profile, started_at_local, completed_at, and 25 more; every field: amo commands info runs list
 
 **Example:** `amo personal runs list --limit 10`
 
@@ -1630,7 +1676,7 @@ amo runs show <run-id> [options]
 |---|---|
 | `--problems` | only failed responses, warnings and crashes. |
 
-**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 22 more; every field: amo commands info runs show
+**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 24 more; every field: amo commands info runs show
 
 **Example:** `amo personal runs show run-101`
 

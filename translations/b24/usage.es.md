@@ -156,7 +156,8 @@ empleados sin empresa. La sincronización guarda estos dos casos como huecos de 
 
 ### Llamadas
 
-`meetings sync` copia las llamadas del portal, y `meetings transcribe` las convierte en texto en este ordenador.
+`meetings sync` copia las llamadas del portal, y `meetings transcribe` las convierte en texto, en este ordenador salvo
+que hayas elegido un servicio para todas las herramientas de WireCat con `wcat models speech set`.
 Tienen su propia página: [Llamadas](./calls.md).
 
 ### Mantenerla al día
@@ -210,6 +211,17 @@ b24 work deals show deal:12
 Está desactivado hasta que lo actives, y solo tú puedes hacerlo: a un agente se le rechaza. El número de teléfono o
 la dirección de correo del cliente en una llamada o un correo nunca se copia. Las tareas necesitan el permiso `task`
 del webhook o de la aplicación. Sin él, la sincronización lee las actividades y dice que las tareas no se leyeron.
+
+`activities create comment` añade un comentario a la línea de tiempo de una negociación o un prospecto. Repite
+`--subject` para poner el mismo comentario también en el contacto o la empresa: Bitrix24 vincula un comentario a cada
+registro. Un comentario no tiene título. Se escribe tanto si `activities` está activado como si no, y solo se guarda
+en la copia cuando lo está. Una sincronización lee comentarios solo de negociaciones y prospectos: la copia guarda
+entonces el comentario en su negociación o prospecto, y uno que esté solo en un contacto o una empresa no se vuelve a
+leer.
+
+```sh
+b24 work activities create comment --subject deal:12 --subject person:crm:34 --text "Agreed on the price"
+```
 
 El portal da los comentarios de una negociación o un prospecto por petición. Por eso una sincronización pregunta por
 cada negociación y prospecto abierto de la copia, y por cada uno cerrado que cambió desde la última sincronización.

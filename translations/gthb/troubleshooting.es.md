@@ -41,6 +41,7 @@ Busca en la tabla lo que ves, haz lo que dice su fila y ejecuta el comando otra 
 | "give the owner whose data the token reads" | Añade `--owner` con el usuario o la organización que elegiste como resource owner del token. |
 | "this is not a fine-grained personal access token" | Pegaste un token clásico o de OAuth. [Crea un token fine-grained de solo lectura](./installation.md#make-a-read-only-token) e inicia sesión otra vez. |
 | GitHub deja de aceptar el token después de que funcionara (`authentication_error`) | El token caducó o se borró, o la organización lo revocó. Crea uno nuevo y ejecuta otra vez `gthb work session start --owner octo-org`. |
+| "the organization refuses fine-grained tokens that stay valid longer than its policy allows" (`token.lifetime`) | Abre la página del token que enlaza el mensaje, pon una fecha de caducidad más temprana o crea un token nuevo, y ejecuta otra vez `gthb work session start --owner octo-org`. |
 | "`work` reads `octo-org`'s repositories" | Un perfil lee un solo propietario. Inicia sesión en otro perfil para el otro propietario, como muestra el mensaje. |
 | `repos add` dice que no encuentra el repositorio | El nombre del repositorio tiene una errata, o el token no tiene acceso a él. Añade el repositorio en el **Repository access** del token en GitHub. |
 | "moved or was renamed on GitHub" | Ejecuta `repos add` con el nombre nuevo del repositorio. |
@@ -50,7 +51,7 @@ Busca en la tabla lo que ves, haz lo que dice su fila y ejecuta el comando otra 
 | La respuesta de `sync` pone un repositorio en `gaps` | GitHub rechazó ese repositorio: el token no puede leerlo, o ya no existe o se movió. Los demás repositorios se sincronizan. Arregla el acceso del token y sincroniza otra vez. |
 | La respuesta de `sync` dice `complete: false` y muestra un problema con `source: "code"` | Falló la parte que copia los pull requests, los commits y las releases, y el `reason` del problema dice por qué. Las incidencias y los README de esa ejecución se guardan. Ejecuta `sync` otra vez. |
 | `repos show` dice que falta el README | El repositorio no tiene README, o al token le falta el permiso **Contents**. |
-| "GitHub's rate limit for this token is spent" (`rate_limited`) | Se agotó el límite de GitHub para este token. Tu propio `gh` y otras herramientas lo comparten. Espera y ejecuta el comando otra vez. |
+| "GitHub's rate limit for this token is spent" o "GitHub asked to slow down" (`rate_limited`) | Se agotó el límite de GitHub para este token. Tu propio `gh` y otras herramientas lo comparten. Espera el tiempo que indica `retry_after_ms` en el error y ejecuta el comando otra vez. |
 | Se rechaza un comando aunque GitHub lo permitiría (`permission_error`) | Los permisos del perfil detienen el comando, y el mensaje nombra la clave. Consulta los [ajustes](./configuration.md#permissions). |
 | `doctor` muestra `config.issues` | El archivo de ajustes tiene un error. Ejecuta el `config unset` que da cada problema, `gthb config repair`, o corrige el archivo a mano. |
 | `doctor` muestra `files.problems` | Otros usuarios del ordenador pueden leer los ajustes. Ejecuta cada `chmod` que `doctor` imprime después de "to make it private:". `doctor` nunca cambia por sí mismo los permisos de un archivo. |

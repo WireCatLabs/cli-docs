@@ -335,6 +335,18 @@ Linked from these notes
 conocida en el almacén local. Añade `--json` para obtener la referencia de cada resultado, sus
 enlaces y cómo se encontró.
 
+## Cuando una búsqueda tarda demasiado
+
+Una búsqueda se detiene a los 60 segundos y falla con un error `timeout`. En un ordenador lento, dale más tiempo:
+
+```bash
+wcat search all "budget review" --timeout 2m   # this search only
+export WCAT_SEARCH_TIMEOUT=2m                  # every search from this shell
+```
+
+El valor es una duración con unidad (`90s`, `2m`, `1h`). `0` quita el límite. `--timeout` tiene prioridad sobre
+`WCAT_SEARCH_TIMEOUT`.
+
 ## Dar las fuentes a tu agente
 
 `wcat answers create` reúne las fuentes para una pregunta, para que tu agente pueda responder y citarlas:

@@ -650,7 +650,7 @@ ydisk notes add <document> <text> [options]
 |---|---|
 | `--title <title>` | a title for the note. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: ydisk commands info notes add
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 19 more; every field: ydisk commands info notes add
 
 **Next usually:** `ydisk notes show <document> <note>`, `ydisk notes edit <document> <note> <text>`, `ydisk notes remove <document> <note>`
 
@@ -674,7 +674,7 @@ ydisk notes list <document> [query] [options]
 | `--limit <n>` | how many notes to return. Default: `50`. |
 | `--page <n>` | which page to return. Default: `1`. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: ydisk commands info notes list
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 19 more; every field: ydisk commands info notes list
 
 **Next usually:** `ydisk notes show <document> <note>`, `ydisk notes edit <document> <note> <text>`, `ydisk notes remove <document> <note>`
 
@@ -693,7 +693,7 @@ ydisk notes show <document> <note>
 | `document` | required | Yandex Disk file or folder id or URL in the local catalog, or a document:<n> ref. |
 | `note` | required | note:<id> reference, as notes list prints it. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: ydisk commands info notes show
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 19 more; every field: ydisk commands info notes show
 
 **Next usually:** `ydisk notes edit <document> <note> <text>`, `ydisk notes remove <document> <note>`
 
@@ -719,7 +719,7 @@ ydisk notes edit <document> <note> <text> [options]
 |---|---|
 | `--revision <n>` | revision from notes show; a newer note is not overwritten. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: ydisk commands info notes edit
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 19 more; every field: ydisk commands info notes edit
 
 **Next usually:** `ydisk notes show <document> <note>`, `ydisk notes remove <document> <note>`
 
@@ -786,7 +786,7 @@ ydisk memories list <document> [query] [options]
 |---|---|
 | `--limit <n>` | how many memories to return. Default: `50`. |
 
-**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 13 more; every field: ydisk commands info memories list
+**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 16 more; every field: ydisk commands info memories list
 
 **Example:** `ydisk personal memories list DOC_ID scope:work`, `ydisk personal memories list DOC_ID kind:preference status:confirmed`
 
@@ -852,9 +852,9 @@ ydisk memories search <document> <query>
 | `document` | required | Yandex Disk file or folder id or URL in the local catalog, or a document:<n> ref. |
 | `query` | required | words to look for, and scope:personal or scope:work — the fields are below. |
 
-**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 13 more; every field: ydisk commands info memories search
+**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 16 more; every field: ydisk commands info memories search
 
-**Example:** `ydisk personal memories search DOC_ID reviews scope:work`, `ydisk personal memories search DOC_ID "async reviews"`
+**Example:** `ydisk personal memories search DOC_ID reviews scope:work`, `ydisk personal memories search DOC_ID 'reviews OR retros -weekly'`
 
 ### `ydisk memories extract`
 
@@ -923,7 +923,7 @@ ydisk facts list <document> [query] [options]
 |---|---|
 | `--limit <n>` | how many facts to return. Default: `50`. |
 
-**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 14 more; every field: ydisk commands info facts list
+**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 17 more; every field: ydisk commands info facts list
 
 **Example:** `ydisk personal facts list DOC_ID status:proposed`, `ydisk personal facts list DOC_ID kind:decision`
 
@@ -1656,6 +1656,24 @@ ydisk store info
 
 **Example:** `ydisk personal store info --json`
 
+### `ydisk store migrate`
+
+bring the store up to this build's schema, then normalize, index and stem the messages and notes stored before it
+
+**Changes something on this computer only.**
+
+```sh
+ydisk store migrate [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--no-backup` | migrate even when no rollback copy can be written; older tools then cannot open the store again. |
+
+**Returns:** store migration — path, exists, from, to, normalized, indexed, terms, stemmed, and 2 more; every field: ydisk commands info store migrate
+
+**Example:** `ydisk personal store migrate`
+
 ## `ydisk api`
 
 the raw Yandex Disk API, one command per operation of its OpenAPI document
@@ -2132,7 +2150,7 @@ ydisk skill show [name] [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `name` | optional | a part of this skill, or a skill shipped for a task: api-disk, api-disk-trash-resources, api-disk-resources, api-disk-public-resources, api-disk-operations-operation-id, api. |
+| `name` | optional | a part of this skill, or a skill shipped for a task: mirrors, editing, api-disk, api-disk-trash-resources, api-disk-resources, api-disk-public-resources, api-disk-operations-operation-id, api. |
 
 | Option | What it does |
 |---|---|
@@ -2429,7 +2447,7 @@ ydisk runs list [query] [options]
 | `--limit <n>` | how many to show. |
 | `--page <n>` | which page, starting at 1. |
 
-**Returns:** run — run_id, command, started_at, status, cli_version, profile, completed_at, requests, and 23 more; every field: ydisk commands info runs list
+**Returns:** run — run_id, command, started_at, status, cli_version, profile, started_at_local, completed_at, and 25 more; every field: ydisk commands info runs list
 
 **Example:** `ydisk personal runs list --limit 10`
 
@@ -2449,7 +2467,7 @@ ydisk runs show <run-id> [options]
 |---|---|
 | `--problems` | only failed responses, warnings and crashes. |
 
-**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 22 more; every field: ydisk commands info runs show
+**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 24 more; every field: ydisk commands info runs show
 
 **Example:** `ydisk personal runs show run-101`
 

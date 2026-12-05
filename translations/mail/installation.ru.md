@@ -35,7 +35,7 @@ mail personal search messages invoice
 ```
 
 Слова запроса описаны в разделе [Поиск по почте](./usage.md#search-your-mail).
-[Memo](https://wirecat.dev/en/docs/memo/mail) ищет сразу по всем почтовым ящикам вместе с вашими сообщениями и
+[wcat](https://github.com/WireCatLabs/wirecat/blob/main/docs/mail.md) ищет сразу по всем почтовым ящикам вместе с вашими сообщениями и
 заметками.
 
 Дальше: [повседневная работа](./usage.md).

@@ -108,6 +108,11 @@ el lector y le das su clave. `sources readers list` sí se ofrece. De `models ai
 solo se ofrece `show`: `set`, `unset`, `remove`, `revoke` y `check` eligen el modelo de IA, su dirección y su clave,
 o gastan tu crédito, así que solo los ejecutas tú.
 
+Se ofrecen `system-events list` y `types`, y `notifications list`, `show`, `rules list`, `rules show` y `rules test`,
+para que un agente vea qué salió mal en las herramientas. `system-events watch` no: se ejecuta hasta que lo paras.
+`notifications mark-read`, `retry` y `rules create`, `update` y `delete` no se ofrecen: solo tú marcas como leído lo
+que se te avisó, y solo tú eliges de qué se te avisa y dónde.
+
 `memories add`, `facts add`, `actions add`, `meetings actions add` y `projects actions add` guardan propuestas.
 Por defecto solo el propietario decide las propuestas de proyecto. `projects actions confirm` y `projects actions reject` rechazan
 a un agente. Configura [`agent_decisions: true`](./configuration.md#agent_decisions) para que puedan decidir con un motivo registrado
@@ -117,7 +122,8 @@ MCP: una llamada por MCP siempre es del agente.
 ## Abrir una fuente citada
 
 Pasa las referencias de los resultados a `show` como `ref`, una lista: un mensaje, un correo, una nota, un documento o
-una incidencia de un gestor de incidencias llega con sus primeros 2000 caracteres, y `max_chars` pide más. Pasa una referencia de mensaje o
+una incidencia de un gestor de incidencias llega con su texto, y los textos de una llamada comparten 10000 caracteres; un texto más largo llega por
+páginas: cada elemento dice su `page` de `pages` y da `next_page`, y `page` lee otra. Pasa una referencia de mensaje o
 correo a `messages show` como `message`, con `before_n` y `after_n` para los mensajes guardados de alrededor, la de un
 chat a `messages list` como `chat`, y la de un resultado de reunión a `meetings passage` como `reference`. Cada uno lee
 el almacén de wcat, así que no importa si falta el CLI de mensajería o si su sesión está cerrada. `documents show`, `messages show`, `people show`,

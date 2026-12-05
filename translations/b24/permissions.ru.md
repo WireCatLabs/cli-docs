@@ -83,7 +83,8 @@ b24 work deals update deal:12 --stage "Contract signed" --owner 34 --dry-run
 - Ответственный, который не совпадает с пользователем вебхука (`--owner`), проверяет `crm.assign-others`.
 - `api call` проверяет `api.<method>` и ключ команды, которая делает то же самое. `api call crm.deal.update`
   проверяет `deals.update`, а со `stageId` еще и `deals.move`. Поэтому `api.crm.deal.update: deny` останавливает и
-  `deals update`, `move` и `close`.
+  `deals update`, `move` и `close`. `api call crm.timeline.comment.add`, `crm.timeline.comment.update` и
+  `crm.timeline.bindings.bind` проверяют `activities.create`, ключ команды `activities create comment`.
 - `search all` пропускает вид, чей ключ списка запрещен, и называет его в `missing`.
 
 ## Смена стадии запускает роботов портала

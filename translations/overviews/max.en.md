@@ -103,13 +103,13 @@ with nothing to install ([mcp-max-messenger](https://github.com/woyaxnini/mcp-ma
 Paste this into your agent:
 
 ```text prompt
-Use max CLI. Install it with npm install -g @wirecat/max-cli, help me run max personal setup, then show me who is waiting for my answer.
+Use max CLI. Install it with pnpm add -g @wirecat/max-cli (or npm install -g @wirecat/max-cli), help me run max personal setup, then show me who is waiting for my answer.
 ```
 
 Or in a terminal:
 
 ```sh
-npm install -g @wirecat/max-cli
+pnpm add -g @wirecat/max-cli   # or: npm install -g @wirecat/max-cli
 max personal setup     # QR login and the agent skill
 max personal inbox     # unread in every chat, nothing marked read
 ```

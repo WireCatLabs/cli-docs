@@ -4,6 +4,13 @@ title: "История изменений"
 
 Заметные изменения `@wirecat/linear-cli`. Один раздел на версию, новые сверху.
 
+## 0.11.0 — 05.12.2026
+
+### Удалено
+
+- **Команда `linear`.** С 0.10.0 она запускала `lnr` с предупреждением. Запускайте `lnr`; старому MCP-серверу
+  `linear` у агента нужна команда `lnr <profile> mcp add claude-code` (или `codex`). `wcat linear` по-прежнему работает.
+
 ## 0.10.0 — 04.12.2026
 
 ### Изменено — может сломать скрипты
@@ -64,7 +71,7 @@ title: "История изменений"
   request, issue и коммиты, которые связала интеграция Linear с GitHub, с URL и источником) и его связи с другими
   тикетами (blocks, duplicate, related, similar), а `issues show` их показывает. Так CLI для GitHub может связать
   тикеты Linear с pull request. Тикеты читаются по 25 на страницу, а не по 50, чтобы не выйти за лимит сложности
-  Linear ([DESIGN.md](https://github.com/WireCatLabs/linear-cli/blob/v0.10.0/docs/dev/DESIGN.md#further-answers)).
+  Linear ([DESIGN.md](https://github.com/WireCatLabs/linear-cli/blob/v0.11.0/docs/dev/DESIGN.md#further-answers)).
 
 ### Исправлено
 

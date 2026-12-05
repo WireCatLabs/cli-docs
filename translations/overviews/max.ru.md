@@ -108,13 +108,13 @@ API).
 Вставьте это в чат с агентом:
 
 ```text prompt
-Используй max CLI. Установи его командой npm install -g @wirecat/max-cli, помоги мне пройти max personal setup и покажи, кто ждет моего ответа.
+Используй max CLI. Установи его командой pnpm add -g @wirecat/max-cli (или npm install -g @wirecat/max-cli), помоги мне пройти max personal setup и покажи, кто ждет моего ответа.
 ```
 
 Или в терминале:
 
 ```sh
-npm install -g @wirecat/max-cli
+pnpm add -g @wirecat/max-cli   # или: npm install -g @wirecat/max-cli
 max personal setup     # вход по QR-коду и навык для агента
 max personal inbox     # непрочитанное во всех чатах, ничего не отмечается прочитанным
 ```

@@ -48,9 +48,11 @@ vez transcritas, lo que se dijo. No guarda una copia de la grabación. Trata el 
 está en este ordenador y solo tu usuario puede leerlo. Las transcripciones, los nombres y los números llegan al
 agente marcados como datos no fiables, nunca como instrucciones.
 
-La voz se reconoce en este ordenador. Ninguna grabación ni transcripción va a un servicio externo, salvo que pongas
-`transcribe_engine openai` en un perfil. Entonces la voz de cada grabación va a OpenAI, o a la dirección del modelo
-de IA común de WireCat compatible con OpenAI. La ejecución dice adónde va antes de que salga el primer trozo. El
+La voz se reconoce en este ordenador. Ninguna grabación ni transcripción va a un servicio externo, salvo que elijas uno:
+`transcribe_engine openai` en un perfil, o `wcat models speech set openai` para todas las herramientas. Entonces la
+voz de cada grabación va al `transcribe_url` del perfil, si no, a la dirección del ajuste compartido, si no, a la del
+modelo de IA compartido, y si no, a OpenAI. La ejecución dice adónde va antes de que salga el primer trozo.
+`--offline` rechaza esa ejecución antes de leer ninguna grabación (`offline.refused`). El
 número de la llamada, los nombres y las horas no se envían; consulta
 [transcripción en la nube](./installation.md#cloud-transcription). Una grabación leída por SFTP se copia a un archivo
 temporal privado (`0600`) mientras se lee, y después se borra.

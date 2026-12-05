@@ -4,6 +4,197 @@ title: "Historial de cambios"
 
 Las entradas nuevas están traducidas; el historial anterior conserva su inglés original. Los comandos y límites corresponden a las versiones indicadas.
 
+## 0.86.9 — 05.12.2026
+
+### Corregido
+
+- **Construido sobre @wirecat/cli-base 3.2.9 (antes 3.2.5)**, que usa `cross-spawn` 7.1.1: 7.1.0 tiene un aviso de
+  gravedad alta ([GHSA-w3gc-668g-rf8f](https://github.com/advisories/GHSA-w3gc-668g-rf8f)).
+- **`zm <profile> meetings import` lee los nombres de archivo propios de Zoom.** Una transcripción descargada de las grabaciones en la nube de Zoom,
+  `GMT20250314-101500_Recording.transcript.vtt`, se rechazaba. Ahora su marca es el inicio, en UTC y al segundo,
+  y la carpeta donde está da su título (`Zoom recording` en la raíz de la carpeta de importación). Sus subtítulos `.cc.vtt`
+  son la misma reunión y solo se leen cuando no hay transcripción. Un `.vtt` en una carpeta que la aplicación de escritorio
+  de Zoom llama `2025-03-14 10.15.00 Topic` toma el inicio de esa carpeta, en `files.timezone`, y su tema. La importación también
+  lee las carpetas que están directamente dentro de la que indicas; ahí solo cuenta un nombre del que pueda sacar la fecha. Los archivos de chat de Zoom
+  se dejan como están.
+
+## 0.86.8 — 04.12.2026
+
+### Corregido
+
+- **`zm <profile> meetings import` lee una transcripción de texto en inglés.** La cabecera de una transcripción `.txt` solo se leía
+  con etiquetas en ruso (`Встреча:`, `Дата:`, `Говорят:`), y un archivo en inglés se rechazaba. Ahora también funcionan `Meeting:`, `Date:`,
+  `Meeting ID:` y `Speakers:`, y una etiqueta que no conoce se lee por su valor: el id de la reunión,
+  la fecha, los oradores y el título. Construido sobre @wirecat/cli-core 3.12.8 (antes 3.12.0).
+
+## 0.86.7 — 03.12.2026
+
+### Añadido
+
+- **`transcribe_url` indica tu propio servicio de transcripción para un perfil.** `zm <profile> config set transcribe_url
+  https://speech.example.com/v1` envía allí el audio de ese perfil con `transcribe_engine openai`, sin tocar el
+  modelo de IA compartido de WireCat; https, o http simple solo en este ordenador. Sin definir, la dirección es la que eligió
+  `wcat models speech set`, si no la del modelo de IA compartido como antes, si no la de OpenAI. Consulta [Tu propio servicio de transcripción](./archive.md#your-own-transcription-service).
+- **El ajuste de voz compartido de WireCat se aplica a Zoom.** `wcat models speech set openai …` elige el servicio de transcripción
+  para todas las herramientas de WireCat; cada uno de `transcribe_engine`, `transcribe_model` y `transcribe_url` que un perfil deja
+  sin definir viene de él. Un fallo dice si el valor vino del ajuste compartido o del perfil, y su arreglo funciona
+  en ese nivel.
+
+### Corregido
+
+- **Una clave de transcripción que falta o se rechaza nombra un comando que no cambia nada más**:
+  `wcat models ai keys set <address>`, en lugar de `wcat models ai set openai …`, que además cambiaba el modelo de IA
+  compartido.
+- **Un agente en una terminal no puede cambiar adónde van las grabaciones.** Para los ajustes de transcripción, `config set` y
+  `config unset` solo rechazaban a un agente por `zm mcp`; ahora también se rechaza a Claude Code, Codex y los demás agentes
+  de terminal.
+
+## 0.86.6 — 03.12.2026
+
+### Corregido
+
+- **Usa `@wirecat/cli-core` 3.12.0 y `@wirecat/cli-base` 3.2.5.** El almacén pasa a la versión 89, que añade
+  notificaciones, así que `zm` sigue leyendo un almacén que otra herramienta de WireCat en 3.12.0 ya haya actualizado. Una
+  sincronización lanzada por WireCat Desktop imprime su progreso, que Desktop muestra.
+- **Una clave de transcripción rechazada nombra un comando que no cambia nada más**: `wcat models ai keys set <address>`
+  guarda la clave para esa dirección y deja el modelo de IA compartido de WireCat como está. Antes nombraba
+  `wcat models ai set openai …`, que además cambiaba el modelo de IA compartido.
+
+## 0.86.5 — 03.12.2026
+
+### Añadido
+
+- **`meetings transcribe` puede usar tu propio servicio de transcripción.** `zm <profile> config set transcribe_engine openai`
+  envía el audio de una grabación, una ventana de 30 segundos por petición, a OpenAI o a la dirección compatible con OpenAI del
+  modelo de IA compartido de WireCat, con `transcribe_model` para su modelo de voz; entonces `--model` no hace falta. `local`, el
+  valor por defecto, lo deja todo en este ordenador. La clave es la que `wcat models ai set` guarda en el llavero del sistema. Es
+  el mismo ajuste que tienen Asterisk y Beeline; consulta
+  [Tu propio servicio de transcripción](./archive.md#your-own-transcription-service).
+- **Una transcripción fallida con tu propio servicio dice qué hacer**: la reunión, el servicio, la causa (clave rechazada,
+  sin saldo, modelo desconocido, fragmento demasiado grande, servicio inalcanzable) y el comando exacto que lo arregla.
+  `transcribe_engine` y `transcribe_model` son del propietario: un agente por `zm mcp` que los cambia recibe un rechazo, y `--offline`
+  rechaza el servicio.
+
+## 0.86.4 — 02.12.2026
+
+### Corregido
+
+- **La skill envía primero a `wcat` la pregunta «qué se dijo en una reunión».** Un agente elige una skill por su descripción, y
+  la anterior reclamaba para `zm` cualquier pregunta que las llamadas de Zoom pudieran responder. Ahora la descripción deja a `zm`
+  sincronizar reuniones, preparar un resumen previo y cambiar reuniones en Zoom, y envía la búsqueda de lo que se dijo o decidió a
+  `wcat search all`. El flujo habitual también empieza ahí; la búsqueda propia de `zm` queda como alternativa sin wcat.
+
+## 0.86.3 — 02.12.2026
+
+### Corregido
+
+- **Las horas se muestran en tu propia zona horaria, con el desfase.** La salida de texto imprimía las horas guardadas en UTC sin marca; ahora
+  imprime la zona del ordenador, como `2026-10-10 17:30 +02:00`, y las filas de `--compact` dan la fecha completa con su
+  año. Una respuesta `--json` o `--jsonl` conserva cada campo UTC y añade `<field>_local` a su lado, como
+  `started_at_local`, en la zona que indica `--timezone`, si no en la del ordenador, con esa zona en `meta.timezone`.
+- **`zm commands` imprime un índice de sus grupos** con el número de comandos de cada uno; `zm commands <group>` lista los comandos de un
+  grupo por secciones.
+- **Usa `@wirecat/cli-core` 3.9.0 y `@wirecat/cli-base` 3.2.1**, que traen los dos cambios anteriores.
+- **La skill del agente es más corta y empieza con `wcat search all`.** `SKILL.md` conserva el flujo típico, los
+  límites y los errores comunes; los campos de un resultado, el almacén y Zoom, y la salida JSON pasaron a
+  `zm skill show search`. Los agentes buscan primero con wcat y usan la búsqueda propia de `zm` cuando wcat no está instalado.
+- **`zm search meetings --help` nombra primero `meetings passage`** en "Next usually": las líneas alrededor de un resultado, no
+  la transcripción entera.
+- **`zm --help` lista ocho tareas**, con `meetings passage` y `meetings list --offline` en lugar de las líneas de MCP y
+  `ZM_READ_ONLY`.
+
+## 0.86.2 — 01.12.2026
+
+### Añadido
+
+- **zm lee y escribe la versión 85 del almacén** (cli-core 3.8.10, antes 3.8.2; cli-base 3.1.7, antes 2.1.0). La versión 83 añade
+  las tablas del dominio de código, la 84 un índice para las claves de los gestores y la 85 una columna para los elementos de un gestor sacados
+  del alcance. Una lectura no puede saltarse ninguna, así que en un almacén en la versión 84 o anterior el primer comando, también una lectura,
+  lo sube a la 85 antes de responder. Esto deshace, para estas tres versiones, el «una lectura lee un almacén antiguo
+  tal como está» de 0.86.1.
+
+### Corregido
+
+- **`zm watch` construye los índices de búsqueda hasta el final después de cada ciclo.** Antes, un ciclo cerraba el almacén, y un
+  cierre indexa solo durante un segundo, así que las reuniones que watch guardaba podían quedar fuera de la búsqueda un tiempo. Ahora cada
+  ciclo indexa todo lo que guardó antes de cerrar el almacén, como ya hacen `meetings sync` y `meetings import`.
+
+## 0.86.1 — 01.12.2026
+
+### Corregido
+
+- **Cada comando de lectura abre el almacén en solo lectura** (cli-core 3.8.2, antes 3.6.1). `search meetings` (sin `--model`),
+  `search all`, `meetings list|show|transcript|summary|people|passage|status`, `events list`, `stats meetings`,
+  `mentions list`, `searches list`, `review` y los demás comandos marcados como lecturas locales lo abrían con escritura. En un
+  almacén por detrás de esta versión, eso primero lo migraba, así que un almacén en la versión 81 recibía las seis construcciones de índices de la 82 dentro de una
+  lectura. Ahora una lectura lee un almacén antiguo tal como está; `zm store migrate`, una sincronización o una importación lo actualiza. Una
+  lectura sin archivo de almacén todavía lo crea.
+
+## 0.86.0 — 30.11.2026
+
+### Añadido
+
+- **`search meetings` encuentra una reunión por su título y por el nombre de un participante** (cli-core 3.6.0, antes 3.4.1), después de
+  todos los resultados en las transcripciones. Ese resultado tiene `scope: "title"`.
+- **`zm store migrate`** pone el almacén compartido al día con esta versión y construye todos los índices de búsqueda pendientes.
+  `search meetings` y `search all` lo nombran como el paso para las reuniones guardadas desde la última construcción del índice, en lugar
+  de "busca de nuevo" (cli-core 3.6.1, antes 3.6.0).
+
+### Corregido
+
+- **`search meetings` y `batch` ya no construyen el índice de reuniones**: lo leen tal como está. Una reunión aún sin indexar
+  se marca con `indexing: "pending"`, con `zm store migrate` como el paso que la indexa.
+- **`meetings sync`, `meetings import`, `meetings transcribe` y `recordings archive import` construyen los índices de búsqueda
+  hasta el final** antes de cerrar el almacén, así que una búsqueda justo después de una sincronización grande encuentra todas las reuniones que guardó. Antes, el
+  cierre indexaba durante 1 s, y el resto esperaba a un comando posterior. Ctrl+C detiene la indexación; lo que queda espera a
+  `zm store migrate`.
+
+## 0.85.0 — 29.11.2026
+
+### Añadido
+
+- **`zm <profile> meetings sync --query <query>` y `meetings sync --meeting <id>`** guardan lo que `meetings list
+  <query>` y `meetings show <id>` leen de Zoom, como antes lo guardaban esos comandos. Ninguno mueve la posición
+  desde la que sigue leyendo un `meetings sync` simple. Construido sobre @wirecat/cli-core 3.4.1 (antes 3.4.0).
+
+### Cambiado — puede romper la compatibilidad
+
+- **`meetings list` y `meetings show` ya no escriben en el almacén.** Una reunión que falta en el almacén se muestra a partir de la respuesta
+  de Zoom con `found_in: server`, y su `ref` e `id` son `null`. La respuesta nombra el `meetings sync` que la
+  guarda. Un script que leía `id` de esa reunión ahora recibe `null`: ejecuta antes `meetings sync --query`.
+
+## 0.84.3 — 29.11.2026
+
+### Seguridad
+
+- **La búsqueda por significado ya no deja que ONNX Runtime informe a Microsoft.** Construido sobre @wirecat/cli-core 3.4.0 (antes 3.3.0).
+  ONNX Runtime de Microsoft ejecuta los modelos de significado una vez que `zm models download` lo ha colocado. Su telemetría de uso está activada por
+  defecto: en Linux y macOS guardaba un id de dispositivo y una cola de eventos en
+  `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` (macOS: `~/Library/Application
+  Support/Microsoft/DeveloperTools/.onnxruntime/`) y enviaba eventos de uso a Microsoft. Ahora zm la desactiva antes de que
+  cargue el runtime. Una carpeta escrita antes de esta versión se queda hasta que la borres. Medido antes y después en
+  [cli-testing](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
+
+## 0.84.2 — 29.11.2026
+
+### Corregido
+
+- **`search all` sobre reuniones es un poco más rápido.** Construido sobre @wirecat/cli-core 3.3.0 (antes 3.2.0). Una búsqueda con
+  ortografía alterada leía la lista completa de palabras de reuniones para cada cuenta de reuniones; un almacén abierto ahora la lee una vez, y
+  de nuevo solo después de que cambie el almacén. Los resultados son los mismos.
+- **La ayuda de `meetings show`, `meetings transcript` y `search all` ya no envía a un agente a wcat.** Terminaba
+  con "record it with `wcat facts add` or `wcat memories add`". zm responde solo sobre sus propias reuniones.
+
+## 0.84.1 — 29.11.2026
+
+### Corregido
+
+- **La búsqueda MCP de comandos de zm de un agente de IA responde más corto.** Construido sobre @wirecat/cli-core 3.2.0 (antes 3.0.0).
+  `zm_tools_search` da como mucho 5 coincidencias con los argumentos de las 2 primeras, indica la disponibilidad de un comando solo
+  cuando se rechaza o pregunta primero, y agrupa los comandos de mantenimiento como `guide` y `session status` en un único grupo
+  `service`. Una lectura de reuniones por MCP omite los campos vacíos. La línea de comandos, `--json` y `--full` responden
+  como antes.
+
 ## 0.84.0 — 28.11.2026
 
 ### Añadido

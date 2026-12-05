@@ -63,10 +63,10 @@ Abre Terminal en macOS o Linux, o PowerShell en Windows.
 2. **Instala max:**
 
    ```sh
-   npm install -g @wirecat/max-cli && max skill install --for all
+   pnpm add -g @wirecat/max-cli --config.minimumReleaseAgeExclude='@wirecat/*' && max skill install --for all
    ```
 
-   npm puede informar de scripts de instalación bloqueados. El segundo comando instala las instrucciones del agente de forma explícita. Lee los avisos del gestor de paquetes y comprueba la versión en el paso siguiente. En Windows, abre otra terminal si no se encuentra `max`.
+   El primer comando instala max y el segundo, las instrucciones del agente. pnpm guarda una sola copia de cada paquete para todas las herramientas de WireCat ([por qué pnpm](/es/docs/installation#several-tools)). pnpm solo instala versiones publicadas hace al menos un día, y `minimumReleaseAgeExclude` quita esa espera para los paquetes de WireCat. Sin pnpm, usa `npm install -g @wirecat/max-cli` (npm viene con Node.js) o `bun add -g @wirecat/max-cli`. max no tiene script de instalación, así que no hay nada que permitir. En Windows, abre otra terminal si no se encuentra `max`.
 
    En Windows puedes usar un solo comando. Instala max, lo añade a `PATH` (las carpetas donde el terminal busca comandos) y conecta todos los agentes compatibles:
 
@@ -193,7 +193,7 @@ Un código de acceso de MAX dura unos 2 minutos.
 npx @wirecat/max-cli doctor
 ```
 
-En Windows, npm a veces omite el paso que añade max a `PATH`. Ejecuta esta reparación en PowerShell. Conserva las demás entradas de `PATH`:
+En Windows, la instalación con npm no añade max a `PATH`. Si instalaste con npm, ejecuta esta reparación en PowerShell. Conserva las demás entradas de `PATH`:
 
 ```powershell
 $maxNpmPrefix = (npm.cmd prefix -g).Trim()
@@ -287,7 +287,7 @@ Desinstalar max quita el comando, no tus datos. Cierra sesión antes, para que e
 ```sh
 max personal server uninstall          # solo si instalaste el servicio en segundo plano
 max personal session end               # cerrar sesión y olvidar el acceso
-npm uninstall -g @wirecat/max-cli
+pnpm remove -g @wirecat/max-cli        # o: npm uninstall -g @wirecat/max-cli
 rm -rf ~/.config/max-cli ~/.local/share/max-cli ~/.cache/max-cli
 rm -rf ~/.claude/skills/max-cli ~/.agents/skills/max-cli
 ```

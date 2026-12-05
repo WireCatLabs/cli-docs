@@ -70,7 +70,7 @@ de permiso. Por MCP no hay nadie a quien preguntar, así que `ask` deja ejecutar
 `readonly` detienen a un agente. El correo a otras personas es la única excepción, descrita en el envío.
 `MAIL_READ_ONLY=1` rechaza toda escritura, diga lo que diga
 `permissions`, salvo una: `rules add --sender` o `--list-id` con `--do envelope`, para un remitente o una lista que aún
-no tiene regla, que ejecuta la revisión programada del correo en memo. Queda registrada con `source: agent`
+no tiene regla, que ejecuta la revisión programada del correo en wcat. Queda registrada con `source: agent`
 (`rules list source:agent`). Una regla reemplazada, `--domain`, `--filter`, `--kind`, cualquier otra acción y una
 etiqueta siguen rechazadas, igual que `rules remove`, `rules import` y `rules apply`.
 

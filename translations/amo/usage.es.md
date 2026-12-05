@@ -121,6 +121,25 @@ La siguiente `sync` copia las tareas, los comentarios y las llamadas de tus nego
 90 días. Los de la negociación de un compañero nunca se guardan, y una llamada solo guarda su dirección (entrante o
 saliente), nunca el número de teléfono ni la grabación.
 
+`activities create comment` añade una nota a una negociación, un contacto o una empresa: una negociación por su ref,
+un contacto o una empresa por el id de amoCRM. Una nota va en un solo registro, así que una nota en la negociación y
+en su contacto son dos comandos. Se escribe esté activado o no el ajuste activities, y se guarda solo cuando lo está.
+
+```sh
+amo work activities create comment --subject deal:12 --text "Agreed on the price"
+amo work activities create comment --subject person:crm:4021 --text "Agreed on the price"
+```
+
+`activities create task` añade una tarea a una negociación, un contacto o una empresa. `--title` es el texto de la
+tarea, `--due` su plazo (el final de hoy si lo omites, porque amoCRM necesita uno) y `--owner` el usuario al que se
+asigna. `activities close` completa una tarea por el id que imprime `activities list`. La API de amoCRM no puede
+borrar una tarea.
+
+```sh
+amo work activities create task --subject deal:12 --title "Send the offer" --due 2026-12-20
+amo work activities close task:4745251
+```
+
 `changes list` muestra lo que las sincronizaciones vieron cambiar: negociaciones creadas, movidas, ganadas, perdidas y
 pasadas a otro responsable, tareas añadidas y hechas, contactos añadidos. Esta programación crea un resumen matutino
 del último día:
@@ -145,8 +164,9 @@ amo work api call "GET /api/v4/leads" --params '{"limit":5,"with":"loss_reason"}
 amo work api call "PATCH /api/v4/leads/42" --body '{"price":1000}' --dry-run
 ```
 
-`--dry-run` muestra todos los permisos que comprueba la llamada y no envía nada. Las tareas y las notas se escriben así,
-cuando sus claves lo permiten. `api call` nunca se ofrece por MCP.
+`--dry-run` muestra todos los permisos que comprueba la llamada y no envía nada. Una nota con
+`POST /api/v4/<type>/notes` y una tarea con `POST /api/v4/tasks` también comprueban `activities.create`, y la edición
+de una tarea con `PATCH /api/v4/tasks` comprueba `activities.close`. `api call` nunca se ofrece por MCP.
 
 ## Salida para scripts
 

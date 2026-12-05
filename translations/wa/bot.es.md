@@ -72,7 +72,7 @@ Compruébalo: `wa bot list` nombra `cloudtest`, `wa cloudtest bot me` indica el 
 
 ## Recibir mensajes
 
-Meta nunca permite que un cliente solicite mensajes nuevos. Envía cada uno a una dirección HTTPS que configuras y vuelve a intentarlo durante hasta siete días hasta que esa dirección responda. `bot watch --public-url` es el receptor de esa dirección: escucha en `127.0.0.1:8766` en tu ordenador y su túnel la publica.
+Meta nunca permite que un cliente solicite mensajes nuevos. Envía cada uno a una dirección HTTPS que configuras y vuelve a intentarlo durante hasta siete días hasta que esa dirección responda. `bot watch --public-url` es el receptor de esa dirección: escucha en `127.0.0.1:9466` en tu ordenador y su túnel la publica.
 
 ```sh
 wa cloudtest bot watch --public-url https://laptop.tail1234.ts.net:8443

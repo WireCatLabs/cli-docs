@@ -94,6 +94,11 @@ Un enlace en una carpeta `markdown` tiene este aspecto:
 [label](other-note.md)
 ```
 
+Las etiquetas no distinguen mayúsculas: `#Budget` y `#budget` son una sola etiqueta. Una etiqueta nueva demasiado
+parecida a una que ya tienes, como `#budgets` junto a `#budget`, no se crea: la nota se guarda con sus otras
+etiquetas, y `files sync` nombra la etiqueta (`tags_held` con `--json`) hasta que el archivo use la etiqueta existente
+o una claramente distinta.
+
 En una carpeta `markdown`, una `#word` en el texto no es una etiqueta. Los dos formatos entienden los
 enlaces escritos como referencias, como `[Kai](person:7)` o un simple `msg:telegram/1/77/42`.
 

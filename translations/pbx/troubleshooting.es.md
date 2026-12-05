@@ -34,7 +34,7 @@ la conexión con los registros de llamadas.
 | `network.failed` de la base de datos | El servidor de la base de datos no es accesible desde este ordenador. Llega a él por el acceso SSH de la centralita, como muestra [una base de datos detrás del SSH de la centralita](./installation.md#a-database-behind-the-phone-systems-ssh). |
 | `sftp.host-key-missing` | La clave del servidor SFTP o SSH aún no está fijada. Compara la huella de la clave del mensaje con la salida de `ssh-keygen -lf` en el servidor. Luego ejecuta el `config set` que nombra el mensaje. |
 | «this profile needs 2 passwords» | Escribe cada contraseña cuando se pida. O pásalas una por línea, en el orden que da el mensaje. |
-| `transcription.no-key` | El perfil transcribe con OpenAI y no tiene clave. Pásala en `OPENAI_API_KEY`, o ejecuta `config set transcribe_engine local`. |
+| `transcription.no-key` | El perfil transcribe con un servicio y no hay clave guardada para su dirección. Ejecuta el `wcat models ai keys set <address>` que indica el mensaje, pasa la clave propia de OpenAI en `OPENAI_API_KEY`, o ejecuta `config set transcribe_engine local`. |
 | Una llamada no tiene grabación | Revisa `recordings_path` y luego `recordings_pattern`. Un archivo modificado en los últimos dos minutos se deja para la siguiente sincronización. |
 | `model.not-downloaded` | Ejecuta `pbx models download gigaam-v3`, o descarga el modelo que nombra el mensaje. |
 | Una llamada WAV, GSM o M4A no se transcribe | Instala `ffmpeg`, un programa para trabajar con audio. |

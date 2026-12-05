@@ -49,7 +49,9 @@ slk personal messages list "#general" topic:1732791234.123456
 slk personal search messages "invoice"
 ```
 
-Поиск идет сразу по собственному поиску Slack и по копии на вашем компьютере.
+Поиск идет сразу по собственному поиску Slack и по копии на вашем компьютере. В эту копию он никогда не пишет: находка,
+которой в копии нет, идет первой, с пометкой `· server` в строке (`found_in: "server"` в `--json`).
+`slk personal messages sync --query "invoice"` сохраняет то, что находит поиск Slack.
 `slk personal messages sync "#general"` сохраняет историю канала в эту копию вместе с новыми ответами в ветках не
 старше 14 дней.
 

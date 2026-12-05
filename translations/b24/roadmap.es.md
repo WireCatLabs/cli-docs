@@ -29,7 +29,8 @@ del embudo de ventas: las negociaciones o los prospectos de cada etapa, con su n
 `deals list`, `leads list`, `people list` y `organizations list` imprimen una página como tabla CSV para una hoja de
 cálculo con `--format csv`. `schedule` ejecuta `sync` con un temporizador. `changes list` muestra qué cambió en la copia, y `--format
 report` lo convierte en un resumen matutino. Con `activities` activado, la sincronización también lee las llamadas, los correos,
-las tareas pendientes, las tareas y los comentarios de negociaciones y prospectos. `meetings sync` copia las llamadas
+las tareas pendientes, las tareas y los comentarios de negociaciones y prospectos; `activities create comment` añade un comentario a
+una negociación, un prospecto, un contacto o una empresa. `meetings sync` copia las llamadas
 del portal, `meetings transcribe` convierte sus grabaciones en texto en este ordenador, y `calls export` escribe en
 Bitrix24 las llamadas de otros sistemas telefónicos. `files list` y `files download` leen los archivos de un
 registro: sus campos de archivo, los documentos creados con plantillas y los archivos de sus actividades y

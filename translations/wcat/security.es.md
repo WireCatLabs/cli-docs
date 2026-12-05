@@ -141,6 +141,15 @@ nombrar otro.
   a la dirección y el modelo que aceptaste. La clave de ese modelo se envía solo a su dirección. Cambiar cualquiera de
   los dos retira el consentimiento. Solo tu propio `sources add` envía una: cuando la añade un agente, la imagen se
   guarda por su nombre. Un agente no puede ejecutar ni `models ai set` ni `models ai check`.
+- `wcat models speech set openai` envía las grabaciones de cada herramienta que transcribe llamadas o reuniones a
+  OpenAI, o al servicio que indica `--base-url`, salvo que un perfil fije su propio `transcribe_engine`. Cada ejecución
+  dice en stderr adónde va el audio antes de que salga el primer fragmento. La clave va solo a esa dirección (`wcat models ai keys set
+  <address>`). `wcat models speech unset` vuelve a dejarlas en este ordenador. Solo tú puedes cambiarlo: a un agente
+  se le rechaza, y MCP no lo ofrece.
+- `wcat recordings rules run`, `rules test` y la tarea en segundo plano que activa `recordings start` (cada 15 minutos)
+  envían la transcripción de cada grabación al modelo que nombra cada paso de tu regla, y envían los resultados adonde
+  dice el `deliver` de la regla: un CRM, Notion o una carpeta. Solo tú creas o cambias una regla, inicias la tarea o
+  envías otra vez; a un agente se le rechaza, y todos se rechazan con `WCAT_READ_ONLY`.
 - El lector `ai-model` envía el texto de una fuente al modelo que `wcat models ai set` haya elegido en el momento de
   leer, no al que estaba elegido cuando escogiste el lector. Cambiar el modelo de IA cambia adónde envía el texto
   `sources suggest`.

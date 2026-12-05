@@ -343,7 +343,7 @@ usar el informe. Si la cobertura señala un recorte, aumenta el límite correspo
 | `meetings projects scan <ref>` | sugerir proyectos existentes a partir de una página acotada de evidencia local; no guarda vínculos |
 | `meetings projects evidence <project> [query...]` | leer evidencia acotada del nombre, clave y alias de un proyecto existente |
 | `meetings link <reference>` | revisar o aplicar los vínculos con eventos y personas que elegiste |
-| `meetings transcribe <meeting> <file> --model <model>` | revisar o reconocer una grabación (MP4, M4A, WAV) como transcripción independiente |
+| `meetings transcribe <meeting> <file> [--model <model>]` | revisar o reconocer una grabación (MP4, M4A, WAV) como transcripción independiente, en local o con el servicio propio del perfil |
 | `models list\|download` | los modelos de voz para transcribir; descargar o reparar uno |
 | `meetings passage <reference>`, `meetings evidence <reference>`, `meetings context <person>` | leer fuentes limitadas o contexto personal vinculado |
 | `meetings task-proposal <reference> --type <type>` | revisar una tarea con su fuente |

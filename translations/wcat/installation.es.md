@@ -61,8 +61,7 @@ wcat-wirecat skill install --for all   # the agent skill; this first start also 
 pnpm guarda una sola copia de cada paquete para todas las herramientas de WireCat. Solo instala versiones publicadas
 hace al menos un día, y `minimumReleaseAgeExclude` quita esa espera para los paquetes de WireCat. wcat no tiene
 script de instalación, así que la instalación añade solo `wcat-wirecat`. El comando `wcat` lo escribe el primer
-comando de `wcat-wirecat` o de cualquier otra herramienta de WireCat; `--version` solo no cuenta, responde sin iniciar
-la herramienta. npm y Bun también sirven: `npm install -g @wirecat/wirecat` o `bun add -g @wirecat/wirecat`, y después
+comando de `wcat-wirecat` o de cualquier otra herramienta de WireCat, incluido `wcat-wirecat --version`. npm y Bun también sirven: `npm install -g @wirecat/wirecat` o `bun add -g @wirecat/wirecat`, y después
 la misma segunda línea. En Windows, abre un terminal nuevo si no se encuentra `wcat`.
 
 Para probarlo sin instalarlo (sigue necesitando Node.js):
@@ -157,7 +156,7 @@ memo se queda, y wcat lo indica.
 
 `~` representa tu carpeta personal. Las variables de entorno cambian las ubicaciones: `WCAT_CONFIG_DIR` (ajustes), `WCAT_STATE_DIR` (estado), `WCAT_CACHE_DIR` (caché), `MESSAGING_STORE` (archivo del almacén) y `WIRECAT_STATE_DIR` (carpeta WireCat con el almacén y los modelos).
 
-Los comandos de tareas también leen `~/.config/wcat-tasks/config.json` (`WCAT_TASKS_CONFIG_DIR` lo cambia de sitio) cuando existe. wcat nunca lo escribe y no lo necesitas. El temporizador ejecuta `wcat sync` con `WCAT_AUTO=1`, que marca una ejecución periódica: omite la comprobación de actualizaciones y, si el temporizador está desactivado en los ajustes, no hace nada.
+Los comandos de tareas también leen `~/.config/wcat-tasks/config.json` (`WCAT_TASKS_CONFIG_DIR` lo cambia de sitio) cuando existe. wcat nunca lo escribe y no lo necesitas. El temporizador ejecuta `wcat sync` con `WCAT_AUTO=1`, que marca una ejecución periódica: omite la comprobación de actualizaciones y, si el temporizador está desactivado en los ajustes, no hace nada. Cuando otra herramienta (un `gthb sync` largo, por ejemplo) ocupa el almacén más tiempo del que espera una escritura, una ejecución periódica deja ese paso para la siguiente: la respuesta lo lista en `deferred` y en `meta.issues` con el motivo `store.busy`, y la ejecución termina con 0, así que systemd no lanza ninguna alerta de fallo. Tras 6 ejecuciones así seguidas (media hora con el intervalo predeterminado), `wcat jobs status` y el aviso después de cada comando la señalan como fallida hasta que pase una ejecución periódica, así que un almacén que sigue ocupado no pasa desapercibido. Un `wcat sync` que inicias tú falla con `store.busy`.
 
 > ⚠ **Establece estas variables en todas partes o en ninguna.** Sin ellas, un comando lee otros ajustes y otro almacén e indica que faltan carpetas o correo. El temporizador conserva las variables de `wcat jobs start`; repite el comando tras cambiarlas. tg y max leen el mismo almacén solo con los mismos `MESSAGING_STORE` o `WIRECAT_STATE_DIR`.
 

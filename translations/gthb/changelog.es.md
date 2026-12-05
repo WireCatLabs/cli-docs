@@ -4,6 +4,35 @@ title: "Historial de cambios"
 
 Cambios destacados de `@wirecat/github-cli`. Una sección por versión, la más reciente primero.
 
+## 0.1.1 — 05.12.2026
+
+### Corregido
+
+- Un repositorio sin README ya no deja cada `sync` en `complete: false`. No tener README es el estado normal de un
+  repositorio, y `repos show` lo sigue nombrando en `missing`.
+- Cuando la política de tokens de una organización rechaza el token porque es válido demasiado tiempo, gthb ahora lo
+  dice y enlaza la página del token en GitHub. Antes solo imprimía que GitHub había denegado la petición.
+- `session start` y `doctor --online` ahora leen una página de los repositorios del propietario, así que un token que
+  el propietario rechaza falla al iniciar sesión con el motivo, no en la primera sincronización.
+- Un límite de peticiones ahora dice cuándo volver a intentarlo (`retry_after_ms`), para el límite por hora de GitHub
+  y para un límite secundario más largo de lo que gthb espera.
+- `sync --allow-deletions` ahora llega también a los pull requests, las ramas y las releases, no solo a las
+  incidencias. Una sincronización fallida del README ya no las salta.
+- `repos list` con un perfil que no existe responde `profile.unknown` con los perfiles de este ordenador, como los
+  demás comandos, en lugar de una lista vacía. Una lista vacía dice cómo añadir un repositorio.
+- Un token clásico se rechaza con la página que crea uno fine-grained y los cuatro permisos de solo lectura que hay
+  que darle. `session end --help` enlaza la página donde se borra el token.
+- La habilidad del agente lleva las búsquedas difusas o en lenguaje natural sobre incidencias a la búsqueda por
+  significado de GitHub (`--search-type semantic`), dice que los pull requests vuelven a la búsqueda por palabras,
+  nombra la lista de actividad de force-push para commits perdidos, dice que la búsqueda local solo lee lo que copió
+  `sync` y muestra cómo buscar una palabra que empieza por guiones.
+
+### Seguridad
+
+- 0.1.0 salió con `@wirecat/cli-core` 3.13.0 y `@wirecat/cli-base` 3.2.8, no con 3.12.0 y 3.2.5 como dicen sus notas.
+  cli-base 3.2.8 corrige el aviso de cross-spawn
+  [GHSA-w3gc-668g-rf8f](https://github.com/advisories/GHSA-w3gc-668g-rf8f).
+
 ## 0.1.0 — 01.12.2026
 
 ### Añadido

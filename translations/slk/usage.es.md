@@ -49,7 +49,9 @@ Recibes el primer mensaje del hilo y luego cada respuesta, de la más antigua a 
 slk personal search messages "invoice"
 ```
 
-La búsqueda se hace a la vez en la búsqueda propia de Slack y en la copia de tu ordenador.
+La búsqueda se hace a la vez en la búsqueda propia de Slack y en la copia de tu ordenador. Nunca escribe en esa copia:
+un resultado que la copia no tiene sale primero, marcado `· server` en su línea (`found_in: "server"` en `--json`).
+`slk personal messages sync --query "invoice"` guarda lo que encuentra la búsqueda de Slack.
 `slk personal messages sync "#general"` guarda el historial de un canal en esa copia, con las respuestas nuevas de los
 hilos de hasta 14 días de antigüedad.
 

@@ -4,6 +4,77 @@ title: "История изменений"
 
 Технические сведения о выпусках ниже сохранены на языке исходного проекта. Практические инструкции доступны в переведенных руководствах.
 
+## 0.81.5 — 04.12.2026
+
+### Fixed
+
+- **Built on @wirecat/cli-core 3.12.0 and @wirecat/cli-base 3.2.5** (were 3.9.0 and 3.2.4). A sync run by WireCat
+  Desktop shows its progress there, and this CLI reads the store after the newest WireCat tools have moved it to
+  version 89, so it keeps working beside them.
+
+## 0.81.4 — 03.12.2026
+
+### Fixed
+
+- **Built on @wirecat/cli-core 3.9.0 and @wirecat/cli-base 3.2.1** (were 3.6.2 and 3.1.4).
+- **Times show in your own time zone, with the offset**, such as `2026-01-15 00:30 +01:00`, from cli-core. A `--json`
+  answer keeps every UTC field and adds `<field>_local` beside it, such as `remote_modified_at_local` in
+  `drive documents check`, with the zone in `meta.timezone`.
+- **`drive commands` lists the groups by section** with how many commands each holds, since drive has too many
+  commands for one list.
+- **Built on @wirecat/cli-core 3.6.2** (was 3.6.0).
+- **`drive memories search DOC_ID` finds a memory by some words of a question**, ranked by bm25, with `OR`, `-word`
+  and phrases, as every other source searches (cli-core #3516, #3521).
+- **A search reads a store an older drive left as it is.** It no longer builds the version 82 indexes first;
+  `drive store migrate` or the next sync builds them (cli-core #3519).
+- **The skill's description sends every read and search to `wcat search all`**, even when the question names Google
+  Drive; `drive`'s own search and reads are the fallback when wcat is not installed. The typical flow starts with
+  `wcat search all`. In a test, an agent picked a skill by its description and never tried wcat.
+- **The agent skill starts with `wcat search all`** and follows the typical flow, boundaries and common mistakes.
+  Editing Google files and MCP moved to `drive skill show changing`. Agents search with wcat first and use `drive`'s
+  own search when wcat is not installed.
+- **`drive --help` lists eight tasks**, without the `--read-only` line, which was not a task.
+
+## 0.81.3 — 30.11.2026
+
+### Added
+
+- **`drive store migrate`**, cli-core's, builds the search indexes after an upgrade. A search no longer builds them,
+  so documents an older drive stored are found by their words once it runs.
+
+### Fixed
+
+- **Built on @wirecat/cli-core 3.6.0 and @wirecat/cli-base 3.1.4** (were 3.4.1 and 2.1.0).
+- **A search never writes to the local store**, so a store this CLI may not write is searched too. A command that
+  writes indexes what it stored when it closes the store.
+- **`drive sync` ends by building the search indexes of what it saved**, for up to 2 s, as cli-core's own syncs do,
+  so a search right after it finds the new documents by their words. `store migrate` builds the rest.
+- **`session end` after `session start --credential-storage file` deletes `credentials.json`** when it held the last
+  sign-in. It was left behind as `{}`. A file that still holds another profile's sign-in is kept.
+- **The release checks keep passing after 2026-12-11.** cli-base 2.x's audit named shared differences due on
+  2026-11-27, which cli-base 3.1.4 has reviewed.
+
+## 0.81.2 — 30.11.2026
+
+### Security
+
+- **Search by meaning no longer lets ONNX Runtime report to Microsoft** (cli-core 3.4.1, was 3.2.0). Microsoft's ONNX
+  Runtime runs the meaning models once `drive models download` placed it. Its usage telemetry is on by default: on Linux
+  and macOS it kept a device id and an event queue in `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` (macOS:
+  `~/Library/Application Support/Microsoft/DeveloperTools/.onnxruntime/`) and sent usage events to Microsoft. drive
+  now turns it off before the runtime loads. A folder written before this release stays until you delete it. Measured
+  before and after in
+  [cli-testing](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
+
+## 0.81.1 — 29.11.2026
+
+### Fixed
+
+- **An AI agent's MCP search of drive commands answers shorter.** Built on @wirecat/cli-core 3.2.0 (was 3.0.0).
+  `drive_tools_search` gives at most 5 matches with the arguments of the first 2, and says a command's availability
+  only when it is refused or asks first. A command whose Google grant is missing still shows why. A read of files and
+  documents over MCP leaves out empty fields. The command line, `--json` and `--full` answer as before.
+
 ## 0.81.0 — 28.11.2026
 
 ### Added

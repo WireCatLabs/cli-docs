@@ -102,13 +102,13 @@ solo envía ([mudslide](https://github.com/robvanderleek/mudslide)).
 Pega esto en el chat con tu agente:
 
 ```text prompt
-Usa wa CLI. Instálalo con npm install -g @wirecat/whatsapp-cli, ayúdame a ejecutar wa personal setup y vincular mi teléfono, y luego muéstrame quién espera mi respuesta.
+Usa wa CLI. Instálalo con pnpm add -g @wirecat/whatsapp-cli (o npm install -g @wirecat/whatsapp-cli), ayúdame a ejecutar wa personal setup y vincular mi teléfono, y luego muéstrame quién espera mi respuesta.
 ```
 
 O en una terminal:
 
 ```sh
-npm install -g @wirecat/whatsapp-cli
+pnpm add -g @wirecat/whatsapp-cli   # o: npm install -g @wirecat/whatsapp-cli
 wa personal setup     # vincula con código QR, revisa cinco chats, instala la skill del agente
 wa personal inbox     # los no leídos de otras personas, nada se marca como leído
 ```

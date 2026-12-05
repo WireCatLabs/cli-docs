@@ -43,8 +43,8 @@ responsable. Necesitas una clave para la cuenta, que un superadministrador crea 
 ## Lo que un recién llegado no adivinaría
 
 - **La clave pertenece a la cuenta, no a ti.** La clave de servicio de HubSpot, con la que `hubspot` inicia sesión, no
-  nombra a ningún usuario. Por eso `hubspot` copia las negociaciones de toda la cuenta, y `owner:me` no encuentra a
-  nadie: el agente filtra por el id del propietario que da `hubspot work users list`.
+  nombra a ningún usuario. Por eso nombras a tu propio propietario de HubSpot al iniciar sesión, y `hubspot` copia tus
+  negociaciones y sus contactos y empresas, no las de un compañero. `owner:me` es el propietario que nombraste.
 - **Crea una clave de servicio, no una app privada.** HubSpot dejó de permitir apps privadas nuevas el 26 de octubre
   de 2026. El token de una app privada que ya tengas sigue funcionando. La [instalación](./installation.md#make-a-key)
   muestra dónde hacer clic.
@@ -132,7 +132,7 @@ O en una terminal:
 ```sh
 npm install -g @wirecat/hubspot-cli
 hubspot skill install                 # teaches Claude Code, Codex and Gemini CLI to use hubspot
-hubspot work session start            # paste the service key when asked
+hubspot work session start --owner <id>  # paste the service key; without --owner it lists the owners
 hubspot work sync                     # copy your deals with their contacts and companies
 hubspot work deals list status:open   # your open deals, read from the copy
 ```

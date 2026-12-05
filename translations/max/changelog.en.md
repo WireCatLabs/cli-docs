@@ -4,6 +4,75 @@ title: "Changelog"
 
 Notable changes to `@wirecat/max-cli`, one section per version, newest first. Versions follow [Semantic Versioning](https://semver.org/lang/ru/); the command interface may still change before `1.0.0`.
 
+## 0.129.3 — 04.12.2026
+
+### Fixed
+
+- **max reads the shared local store again after another WireCat tool has moved it to version 89.** Before, it answered «can't read storage (schema 89)». max moves to cli-core 3.12.2 and cli-base 3.2.5. Shared syncs with `--json` now write their progress to stderr for WireCat Desktop, and `max doctor` writes a line to stderr when the agent skill is not installed, with the command that installs it.
+
+## 0.129.2 — 03.12.2026
+
+### Fixed
+
+- **Times in text show in the computer's time zone, with the offset**: `2026-01-15 00:30 +01:00`. Before, lines showed times in UTC with no mark, so a message sent at 00:30 in Madrid looked like the day before. A `--compact` line now writes the full date with its year and offset (`2026-06-10 14:33 +02:00`), not `06-10 12:33`, which an agent read as October 6. A `--json` answer keeps every UTC field as it was and adds `<поле>_local` beside it (for example, `last_active_at_local` in `account devices list`, `at_local` in `calls list`), and the zone in `meta.timezone`. Anyone who compares whole `--json` answers will see the new fields. On @wirecat/cli-core 3.9.0 and @wirecat/cli-base 3.2.1 (were 3.8.3 and 3.1.4).
+- **`max commands` prints a list of groups**, one line per group with its number of commands, instead of all 386 commands at once. The commands of one group: `max commands <группа>`; `--json` is unchanged.
+- **The agent skill starts a question with `wcat search all`**, and uses max's own search when wcat is not installed; max stays the tool to load history, read around a message and send. `SKILL.md` is 6 KB (was 9.4 KB); loading history, exports and message links moved to the new `history` reference (`max skill show history`). `max --help` suggests `search all … --compact` and `messages sync`, and `max setup --help` is shorter.
+- **The agent skill no longer claims every question about MAX.** Its description keeps loading history, sending, editing and connecting for max, and says to find or read who wrote what with `wcat search all` first, even when the question names MAX; max's own search and reads are the fallback when wcat is not installed.
+- **A read from the local store with no sign-in answers from the store**, as with `--offline`, and says so, instead of failing at sign-in. max moves to cli-core 3.10.1 and cli-base 3.2.3; this also stops the crash when one npm tree holds two copies of cli-base.
+- **ws 8.23.1 instead of 8.22.0**: a high-severity vulnerability was found in 8.22.0 ([GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)), and the dependency check blocked the release.
+
+## 0.129.1 — 01.12.2026
+
+### What's new
+
+- **`search all --quick`** searches words and word starts only, for typing as you go: no search by meaning, no typo fixes, and it writes nothing. On @wirecat/cli-core 3.6.0 and @wirecat/cli-base 3.1.4 (were 3.4.1 and 2.1.0).
+
+### Fixed
+
+- **Search never writes to the archive**, so it also searches an archive max may not write to. A command that writes builds the search indexes for what it stored when it closes the archive.
+- **`session end` after `session start --credential-storage file` deletes `credentials.json`** when it held the last sign-in. Before, an empty `{}` stayed behind. A file that holds another profile's sign-in stays.
+- **Release checks keep passing after 11.12.2026.** The cli-base 2.x audit named shared differences due for review on 27.11.2026; cli-base 3.1.4 has reviewed them.
+- **Commands that only read the archive open it read-only.** `max tasks list`, `tasks related`, `tasks categories`, `tags list`, `store status`, `conversations list`, `mentions list`, `searches list`, `config show` and other local reads opened the archive for writing. On an archive left by an older version, each of them first upgraded it and built indexes, also inside a request to `max commands --serve`. Now they read the archive as it is; `max store migrate`, a sync or a command that writes does the upgrade. On @wirecat/cli-core 3.8.3 (was 3.6.0).
+
+## 0.129.0 — 29.11.2026
+
+### What's new
+
+- **`max <профиль> messages sync --query <запрос>`** stores what the MAX server finds for a query, as search used to do.
+
+### Fixed
+
+- **Search no longer writes to the archive** (cli-core 3.4.1, was 3.4.0). `search messages` and `search all` stored what the MAX server found. Now a find that is not in the archive comes first, marked `· server` in its line (`found_in: "server"` in `--json`), and is not stored. The answer names the command that stores it.
+
+## 0.128.0 — 29.11.2026
+
+### Security
+
+- **Search by meaning no longer lets ONNX Runtime send data to Microsoft** (cli-core 3.4.0, was 3.3.0). Microsoft's ONNX Runtime runs the meaning models once `max models download` has downloaded it. Its telemetry is on by default: on Linux and macOS it kept a device id and an event queue in `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` (macOS: `~/Library/Application Support/Microsoft/DeveloperTools/.onnxruntime/`) and sent usage events to Microsoft. max now turns it off before the library loads. A folder created before this release stays until you delete it. Measured before and after in [cli-testing](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
+
+## 0.127.0 — 29.11.2026
+
+### Fixed
+
+- **A contacts or people search by one or two letters finds names** (cli-core 3.3.0, was 3.2.0). Before, such a query was refused with `validation_error`. Now one or two letters match the start of any word in a name, nickname or alias, in any case: `name:ан` finds «Анна» and «Иван Андреев», but not «Светлана». Three letters or more still match anywhere in the name.
+- **A bot's message no longer counts as a question waiting for your answer.** `review --unanswered`, the task rules and chat stats skip messages from bots, also when they read from the store. Tasks opened earlier for a bot's message stay open: close them by hand.
+- **max's MCP server and help talk only about max.** The agent starts a text search with `search messages` and is no longer sent to `search all`, to wcat's mail search or to `wcat facts add`.
+- **`search all` reads less of a large store**, so a repeated search is a little faster. Results are the same. Details in [cli-core's changelog](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+- **The agent skill now starts only for requests about MAX**: a named chat or person in MAX, a message there, sending or editing, a bot, connecting MAX or loading a chat's history. The skill no longer sends you to notes, Drive documents, mail and Telegram, so a question that names no channel goes to WireCat's search across all sources.
+
+## 0.126.0 — 29.11.2026
+
+### What's new
+
+- **An agent gets shorter answers from max over MCP** (cli-core 3.2.0, was 3.0.0). `max_tools_search` returns at most 5 commands, full arguments only for the first two and no answer schema (the exact name with `schema: true` gives it). The `availability` field shows only on a command that cannot run or must ask first. A listing with no query names the upkeep commands and `api *` in one line per group. Records an agent reads over MCP no longer carry empty fields (`null`, `[]`, `{}`). The terminal, `--json` and `--full` are unchanged. Details in [cli-core's changelog](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+
+## 0.125.0 — 29.11.2026
+
+### Fixed
+
+- **A global install runs no scripts, and pnpm and npm ask you to approve nothing.** The postinstall script is gone. It installed the agent skill only when `MAX_INSTALL_AGENT` asked, and repaired PATH on Windows. `max skill install --for all` and `max personal setup` install the skill, and the installer still sets up PATH on Windows. `MAX_INSTALL_AGENT` no longer does anything.
+- **The docs put the pnpm install first**, `pnpm add -g @wirecat/max-cli`, with npm as the alternative. pnpm keeps one copy of each package for all WireCat tools.
+
 ## 0.124.0 — 29.11.2026
 
 ### What's new
@@ -2506,7 +2575,7 @@ Commands follow one naming rule: subject first, then action. Old names no longer
 
 ### New
 
-- **`max bot` uses the official Bot API.** `max bot auth set` verifies and stores its token separately in the keyring. Profiles go first: `max рабочий bot me`. `max bot me` shows the bot; `max bot api <операция>` calls any of 33 operations with parameter flags and JSON bodies, generated from the [official schema](https://github.com/WireCatLabs/max-cli/blob/v0.124.0/docs/dev/bot-api-coverage.md). IDs above 2^53 are strings; scripts must treat them accordingly.
+- **`max bot` uses the official Bot API.** `max bot auth set` verifies and stores its token separately in the keyring. Profiles go first: `max рабочий bot me`. `max bot me` shows the bot; `max bot api <операция>` calls any of 33 operations with parameter flags and JSON bodies, generated from the [official schema](https://github.com/WireCatLabs/max-cli/blob/v0.129.3/docs/dev/bot-api-coverage.md). IDs above 2^53 are strings; scripts must treat them accordingly.
 - **Convenient bot commands.** `max <имя> bot messages send <чат> <текст>` sends to a chat by number, to a person as `user:<номер>`, or by the title of a chat the bot has seen; `edit`, `delete`, `list` and `get` are also available. `max <имя> bot chats list` shows chats the bot has seen, alongside `chats get|pin|unpin|leave|action`. `max bot list` shows every name with a bot token.
   Why “has seen”: MAX has no bot chat list, so `max` remembers chats itself.
 - **Bot recipients and logs:** `max <имя> bot recipients add|list|remove|off`, `max <имя> bot sends list`. Every write, including `bot api`, checks recipients. No hourly bot limit existed until 0.17.0. See [Bots](./bot.md).

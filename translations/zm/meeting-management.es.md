@@ -45,6 +45,12 @@ la reunión en Zoom. Usa [la búsqueda y las fuentes guardadas](./search.md) par
 `started_at` empieza hoy. Cuando se detiene antes del final de la ventana, la respuesta dice que no está completa y
 pide un `started_at` más estrecho. `--backend archive` solo lee las reuniones guardadas.
 
+**`meetings list` y `meetings show` nunca escriben en el almacén.** Una reunión que falta en el almacén se muestra con
+`found_in: server`, y su `ref` e `id` son `null` porque aún no tiene número guardado. Para guardar lo que leen, ejecuta
+`zm personal meetings sync --query 'started_at:[2026-11-01 TO 2026-11-30]'` para una lista o
+`zm personal meetings sync --meeting <provider_id>` para una reunión. Ninguno mueve la posición desde la que sigue leyendo
+un `meetings sync` simple.
+
 `meetings show <id>` vuelve a leer desde Zoom una reunión que ya se celebró, con sus personas y su transcripción. El id
 es el uuid de la instancia que guarda `meetings sync`, o un número de reunión, que responde con su instancia más
 reciente. Necesita el permiso opcional `meeting:read:past_meeting`.

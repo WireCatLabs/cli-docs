@@ -29,15 +29,17 @@ Usa wa CLI. Ayúdame a conectar mi WhatsApp al agente siguiendo https://wirecat.
 
 ### A mano en el terminal
 
-Abre Terminal en macOS o Linux, o PowerShell en Windows. Necesitas Node.js 22.16 o posterior dentro de 22.x, o 24 o posterior, con npm; consulta [preparar el entorno](/es/docs/installation#nodejs).
+Abre Terminal en macOS o Linux, o PowerShell en Windows. Necesitas Node.js 22.16 o posterior dentro de 22.x, o 24 o posterior, con pnpm o npm; consulta [preparar el entorno](/es/docs/installation#nodejs).
 
 ```sh
-npm install -g @wirecat/whatsapp-cli
+pnpm add -g @wirecat/whatsapp-cli --config.minimumReleaseAgeExclude='@wirecat/*'
 wa --version
 wa doctor
 ```
 
-Mantén habilitados los paquetes opcionales: npm instala el motor de WhatsApp para tu sistema y procesador. El gestor puede avisar de scripts de instalación bloqueados; comprueba el resultado con los comandos siguientes. Si falta el motor, consulta [solución de problemas](./troubleshooting.md#the-whatsapp-engine-is-not-installed). En Windows, abre un terminal nuevo si no se encuentra el comando.
+npm también sirve: `npm install -g @wirecat/whatsapp-cli`. pnpm guarda una sola copia de cada paquete para todas las herramientas de WireCat ([por qué pnpm](/es/docs/installation#several-tools)). pnpm solo instala versiones publicadas hace al menos un día, y `minimumReleaseAgeExclude` quita esa espera para los paquetes de WireCat. wa no tiene script de instalación, así que no hay nada que permitir.
+
+Mantén habilitados los paquetes opcionales: el gestor de paquetes instala el motor de WhatsApp para tu sistema y procesador. Si falta el motor, consulta [solución de problemas](./troubleshooting.md#the-whatsapp-engine-is-not-installed). En Windows, abre un terminal nuevo si no se encuentra el comando.
 
 <a id="log-in" />
 <a id="first-run" />
@@ -172,7 +174,7 @@ Al eliminar el comando, se dejan sus datos. Desvincule primero, mientras `wa` to
 ```sh
 wa personal server uninstall         # if you installed the background unit; stop it first
 wa personal session end              # unlinks the device on WhatsApp's side and deletes its keys here
-npm uninstall -g @wirecat/whatsapp-cli
+pnpm remove -g @wirecat/whatsapp-cli # or: npm uninstall -g @wirecat/whatsapp-cli
 rm -rf ~/.config/whatsapp-cli ~/.local/share/whatsapp-cli ~/.cache/whatsapp-cli
 ```
 

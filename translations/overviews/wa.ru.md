@@ -100,13 +100,13 @@ description: "ИИ-агент читает ваши чаты WhatsApp, гово�
 Вставьте это в чат с агентом:
 
 ```text prompt
-Используй wa CLI. Установи его командой npm install -g @wirecat/whatsapp-cli, помоги мне пройти wa personal setup и подключить телефон, потом покажи, кто ждет моего ответа.
+Используй wa CLI. Установи его командой pnpm add -g @wirecat/whatsapp-cli (или npm install -g @wirecat/whatsapp-cli), помоги мне пройти wa personal setup и подключить телефон, потом покажи, кто ждет моего ответа.
 ```
 
 Или в терминале:
 
 ```sh
-npm install -g @wirecat/whatsapp-cli
+pnpm add -g @wirecat/whatsapp-cli   # или: npm install -g @wirecat/whatsapp-cli
 wa personal setup     # подключение по QR-коду, проверка пяти чатов, навык для агента
 wa personal inbox     # непрочитанное от других людей, ничего не отмечается прочитанным
 ```

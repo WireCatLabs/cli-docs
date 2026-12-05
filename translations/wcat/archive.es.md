@@ -14,8 +14,9 @@ El correo y los mensajes se mantienen al día con sus propias herramientas: `mai
 wcat sync
 ```
 
-Esto importa todas las carpetas de notas que añadiste y prepara el correo guardado para la búsqueda por
-significado. Informa de lo que encontró en cada carpeta:
+Esto importa todas las carpetas de notas que añadiste y prepara el correo, los recuerdos y los eventos de
+calendario guardados para la búsqueda por significado. Los eventos que importaste con `wcat records import` (un
+archivo `.ics`, un registro de llamadas) reciben aquí sus vectores. Informa de lo que encontró en cada carpeta:
 
 ```text
 notes /path/to/notes: 24 notes, 2 changed, 0 moved, 0 gone

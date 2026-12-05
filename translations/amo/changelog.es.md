@@ -4,6 +4,119 @@ title: "Historial de cambios"
 
 Cambios destacados en `@wirecat/amo-cli`. Una sección por versión, la más nueva primero.
 
+## 0.8.5 — 04.12.2026
+
+### Añadido
+
+- `activities create --text-file <path>` lee el texto de un comentario de un archivo o de stdin (`-`), así que las
+  reglas de grabación de WireCat se lo pasan sin la línea de comandos (cli-core 3.12.10).
+
+## 0.8.4 — 04.12.2026
+
+### Añadido
+
+- **`activities create task` y `activities close`.** amo añade una tarea a una negociación, un contacto o una empresa,
+  con `--title` como texto de la tarea, `--due` como su plazo (el final de hoy si se omite, porque amoCRM necesita uno)
+  y `--owner` como su usuario. `activities close task:<id>` la completa con el resultado «Done». La API de amoCRM no
+  permite borrar tareas. Las `tasks` de una regla de grabación ahora llegan a amoCRM: WireCat las envía con estos
+  comandos. Un `api call "POST /api/v4/tasks"` directo comprueba `activities.create`, y una edición directa de una
+  tarea comprueba `activities.close`, así que `deny` en cualquiera de ellos también detiene `api call`.
+
+### Corregido
+
+- **Una empresa de amoCRM se une a la misma empresa del correo y de otras herramientas por su sitio web.** La
+  sincronización lee el campo estándar del sitio web de la empresa (código `WEB`) como el `website` de la empresa, su
+  dirección sin ruta, que es lo que lee la fusión de empresas de cli-core. Antes solo se guardaba entre los demás
+  campos de la empresa.
+
+## 0.8.3 — 04.12.2026
+
+### Corregido
+
+- **Una empresa de amoCRM se une a la misma empresa del correo y de otras herramientas.** amo pasa a cli-core 3.12.4,
+  que al final de una sincronización fusiona las empresas que comparten un dominio de correo de empresa. El sitio web
+  de una empresa de amoCRM aún no se lee para esto.
+
+## 0.8.2 — 04.12.2026
+
+### Corregido
+
+- **amo pasa a cli-core 3.12.0 y cli-base 3.2.5.** Un sync iniciado desde WireCat Desktop imprime su progreso, y el
+  almacén local pasa a la versión 89, que añade notificaciones. Todas las herramientas de WireCat pasan a esta versión
+  a la vez: una herramienta con un cli-core anterior no puede leer un almacén que uno más nuevo ya migró.
+
+## 0.8.1 — 03.12.2026
+
+### Añadido
+
+- **`search all --quick`** busca solo palabras e inicios de palabra, para buscar mientras escribes: sin significado,
+  sin corrección de erratas, y no escribe nada. Construido sobre @wirecat/cli-core 3.6.0 y @wirecat/cli-base 3.1.4
+  (antes 3.4.1 y 2.1.1).
+- `activities create comment` añade una nota a una negociación, un contacto o una empresa
+  (`POST /api/v4/<type>/notes`, una nota `common`). Una nota va en un solo registro, así que `--subject` se da una vez.
+  Se vuelve a leer con el id que le da una sincronización, así que la copia la guarda una sola vez. El escritor de CRM
+  de `cli-core` y `wcat` ahora saben que `amo` escribe comentarios.
+
+### Corregido
+
+- **Las horas se muestran en tu propia zona horaria, con el desfase.** La salida de texto imprimía las horas guardadas
+  en UTC sin ninguna marca, así que una tarea con plazo a las 00:30 en Madrid parecía del día anterior. Ahora imprime la
+  zona del ordenador, como `2026-01-15 00:30 +01:00`, y una fila de `--compact` imprime la fecha completa con su año y
+  su desfase en vez de `06-10 12:33`. Una respuesta `--json` conserva todos los campos en UTC y añade `<field>_local`
+  al lado, con la zona en `meta.timezone`. Construido sobre @wirecat/cli-core 3.9.0 y @wirecat/cli-base 3.2.1 (antes
+  3.6.0 y 3.1.4).
+- **`--help` y `commands` son más cortos para los agentes.** La primera pantalla de `--help` remite primero a
+  `amo skill show`, y una lista de `commands` o una ayuda de grupo que crece demasiado imprime en su lugar un índice de
+  sus grupos.
+- **Una búsqueda nunca escribe en el almacén local**, así que también se busca en un almacén en el que este CLI no puede
+  escribir. Un comando que escribe indexa lo que guardó al cerrar el almacén.
+- **`session end` después de `session start --credential-storage file` borra `credentials.json`** cuando tenía el
+  último inicio de sesión. Antes se quedaba como `{}`. Un archivo que aún tiene el inicio de sesión de otro perfil se
+  conserva.
+- **Las comprobaciones de publicación siguen pasando después del 2026-12-11.** La auditoría de cli-base 2.x señalaba
+  diferencias compartidas con fecha límite del 2026-11-27, que cli-base 3.1.4 ya ha revisado.
+- **La skill envía «encuentra una negociación por lo que dicen sus notas» a `wcat search all`.** Decía que wcat
+  encuentra los registros del CRM solo por el título. En realidad wcat encuentra una negociación también por las
+  palabras de sus actividades, y por su significado cuando `amo <profile> sync --embed` ha construido sus vectores. El
+  propio `search all` de `amo` sigue como alternativa sin wcat, y en los campos personalizados del CRM solo busca
+  `amo`.
+- **La skill envía primero a `wcat` cada lectura del CRM sincronizado.** Un agente elige una skill por su descripción,
+  y la antigua reclamaba para `amo` cada pregunta sobre amoCRM. Ahora la descripción deja a `amo` la sincronización,
+  los cambios en registros y la configuración, y envía «cómo va una negociación, qué está abierto, quién es este
+  cliente, qué se dijo» a `wcat search all`, `wcat deals list` y `wcat deals context`. La búsqueda y las lecturas
+  propias de `amo` siguen como alternativa sin wcat.
+- **La skill del agente es un núcleo de 6 KB que envía las búsquedas primero a `wcat`.** `SKILL.md` conserva qué hace
+  amo, la regla del perfil, la lectura habitual en seis pasos, los límites de escritura y los errores que cometieron
+  los agentes en las pruebas. El detalle sigue en `references/`. Dice que `wcat search all` busca en el CRM junto con
+  el correo, los chats y las notas, y que el propio `search all` de `amo` es el que encuentra negociaciones por el
+  significado de sus notas y tareas.
+- `api call POST /api/v4/<type>/notes` también comprueba `activities.create`, así que denegarlo detiene una nota por
+  cualquier camino.
+- **Un token que amo no puede enviar ya no parece un «no se pudo conectar con amoCRM».** Un token con un carácter que
+  una cabecera HTTP no puede llevar, como un salto de línea o una letra no latina, ahora falla antes de cualquier
+  petición con `configuration_error` (`account.token-unsendable`): copia el token otra vez y ejecuta `session start`.
+
+### Seguridad
+
+- **La búsqueda por significado ya no deja que ONNX Runtime informe a Microsoft** (cli-core 3.4.1, antes 3.2.0). ONNX
+  Runtime de Microsoft ejecuta los modelos de significado una vez que `models download` de una herramienta de WireCat
+  los ha colocado. Su telemetría de uso está activada por defecto: en Linux y macOS guardaba un id de dispositivo y una
+  cola de eventos en
+  `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` (macOS:
+  `~/Library/Application Support/Microsoft/DeveloperTools/.onnxruntime/`) y enviaba eventos de uso a Microsoft. amo
+  ahora la desactiva antes de que se cargue el runtime. Una carpeta escrita antes de esta versión se queda hasta que la
+  borres. Medido antes y después en
+  [cli-testing](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
+
+## 0.8.0 — 30.11.2026
+
+### Corregido
+
+- **Los agentes de IA reciben respuestas más cortas de amo por MCP.** `amo_tools_search` devuelve como mucho 5
+  coincidencias, con los argumentos completos solo de las 2 primeras. Un nombre exacto con `schema: true` da el esquema
+  completo de un comando. Los registros que lee un agente omiten los campos vacíos. Las respuestas de la terminal,
+  `--json` y `--full` no cambian. Basado en @wirecat/cli-core 3.2.0.
+
 ## 0.7.0 — 28.11.2026
 
 ### Añadido

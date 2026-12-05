@@ -3078,7 +3078,7 @@ wa mentions rebuild [kind]
 
 | Argumento | | Qué es |
 |---|---|---|
-| `kind` | optional | only this kind: person-name after people were added or renamed. One of: `phone`, `email`, `url`, `document`, `person-name`, `place`. |
+| `kind` | optional | only this kind: person-name after people were added or renamed. One of: `phone`, `email`, `url`, `document`, `person-name`, `place`, `tracker-key`. |
 
 ## `wa images`
 
@@ -3951,6 +3951,7 @@ wa search all <query> [options]
 | `--limit <n>` | how many. |
 | `--page <n>` | which page, starting at 1. |
 | `--exact` | bare words and quotes match their exact form only, as exact:word does. |
+| `--quick` | words and word starts only, for typing as you go: no meaning, no typo fixes, nothing written. |
 | `--timezone <zone>` | the IANA timezone for calendar date boundaries. |
 
 ### `wa search messages`
@@ -6300,7 +6301,7 @@ wa skill show [name] [options]
 
 | Argumento | | Qué es |
 |---|---|---|
-| `name` | optional | a part of this skill, or a skill shipped for a task: setup, sending, search, local-store, history, groups, connection, commands, follow-ups, link-conversations. |
+| `name` | optional | a part of this skill, or a skill shipped for a task: setup, sending, search, local-store, history, groups, connection, commands, follow-ups, follow-ups-agenda, follow-ups-tasks, link-conversations. |
 
 | Opción | Qué hace |
 |---|---|

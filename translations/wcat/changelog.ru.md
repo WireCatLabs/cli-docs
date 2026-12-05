@@ -8,6 +8,333 @@ title: "История изменений"
 
 Точные технические записи новых выпусков сохранены на английском. Инструкции по использованию переведены в соответствующих руководствах.
 
+## 3.10.30 — 05.12.2026
+
+### Fixed
+
+- **A timer run of `wcat sync` no longer fails when another tool holds the store.** When a long write of another
+  tool (a large `gthb sync`, for example) kept the store busy past the 5 s wait, a sync step failed as
+  `command.crashed` ("this is a bug"), the unit exited 1 and systemd raised its failure alert. Such a step now
+  fails as `store.busy`. In a timer run it is listed under `deferred` and in `meta.issues`, the run exits 0 and the
+  next run tries again. After 6 such runs in a row, `wcat jobs status` and the notice after each command name it as
+  failing until a timer run passes. A sync started by hand still fails, with `store.busy`
+  ([installation](./installation.md)).
+- **`wcat sync` embeds calendar events for search by meaning.** Events imported with `wcat records import` (an `.ics`
+  file or a call log) were split into chunks but never got vectors, so `wcat search` found them by words only. The
+  sync also said nothing was left while they had none. Each sync now embeds them as it embeds mail and memories,
+  reports them under `events_embedded`, and reports `left` until every event chunk has a vector
+  ([archive](./archive.md)).
+
+## 3.10.29 — 05.12.2026
+
+### Added
+
+- **Bitrix24 calls are a recording rule source (`b24`).** `wcat recordings rules create` takes
+  `{"tool": "b24", "profile": "<profile>"}` in `sources`, and a rule reads the calls `b24 <profile> meetings sync`
+  stored, as it reads Beeline's and Asterisk's. A call with no transcript yet is sent to
+  `b24 <profile> meetings transcribe`. Built on @wirecat/cli-core 3.14.2 (was 3.12.13).
+
+### Fixed
+
+- **The shipped `crm-note` prompt marks a doubtful number instead of stating it.** It checks each price and sum
+  against the conversation and the deal, and every shipped prompt now shows the open deal's amount.
+
+## 3.10.28 — 04.12.2026
+
+### Fixed
+
+- **`schedule agent … --on-pending-recordings` opens the store as wcat does**: its gate and input now read the store
+  through wcat's own opener, with wcat's client name and rules, as every other wcat command. Before, they used
+  cli-core's generic opener, which differed when the store file was missing. Built on @wirecat/cli-core 3.12.13 (was
+  3.12.12).
+
+### Security
+
+- **cross-spawn 7.1.1 (GHSA-w3gc-668g-rf8f)**: a command with arguments could inject commands on Windows. Built on
+  @wirecat/cli-base 3.2.8 (was 3.2.7), which pins the fixed version.
+
+## 3.10.27 — 04.12.2026
+
+### Fixed
+
+- **`wcat recordings`, `wcat notifications`, `wcat system-events` and `wcat owner` work through the `wcat` command.**
+  The launcher did not know these words and looked for a separate `wcat-recordings` program, so it failed with "no
+  wcat-recordings on PATH"; only `wcat-wirecat recordings …` worked. A word the launcher does not know yet now goes to
+  wcat whenever no `wcat-<word>` program is installed. So a mistyped tool name (`wcat tgg`) is now wcat's
+  `validation_error` (exit 2) instead of `not_found` with reason `tool.not-installed` (exit 6); WireCat's own tool
+  names, such as `tg`, still get `tool.not-installed`.
+- **`wcat models speech show` reaches this wcat when an older one is also installed.** The launcher started this wcat,
+  which then looked itself up on PATH again and could hand the line to an older npm install, which answered "unknown
+  command 'speech'". Built on @wirecat/cli-base 3.2.7 (was 3.2.5).
+
+## 3.10.26 — 04.12.2026
+
+### Fixed
+
+- **A waiting recording step longer than the scheduled agent's input is cut with a true note**: the input says where
+  it was cut and names `wcat recordings show <ref> --json` to read it whole. Before, the run cut it with a note that
+  the rest waits for the next run, which gave the same cut step again. The schedule's gate and input now come from
+  cli-core's shared `recordingsAgentHooks`. Built on @wirecat/cli-core 3.12.12 (was 3.12.11).
+
+## 3.10.25 — 04.12.2026
+
+### Added
+
+- **`wcat schedule agent recordings-agent <agent> "<prompt>" --every 15m --on-pending-recordings` writes the recording
+  steps a rule leaves to your agent.** It starts only when a step waits for that agent, so a check every few minutes
+  costs no model call, and the agent reads each waiting step (its prompt, its shape and the exact
+  `wcat recordings update … --file -` command) as its first input. `wcat recordings status` says under `agent` how
+  many steps wait and, when none is scheduled, the command that starts one.
+
+### Fixed
+
+- **Recording rules hand a CRM comment to the CRM's CLI on stdin**, never on its command line, where other programs
+  could read it. A CRM CLI too old for that is refused when the rule is saved, and a send from an existing rule to it
+  fails, both with `<tool> upgrade`: upgrade every CRM CLI a rule sends to.
+- **`wcat recordings show` reports what a skipped CRM write ended in once it was sent** (`failed`, `proposed`), not
+  `done`.
+- **WireCat Desktop shows the notice for what it runs, and quiet hours hold Desktop's notice too.** In a command
+  WireCat Desktop ran, this computer's notice of an alert that also goes to Desktop was marked sent though nothing was
+  shown, so Desktop did not know to show its own. It is now marked `suppressed`, and Desktop shows it. A rule's quiet
+  hours now hold the `desktop` route as well: the alert is listed at once, and Desktop's notice waits until the quiet
+  hours end. Built on @wirecat/cli-core 3.12.11 (was 3.12.10).
+
+## 3.10.24 — 04.12.2026
+
+### Fixed
+
+- **`wcat search all` reads Slack** (cli-core 3.12.9). A store filled from a Slack export, with no sign-in to slk,
+  skipped every Slack account as an unknown provider and refused `--source slack`; Slack is now searched with the
+  other messengers, `slk` its short name. The digest names it Slack.
+- **A bank or card statement line found by `wcat search all` carries its statement date** (cli-core 3.12.10), not the
+  time of the import, so a question about one month ranks that month's payments first. Payments, invoices, orders
+  and contracts carry their own dates the same way.
+- **The `wcat jobs` timer names Node by the stable link and stops rewriting a working unit.** When
+  `~/.local/share/wirecat/node` leads to the Node that runs wcat, `wcat-import.service` names the link in `ExecStart`
+  and its PATH, so `nvm uninstall` of an old version no longer breaks the timer. A unit whose `ExecStart` already runs
+  the same Node and the same wcat by another path (a link the owner set by hand) is left as it is: before, every wcat
+  command wrote the versioned path back. The unit gets `OnFailure=wirecat-alert@%n.service` when that template unit is
+  installed. On cli-core 3.12.9.
+
+### Security
+
+- **`--from-app` is hidden from help, `commands --json`, the command pages and the skills.** It is WireCat Desktop's
+  word that you clicked, and an agent that reads about it could pass it in a terminal. It still works in a terminal,
+  and Desktop is unchanged. MCP tools never take it, and every MCP run is the agent's whatever it passes: you decided
+  that an agent in a terminal runs with your rights by your choice, and that MCP is the boundary. On cli-core 3.12.10,
+  which hides it on the shared owner settings (`models ai`, `models speech`, `models chats`, `models local-only`,
+  `models picture-reading`, `notifications`, `recordings`) too.
+
+## 3.10.23 — 04.12.2026
+
+### Fixed
+
+- **A recording rule that sends tasks to a CRM whose tool cannot make them is refused when you save it.** 3.10.16
+  said a rule sends a comment and tasks to HubSpot, Attio, Bitrix24 or amoCRM. That was wrong for tasks: only HubSpot
+  and Attio took them then, and in Bitrix24 and amoCRM each task failed only when it was sent. amoCRM takes tasks
+  from amo-cli 0.8.4. Bitrix24 takes comments only for now. `wcat recordings rules create`, `update` and `import` now
+  ask the installed CRM tool what it takes, and refuse `tasks` (or a comment) it cannot make, with the fix: remove
+  them from the rule, or install a version that takes them. Built on @wirecat/cli-core 3.12.7 (was 3.12.5), which
+  also keeps a meeting's files on `meetings sync --meeting`.
+- **`wcat records import calendar.ics` puts each occurrence of a repeating event on its real date.** A weekly meeting
+  was one event on its first date, so "the standup on 13 January" could not be found. Each occurrence is now its own
+  event, a moved occurrence sits on its new date, and search shows the series once. A series with no end runs to a
+  year past the import.
+- **A cancelled event in an `.ics` import is kept and marked cancelled,** no longer left out: a cancelled meeting, a
+  cancelled occurrence and a removed one (EXDATE). `wcat events list` shows it with `status: cancelled`, so "was the
+  Tuesday sync cancelled?" has an answer. A file imported before keeps its old single series record beside the
+  occurrences; delete it to drop it. Built on @wirecat/cli-core 3.12.8 (was 3.12.7).
+
+## 3.10.22 — 04.12.2026
+
+### Added
+
+- **`wcat system-events` lists what happened in the tools, such as a failed sync or an expired sign-in.** `list`
+  narrows with a query (`wcat system-events list type:auth.expired`) and goes on with `--cursor`, `types` says what
+  each type means, and `watch --jsonl` prints new ones as they come. The events hold the tool, profile, codes and
+  counts, never the text of a message.
+- **`wcat notifications` shows and manages what the tools told you.** Since cli-core 3.12, a notice about an expired
+  sign-in, a failed sync or a notification that could not be sent appears on this computer after a command, and in
+  WireCat Desktop. Now `wcat notifications list` shows them, `mark-read` marks them read, and `rules` changes what you
+  are told and where. To stop a notice: `wcat notifications rules update sign-in --status disabled`. Marking read,
+  retrying and changing a rule are yours: an agent is refused, and MCP does not offer them.
+
+## 3.10.21 — 04.12.2026
+
+### Added
+
+- **A slow computer can give `wcat search` longer than a minute.** `--timeout 2m` on any `wcat search` command sets
+  this search's limit, and `WCAT_SEARCH_TIMEOUT=2m` sets it for every search; `0` removes it. The flag wins over the
+  variable, and the default stays 60 s. A search that runs out of time now says both ways in its `timeout` error.
+
+## 3.10.20 — 04.12.2026
+
+### Fixed
+
+- **A `wcat` command stops on SIGTERM or Ctrl-C.** The signal only asked the command to stop, and a search went on to
+  its end; one `wcat search all` that looped ran for 11 hours and survived SIGTERM. Now wcat ends with 143 (SIGTERM)
+  or 130 (Ctrl-C) at most 5 s after the signal, and a second signal ends it at once. A sync still stops at its next
+  safe point after one signal.
+- **A `wcat search` ends within a minute.** Past it the search fails with a `timeout` error (`command.timed-out`)
+  instead of running on.
+
+## 3.10.19 — 04.12.2026
+
+### Fixed
+
+- **`wcat recordings list` pages with `--page`.** It took only `--limit`, while its own next step said `--page`. It now
+  takes `--limit` (50 by default) and `--page`, and answers `page.has_more` and `page.next_page`.
+- **`wcat recordings confirm <id> --file -` reads the edited text from stdin.** A changed text is marked `edited: true`
+  on the delivery, and `wcat recordings retry` sends the edited text again. An empty text is refused.
+- **The recordings owner commands take `--from-app`** like every other owner command: `start`, `stop`, `retry`,
+  `confirm`, `reject` and `rules create|update|delete|import|test|run`.
+- **`wcat models ai keys remove` works when the OS keyring does not answer.** It removes the key from the file store and
+  says so (`removed_from`, `keyring_answered: false`); with nothing to remove it says that instead of failing.
+- **`wcat recordings rules export --output` is refused under `WCAT_READ_ONLY`.**
+
+## 3.10.18 — 04.12.2026
+
+### Fixed
+
+- **The wcat skill tells the agent to search again when the lines answer only part of a question.** It allowed a
+  second search only when no hit was about the question, so an agent that found one part of a two-part question
+  answered with that part alone. It now searches for the missing part on its own.
+
+## 3.10.17 — 03.12.2026
+
+### Fixed
+
+- **`wcat show` gives a long document whole in one call, and a huge one in pages.** It cut each text at 2000
+  characters, so an agent opened a 9,000-character document a second time. The texts of one answer now share 10000
+  characters: one document gets all of them, several split them, a short one keeps what it has and leaves the rest to
+  the longer ones, and each keeps at least 500. A longer text comes in pages: the answer says `page 1 of 4`, the
+  number of characters in all, and the exact command for the next page (`wcat show <ref> --page 2`), or that this is
+  the last page. `--json` gives `page`, `pages`, `page_chars` and `next_page`, and a `show.page` next step.
+  `--max-chars` sets each text's page size. `--compact` now prints the text too.
+- **`wcat search all --compact` names who each record is from, and prints a short record whole.** A phone call
+  printed as an `event`, often titled only by its number, and no event, issue, comment or note named a person, so an
+  agent could not cite the source. A call is now `call` with its other side in the sender column; an event shows its
+  organizer (`me` when it is the owner), an issue its assignee or creator, a comment its author, a note or document
+  the `author:` of its front matter, and a mail the owner sent `to` whom. A record up to 1200 characters is printed
+  whole instead of a 240-character excerpt cut again at 400.
+- **A month in a question no longer pushes the answer off the page.** `wcat search` now
+  moves a hit dated inside the month or date the question names past only the hit right above it, not past up to 50.
+  "The court booking in August" now finds the mail written in June about it.
+- **A mail is found by the name of the person it was sent to.** `wcat search "Арсений бронь корта"` finds the mail you
+  sent to Арсений, not only the mails he wrote.
+- **A question about a named person shows their mail on top, next to their chat.** `wcat search all` already put a
+  named person's chat first; their mail now joins it there instead of sinking below other people's records.
+- **`wcat search all` puts a hit that holds every word of the question above one that holds only some.** Each source's
+  best hit still leads its lane.
+- **A short record given whole shows its hidden characters again.** Search dropped a byte order mark (U+FEFF) from
+  it, so the agent saw neither the character nor the `﻿` that marks it. It is shown as `﻿` again.
+
+## 3.10.16 — 03.12.2026
+
+### Added
+
+- **One first and last name now joins people, in one source or across sources.** With cli-core's next release,
+  `wcat people scan` and `wcat sync` join a Telegram contact and a mail sender of one full name, short forms read as
+  full and namesakes too. A first name alone, `Саша` or `Женя`, a bot, a company and a pair you rejected or undid
+  stay apart. `wcat people show` and `wcat context` mark such a person `joined by name only` and print the
+  `wcat people unmerge` that undoes it; `--json` gives them as `name_merges`.
+- **`wcat recordings start|stop|status`, `wcat recordings rules run|test` and `wcat recordings list|show`.** Your
+  recording rules now run: in the background every 15 minutes once you start it (it is off until then), or now with
+  `rules run`. `rules test` shows what a rule would take, its tokens and its whole prompt, and saves nothing. `list`
+  and `show` are the run log: each step's output, model, tokens and cost. The results are kept on the recording,
+  where search finds them, and sent where the rule's `deliver` says: a comment and tasks on the client's contact in
+  HubSpot, Attio, Bitrix24 or amoCRM, a page in Notion, or a Markdown note in a folder. `recordings retry` sends a
+  failed write again; with `ask_first`, `recordings confirm` sends a proposal and `recordings reject` drops it.
+- **`wcat recordings update`** writes your agent's answer for a step with `"model": "agent"`.
+- **Every failure says what to do.** A limit names itself with its numbers and reset time, for example: `Rule "sales
+  calls": daily token limit reached (18,000 of 19,000 tokens used today)`, then the reason, the exact
+  `wcat recordings rules update … --field tokens_per_day=…` command, and how many recordings wait.
+- **`wcat models speech show|set|unset`: one transcription setting for every tool.** `set local` keeps recordings on
+  this computer; `set openai [--model <model>] [--base-url <url>]` sends them to OpenAI or a service that works like
+  it. Beeline, Zoom, Asterisk and Bitrix24 follow it once they are on this cli-core; a profile's own
+  `transcribe_engine`, `transcribe_model` or `transcribe_url` still wins. Only you can change it.
+- **`wcat models ai keys set|remove <address>`** stores or removes the key for one address, typed at a hidden prompt
+  or piped on stdin, without choosing an AI model. A transcription failure for a missing or refused key names this
+  command.
+
+### Fixed
+
+- **Correction to 3.10.12's note on one organization per company.** Companies merge at the end of
+  `wcat records import`. A CRM tool's own sync merges them only once that tool is on cli-core 3.10.2 or later: Bitrix24
+  and amoCRM are on 3.9.0 and HubSpot on 3.6.0, so their syncs do not merge yet.
+- **The wcat skill shows an agent how to read everything about one person.** `wcat search people '<name>' --json`
+  gives `person:<id>`, and `wcat context person:<id> --limit 10` lists their messages, mail, events and notes from
+  every source. The `search` topic used `telegram:<name>`, which misses mail. When a person is `joined by name only`
+  and the records look like two people, the agent tells the owner and never undoes the join itself.
+
+## 3.10.15 — 03.12.2026
+
+### Fixed
+
+- **`wcat sync` no longer fails part way with "run wcat sync again" on a fresh store.** The notes step runs
+  `files sync`, which stopped at its own 30 s default limit whatever `--timeout` wcat sync was given, so a slow first
+  sync failed on a busy computer. wcat sync now gives files sync the time it has left, and a day when wcat sync has no limit; stopping wcat sync still stops it.
+
+## 3.10.14 — 03.12.2026
+
+### Added
+
+- **`wcat organizations list` pages with `--limit` (500 by default, as before) and `--page`, says `has_more`, and gives
+  each organization's `categories`**; `organizations show` and `context` name its `sources`, the source accounts whose
+  records it joins (under a group lock, only the group's).
+- **`wcat deals list person:"person:12"`** and `wcat leads list person:` keep the deals or leads that person is on, in
+  any role.
+
+## 3.10.13 — 03.12.2026
+
+### Added
+
+- **`wcat recordings rules` and recording prompts.** Save, check, list, change, export and import your rules for
+  what WireCat makes of recorded calls and meetings: which sources and recordings, the steps with their prompt, model
+  and output, where results go, and the limits (1,000,000 tokens a day per rule by default,
+  `update --field tokens_per_day=<n>`). A rule that fails its check saves nothing and lists each problem with its
+  fix. Prompts are `wcat templates … prompt/<name>`, five built in, with the new `templates create` and `delete`.
+  Changing a rule or a prompt is the owner's alone. Running rules comes in the next releases.
+
+## 3.10.12 — 03.12.2026
+
+### Added
+
+- **One company seen in several sources is one organization.** After a CRM sync or `wcat records import`, organizations
+  with the same website or company mail domain, tax id or registration number merge, and so do ones with the same name
+  and a shared person or phone. A shared name alone waits in `wcat review kind:organization_merge`. Every merge is
+  listed with its reason in `wcat organizations show`, and `wcat organizations unmerge` takes it back exactly; the
+  owner merges by hand with `wcat organizations merge`.
+- **`wcat organizations list` and `show` give each organization's domains and tax ids, its people and its open deals.**
+- **`wcat search people` finds people by their company or position**, and shows where each works.
+- wcat moves to cli-core 3.10.3.
+
+## 3.10.11 — 02.12.2026
+
+### Added
+
+- **`wcat search` finds a message by its chat's title, its sender's name and its date as well as its text**;
+  messenger CLIs re-embed their messages on the next `conversations embed`. wcat moves to cli-core 3.10.1.
+
+### Fixed
+
+- **The wcat skill takes every question about the owner's data, even one that names a channel.** Its description
+  and first line now say wcat answers questions about messages, mail, the calendar, calls and meetings, documents,
+  notes and the CRM, even when the question names Telegram, WhatsApp, MAX, mail or the calendar, and that sending,
+  syncing or changing something stays with that channel's tool. Before, it claimed only questions that named no
+  single channel, so an agent asked about a Telegram chat or a meeting picked that channel's tool and never searched
+  wcat.
+
+## 3.10.10 — 02.12.2026
+
+### Fixed
+
+- **The wcat skill asks the agent to search with the owner's whole question**, typos and names kept, instead of a
+  few key words. It answers from the compact lines when their text is whole and opens a record only when its line
+  ends with `…`. A second search stays on `wcat search all`, since one kind (`search messages`) needs every word, and
+  a `later:` line is opened before its sender is named. In a benchmark the agent with the old skill picked the wrong
+  sender from a `later:` line and found nothing with `search messages`.
+
 ## 3.10.9 — 02.12.2026
 
 ### Added
@@ -578,7 +905,7 @@ title: "История изменений"
 ### Fixed
 
 - **`memo import`, notes folders and `sources add` read a file up to 10 GB, not 50 MiB.** The limit is cli-core's
-  shared file budget: `MESSAGING_ATTACHMENT_MAX_MIB` sets another one, in MiB ([import](https://github.com/WireCatLabs/wirecat/blob/v3.10.9/docs/import.md#limits)).
+  shared file budget: `MESSAGING_ATTACHMENT_MAX_MIB` sets another one, in MiB ([import](https://github.com/WireCatLabs/wirecat/blob/v3.10.30/docs/import.md#limits)).
   A notes file skipped for its size is read on the next import. A file is read whole into memory, so a large one
   needs that much free memory. A recording is heard up to 2 GiB, not 256 MiB, and still up to an hour.
 
@@ -826,7 +1153,7 @@ title: "История изменений"
   direction, length, the employee who took it and the start of what was said, in one list (`history` in JSON). `--limit`
   ends the page; `history.before_time` gives the time for `--before-time` to read the page before it, and `--since-time` bounds
   it (`30d`, a date). A recorded call or meeting under `meetings` has `snippet`, the start of its transcript. The texts
-  are other people's words: `untrusted` names them. See [the person-brief scenario](https://github.com/WireCatLabs/wirecat/blob/v3.10.9/scenarios/person-brief.md).
+  are other people's words: `untrusted` names them. See [the person-brief scenario](https://github.com/WireCatLabs/wirecat/blob/v3.10.30/scenarios/person-brief.md).
 
 ### Fixed
 
@@ -933,10 +1260,10 @@ title: "История изменений"
   `obsidian`, so a `#word` in plain Markdown became a tag. The `--json` answer names where the format came from
   (`format_from`: `detected`, `option` or `saved`). `--format` still wins, and a folder memo already knows keeps
   its format. A bare path written before folder ids counts as never chosen, so it is detected too.
-  See [Add a folder](https://github.com/WireCatLabs/wirecat/blob/v3.10.9/docs/notes.md#add-a-folder).
+  See [Add a folder](https://github.com/WireCatLabs/wirecat/blob/v3.10.30/docs/notes.md#add-a-folder).
 - **`memo folders add` refuses a folder inside or around one memo already reads.** Each file under both would be
   two notes. The `validation_error` names both folders, with reason `folder.overlap`; `memo doctor` reports such a
-  pair in an existing config. See [Add a folder](https://github.com/WireCatLabs/wirecat/blob/v3.10.9/docs/notes.md#add-a-folder).
+  pair in an existing config. See [Add a folder](https://github.com/WireCatLabs/wirecat/blob/v3.10.30/docs/notes.md#add-a-folder).
 - **A `readonly` level no longer stops a sync** (cli-core 0.662.0, was 0.661.0). A command that only fetches from a
   service into the local store runs at `readonly`; `deny` still refuses it. Commands that write the owner's files or
   call another service stay blocked by `readonly`.
@@ -952,7 +1279,7 @@ title: "История изменений"
 - **Changing a folder's format reads its notes again.** After `memo folders add --format` or `memo folders update
   --format` with another format, the next `memo sync --only notes` parses every note of that folder again, even
   unchanged ones, so tags and links read in the old format are replaced. See
-  [Markdown or Obsidian](https://github.com/WireCatLabs/wirecat/blob/v3.10.9/docs/notes.md#markdown-or-obsidian).
+  [Markdown or Obsidian](https://github.com/WireCatLabs/wirecat/blob/v3.10.30/docs/notes.md#markdown-or-obsidian).
 
 ## 0.133.0 — 14.11.2026
 
@@ -979,11 +1306,11 @@ title: "История изменений"
   `phone:<exchange>`, keyed by its path in the folder: the same folder twice changes nothing, an edited file updates
   its own document, a recording is heard once, and a file gone from the folder is kept. A `.json` or `.jsonl` file
   goes to the records import. Links are not followed, nothing leaves the computer, and `--dry-run` writes nothing
-  ([Import files and records](https://github.com/WireCatLabs/wirecat/blob/v3.10.9/docs/import.md)).
+  ([Import files and records](https://github.com/WireCatLabs/wirecat/blob/v3.10.30/docs/import.md)).
 - **`memo sources add` keeps meeting transcripts.** A `.vtt` (WebVTT) or `.srt` (SubRip) file exported from a video
   call is kept as searchable text, one `Name: text` line per turn without the timings; before, it was refused as
   `source.unsupported`. WireCat Desktop's "Add to memory" takes them too
-  ([Sources you add by hand](https://github.com/WireCatLabs/wirecat/blob/v3.10.9/docs/sources.md#add-a-source)).
+  ([Sources you add by hand](https://github.com/WireCatLabs/wirecat/blob/v3.10.30/docs/sources.md#add-a-source)).
 - **An agent over MCP may run a schedule you made.** `schedule list`, `agents list`, `run` and `exec` are offered, as
   in every WireCat CLI. Making, removing, pausing or resuming a schedule needs `mcp.authority`, which defaults to
   `deny`. See [MCP](./mcp.md).
@@ -1301,7 +1628,7 @@ title: "История изменений"
   or an example envelope (`--format json`); **`records templates list`** lists the types and their columns. WireCat Desktop's Storage import uses both.
 - **`memo sources preview <url>`: a web page as `sources add` would read it, with nothing kept.** It answers the
   title, site, description, the first lines of the text and its size, and refuses what `sources add` refuses. WireCat
-  Desktop shows it in "Add to memory" before you save ([Sources you add by hand](https://github.com/WireCatLabs/wirecat/blob/v3.10.9/docs/sources.md#look-at-a-page-before-adding-it)).
+  Desktop shows it in "Add to memory" before you save ([Sources you add by hand](https://github.com/WireCatLabs/wirecat/blob/v3.10.30/docs/sources.md#look-at-a-page-before-adding-it)).
 
 ### Changed — may break callers
 

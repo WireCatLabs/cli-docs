@@ -80,7 +80,26 @@ zm personal meetings import ./downloaded-transcripts
 zm personal meetings list --json
 ```
 
-La fuente lee archivos `.vtt` y `.txt` directamente en la carpeta, sin recursión. Los nombres usan
+La fuente lee archivos `.vtt` y `.txt` dentro de una carpeta y en las carpetas que están directamente dentro de ella.
+En la propia carpeta, cada `.vtt` debe tener un nombre del que zm pueda sacar la fecha; un nivel más abajo, los demás
+archivos se dejan como están.
+
+Los nombres propios de Zoom no hay que cambiarlos:
+
+- La transcripción de una grabación en la nube, tal como la descarga el portal web de Zoom: `GMT20250314-101500_Recording.transcript.vtt`.
+  La marca es el inicio de la grabación en UTC, al segundo, diga lo que diga `files.timezone`. El nombre no lleva tema,
+  así que el título es el nombre de la carpeta donde está el archivo, o `Zoom recording` en la raíz de la carpeta de
+  importación; una descarga más antigua con un tema recortado en lugar de `Recording` conserva ese tema. Los subtítulos
+  `.cc.vtt` de la misma grabación son la misma reunión y solo se leen si no hay transcripción, que tiene los nombres de
+  los oradores. El archivo del chat (`…_RecordingnewChat.txt`) no es una transcripción y se omite.
+- Un `.vtt` en una carpeta que la aplicación de escritorio de Zoom llama `2025-03-14 10.15.00 Topic`: la hora de la carpeta es el inicio,
+  leída en `files.timezone`, y su tema es el título.
+
+La ayuda de Zoom describe los tipos de archivo
+(["Understanding recording file formats"](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064394)), pero no estos
+patrones de nombre; son los que escriben las descargas y la aplicación de escritorio de Zoom.
+
+Tus propios nombres usan
 `YYYY-MM-DD_HHMM_topic-slug.vtt` o `.txt`. Un `.txt` es la forma que escribía zoom-searcher: una cabecera
 (`Встреча:` título, `Дата:` inicio, `Zoom ID:`, `Говорят:` oradores) y después líneas `[hh:mm:ss] Speaker: text`. Su
 título sustituye al del nombre del archivo; su hora (como la del nombre) es cuando terminó la grabación, así que el
@@ -256,7 +275,33 @@ absoluto. Limita bytes, duración, segmentos y texto con `--max-bytes`, `--max-d
 y `--max-text-bytes`. Las marcas de tiempo indican ventanas de hasta 30 segundos; hablantes desconocidos.
 Se conservan fuentes del proveedor e historial; el recibo muestra cifras y procedencia.
 
-El reconocimiento necesita un componente de voz compatible instalado; no se presupone que exista.
+### Tu propio servicio de transcripción
+
+Puedes enviar el audio a tu propio servicio de transcripción compatible con OpenAI en lugar de un componente local: para
+todas las herramientas de WireCat a la vez con `wcat models speech set openai [--base-url <url>] [--model <model>]`, o
+para un perfil. El ajuste propio del perfil gana al compartido:
+
+```sh
+zm personal config set transcribe_engine openai
+zm personal config set transcribe_model gpt-transcribe          # optional; gpt-transcribe when unset
+zm personal config set transcribe_url https://speech.example.com/v1   # optional; your own service's address
+wcat models ai keys set https://speech.example.com              # its key, once, in the system keyring
+zm personal meetings transcribe 1 ./AliceExample.m4a --yes --json
+```
+
+El servicio es el `transcribe_url` del perfil si está definido (https, o http solo en este ordenador), si no la dirección
+del ajuste de voz compartido, si no la del modelo de IA compartido de WireCat cuando es compatible con OpenAI, y si no
+la del propio OpenAI. La clave es la guardada para esa dirección: `wcat models ai keys set <address>` la guarda y deja el
+modelo de IA compartido como está. Un servicio en este ordenador no necesita clave. Solo tú cambias estos ajustes: un
+agente que lo intenta, por `zm mcp` o en una terminal, recibe un rechazo. `--model` no hace falta. La vista previa no
+envía nada; con `--yes`, cada ventana de 30 segundos va en una petición, y la ejecución dice adónde en stderr antes de la
+primera. Si falla, el error nombra la reunión, el servicio, la causa y el comando que lo arregla: una clave rechazada
+nombra `wcat models ai keys set <address>`, sin saldo o un fragmento demasiado grande nombran
+`zm personal config set transcribe_engine local`. `--offline`, `ZM_READ_ONLY=1` y el modo solo local de WireCat lo
+rechazan. `config set transcribe_engine local` vuelve a este ordenador.
+
+El reconocimiento necesita un componente de voz compatible instalado, salvo que el perfil use su propio servicio; no se
+presupone que exista.
 Una grabación que no es un WAV listo necesita `ffmpeg` en `PATH`; zm no lo instala. Tras aplicar,
 abre `meetings transcript` y revisa palabras y ventanas de tiempo antes de usarlo como evidencia.
 Continúa con [búsqueda y citas](./search.md).

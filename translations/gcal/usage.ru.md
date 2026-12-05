@@ -358,8 +358,11 @@ gcal personal search all "budget"                    # transcripts beside events
   доступа к Диску.
 - **Связь с событием.** Звонок связывается с событием календаря по ссылке на комнату (`meet.google.com/abc-defg-hij`).
   Meet не дает звонку названия, поэтому название берется из события.
-- **Сразу с сервера и из хранилища.** `meetings list` и `meetings show` спрашивают Google, сохраняют ответ и отвечают
-  из хранилища. Каждая запись говорит, где ее нашли: `found_in` равно `server`, `archive` или `both`. `--offline` и
+- **С сервера, а в хранилище только через sync.** `meetings list` и `meetings show` спрашивают Google и ничего не
+  пишут в хранилище. Каждая запись говорит, где ее нашли: `found_in` равно `server`, `archive` или `both`. Звонок с
+  `server` не сохранен, поэтому его `ref` и `id` равны `null`.
+  `gcal personal meetings sync --query 'started_at:[2026-11-01 TO 2026-11-30]'` сохраняет то, что читает список, а
+  `gcal personal meetings sync --meeting <provider_id>` сохраняет один звонок. `--offline` и
   `--backend archive` читают только хранилище. `meetings show` принимает сохраненный номер, ссылку `meeting:` или id
   звонка у Google (`provider_id`).
 - **В списке только ваши звонки.** Google показывает только звонки, которые организовали вы. Звонок, к которому вы

@@ -1,80 +1,80 @@
 {
   "tg": {
-    "version": "v0.144.1",
+    "version": "v0.144.7",
     "roadmapSha256": "9423668a054c46ed025340b9b39d91e14c841591e5866c6efe58663409a091a7",
-    "reviewedAt": "2026-12-01",
-    "conclusion": "Reviewed Telegram v0.139.0 to v0.144.1 from the changelog and the docs diff. New: `tg <profile> import <result.json>` loads a Telegram Desktop JSON export, `messages sync --query`, `search all --quick`, searches never write to the store, no install script and pnpm first. RU/ES of every changed page updated. Roadmap unchanged and none of its planned items shipped."
+    "reviewedAt": "2026-12-05",
+    "conclusion": "Reviewed Telegram v0.144.1 to v0.144.7 from the changelog and the docs diff. New: times show in the user's time zone with `<field>_local` beside every UTC field in `--json`, and the agent skill starts with `wcat search all`. MCP entries and `tg serve` units survive pnpm and nvm upgrades, a crash-looping serve stops and alerts, and cross-spawn moves to 7.1.1 (GHSA-w3gc-668g-rf8f). RU/ES of every changed page updated. Roadmap unchanged and none of its planned items shipped."
   },
   "max": {
-    "version": "v0.124.0",
+    "version": "v0.129.3",
     "roadmapSha256": "8456579c3d7cce9732e8104530af66a8d62a5eb73a452087002578b11b289ba3",
-    "reviewedAt": "2026-11-29",
-    "conclusion": "Reviewed MAX v0.123.0 to v0.124.0 from the changelog and the docs diff (Russian source). The tag carries the docs review (max-cli#1009): new page openings, «е» spelling, `account sessions` renamed to `account devices` (cli-core 3.0.0), memo becomes wcat. The roadmap folds the shipped attachment archive into What works today; no other planned item shipped. The security title correction is retired: the source now has that title. EN/ES of every changed page updated."
+    "reviewedAt": "2026-12-05",
+    "conclusion": "Reviewed MAX v0.124.0 to v0.129.3 from the changelog and the docs diff (Russian source). New: `messages sync --query` stores what the server finds, and search no longer writes to the archive. Times show in the local time zone with `<field>_local` in `--json`, `search all --quick` arrives, ONNX telemetry is turned off, and the agent skill starts with `wcat search all`. EN/ES of every changed page updated. Roadmap unchanged; no planned item shipped."
   },
   "zm": {
-    "version": "v0.84.0",
+    "version": "v0.86.9",
     "roadmapSha256": "4f33fd88e6105f93bef47b54b5000dd7193c158d8b1e491da2db3a42850fef63",
-    "reviewedAt": "2026-11-29",
-    "conclusion": "Reviewed zoom-cli v0.82.0 to v0.84.0 from the changelog and the docs diff. The roadmap names `wcat` in place of Memo, drops internal ids, and says Google Meet calls already arrive through the Google Calendar tool, leaving Microsoft Teams as the separate planned tool; no planned item shipped. Links to wcat pages point at the memo pages through corrections until the site publishes wcat. RU/ES of every changed page updated."
+    "reviewedAt": "2026-12-05",
+    "conclusion": "Reviewed zoom-cli v0.84.0 to v0.86.9 from the changelog and the docs diff. New: `meetings list` and `meetings show` no longer write to the store (`meetings sync --query|--meeting` saves what they read), `zm store migrate`, local times with `_local` fields, transcription by your own OpenAI-compatible service (`transcribe_engine`, `transcribe_model`, `transcribe_url`, or WireCat's shared speech setting), and import of Zoom's own transcript file names and English `.txt` headers. RU/ES of every changed page updated. The roadmap did not change and no planned item shipped."
   },
   "drive": {
-    "version": "v0.81.0",
+    "version": "v0.81.5",
     "roadmapSha256": "fd34ff458b91b7da7a2a12bef09a46849efac55cdaf4711adce00313cc23f4a9",
-    "reviewedAt": "2026-11-29",
-    "conclusion": "Reviewed Google Drive v0.79.0 to v0.81.0 from the changelog and the docs diff. The roadmap's opening and \"What works today\" are rewritten as a short list (local copy with OCR, search and notes, changes in Google, mirrors, remote MCP); the planned items are unchanged and none shipped. The usage correction for `ai set` is retired: upstream no longer has the corrected text and names `wcat models ai set` (memo's command). RU/ES of every changed page updated."
+    "reviewedAt": "2026-12-05",
+    "conclusion": "Reviewed Google Drive v0.81.0 to v0.81.5 from the changelog and the docs diff. New: `drive store migrate` builds the search indexes after an upgrade, so a search no longer writes to the store. Times show in the local time zone with `<field>_local` fields in `--json`. `drive memories search` ranks by bm25 with `OR`, `-word` and phrases, and the agent skill starts with `wcat search all`, with editing moved to `drive skill show changing`. RU/ES of every changed page updated. The roadmap is unchanged and no planned item shipped."
   },
   "wcat": {
-    "version": "v3.10.9",
+    "version": "v3.10.30",
     "roadmapSha256": "2f31c893a680c81748f5d387bd90f5e7da4a9b6db480977f41124492c7ff120c",
-    "reviewedAt": "2026-12-02",
-    "conclusion": "Reviewed wcat v3.10.7 to v3.10.9 from the changelog and the docs diff. `wcat owner companies` is now `wcat owner organizations` (old name a hidden alias) with `update --remove-domain`, `search all` finds CRM deals by their activities and files and honours `files.list`/`activities.list`, times show in the local zone, `people link me`. RU/ES of every changed page updated. Roadmap unchanged and none of its planned items shipped."
+    "reviewedAt": "2026-12-05",
+    "conclusion": "Reviewed wcat v3.10.9 to v3.10.30 from the changelog and the docs diff. New: recording rules (`wcat recordings rules`, then `start|run|test|list|show|retry|confirm`, CRM, Notion and folder delivery, Bitrix24 calls as a source) with `models speech` and `models ai keys`, `wcat notifications` and `wcat system-events`, people joined by first and last name (`joined by name only`, `unmerge`), organizations merged across sources, `show` paging long texts, and a 60 s search limit with `--timeout`/`WCAT_SEARCH_TIMEOUT`. 3.10.30: a timer sync defers a step when another tool holds the store (`store.busy`, exit 0) instead of crashing, and `wcat sync` now embeds imported calendar events for search by meaning. RU/ES of every changed page updated (new changelog entries stay in English, as the page says), and the installation page caught up with wirecat#932. Roadmap unchanged and none of its planned items shipped."
   },
   "wa": {
-    "version": "v0.50.0",
+    "version": "v0.55.2",
     "roadmapSha256": "cfd17a363957db3c55461a0e6b170326a6c760d7365292e6ea62b4f9fed75590",
-    "reviewedAt": "2026-11-29",
-    "conclusion": "Reviewed WhatsApp v0.49.0 to v0.50.0 from the changelog and the docs diff. The tag carries the docs review (whatsapp-cli#433) and cli-core 3.0.0, which renames `account sessions` to `account devices` with no alias. The roadmap drops \"A guide command\" (shipped in 0.40.0), so that correction and the usage hedge correction are retired. No other planned item shipped. RU/ES of every changed page updated."
+    "reviewedAt": "2026-12-05",
+    "conclusion": "Reviewed WhatsApp v0.50.0 to v0.55.2 from the changelog and the docs diff. New: `search all --quick`, local-time display with `<field>_local` in `--json`, and search that never writes to the store. ONNX telemetry is turned off, the bot receiver moves to port 9466, and the postinstall script is removed. RU/ES of every changed page updated. Roadmap unchanged; no planned item shipped."
   },
   "gcal": {
-    "version": "v0.38.0",
+    "version": "v0.41.2",
     "roadmapSha256": "dc1a1df6999905d63a2ce20de51edbcae9fbac157bd55d3db67ab9d760b59f6a",
-    "reviewedAt": "2026-11-29",
-    "conclusion": "Reviewed gcal v0.36.0 to v0.38.0 from the changelog and the docs diff. The roadmap's \"What works today\" is a list now and \"Nothing new is planned yet\" stays the status; nothing was planned, so nothing shipped. The changelog correction for older entries still applies. RU/ES of every changed page updated."
+    "reviewedAt": "2026-12-05",
+    "conclusion": "Reviewed gcal v0.38.0 to v0.41.2 from the changelog and the docs diff. New: `meetings list` and `meetings show` no longer write to the store (`meetings sync --query|--meeting` keeps what they read), the shared `store` commands (`migrate`, `info`, `check`, `backup`, `restore`, `recover`), `search all --quick`, local times with `<field>_local` in JSON, a shorter agent skill that sends calendar reads to `wcat search all`, ONNX Runtime telemetry turned off, and cli-core 3.12.0 with store version 89. RU/ES of every changed page updated. The roadmap did not change and nothing was planned, so nothing shipped."
   },
   "mail": {
-    "version": "v0.39.0",
-    "roadmapSha256": "751ac4b2a4d6cb5dd1d046f30df8ae15477c89ca8c6070bf7ff0c9bb1783918d",
-    "reviewedAt": "2026-11-29",
-    "conclusion": "Reviewed mail v0.37.0 to v0.39.0 from the changelog and the docs diff. 0.38.0 counts Gmail \"send as\" addresses as yours and moves to cli-core 2.0.0 (store version 78); 0.39.0 names the MCP port, sign-in methods and timer in the manifest for WireCat Desktop and reads memo's old cleanup runs from the wcat folder. The roadmap's one planned item, a live test of Gmail over OAuth, is gone and \"Nothing else is planned yet.\" is the status. Four corrections are retired (index title, usage `memo mail delete`, oauth-google project name and recommended sign-in): upstream carries them. RU/ES of every changed page updated."
+    "version": "v0.43.3",
+    "roadmapSha256": "6e233226cb9c7e60cbe90d38c1f13609834039dd8e07aceeb524c0c55f9d05e8",
+    "reviewedAt": "2026-12-05",
+    "conclusion": "Reviewed mail v0.39.0 to v0.43.3 from the changelog and the docs diff. New: `sync --query` stores what a server search finds, while `search messages` no longer stores anything and marks server-only results with a `server` tag. Also new: `mail store info|recover|migrate`, local times with `<field>_local` in JSON, a shorter agent skill that sends reads to `wcat search all`, and cli-core 3.12.0 with store version 89; memo is renamed wcat throughout. RU/ES of every changed page updated. The roadmap changed only by that rename and still says \"Nothing else is planned yet\"; nothing planned shipped."
   },
   "b24": {
-    "version": "v0.30.0",
-    "roadmapSha256": "9b214a8e757074496aefba6c4bf9e5e1981b4b6f451e795ccaf820dd4badbe0a",
-    "reviewedAt": "2026-11-29",
-    "conclusion": "Reviewed Bitrix24 v0.29.0 to v0.30.0 from the changelog and the docs diff. The tag carries the docs-review merge (bitrix24-cli#174): the sign-in steps move from usage to installation with a check and profile removal, troubleshooting is split by where the problem is, every scenario step names the profile and a sync copies your own deals by default. The manifest names the MCP port and both sign-in methods for WireCat Desktop; b24 builds on cli-core 3.0.0. RU/ES of calls, changelog, installation, scenarios, security, troubleshooting and usage updated. Roadmap unchanged: contacts and companies from the local store and their custom fields are still under Next and did not ship."
+    "version": "v0.36.3",
+    "roadmapSha256": "6c9caba0b0a3bc0433cef4b9378d3f07ebd166806ab38681f4c17008903ccbde",
+    "reviewedAt": "2026-12-05",
+    "conclusion": "Reviewed Bitrix24 v0.30.0 to v0.36.3 from the changelog and the docs diff. New: `activities create comment` writes timeline comments to deals, leads, contacts and companies; transcription follows WireCat's shared speech setting with `--offline` refusing any service; `meetings sync --meeting` copies one call and `meetings list --backend server` searches any employee's calls; stereo calls name Manager and Client by a first-speaker guess; built on cli-core 3.14.2 (store version 89). RU/ES of calls, changelog, commands, permissions, roadmap, security and usage updated. Roadmap adds the comment command to what b24 does now; contacts and companies from the local store and their custom fields are still under Next and did not ship."
   },
   "pbx": {
-    "version": "v0.13.0",
+    "version": "v0.17.1",
     "roadmapSha256": "25591a315aae916afedbf430578dd007223487120a9656ec55bb9c834203577d",
-    "reviewedAt": "2026-11-29",
-    "conclusion": "Reviewed asterisk-cli v0.11.0 to v0.13.0 from the changelog and the docs diff. 0.12.0 moves to cli-core 2.0.0 (store version 78), saves a new profile's calls as work, transcribes MP3/Ogg/FLAC recordings up to 640 MB and opens the store through cli-core; 0.13.0 lets WireCat Desktop read sign-in, MCP port and calls from the manifest. New mcp and permissions pages, translated to RU/ES; changelog, configuration, index, installation, troubleshooting and usage updated. The changelog link correction now names v0.13.0. Roadmap unchanged; the missed-calls filter and the CEL log did not ship."
+    "reviewedAt": "2026-12-05",
+    "conclusion": "Reviewed asterisk-cli v0.13.0 to v0.17.1 from the changelog and the docs diff. 0.14.0 to 0.16.2 move to cli-core 3.12.0 (store version 89), add `pbx store migrate/info/recover`, show local times with `<field>_local`, stop ONNX Runtime telemetry and send the skill's searches to wcat; 0.17.0 adds `transcribe_url` and WireCat's shared speech setting, with a `fix` per failed call; 0.17.1 makes `--offline` refuse cloud transcription. RU/ES changelog, commands, configuration, installation, mcp, security and troubleshooting updated; the changelog link correction now names v0.17.1. Roadmap unchanged; the missed-calls filter and the CEL log did not ship."
   },
   "wordpress": {
-    "version": "v0.6.0",
+    "version": "v0.8.2",
     "roadmapSha256": "db37ad928f544284aafbd4243f54c61e37921d15919512911ebb6877079cfbfe",
-    "reviewedAt": "2026-11-29",
-    "conclusion": "Reviewed WordPress v0.4.0 to v0.6.0 from the changelog and the docs diff. 0.5.0 moves to cli-core 2.0.0 (store version 78) with cli-core's own `session status`/`session list`; 0.6.0 lets WireCat Desktop read the MCP port from the manifest and drops the bundled cli-core copy. RU/ES changelog, index, troubleshooting and usage updated. Roadmap unchanged; browser sign-in, plugin fields, WordPress.com sites and view counts did not ship."
+    "reviewedAt": "2026-12-05",
+    "conclusion": "Reviewed WordPress v0.6.0 to v0.8.2 from the changelog and the docs diff. 0.7.0 moves to cli-core 3.2.0 (shorter `wordpress_tools_search` answers, upkeep commands in one `service` group); 0.8.0 adds `store migrate`/`info`/`recover` and searches never write to the store; 0.8.1 shows times in the local zone with `<field>_local` in JSON, adds the OR/phrase/-word query language to `posts search` and a shorter skill with a `writing` part; 0.8.2 builds on cli-core 3.12.0 for store version 89. RU/ES changelog and commands updated. Roadmap unchanged; browser sign-in, plugin fields, WordPress.com sites and view counts did not ship."
   },
   "attio": {
-    "version": "v0.10.0",
+    "version": "v0.11.4",
     "roadmapSha256": "90421045a0fa1d6a23b580c38d5e62086d905891cad1ce1bad8a6090fa3440ef",
-    "reviewedAt": "2026-11-29",
-    "conclusion": "Reviewed attio v0.8.0 to v0.10.0 from the changelog and the docs diff. 0.9.0 moves to cli-core 2.0.0 (store version 78) with cli-core's own `session status`/`session list`; 0.10.0 lets WireCat Desktop read the MCP port from the manifest and drops the bundled cli-core copy (cli-core 3.0.0). Upstream now carries the index, installation and usage text that three corrections added, so those are retired. RU/ES changelog, index, installation, troubleshooting and usage updated. Roadmap unchanged; one-click sign-in, custom objects and webhooks did not ship."
+    "reviewedAt": "2026-12-05",
+    "conclusion": "Reviewed attio v0.10.0 to v0.11.4 from the changelog and the docs diff. 0.11.0 gives agents shorter MCP answers; 0.11.1 stops ONNX Runtime telemetry; 0.11.2 adds `search all --quick`, local time zones, a shorter skill that sends reads to wcat first and clearer `attio api` refusals; 0.11.3 moves to cli-core 3.12.0 (store version 89); 0.11.4 adds `activities create --text-file`. RU/ES changelog and commands updated. Roadmap unchanged; one-click sign-in, custom objects and webhooks did not ship."
   },
   "hubspot": {
-    "version": "v0.10.0",
-    "roadmapSha256": "481db726286eb760acdc9dd259c8faf6b5982ab247206908af8556c9f813925f",
-    "reviewedAt": "2026-11-29",
-    "conclusion": "Reviewed HubSpot v0.8.0 to v0.10.0 from the changelog and the docs diff. 0.9.0 moves to cli-core 2.0.0 (store version 78), `session` is cli-core's shared token session, and a store held by another process is `store.busy` (exit 15); 0.10.0 lets WireCat Desktop read the sign-in and MCP port from the manifest and drops the bundled cli-core copy. Upstream now writes the index limits that a correction fixed, so it is retired. RU/ES changelog, commands, compare, index, troubleshooting and usage updated. Roadmap unchanged; browser sign-in did not ship."
+    "version": "v0.12.2",
+    "roadmapSha256": "bc919c2b36d935c0162006bdea76c5836967f36083f1ec996fb15542479b52c5",
+    "reviewedAt": "2026-12-05",
+    "conclusion": "Reviewed HubSpot v0.10.0 to v0.12.2 from the changelog and the docs diff. 0.12.0 makes you name your HubSpot owner (`session start --owner`, `session update`, `WCHUBSPOT_OWNER`), and `sync` now keeps only your deals and their clients instead of the whole account (breaking; scope `all` is refused); it also adds local time zones, a split skill that sends reads to wcat first, and cli-core 3.12.0 (store version 89). 0.11.x adds `search all --quick` and stops ONNX Runtime telemetry; 0.12.1 joins companies by website; 0.12.2 adds `activities create --text-file`. Upstream now carries the compare text, so that correction is retired. RU/ES changelog, commands, compare, index, roadmap, troubleshooting and usage updated, and the site's own installation page now names `--owner`. Roadmap reworded; browser sign-in did not ship."
   }
 }
