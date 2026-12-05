@@ -18,9 +18,9 @@ Most of the news is in Linear, which got version 0.9.0. Notion and Slack learned
 An issue now gets a due date and a milestone when it is created, and milestones can be listed and created:
 
 ```sh
-linear work issues create --title "Write the upgrade guide" --assignee ada@example.com --due 2026-12-10
-linear work milestones create --title "Beta" --project "Billing revamp" --due 2026-12-10
-linear work issues list milestone:"Beta" due:none
+lnr work issues create --title "Write the upgrade guide" --assignee ada@example.com --due 2026-12-10
+lnr work milestones create --title "Beta" --project "Billing revamp" --due 2026-12-10
+lnr work issues list milestone:"Beta" due:none
 ```
 
 A due date can be a day, `today` or `3d`, and the list finds issues by day, by a range or with no due date (`due:none`). And in the filters and the issue writes, where an id was needed before, a name works now: a handle, a person's name or part of a project's name, if only one project has it. The agent no longer has to look up an id first to give an issue to a colleague in the right project.
@@ -28,21 +28,21 @@ A due date can be a day, `today` or `3d`, and the list finds issues by day, by a
 Linear documents used to be only copied to you and found by search. Now the agent can write them, `documents create` and `documents update`, and the answer has the document's link:
 
 ```sh
-linear work documents create --title "Upgrade notes" --project "Billing revamp" --text "# Notes"
+lnr work documents create --title "Upgrade notes" --project "Billing revamp" --text "# Notes"
 ```
 
 Since 0.8.3 an issue also keeps the links Linear's GitHub integration added (branch, PRs, commits) and its relations to other issues, so the agent sees which PRs belong to an issue. And a key like `ENG-214` in a message, a note or a document now links to the issue itself.
 
-linear sends issues, comments and documents without asking, they are `allow` by default. To see what would go to Linear, use `--dry-run`, and nothing is sent. Since 0.9.0 it also gives an error when the copy has no such id or name, instead of saying it all went fine. The agent can't give an issue to anyone but you until you allow it, and now that holds for raw `api` requests too:
+lnr sends issues, comments and documents without asking, they are `allow` by default. To see what would go to Linear, use `--dry-run`, and nothing is sent. Since 0.9.0 it also gives an error when the copy has no such id or name, instead of saying it all went fine. The agent can't give an issue to anyone but you until you allow it, and now that holds for raw `api` requests too:
 
 ```sh
-linear work config set permissions.issues.assign-others allow
+lnr work config set permissions.issues.assign-others allow
 ```
 
 Deletes and archives ask by default (`ask`). But over MCP there's nobody to answer, and `ask` lets the command run there. If the agent may not delete anything in Linear, forbid it with one key. The agent can't loosen permissions itself, such a `config set` works only from your own terminal:
 
 ```sh
-linear work config set permissions.linear.delete deny
+lnr work config set permissions.linear.delete deny
 ```
 
 ## Notion: fix part of a page without overwriting anyone
@@ -95,8 +95,8 @@ If there's no command for what you need, `slk personal api` has a command for ev
 
 ## How to update
 
-In WireCat Desktop click Update all on the Tools page. In a terminal, `linear upgrade`, `notion upgrade` and `slk upgrade`. Everything new in Linear is in 0.9.0, except the GitHub links and the `ENG-214` links, which are in 0.8.3.
+In WireCat Desktop click Update all on the Tools page. In a terminal, `lnr upgrade`, `notion upgrade` and `slk upgrade`. The Linear command is `lnr` since 0.10.0, and `linear` stopped working in 0.11.0. If your version is older than 0.10.0, run `linear upgrade` once. Everything new in Linear is in 0.9.0, except the GitHub links and the `ENG-214` links, which are in 0.8.3.
 
-More in the docs for [Linear](/en/docs/linear), [Notion](/en/docs/notion) and [Slack](/en/docs/slk) and in the CHANGELOGs of [linear](https://github.com/WireCatLabs/linear-cli/blob/main/CHANGELOG.md), [notion](https://github.com/WireCatLabs/notion-cli/blob/main/CHANGELOG.md) and [slk](https://github.com/WireCatLabs/slack-cli/blob/main/CHANGELOG.md).
+More in the docs for [Linear](/en/docs/linear), [Notion](/en/docs/notion) and [Slack](/en/docs/slk) and in the CHANGELOGs of [lnr](https://github.com/WireCatLabs/linear-cli/blob/main/CHANGELOG.md), [notion](https://github.com/WireCatLabs/notion-cli/blob/main/CHANGELOG.md) and [slk](https://github.com/WireCatLabs/slack-cli/blob/main/CHANGELOG.md).
 
 If your agent already writes to these services, tell me in [Discord](https://discord.gg/DebENqbRrJ) what's missing.

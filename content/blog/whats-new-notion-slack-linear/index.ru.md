@@ -18,9 +18,9 @@ draft: false
 Задача теперь ставится сразу со сроком и вехой (milestone), а вехи можно смотреть и заводить:
 
 ```sh
-linear work issues create --title "Write the upgrade guide" --assignee ada@example.com --due 2026-12-10
-linear work milestones create --title "Beta" --project "Billing revamp" --due 2026-12-10
-linear work issues list milestone:"Beta" due:none
+lnr work issues create --title "Write the upgrade guide" --assignee ada@example.com --due 2026-12-10
+lnr work milestones create --title "Beta" --project "Billing revamp" --due 2026-12-10
+lnr work issues list milestone:"Beta" due:none
 ```
 
 Срок можно задать днем, `today` или `3d`, а в списке искать задачи по дню, по диапазону или без срока (`due:none`). И в фильтрах и при записи задач, где раньше нужен был id, теперь подходит имя: ник, имя человека или кусок названия проекта, если он такой один. Агенту больше не нужно сначала искать id, чтобы поставить задачу на коллегу в нужный проект.
@@ -28,21 +28,21 @@ linear work issues list milestone:"Beta" due:none
 Документы Linear раньше только копировались к вам и находились поиском. Теперь агент может их писать, `documents create` и `documents update`, и в ответе сразу ссылка на документ:
 
 ```sh
-linear work documents create --title "Upgrade notes" --project "Billing revamp" --text "# Notes"
+lnr work documents create --title "Upgrade notes" --project "Billing revamp" --text "# Notes"
 ```
 
 Еще с 0.8.3 у задачи сохраняются ссылки, которые Linear сам проставил через интеграцию с GitHub (ветка, PR, коммиты), и связи с другими задачами, так что агент видит, какие PR связаны с задачей. А ключ вроде `ENG-214` в сообщении, заметке или документе теперь ссылается на саму задачу.
 
-Задачи, комментарии и документы linear отправляет без вопроса, это по умолчанию `allow`. Посмотреть, что уйдет в Linear, можно с `--dry-run`, тогда ничего не отправляется. С 0.9.0 он еще и выдает ошибку, если такого id или имени в копии нет, а не пишет, что все прошло. Отдать задачу кому-то кроме вас агент не может, пока вы это не разрешите, и теперь это действует и для сырых запросов через `api`:
+Задачи, комментарии и документы lnr отправляет без вопроса, это по умолчанию `allow`. Посмотреть, что уйдет в Linear, можно с `--dry-run`, тогда ничего не отправляется. С 0.9.0 он еще и выдает ошибку, если такого id или имени в копии нет, а не пишет, что все прошло. Отдать задачу кому-то кроме вас агент не может, пока вы это не разрешите, и теперь это действует и для сырых запросов через `api`:
 
 ```sh
-linear work config set permissions.issues.assign-others allow
+lnr work config set permissions.issues.assign-others allow
 ```
 
 Удаление и архивирование по умолчанию спрашивают (`ask`). Только через MCP отвечать на вопрос некому, и `ask` там пропускает команду. Если агенту нельзя ничего удалять в Linear, запретите это одним ключом. Ослабить права сам агент не может, такой `config set` работает только из вашего терминала:
 
 ```sh
-linear work config set permissions.linear.delete deny
+lnr work config set permissions.linear.delete deny
 ```
 
 ## Notion: поправить кусок страницы и не затереть чужое
@@ -95,8 +95,8 @@ slk personal config set permissions.messages.send deny
 
 ## Как обновиться
 
-В WireCat Desktop нажмите Обновить все на странице Инструменты. В терминале `linear upgrade`, `notion upgrade` и `slk upgrade`. Все новое в Linear вышло в 0.9.0, кроме ссылок из GitHub и ссылок вида `ENG-214`, они в 0.8.3.
+В WireCat Desktop нажмите Обновить все на странице Инструменты. В терминале `lnr upgrade`, `notion upgrade` и `slk upgrade`. Команда Linear с 0.10.0 называется `lnr`, а `linear` с 0.11.0 больше не работает. Если у вас версия ниже 0.10.0, один раз запустите `linear upgrade`. Все новое в Linear вышло в 0.9.0, кроме ссылок из GitHub и ссылок вида `ENG-214`, они в 0.8.3.
 
-Подробно в документации [Linear](/ru/docs/linear), [Notion](/ru/docs/notion) и [Slack](/ru/docs/slk) и в CHANGELOG [linear](https://github.com/WireCatLabs/linear-cli/blob/main/CHANGELOG.md), [notion](https://github.com/WireCatLabs/notion-cli/blob/main/CHANGELOG.md) и [slk](https://github.com/WireCatLabs/slack-cli/blob/main/CHANGELOG.md).
+Подробно в документации [Linear](/ru/docs/linear), [Notion](/ru/docs/notion) и [Slack](/ru/docs/slk) и в CHANGELOG [lnr](https://github.com/WireCatLabs/linear-cli/blob/main/CHANGELOG.md), [notion](https://github.com/WireCatLabs/notion-cli/blob/main/CHANGELOG.md) и [slk](https://github.com/WireCatLabs/slack-cli/blob/main/CHANGELOG.md).
 
 Если агент у вас уже пишет в эти сервисы, расскажите в [Discord](https://discord.gg/DebENqbRrJ), чего не хватает.
