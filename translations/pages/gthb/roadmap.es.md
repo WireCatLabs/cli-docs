@@ -19,7 +19,7 @@ Consulta [empieza aquí](./index.md).
 
 ## Lo que todavía no hay
 
-- Comandos que lean desde la copia los pull requests, los commits y las releases. Hoy tu agente los lee en directo con
+- Comandos que lean desde el almacén local los pull requests, los commits y las releases. Hoy tu agente los lee en directo con
   el grupo `api`.
 - Los tableros de GitHub Projects.
 - El inicio de sesión desde el navegador. Hoy inicias sesión con un token fine-grained.

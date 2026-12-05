@@ -18,7 +18,7 @@ or MCP. Nothing is ever written to GitHub. See [start here](./index.md).
 
 ## Not there yet
 
-- Commands that read pull requests, commits and releases from the copy. Today your agent reads them live through the
+- Commands that read pull requests, commits and releases from the local store. Today your agent reads them live through the
   `api` group.
 - GitHub Projects boards.
 - Sign-in through the browser. Today you sign in with a fine-grained personal access token.

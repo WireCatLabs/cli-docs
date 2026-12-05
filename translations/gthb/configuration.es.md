@@ -2,30 +2,61 @@
 title: "Ajustes"
 ---
 
-Fija un límite, cambia lo que puede hacer un agente o elige qué ejecuciones se guardan, para un perfil o para todos.
-Cada cambio es un comando, y `config show` te dice de dónde viene cada valor.
+Tu agente llega solo a lo que permites a través de `gthb`, las listas muestran tantas filas como quieras y las
+ejecuciones guardan solo lo que quieres guardar. Cada ajuste es un comando, y `config show` te dice de dónde viene cada
+valor: el archivo, una variable o el valor predeterminado.
 
 Los ajustes están en un archivo, `config.json`, en la carpeta que muestra `gthb doctor`. Cada perfil tiene su parte,
 y `defaults` se aplica a todos los perfiles.
 
-```sh
-gthb personal config show
-gthb personal config set limit 50
-gthb personal config unset limit
-```
+**En esta página:**
 
-`config show` muestra cada ajuste y de dónde viene: el archivo, una variable o el valor predeterminado.
+1. [Permisos](#permissions)
+2. [Variables](#variables)
+3. [Registros de ejecución](#run-records)
+4. [Búsqueda por significado](#search-by-meaning)
+
+```sh
+gthb work config show
+gthb work config set limit 50
+gthb work config unset limit
+gthb work config set limit 20 --defaults               # for every profile
+```
 
 ## Permisos
 
 `permissions` decide qué puede hacer un comando en este perfil: `allow`, `ask`, `readonly` o `deny`, por clave de
-permiso. Por MCP no hay nadie a quien preguntar, así que con `ask` el comando se ejecuta. `GTHB_READ_ONLY=1` rechaza
-toda escritura, digan lo que digan los permisos.
+permiso. Una clave es el nombre de un comando, como `issues.list`, o un grupo, como `api`:
+
+```sh
+gthb work config set permissions.api deny               # no live GitHub API for this profile
+gthb work config set permissions.memories deny          # no memories on the READMEs
+```
+
+`gthb` nunca escribe en GitHub, así que aquí los permisos deciden qué lecturas puede hacer un agente y qué puede
+escribir en la copia de tu ordenador, como notas y etiquetas. Por MCP no hay nadie a quien preguntar, así que con `ask`
+el comando se ejecuta. `GTHB_READ_ONLY=1` rechaza toda escritura en la copia, digan lo que digan los permisos.
+Con `mcp serve --permission
+api.list=deny`, una clave es más estricta solo para ese servidor.
+
+## Variables
+
+| Variable | Qué hace |
+| --- | --- |
+| `GTHB_PROFILE` | el perfil, para toda una sesión de la terminal |
+| `GTHB_TOKEN`, `GTHB_TOKEN_OWNER` | un token y su propietario para un script o un trabajo de CI, en lugar de `session start` |
+| `GTHB_READ_ONLY` | `1` rechaza toda escritura |
+| `GTHB_NO_UPDATE_CHECK` | `1` desactiva la comprobación diaria de una versión nueva |
 
 ## Registros de ejecución
 
-Un comando que falla se guarda como ejecución, para `gthb runs list` y `runs show`. Un comando que añades tú y que
-trabaja en `context.run` se guarda también cuando sale bien, salvo que `record` sea `false` (entonces solo los fallos)
-o se ejecutara con `--no-record`. `sync`, `repos add` y `session status --check` trabajan en una ejecución, así que
-`--record` los guarda. `record_input` decide si una ejecución guarda las palabras que escribiste. Es `true` salvo que
-lo pongas en `false`. Los secretos se ocultan en cualquier caso, consulta [Seguridad](./security.md).
+Cada comando se guarda como ejecución, para `gthb runs list` y `runs show`. Con `record` en `false` solo se guardan
+las ejecuciones que fallan, y `--no-record` no guarda nada de un comando. `record_input` decide si una ejecución guarda
+las palabras que escribiste: `true`, `false`, o `failed` solo para las ejecuciones que fallan. `keep_runs_for_days` y
+`keep_successful_runs_for_days` deciden cuánto tiempo se quedan las ejecuciones. Los secretos se ocultan en cualquier
+caso, como dice la página de [seguridad](./security.md#files-on-disk-and-run-records).
+
+## Búsqueda por significado
+
+`sync --embed` crea vectores para la búsqueda por significado. `embedding_provider` es `local` por defecto, un modelo
+de este ordenador. Ponlo en `openai` solo si aceptas que el texto de tus incidencias y tus README vaya a OpenAI.

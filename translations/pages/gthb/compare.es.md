@@ -7,14 +7,14 @@ forma de cambiar GitHub, o también abrir incidencias y revisar pull requests. L
 tres herramientas, qué encuentra cada una, qué puede cambiar y cómo protege tu token y tu código.
 
 Las marcas de `gthb` salen de sus comandos, su código y su
-documentación, comprobados el 3 de diciembre de 2026 con el código que será su primera versión, no con una cuenta
+documentación, comprobados con gthb 0.1.0 el 5 de diciembre de 2026, no con una cuenta
 real. Se comprueban de nuevo en cada versión. Las marcas de las demás herramientas salen de su propia documentación y
 su código, enlazados en la tabla, comprobados el 3 de diciembre de 2026. No se inició sesión ni se probó nada en
 directo, y una herramienta puede hacer más de lo que dicen sus páginas.
 
 Las herramientas:
 
-- **gthb**: esta herramienta. Guarda una copia de los repositorios que eliges en tu ordenador, llega a las operaciones
+- **gthb**: esta herramienta. Guarda los repositorios que eliges en el almacén local de tu ordenador, llega a las operaciones
   de lectura de la API REST de GitHub y nunca escribe en GitHub. Inicia sesión con un token fine-grained.
 - **[GitHub MCP Server](https://github.com/github/github-mcp-server)**: el servidor MCP oficial de GitHub (34 926
   estrellas, cambiado el 2 de diciembre de 2026). GitHub lo ejecuta en `api.githubcopilot.com`, o lo ejecutas tú con
@@ -42,16 +42,16 @@ herramientas que conectas a tu propio agente.
 | **Encontrar y leer** | | | | |
 | Leer incidencias sin conexión | ✅ | [❌](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L3-L5) | [❌](https://cli.github.com/manual/gh_issue_list) | [✅](https://github.com/dogsheep/github-to-sqlite/blob/39b22de7a966da9cff5f90e0982fff34948ac412/README.md?plain=1#L53-L57) |
 | Encontrar una incidencia por sus palabras | ✅ | [✅](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1129-L1138) | [✅](https://cli.github.com/manual/gh_search_issues) | [🟡](https://github.com/dogsheep/github-to-sqlite/blob/39b22de7a966da9cff5f90e0982fff34948ac412/github_to_sqlite/utils.py#L8-L20) |
-| Listar incidencias por estado, etiqueta o responsable | ✅ | [✅](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1115-L1127) | [✅](https://cli.github.com/manual/gh_issue_list) | ➖ |
+| Listar incidencias por estado, etiqueta o responsable | ✅ | [✅](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1115-L1127) | [✅](https://cli.github.com/manual/gh_issue_list) | [🟡](https://github.com/dogsheep/github-to-sqlite/blob/39b22de7a966da9cff5f90e0982fff34948ac412/README.md?plain=1#L53-L69) |
 | Leer pull requests, commits y releases | 🟡 | [✅](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1532-L1548) | [✅](https://cli.github.com/manual/gh_pr_list) | [✅](https://github.com/dogsheep/github-to-sqlite/blob/39b22de7a966da9cff5f90e0982fff34948ac412/README.md?plain=1#L71-L130) |
-| Convertir una incidencia en tu tarea | ✅ | ➖ | ➖ | ➖ |
+| Convertir una incidencia en tu tarea | ✅ | [🟡](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1080-L1083) | [🟡](https://cli.github.com/manual/gh_issue_edit) | ➖ |
 | **Cambiar** | | | | |
-| Crear y actualizar incidencias y pull requests | ❌ | [✅](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1080) | [✅](https://cli.github.com/manual/gh_issue_create) | ❌ |
+| Crear y actualizar incidencias y pull requests | ❌ | [✅](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1080) | [✅](https://cli.github.com/manual/gh_issue_create) | [❌](https://github.com/dogsheep/github-to-sqlite/blob/39b22de7a966da9cff5f90e0982fff34948ac412/README.md?plain=1#L10-L31) |
 | **Agentes y seguridad** | | | | |
-| Solo lee, permita lo que permita el token | ✅ | [🟡](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1758-L1764) | [❌](https://cli.github.com/manual/gh_issue_create) | ✅ |
+| Solo lee, permita lo que permita el token | ✅ | [🟡](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1758-L1764) | [❌](https://cli.github.com/manual/gh_issue_create) | [✅](https://github.com/dogsheep/github-to-sqlite/blob/39b22de7a966da9cff5f90e0982fff34948ac412/README.md?plain=1#L242-L246) |
 | Mantiene el código lejos del agente | ✅ | [❌](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L1499) | [❌](https://cli.github.com/manual/gh_api) | ➖ |
 | El token se guarda en el llavero del sistema | ✅ | [❌](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L197-L199) | [✅](https://github.com/cli/cli/blob/88e8d7abc3e5b1429f05d6902e7da61b91f23f1b/pkg/cmd/auth/login/login.go#L81-L84) | [❌](https://github.com/dogsheep/github-to-sqlite/blob/39b22de7a966da9cff5f90e0982fff34948ac412/README.md?plain=1#L41-L51) |
-| Un agente en la terminal trabaja con comandos, sin MCP | ✅ | n/a | [✅](https://github.com/cli/cli/blob/88e8d7abc3e5b1429f05d6902e7da61b91f23f1b/README.md?plain=1#L16-L26) | 🟡 |
+| Un agente en la terminal trabaja con comandos, sin MCP | ✅ | n/a | [✅](https://github.com/cli/cli/blob/88e8d7abc3e5b1429f05d6902e7da61b91f23f1b/README.md?plain=1#L16-L26) | [🟡](https://github.com/dogsheep/github-to-sqlite/blob/39b22de7a966da9cff5f90e0982fff34948ac412/README.md?plain=1#L10-L31) |
 | **Preparación** | | | | |
 | Un servidor MCP | ✅ | [✅](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L3-L5) | ➖ | ➖ |
 | Funciona desde ChatGPT o Claude en el navegador | 🟡 | [✅](https://github.com/github/github-mcp-server/blob/9b7b2007fe2062f6ecc4e39b25404eac60f5f5da/README.md?plain=1#L31-L35) | n/a | n/a |
@@ -72,8 +72,8 @@ Notas sobre la columna de `gthb`:
   Consulta [empieza aquí](./index.md#crea-un-token-de-solo-lectura).
 - **Sin conexión.** `sync` copia las incidencias de los repositorios elegidos, con sus comentarios, etiquetas, hitos y
   responsables, y cada README, en el almacén local de WireCat. Después de la primera vez lee solo lo que cambió, y una
-  vez al día detecta lo que GitHub borró. `issues list`, `issues show`, `issues context` e `issues search` leen esta
-  copia.
+  vez al día detecta lo que GitHub borró. `issues list`, `issues show`, `issues context` e `issues search` leen el
+  almacén local.
 - **Pull requests, commits y releases.** `sync` también los guarda, sin código ni diffs, pero `gthb` todavía no tiene
   comandos propios para leerlos. Un agente los lee en directo con el grupo `api`, así que esta fila es en parte.
 - **Tu tarea.** Después de cada `sync`, cada incidencia abierta asignada a ti es una tarea de WireCat, y se cierra
@@ -94,7 +94,11 @@ Notas sobre las demás columnas:
 
 - **github-to-sqlite en la terminal.** Un agente puede ejecutar sus comandos, pero responde consultando él mismo el
   archivo SQLite, sin comandos propios de búsqueda ni de listas, así que esta fila es en parte. Por lo mismo su
-  búsqueda es en parte: crea un índice de texto completo que consultas con SQL o Datasette.
+  búsqueda y sus listas de incidencias son en parte: crea una tabla de incidencias con un índice de texto completo que
+  consultas con SQL o Datasette.
+- **GitHub CLI, GitHub MCP Server y tu tarea.** Los dos pueden asignarte una incidencia en el propio GitHub, con
+  `gh issue edit --add-assignee @me` o con `issue_write` del servidor. Eso cambia la incidencia para todos los que la
+  ven, y no aparece ninguna tarea junto al resto de tu trabajo, así que esta fila es en parte.
 - **GitHub CLI y la solo lectura.** `gh` no tiene modo de solo lectura y escribe hasta donde lo permite su token. Solo
   un token con permisos de solo lectura lo deja en lectura.
 - **GitHub MCP Server y el llavero.** Su servidor local guarda el inicio de sesión de OAuth solo en memoria, y un

@@ -33,7 +33,7 @@ usuario o una organización.
   En una lista, un repositorio es `team:` y un hito (milestone) es `sprint:`, las mismas palabras que en todos los
   gestores de incidencias de WireCat.
 - **Una incidencia con lo que necesita.** `issues context octo-org/app#12` da la incidencia con sus comentarios más
-  recientes, su hito, sus etiquetas y su responsable, y nombra lo que la copia no tiene, como los pull requests que la
+  recientes, su hito, sus etiquetas y su responsable, y nombra lo que todavía no puede mostrar, como los pull requests que la
   cierran.
 - **Los README junto a las incidencias.** El README de cada repositorio que eliges es un documento en el almacén, y
   `documents show` lo lee. Un README que no cambió no gasta límite de peticiones de GitHub en la siguiente sincronización.
@@ -41,7 +41,7 @@ usuario o una organización.
   una tarea. La tarea se cierra cuando la incidencia se cierra, se borra o pasa a otra persona. `issues assign
   octo-org/app#12` convierte también cualquier otra incidencia en tu tarea. No se escribe nada en GitHub.
 - **El resto de GitHub, leído en directo.** Los pull requests, los commits, las releases y las demás operaciones de
-  lectura de la API REST de GitHub son comandos del grupo `api`, como `api repos-pulls-list`. Las operaciones que
+  lectura de la API REST de GitHub son comandos del grupo `api`, como `gthb work api pulls list --owner octo-org --repo app`. Las operaciones que
   devuelven código, contenido de archivos o secretos quedan fuera, y los diffs se quitan de cada respuesta.
 - **En GitHub no cambia nada.** Ningún comando escribe en GitHub. `gthb` acepta solo un token fine-grained y rechaza
   un token clásico o de OAuth, que podría escribir en todos tus repositorios.
@@ -54,9 +54,9 @@ oculto o por stdin, nunca como argumento, así que no acaba en el historial de l
 
 ## Cómo funciona
 
-- **Una copia en tu ordenador.** `gthb` guarda las incidencias de los repositorios que eliges, con sus comentarios,
+- **Un almacén local en tu ordenador.** `gthb` guarda las incidencias de los repositorios que eliges, con sus comentarios,
   etiquetas, hitos y responsables, y el README de cada repositorio, en el almacén local, un archivo de tu ordenador que
-  comparten todas las herramientas de WireCat. Las listas y la búsqueda leen esta copia, no GitHub.
+  comparten todas las herramientas de WireCat. Las listas y la búsqueda leen el almacén local, no GitHub.
 - **Tú eliges los repositorios.** `repos add octo-org/app` añade un repositorio y `repos remove` lo quita. Las
   incidencias de un repositorio quitado salen de las listas y de la búsqueda, y vuelven cuando lo añades otra vez.
 - **Una sincronización trae los cambios.** La primera copia todas las incidencias. Después lee solo lo que cambió, y una vez al día
@@ -65,7 +65,8 @@ oculto o por stdin, nunca como argumento, así que no acaba en el historial de l
   siguen sincronizando.
 - **También se guardan los pull requests y los commits.** La misma sincronización guarda los pull requests con sus
   revisiones y comentarios, las ramas, los tags, los commits y las releases, nunca el código ni un diff. La
-  primera sincronización lee sus últimos 30 días, y las siguientes llegan más atrás, hasta 90 días. Los commits
+  primera sincronización lee todos los pull requests y las releases. De los commits lee los últimos 30 días, y las
+  siguientes llegan más atrás, hasta 90 días. Los commits
   conservan el nombre y el correo de sus autores, tal como los muestra GitHub. `gthb` todavía no tiene comandos
   propios para ellos, así que tu agente los lee con el grupo `api`.
 - **Un perfil por propietario.** Un perfil es un nombre que eliges para una cuenta de GitHub y un propietario, el
@@ -131,7 +132,7 @@ esas solo escriben en el almacén local de tu ordenador, como notas, etiquetas y
 
 ## Qué no hace todavía
 
-- No tiene comandos propios para leer desde la copia los pull requests, los commits y las releases. Tu agente los lee
+- No tiene comandos propios para leer desde el almacén local los pull requests, los commits y las releases. Tu agente los lee
   en directo con el grupo `api`.
 - No copia los tableros de GitHub Projects.
 - Solo inicia sesión con un token fine-grained, no con el navegador.

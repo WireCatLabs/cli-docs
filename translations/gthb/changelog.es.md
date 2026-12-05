@@ -14,11 +14,10 @@ Cambios destacados de `@wirecat/github-cli`. Una sección por versión, la más 
   `GET /user`, y antes muestra cómo crearlo. La cuenta es el host, el id de usuario y el propietario (el usuario u
   organización cuyos repositorios lee el token). `GTHB_TOKEN` toma `GTHB_TOKEN_OWNER` a su lado. Un perfil que nunca
   inició sesión responde `not_found` con el motivo `profile.unknown`.
-- `repos add|list|show|remove` elige los repositorios que copia un perfil. Un perfil lee un solo propietario. `repos add
-  --clone <dir>` guarda el clon del propietario para el historial de commits futuro. `repos show` responde desde este
-  ordenador: la descripción, los temas, la rama predeterminada y la ruta, la ref y el sha del README. `repos remove`
-  saca un repositorio de la selección: sus incidencias se quedan en la copia, salen de las listas y de la búsqueda, y
-  vuelven cuando `repos add` lo elige otra vez.
+- `repos add|list|show|remove` elige los repositorios que copia un perfil. Un perfil lee un solo propietario.
+  `repos show` responde desde este ordenador: la descripción, los temas, la rama predeterminada y la ruta, la ref y el
+  sha del README. `repos remove` saca un repositorio de la selección: sus incidencias se quedan en la copia, salen de
+  las listas y de la búsqueda, y vuelven cuando `repos add` lo elige otra vez.
 - `sync`, `issues list|show|search`, `milestones list` y las listas de usuarios, estados y etiquetas, de los comandos
   de gestor de incidencias de cli-core: incidencias, comentarios, etiquetas, hitos y responsables de los repositorios
   elegidos, con cuatro estados por repositorio (abierta, cerrada como completada, como no planificada, como
@@ -32,15 +31,31 @@ Cambios destacados de `@wirecat/github-cli`. Una sección por versión, la más 
 - Después de las incidencias y los README, `sync` copia el código de los repositorios elegidos en el dominio de código
   del almacén: pull requests con sus archivos, commits, revisiones, comentarios de línea y de conversación, ramas y
   tags, commits recorridos desde cada punta (nombres de archivo y número de líneas, nunca contenido ni diffs) y
-  releases. La primera sincronización lee los últimos 30 días, y las siguientes lo amplían en pasos de 30 días hasta
-  90 días. El informe está en `documents.code`.
+  releases. La primera sincronización recorre los commits de los últimos 30 días, y las siguientes lo amplían en pasos
+  de 30 días hasta 90 días. Los pull requests se leen completos desde la primera sincronización. El informe está en
+  `documents.code`.
 - `issues context` reúne una incidencia desde la copia: la ficha con los nombres de campo de `issues show`, los
   comentarios más recientes, el hito, las etiquetas y el responsable, y lo que esta versión no copia. Encuentra una
-  incidencia por id, clave o referencia `tracker:`.
+  incidencia por id, clave o referencia `tracker:`, también una referencia que imprimió otro perfil.
 - El grupo `api` a partir de la descripción REST de GitHub: solo operaciones de lectura, sin las que devuelven
   contenido de archivos, archivos comprimidos, gists, registros, webhooks, variables de Actions, búsqueda de código, el
-  README y la LICENSE, anotaciones de check runs, errores de CODEOWNERS o recursos de Copilot Space. Las operaciones
-  cuyo parámetro de ruta se llama `version` lo aceptan como `--version-name`.
+  README y la LICENSE, anotaciones de check runs, errores de CODEOWNERS, recursos de Copilot Space o los registros
+  privados de una organización. Las operaciones cuyo parámetro de ruta se llama `version` lo aceptan como
+  `--version-name`.
+- **Los comandos de `api` vienen en los grupos propios de GitHub**, con los nombres de los ids de operación de GitHub:
+  `gthb <profile> api issues
+  list-for-repo`, `api pulls get`, `api repos list-releases`. `api list` imprime cada uno como las palabras que hay
+  que escribir.
+- **Se espera al límite secundario de peticiones de GitHub**, hasta dos minutos: una respuesta 403 o 429 con
+  `retry-after` se envía otra vez después de la espera, en `sync` y en el grupo `api`.
+- **Los errores nombran su causa**: un repositorio movido o renombrado responde con el motivo `repo.moved`, un
+  repositorio que GitHub bloquea (410, 451) con `repo.unavailable`, un límite de peticiones agotado con
+  `provider.rate-limited`, y un archivo de lista de repositorios que no se puede leer con `config.unreadable`.
+- **WireCat Desktop inicia el servidor MCP de gthb en el puerto 8750.**
+- **La pantalla de inicio de sesión dice qué guarda `sync` de los commits**: los nombres y las direcciones de correo de
+  autores y committers, y las rutas de los archivos que cambió cada commit.
+- `issues comments list` muestra los comentarios de una incidencia desde la copia local, primero el cambio más
+  reciente.
 
 ### Corregido
 
@@ -57,6 +72,10 @@ Cambios destacados de `@wirecat/github-cli`. Una sección por versión, la más 
   se busque primero con `wcat search all` y que se use la búsqueda propia de `gthb` cuando wcat no está instalado. Ya
   no dice que los campos de `issues list` aceptan solo ids: aceptan también un nombre, como dice `issues list --help`.
 - **`gthb --help` muestra lo que puedes hacer** con gthb, en siete líneas.
+- **gthb lee y escribe el almacén que ahora usan las demás herramientas de WireCat.** cli-core 3.12.0 lleva el
+  almacén a la versión 89 (notificaciones), y una CLI con un cli-core anterior no puede leer un almacén que uno más
+  nuevo ya migró. Un sync iniciado desde WireCat Desktop imprime líneas de progreso que Desktop muestra. Hecho sobre
+  @wirecat/cli-core 3.12.0 y @wirecat/cli-base 3.2.5 (antes 3.9.0 y 3.2.1).
 
 ### Seguridad
 

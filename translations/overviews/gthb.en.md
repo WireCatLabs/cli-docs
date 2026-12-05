@@ -30,14 +30,14 @@ fine-grained personal access token from GitHub, read-only, for one user or organ
   and find issues and comments by their words, or by meaning after `sync --embed`. In a list, a repository is
   `team:` and a milestone is `sprint:`, the same words as in every WireCat issue tracker.
 - **One issue with what it needs.** `issues context octo-org/app#12` gives the issue with its newest comments,
-  milestone, labels and assignee, and names what the copy does not hold, such as the pull requests that close it.
+  milestone, labels and assignee, and names what it cannot show yet, such as the pull requests that close it.
 - **READMEs next to the issues.** The README of each repository you choose is a document in the store, and
   `documents show` reads it. A README that did not change costs none of GitHub's rate limit on the next sync.
 - **Your issues become your tasks.** After each sync, every open issue assigned to you is a task. The task closes
   when the issue is closed, deleted or goes to someone else. `issues assign octo-org/app#12` makes any other issue
   your task too. Nothing is written to GitHub.
 - **The rest of GitHub, read live.** Pull requests, commits, releases and the other read operations of GitHub's REST
-  API are commands in the `api` group, such as `api repos-pulls-list`. Operations that return code, file contents
+  API are commands in the `api` group, such as `gthb work api pulls list --owner octo-org --repo app`. Operations that return code, file contents
   or secrets are left out, and diffs are removed from every answer.
 - **Nothing changes in GitHub.** No command writes to GitHub. `gthb` takes only a fine-grained token and refuses a
   classic or OAuth token, which could write to every repository you can.
@@ -50,17 +50,17 @@ or on stdin, never as an argument, so it does not end up in your shell history. 
 
 ## How it works
 
-- **A copy on your computer.** `gthb` keeps the issues of the repositories you choose, with their comments, labels,
+- **A local store on your computer.** `gthb` keeps the issues of the repositories you choose, with their comments, labels,
   milestones and assignees, and each repository's README, in the local store, one file on your computer that every
-  WireCat tool shares. Lists and search read this copy, not GitHub.
+  WireCat tool shares. Lists and search read the local store, not GitHub.
 - **You choose the repositories.** `repos add octo-org/app` adds a repository and `repos remove` takes it out. The
   issues of a removed repository leave lists and search, and come back when you add it again.
 - **A sync brings in changes.** The first sync copies every issue. After that it reads only what changed, and once a
   day it notices what was deleted on GitHub. A long sync stops before its time limit and the next one goes on. A
   repository the token cannot read, or one that was renamed, is named in the answer, and the others still sync.
 - **Pull requests and commits are kept too.** The same sync keeps pull requests with their reviews and comments,
-  branches, tags, commits and releases, never the code or a diff. The first sync reads their last 30 days, and later
-  syncs reach back further, up to 90 days. Commits keep their authors' names and e-mail
+  branches, tags, commits and releases, never the code or a diff. The first sync reads every pull request and release.
+  For commits it reads the last 30 days, and later syncs reach back further, up to 90 days. Commits keep their authors' names and e-mail
   addresses, as GitHub shows them. `gthb` has no commands of its own for them yet, so your agent reads them through
   the `api` group.
 - **A profile for each owner.** A profile is a name you choose for one GitHub account and one owner, the user or
@@ -125,7 +125,7 @@ store on your computer, such as notes, tags and your tasks, never to GitHub.
 
 ## What it does not do yet
 
-- It has no commands of its own to read pull requests, commits and releases from the copy. Your agent reads them
+- It has no commands of its own to read pull requests, commits and releases from the local store. Your agent reads them
   live through the `api` group.
 - It does not copy GitHub Projects boards.
 - It signs in only with a fine-grained personal access token, not through the browser.

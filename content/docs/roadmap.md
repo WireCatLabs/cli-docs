@@ -92,7 +92,7 @@ The first items in each group come first.
 - **Verified sign-in apps**: WireCat's apps for Google, Microsoft and Zoom pass each company's review. Google stops
   showing its warning screen, and you no longer need a Zoom app of your own.
 - **More messengers and meetings**: Microsoft Teams for messages and meetings, and Slack huddles.
-- **GitHub**: pull requests, commits and releases read from the copy on your computer, and GitHub Projects boards.
+- **GitHub**: pull requests, commits and releases read from the local store on your computer, and GitHub Projects boards.
 
 ### Data that lines up
 

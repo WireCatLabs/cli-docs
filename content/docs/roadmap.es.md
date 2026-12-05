@@ -95,7 +95,7 @@ En cada grupo, los primeros puntos van primero.
   revisión de cada empresa. Google dejará de mostrar su pantalla de aviso, y ya no necesitarás una aplicación de Zoom
   propia.
 - **Más mensajería y reuniones**: Microsoft Teams, tanto mensajes como reuniones, y las llamadas huddle de Slack.
-- **GitHub**: pull requests, commits y releases leídos desde la copia de tu ordenador, y los tableros de GitHub
+- **GitHub**: pull requests, commits y releases leídos desde el almacén local de tu ordenador, y los tableros de GitHub
   Projects.
 
 ### Datos que encajan

@@ -2,42 +2,169 @@
 title: "Úsalo"
 ---
 
-Ejecuta tu primer comando, lee la respuesta desde un script y dale a tu agente los mismos comandos. Cada comando nombra
-la cuenta con la que trabaja, y tu agente solo puede hacer lo que permiten los permisos del perfil.
+Encuentra la incidencia detrás de una pregunta, mira qué sigue abierto en un repositorio y lee un README, desde una
+terminal o pidiéndoselo a tu agente con tus propias palabras. El agente ejecuta los mismos comandos, así que cada
+ejemplo de aquí también es una petición que puedes hacerle.
+
+Las incidencias, los comentarios y los README salen de una copia en tu ordenador, así que las listas y la búsqueda
+responden al momento, incluso sin conexión. Los pull requests, los commits y las releases se leen de GitHub cuando los
+pides. Necesitas un perfil con la sesión iniciada con tu token, como muestra la [instalación](./installation.md).
+
+**En esta página:**
+
+1. [Primero el perfil](#the-profile-comes-first)
+2. [Elige repositorios y cópialos](#choose-repositories-and-copy-them)
+3. [Encuentra incidencias](#find-issues)
+4. [Lee una incidencia](#read-one-issue)
+5. [README](#readmes)
+6. [Pull requests, commits y releases](#pull-requests-commits-and-releases)
+7. [Salida para scripts](#output-for-scripts)
+8. [Agentes](#agents)
 
 ## Primero el perfil
 
-Un perfil es un nombre que eliges para una cuenta. Es la primera palabra de cada comando que usa una cuenta:
+Un perfil es un nombre que eliges para un propietario de GitHub, como `work`. Es la primera palabra de cada comando que
+usa una cuenta:
 
 ```sh
-gthb personal config show
+gthb work issues list
 ```
 
-`GTHB_PROFILE=personal` hace lo mismo para una sesión de la terminal. Nunca se da un perfil por supuesto, ni siquiera
-el único. Un comando sin perfil se detiene con el código de salida 2 y muestra los perfiles de este ordenador.
+`GTHB_PROFILE=work` hace lo mismo para una sesión de la terminal. Nunca se da un perfil por supuesto, ni siquiera el
+único. Un comando sin perfil se detiene con el código de salida 2 y muestra los perfiles de este ordenador.
+
+Un perfil lee un solo propietario, un usuario o una organización, porque un token fine-grained lee los repositorios de
+un solo propietario. Para tus repositorios personales y los de tu empresa, inicia sesión en dos perfiles.
+
+## Elige repositorios y cópialos
+
+`gthb` copia solo los repositorios que eliges:
+
+```sh
+gthb work repos add octo-org/app
+gthb work repos add octo-org/docs
+gthb work repos list
+gthb work sync
+```
+
+`repos add` comprueba con GitHub que el token puede leer el repositorio antes de guardarlo. `repos remove` deja de
+copiar uno: sus incidencias salen de las listas y de la búsqueda, y vuelven cuando lo añades otra vez.
+
+`sync` copia las incidencias con sus comentarios, etiquetas, hitos y responsables, y el README de cada repositorio.
+Después copia los pull requests con sus revisiones y comentarios, los commits, las ramas, los tags y las releases. Los
+pull requests se leen completos en la primera sincronización. Los commits empiezan por los últimos 30 días, y cada
+sincronización posterior llega 30 días más atrás, hasta 90. Cada `sync` posterior trae solo lo que cambió, y un README
+sin cambios no gasta nada de tu límite de peticiones.
+
+`gthb` envía como mucho 60 peticiones por minuto, así que tu propio `gh` y otras herramientas conservan una parte del
+límite de GitHub. Un primer sync grande se detiene antes de su límite de tiempo y lo dice con `complete: false`.
+Ejecuta `sync` otra vez y sigue desde donde se detuvo. Un repositorio que GitHub rechaza aparece en `gaps`, y los demás
+se sincronizan.
+
+`gthb work status` muestra la última sincronización y lo que está pendiente.
+
+## Encuentra incidencias
+
+```sh
+gthb work issues search login token                    # every word, in any order
+gthb work issues search "why does the session expire?"
+gthb work issues list type:unstarted                   # open issues
+gthb work issues list type:completed label:bug
+gthb work issues list assignee:none team:"octo-org/app"  # nobody assigned, one repository
+```
+
+`issues search` busca en las incidencias y los comentarios de la copia. Todas las palabras deben coincidir, en
+cualquier forma, y las palabras entre comillas van juntas como una frase. Después de `sync --embed` también encuentra
+incidencias por significado, con un modelo de embeddings que ya está en tu ordenador.
+
+`issues list` filtra por campos. `gthb` usa los mismos campos que los demás gestores de incidencias de WireCat, así que
+algunos tienen otro nombre en GitHub:
+
+| Campo | En GitHub | Ejemplo |
+| --- | --- | --- |
+| `team:` | el repositorio, entre comillas | `team:"octo-org/app"` |
+| `sprint:` | el hito | `sprint:"v2.4"` |
+| `type:` | abierta o cerrada | `type:unstarted` para abiertas, `type:completed`, `type:canceled` (cerrada como no planificada) o `type:duplicate` |
+| `label:` | una etiqueta | `label:bug` |
+| `assignee:` | el login del primer responsable | `assignee:octocat` o `assignee:none` |
+
+Las listas muestran primero el cambio más reciente, 50 filas por página. `--limit` y `--page` te llevan más allá.
+`labels list`, `milestones list` y `users list` muestran los nombres que aceptan los campos. `states list` muestra los
+cuatro estados que tiene cada repositorio, y `projects list` está vacío para GitHub.
+
+Las incidencias abiertas asignadas a ti se convierten en tus tareas de WireCat en cada `sync`, y se cierran cuando la
+incidencia se cierra o pasa a otra persona. `issues assign octo-org/app#15` convierte cualquier incidencia en tu tarea.
+Esto no cambia nada en GitHub.
+
+## Lee una incidencia
+
+```sh
+gthb work issues show octo-org/app#12
+gthb work issues context octo-org/app#12
+```
+
+`issues show` es la incidencia con su estado, su responsable y sus comentarios. `issues context` es lo que necesita un
+agente para responder sobre ella: la incidencia, sus comentarios más recientes, su hito y sus etiquetas, y una lista
+`missing` de lo que la copia no guarda, como los pull requests que cierran la incidencia y su historial.
+
+## README
+
+```sh
+gthb work repos show octo-org/app                      # description, topics, default branch and README
+gthb work documents list
+gthb work search "release checklist"                   # the READMEs, by words
+```
+
+El README de cada repositorio elegido es un documento de la copia, con el id que muestra `documents list`, como
+`readme-101`. `documents show readme-101` lo imprime, y `documents export readme-101 --output app-readme.md` lo escribe
+en un archivo Markdown. Puedes etiquetar un README, escribir notas sobre él y guardar lo que aprendiste de él, como
+`gthb commands` muestra en `tags`, `notes` y `memories`.
+
+## Pull requests, commits y releases
+
+`sync` guarda los pull requests, las revisiones, los commits y las releases en el almacén de WireCat de tu ordenador,
+pero `gthb` no tiene ningún comando que los liste desde ahí. Para leer uno, usa el grupo `api`: pregunta a GitHub en
+directo, con un comando por cada operación de lectura de GitHub, y necesita la red.
+
+```sh
+gthb work api list                                     # every operation, without calling GitHub
+gthb skill show api                                    # the operations by group, with their commands
+gthb work api pulls list --owner octo-org --repo app --state open
+gthb work api repos list-releases --owner octo-org --repo app
+```
+
+`gthb work api list` y `gthb skill show api` nombran el comando para pull requests, revisiones, commits y releases, y
+`--help` después de un comando muestra sus opciones, como `--owner octo-org` y `--repo app`. El grupo `api` solo lee,
+y deja fuera todo lo que devuelve código o un secreto, como recoge la página de
+[seguridad](./security.md#what-the-api-group-leaves-out).
 
 ## Salida para scripts
 
 Todos los comandos salvo `mcp serve` en stdin y stdout aceptan `--json` e imprimen un único valor JSON en stdout. Los
 errores salen en JSON por stderr, con un código para decidir qué hacer. La
-[referencia de comandos](./commands.md) recoge los códigos.
+[referencia de comandos](./commands.md#exit-codes) recoge los códigos.
 
 ## Agentes
 
-`gthb skill install` deja la skill de la herramienta donde la buscan Claude Code, Codex, Gemini CLI y OpenClaw.
-`gthb skill install --for hermes` además añade esa carpeta a los ajustes de Hermes Agent, así que un `skill install`
-sin más deja fuera a Hermes. `gthb personal mcp serve` sirve los comandos del perfil por MCP, en stdin y stdout:
+`gthb skill install` deja la skill de la herramienta donde la buscan Claude Code, Codex, Gemini CLI y OpenClaw. Un
+agente con terminal ejecuta entonces `gthb` por sí mismo. `gthb skill install --for hermes` además añade esa carpeta a
+los ajustes de Hermes Agent, así que un `skill install` sin más deja fuera a Hermes.
+
+Una aplicación sin terminal, como Claude Desktop o Cursor, se conecta por MCP. `mcp config` imprime la entrada que
+pegas en sus ajustes, y `mcp add` configura Claude Code o Codex de la misma forma:
 
 ```sh
-claude mcp add gthb -- gthb personal mcp serve
+gthb work mcp config                                   # the entry for Claude Desktop, Cursor and others
+gthb work mcp add claude-code --allow-writes           # or codex
+gthb work mcp check                                    # the tools the agent gets
 ```
 
-El servidor ofrece todos los comandos, también los que escriben. Los permisos del perfil deciden cuáles se ejecutan,
-como explican los [ajustes](./configuration.md#permissions).
+`gthb` solo lee GitHub, así que un agente por MCP no puede cambiar nada allí. Aun así puede escribir en la copia de tu
+ordenador, como notas y etiquetas, y por eso `mcp add` pide `--allow-writes`. Para mantener a un agente lejos de la API
+en directo, deniega el grupo: `gthb work config set permissions.api deny`.
 
-Para ChatGPT y Claude en el navegador,
-`gthb personal mcp serve --http --public-url https://laptop.example.ts.net` escucha en `127.0.0.1` (puerto 8765, o
-`--port`) detrás de tu propio túnel. Una app del navegador inicia sesión con un código de un solo uso que imprime el
-comando. `gthb personal mcp revoke` termina todas las sesiones. `gthb personal mcp server start` ejecuta el mismo
-servidor en segundo plano, `mcp server status` muestra su puerto, el código de acceso y las apps conectadas, y
-`mcp server stop` lo detiene.
+Para ChatGPT y Claude en el navegador, necesitas tu propio túnel a este ordenador, como Tailscale Funnel, y su
+dirección pública. `gthb work mcp server start --public-url` con esa dirección sirve el perfil en `127.0.0.1` detrás
+del túnel. Una app del navegador inicia sesión con un código de un solo uso que imprime el comando.
+`mcp server status` muestra la dirección, el código de acceso y las apps conectadas, `mcp server stop` detiene el
+servidor y `gthb work mcp revoke` termina todas las sesiones.
