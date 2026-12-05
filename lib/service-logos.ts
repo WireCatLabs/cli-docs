@@ -18,6 +18,7 @@ export const serviceLogos: Record<string, string> = {
   amo: "amocrm.png",
   wordpress: "wordpress.svg",
   linear: "linear.svg",
+  gthb: "github.svg",
   attio: "attio.png",
   hubspot: "hubspot.png",
   beeline: "beeline.svg",

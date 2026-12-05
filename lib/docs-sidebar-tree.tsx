@@ -83,6 +83,7 @@ import {
   Wrench,
 } from "lucide-react"
 import { ServiceLogo } from "../components/brand-icons"
+import { betaLabel, betaTools } from "./beta-tools"
 import { commandGroupCopy, commandGroups, commandLanguage } from "./command-groups"
 import { readerGuide } from "./reader-guides"
 import { serviceLogos } from "./service-logos"
@@ -352,9 +353,19 @@ export function unifiedDocsTree(tree: Root, lang = "en"): Root {
     if (node.type === "folder") {
       const tool = folderTool(node) ?? ""
       const Icon = folderIcons[tool as keyof typeof folderIcons] ?? FolderOpen
+      const name = folderNames[tool]?.[lang] ?? node.name
       return {
         ...node,
-        name: folderNames[tool]?.[lang] ?? node.name,
+        name: betaTools[tool] ? (
+          <>
+            {name}{" "}
+            <span data-beta-badge className="ms-1.5 rounded-full border px-1.5 text-[0.65rem] text-fd-muted-foreground">
+              {betaLabel[lang] ?? betaLabel.en}
+            </span>
+          </>
+        ) : (
+          name
+        ),
         root: false,
         defaultOpen: false,
         icon: node.icon ?? serviceLogo(tool) ?? <Icon aria-hidden="true" />,
