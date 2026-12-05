@@ -28,8 +28,11 @@ Las herramientas:
 - **[bitrix24-mcp-server](https://github.com/gunnit/bitrix24-mcp-server)**: el servidor MCP de código abierto con
   más estrellas que cubre todo el CRM (35 estrellas, último cambio en julio de 2025).
 
-`b24`, Vibecode MCP y bitrix24-mcp-server llaman a la API REST del portal. Un portal en la nube la tiene con un plan
-de pago de la línea Vibe+ o durante una prueba de 15 días, y los planes Essentials no la incluyen
+`b24`, Vibecode MCP y bitrix24-mcp-server llaman a la API REST del portal. Un portal en la nube de la zona .ru
+necesita para ello la suscripción "BitrixGPT + Маркетплейс", disponible en los planes de pago
+([ayuda de Bitrix24, en ruso](https://helpdesk.bitrix24.ru/open/27018478/)).
+La documentación internacional de Bitrix24 da la API REST a los planes Vibe+ y a la prueba de 15 días, no a los
+planes Essentials
 ([la página de Bitrix24](https://apidocs.bitrix24.com/first-steps/access-to-rest-api.html)).
 La app de Zapier también funciona solo con planes de pago ([su ficha](https://www.bitrix24.pl/apps/app/integrations24.zapierbitrix24crm/)).
 
@@ -76,7 +79,7 @@ Las marcas salen de la documentación, las fichas en catálogos y el código de 
 |---|---|---|---|---|---|
 | Instalar | npm, Node 22.16+ o 24+ | npm, Node 20.18.1+ en [su paquete](https://unpkg.com/@bitrix24/mcp-vibecode-api@3.4.1/package.json), 18+ en su documentación | nada: alojado | desde el Bitrix24 Market | desde el código |
 | Licencia | Apache-2.0 | MIT | servicio cerrado | servicio cerrado | MIT en `package.json`, sin archivo de licencia |
-| Precio | gratis, con un plan Vibe+ de Bitrix24 | gratis, con un plan Vibe+ de Bitrix24 | dos tareas de Zapier por llamada, con un plan de pago de Bitrix24 | gratis, con extras de pago | gratis, con un plan Vibe+ de Bitrix24 |
+| Precio | gratis, con acceso a la API REST | gratis, con acceso a la API REST | dos tareas de Zapier por llamada, con un plan de pago de Bitrix24 | gratis, con extras de pago | gratis, con acceso a la API REST |
 
 Notas sobre la columna de `b24`:
 

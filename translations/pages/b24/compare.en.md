@@ -25,8 +25,10 @@ The tools:
 - **[bitrix24-mcp-server](https://github.com/gunnit/bitrix24-mcp-server)**: the most starred open-source MCP server
   that covers the whole CRM (35 stars, last change July 2025).
 
-`b24`, Vibecode MCP and bitrix24-mcp-server call the portal's REST API. A cloud portal has it on a paid plan of the
-Vibe+ line, or for a 15-day trial, and the Essentials plans do not include it
+`b24`, Vibecode MCP and bitrix24-mcp-server call the portal's REST API. A cloud portal in the .ru zone needs the
+"BitrixGPT + Маркетплейс" subscription for it, available on paid plans
+([Bitrix24's help, in Russian](https://helpdesk.bitrix24.ru/open/27018478/)).
+Bitrix24's international docs give the REST API to the Vibe+ plans and the 15-day trial, not to the Essentials plans
 ([Bitrix24's page](https://apidocs.bitrix24.com/first-steps/access-to-rest-api.html)).
 The Zapier app also works with paid plans only ([its listing](https://www.bitrix24.pl/apps/app/integrations24.zapierbitrix24crm/)).
 
@@ -73,7 +75,7 @@ than its pages say.
 |---|---|---|---|---|---|
 | Install | npm, Node 22.16+ or 24+ | npm, Node 20.18.1+ in [its package](https://unpkg.com/@bitrix24/mcp-vibecode-api@3.4.1/package.json), 18+ in its docs | none: hosted | from the Bitrix24 Market | from source |
 | Licence | Apache-2.0 | MIT | closed service | closed service | MIT in `package.json`, no licence file |
-| Price | free, on a Bitrix24 Vibe+ plan | free, on a Bitrix24 Vibe+ plan | two Zapier tasks per call, on a paid Bitrix24 plan | free, with paid extras | free, on a Bitrix24 Vibe+ plan |
+| Price | free, with REST API access | free, with REST API access | two Zapier tasks per call, on a paid Bitrix24 plan | free, with paid extras | free, with REST API access |
 
 Notes on the `b24` column:
 

@@ -9,8 +9,9 @@ permitas.
 
 Tu agente puede decirte qué negociaciones están atascadas en "Quote sent", qué cambió en el CRM durante la noche, o
 cómo fue el embudo Sales en los últimos 30 días y por qué se perdieron negociaciones. Responde con la negociación, su
-importe y su responsable. Necesitas un plan de Bitrix24 que incluya la API REST, que es como los programas hablan con
-el portal.
+importe y su responsable. Necesitas acceso a la API REST del portal, que es como los programas hablan con
+él. En la zona .ru viene con la suscripción "BitrixGPT + Маркетплейс" en un plan de pago; la documentación
+internacional de Bitrix24 la asocia a los planes Vibe+ ([detalles](#limits)).
 
 **En esta página:**
 
@@ -138,7 +139,11 @@ Necesitas Node.js 22.16 o una versión 22.x posterior, o Node.js 24 o posterior.
 ## Límites
 
 - Probado en Bitrix24 en la nube. Un portal en un servidor propio no está probado.
-- La API REST viene con los planes Vibe+ de Bitrix24 y la prueba de 15 días, no con los planes Essentials
+- Bitrix24 en la nube de la zona .ru necesita la suscripción "BitrixGPT + Маркетплейс" para la API REST, los
+  webhooks y las aplicaciones locales. Está disponible en los planes de pago
+  ([ayuda de Bitrix24, en ruso](https://helpdesk.bitrix24.ru/open/27018478/)).
+- La documentación internacional de Bitrix24 da la API REST a los portales en la nube con los planes Vibe+ y la
+  prueba de 15 días, no con los planes Essentials
   ([página de Bitrix24](https://apidocs.bitrix24.com/first-steps/access-to-rest-api.html)).
 - Los contactos, las empresas, los productos y los empleados se leen del portal cada vez, así que necesitan internet.
 
