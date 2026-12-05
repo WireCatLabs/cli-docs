@@ -1,7 +1,7 @@
 ---
 title: Cómo una versión borró tg y max de mi ordenador, y por qué nadie se enteró
 description: Una versión publicada de noche reinstaló max con pnpm, npm respondió 404, y max y tg desaparecieron de la carpeta global. En la misma semana el resumen diario falló 3 veces más por otras causas sin avisar. Qué cambié para que estos fallos se vean al momento.
-date: 2026-12-05
+date: 2026-11-27
 tags: [cli, telegram]
 cover: ./cover.jpg
 coverAlt: "Un soporte de madera oscura con herramientas finas de latón, con dos huecos vacíos en el medio. A la derecha, un timbre de mesa de latón con su badajo suelto sobre la mesa, y un hilo violeta que llega hasta él desde los huecos vacíos"

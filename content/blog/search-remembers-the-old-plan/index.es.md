@@ -1,7 +1,7 @@
 ---
 title: La búsqueda recuerda el plan viejo mejor que el nuevo
 description: "Cuando un plan cambiaba, la búsqueda de WireCat ponía primero la versión vieja en 13 de 20 preguntas. Por qué pasa, por qué no ordené por fecha, cómo la corrección ahora aparece justo debajo del registro viejo y qué hizo falta para las preguntas que nombran a una persona."
-date: 2026-12-07
+date: 2026-12-05
 tags: [search, benchmarks, ai-agents]
 cover: ./cover.jpg
 coverAlt: "Un billete de papel viejo rasgado de lado a lado, con un billete nuevo violeta sujeto justo debajo con un clip y atado a él con un hilo violeta. Una lupa de latón sobre el billete viejo."
