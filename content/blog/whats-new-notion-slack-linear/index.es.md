@@ -18,9 +18,9 @@ Lo más nuevo está en Linear, que tiene la versión 0.9.0. Notion y Slack apren
 Una tarea ahora se crea ya con fecha límite e hito (milestone), y los hitos se pueden listar y crear:
 
 ```sh
-linear work issues create --title "Write the upgrade guide" --assignee ada@example.com --due 2026-12-10
-linear work milestones create --title "Beta" --project "Billing revamp" --due 2026-12-10
-linear work issues list milestone:"Beta" due:none
+lnr work issues create --title "Write the upgrade guide" --assignee ada@example.com --due 2026-12-10
+lnr work milestones create --title "Beta" --project "Billing revamp" --due 2026-12-10
+lnr work issues list milestone:"Beta" due:none
 ```
 
 La fecha límite puede ser un día, `today` o `3d`, y la lista busca tareas por día, por un rango o sin fecha (`due:none`). Y en los filtros y al escribir tareas, donde antes hacía falta un id, ahora vale un nombre: un usuario, el nombre de una persona o parte del nombre de un proyecto, si solo un proyecto lo tiene. El agente ya no tiene que buscar primero un id para dar una tarea a un compañero en el proyecto correcto.
@@ -28,21 +28,21 @@ La fecha límite puede ser un día, `today` o `3d`, y la lista busca tareas por 
 Los documentos de Linear antes solo se copiaban a tu ordenador y se encontraban buscando. Ahora el agente puede escribirlos, `documents create` y `documents update`, y la respuesta trae el enlace al documento:
 
 ```sh
-linear work documents create --title "Upgrade notes" --project "Billing revamp" --text "# Notes"
+lnr work documents create --title "Upgrade notes" --project "Billing revamp" --text "# Notes"
 ```
 
 Desde 0.8.3 una tarea guarda también los enlaces que puso la integración de Linear con GitHub (rama, PR, commits) y sus relaciones con otras tareas, así que el agente ve qué PR están ligados a una tarea. Y una clave como `ENG-214` en un mensaje, una nota o un documento ahora enlaza a la propia tarea.
 
-linear envía tareas, comentarios y documentos sin preguntar, por defecto son `allow`. Para ver qué iría a Linear, usa `--dry-run`, y no se envía nada. Desde 0.9.0 además da un error cuando la copia no tiene ese id o nombre, en vez de decir que todo salió bien. El agente no puede dar una tarea a nadie más que a ti hasta que lo permitas, y ahora eso vale también para las peticiones directas a `api`:
+lnr envía tareas, comentarios y documentos sin preguntar, por defecto son `allow`. Para ver qué iría a Linear, usa `--dry-run`, y no se envía nada. Desde 0.9.0 además da un error cuando la copia no tiene ese id o nombre, en vez de decir que todo salió bien. El agente no puede dar una tarea a nadie más que a ti hasta que lo permitas, y ahora eso vale también para las peticiones directas a `api`:
 
 ```sh
-linear work config set permissions.issues.assign-others allow
+lnr work config set permissions.issues.assign-others allow
 ```
 
 Borrar y archivar preguntan por defecto (`ask`). Pero por MCP no hay nadie que responda, y allí `ask` deja pasar el comando. Si el agente no debe borrar nada en Linear, prohíbelo con una sola clave. El agente no puede aflojar los permisos él mismo, ese `config set` solo funciona desde tu propia terminal:
 
 ```sh
-linear work config set permissions.linear.delete deny
+lnr work config set permissions.linear.delete deny
 ```
 
 ## Notion: corregir parte de una página sin pisar a nadie
@@ -95,8 +95,8 @@ Si no hay un comando para lo que necesitas, `slk personal api` tiene un comando 
 
 ## Cómo actualizar
 
-En WireCat Desktop pulsa Actualizar todo en la página Herramientas. En la terminal, `linear upgrade`, `notion upgrade` y `slk upgrade`. Todo lo nuevo de Linear está en 0.9.0, salvo los enlaces de GitHub y los enlaces tipo `ENG-214`, que están en 0.8.3.
+En WireCat Desktop pulsa Actualizar todo en la página Herramientas. En la terminal, `lnr upgrade`, `notion upgrade` y `slk upgrade`. El comando de Linear es `lnr` desde 0.10.0, y `linear` dejó de funcionar en 0.11.0. Si tu versión es anterior a 0.10.0, ejecuta `linear upgrade` una vez. Todo lo nuevo de Linear está en 0.9.0, salvo los enlaces de GitHub y los enlaces tipo `ENG-214`, que están en 0.8.3.
 
-Más en la documentación de [Linear](/es/docs/linear), [Notion](/es/docs/notion) y [Slack](/es/docs/slk) y en los CHANGELOG de [linear](https://github.com/WireCatLabs/linear-cli/blob/main/CHANGELOG.md), [notion](https://github.com/WireCatLabs/notion-cli/blob/main/CHANGELOG.md) y [slk](https://github.com/WireCatLabs/slack-cli/blob/main/CHANGELOG.md).
+Más en la documentación de [Linear](/es/docs/linear), [Notion](/es/docs/notion) y [Slack](/es/docs/slk) y en los CHANGELOG de [lnr](https://github.com/WireCatLabs/linear-cli/blob/main/CHANGELOG.md), [notion](https://github.com/WireCatLabs/notion-cli/blob/main/CHANGELOG.md) y [slk](https://github.com/WireCatLabs/slack-cli/blob/main/CHANGELOG.md).
 
 Si tu agente ya escribe en estos servicios, cuéntame en [Discord](https://discord.gg/DebENqbRrJ) qué le falta.
