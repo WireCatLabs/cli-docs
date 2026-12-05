@@ -19,20 +19,20 @@ Cada día a las 18:00, hora de Madrid, arranca en mi portátil el timer del resu
 
 ## 4 fallos en 5 días
 
-| Fecha | Qué falló | Por qué |
+| Día | Qué falló | Por qué |
 | --- | --- | --- |
-| 29 nov | el resumen salió en Discord, los textos para Telegram y X se perdieron | `spawnSync tg ENOENT`: el PATH del servicio tenía la carpeta de nvm, y tg ya vivía en la de pnpm |
-| 1 dic | el resumen no se ejecutó | `git pull` por ssh, y el agente ssh se negó a firmar |
-| 2 dic | el resumen no se ejecutó | el mismo `git pull` se colgó, y systemd lo mató a los 30 minutos |
-| 3 dic, de noche | desaparecieron `max` y `tg` | la versión 0.129.2 de max-cli reinstaló max con pnpm y recibió un 404 |
+| 1 | el resumen salió en Discord, los textos para Telegram y X se perdieron | `spawnSync tg ENOENT`: el PATH del servicio tenía la carpeta de nvm, y tg ya vivía en la de pnpm |
+| 3 | el resumen no se ejecutó | `git pull` por ssh, y el agente ssh se negó a firmar |
+| 4 | el resumen no se ejecutó | el mismo `git pull` se colgó, y systemd lo mató a los 30 minutos |
+| 5, de noche | desaparecieron `max` y `tg` | la versión 0.129.2 de max-cli reinstaló max con pnpm y recibió un 404 |
 
-El primero es el más sencillo. tg se mudó de la carpeta de nvm a `~/.local/share/pnpm`, y el PATH de un servicio se escribe al instalarlo, así que el servicio ya no veía tg. El 1 de diciembre arreglé la instalación, ahora siempre añade la carpeta de pnpm al PATH, y volví a instalar el servicio. Pero el sistema nunca dijo que Discord ya tenía el post y el texto en ruso se había perdido, solo estaba en el journal.
+El primero es el más sencillo. tg se mudó de la carpeta de nvm a `~/.local/share/pnpm`, y el PATH de un servicio se escribe al instalarlo, así que el servicio ya no veía tg. Un par de días después arreglé la instalación, ahora siempre añade la carpeta de pnpm al PATH, y volví a instalar el servicio. Pero el sistema nunca dijo que Discord ya tenía el post y el texto en ruso se había perdido, solo estaba en el journal.
 
-Las filas 2 y 3 son el mismo `git pull`. El resumen tiene su propia copia del repositorio y la actualiza antes de cada ejecución. Se actualizaba por ssh, y el 1 de diciembre el agente ssh simplemente se negó (`agent refused operation`). El 2 de diciembre el pull no respondió nada y se quedó colgado hasta que systemd lo mató por `TimeoutStartSec=30min`. Esos dos días no hubo resumen.
+Las filas 2 y 3 son el mismo `git pull`. El resumen tiene su propia copia del repositorio y la actualiza antes de cada ejecución. Se actualizaba por ssh, y la primera vez el agente ssh simplemente se negó (`agent refused operation`). Al día siguiente el pull no respondió nada y se quedó colgado hasta que systemd lo mató por `TimeoutStartSec=30min`. Esos dos días no hubo resumen.
 
 ## Cómo una versión borró tg y max
 
-El 3 de diciembre a las 00:56 UTC se publicó max-cli 0.129.2. Tras publicar, el script de versión de max-cli instala la nueva versión de forma global, para que mi ordenador tenga el max nuevo enseguida. 3 minutos después ejecutó `pnpm add -g @wirecat/max-cli@0.129.2` y recibió esto:
+La noche siguiente, a las 00:56 UTC, se publicó max-cli 0.129.2. Tras publicar, el script de versión de max-cli instala la nueva versión de forma global, para que mi ordenador tenga el max nuevo enseguida. 3 minutos después ejecutó `pnpm add -g @wirecat/max-cli@0.129.2` y recibió esto:
 
 ```text
 Packages: +6 -5
@@ -51,7 +51,7 @@ Si instalas algo de forma global justo después de `npm publish`, yo haría lo m
 
 Las 4 veces systemd escribió el error en el journal, pero nadie abría el journal, y desde fuera una tarea con `Failed with result 'exit-code'` parece igual que una que funcionó.
 
-Además, el 3 de diciembre tocaba el post del sitio sobre WireCat Desktop 0.12. No estaba fusionado, así que por la mañana no estaba en el sitio, y tampoco nada lo recordó. Ese mismo día falló el Deploy programado del sitio. El post se fusionó y salió solo por la tarde. Antes de la fusión ya estaba claro que siempre nos saltamos posts y anuncios, y decidí que los posts salieran a su hora.
+Además, ese mismo día tocaba el post del sitio sobre WireCat Desktop 0.12. No estaba fusionado, así que por la mañana no estaba en el sitio, y tampoco nada lo recordó. Ese mismo día falló el Deploy programado del sitio. El post se fusionó y salió solo por la tarde. Antes de la fusión ya estaba claro que siempre nos saltamos posts y anuncios, y decidí que los posts salieran a su hora.
 
 ## Qué avisa ahora de sí mismo
 
@@ -61,7 +61,7 @@ Además, el 3 de diciembre tocaba el post del sitio sobre WireCat Desktop 0.12. 
 
 **Los textos ya no se pierden.** Si Discord ya tiene el post y los Mensajes guardados fallaron, los textos para Telegram y X se guardan en `~/.local/state/wirecat-digest/telegram-<fecha>.md`, y el mensaje de error nombra ese archivo.
 
-El primer aviso real no llegó a ningún sitio. El 3 de diciembre a las 17:00, hora de Madrid, la comprobación de posts quiso mostrar una lista que empezaba con `- `, y `notify-send` lo leyó como una opción suya. Y a Telegram no llegó, porque tg aún no había vuelto. Solo quedó la línea del log, con `NOT SENT` para los dos, o sea que el log hizo justo aquello para lo que se añadió. El arreglo es `--` antes del título y del texto, un clásico.
+El primer aviso real no llegó a ningún sitio. Ese mismo día a las 17:00, hora de Madrid, la comprobación de posts quiso mostrar una lista que empezaba con `- `, y `notify-send` lo leyó como una opción suya. Y a Telegram no llegó, porque tg aún no había vuelto. Solo quedó la línea del log, con `NOT SENT` para los dos, o sea que el log hizo justo aquello para lo que se añadió. El arreglo es `--` antes del título y del texto, un clásico.
 
 ## El calendario de posts y un Deploy con horas de retraso
 
@@ -69,9 +69,9 @@ Los posts viven ahora en una sola tabla, `CALENDAR.md`, cada uno con su fecha, s
 
 Una comprobación aparte lee la tabla. Mira la rama main del sitio y el propio wirecat.dev y me escribe, por ejemplo si el post de mañana no está fusionado, o está fusionado pero no está en el sitio, o si toca publicar los avances, y si falló el Deploy programado. La comprobación no publica nada, solo avisa.
 
-Al principio se ejecutaba una vez al día, a las 07:30. Pero el Deploy programado del sitio tiene un cron de 05:17 UTC, y del 27 de noviembre al 1 de diciembre arrancó a las 15:05, 14:12, 14:15, 16:55 y 23:53 UTC. GitHub [no promete](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) arrancar los horarios al minuto, con carga se retrasan, pero esto es hasta 18 horas y media tarde. Con una sola comprobación a las 07:30 casi cada post parecería "fusionado pero no en el sitio", y el aviso de los avances llegaría un día tarde. Así que ahora hay 4 comprobaciones, a las 07:30, 10:30, 14:30 y 18:30, hora de Madrid, y escribe solo cuando su lista cambió ese día. Para un post fusionado que no ha salido, da el comando que lanza un Deploy a mano.
+Al principio se ejecutaba una vez al día, a las 07:30. Pero el Deploy programado del sitio tiene un cron de 05:17 UTC, y 5 días seguidos arrancó a las 15:05, 14:12, 14:15, 16:55 y 23:53 UTC. GitHub [no promete](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) arrancar los horarios al minuto, con carga se retrasan, pero esto es hasta 18 horas y media tarde. Con una sola comprobación a las 07:30 casi cada post parecería "fusionado pero no en el sitio", y el aviso de los avances llegaría un día tarde. Así que ahora hay 4 comprobaciones, a las 07:30, 10:30, 14:30 y 18:30, hora de Madrid, y escribe solo cuando su lista cambió ese día. Para un post fusionado que no ha salido, da el comando que lanza un Deploy a mano.
 
-El 4 de diciembre ya funcionó. A las 07:30 la comprobación escribió que el post del día no estaba fusionado y que el Deploy programado había fallado, y a las 11 de la mañana el post ya estaba en el sitio.
+Al día siguiente ya funcionó. A las 07:30 la comprobación escribió que el post del día no estaba fusionado y que el Deploy programado había fallado, y a las 11 de la mañana el post ya estaba en el sitio.
 
 ## Lo que no comprobé
 
