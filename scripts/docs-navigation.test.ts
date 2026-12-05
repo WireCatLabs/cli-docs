@@ -249,20 +249,23 @@ describe("tool folders in the sidebar", () => {
     expect(gcal.name).toBe("gcal")
   })
 
-  it("puts Linear in an open Issue trackers group, keeping its URL", () => {
+  it("puts Linear and GitHub in an open Issue trackers group, keeping their URLs", () => {
     const folder = (tool: string): Node => ({
       type: "folder",
       name: tool,
       index: { type: "page", name: tool, url: `/ru/docs/${tool}` },
       children: [],
     })
-    const tree = unifiedDocsTree({ name: "Docs", children: [folder("wordpress"), folder("linear")] }, "ru")
+    const tree = unifiedDocsTree(
+      { name: "Docs", children: [folder("wordpress"), folder("linear"), folder("gthb")] },
+      "ru",
+    )
     const [, group] = tree.children
     expect(group.type === "folder" && !group.index && group.defaultOpen).toBe(true)
     expect(group.name).toBe("Трекеры задач")
     expect(
       group.type === "folder" && group.children.map((child) => child.type === "folder" && child.index?.url),
-    ).toEqual(["/ru/docs/linear"])
+    ).toEqual(["/ru/docs/linear", "/ru/docs/gthb"])
   })
 
   it("puts WordPress in an open Sites and blogs group, keeping its URL", () => {

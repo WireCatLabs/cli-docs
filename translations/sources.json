@@ -557,5 +557,19 @@
   "files/troubleshooting.ru": "d8838658dd7709bcae7cb65ec0bcf5e0e6aea42fa5c29692875dfb9b0ae4fc71",
   "files/troubleshooting.es": "d8838658dd7709bcae7cb65ec0bcf5e0e6aea42fa5c29692875dfb9b0ae4fc71",
   "files/usage.ru": "0e8b79c85c155d5a1fa00562fe2f86339e3fef28d57b1b474893d1c592d015bf",
-  "files/usage.es": "0e8b79c85c155d5a1fa00562fe2f86339e3fef28d57b1b474893d1c592d015bf"
+  "files/usage.es": "0e8b79c85c155d5a1fa00562fe2f86339e3fef28d57b1b474893d1c592d015bf",
+  "gthb/installation.ru": "7194f1dc34fad8bf1667f759fa5506c38c25ac12ed72b92bba9a0b68f3ba0cad",
+  "gthb/installation.es": "7194f1dc34fad8bf1667f759fa5506c38c25ac12ed72b92bba9a0b68f3ba0cad",
+  "gthb/usage.ru": "5de549865472f016b30a47df951a15add38a736e7d2c84ad7ede48e654dc9d6f",
+  "gthb/usage.es": "5de549865472f016b30a47df951a15add38a736e7d2c84ad7ede48e654dc9d6f",
+  "gthb/configuration.ru": "c1b4ecc24f8d5591b9de9c8d3bfe2e5a539d3d8ff3db0dfebf60219bc387c8b4",
+  "gthb/configuration.es": "c1b4ecc24f8d5591b9de9c8d3bfe2e5a539d3d8ff3db0dfebf60219bc387c8b4",
+  "gthb/troubleshooting.ru": "396e21d61d9f286333a0bf57847c3c661725694885a6b84a0d6e07feca43a124",
+  "gthb/troubleshooting.es": "396e21d61d9f286333a0bf57847c3c661725694885a6b84a0d6e07feca43a124",
+  "gthb/security.ru": "b08e03b52588aa0175369b90ebbb2a04cf60982ad3336755da77ea9f064b97a0",
+  "gthb/security.es": "b08e03b52588aa0175369b90ebbb2a04cf60982ad3336755da77ea9f064b97a0",
+  "gthb/changelog.ru": "fbfff4cd8815882e16147ed9357ff5aec0c132783416d8ad4560f6044b26c7b2",
+  "gthb/changelog.es": "fbfff4cd8815882e16147ed9357ff5aec0c132783416d8ad4560f6044b26c7b2",
+  "gthb/commands.ru": "f2531756f44b941b6218e79d13e4cf4aa632104fdc18e7aef923cb3ef038e5ea",
+  "gthb/commands.es": "f2531756f44b941b6218e79d13e4cf4aa632104fdc18e7aef923cb3ef038e5ea"
 }

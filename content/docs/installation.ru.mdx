@@ -72,6 +72,7 @@ Linux. Оно устанавливает и обновляет эти инстр
 | Звонки Облачной АТС Билайн | [Подключить Билайн](./beeline.mdx#установка): установить из npm на свой компьютер и подключить АТС |
 | Свой сайт на WordPress | [Установить WordPress](./wordpress/installation.md) через WireCat Desktop или из npm, затем создать пароль приложения в своем профиле WordPress и войти с ним |
 | Рабочее пространство Linear | [Установить Linear](./linear/installation.md) через WireCat Desktop или из npm, затем создать персональный API-ключ в настройках Linear и войти с ним |
+| Репозитории GitHub | [Установить GitHub](./gthb/installation.md) из npm, затем [создать токен только для чтения и скопировать репозитории](./gthb/index.md#создайте-токен-только-для-чтения). В WireCat Desktop его пока нет |
 
 У каждой инструкции свои команды, вход и исправление ошибок. Общего файла с ключами для всех
 инструментов нет.
@@ -203,9 +204,10 @@ pnpm add -g @wirecat/tg-cli @wirecat/whatsapp-cli @wirecat/max-cli
   [Первый импорт Drive](./drive/usage.md).
 - **Встречи:** получить или импортировать одну расшифровку и прочитать фрагмент со ссылкой.
   [Первый результат Zoom](./zm/installation.md#check-your-first-result).
-- **CRM, Slack, Notion, Linear или WordPress:** запустить `sync` инструмента и спросить про одну знакомую сделку,
-  ветку, страницу, тикет или пост. [Битрикс24](./b24/usage.md#sync) · [Slack](./slk/index.md) ·
-  [Notion](./notion/index.md) · [Linear](./linear/index.md) · [WordPress](./wordpress/usage.md#sync).
+- **CRM, Slack, Notion, Linear, GitHub или WordPress:** запустить `sync` инструмента и спросить про одну знакомую
+  сделку, ветку, страницу, тикет или пост. [Битрикс24](./b24/usage.md#sync) · [Slack](./slk/index.md) ·
+  [Notion](./notion/index.md) · [Linear](./linear/index.md) · [GitHub](./gthb/index.md) ·
+  [WordPress](./wordpress/usage.md#sync).
 
 Успех — команда доступна, подключен нужный источник, сохранены полезные данные и агент может
 на них сослаться. При пустом ответе проверьте даты и отсутствующие или непрочитанные файлы.

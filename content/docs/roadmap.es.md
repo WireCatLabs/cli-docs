@@ -63,6 +63,8 @@ Los equipos llegarán más tarde. Seis objetivos llevan hasta ahí:
   mensajes.
 - **[HubSpot](./hubspot/index.md)**: tus negociaciones con sus contactos y empresas, y lo que cambió desde ayer.
 - **[Slack](./slk/index.md)**: tus canales, mensajes directos e hilos, con todo lo no leído en una respuesta.
+- **[GitHub](./gthb/index.md)**: las incidencias y los README de los repositorios que eliges sin conexión, de solo
+  lectura, y la incidencia asignada a ti guardada como tu tarea.
 - **[Google Meet](./google-meet.mdx)**: tus llamadas con quién se unió y la transcripción, guardadas después de que
   Google las borre.
 - **[Contactos en WireCat Desktop](./desktop/contacts.mdx)**: cada persona una sola vez, con sus cuentas de Telegram,
@@ -93,7 +95,8 @@ En cada grupo, los primeros puntos van primero.
   revisión de cada empresa. Google dejará de mostrar su pantalla de aviso, y ya no necesitarás una aplicación de Zoom
   propia.
 - **Más mensajería y reuniones**: Microsoft Teams, tanto mensajes como reuniones, y las llamadas huddle de Slack.
-- **GitHub**: descripciones de pull requests, issues y proyectos.
+- **GitHub**: pull requests, commits y releases leídos desde el almacén local de tu ordenador, y los tableros de GitHub
+  Projects.
 
 ### Datos que encajan
 
@@ -160,5 +163,6 @@ En cada grupo, los primeros puntos van primero.
 - [Hoja de ruta de wcat](./wcat/roadmap.md)
 - [Hoja de ruta de WhatsApp](./wa/roadmap.md)
 - [Hoja de ruta de Slack](./slk/roadmap.md)
+- [Hoja de ruta de GitHub](./gthb/roadmap.md)
 
 Para proponer una fuente o función, abre un issue en el repositorio de GitHub de la herramienta.

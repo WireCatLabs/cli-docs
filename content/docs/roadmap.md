@@ -62,6 +62,8 @@ later. Six goals lead there:
 - **[Attio](./attio/index.md)**: your deals and the people and companies they name, searchable next to your messages.
 - **[HubSpot](./hubspot/index.md)**: your deals with their contacts and companies, and what changed since yesterday.
 - **[Slack](./slk/index.md)**: your channels, DMs and threads, with everything unread in one answer.
+- **[GitHub](./gthb/index.md)**: the issues and READMEs of the repositories you choose offline, read-only, and an
+  issue assigned to you kept as your task.
 - **[Google Meet](./google-meet.mdx)**: your calls with who joined and the transcript, kept after Google deletes them.
 - **[Contacts in WireCat Desktop](./desktop/contacts.mdx)**: each person once, with their accounts in Telegram, mail and
   your CRM, and bots and companies kept apart.
@@ -90,7 +92,7 @@ The first items in each group come first.
 - **Verified sign-in apps**: WireCat's apps for Google, Microsoft and Zoom pass each company's review. Google stops
   showing its warning screen, and you no longer need a Zoom app of your own.
 - **More messengers and meetings**: Microsoft Teams for messages and meetings, and Slack huddles.
-- **GitHub**: pull request descriptions, issues and projects.
+- **GitHub**: pull requests, commits and releases read from the local store on your computer, and GitHub Projects boards.
 
 ### Data that lines up
 
@@ -155,5 +157,6 @@ The first items in each group come first.
 - [wcat roadmap](./wcat/roadmap.md)
 - [WhatsApp roadmap](./wa/roadmap.md)
 - [Slack roadmap](./slk/roadmap.md)
+- [GitHub roadmap](./gthb/roadmap.md)
 
 To suggest a source or feature, open an issue in the tool’s GitHub repository.

@@ -1,7 +1,7 @@
 {
   "amo": {
-    "version": "0.8.0",
-    "manifestSha256": "2f973f1a6dc5668ec81ce55f38f3be6ce9e630f828a4e1fcd07aacf5073f2a36",
+    "version": "0.8.5",
+    "manifestSha256": "9b43f77a6aace54a8a57c62c2cff3d7861d1028251bcce70a522f9c23e465ebe",
     "bin": "wcat-amo",
     "bins": ["amo", "wcat-amo"],
     "desktop": {
@@ -79,7 +79,7 @@
     }
   },
   "attio": {
-    "version": "0.11.1",
+    "version": "0.11.4",
     "manifestSha256": "a7419d9a96842dd4bc5e7f7af3ecc49a32207c152a1abc974392542c32a905e0",
     "bin": "wcat-attio",
     "bins": ["attio", "wcat-attio"],
@@ -157,8 +157,8 @@
     }
   },
   "b24": {
-    "version": "0.33.1",
-    "manifestSha256": "f08fdc55e77ff1f7eadc475bc5cefd18dc7383d4493bb782947f962ae607d0db",
+    "version": "0.36.2",
+    "manifestSha256": "1b5b92008c6bb2aad40fac8bee0b14aff013190f233c6f066e3b5f5523e039e8",
     "bin": "wcat-b24",
     "bins": ["b24", "wcat-b24"],
     "desktop": {
@@ -244,8 +244,8 @@
     }
   },
   "drive": {
-    "version": "0.81.3",
-    "manifestSha256": "1e00eeaef3bccb860b67cfb81e688aee7ad95f4e666ff320825cd9ca898a3a4d",
+    "version": "0.81.5",
+    "manifestSha256": "fc1bbd703e42cde1d4743a5f75c7f107b1996fc9a3a7f4e9e8890d6834ae2a2c",
     "bin": "wcat-drive",
     "bins": ["drive", "wcat-drive"],
     "desktop": {
@@ -322,8 +322,8 @@
     }
   },
   "files": {
-    "version": "0.6.3",
-    "manifestSha256": "a0f7277043a2eb8a1c260aad2c5f8eab841b5f1ac55e07a432508420e41cb8ca",
+    "version": "0.6.9",
+    "manifestSha256": "29d43cecc162a223fd1bd4328a14e69c7f285ef81355bc77cb4fbcabe8824add",
     "bin": "wcat-files",
     "bins": ["files", "wcat-files"],
     "desktop": {
@@ -373,7 +373,7 @@
     }
   },
   "gcal": {
-    "version": "0.41.0",
+    "version": "0.41.2",
     "manifestSha256": "0887a54195aa4f2e2eb52f1b26d70d1bfd0a09c917e7d9cc7561a885d33c3fe0",
     "bin": "wcat-gcal",
     "bins": ["gcal", "wcat-gcal"],
@@ -450,9 +450,81 @@
       }
     }
   },
+  "gthb": {
+    "version": "0.1.0",
+    "manifestSha256": "86cae31b347981485d888477273de671939fde7e5d71d4818af5a3f9b15f6c0d",
+    "bin": "wcat-gthb",
+    "bins": ["gthb", "wcat-github", "wcat-gthb"],
+    "desktop": {
+      "tagline": "GitHub issues and pull requests in your WireCat store",
+      "profiles": {
+        "args": ["session", "list", "--no-record", "--json"],
+        "shape": "items"
+      },
+      "doctor": ["{profile}", "doctor", "--record", "--json"],
+      "runs": {
+        "list": ["runs", "list", "{query}", "--limit", "{limit}", "--page", "{page}", "--no-record", "--json"],
+        "show": ["runs", "show", "{run}", "--no-record", "--json"]
+      },
+      "search": null,
+      "setup": ["{profile}", "session", "start"],
+      "signIn": {
+        "gives": "Lets your agent read the repositories you choose: issues, comments, labels, milestones, pull requests, reviews, commits with their authors' and committers' names and e-mails and the paths of the files they changed, branches, tags, releases and READMEs. Never the code itself, and it never writes.",
+        "asks": "A fine-grained personal access token with read-only access to the repositories you choose.",
+        "methods": [
+          {
+            "id": "token",
+            "label": "GitHub fine-grained token",
+            "words": ["{profile}", "session", "start", "--json"],
+            "stdin": true
+          }
+        ]
+      },
+      "skill": {
+        "status": ["skill", "status", "--no-record", "--json"],
+        "install": ["skill", "install", "--for", "{target}", "--json"],
+        "show": ["skill", "show", "--no-record", "--json"]
+      },
+      "mcpServer": {
+        "port": 8750,
+        "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
+        "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
+        "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
+        "revoke": ["mcp", "revoke", "--profiles", "all", "--json"],
+        "config": ["mcp", "config", "--profiles", "all", "--no-record", "--json"]
+      },
+      "tasks": null,
+      "sync": {
+        "run": ["{profile}", "sync", "--record", "--json"],
+        "last": ["runs", "list", "command:sync", "status:success", "--limit", "50", "--no-record", "--json"],
+        "lastShape": "runs",
+        "what": "issues, PRs, commits and READMEs",
+        "note": null
+      },
+      "storeInfo": null,
+      "storeTables": null,
+      "storeTableSizes": null,
+      "storeCheck": null,
+      "storeBackup": null,
+      "storeBackupEncrypted": null,
+      "storeResetPreview": null,
+      "storeReset": null,
+      "storage": {
+        "app": "github-cli",
+        "env": "GTHB"
+      },
+      "settings": null,
+      "accountRemove": {
+        "signOut": ["{profile}", "session", "end", "--record", "--json"],
+        "remove": null,
+        "removes": ["signIn"],
+        "keeps": ["settings", "data", "listed"]
+      }
+    }
+  },
   "hubspot": {
-    "version": "0.11.2",
-    "manifestSha256": "0e2a89beec3c5fc11d25b1491d72dffddc951c22dfb0b92ba66f22a89dec757d",
+    "version": "0.12.2",
+    "manifestSha256": "63e79ef58b9519369d0d4dd4cef6ac6d51391cc70078ba1af9f2b996c7133f7d",
     "bin": "wcat-hubspot",
     "bins": ["hubspot", "wcat-hubspot"],
     "desktop": {
@@ -530,10 +602,10 @@
     }
   },
   "linear": {
-    "version": "0.10.0",
+    "version": "0.11.0",
     "manifestSha256": "ac9d1d452dffc411208964c3215840203ea1b5dc224270eae5999072e1d8e132",
     "bin": "wcat-lnr",
-    "bins": ["linear", "lnr", "wcat-linear", "wcat-lnr"],
+    "bins": ["lnr", "wcat-linear", "wcat-lnr"],
     "desktop": {
       "tagline": "Linear issues and projects in your local WireCat store",
       "profiles": {
@@ -602,7 +674,7 @@
     }
   },
   "mail": {
-    "version": "0.43.1",
+    "version": "0.43.3",
     "manifestSha256": "fb1c7497d8febf64449d4931a9bf72e6cf432012c85408ee43b39f218d73875b",
     "bin": "wcat-mail",
     "bins": ["mail", "wcat-mail"],
@@ -700,7 +772,7 @@
     }
   },
   "max": {
-    "version": "0.129.1",
+    "version": "0.129.3",
     "manifestSha256": "8365ebbec4658c28f9253bdc836e448c82267e37acda67e4860d17e2dc716fbe",
     "bin": "wcat-max",
     "bins": ["max", "wcat-max"],
@@ -787,8 +859,8 @@
     }
   },
   "notion": {
-    "version": "0.16.0",
-    "manifestSha256": "698523b3306c9b4e1e3e0d5d73e6cf7ec02a46b28d832b16f9d9f1ca3a37b98f",
+    "version": "0.16.2",
+    "manifestSha256": "8a911984b9a8b0867d095ce242a588744f70cc43b0f6fa48f66192ad4fa71eb1",
     "bin": "wcat-notion",
     "bins": ["notion", "wcat-notion"],
     "desktop": {
@@ -866,8 +938,8 @@
     }
   },
   "pbx": {
-    "version": "0.16.0",
-    "manifestSha256": "6218b3adee9b614151e91770b1d08b7f016520a469e5b60bc19694a6fae2d99d",
+    "version": "0.17.1",
+    "manifestSha256": "c54792d7bef9f53cab048f58d85b87c51d2dd188027379d73ba441b78c21727b",
     "bin": "wcat-pbx",
     "bins": ["pbx", "wcat-pbx"],
     "desktop": {
@@ -961,7 +1033,7 @@
     }
   },
   "slk": {
-    "version": "0.8.0",
+    "version": "0.8.1",
     "manifestSha256": "ceee472b39613ed7b4d748bc71fa4d88ff8369d42c4a1eea9557a7cfeb687e97",
     "bin": "wcat-slk",
     "bins": ["slk", "wcat-slk"],
@@ -1034,7 +1106,7 @@
     }
   },
   "tg": {
-    "version": "0.144.1",
+    "version": "0.144.6",
     "manifestSha256": "370c495c323a6b15941f0e160f0165ee18aff9e7cf18e3c1a5d9cbefbb76b320",
     "bin": "wcat-tg",
     "bins": ["tg", "wcat-tg"],
@@ -1121,7 +1193,7 @@
     }
   },
   "wa": {
-    "version": "0.55.0",
+    "version": "0.55.2",
     "manifestSha256": "923bba646e563a9938f03539d2d09f53c28193b1050a743db495bcc259f9c62b",
     "bin": "wcat-wa",
     "bins": ["wa", "wcat-wa"],
@@ -1197,8 +1269,8 @@
     }
   },
   "wcat": {
-    "version": "3.10.9",
-    "manifestSha256": "29d77e8d32287bba482146f0fb86103a127d8b7cda5f5f2ba05ffaf6f666e6d5",
+    "version": "3.10.28",
+    "manifestSha256": "ed1d80f57f681f8a6bd318176eb2ebc72b694d1a234e11c5b4477c0baedd66d8",
     "bin": "wcat-wirecat",
     "bins": ["wcat-wirecat"],
     "desktop": {
@@ -1249,7 +1321,7 @@
     }
   },
   "wordpress": {
-    "version": "0.8.0",
+    "version": "0.8.2",
     "manifestSha256": "d98b4c79258dd18fbe1a33a0f6663cc3ce82992397472d4c69aac56393fe9697",
     "bin": "wcat-wordpress",
     "bins": ["wcat-wordpress", "wordpress"],
@@ -1323,8 +1395,8 @@
     }
   },
   "ydisk": {
-    "version": "0.12.3",
-    "manifestSha256": "4533144c7ecf4aaf023c8a13fa2e0ccc091c650c70b643ed883804d729a26262",
+    "version": "0.12.5",
+    "manifestSha256": "a18f578b7cbd6acfc1ad98a691640c4c44514060a9432e67fee2fe4c47f84ddf",
     "bin": "wcat-ydisk",
     "bins": ["wcat-ydisk", "ydisk"],
     "desktop": {
@@ -1402,8 +1474,8 @@
     }
   },
   "zm": {
-    "version": "0.86.4",
-    "manifestSha256": "168a2160e0e413b5d7c69ff3486fc3bc4f91df705cad5ab96b1edd17a1c7266b",
+    "version": "0.86.9",
+    "manifestSha256": "c6171115613bf4df00c5ad4d0095e5185dbcb65f60dae0f39cc2078c32c0a6dd",
     "bin": "wcat-zm",
     "bins": ["wcat-zm", "zm"],
     "desktop": {
