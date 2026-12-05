@@ -61,7 +61,7 @@ claude mcp add pbx -- pbx office mcp serve
 все же важны:
 
 - `meetings transcribe` отправляет речь каждой аудиозаписи в OpenAI, если у профиля стоит `transcribe_engine openai`.
-- `tags add` и `tags remove` меняют теги, которые видят Memo и другие инструменты WireCat.
+- `tags add` и `tags remove` меняют теги, которые видят wcat и другие инструменты WireCat.
 
 Через MCP никто не сидит у терминала, чтобы ответить на `ask`, поэтому поставьте `readonly` или `deny` для каждой
 команды, которую агенту запускать нельзя:

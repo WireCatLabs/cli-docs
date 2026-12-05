@@ -273,6 +273,7 @@ mail sync [options]
 
 | Option | What it does |
 |---|---|
+| `--query <query>` | store only what the server finds for this search query, as search messages shows it; takes no other option. |
 | `--since-time <time>` | only mail received since this date or time; a date alone starts at local midnight, a time without a zone is local (default: the profile's sync_since, else 30d). |
 | `--max-messages <n>` | save at most this many new emails in this run, newest first. |
 | `--max-pages <pages>` | at most this many requests to the mail server in this run; as many as fit the deadline if not given. |
@@ -282,9 +283,9 @@ mail sync [options]
 | `--max-attachment-mb <mb>` | the largest attachment to read this run, in MB (default: the profile's max_attachment_mb, else 10). |
 | `--rescan` | list the whole window again; also moves stored replies into their thread where the server has no thread ids. |
 
-**Returns:** mail sync — address, since, timezone, folders, state, requests, listed, saved, and 15 more; every field: mail commands info sync
+**Returns:** mail sync — address, timezone, state, requests, listed, saved, already_stored, deleted, and 17 more; every field: mail commands info sync
 
-**Example:** `mail personal sync`, `mail personal sync --since-time 2026-10-01 --max-messages 200`, `mail personal sync --folder INBOX`
+**Example:** `mail personal sync`, `mail personal sync --since-time 2026-10-01 --max-messages 200`, `mail personal sync --query 'invoice from:ann@example.com'`
 
 ## `mail rules`
 
@@ -302,7 +303,7 @@ mail rules list [query]
 |---|---|---|
 | `query` | optional | field:value terms that narrow the list — the fields are below. |
 
-**Returns:** mail rule — match, action, decided_at, id, tags, reason, protected, meeting_notes, and 1 more; every field: mail commands info rules list
+**Returns:** mail rule — match, action, decided_at, id, tags, reason, protected, meeting_notes, and 2 more; every field: mail commands info rules list
 
 **Example:** `mail personal rules list`, `mail personal rules list protected:true --json`
 
@@ -326,7 +327,7 @@ mail rules add [options]
 | `--do <actions>` | one of skip (never read or store), envelope (store only sender, date, size and labels: counted, out of search, cleanable later), keep (store in full even when a skip or envelope rule matches) or protect (keep, and no cleanup may ever cut, archive or trash it); add tag:<name> to also tag the mail, e.g. envelope,tag:promo; meeting-notes:<provider> (telemost) marks a meeting's notes: kept, protected, and saved as a meeting too. |
 | `--reason <text>` | why, for the owner later. |
 
-**Returns:** mail rule — match, action, decided_at, id, tags, reason, protected, meeting_notes, and 1 more; every field: mail commands info rules add
+**Returns:** mail rule — match, action, decided_at, id, tags, reason, protected, meeting_notes, and 2 more; every field: mail commands info rules add
 
 **Example:** `mail personal rules add --domain shop.example --do envelope,tag:promo`, `mail personal rules add --sender boss@example.com --do protect --reason "never lose these"`, `mail personal rules add --do meeting-notes:telemost`
 
@@ -402,7 +403,7 @@ mail rules import <file> [options]
 | `--format <format>` | the file's format: mail (memo's export is the same file) or gmail. One of: `mail`, `memo`, `gmail`. Default: `mail`. |
 | `--yes` | with --format gmail, add the rules the filters suggest; without it, only preview them. |
 
-**Returns:** mail rule import — match, action, decided_at, id, tags, reason, protected, meeting_notes, and 5 more; every field: mail commands info rules import
+**Returns:** mail rule import — match, action, decided_at, id, tags, reason, protected, meeting_notes, and 6 more; every field: mail commands info rules import
 
 **Example:** `mail personal rules import rules.json`, `mail personal rules import Filters.json --format gmail`, `mail personal rules import Filters.json --format gmail --yes`
 
@@ -414,7 +415,7 @@ how many messages of the synced window are read and how many are left, per folde
 mail status
 ```
 
-**Returns:** mail sync status — job, profile, done, total, remaining, state, updated_at, cursor_age_ms, and 2 more; every field: mail commands info status
+**Returns:** mail sync status — job, profile, done, total, remaining, state, updated_at, cursor_age_ms, and 3 more; every field: mail commands info status
 
 **Example:** `mail personal status`, `mail personal status --json`
 
@@ -424,7 +425,7 @@ find stored emails
 
 ### `mail search messages`
 
-search this profile's mail in the local store and, by default, on the mail server for mail sync has not read yet (--backend); the server's finds are stored, then one strict query decides; best match first
+search this profile's mail in the local store and, by default, on the mail server for mail sync has not read yet (--backend); the server's finds are shown, never stored (sync --query stores them), and the same strict query decides both; best match first
 
 ```sh
 mail search messages <query> [options]
@@ -445,7 +446,7 @@ mail search messages <query> [options]
 | `--backend <archive\|server\|both>` | where to search: the local archive, the mail server (default: both), or both. |
 | `--server-time <duration>` | stop waiting for the server after this long (default: 5s, 20s on Yandex). |
 
-**Returns:** message hit — ref, timestamp, sender_name, sender_is_me, chat_title, excerpt, matched_in, score, and 9 more; every field: mail commands info search messages
+**Returns:** message hit — ref, timestamp, sender_name, sender_is_me, chat_title, timestamp_local, excerpt, matched_in, and 10 more; every field: mail commands info search messages
 
 **Next usually:** `mail attachments list <message>`, `mail messages show <message>`, `mail messages forward <message> [text]`
 
@@ -470,7 +471,7 @@ mail review [query] [options]
 | `--holder <name>` | read for this holder — an agent or a pipeline — what is stored past its processing mark, by store order; newsletters, envelopes, drafts, suspicious senders and partial mail left out; other bulk mail after the rest, as its subject and first lines (excerpt_only); each text without quoted earlier mail or the signature; `messages acknowledge` moves the mark. |
 | `--new` | what changed since the last `review --new` of this mailbox, a point per thread — for scheduled runs. |
 
-**Returns:** message summary — ref, chat_id, timestamp, sender_name, sender_is_me, outgoing, text, attachments, and 4 more; every field: mail commands info review
+**Returns:** message summary — ref, chat_id, timestamp, sender_name, sender_is_me, outgoing, text, attachments, and 5 more; every field: mail commands info review
 
 **Next usually:** `mail attachments list <message>`, `mail messages show <message>`, `mail messages forward <message> [text]`
 
@@ -516,7 +517,7 @@ mail messages acknowledge [options]
 | `--holder <name>` | whose mark: lower-case letters, digits and dashes, such as mail-triage. |
 | `--cursor <cursor>` | the cursor `review --holder` gave. |
 
-**Returns:** mail mark — holder, through_id, through_received_at, held, read, skipped, updated_at; every field: mail commands info messages acknowledge
+**Returns:** mail mark — holder, through_id, through_received_at, held, read, skipped, updated_at, through_received_at_local, and 1 more; every field: mail commands info messages acknowledge
 
 **Example:** `mail personal messages acknowledge --holder mail-triage --cursor 9123.1762090000000`
 
@@ -588,7 +589,7 @@ mail messages import <file> [options]
 | `--since-time <time>` | only mail received since this date or time; a date alone starts at local midnight (default: the whole file). |
 | `--max-messages <n>` | save at most this many new emails in this run, newest first. |
 
-**Returns:** mail import — address, file, since, timezone, listed, saved, already_stored, skipped, and 5 more; every field: mail commands info messages import
+**Returns:** mail import — address, file, since, timezone, listed, saved, already_stored, skipped, and 6 more; every field: mail commands info messages import
 
 **Example:** `mail gm messages import ~/Takeout/Mail/All\ mail\ Including\ Spam\ and\ Trash.mbox`, `mail gm messages import archive.mbox --since-time 2015-01-01 --max-messages 5000`
 
@@ -816,7 +817,7 @@ mail messages restore [options]
 | `--yes` | make the change; without it, only say what would come back. |
 | `--dry-run` | only preview, even with --yes. |
 
-**Returns:** mail restore — run_id, restored_run_id, applied, command, logged, restorable, missing, restored, and 3 more; every field: mail commands info messages restore
+**Returns:** mail restore — run_id, restored_run_id, applied, command, logged, restorable, missing, restored, and 4 more; every field: mail commands info messages restore
 
 **Example:** `mail personal messages restore --run 20261101T101500Z-messages-delete-1a2b3c`, `mail personal messages restore --run 20261101T101500Z-messages-delete-1a2b3c --yes`, `mail personal messages restore --run 20261101T101500Z-messages-delete-1a2b3c --write 4823901783465112048 --yes`
 
@@ -905,7 +906,7 @@ mail conversations list [query] [options]
 | `--limit <n>` | how many, at most 100. |
 | `--page <n>` | which page, starting at 1. |
 
-**Returns:** mail thread — ref, subject, emails_count, last_email_at, untrusted; every field: mail commands info conversations list
+**Returns:** mail thread — ref, subject, emails_count, last_email_at, last_email_at_local, untrusted; every field: mail commands info conversations list
 
 **Example:** `mail personal conversations list`, `mail personal conversations list subject:invoice emails_count>1`
 
@@ -939,7 +940,7 @@ mail inbox [options]
 | `--max-tokens <n>` | stop before a request that would make the run send more tokens than this (default: 60000). |
 | `--yes` | send the mail to a model outside this computer when `models chats` is ask. |
 
-**Returns:** mail inbox thread — ref, title, bucket, reason, last_email_at, sorted_at, by, sender, and 1 more; every field: mail commands info inbox
+**Returns:** mail inbox thread — ref, title, bucket, reason, last_email_at, sorted_at, by, sender, and 3 more; every field: mail commands info inbox
 
 **Example:** `mail personal inbox`, `mail personal inbox --max-messages 20`, `mail personal inbox --offline --json`
 
@@ -1028,7 +1029,7 @@ mail stats messages top [options]
 | `--by <group>` | what to group by. One of: `sender`, `list`, `domain`. Default: `sender`. |
 | `--limit <n>` | how many groups, at most 200. Default: `20`. |
 
-**Returns:** mail group — group, emails, unread, bytes, last_email_at, untrusted; every field: mail commands info stats messages top
+**Returns:** mail group — group, emails, unread, bytes, last_email_at, untrusted, last_email_at_local; every field: mail commands info stats messages top
 
 **Example:** `mail personal stats messages top`, `mail personal stats messages top --by list --limit 10`
 
@@ -1156,7 +1157,7 @@ mail drafts send <draft> [options]
 
 ## `mail tags`
 
-your own tags on stored mail, kept in the local store and shared with memo; never sent to the server
+your own tags on stored mail, kept in the local store and shared with wcat; never sent to the server
 
 ### `mail tags add`
 
@@ -1220,7 +1221,7 @@ mail tags list [query] [options]
 |---|---|
 | `--limit <n>` | at most this many (default 100, at most 1000). |
 
-**Returns:** mail tag — tag, type, target, name, created_at; every field: mail commands info tags list
+**Returns:** mail tag — tag, type, target, name, created_at, created_at_local; every field: mail commands info tags list
 
 **Example:** `mail personal tags list`, `mail personal tags list tag:invoices`
 
@@ -1278,8 +1279,12 @@ the instructions an agent is given for this tool
 print SKILL.md — `mail skill install` puts it where Claude Code, Codex, Gemini CLI and OpenClaw look for it, and where Hermes does on request; --for prints the copy already there
 
 ```sh
-mail skill show [options]
+mail skill show [name] [options]
 ```
+
+| Argument | | What it is |
+|---|---|---|
+| `name` | optional | a part of this skill, or a skill shipped for a task: reading, changing. |
 
 | Option | What it does |
 |---|---|
@@ -1576,7 +1581,7 @@ mail runs list [query] [options]
 | `--limit <n>` | how many to show. |
 | `--page <n>` | which page, starting at 1. |
 
-**Returns:** run — run_id, command, started_at, status, cli_version, profile, completed_at, requests, and 23 more; every field: mail commands info runs list
+**Returns:** run — run_id, command, started_at, status, cli_version, profile, started_at_local, completed_at, and 25 more; every field: mail commands info runs list
 
 **Example:** `mail personal runs list --limit 10`
 
@@ -1596,7 +1601,7 @@ mail runs show <run-id> [options]
 |---|---|
 | `--problems` | only failed responses, warnings and crashes. |
 
-**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 22 more; every field: mail commands info runs show
+**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 24 more; every field: mail commands info runs show
 
 **Example:** `mail personal runs show run-101`
 
@@ -1796,6 +1801,56 @@ mail schedule exec <file> [seal]
 | `seal` | optional | the file's SHA-256 as it was saved, which the timer passes; a file that differs does not run. |
 
 **Example:** `mail personal schedule exec ~/.local/share/mail-cli/schedules/health/schedule.json`
+
+## `mail store`
+
+the shared local store every WireCat tool reads
+
+### `mail store info`
+
+the store file: where it is, its size, its schema against the one this tool speaks, which tools used it and how many rows it holds, by provider, chat kind, account, year (UTC) and attachment kind, over every account; changes nothing
+
+```sh
+mail store info
+```
+
+**Returns:** store info — path, exists, schema, opens, error, bytes, journal_mode, pages, and 12 more; every field: mail commands info store info
+
+**Example:** `mail personal store info`
+
+### `mail store recover`
+
+check every page and search index of the store, say what is damaged, what it means and the commands that recover it; changes nothing
+
+#### `mail store recover run`
+
+copy every readable row into a new file with the sqlite3 program, rebuild the search indexes, mentions and vector index, check it, and put it in place of the store; the damaged file is kept beside it. Refuses while a WireCat timer or process has the store
+
+**Changes something on this computer only.**
+
+```sh
+mail store recover run
+```
+
+**Example:** `mail personal store recover run`
+
+### `mail store migrate`
+
+bring the store up to this build's schema, then normalize, index and stem the messages and notes stored before it
+
+**Changes something on this computer only.**
+
+```sh
+mail store migrate [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--no-backup` | migrate even when no rollback copy can be written; older tools then cannot open the store again. |
+
+**Returns:** store migration — path, exists, from, to, normalized, indexed, terms, stemmed, and 2 more; every field: mail commands info store migrate
+
+**Example:** `mail personal store migrate`
 
 ## Exit codes
 

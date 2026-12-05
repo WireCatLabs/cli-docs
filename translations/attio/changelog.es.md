@@ -4,6 +4,91 @@ title: "Historial de cambios"
 
 Cambios destacados en `@wirecat/attio-cli`. Una sección por versión, la más nueva primero.
 
+## 0.11.4 — 04.12.2026
+
+### Añadido
+
+- `activities create --text-file <path>` lee el texto de un comentario de un archivo o de stdin (`-`), así que las
+  reglas de grabación de WireCat se lo pasan sin la línea de comandos (cli-core 3.12.10).
+
+## 0.11.3 — 04.12.2026
+
+### Corregido
+
+- **attio pasa a cli-core 3.12.0 y cli-base 3.2.5.** Un sync iniciado desde WireCat Desktop imprime su progreso, y el
+  almacén local pasa a la versión 89, que añade notificaciones. Todas las herramientas de WireCat pasan a esta versión
+  a la vez: una herramienta con un cli-core anterior no puede leer un almacén que uno más nuevo ya migró.
+
+## 0.11.2 — 03.12.2026
+
+### Añadido
+
+- **`search all --quick`** busca solo palabras e inicios de palabra, para buscar mientras escribes: sin significado,
+  sin corrección de erratas, y no escribe nada. Construido sobre @wirecat/cli-core 3.6.0 y @wirecat/cli-base 3.1.4
+  (antes 3.4.1 y 2.1.0).
+
+### Corregido
+
+- **Las horas se muestran en tu propia zona horaria, con el desfase**, como `2026-01-15 00:30 +01:00`, en vez de en
+  UTC sin ninguna marca. Una respuesta `--json` conserva todos los campos en UTC y añade `<field>_local` al lado, con la
+  zona en `meta.timezone`. Una fila de `--compact` imprime la fecha completa con su año y su desfase. Construido sobre
+  @wirecat/cli-core 3.9.0 y @wirecat/cli-base 3.2.1 (antes 3.6.0 y 3.1.4).
+- **La primera pantalla de `--help` remite a los agentes primero a `attio skill show`** y cambia la lista de las otras
+  herramientas de WireCat por una línea `wcat search all` y `wcat --help`.
+- **La referencia de la skill para un grupo grande de la API empieza con la lista de sus comandos**, así que un agente
+  encuentra el que necesita antes de leer toda la página.
+- **Una búsqueda nunca escribe en el almacén local**, así que también se busca en un almacén en el que este CLI no puede
+  escribir. Un comando que escribe indexa lo que guardó al cerrar el almacén.
+- **`session end` después de `session start --credential-storage file` borra `credentials.json`** cuando tenía el
+  último inicio de sesión. Antes se quedaba como `{}`. Un archivo que aún tiene el inicio de sesión de otro perfil se
+  conserva.
+- **Las comprobaciones de publicación siguen pasando después del 2026-12-11.** La auditoría de cli-base 2.x señalaba
+  diferencias compartidas con fecha límite del 2026-11-27, que cli-base 3.1.4 ya ha revisado.
+- **La skill envía «encuentra una negociación por lo que dicen sus notas» a `wcat search all`.** Decía que wcat
+  encuentra los registros del CRM solo por el título. En realidad wcat encuentra una negociación también por las
+  palabras de sus actividades, y por su significado cuando `attio <profile> sync --embed` ha construido sus vectores.
+  El propio `search all` de `attio` sigue como alternativa sin wcat, y en los campos personalizados del CRM solo busca
+  `attio`.
+- **La skill envía primero a `wcat` cada lectura del CRM sincronizado.** Un agente elige una skill por su descripción,
+  y la antigua reclamaba para `attio` cada pregunta sobre Attio. Ahora la descripción deja a `attio` la sincronización,
+  los cambios en registros, la API y la configuración, y envía «cómo va una negociación, qué está abierto, quién es este
+  cliente, qué se dijo» a `wcat search all`, `wcat deals list` y `wcat deals context`. La búsqueda y las lecturas
+  propias de `attio` siguen como alternativa sin wcat.
+- **La skill del agente es un núcleo corto que envía las búsquedas primero a `wcat`.** `SKILL.md` conserva qué hace
+  attio, la regla del perfil, la lectura habitual en seis pasos, los límites de escritura y los errores que cometieron
+  los agentes en las pruebas. El detalle pasó a los nuevos `references/reading.md`, `writing.md` y `setup.md`. Dice que
+  `wcat search all` busca en el CRM junto con el correo, los chats y las notas, y que el propio `search all` de `attio`
+  es el que encuentra negociaciones por el significado de sus notas y tareas.
+- **`attio --help` muestra lo que puedes hacer y por dónde empezar**, como las otras herramientas de CRM: siete tareas y
+  `attio work session start`.
+- **`attio api` dice por qué Attio rechazó una llamada.** Attio responde con el mismo estado cuando falta un permiso,
+  por el plan y por una cuota agotada. Ahora el error dice cuál de ellos es.
+
+## 0.11.1 — 30.11.2026
+
+### Seguridad
+
+- **La búsqueda por significado ya no deja que ONNX Runtime informe a Microsoft** (cli-core 3.4.1, antes 3.2.0). ONNX
+  Runtime de Microsoft ejecuta los modelos de significado una vez que `models download` de una herramienta de WireCat
+  los ha colocado. Su telemetría de uso está activada por defecto: en Linux y macOS guardaba un id de dispositivo y una
+  cola de eventos en
+  `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` (macOS:
+  `~/Library/Application Support/Microsoft/DeveloperTools/.onnxruntime/`) y enviaba eventos de uso a Microsoft. attio
+  ahora la desactiva antes de que se cargue el runtime. Una carpeta escrita antes de esta versión se queda hasta que la
+  borres. Medido antes y después en
+  [cli-testing](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
+
+## 0.11.0 — 29.11.2026
+
+### Corregido
+
+- **Los agentes de IA reciben respuestas más cortas de attio por MCP.** `attio_tools_search` devuelve como mucho 5
+  coincidencias, con los argumentos completos solo de las 2 primeras. Un nombre exacto con `schema: true` da el esquema
+  completo de un comando. Los registros que lee un agente omiten los campos vacíos. Las respuestas de la terminal,
+  `--json` y `--full` no cambian. Basado en @wirecat/cli-core 3.2.0.
+- **Un agente al que se le pide añadir una nota a una negociación o a una persona encuentra `activities create`.**
+  Attio guarda un comentario como nota, y la ayuda del comando ahora lo dice en un ejemplo.
+
 ## 0.10.0 — 28.11.2026
 
 ### Añadido

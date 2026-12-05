@@ -155,7 +155,7 @@ how far each kind's sync is: rows saved, partial or complete, when it last moved
 b24 store status
 ```
 
-**Returns:** crm sync progress — kind, round, id_pass, stored, job, profile, done, total, and 6 more; every field: b24 commands info store status
+**Returns:** crm sync progress — kind, round, id_pass, stored, job, profile, done, total, and 7 more; every field: b24 commands info store status
 
 **Example:** `b24 work store status --json`
 
@@ -215,7 +215,7 @@ b24 store migrate [options]
 |---|---|
 | `--no-backup` | migrate even when no rollback copy can be written; older tools then cannot open the store again. |
 
-**Returns:** store migration — path, exists, from, to, normalized, indexed, terms, stemmed, and 1 more; every field: b24 commands info store migrate
+**Returns:** store migration — path, exists, from, to, normalized, indexed, terms, stemmed, and 2 more; every field: b24 commands info store migrate
 
 **Example:** `b24 work store migrate`
 
@@ -269,7 +269,7 @@ b24 store restore <file>
 |---|---|---|
 | `file` | required | a file `store backup` wrote, or a rollback copy; one written with --encrypt asks for its password. |
 
-**Returns:** store restore — path, restored_from, kept_at, schema, rolled_back, was, tables, rebuilt, and 1 more; every field: b24 commands info store restore
+**Returns:** store restore — path, restored_from, kept_at, schema, kept_at_local, rolled_back, was, tables, and 2 more; every field: b24 commands info store restore
 
 **Example:** `b24 work store restore ./backup.db`
 
@@ -412,7 +412,7 @@ b24 deals list [query] [options]
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 | `--format <format>` | csv: this page as a table for a spreadsheet; --json=a,b picks its columns. One of: `csv`. |
 
-**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: b24 commands info deals list
+**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: b24 commands info deals list
 
 **Example:** `b24 work deals list status:open --json`, `b24 work deals list stage:"Quote sent"`, `b24 work deals list status:open --format csv > deals.csv`
 
@@ -428,7 +428,7 @@ b24 deals show <deal>
 |---|---|---|
 | `deal` | required | deal:<id>, as a list shows it. |
 
-**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: b24 commands info deals show
+**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: b24 commands info deals show
 
 **Example:** `b24 work deals show deal:12`
 
@@ -568,7 +568,7 @@ b24 leads list [query] [options]
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 | `--format <format>` | csv: this page as a table for a spreadsheet; --json=a,b picks its columns. One of: `csv`. |
 
-**Returns:** lead — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: b24 commands info leads list
+**Returns:** lead — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: b24 commands info leads list
 
 **Example:** `b24 work leads list status:open --json`, `b24 work leads list stage:"Quote sent"`, `b24 work leads list status:open --format csv > leads.csv`
 
@@ -584,7 +584,7 @@ b24 leads show <lead>
 |---|---|---|
 | `lead` | required | lead:<id>, as a list shows it. |
 
-**Returns:** lead — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: b24 commands info leads show
+**Returns:** lead — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: b24 commands info leads show
 
 **Example:** `b24 work leads show lead:12`
 
@@ -718,7 +718,7 @@ b24 pipelines list [query]
 |---|---|---|
 | `query` | optional | field:value terms that narrow the list — the fields are below. |
 
-**Returns:** pipeline — id, ref, name, kind, account, external_id, stages, created_at, and 9 more; every field: b24 commands info pipelines list
+**Returns:** pipeline — id, ref, name, kind, account, external_id, stages, created_at, and 11 more; every field: b24 commands info pipelines list
 
 **Example:** `b24 work pipelines list --json`, `b24 work pipelines list kind:lead`
 
@@ -739,7 +739,7 @@ b24 pipelines show [pipeline] [options]
 | `--since-time <time>` | count the rows made at or after this date or time (ISO 8601, or 30d ago). |
 | `--until-time <time>` | count the rows made at or before this date or time; a date alone is that whole day. |
 
-**Returns:** pipeline — id, ref, name, kind, account, external_id, stages, created_at, and 9 more; every field: b24 commands info pipelines show
+**Returns:** pipeline — id, ref, name, kind, account, external_id, stages, created_at, and 11 more; every field: b24 commands info pipelines show
 
 **Example:** `b24 work pipelines show pipeline:3`, `b24 work pipelines show Sales --since-time 30d --json`
 
@@ -785,7 +785,7 @@ b24 people list [query] [options]
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 | `--format <format>` | csv: this page as a table for a spreadsheet; --json=a,b picks its columns. One of: `csv`. |
 
-**Returns:** crm person — id, name, first_name, last_name, position, organization_ids, assigned_to, created_at, and 6 more; every field: b24 commands info people list
+**Returns:** crm person — id, name, first_name, last_name, position, organization_ids, assigned_to, created_at, and 8 more; every field: b24 commands info people list
 
 **Example:** `b24 work people list`, `b24 work people list name:anna* --json`, `b24 work people list --format csv > people.csv`
 
@@ -801,7 +801,7 @@ b24 people show <person>
 |---|---|---|
 | `person` | required | the CRM's id of the person, as list prints it, the person:<id> a deal gives, or its exact name. |
 
-**Returns:** crm person — id, name, first_name, last_name, position, organization_ids, assigned_to, created_at, and 6 more; every field: b24 commands info people show
+**Returns:** crm person — id, name, first_name, last_name, position, organization_ids, assigned_to, created_at, and 8 more; every field: b24 commands info people show
 
 **Example:** `b24 work people show 42`, `b24 work people show "Anna Example" --json`
 
@@ -881,7 +881,7 @@ b24 organizations list [query] [options]
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 | `--format <format>` | csv: this page as a table for a spreadsheet; --json=a,b picks its columns. One of: `csv`. |
 
-**Returns:** crm organization — id, name, type, own, person_ids, assigned_to, created_at, updated_at, and 5 more; every field: b24 commands info organizations list
+**Returns:** crm organization — id, name, type, own, person_ids, assigned_to, created_at, updated_at, and 7 more; every field: b24 commands info organizations list
 
 **Example:** `b24 work organizations list`, `b24 work organizations list name:anna* --json`, `b24 work organizations list --format csv > organizations.csv`
 
@@ -897,7 +897,7 @@ b24 organizations show <organization>
 |---|---|---|
 | `organization` | required | the CRM's id of the organization, as list prints it, the organization:<id> a deal gives, or its exact name. |
 
-**Returns:** crm organization — id, name, type, own, person_ids, assigned_to, created_at, updated_at, and 5 more; every field: b24 commands info organizations show
+**Returns:** crm organization — id, name, type, own, person_ids, assigned_to, created_at, updated_at, and 7 more; every field: b24 commands info organizations show
 
 **Example:** `b24 work organizations show 42`, `b24 work organizations show "Anna Example" --json`
 
@@ -990,6 +990,37 @@ b24 users show <user>
 
 **Example:** `b24 work users show 7`
 
+## `b24 activities`
+
+comments and tasks written to the CRM's deals, leads, contacts and companies
+
+### `b24 activities create`
+
+add a comment to records of the CRM, then store the CRM's copy of it when the activities setting is on
+
+**Changes something in the service.**
+
+```sh
+b24 activities create <kind> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `kind` | required | what to add. One of: `comment`. |
+
+| Option | What it does |
+|---|---|
+| `--subject <ref>` | a record it is on: deal:<id>, lead:<id>, person:<id> or organization:<id> as a list or deals show gives it, or person:crm:<id> or organization:crm:<id> by the CRM's id as people list and organizations list print it; repeat it for more. Default: ``. |
+| `--title <title>` | its title. |
+| `--text <text>` | a comment's text, needed for a comment; a task's description. |
+| `--text-file <path>` | read the text from this file; - reads stdin. |
+| `--due <time>` | a task's deadline: an ISO 8601 time, a date (its end), today, or 2h, 3d from now; in your time zone. |
+| `--owner <user>` | the CRM user a task is assigned to; anyone but the sign-in's own user checks crm.assign-others. |
+
+**Returns:** crm activity write — operation_id, stored, activity, untrusted; every field: b24 commands info activities create
+
+**Example:** `b24 work activities create comment --subject deal:12 --text "Example: asked for a discount"`
+
 ## `b24 changes`
 
 what changed in the CRM's deals, leads, activities and contacts, as the syncs copied it
@@ -1012,7 +1043,7 @@ b24 changes list [query] [options]
 | `--cursor <cursor>` | the next page, as the last answer's page.next gave it. |
 | `--format <format>` | csv: this page as a table; report: the window as a morning digest document, for schedule command. Run by a schedule, the report starts where that schedule's last one ended. One of: `csv`, `report`. |
 
-**Returns:** crm change — change, at, kind, ref, external_id, account, title, pipeline, and 10 more; every field: b24 commands info changes list
+**Returns:** crm change — change, at, kind, ref, external_id, account, title, pipeline, and 11 more; every field: b24 commands info changes list
 
 **Example:** `b24 work changes list "at>=1d"`, `b24 work changes list change:won at>=7d --json`, `b24 work changes list "at>=1d" --format report`
 
@@ -1035,7 +1066,7 @@ b24 files list [options]
 | `--person <id>` | the person whose files to list. |
 | `--organization <id>` | the organization whose files to list. |
 
-**Returns:** crm file — id, name, size, mime, created_at, owner, source, downloaded, and 2 more; every field: b24 commands info files list
+**Returns:** crm file — id, name, size, mime, created_at, owner, source, downloaded, and 3 more; every field: b24 commands info files list
 
 **Example:** `b24 work files list --deal 12`, `b24 work files list --person 42 --json`
 
@@ -1058,7 +1089,7 @@ b24 files download <file> [options]
 | `--max-size <MB>` | the largest file to take, up to 2048. |
 | `--dir <folder>` | save it here instead, as the owner's own copy: not counted, never dropped. |
 
-**Returns:** crm file download — id, name, size, mime, created_at, owner, source, downloaded, and 5 more; every field: b24 commands info files download
+**Returns:** crm file download — id, name, size, mime, created_at, owner, source, downloaded, and 6 more; every field: b24 commands info files download
 
 **Example:** `b24 work files download deal:12:record:345`, `b24 work files download deal:12:document:7 --max-size 500 --dir ~/Contracts`
 
@@ -1109,7 +1140,7 @@ search what the local store holds
 
 ### `b24 search all`
 
-search the CRM's deals and leads by the words of their title, company, contacts and activities, and the messages, notes, calendar events and meetings other WireCat tools stored — best match first. Use it when you do not know where something was written
+search the CRM's deals and leads by the words of their title, company, contacts, activities and field values, and the messages, notes, calendar events and meetings other WireCat tools stored — best match first. Use it when you do not know where something was written
 
 ```sh
 b24 search all <query> [options]
@@ -1117,7 +1148,7 @@ b24 search all <query> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `query` | required | words and "phrases"; deals and leads match the words of their title, company, contacts and activities. |
+| `query` | required | words and "phrases"; deals and leads match the words of their title, company, contacts, activities and field values. |
 
 | Option | What it does |
 |---|---|
@@ -1126,9 +1157,10 @@ b24 search all <query> [options]
 | `--limit <n>` | how many. |
 | `--page <n>` | which page, starting at 1. |
 | `--exact` | bare words and quotes match their exact form only, as exact:word does. |
+| `--quick` | words and word starts only, for typing as you go: no meaning, no typo fixes, nothing written. |
 | `--timezone <zone>` | the IANA timezone for calendar date boundaries. |
 
-**Returns:** hit — kind, ref, provider, account, title, timestamp, excerpt, url, and 19 more; every field: b24 commands info search all
+**Returns:** hit — kind, ref, provider, account, title, timestamp, excerpt, url, and 23 more; every field: b24 commands info search all
 
 **Example:** `b24 work search all Example LLC`, `b24 work search all website --only crm --json`
 
@@ -1228,7 +1260,7 @@ stored meetings and their records
 
 ### `b24 meetings list`
 
-meetings, newest first: the service's and the stored ones, kept in the store
+meetings, newest first: the stored ones and the service's, which it never stores
 
 ```sh
 b24 meetings list [query] [options]
@@ -1240,11 +1272,11 @@ b24 meetings list [query] [options]
 
 | Option | What it does |
 |---|---|
-| `--backend <archive\|server\|both>` | where to read: the store (archive), the service (server), or both, kept in the store (default: both). |
+| `--backend <archive\|server\|both>` | where to read: the store (archive), the service (server), or both, never stored (default: both). |
 | `--limit <n>` | meetings per page; the profile's defaults.limit when absent. |
 | `--page <n>` | which page, starting at 1. |
 
-**Returns:** meeting — ref, id, provider_id, provider, account, title, url, started_at, and 12 more; every field: b24 commands info meetings list
+**Returns:** meeting — ref, id, provider_id, provider, account, title, url, started_at, and 16 more; every field: b24 commands info meetings list
 
 **Next usually:** `b24 meetings show <meeting>`, `b24 meetings transcript <meeting>`, `b24 meetings export <meeting>`
 
@@ -1264,9 +1296,9 @@ b24 meetings show <meeting> [options]
 
 | Option | What it does |
 |---|---|
-| `--backend <archive\|server\|both>` | where to read: the store (archive), the service (server), or both, kept in the store (default: both). |
+| `--backend <archive\|server\|both>` | where to read: the store (archive), the service (server), or both, never stored (default: both). |
 
-**Returns:** meeting details — ref, id, provider_id, provider, account, title, url, started_at, and 21 more; every field: b24 commands info meetings show
+**Returns:** meeting details — ref, id, provider_id, provider, account, title, url, started_at, and 25 more; every field: b24 commands info meetings show
 
 **Next usually:** `b24 meetings transcript <meeting>`, `b24 meetings export <meeting>`
 
@@ -1288,7 +1320,7 @@ b24 meetings transcript <meeting> [options]
 |---|---|
 | `--history` | include superseded transcript versions. |
 
-**Returns:** meeting transcript — ref, meeting, source, language, superseded_at, created_at, lines, untrusted; every field: b24 commands info meetings transcript
+**Returns:** meeting transcript — ref, meeting, source, language, superseded_at, created_at, lines, superseded_at_local, and 2 more; every field: b24 commands info meetings transcript
 
 **Example:** `b24 work meetings transcript 1 --json`
 
@@ -1354,6 +1386,8 @@ b24 meetings sync [options]
 | `--since-time <time>` | fetch meetings starting at or after this ISO 8601 date or time, or 30m, 2h, 7d ago. |
 | `--lookback-days <days>` | revisit recent occurrences for late transcripts (0–31). |
 | `--rescan` | read the last 30 days again, not only what came after the last sync. |
+| `--query <query>` | store what `meetings list <query>` finds on the service and shows unstored; the sync's position stays. |
+| `--meeting <id>` | store one meeting as `meetings show` reads it, with its people, transcript, documents and files: its number, ref or the service's id. |
 
 **Returns:** meeting ingestion — meetings, participants, transcript_rows, summaries, warnings, timezone; every field: b24 commands info meetings sync
 
@@ -1379,7 +1413,7 @@ b24 meetings repair [options]
 
 ### `b24 meetings transcribe`
 
-read each call's recording and recognize it with a local speech model; nothing leaves this computer
+read each call's recording and recognize it with a local speech model; when WireCat's shared speech setting chose a service (wcat models speech set openai), the speech goes there instead, and the run says so first
 
 **Changes something on this computer only.**
 
@@ -1417,7 +1451,7 @@ b24 events list [query]
 |---|---|---|
 | `query` | optional | event id, origin or time fields that narrow the list. |
 
-**Returns:** event — id, event_series_id, title, description, location, starts_at, ends_at, timezone, and 13 more; every field: b24 commands info events list
+**Returns:** event — id, event_series_id, title, description, location, starts_at, ends_at, timezone, and 20 more; every field: b24 commands info events list
 
 **Example:** `b24 work events list --json`
 
@@ -2136,7 +2170,7 @@ b24 runs list [query] [options]
 | `--limit <n>` | how many to show. |
 | `--page <n>` | which page, starting at 1. |
 
-**Returns:** run — run_id, command, started_at, status, cli_version, profile, completed_at, requests, and 23 more; every field: b24 commands info runs list
+**Returns:** run — run_id, command, started_at, status, cli_version, profile, started_at_local, completed_at, and 25 more; every field: b24 commands info runs list
 
 **Example:** `b24 personal runs list --limit 10`
 
@@ -2156,7 +2190,7 @@ b24 runs show <run-id> [options]
 |---|---|
 | `--problems` | only failed responses, warnings and crashes. |
 
-**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 22 more; every field: b24 commands info runs show
+**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 24 more; every field: b24 commands info runs show
 
 **Example:** `b24 personal runs show run-101`
 

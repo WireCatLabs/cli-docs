@@ -6,6 +6,80 @@ title: "История изменений"
 
 Точные технические записи выпусков сохранены на английском. Инструкции по использованию переведены в соответствующих руководствах.
 
+## 0.6.10 — 05.12.2026
+
+### Fixed
+
+- **A busy store is reported as `store.busy`, not as a bug.** When another tool held the store past the 5 s wait, a
+  step of `files sync` (such as "notes by meaning") failed as `command.crashed`, "this is a bug". It now fails as
+  `store.busy`, so `wcat sync` can leave the step for its next timer run.
+
+## 0.6.9 — 05.12.2026
+
+### Fixed
+
+- **`files sync` no longer fails on a tag too close to one you have.** A note tagged `#budgets` beside notes tagged
+  `#budget` made the whole sync fail with `tag-review.required` and exit 1, on every later sync too, though the notes
+  were stored; the tags of the notes after it were not stored at all. Now the note is stored with its other tags,
+  the close tag is not created, and the sync succeeds. The report names it (`tag not added: budgets in … — too close to
+  the tag budget`; `tags_held` with `--json`) on each sync until the file changes it. Tags that differ only by case,
+  `#Budget` and `#budget`, were already one tag (cli-core 3.13.0, cli-base 3.2.8).
+
+## 0.6.8 — 04.12.2026
+
+### Fixed
+
+- **`files sync` says how to read a PDF it skipped offline.** The PDF reader installs on first use; on a computer
+  that could not reach npm, `files sync` listed each PDF as "needs the `unpdf` reader" and named no fix. It now says
+  the reader could not be installed now and to run the same command once the computer can reach
+  registry.npmjs.org, as the other WireCat tools do.
+- **An `.xlsx` written by openpyxl is read** (cli-core 3.12.10): its worksheets, named from the package root, were
+  refused as outside parts, so `files sync` and `files sources add` skipped the workbook.
+
+## 0.6.7 — 04.12.2026
+
+### Added
+
+- **`files import --transcribe` follows WireCat's shared transcription setting.** With nothing set, recordings are
+  still heard on this computer. If you already chose a service for every WireCat tool with
+  `wcat models speech set openai`, files now sends recordings' audio there too, and the run says where on stderr
+  before the first piece leaves. A refused key, no credit left or a service out of reach stops the import and names
+  the fix, keeping the recordings already heard. `--dry-run` never calls the service; `--offline` is refused with the
+  way back, `wcat models speech set local`. See
+  [A transcription service you chose](./import.md#a-transcription-service-you-chose).
+
+## 0.6.6 — 03.12.2026
+
+### Fixed
+
+- **Uses `@wirecat/cli-core` 3.12.0 and `@wirecat/cli-base` 3.2.5.** The store moves to version 89, which adds
+  notifications, so `files` keeps reading a store that another WireCat tool on 3.12.0 has already moved. A sync run by
+  WireCat Desktop prints its progress, which Desktop shows. A note has one more field.
+
+## 0.6.5 — 03.12.2026
+
+### Fixed
+
+- **`files sync` no longer fails after 30 s on a fresh store.** Its default limit is now 5 minutes, and embedding stops
+  before the limit (or before `--timeout`), keeps what it did and leaves the rest for the next sync.
+
+## 0.6.4 — 03.12.2026
+
+### Fixed
+
+- **The agent skill's description sends reads to wcat.** It keeps adding, syncing and importing folders and writing
+  the owner's notes for `files`, and says to find or read what a note or document says with `wcat search all` first;
+  `files search` is the fallback when wcat is not installed.
+
+## 0.6.3 — 02.12.2026
+
+### Fixed
+
+- **Times show in your own time zone, with the offset** (cli-core 3.9.0, cli-base 3.2.1). Text lines print a time as
+  `2026-01-15 00:30 +01:00` instead of UTC with no mark, and `--compact` rows give the whole date with its year. A
+  `--json` answer keeps every UTC field and adds `<field>_local` beside it, with the zone in `meta.timezone`. The first
+  `--help` screen is shorter and points agents to `files skill show` first.
+
 ## 0.6.2 — 02.12.2026
 
 ### Added

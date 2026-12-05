@@ -42,8 +42,9 @@ Reúne las reuniones de Research Example usando sus alias existentes. Comprueba 
 El agente elige el proyecto principal y busca su nombre, clave y alias explícitos guardados para
 encontrar pasajes con fuentes, incluso en reuniones aún sin vincular. También lee pertenencias
 confirmadas y etiquetas junto con otras fuentes. Revisa los pasajes antes de aceptar una asociación.
-La búsqueda de alias lee el índice existente: tras importar transcripciones, ejecuta primero una
-búsqueda normal de palabras para indexarlas. Revisas los vínculos dudosos y las nuevas etiquetas.
+La búsqueda de alias lee el índice existente. `meetings sync` y `meetings import` indexan las
+transcripciones nuevas antes de terminar; si una búsqueda marca una reunión con `indexing: "pending"`, ejecuta primero
+`zm personal store migrate`. Revisas los vínculos dudosos y las nuevas etiquetas.
 Si partes de una reunión y no conoces su proyecto, [sugiere proyectos existentes](./search.md#suggest-projects-for-one-meeting)
 a partir del título y pasajes citados. Usa `meeting` del resultado como referencia principal;
 la `ref` de transcripción señala un pasaje. Las sugerencias siguen sin confirmar hasta revisarlas.
@@ -114,8 +115,10 @@ Una repetición exacta reutiliza el resultado de la revisión y los registros ac
 
 ## Más control
 
-Lee reuniones guardadas y la agenda de Zoom. Sustituye `personal` por el nombre de tu perfil y `1` por un ID de tu propia lista,
+Lee reuniones y la agenda de Zoom. Sustituye `personal` por el nombre de tu perfil y `1` por un ID de tu propia lista,
 y la referencia ficticia del pasaje por el `ref` de una coincidencia de transcripción.
+`meetings list` también muestra reuniones de Zoom que aún no están guardadas: llevan `found_in: server` y no tienen `id`.
+Guarda una con `zm personal meetings sync --meeting <Zoom ID>` antes de leer su transcripción.
 La clave de proyecto `RES` y el ID de identidad `12` también son ficticios; elige registros existentes de wcat y los resultados de participantes.
 
 ```sh

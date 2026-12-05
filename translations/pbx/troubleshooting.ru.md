@@ -35,7 +35,7 @@ title: "Если что-то не работает"
 | `network.failed` от базы данных | Сервер базы недоступен с этого компьютера. Подключитесь к ней через SSH-вход АТС, как показано в разделе [база данных за SSH АТС](./installation.md#a-database-behind-the-phone-systems-ssh). |
 | `sftp.host-key-missing` | Ключ сервера SFTP или SSH еще не закреплен. Сравните отпечаток ключа из сообщения с выводом `ssh-keygen -lf` на сервере. Затем выполните команду `config set`, которую называет сообщение. |
 | «this profile needs 2 passwords» | Введите каждый пароль, когда его спросят. Или передайте их по одному в строке, в том порядке, который называет сообщение. |
-| `transcription.no-key` | Профиль расшифровывает через OpenAI, но ключа у него нет. Передайте ключ в `OPENAI_API_KEY` или выполните `config set transcribe_engine local`. |
+| `transcription.no-key` | Профиль расшифровывает через сервис, но для его адреса ключ не сохранен. Выполните `wcat models ai keys set <address>`, который называет сообщение, передайте ключ самого OpenAI в `OPENAI_API_KEY` или выполните `config set transcribe_engine local`. |
 | У звонка нет аудиозаписи | Проверьте `recordings_path`, затем `recordings_pattern`. Файл, измененный в последние две минуты, ждет следующей синхронизации. |
 | `model.not-downloaded` | Запустите `pbx models download gigaam-v3` или скачайте модель, которую называет сообщение. |
 | Звонок в WAV, GSM или M4A не расшифровывается | Установите `ffmpeg`, программу для работы со звуком. |

@@ -4,6 +4,75 @@ title: "Historial de cambios"
 
 Cambios destacados de `@wirecat/max-cli`, con una sección por versión, recientes primero. Se utiliza [versionado semántico](https://semver.org/lang/ru/); antes de `1.0.0`, la interfaz de comandos todavía puede cambiar.
 
+## 0.129.3 — 04.12.2026
+
+### Corregido
+
+- **max vuelve a leer el almacén local compartido después de que otra herramienta de WireCat lo haya migrado a la versión 89.** Antes respondía «can't read storage (schema 89)». max pasa a cli-core 3.12.2 y cli-base 3.2.5. Las sincronizaciones compartidas con `--json` ahora escriben su progreso en stderr para WireCat Desktop, y `max doctor` escribe una línea en stderr cuando la skill del agente no está instalada, con el comando que la instala.
+
+## 0.129.2 — 03.12.2026
+
+### Corregido
+
+- **Las horas en el texto se muestran en la zona horaria del ordenador, con el desfase**: `2026-01-15 00:30 +01:00`. Antes, las líneas mostraban las horas en UTC sin marca, y un mensaje enviado a las 00:30 en Madrid parecía del día anterior. Una línea `--compact` ahora escribe la fecha completa con el año y el desfase (`2026-06-10 14:33 +02:00`), no `06-10 12:33`, que un agente leía como 6 de octubre. Una respuesta `--json` deja cada campo UTC como estaba y añade `<поле>_local` a su lado (por ejemplo, `last_active_at_local` en `account devices list`, `at_local` en `calls list`), con la zona en `meta.timezone`. Quien compare respuestas `--json` completas verá los campos nuevos. Sobre @wirecat/cli-core 3.9.0 y @wirecat/cli-base 3.2.1 (antes 3.8.3 y 3.1.4).
+- **`max commands` imprime una lista de grupos**, una línea por grupo con su número de comandos, en lugar de los 386 comandos a la vez. Los comandos de un grupo: `max commands <группа>`; `--json` no cambia.
+- **La skill del agente empieza una pregunta con `wcat search all`**, y usa la búsqueda propia de max cuando wcat no está instalado; max sigue siendo la herramienta para cargar el historial, leer alrededor de un mensaje y enviar. `SKILL.md` pesa 6 KB (antes 9,4 KB); la carga del historial, las exportaciones y los enlaces a mensajes pasaron a la nueva referencia `history` (`max skill show history`). `max --help` sugiere `search all … --compact` y `messages sync`, y `max setup --help` es más corto.
+- **La skill del agente ya no reclama cada pregunta sobre MAX.** Su descripción deja a max cargar el historial, enviar, editar y conectar, y dice que primero busques o leas quién escribió qué con `wcat search all`, aunque la pregunta nombre MAX; la búsqueda y las lecturas propias de max son el respaldo cuando wcat no está instalado.
+- **Una lectura del almacén local sin sesión iniciada responde desde el almacén**, como con `--offline`, y lo dice, en lugar de fallar al iniciar sesión. max pasa a cli-core 3.10.1 y cli-base 3.2.3; esto también evita el fallo cuando un mismo árbol de npm tiene dos copias de cli-base.
+- **ws 8.23.1 en lugar de 8.22.0**: se encontró una vulnerabilidad de gravedad alta en 8.22.0 ([GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)), y la comprobación de dependencias bloqueaba la publicación.
+
+## 0.129.1 — 01.12.2026
+
+### Novedades
+
+- **`search all --quick`** busca solo palabras y comienzos de palabras, para buscar mientras escribes: sin búsqueda por significado, sin corrección de erratas, y no escribe nada. Sobre @wirecat/cli-core 3.6.0 y @wirecat/cli-base 3.1.4 (antes 3.4.1 y 2.1.0).
+
+### Corregido
+
+- **La búsqueda nunca escribe en el archivo**, así que también busca en un archivo en el que max no puede escribir. Un comando que escribe construye los índices de búsqueda de lo que guardó al cerrar el archivo.
+- **`session end` después de `session start --credential-storage file` borra `credentials.json`** cuando contenía el último inicio de sesión. Antes quedaba un `{}` vacío. Un archivo que contiene el inicio de sesión de otro perfil se conserva.
+- **Las comprobaciones de la publicación siguen pasando después del 11.12.2026.** La auditoría de cli-base 2.x señalaba diferencias compartidas con revisión pendiente el 27.11.2026; cli-base 3.1.4 ya las revisó.
+- **Los comandos que solo leen el archivo lo abren en modo de solo lectura.** `max tasks list`, `tasks related`, `tasks categories`, `tags list`, `store status`, `conversations list`, `mentions list`, `searches list`, `config show` y otras lecturas locales abrían el archivo para escribir. Sobre un archivo dejado por una versión anterior, cada uno lo actualizaba primero y construía índices, también dentro de una petición a `max commands --serve`. Ahora leen el archivo tal como está; la actualización la hacen `max store migrate`, una sincronización o un comando que escribe. Sobre @wirecat/cli-core 3.8.3 (antes 3.6.0).
+
+## 0.129.0 — 29.11.2026
+
+### Novedades
+
+- **`max <профиль> messages sync --query <запрос>`** guarda lo que el servidor de MAX encuentra con una consulta, como antes hacía la búsqueda.
+
+### Corregido
+
+- **La búsqueda ya no escribe en el archivo** (cli-core 3.4.1, antes 3.4.0). `search messages` y `search all` guardaban lo que encontraba el servidor de MAX. Ahora un resultado que no está en el archivo aparece primero, marcado con `· server` en su línea (`found_in: "server"` en `--json`), y no se guarda. La respuesta indica el comando que lo guarda.
+
+## 0.128.0 — 29.11.2026
+
+### Seguridad
+
+- **La búsqueda por significado ya no deja que ONNX Runtime envíe datos a Microsoft** (cli-core 3.4.0, antes 3.3.0). ONNX Runtime de Microsoft ejecuta los modelos de significado una vez que `max models download` lo ha descargado. Su telemetría está activada por defecto: en Linux y macOS guardaba un id de dispositivo y una cola de eventos en `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` (macOS: `~/Library/Application Support/Microsoft/DeveloperTools/.onnxruntime/`) y enviaba eventos de uso a Microsoft. Ahora max la desactiva antes de que se cargue la biblioteca. Una carpeta creada antes de esta versión se queda hasta que la borres. Medido antes y después en [cli-testing](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
+
+## 0.127.0 — 29.11.2026
+
+### Corregido
+
+- **Una búsqueda de contactos y personas por una o dos letras encuentra nombres** (cli-core 3.3.0, antes 3.2.0). Antes, esa consulta se rechazaba con `validation_error`. Ahora una o dos letras coinciden con el comienzo de cualquier palabra de un nombre, apodo o alias, sin importar mayúsculas: `name:ан` encuentra «Анна» e «Иван Андреев», pero no «Светлана». Tres letras o más siguen buscándose en cualquier parte del nombre.
+- **El mensaje de un bot ya no cuenta como una pregunta que espera tu respuesta.** `review --unanswered`, las reglas de tareas y las estadísticas del chat omiten los mensajes de bots, también al leer del almacén. Las tareas abiertas antes por el mensaje de un bot siguen abiertas: ciérralas a mano.
+- **El servidor MCP y la ayuda de max hablan solo de max.** El agente empieza una búsqueda de texto con `search messages` y ya no se le envía a `search all`, a la búsqueda de correo de wcat ni a `wcat facts add`.
+- **`search all` lee menos de un almacén grande**, así que una búsqueda repetida es algo más rápida. Los resultados son los mismos. Detalles en el [historial de cambios de cli-core](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+- **La skill del agente ahora se activa solo con peticiones sobre MAX**: un chat o una persona de MAX con nombre, un mensaje allí, enviar o editar, un bot, conectar MAX o cargar el historial de un chat. La skill ya no envía a notas, documentos de Drive, correo y Telegram, así que una pregunta sin canal nombrado va a la búsqueda de WireCat en todas las fuentes.
+
+## 0.126.0 — 29.11.2026
+
+### Novedades
+
+- **Un agente recibe respuestas más cortas de max por MCP** (cli-core 3.2.0, antes 3.0.0). `max_tools_search` devuelve como mucho 5 comandos, los argumentos completos solo de los dos primeros y ningún esquema de respuesta (lo da el nombre exacto con `schema: true`). El campo `availability` aparece solo en un comando que no puede ejecutarse o que debe preguntar primero. Un listado sin consulta nombra los comandos de mantenimiento y `api *` en una línea por grupo. Los registros que un agente lee por MCP ya no llevan campos vacíos (`null`, `[]`, `{}`). La terminal, `--json` y `--full` no cambian. Detalles en el [historial de cambios de cli-core](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+
+## 0.125.0 — 29.11.2026
+
+### Corregido
+
+- **Una instalación global no ejecuta scripts, y pnpm y npm no te piden aprobar nada.** El script postinstall ya no existe. Instalaba la skill del agente solo cuando lo pedía `MAX_INSTALL_AGENT`, y reparaba el PATH en Windows. `max skill install --for all` y `max personal setup` instalan la skill, y el instalador sigue configurando el PATH en Windows. `MAX_INSTALL_AGENT` ya no hace nada.
+- **La documentación pone primero la instalación con pnpm**, `pnpm add -g @wirecat/max-cli`, con npm como alternativa. pnpm guarda una copia de cada paquete para todas las herramientas de WireCat.
+
 ## 0.124.0 — 29.11.2026
 
 ### Novedades
@@ -2607,7 +2676,7 @@ Los comandos siguen una misma regla: primero el objeto y después la acción. Lo
 
 ### Novedades
 
-- **`max bot` usa el Bot API oficial.** `max bot auth set` valida y guarda el token separado de la cuenta personal. Perfil primero: `max рабочий bot me`. `max bot me` muestra el bot; `max bot api <операция>` ejecuta las 33 operaciones con parámetros y cuerpo JSON, generadas desde la [especificación oficial](https://github.com/WireCatLabs/max-cli/blob/v0.124.0/docs/dev/bot-api-coverage.md). IDs mayores que 2^53 son cadenas para conservar dígitos; los scripts deben tratarlos así.
+- **`max bot` usa el Bot API oficial.** `max bot auth set` valida y guarda el token separado de la cuenta personal. Perfil primero: `max рабочий bot me`. `max bot me` muestra el bot; `max bot api <операция>` ejecuta las 33 operaciones con parámetros y cuerpo JSON, generadas desde la [especificación oficial](https://github.com/WireCatLabs/max-cli/blob/v0.129.3/docs/dev/bot-api-coverage.md). IDs mayores que 2^53 son cadenas para conservar dígitos; los scripts deben tratarlos así.
 - **Comandos prácticos para bots.** `max <имя> bot messages send <чат> <текст>` envía a un chat por número, a una persona como `user:<номер>` o por el título de un chat que el bot ya ha visto; también hay `edit`, `delete`, `list` y `get`. `max <имя> bot chats list` muestra los chats que ha visto el bot; también están `chats get|pin|unpin|leave|action`. `max bot list` muestra todos los nombres con un token de bot.
   Por qué «que ha visto»: MAX no ofrece una lista de chats del bot, por lo que `max` los recuerda por su cuenta.
 - **Destinatarios y registro del bot.** `max <имя> bot recipients add|list|remove|off`, `max <имя> bot sends list`. Se comprueban todas las escrituras, incluidas `bot api`. Aún no hay límite por hora; llega en 0.17.0. Consulta [Bots](./bot.md).

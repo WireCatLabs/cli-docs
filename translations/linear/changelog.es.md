@@ -4,6 +4,13 @@ title: "Registro de cambios"
 
 Cambios destacados de `@wirecat/linear-cli`. Una sección por versión, la más reciente primero.
 
+## 0.11.0 — 05.12.2026
+
+### Eliminado
+
+- **El comando `linear`.** Desde la 0.10.0 ejecutaba `lnr` con un aviso. Usa `lnr` en su lugar; el antiguo servidor
+  MCP `linear` de un agente necesita `lnr <profile> mcp add claude-code` (o `codex`). `wcat linear` sigue funcionando.
+
 ## 0.10.0 — 04.12.2026
 
 ### Cambios — pueden romper scripts
@@ -69,7 +76,7 @@ Cambios destacados de `@wirecat/linear-cli`. Una sección por versión, la más 
   con su URL y su origen) y sus relaciones con otras incidencias (bloquea, duplicada, relacionada, similar), e
   `issues show` las devuelve, así que un CLI de GitHub puede unir incidencias de Linear con pull requests. Las
   incidencias se leen de 25 en 25 por página en vez de 50, para no pasar el límite de complejidad de Linear
-  ([DESIGN.md](https://github.com/WireCatLabs/linear-cli/blob/v0.10.0/docs/dev/DESIGN.md#further-answers)).
+  ([DESIGN.md](https://github.com/WireCatLabs/linear-cli/blob/v0.11.0/docs/dev/DESIGN.md#further-answers)).
 
 ### Corregido
 

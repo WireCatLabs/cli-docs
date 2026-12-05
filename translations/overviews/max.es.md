@@ -108,13 +108,13 @@ organización sin instalar nada ([mcp-max-messenger](https://github.com/woyaxnin
 Pega esto en el chat con tu agente:
 
 ```text prompt
-Usa max CLI. Instálalo con npm install -g @wirecat/max-cli, ayúdame a ejecutar max personal setup y luego muéstrame quién espera mi respuesta.
+Usa max CLI. Instálalo con pnpm add -g @wirecat/max-cli (o npm install -g @wirecat/max-cli), ayúdame a ejecutar max personal setup y luego muéstrame quién espera mi respuesta.
 ```
 
 O en una terminal:
 
 ```sh
-npm install -g @wirecat/max-cli
+pnpm add -g @wirecat/max-cli   # o: npm install -g @wirecat/max-cli
 max personal setup     # acceso con código QR y la skill del agente
 max personal inbox     # no leídos de todos los chats, nada se marca como leído
 ```

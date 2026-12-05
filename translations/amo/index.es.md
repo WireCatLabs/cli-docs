@@ -88,8 +88,8 @@ Agent:  (runs amo work deals move deal:12 "Negotiation")
 - **amoCRM y Kommo, tantas cuentas como necesites.** Cada cuenta es un perfil que nombras en el comando.
 - **Gratis y de código abierto.** Apache 2.0.
 
-Otra herramienta encaja mejor cuando un agente debe crear tareas y escribir notas por sí mismo. `amo` solo las escribe
-con `api call`, que ejecutas tú después de permitirlo.
+Las notas y las tareas tienen sus propios comandos: `activities create comment`, `activities create task` y
+`activities close`.
 
 ## Qué puede hacer
 

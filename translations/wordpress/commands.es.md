@@ -2864,7 +2864,7 @@ wordpress posts search <words> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `words` | required | every word must match; prefixes of three letters or more match too. |
+| `words` | required | every word must match, or any with OR; "a phrase", -word to leave posts out; three letters start words. |
 
 | Option | What it does |
 |---|---|
@@ -2873,7 +2873,7 @@ wordpress posts search <words> [options]
 
 **Returns:** content hit — kind, external_id, deleted; every field: wordpress commands info posts search
 
-**Example:** `wordpress work posts search "pricing change"`
+**Example:** `wordpress work posts search 'pricing -draft'`
 
 ### `wordpress posts stats`
 
@@ -2887,7 +2887,7 @@ wordpress posts stats <post>
 |---|---|---|
 | `post` | required | the post's id at the source. |
 
-**Returns:** content metric — post, at; every field: wordpress commands info posts stats
+**Returns:** content metric — post, at, at_local; every field: wordpress commands info posts stats
 
 **Example:** `wordpress work posts stats 10`
 
@@ -3112,7 +3112,7 @@ wordpress skill show [name] [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `name` | optional | a part of this skill, or a skill shipped for a task: api-wp-pattern-category, api-widgets, api-widget-types, api-users, api-types, api-themes, api-templates, api-template-parts, api-taxonomies, api-tags, api-statuses, api-sidebars, api-settings, api-search, api-posts, api-plugins, api-pattern-directory, api-pages, api-navigation, api-menus, api-menu-locations, api-menu-items, api-media, api-global-styles, api-font-families, api-font-collections, api-comments, api-categories, api-blocks, api-block-types, api-block-patterns, api-block-directory, api. |
+| `name` | optional | a part of this skill, or a skill shipped for a task: writing, api-wp-pattern-category, api-widgets, api-widget-types, api-users, api-types, api-themes, api-templates, api-template-parts, api-taxonomies, api-tags, api-statuses, api-sidebars, api-settings, api-search, api-posts, api-plugins, api-pattern-directory, api-pages, api-navigation, api-menus, api-menu-locations, api-menu-items, api-media, api-global-styles, api-font-families, api-font-collections, api-comments, api-categories, api-blocks, api-block-types, api-block-patterns, api-block-directory, api. |
 
 | Option | What it does |
 |---|---|
@@ -3409,7 +3409,7 @@ wordpress runs list [query] [options]
 | `--limit <n>` | how many to show. |
 | `--page <n>` | which page, starting at 1. |
 
-**Returns:** run — run_id, command, started_at, status, cli_version, profile, completed_at, requests, and 23 more; every field: wordpress commands info runs list
+**Returns:** run — run_id, command, started_at, status, cli_version, profile, started_at_local, completed_at, and 25 more; every field: wordpress commands info runs list
 
 **Example:** `wordpress personal runs list --limit 10`
 
@@ -3429,7 +3429,7 @@ wordpress runs show <run-id> [options]
 |---|---|
 | `--problems` | only failed responses, warnings and crashes. |
 
-**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 22 more; every field: wordpress commands info runs show
+**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 24 more; every field: wordpress commands info runs show
 
 **Example:** `wordpress personal runs show run-101`
 
@@ -3448,6 +3448,56 @@ wordpress runs path <run-id>
 **Returns:** run location — path; every field: wordpress commands info runs path
 
 **Example:** `wordpress personal runs path run-101`
+
+## `wordpress store`
+
+the shared local store every WireCat tool reads
+
+### `wordpress store info`
+
+the store file: where it is, its size, its schema against the one this tool speaks, which tools used it and how many rows it holds, by provider, chat kind, account, year (UTC) and attachment kind, over every account; changes nothing
+
+```sh
+wordpress store info
+```
+
+**Returns:** store info — path, exists, schema, opens, error, bytes, journal_mode, pages, and 12 more; every field: wordpress commands info store info
+
+**Example:** `wordpress personal store info`
+
+### `wordpress store recover`
+
+check every page and search index of the store, say what is damaged, what it means and the commands that recover it; changes nothing
+
+#### `wordpress store recover run`
+
+copy every readable row into a new file with the sqlite3 program, rebuild the search indexes, mentions and vector index, check it, and put it in place of the store; the damaged file is kept beside it. Refuses while a WireCat timer or process has the store
+
+**Changes something on this computer only.**
+
+```sh
+wordpress store recover run
+```
+
+**Example:** `wordpress personal store recover run`
+
+### `wordpress store migrate`
+
+bring the store up to this build's schema, then normalize, index and stem the messages and notes stored before it
+
+**Changes something on this computer only.**
+
+```sh
+wordpress store migrate [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--no-backup` | migrate even when no rollback copy can be written; older tools then cannot open the store again. |
+
+**Returns:** store migration — path, exists, from, to, normalized, indexed, terms, stemmed, and 2 more; every field: wordpress commands info store migrate
+
+**Example:** `wordpress personal store migrate`
 
 ## Códigos de salida
 

@@ -4,6 +4,211 @@ title: "Historial de cambios"
 
 Cambios destacados de `@wirecat/bitrix24-cli`. Una sección por versión, de la más reciente a la más antigua.
 
+## 0.36.3 — 05.12.2026
+
+### Corregido
+
+- **Una llamada copiada de nuevo después de configurar `phone_region` conserva un solo cliente.** Antes,
+  `meetings sync --rescan` o
+  `--meeting` añadían el cliente con el número `+7…` junto al guardado tal como estaba escrito, así que la llamada
+  tenía el cliente dos veces y el prompt de una regla de grabaciones lo nombraba dos veces. Ahora la fila antigua pasa
+  al número nuevo (cli-core `SourceParticipant.replaces`). Construido sobre @wirecat/cli-core 3.14.2 (antes 3.13.0),
+  con el que `b24 mcp add` además nombra Node por su enlace estable `~/.local/share/wirecat/node`.
+- **Una grabación que empieza a mitad de la conversación mantiene "Channel 1" y "Channel 2".** Quien habla primero se
+  toma como quien contestó solo cuando el otro lado habla en menos de 10 segundos; un hueco mayor significa que la
+  primera voz ya estaba a mitad de frase, y los papeles salían cambiados.
+
+## 0.36.2 — 05.12.2026
+
+### Añadido
+
+- **`meetings list --backend server` busca las llamadas del portal por empleado, fecha y duración**, con el lenguaje
+  de consulta común: `b24 work meetings list --backend server 'manager:10365 started_at>=2026-11-20 duration_ms>20000'`.
+  Lee las llamadas que el usuario del webhook puede ver en el portal, de cualquier empleado, las más nuevas primero, no guarda nada, y el `provider_id` de cada fila es el `CALL_ID` que
+  copia `meetings sync --meeting`. No necesita el permiso `api`. Un `meetings list` simple ahora muestra también las
+  llamadas más nuevas del portal, como `found_in: server`; `--backend archive` lee solo el almacén (cli-core 3.13.0, cli-base 3.2.8).
+- **Una sincronización que no encuentra ninguna llamada del usuario con sesión iniciada nombra esta búsqueda** junto
+  a `--meeting`.
+
+### Corregido
+
+- **El título y la descripción de una llamada ya no llevan el número del cliente**: "Incoming call", "Outgoing call".
+  Ambos llegan a un modelo con cada prompt; el número se queda en `call.client_phone`. Las llamadas guardadas antes
+  mantienen el título antiguo hasta `meetings sync --rescan`.
+- **El empleado de una llamada tiene su nombre**, leído del portal una vez por ejecución, así que `meetings show` y
+  las transcripciones lo nombran. Una llamada que copia `meetings sync --query` sigue sin él; `--meeting` lo da.
+- **Los canales de una grabación estéreo se llaman Manager y Client, en cada llamada**, como una suposición: quien
+  habla primero contestó al teléfono, el empleado en una llamada entrante y el cliente en una saliente. Antes eran "Channel 1" y "Channel 2",
+  y el cliente a veces estaba en el primer canal.
+
+## 0.36.1 — 04.12.2026
+
+### Corregido
+
+- **Una versión que solo añade algo es un parche, como en todos los CLI de WireCat.** `pnpm version:check` ahora
+  ejecuta el `cli-dev changelog level` común, donde `Added` mantiene el parche y solo
+  `Changed — may break callers` o `Removed` suben la versión menor. La comprobación propia de b24 pedía una versión
+  menor para cualquier `Added`. Construido sobre @wirecat/cli-core 3.12.12 (antes 3.12.10).
+
+## 0.36.0 — 04.12.2026
+
+### Añadido
+
+- **`activities create --text-file <path>` lee el texto de un comentario de un archivo, o de stdin con `-`**, para
+  que las reglas de grabaciones de WireCat pasen un comentario sin la línea de comandos, donde lo ven otros programas
+  (cli-core 3.12.10).
+
+### Corregido
+
+- **`meetings transcribe --offline` rechaza el servicio que eligió el ajuste de voz común de WireCat**, antes de
+  descargar o enviar ninguna llamada (`offline.refused`), y nombra `wcat models speech set local` para transcribir en
+  este ordenador. Antes, `--offline` seguía enviando la voz al servicio.
+- **`meetings transcribe --offline` no descarga ninguna grabación del portal**: transcribe las llamadas cuyas
+  grabaciones guardó `download_recordings` y muestra las demás como fallidas (`offline.refused`).
+
+## 0.35.2 — 04.12.2026
+
+## 0.35.1 — 04.12.2026
+
+### Corregido
+
+- **`meetings sync --meeting <CALL_ID>` copia esa llamada.** Fallaba con "Bitrix24 telephony cannot be asked
+  for meetings here; use --backend archive or both", y `meetings sync` no tiene `--backend`. Ahora la llamada se lee
+  por su id, la haya atendido quien sea en el portal, y se guarda con el empleado, el cliente y, con
+  `download_recordings` activado, su grabación. Un `meetings sync` simple sigue copiando solo las llamadas de los
+  usuarios que eligió la sincronización del CRM.
+  `meetings show <CALL_ID>` ahora lee del portal una llamada que la copia no tiene, y no guarda nada; su respuesta
+  `--json` nombra `meetings sync --meeting` como el siguiente paso en el nivel superior, junto a `item`. Construido
+  sobre @wirecat/cli-core 3.12.6 (antes 3.12.0).
+
+## 0.35.0 — 03.12.2026
+
+### Añadido
+
+- **La transcripción sigue el ajuste de voz común de WireCat.** Se queda en este ordenador salvo que el propietario
+  elija un servicio para todas las herramientas de WireCat con `wcat models speech set openai …`; entonces el audio de
+  las llamadas va allí, y la ejecución lo dice en stderr antes de enviar la primera llamada. Un fallo nombra el ajuste
+  común y su arreglo, `wcat models speech set local`.
+
+### Corregido
+
+- **b24 lee y escribe el almacén que ahora usan las otras herramientas de WireCat.** cli-core 3.12.0 lleva el almacén
+  a la versión 89 (notificaciones), y un CLI con un cli-core más antiguo no puede leer un almacén que uno más nuevo ya
+  migró. Una sincronización iniciada desde WireCat Desktop imprime líneas de progreso que Desktop muestra.
+  `search all` también encuentra los valores de los campos de una negociación o un prospecto. La primera `sync` tras
+  la actualización une los contactos del CRM que comparten un nombre completo; `people unmerge` deshace una unión.
+  Construido sobre @wirecat/cli-core 3.12.0 y @wirecat/cli-base 3.2.5 (antes 3.9.0 y 3.2.4).
+- **Una llamada que no se pudo transcribir dice qué hacer.** `meetings transcribe` funciona con el motor de
+  transcripción común de cli-core, como Beeline, Asterisk y Zoom: cada llamada fallida lleva `engine` (quién oyó el
+  audio) y `fix` (el comando exacto que arregla la causa o vuelve a ejecutar la llamada, o `null`), con las mismas
+  palabras. Si un modelo de voz ya no está en este ordenador, la ejecución se detiene ahí con `stopped: true`, en vez
+  de fallar en cada llamada siguiente.
+
+## 0.34.0 — 03.12.2026
+
+### Añadido
+
+- `activities create comment` añade un comentario a la línea de tiempo de una negociación, un prospecto, un contacto
+  o una empresa (`crm.timeline.comment.add`). Con `--subject` dado más de una vez, el comentario se crea en la
+  negociación o el prospecto y se vincula a los otros registros (`crm.timeline.bindings.bind`), así que un mismo
+  comentario aparece en cada uno. Se vuelve a leer con el id que le da una sincronización, así que la copia lo guarda
+  una vez. El escritor del CRM de `cli-core` y `wcat` ahora saben que `b24` escribe comentarios.
+
+### Corregido
+
+- `api call crm.timeline.comment.add`, `crm.timeline.comment.update` y `crm.timeline.bindings.bind` también
+  comprueban `activities.create`, así que denegarlo detiene un comentario por cualquier camino.
+
+## 0.33.1 — 02.12.2026
+
+### Corregido
+
+- **Las horas se muestran en tu propia zona horaria, con el desfase.** Las líneas de texto imprimen
+  `2026-11-01 08:00 +01:00`, no una hora UTC sin marca, y las filas de `--compact` dan la fecha entera con su año. Una
+  respuesta `--json` conserva cada campo UTC y añade `<field>_local` a su lado, como `created_at_local`, con la zona en
+  `meta.timezone`. Construido sobre @wirecat/cli-core 3.9.0 y @wirecat/cli-base 3.2.1 (antes 3.8.13 y 3.1.4).
+- **`b24 commands` imprime un índice de los grupos de comandos** cuando la lista completa no cabe en una pantalla;
+  `b24 commands <group>` lista los comandos de ese grupo por sección.
+- **La primera pantalla de `--help` es más corta.** "For agents: `b24 skill show`" está justo debajo del uso, y la
+  lista de otras herramientas de WireCat es una línea `wcat search all` y `wcat --help`.
+- **`references/reading.md` de la habilidad empieza con un índice**, como pide el estándar de guías a una referencia
+  de más de 100 líneas, para que un agente salte a la parte que necesita.
+- **La habilidad manda "encuentra una negociación por lo que dicen sus notas" a `wcat search all`.** Decía que wcat
+  encuentra registros del CRM solo por el título; wcat encuentra una negociación también por las palabras de sus
+  actividades, y por su significado una vez que `b24 <profile> sync --embed` ha creado sus vectores. El propio
+  `search all` de `b24` sigue siendo la alternativa sin wcat, y en los campos personalizados del CRM solo busca `b24`.
+- **La habilidad del agente es un núcleo de 6 KB que manda las búsquedas primero a `wcat`.** `SKILL.md` conserva qué
+  hace b24, la regla del perfil, la lectura habitual en seis pasos, los límites de escritura y los errores que los
+  agentes cometieron en pruebas; el detalle queda en `references/`. Dice que `wcat search all` busca en el CRM junto
+  con el correo, los chats y las notas, y que el propio `search all` de `b24` es el que encuentra negociaciones por el
+  significado de sus comentarios y llamadas. `pnpm check:agent-docs` ahora permite 6144 bytes para `SKILL.md` y
+  12 288 para cada referencia.
+- **Tu propia marca de una empresa gana a la del portal.** Construido sobre @wirecat/cli-core 3.8.13 (antes 3.6.0):
+  una empresa que marcas como tuya conserva `own_by: owner` en cada sincronización, una empresa que dices que no es
+  tuya se queda fuera aunque el portal la liste como propia, y una empresa que marcas fuera del portal recibe a los
+  usuarios del portal como empleados (retirados cuando quitas la marca) y a sus clientes una vez que asignas el tipo
+  de empresa.
+- **La habilidad manda primero a `wcat` cada lectura del CRM sincronizado.** Un agente elige una habilidad por su
+  descripción, y la antigua reclamaba para `b24` cada pregunta sobre Bitrix24. Ahora la descripción deja a `b24` la
+  sincronización, los cambios de registros y la configuración, y manda "cómo va una negociación, qué está abierto,
+  quién es este cliente, qué se dijo" a
+  `wcat search all`, `wcat deals list` y `wcat deals context`. La búsqueda y las lecturas propias de `b24` siguen
+  siendo la alternativa sin wcat.
+
+## 0.33.0 — 30.11.2026
+
+### Añadido
+
+- **`search all --quick`** encuentra solo palabras y comienzos de palabras, para buscar mientras escribes: sin
+  significado, sin corregir erratas, y no escribe nada. Construido sobre @wirecat/cli-core 3.6.0 y
+  @wirecat/cli-base 3.1.4 (antes 3.4.1 y 2.1.0).
+
+### Corregido
+
+- **Una búsqueda nunca escribe en el almacén local**, así que también busca en un almacén en el que este CLI no puede
+  escribir. Un comando que escribe indexa lo que guardó al cerrar el almacén.
+- **`session end` después de `session start --credential-storage file` borra `credentials.json`** cuando tenía el
+  último inicio de sesión. Antes se quedaba como `{}`. Un archivo que aún tiene el inicio de sesión de otro perfil se
+  conserva.
+- **Las comprobaciones de versión siguen pasando después del 2026-12-11.** La auditoría de cli-base 2.x nombraba
+  diferencias comunes con fecha 2026-11-27, que cli-base 3.1.4 ya revisó.
+
+## 0.32.0 — 30.11.2026
+
+### Añadido
+
+- **`b24 <profile> meetings sync --query <query>` y `meetings sync --meeting <id>`** guardan lo que `meetings list
+  <query>` y `meetings show <id>` leen de Bitrix24, como esos comandos lo guardaban antes. Ninguno mueve la posición
+  desde la que lee un `meetings sync` simple. Construido sobre @wirecat/cli-core 3.4.1 (antes 3.2.0).
+
+### Cambios — pueden romper scripts
+
+- **`meetings list` y `meetings show` ya no escriben en el almacén.** Una llamada que el almacén no tiene se muestra
+  desde la respuesta de Bitrix24 con `found_in: server`, y su `ref` y su `id` son `null`. La respuesta nombra el
+  `meetings sync` que la guarda.
+
+### Seguridad
+
+- **La búsqueda por significado ya no deja que ONNX Runtime informe a Microsoft** (cli-core 3.4.1, antes 3.2.0).
+  ONNX Runtime de Microsoft ejecuta los modelos de significado una vez que `b24 models download` lo instaló. Su
+  telemetría de uso está activada por defecto: en Linux y macOS guardaba un id de dispositivo y una cola de eventos en
+  `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` (macOS:
+  `~/Library/Application Support/Microsoft/DeveloperTools/.onnxruntime/`) y enviaba eventos de uso a Microsoft. b24
+  ahora la desactiva antes de que se cargue el runtime. Una carpeta escrita antes de esta versión se queda hasta que la
+  borres. Medido antes y después en
+  [cli-testing](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
+
+## 0.31.0 — 29.11.2026
+
+### Corregido
+
+- **Los agentes de IA reciben respuestas más cortas de b24 por MCP.** `b24_tools_search` devuelve como mucho 5
+  coincidencias, con los argumentos completos solo para las 2 primeras; un nombre exacto con `schema: true` da el
+  esquema entero de un comando. Los registros que lee un agente dejan fuera los campos vacíos. Las respuestas en la
+  terminal, `--json` y `--full` siguen igual. Construido sobre @wirecat/cli-core 3.2.0.
+- **Un agente que pide encontrar un contacto recibe primero `people list`.** Su ayuda corta ahora dice
+  "find contacts in the CRM by name or field".
+
 ## 0.30.0 — 29.11.2026
 
 ### Añadido
@@ -513,13 +718,13 @@ Cambios destacados de `@wirecat/bitrix24-cli`. Una sección por versión, de la 
 
 ### Corregido
 
-- **El inicio rápido copia negociaciones.** El [README](https://github.com/WireCatLabs/bitrix24-cli/blob/v0.30.0/README.md)
+- **El inicio rápido copia negociaciones.** El [README](https://github.com/WireCatLabs/bitrix24-cli/blob/v0.36.3/README.md)
   ahora elige de quién copiar negociaciones y prospectos antes del primer `sync`, que hasta entonces no copia nada.
   Ya no dice que un administrador copia todo el CRM, dice que por MCP un borrado con `ask` se ejecuta, y nombra
   `wcat-b24` para cuando se encuentra primero el comando `b24` de otro paquete.
   [Solución de problemas](./troubleshooting.md) incluye el error "no CRM user is chosen".
 - **Por MCP, `ask` no detiene una escritura.** El
-  [README](https://github.com/WireCatLabs/bitrix24-cli/blob/v0.30.0/README.md), [seguridad](./security.md) y la
+  [README](https://github.com/WireCatLabs/bitrix24-cli/blob/v0.36.3/README.md), [seguridad](./security.md) y la
   primera pantalla recomendaban poner `deals.move` en `ask` frente a los robots del portal, pero eso solo detiene un
   movimiento en una terminal. Por MCP nadie responde, así que la escritura sigue adelante. Ahora dicen que se ponga
   `readonly` o `deny`, o que se active la aprobación en el cliente del agente.

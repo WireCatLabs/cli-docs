@@ -244,7 +244,7 @@ slk chats list [query] [options]
 | `--page <n>` | which page, starting at 1. |
 | `--all` | every row, no paging. |
 
-**Returns:** chat — ref, id, title, kind, unread_count, last_message_at, participants_count, provider, and 14 more; every field: slk commands info chats list
+**Returns:** chat — ref, id, title, kind, unread_count, last_message_at, participants_count, provider, and 16 more; every field: slk commands info chats list
 
 **Next usually:** `slk chats events <chat> [query]`, `slk chats show <chat>`, `slk chats documents list <chat> [query]`
 
@@ -263,7 +263,7 @@ slk chats events <chat> [query]
 | `chat` | required | a chat: #channel name, a person's name for a DM, or its Slack id (C…, D…, G…). |
 | `query` | optional | field:value terms that narrow the list — the fields are below. |
 
-**Returns:** chat event — chat_id, time, type, people, message_id, by, title, before; every field: slk commands info chats events
+**Returns:** chat event — chat_id, time, type, people, time_local, message_id, by, title, and 1 more; every field: slk commands info chats events
 
 **Example:** `slk personal chats events "Book club"`
 
@@ -279,7 +279,7 @@ slk chats show <chat>
 |---|---|---|
 | `chat` | required | a chat: #channel name, a person's name for a DM, or its Slack id (C…, D…, G…). |
 
-**Returns:** chat — ref, id, title, kind, unread_count, last_message_at, participants_count, provider, and 14 more; every field: slk commands info chats show
+**Returns:** chat — ref, id, title, kind, unread_count, last_message_at, participants_count, provider, and 16 more; every field: slk commands info chats show
 
 **Next usually:** `slk chats events <chat> [query]`, `slk chats documents list <chat> [query]`, `slk chats members list <chat> [query]`
 
@@ -307,7 +307,7 @@ slk chats documents list <chat> [query] [options]
 | `--limit <n>` | how many to show. |
 | `--page <n>` | which page, starting at 1. |
 
-**Returns:** document link — ref, url, document_id, title, in_store, sent_at, sender; every field: slk commands info chats documents list
+**Returns:** document link — ref, url, document_id, title, in_store, sent_at, sender, sent_at_local; every field: slk commands info chats documents list
 
 **Example:** `slk personal chats documents list "Project room" --limit 10`
 
@@ -334,7 +334,7 @@ slk chats members list <chat> [query] [options]
 | `--page <n>` | which page, starting at 1. |
 | `--all` | every row, no paging. |
 
-**Returns:** member — id, name, username, role, last_seen_at, registered_at, joined_at, invited_by, and 7 more; every field: slk commands info chats members list
+**Returns:** member — id, name, username, role, last_seen_at, last_seen_at_local, registered_at, registered_at_local, and 10 more; every field: slk commands info chats members list
 
 **Next usually:** `slk contacts show <person>`, `slk contacts context <person>`, `slk contacts prepare <person>`
 
@@ -358,7 +358,7 @@ slk chats members check <chat> [query] [options]
 | `--max-pages <pages>` | at most this many pages of 200 members, a pause between them (default: 10). |
 | `--deep <n>` | also check the top n in full — profile, photos and everything they wrote — one person a second; the public ban lists cover Telegram only, so nothing is sent. |
 
-**Returns:** member — id, name, username, role, last_seen_at, registered_at, joined_at, invited_by, and 7 more; every field: slk commands info chats members check
+**Returns:** member — id, name, username, role, last_seen_at, last_seen_at_local, registered_at, registered_at_local, and 10 more; every field: slk commands info chats members check
 
 **Next usually:** `slk contacts show <person>`, `slk contacts context <person>`, `slk contacts prepare <person>`
 
@@ -377,7 +377,7 @@ slk chats members history <chat> [query]
 | `chat` | required | a chat: #channel name, a person's name for a DM, or its Slack id (C…, D…, G…). |
 | `query` | optional | field:value terms that narrow the list — the fields are below. |
 
-**Returns:** chat event — chat_id, time, type, people, message_id, by, title, before; every field: slk commands info chats members history
+**Returns:** chat event — chat_id, time, type, people, time_local, message_id, by, title, and 1 more; every field: slk commands info chats members history
 
 **Example:** `slk personal chats members history "Book club"`
 
@@ -461,7 +461,7 @@ slk chats mark-read <chat> [options]
 | `--until-id <id>` | only up to this message id; the newest by default. |
 | `--topic <id>` | mark only this forum topic read. |
 
-**Returns:** chat read — operation_id, chat_id, until, thread_id; every field: slk commands info chats mark-read
+**Returns:** chat read — operation_id, chat_id, until, until_local, thread_id; every field: slk commands info chats mark-read
 
 **Example:** `slk personal chats mark-read "Book club" --until-id 101`
 
@@ -481,7 +481,7 @@ slk chats tracking list [query]
 |---|---|---|
 | `query` | optional | field:value terms that narrow the list — the fields are below. |
 
-**Returns:** tracked chat — chat_id, title, tracked_at, last_count; every field: slk commands info chats tracking list
+**Returns:** tracked chat — chat_id, title, tracked_at, last_count, tracked_at_local; every field: slk commands info chats tracking list
 
 **Example:** `slk personal chats tracking list`
 
@@ -497,7 +497,7 @@ slk chats tracking show <chat>
 |---|---|---|
 | `chat` | required | a chat: #channel name, a person's name for a DM, or its Slack id (C…, D…, G…). |
 
-**Returns:** tracked chat history — chat_id, tracked_at, counts; every field: slk commands info chats tracking show
+**Returns:** tracked chat history — chat_id, tracked_at, counts, tracked_at_local; every field: slk commands info chats tracking show
 
 **Example:** `slk personal chats tracking show "Book club"`
 
@@ -731,7 +731,7 @@ slk contacts list [query] [options]
 | `--all` | every row, no paging. |
 | `--order <recent\|name>` | newest conversation first, or alphabetical. Default: `recent`. |
 
-**Returns:** contact — ref, id, name, username, description, last_messaged_at, alias, display_name, and 15 more; every field: slk commands info contacts list
+**Returns:** contact — ref, id, name, username, description, last_messaged_at, alias, display_name, and 16 more; every field: slk commands info contacts list
 
 **Next usually:** `slk contacts show <person>`, `slk contacts context <person>`, `slk contacts prepare <person>`
 
@@ -754,7 +754,7 @@ slk contacts show <person> [options]
 | `--with-notes` | include your private notes, subject to contacts.notes.list permission. |
 | `--hide-phone` | leave the phone number out. |
 
-**Returns:** contact — ref, id, name, username, description, last_messaged_at, alias, display_name, and 15 more; every field: slk commands info contacts show
+**Returns:** contact — ref, id, name, username, description, last_messaged_at, alias, display_name, and 16 more; every field: slk commands info contacts show
 
 **Next usually:** `slk contacts context <person>`, `slk contacts prepare <person>`, `slk contacts events <person> [query]`
 
@@ -822,7 +822,7 @@ slk contacts events <person> [query] [options]
 | `--limit <n>` | at most this many; 50 if not given. |
 | `--cursor <cursor>` | go on from where the last page stopped; page.next gives it, with the same filters. |
 
-**Returns:** contact activity — at, subject, subject_id, role, scope, provider, account, chat_id, and 2 more; every field: slk commands info contacts events
+**Returns:** contact activity — at, subject, subject_id, role, scope, provider, account, chat_id, and 3 more; every field: slk commands info contacts events
 
 **Example:** `slk personal contacts events "Alex Example" --limit 10`
 
@@ -842,7 +842,7 @@ slk contacts check <person> [options]
 |---|---|
 | `--no-registries` | do not ask the public ban lists; nothing about them leaves this machine. |
 
-**Returns:** contact check — person, score, reasons, registries, unknown, checked_at; every field: slk commands info contacts check
+**Returns:** contact check — person, score, reasons, registries, unknown, checked_at, checked_at_local; every field: slk commands info contacts check
 
 **Example:** `slk personal contacts check "Alex Example"`
 
@@ -975,7 +975,7 @@ slk contacts notes list <person> [query]
 | `person` | required | the person's id, reference or known name. |
 | `query` | optional | field:value terms; this list filters by none yet. |
 
-**Returns:** contact note — id, contact, text, revision, created_at, updated_at; every field: slk commands info contacts notes list
+**Returns:** contact note — id, contact, text, revision, created_at, updated_at, created_at_local, updated_at_local; every field: slk commands info contacts notes list
 
 **Example:** `slk personal contacts notes list "Alex Example"`
 
@@ -992,7 +992,7 @@ slk contacts notes show <person> <id>
 | `person` | required | the person's id, reference or known name. |
 | `id` | required | the note id from contacts notes list. |
 
-**Returns:** contact note — id, contact, text, revision, created_at, updated_at; every field: slk commands info contacts notes show
+**Returns:** contact note — id, contact, text, revision, created_at, updated_at, created_at_local, updated_at_local; every field: slk commands info contacts notes show
 
 **Example:** `slk personal contacts notes show "Alex Example" 1`
 
@@ -1014,7 +1014,7 @@ slk contacts notes add <person> [options]
 |---|---|
 | `--text-file <path>` | read note text from a file; omitted or - reads stdin. |
 
-**Returns:** contact note — id, contact, text, revision, created_at, updated_at; every field: slk commands info contacts notes add
+**Returns:** contact note — id, contact, text, revision, created_at, updated_at, created_at_local, updated_at_local; every field: slk commands info contacts notes add
 
 **Example:** `slk personal contacts notes add "Alex Example" --text-file ./note.txt`
 
@@ -1038,7 +1038,7 @@ slk contacts notes edit <person> <id> [options]
 | `--text-file <path>` | read note text from a file; omitted or - reads stdin. |
 | `--revision <n>` | the revision you read before editing. |
 
-**Returns:** contact note — id, contact, text, revision, created_at, updated_at; every field: slk commands info contacts notes edit
+**Returns:** contact note — id, contact, text, revision, created_at, updated_at, created_at_local, updated_at_local; every field: slk commands info contacts notes edit
 
 **Example:** `slk personal contacts notes edit "Alex Example" 1 --revision 1 --text-file ./note.txt`
 
@@ -1106,7 +1106,7 @@ slk messages list <chat> [query] [options]
 | `--transcribe` | turn voice messages not heard yet into text — by the messenger where it can, else by a model on this machine; can take minutes. |
 | `--model <model>` | which downloaded speech model hears them, with --transcribe; `models list` shows them. |
 
-**Returns:** message — ref, id, chat_id, sender_id, sender_name, sender_is_me, timestamp, edited_at, and 31 more; every field: slk commands info messages list
+**Returns:** message — ref, id, chat_id, sender_id, sender_name, sender_is_me, timestamp, edited_at, and 34 more; every field: slk commands info messages list
 
 **Next usually:** `slk messages transcribe <chat> <message>`, `slk messages links <chat> <message>`, `slk conversations related <chat> <message>`
 
@@ -1141,7 +1141,7 @@ slk messages send <chat> [text] [options]
 | `--allow-any-file` | send a file even from credential folders or this CLI's own folders. |
 | `--also-to-channel` | with --reply-to or --topic: show the reply in the channel too, as Slack's "Also send to #channel". |
 
-**Returns:** message write — operation_id, message, messages, scheduled_for; every field: slk commands info messages send
+**Returns:** message write — operation_id, message, messages, scheduled_for, scheduled_for_local; every field: slk commands info messages send
 
 **Example:** `slk personal messages send "Book club" "The meeting starts at 10."`
 
@@ -1158,7 +1158,7 @@ slk messages show <chat> [message]
 | `chat` | required | a chat: #channel name, a person's name for a DM, or its Slack id (C…, D…, G…); or a msg: locator, with no message id after it. |
 | `message` | optional | the message id. |
 
-**Returns:** message — ref, id, chat_id, sender_id, sender_name, sender_is_me, timestamp, edited_at, and 31 more; every field: slk commands info messages show
+**Returns:** message — ref, id, chat_id, sender_id, sender_name, sender_is_me, timestamp, edited_at, and 34 more; every field: slk commands info messages show
 
 **Next usually:** `slk messages transcribe <chat> <message>`, `slk messages links <chat> <message>`, `slk conversations related <chat> <message>`
 
@@ -1187,7 +1187,7 @@ slk messages context <chat> [message] [options]
 | `--before-n <n>` | how many before it. Default: `5`. |
 | `--after-n <n>` | how many after it. Default: `5`. |
 
-**Returns:** message context — ref, id, chat_id, sender_id, sender_name, sender_is_me, timestamp, edited_at, and 42 more; every field: slk commands info messages context
+**Returns:** message context — ref, id, chat_id, sender_id, sender_name, sender_is_me, timestamp, edited_at, and 46 more; every field: slk commands info messages context
 
 **Example:** `slk personal messages context "Book club" 101 --before-n 3 --after-n 3`
 
@@ -1260,7 +1260,7 @@ slk messages edit <chat> <message> [text] [options]
 |---|---|
 | `--md` | read this messenger's Markdown; see its formatting guide for supported syntax. |
 
-**Returns:** message write — operation_id, message, messages, scheduled_for; every field: slk commands info messages edit
+**Returns:** message write — operation_id, message, messages, scheduled_for, scheduled_for_local; every field: slk commands info messages edit
 
 **Example:** `slk personal messages edit "Book club" 101 "The meeting starts at 11."`
 
@@ -1397,8 +1397,9 @@ slk messages sync [chat] [options]
 | `--with-muted` | with --all: also read the chats the owner muted, as history_muted true does. |
 | `--background` | run as a job that outlives this command; `store jobs show` follows it. |
 | `--dry-run` | only estimate how many messages, requests and minutes a full fetch would still take — from the store, no request. |
+| `--query <query>` | store what `search messages <query>` finds on the messenger's server and shows unstored; not with a chat or --all. |
 
-**Returns:** message sync — chat, held, ranges, missing, requests, runs, seconds, fetched, and 17 more; every field: slk commands info messages sync
+**Returns:** message sync — chat, held, ranges, missing, requests, runs, seconds, fetched, and 22 more; every field: slk commands info messages sync
 
 **Example:** `slk personal messages sync "Book club" --last 100`
 
@@ -1501,7 +1502,7 @@ whether chat text may go to a model outside this computer, and since when
 slk models chats show
 ```
 
-**Returns:** chat sending — mode, meaning, since, changed; every field: slk commands info models chats show
+**Returns:** chat sending — mode, meaning, since, since_local, changed; every field: slk commands info models chats show
 
 **Example:** `slk personal models chats show`
 
@@ -1512,18 +1513,14 @@ allowed: no yes needed; ask: --yes needed, an agent may pass it; denied: refused
 **Changes something on this computer only.**
 
 ```sh
-slk models chats set <mode> [options]
+slk models chats set <mode>
 ```
 
 | Argument | | What it is |
 |---|---|---|
 | `mode` | required | allowed, ask or denied. |
 
-| Option | What it does |
-|---|---|
-| `--from-app` | you did this in WireCat Desktop. |
-
-**Returns:** chat sending — mode, meaning, since, changed; every field: slk commands info models chats set
+**Returns:** chat sending — mode, meaning, since, since_local, changed; every field: slk commands info models chats set
 
 **Example:** `slk personal models chats set allowed`, `slk personal models chats set ask`, `slk personal models chats set denied`
 
@@ -1633,7 +1630,7 @@ slk inbox [query] [options]
 | `--transcribe` | turn voice messages not heard yet into text — by the messenger where it can, else by a model on this machine; can take minutes. |
 | `--model <model>` | which downloaded speech model hears them, with --transcribe; `models list` shows them. |
 
-**Returns:** message summary — ref, chat_id, timestamp, sender_name, sender_is_me, outgoing, text, attachments, and 4 more; every field: slk commands info inbox
+**Returns:** message summary — ref, chat_id, timestamp, sender_name, sender_is_me, outgoing, text, attachments, and 5 more; every field: slk commands info inbox
 
 **Next usually:** `slk messages transcribe <chat> <message>`, `slk messages links <chat> <message>`, `slk conversations related <chat> <message>`
 
@@ -1659,7 +1656,7 @@ slk review [query] [options]
 | `--model <model>` | which downloaded speech model hears them, with --transcribe; `models list` shows them. |
 | `--new` | what changed since the last `review --new`, a point per chat — for scheduled runs. |
 
-**Returns:** message summary — ref, chat_id, timestamp, sender_name, sender_is_me, outgoing, text, attachments, and 4 more; every field: slk commands info review
+**Returns:** message summary — ref, chat_id, timestamp, sender_name, sender_is_me, outgoing, text, attachments, and 5 more; every field: slk commands info review
 
 **Next usually:** `slk messages transcribe <chat> <message>`, `slk messages links <chat> <message>`, `slk conversations related <chat> <message>`
 
@@ -1681,7 +1678,7 @@ slk store status [chat]
 |---|---|---|
 | `chat` | optional | a chat: #channel name, a person's name for a DM, or its Slack id (C…, D…, G…). |
 
-**Returns:** store chat status — chat_id, title, kind, messages, oldest_at, newest_at, last_stored_at, held; every field: slk commands info store status
+**Returns:** store chat status — chat_id, title, kind, messages, oldest_at, newest_at, last_stored_at, held, and 3 more; every field: slk commands info store status
 
 **Example:** `slk personal store status "Book club"`
 
@@ -1697,7 +1694,7 @@ over this account's searchable chats of every kind, channels included: fetched (
 slk store chats status
 ```
 
-**Returns:** chat coverage — chats, fetched, partial, never, oldest_message_at; every field: slk commands info store chats status
+**Returns:** chat coverage — chats, fetched, partial, never, oldest_message_at, oldest_message_at_local; every field: slk commands info store chats status
 
 **Example:** `slk personal store chats status`
 
@@ -1776,7 +1773,7 @@ slk store jobs list [query] [options]
 | `--page <n>` | which page, starting at 1. |
 | `--all` | every row, no paging. |
 
-**Returns:** job — id, chat, state, pid, started_at, fetched, finished_at, message_limit, and 5 more; every field: slk commands info store jobs list
+**Returns:** job — id, chat, state, pid, started_at, fetched, started_at_local, finished_at, and 7 more; every field: slk commands info store jobs list
 
 **Example:** `slk personal store jobs list`
 
@@ -1792,7 +1789,7 @@ slk store jobs show [job]
 |---|---|---|
 | `job` | optional | the job id `messages sync --background` printed. |
 
-**Returns:** store job details — chat, state, pid, started_at, fetched, job, profile, progress, and 11 more; every field: slk commands info store jobs show
+**Returns:** store job details — chat, state, pid, started_at, fetched, job, profile, progress, and 13 more; every field: slk commands info store jobs show
 
 **Example:** `slk personal store jobs show`
 
@@ -1874,7 +1871,7 @@ slk store export [chat] [options]
 | `--all` | with --output-dir: every stored chat of this account. |
 | `--encrypt` | compress and encrypt with a password, typed at a hidden prompt or piped on stdin; it is never kept — lose it and the file cannot be opened. |
 
-**Returns:** store export — ref, id, chat_id, sender_id, sender_name, sender_is_me, timestamp, edited_at, and 36 more; every field: slk commands info store export
+**Returns:** store export — ref, id, chat_id, sender_id, sender_name, sender_is_me, timestamp, edited_at, and 39 more; every field: slk commands info store export
 
 **Example:** `slk personal store export "Book club" --output ./messages.jsonl`
 
@@ -1954,7 +1951,7 @@ slk store migrate [options]
 |---|---|
 | `--no-backup` | migrate even when no rollback copy can be written; older tools then cannot open the store again. |
 
-**Returns:** store migration — path, exists, from, to, normalized, indexed, terms, stemmed, and 1 more; every field: slk commands info store migrate
+**Returns:** store migration — path, exists, from, to, normalized, indexed, terms, stemmed, and 2 more; every field: slk commands info store migrate
 
 **Example:** `slk personal store migrate`
 
@@ -2008,7 +2005,7 @@ slk store restore <file>
 |---|---|---|
 | `file` | required | a file `store backup` wrote, or a rollback copy; one written with --encrypt asks for its password. |
 
-**Returns:** store restore — path, restored_from, kept_at, schema, rolled_back, was, tables, rebuilt, and 1 more; every field: slk commands info store restore
+**Returns:** store restore — path, restored_from, kept_at, schema, kept_at_local, rolled_back, was, tables, and 2 more; every field: slk commands info store restore
 
 **Example:** `slk personal store restore ./backup.db`
 
@@ -2150,7 +2147,7 @@ slk conversations list <chat> [query] [options]
 |---|---|
 | `--limit <n>` | how many. |
 
-**Returns:** conversation — id, chat, first_message, started_at, ended_at, messages_count, senders_count, built_at, and 1 more; every field: slk commands info conversations list
+**Returns:** conversation — id, chat, first_message, started_at, ended_at, messages_count, senders_count, built_at, and 4 more; every field: slk commands info conversations list
 
 **Example:** `slk personal conversations list "Book club"`
 
@@ -2167,7 +2164,7 @@ slk conversations show <conversation> [message]
 | `conversation` | required | a conversation id from `conversations list`; or a chat: #channel name, a person's name for a DM, or its Slack id (C…, D…, G…), with a message. |
 | `message` | optional | a message id in that chat: show the conversation it is in. |
 
-**Returns:** conversation details — id, chat, first_message, started_at, ended_at, messages_count, senders_count, built_at, and 40 more; every field: slk commands info conversations show
+**Returns:** conversation details — id, chat, first_message, started_at, ended_at, messages_count, senders_count, built_at, and 46 more; every field: slk commands info conversations show
 
 **Example:** `slk personal conversations show "Book club" 101`
 
@@ -2280,7 +2277,7 @@ slk conversations links rebuild [options]
 | `--max-tokens <n>` | analysis input/output reservation cap per run; default 100000. |
 | `--max-chats <n>` | at most this many chats in one run; 20 if not given. |
 
-**Returns:** conversation build — chat, messages, links, conversations, built_at, rules_version, model, model_available, and 10 more; every field: slk commands info conversations links rebuild
+**Returns:** conversation build — chat, messages, links, conversations, built_at, rules_version, built_at_local, model, and 11 more; every field: slk commands info conversations links rebuild
 
 **Example:** `slk personal conversations links rebuild --chat "Book club"`
 
@@ -2403,7 +2400,7 @@ slk conversations consents list [query]
 |---|---|---|
 | `query` | optional | field:value terms that narrow the list — the fields are below. |
 
-**Returns:** analysis consent — chat, provider, at; every field: slk commands info conversations consents list
+**Returns:** analysis consent — chat, provider, at, at_local; every field: slk commands info conversations consents list
 
 **Example:** `slk personal conversations consents list`
 
@@ -2713,7 +2710,7 @@ slk attachments move <dir> <archive-dir> [options]
 | `--before-time <time>` | move images whose message date is before this time: ISO 8601, a date (its start), today, or 7d ago. |
 | `--dry-run` | show counts and bytes without moving files or creating the destination. |
 
-**Returns:** media archive move — directory, archive_directory, before_time, selected, selected_bytes, moved, moved_bytes, already_archived, and 3 more; every field: slk commands info attachments move
+**Returns:** media archive move — directory, archive_directory, before_time, selected, selected_bytes, moved, moved_bytes, already_archived, and 4 more; every field: slk commands info attachments move
 
 **Example:** `slk personal attachments move ./media-archive ./older-images --before-time 2026-10-01T00:00:00Z --dry-run`
 
@@ -2805,7 +2802,7 @@ slk tags list [query]
 |---|---|---|
 | `query` | optional | field:value terms that narrow the list — the fields are below. |
 
-**Returns:** tagging — tag, type, target, name, sources, created_at; every field: slk commands info tags list
+**Returns:** tagging — tag, type, target, name, sources, created_at, created_at_local; every field: slk commands info tags list
 
 **Example:** `slk personal tags list`, `slk personal tags list tag:reading`
 
@@ -2831,7 +2828,7 @@ slk mentions list [query] [options]
 | `--page <n>` | which page, starting at 1. |
 | `--new` | undecided mentions found since the last --new run that showed them all; the first run shows every one. |
 
-**Returns:** mention — id, kind, value, domain, confidence, status, field, author, and 5 more; every field: slk commands info mentions list
+**Returns:** mention — id, kind, value, domain, confidence, status, field, author, and 7 more; every field: slk commands info mentions list
 
 **Example:** `slk personal mentions list kind:phone`, `slk personal mentions list domain:google.com`, `slk personal mentions list --new`
 
@@ -2852,7 +2849,7 @@ slk mentions domains [query] [options]
 | `--limit <n>` | how many to show. |
 | `--page <n>` | which page, starting at 1. |
 
-**Returns:** mention domain — domain, links, chats, first_at, last_at; every field: slk commands info mentions domains
+**Returns:** mention domain — domain, links, chats, first_at, last_at, first_at_local, last_at_local; every field: slk commands info mentions domains
 
 **Example:** `slk personal mentions domains`, `slk personal mentions domains status:found`
 
@@ -2885,7 +2882,7 @@ slk mentions show <id>
 |---|---|---|
 | `id` | required | the mention's id, from mentions list. |
 
-**Returns:** mention details — id, kind, value, domain, confidence, status, field, author, and 9 more; every field: slk commands info mentions show
+**Returns:** mention details — id, kind, value, domain, confidence, status, field, author, and 11 more; every field: slk commands info mentions show
 
 **Example:** `slk personal mentions show 12`
 
@@ -2948,9 +2945,9 @@ slk mentions rebuild [kind]
 
 | Argument | | What it is |
 |---|---|---|
-| `kind` | optional | only this kind: person-name after people were added or renamed. One of: `phone`, `email`, `url`, `document`, `person-name`, `place`. |
+| `kind` | optional | only this kind: person-name after people were added or renamed. One of: `phone`, `email`, `url`, `document`, `person-name`, `place`, `tracker-key`. |
 
-**Returns:** mention rebuild — messages, attachments, documents, notes, emails, mentions; every field: slk commands info mentions rebuild
+**Returns:** mention rebuild — messages, attachments, documents, notes, emails, tracker_items, mentions; every field: slk commands info mentions rebuild
 
 **Example:** `slk personal mentions rebuild`, `slk personal mentions rebuild person-name`
 
@@ -3059,7 +3056,7 @@ slk stats messages counters show [query] [options]
 | `--limit <n>` | messages, 1–100; the configured limit if not given. |
 | `--max-age <duration>` | maximum fresh observation age; 24h by default. |
 
-**Returns:** counters — cutoff, max_age_ms, selection, rows; every field: slk commands info stats messages counters show
+**Returns:** counters — cutoff, max_age_ms, selection, rows, cutoff_local; every field: slk commands info stats messages counters show
 
 **Example:** `slk personal stats messages counters show --chat "Book club" --limit 10`
 
@@ -3114,7 +3111,7 @@ slk stats messages unanswered [query] [options]
 | `--limit <n>` | report rows, 1–100; the configured limit if not given. |
 | `--answerer <person>` | stored name, alias, @username, ID or person:provider/account/id; ambiguous names require a choice; repeat for more. |
 
-**Returns:** admin report — report, cutoff, total, summary, quality, rows; every field: slk commands info stats messages unanswered
+**Returns:** admin report — report, cutoff, total, summary, quality, rows, cutoff_local; every field: slk commands info stats messages unanswered
 
 **Example:** `slk personal stats messages unanswered chat:"Project room"`
 
@@ -3137,7 +3134,7 @@ slk stats messages discussion [query] [options]
 | `--timezone <zone>` | the IANA timezone for calendar date boundaries. |
 | `--limit <n>` | report rows, 1–100; the configured limit if not given. |
 
-**Returns:** admin report — report, cutoff, total, summary, quality, rows; every field: slk commands info stats messages discussion
+**Returns:** admin report — report, cutoff, total, summary, quality, rows, cutoff_local; every field: slk commands info stats messages discussion
 
 **Example:** `slk personal stats messages discussion chat:"Book club"`
 
@@ -3181,7 +3178,7 @@ slk stats messages waiting [query] [options]
 | `--timezone <zone>` | the IANA timezone for date: bounds. |
 | `--source <accounts>` | every account of this messenger held in the store; personal, bots or all. |
 
-**Returns:** waiting chats — chats, messages, oldest_at, by_kind; every field: slk commands info stats messages waiting
+**Returns:** waiting chats — chats, messages, oldest_at, by_kind, oldest_at_local; every field: slk commands info stats messages waiting
 
 **Example:** `slk personal stats messages waiting kind:private`
 
@@ -3234,7 +3231,7 @@ slk stats messages evidence <message> [options]
 | `--limit <n>` | evidence rows, 1–100; the configured limit if not given. |
 | `--cursor <cursor>` | continue the same component and stored-evidence fingerprint. |
 
-**Returns:** evidence — message, contribution, related, counters, person_ref, joined_at, cohort, checkpoints, and 2 more; every field: slk commands info stats messages evidence
+**Returns:** evidence — message, contribution, related, counters, person_ref, joined_at, cohort, checkpoints, and 3 more; every field: slk commands info stats messages evidence
 
 **Example:** `slk personal stats messages evidence "$message" --selection "$selection" --component reactions`
 
@@ -3262,7 +3259,7 @@ slk stats contacts responses [query] [options]
 | `--limit <n>` | report rows, 1–100; the configured limit if not given. |
 | `--answerer <person>` | stored name, alias, @username, ID or person:provider/account/id; ambiguous names require a choice; repeat for more. |
 
-**Returns:** admin report — report, cutoff, total, summary, quality, rows; every field: slk commands info stats contacts responses
+**Returns:** admin report — report, cutoff, total, summary, quality, rows, cutoff_local; every field: slk commands info stats contacts responses
 
 **Example:** `slk personal stats contacts responses chat:"Project room"`
 
@@ -3315,7 +3312,7 @@ slk stats contacts evidence <person> [options]
 | `--limit <n>` | evidence rows, 1–100; the configured limit if not given. |
 | `--cursor <cursor>` | continue the same component and stored-evidence fingerprint. |
 
-**Returns:** evidence — message, contribution, related, counters, person_ref, joined_at, cohort, checkpoints, and 2 more; every field: slk commands info stats contacts evidence
+**Returns:** evidence — message, contribution, related, counters, person_ref, joined_at, cohort, checkpoints, and 3 more; every field: slk commands info stats contacts evidence
 
 **Example:** `slk personal stats contacts evidence 101 --selection "$selection" --component messages`
 
@@ -3341,7 +3338,7 @@ slk stats chats show <chat> [options]
 | `--by <group>` | also one row per calendar day or week (weeks start on Monday). |
 | `--timezone <zone>` | the IANA timezone for calendar days. |
 
-**Returns:** chat stats — chat, since, until, complete, completeness, messages, senders, replies, and 10 more; every field: slk commands info stats chats show
+**Returns:** chat stats — chat, since, until, complete, completeness, messages, senders, replies, and 12 more; every field: slk commands info stats chats show
 
 **Example:** `slk personal stats chats show "Book club"`
 
@@ -3367,7 +3364,7 @@ slk stats chats newcomers <chat> [options]
 | `--limit <n>` | report rows, 1–100; the configured limit if not given. |
 | `--answerer <person>` | stored name, alias, @username, ID or person:provider/account/id; ambiguous names require a choice; repeat for more. |
 
-**Returns:** admin report — report, cutoff, total, summary, quality, rows; every field: slk commands info stats chats newcomers
+**Returns:** admin report — report, cutoff, total, summary, quality, rows, cutoff_local; every field: slk commands info stats chats newcomers
 
 **Example:** `slk personal stats chats newcomers "Book club"`
 
@@ -3393,7 +3390,7 @@ slk stats chats retention <chat> [options]
 | `--timezone <zone>` | IANA timezone for joining cohorts. |
 | `--limit <n>` | cohorts and member evidence, 1–100. |
 
-**Returns:** retention — chat_ref, cutoff, since, until, checkpoints_ms, within_ms, by, timezone, and 5 more; every field: slk commands info stats chats retention
+**Returns:** retention — chat_ref, cutoff, since, until, checkpoints_ms, within_ms, by, timezone, and 8 more; every field: slk commands info stats chats retention
 
 **Example:** `slk personal stats chats retention "Book club"`
 
@@ -3419,7 +3416,7 @@ slk stats tasks show [query] [options]
 | `--type <type>` | only this type: question, request, mention or promise. |
 | `--timezone <zone>` | the IANA timezone for calendar days in the period, such as created>=today. |
 
-**Returns:** task — ref, id, title, kind, state, created_at, key, description, and 26 more; every field: slk commands info stats tasks show
+**Returns:** task — ref, id, title, kind, state, created_at, key, description, and 31 more; every field: slk commands info stats tasks show
 
 **Next usually:** `slk tasks show <task>`, `slk tasks related <task>`, `slk tasks update <task>`
 
@@ -3471,7 +3468,7 @@ slk tasks list [query] [options]
 |---|---|
 | `--limit <n>` | how many. |
 
-**Returns:** task — ref, id, title, kind, state, created_at, key, description, and 26 more; every field: slk commands info tasks list
+**Returns:** task — ref, id, title, kind, state, created_at, key, description, and 31 more; every field: slk commands info tasks list
 
 **Next usually:** `slk tasks show <task>`, `slk tasks related <task>`, `slk tasks update <task>`
 
@@ -3504,7 +3501,7 @@ slk tasks add <message> [options]
 | `--remind-time <time>` | when to look at it again: an ISO 8601 time, a date (its start), today, or 2h, 3d from now; none clears it. |
 | `--assignee <person...>` | who does it: sender (whoever sent the task's message) or person:<id>; none clears it. Leave it out when unsure: a task with no assignee is better than none. |
 
-**Returns:** task created — id, source, source_kind, account, group, kind, state, origin, and 16 more; every field: slk commands info tasks add
+**Returns:** task created — id, source, source_kind, account, group, kind, state, origin, and 20 more; every field: slk commands info tasks add
 
 **Example:** `slk personal tasks add note:101 --type promise --category documents --title "Review draft"`
 
@@ -3533,7 +3530,7 @@ slk tasks update <task> [options]
 | `--remind-time <time>` | when to look at it again: an ISO 8601 time, a date (its start), today, or 2h, 3d from now; none clears it. |
 | `--assignee <person...>` | who does it: sender (whoever sent the task's message) or person:<id>; none clears it. Leave it out when unsure: a task with no assignee is better than none. |
 
-**Returns:** task card — id, ref, key, project, project_key, project_name, created_by, title, and 26 more; every field: slk commands info tasks update
+**Returns:** task card — id, ref, key, project, project_key, project_name, created_by, title, and 32 more; every field: slk commands info tasks update
 
 **Example:** `slk personal tasks update DOC-12 --title "Review draft"`
 
@@ -3557,7 +3554,7 @@ slk tasks link <task> [targets] [options]
 | `--chat <chat>` | a chat it concerns, repeatable; a chat: #channel name, a person's name for a DM, or its Slack id (C…, D…, G…). |
 | `--kind <kind>` | related-to (default), evidence — it shows the task is real — or created-from; for task:<id>, related-to, blocked-by, follow-up-of, duplicate-of or discovered-from. |
 
-**Returns:** task links — id, ref, key, project, project_key, project_name, created_by, title, and 28 more; every field: slk commands info tasks link
+**Returns:** task links — id, ref, key, project, project_key, project_name, created_by, title, and 34 more; every field: slk commands info tasks link
 
 **Example:** `slk personal tasks link DOC-12 https://example.com/draft`
 
@@ -3573,7 +3570,7 @@ slk tasks show <task>
 |---|---|---|
 | `task` | required | the task's id or key, as tasks list shows it. |
 
-**Returns:** task card — id, ref, key, project, project_key, project_name, created_by, title, and 26 more; every field: slk commands info tasks show
+**Returns:** task card — id, ref, key, project, project_key, project_name, created_by, title, and 32 more; every field: slk commands info tasks show
 
 **Example:** `slk personal tasks show DOC-12`
 
@@ -3593,7 +3590,7 @@ slk tasks related <task> [options]
 |---|---|
 | `--limit <n>` | how many, at most 40 (default 10). |
 
-**Returns:** task similar — ref, key, title, status, created_at, found_by, score, band, and 3 more; every field: slk commands info tasks related
+**Returns:** task similar — ref, key, title, status, created_at, found_by, score, band, and 4 more; every field: slk commands info tasks related
 
 **Example:** `slk personal tasks related PR-12`
 
@@ -3617,7 +3614,7 @@ slk tasks duplicates list [query] [options]
 |---|---|
 | `--limit <n>` | how many. |
 
-**Returns:** task pair — task, source, other, score, band, levels, reasons, decision, and 2 more; every field: slk commands info tasks duplicates list
+**Returns:** task pair — task, source, other, score, band, levels, reasons, decision, and 4 more; every field: slk commands info tasks duplicates list
 
 **Example:** `slk personal tasks duplicates list --limit 10`, `slk personal tasks duplicates list decision:unsure`
 
@@ -3636,7 +3633,7 @@ slk tasks duplicates reject <task> <other-task>
 | `task` | required | the task listed as the duplicate, by its id or key. |
 | `other-task` | required | the task it was paired with. |
 
-**Returns:** task pair — task, source, other, score, band, levels, reasons, decision, and 2 more; every field: slk commands info tasks duplicates reject
+**Returns:** task pair — task, source, other, score, band, levels, reasons, decision, and 4 more; every field: slk commands info tasks duplicates reject
 
 **Example:** `slk personal tasks duplicates reject PR-14 PR-12`
 
@@ -3655,7 +3652,7 @@ slk tasks duplicates defer <task> <other-task>
 | `task` | required | the task listed as the duplicate, by its id or key. |
 | `other-task` | required | the task it was paired with. |
 
-**Returns:** task pair — task, source, other, score, band, levels, reasons, decision, and 2 more; every field: slk commands info tasks duplicates defer
+**Returns:** task pair — task, source, other, score, band, levels, reasons, decision, and 4 more; every field: slk commands info tasks duplicates defer
 
 **Example:** `slk personal tasks duplicates defer PR-14 PR-12`
 
@@ -3719,7 +3716,7 @@ slk tasks agenda [query] [options]
 | `--within <duration>` | leave out chats silent longer than this: they ended (default 30d). |
 | `--holder <name>` | who you are for claims: a session id or a chat id; default WIRECAT_HOLDER, else Claude Code's session, else the agent's name. |
 
-**Returns:** agenda — at, account, stored_at, stale, tasks, owed, waiting, unsynced, and 2 more; every field: slk commands info tasks agenda
+**Returns:** agenda — at, account, stored_at, stale, tasks, owed, waiting, unsynced, and 4 more; every field: slk commands info tasks agenda
 
 **Example:** `slk personal tasks agenda`
 
@@ -3770,7 +3767,7 @@ slk tasks status [options]
 |---|---|
 | `--limit <n>` | how many chats. |
 
-**Returns:** task analysis — chat, title, kind, newest_at, mark, waiting, late, untrusted; every field: slk commands info tasks status
+**Returns:** task analysis — chat, title, kind, newest_at, mark, waiting, late, newest_at_local, and 1 more; every field: slk commands info tasks status
 
 **Example:** `slk personal tasks status`
 
@@ -3791,7 +3788,7 @@ slk tasks review <chat> [options]
 | `--limit <n>` | how many messages (default 100, 1000 with --since-time; at most 1000). |
 | `--since-time <time>` | read again from this ISO 8601 time, or 30d ago, whatever the point says; what the point already passed only updates and closes tasks, unless tasks add is given --open-new. |
 
-**Returns:** task review — chat, from, mark, late, has_more, through, messages, open_tasks, and 1 more; every field: slk commands info tasks review
+**Returns:** task review — chat, from, mark, late, has_more, through, messages, open_tasks, and 2 more; every field: slk commands info tasks review
 
 **Example:** `slk personal tasks review <chat>`, `slk personal tasks review <chat> --since-time 30d`
 
@@ -3814,7 +3811,7 @@ slk tasks acknowledge <chat> <message> [options]
 |---|---|
 | `--since-time <time>` | where the read started, when tasks review was given --since-time. |
 
-**Returns:** task analysis mark — chat, from, through, through_id, by, checked_at, checked_through, at, and 1 more; every field: slk commands info tasks acknowledge
+**Returns:** task analysis mark — chat, from, through, through_id, by, checked_at, checked_through, at, and 6 more; every field: slk commands info tasks acknowledge
 
 **Example:** `slk personal tasks acknowledge <chat> <message>`
 
@@ -3837,7 +3834,7 @@ slk tasks claim <task> [options]
 | `--lease <duration>` | how long the claim lasts: 30m, 2h (default 30m); claiming again extends it. |
 | `--holder <name>` | who you are for claims: a session id or a chat id; default WIRECAT_HOLDER, else Claude Code's session, else the agent's name. |
 
-**Returns:** task card — id, ref, key, project, project_key, project_name, created_by, title, and 26 more; every field: slk commands info tasks claim
+**Returns:** task card — id, ref, key, project, project_key, project_name, created_by, title, and 32 more; every field: slk commands info tasks claim
 
 **Example:** `slk personal tasks claim PR-12 --lease 2h`
 
@@ -3859,7 +3856,7 @@ slk tasks release <task> [options]
 |---|---|
 | `--holder <name>` | who you are for claims: a session id or a chat id; default WIRECAT_HOLDER, else Claude Code's session, else the agent's name. |
 
-**Returns:** task card — id, ref, key, project, project_key, project_name, created_by, title, and 26 more; every field: slk commands info tasks release
+**Returns:** task card — id, ref, key, project, project_key, project_name, created_by, title, and 32 more; every field: slk commands info tasks release
 
 **Example:** `slk personal tasks release PR-12`
 
@@ -3884,7 +3881,7 @@ slk tasks close <task> [options]
 | `--certainty <n>` | an agent's: how sure it is, 0 to 1, that the task needs nothing more. |
 | `--as-owner` | close it as yours although an agent's terminal runs the tool (AI_AGENT or CLAUDECODE set). |
 
-**Returns:** task closed — id, source, source_kind, account, group, kind, state, origin, and 13 more; every field: slk commands info tasks close
+**Returns:** task closed — id, source, source_kind, account, group, kind, state, origin, and 17 more; every field: slk commands info tasks close
 
 **Example:** `slk personal tasks close Q-15 --as done --certainty 0.9 --reason answered-in-chat`, `slk personal tasks close Q-15`
 
@@ -3906,7 +3903,7 @@ slk tasks reject <task> [options]
 |---|---|
 | `--as-owner` | refuse it as yours although an agent's terminal runs the tool (AI_AGENT or CLAUDECODE set). |
 
-**Returns:** task card — id, ref, key, project, project_key, project_name, created_by, title, and 26 more; every field: slk commands info tasks reject
+**Returns:** task card — id, ref, key, project, project_key, project_name, created_by, title, and 32 more; every field: slk commands info tasks reject
 
 **Example:** `slk personal tasks reject Q-15`
 
@@ -3933,17 +3930,18 @@ slk search all <query> [options]
 | `--limit <n>` | how many. |
 | `--page <n>` | which page, starting at 1. |
 | `--exact` | bare words and quotes match their exact form only, as exact:word does. |
+| `--quick` | words and word starts only, for typing as you go: no meaning, no typo fixes, nothing written. |
 | `--timezone <zone>` | the IANA timezone for calendar date boundaries. |
 | `--backend <archive\|server\|both>` | where to search: the local archive, the messenger's server (default: both; message discovery uses archive only), or both. |
 | `--server-time <duration>` | stop waiting for the server after this long (default: 5s). |
 
-**Returns:** hit — kind, ref, provider, account, title, timestamp, excerpt, url, and 19 more; every field: slk commands info search all
+**Returns:** hit — kind, ref, provider, account, title, timestamp, excerpt, url, and 23 more; every field: slk commands info search all
 
 **Example:** `slk personal search all draft`
 
 ### `slk search messages`
 
-search messenger messages in the local store and on the messenger's server (--backend); optionally fetches new messages with --sync-first; --discover searches the archive only
+search messenger messages in the local store and on the messenger's server (--backend); the server's finds are shown, never stored (messages sync --query stores them); optionally fetches new messages with --sync-first; --discover searches the archive only
 
 ```sh
 slk search messages [query] [options]
@@ -3976,7 +3974,7 @@ slk search messages [query] [options]
 | `--timezone <zone>` | the IANA timezone for calendar date boundaries. |
 | `--saved <name\|id>` | run a saved search or an earlier run; options typed here replace its own. |
 
-**Returns:** message hit — ref, timestamp, sender_name, sender_is_me, chat_title, excerpt, matched_in, score, and 9 more; every field: slk commands info search messages
+**Returns:** message hit — ref, timestamp, sender_name, sender_is_me, chat_title, timestamp_local, excerpt, matched_in, and 10 more; every field: slk commands info search messages
 
 **Next usually:** `slk messages transcribe <chat> <message>`, `slk messages links <chat> <message>`, `slk conversations related <chat> <message>`
 
@@ -4003,7 +4001,7 @@ slk search notes <query> [options]
 | `--exact` | words as written only; meaning is not searched. |
 | `--timezone <zone>` | the IANA timezone for calendar date boundaries. |
 
-**Returns:** note hit — ref, source, folder_id, path, title, updated_at, kind, provider, and 6 more; every field: slk commands info search notes
+**Returns:** note hit — ref, source, folder_id, path, title, updated_at, kind, provider, and 7 more; every field: slk commands info search notes
 
 **Example:** `slk personal search notes draft --limit 10`
 
@@ -4062,7 +4060,7 @@ slk search runs [query] [options]
 | `--limit <n>` | matches per page, at most 100. |
 | `--page <n>` | result page. |
 
-**Returns:** run hit — run_id, command, started_at, status, cli_version, events, events_truncated, profile, and 21 more; every field: slk commands info search runs
+**Returns:** run hit — run_id, command, started_at, status, cli_version, events, events_truncated, profile, and 23 more; every field: slk commands info search runs
 
 **Example:** `slk personal search runs timeout status:failed --limit 10`
 
@@ -4098,7 +4096,7 @@ slk searches create <name> [query] [options]
 | `--selection <json>` | save the resolved parent ranking query and options from a drilldown. |
 | `--replace` | overwrite a saved search of the same name. |
 
-**Returns:** saved search — id, name, command, params, language, version, fields_version, created_at, and 2 more; every field: slk commands info searches create
+**Returns:** saved search — id, name, command, params, language, version, fields_version, created_at, and 4 more; every field: slk commands info searches create
 
 **Example:** `slk personal searches create project-drafts draft --chat "Project room"`
 
@@ -4114,7 +4112,7 @@ slk searches show <name|id>
 |---|---|---|
 | `name\|id` | required | a saved search's name, or the id of any row of searches history. |
 
-**Returns:** saved search — id, name, command, params, language, version, fields_version, created_at, and 2 more; every field: slk commands info searches show
+**Returns:** saved search — id, name, command, params, language, version, fields_version, created_at, and 4 more; every field: slk commands info searches show
 
 **Example:** `slk personal searches show project-drafts`
 
@@ -4130,7 +4128,7 @@ slk searches list [query]
 |---|---|---|
 | `query` | optional | field:value terms; this list filters by none yet. |
 
-**Returns:** saved search — id, name, command, params, language, version, fields_version, created_at, and 2 more; every field: slk commands info searches list
+**Returns:** saved search — id, name, command, params, language, version, fields_version, created_at, and 4 more; every field: slk commands info searches list
 
 **Example:** `slk personal searches list`
 
@@ -4148,7 +4146,7 @@ slk searches history [options]
 | `--page <n>` | which page, starting at 1. |
 | `--all` | every row, no paging. |
 
-**Returns:** saved search — id, name, command, params, language, version, fields_version, created_at, and 2 more; every field: slk commands info searches history
+**Returns:** saved search — id, name, command, params, language, version, fields_version, created_at, and 4 more; every field: slk commands info searches history
 
 **Example:** `slk personal searches history --limit 10`
 
@@ -4166,7 +4164,7 @@ slk searches delete <name|id>
 |---|---|---|
 | `name\|id` | required | a saved search's name, or the id of any row of searches history. |
 
-**Returns:** saved search — id, name, command, params, language, version, fields_version, created_at, and 2 more; every field: slk commands info searches delete
+**Returns:** saved search — id, name, command, params, language, version, fields_version, created_at, and 4 more; every field: slk commands info searches delete
 
 **Example:** `slk personal searches delete project-drafts`
 
@@ -4216,7 +4214,7 @@ slk recipients list [query]
 |---|---|---|
 | `query` | optional | field:value terms that narrow the list — the fields are below. |
 
-**Returns:** recipient — id, title, added_at, partner_id; every field: slk commands info recipients list
+**Returns:** recipient — id, title, added_at, partner_id, added_at_local; every field: slk commands info recipients list
 
 **Example:** `slk personal recipients list`
 
@@ -4292,7 +4290,7 @@ slk sends list [query] [options]
 | `--page <n>` | which page, starting at 1. |
 | `--all` | every row, no paging. |
 
-**Returns:** send attempt — at, profile, chat_id, outcome, kind, action, people, message_id, and 16 more; every field: slk commands info sends list
+**Returns:** send attempt — at, profile, chat_id, outcome, at_local, kind, action, people, and 18 more; every field: slk commands info sends list
 
 **Example:** `slk personal sends list --limit 10`
 
@@ -7014,7 +7012,7 @@ slk skill show [name] [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `name` | optional | a part of this skill, or a skill shipped for a task: api-workflows, api-views, api-users, api-usergroups, api-team, api-stars, api-search, api-reminders, api-reactions, api-pins, api-migration, api-files, api-emoji, api-dnd, api-dialog, api-conversations, api-chat, api-calls, api-bots, api-auth, api-apps, api-api, api-admin, api, follow-ups, link-conversations. |
+| `name` | optional | a part of this skill, or a skill shipped for a task: writing, setup, reading, api-workflows, api-views, api-users, api-usergroups, api-team, api-stars, api-search, api-reminders, api-reactions, api-pins, api-migration, api-files, api-emoji, api-dnd, api-dialog, api-conversations, api-chat, api-calls, api-bots, api-auth, api-apps, api-api, api-admin-3, api-admin-2, api-admin-1, api, follow-ups, follow-ups-agenda, follow-ups-tasks, link-conversations. |
 
 | Option | What it does |
 |---|---|
@@ -7319,7 +7317,7 @@ slk runs list [query] [options]
 | `--limit <n>` | how many to show. |
 | `--page <n>` | which page, starting at 1. |
 
-**Returns:** run — run_id, command, started_at, status, cli_version, profile, completed_at, requests, and 23 more; every field: slk commands info runs list
+**Returns:** run — run_id, command, started_at, status, cli_version, profile, started_at_local, completed_at, and 25 more; every field: slk commands info runs list
 
 **Example:** `slk personal runs list --limit 10`
 
@@ -7339,7 +7337,7 @@ slk runs show <run-id> [options]
 |---|---|
 | `--problems` | only failed responses, warnings and crashes. |
 
-**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 22 more; every field: slk commands info runs show
+**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 24 more; every field: slk commands info runs show
 
 **Example:** `slk personal runs show run-101`
 

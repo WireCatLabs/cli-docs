@@ -4,6 +4,63 @@ title: "Historial de cambios"
 
 Cambios destacados en `@wirecat/wordpress-cli`. Una sección por versión, la más nueva primero.
 
+## 0.8.2 — 03.12.2026
+
+### Corregido
+
+- **Basado en @wirecat/cli-core 3.12.0 y @wirecat/cli-base 3.2.5** (antes 3.9.0 y 3.2.4). Una sincronización que
+  lanza WireCat Desktop muestra allí su progreso, y este CLI lee el almacén después de que las herramientas más nuevas
+  de WireCat lo hayan pasado a la versión 89, así que sigue funcionando junto a ellas.
+
+## 0.8.1 — 03.12.2026
+
+### Corregido
+
+- **Las horas se muestran en la zona del ordenador con su desfase**, como `2026-01-15 00:30 +01:00`. `--json`
+  conserva los campos en UTC y añade un `<field>_local` al lado de cada uno, más `meta.timezone`.
+- **Basado en @wirecat/cli-core 3.9.0 y @wirecat/cli-base 3.2.1** (antes 3.6.3 y 3.1.4).
+- **`wordpress --help` nombra `wcat search all`** para buscar en todos tus datos de WireCat, y `wcat --help` para las
+  demás herramientas, en lugar de la lista de todas las herramientas de WireCat.
+- **Los grupos grandes de la skill de la API enumeran sus comandos** bajo un encabezado `## Contents` al principio de
+  cada grupo.
+- **La descripción de la skill manda toda lectura y búsqueda a `wcat search all`**, incluso cuando la pregunta nombra
+  WordPress; la búsqueda y las lecturas propias de `wordpress` son la alternativa cuando wcat no está instalado. En una
+  prueba, un agente eligió una skill por su descripción y nunca probó wcat.
+- **Una skill para agentes más corta.** `skill show` imprime lo esencial, el flujo habitual y los errores comunes en
+  3,5 KB (antes 5,7 KB); escribir y publicar están en `wordpress skill show writing`. Dice que se busque primero con
+  `wcat search all` y que se use la búsqueda propia de `wordpress` cuando wcat no está instalado.
+- **`wordpress --help` enumera lo que puedes hacer** con wordpress, en siete líneas.
+
+## 0.8.0 — 30.11.2026
+
+### Añadido
+
+- **`wordpress store migrate`, `wordpress store info` y `wordpress store recover`.** Una búsqueda que encuentra el
+  almacén local por detrás de esta versión pide ejecutar `wordpress store migrate`, y este CLI no tenía ese comando. Un
+  almacén dañado ahora nombra `wordpress store recover`.
+
+### Corregido
+
+- **Basado en @wirecat/cli-core 3.6.3 y @wirecat/cli-base 3.1.4** (antes 3.2.0 y 2.1.1).
+- **Una búsqueda nunca escribe en el almacén local**, así que también se busca en un almacén en el que este CLI no puede
+  escribir. Un comando que escribe indexa lo que guardó al cerrar el almacén.
+- **`session end` después de `session start --credential-storage file` borra `credentials.json`** cuando tenía el
+  último inicio de sesión. Antes se quedaba como `{}`. Un archivo que aún tiene el inicio de sesión de otro perfil se
+  conserva.
+- **Las comprobaciones de publicación siguen pasando después del 2026-12-11.** La auditoría de cli-base 2.x señalaba
+  diferencias compartidas con fecha límite del 2026-11-27, que cli-base 3.1.4 ya ha revisado.
+- **Una apertura de solo lectura ya no construye índices**, así que la primera búsqueda tras una actualización lee el
+  almacén tal como está.
+
+## 0.7.0 — 29.11.2026
+
+### Cambios — pueden romper scripts
+
+- **cli-core 3.2.0.** `wordpress_tools_search` da como mucho 5 coincidencias, con los argumentos completos de las 2
+  primeras y sin el esquema `output` (lo da `schema: true` con un nombre exacto). Una coincidencia muestra
+  `availability` solo cuando el comando se rechaza o pregunta antes. Una lista sin palabras reúne los comandos de
+  mantenimiento (configuración, inicio de sesión, el almacén, doctor y similares) en un solo grupo `service`.
+
 ## 0.6.0 — 28.11.2026
 
 ### Añadido

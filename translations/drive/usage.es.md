@@ -84,7 +84,7 @@ Un sync lee por OCR el texto de un PDF escaneado (sin capa de texto) y de una im
 | `read_scans` | Quién lee el texto | Qué necesita |
 | --- | --- | --- |
 | `local` (predeterminado) | El programa `tesseract` en este equipo, en ruso e inglés. Nada sale del equipo y no se descarga nada | `tesseract` instalado, por ejemplo `sudo apt install tesseract-ocr tesseract-ocr-rus` en Debian o Ubuntu, `brew install tesseract tesseract-lang` en macOS |
-| `anthropic` u `openai` | El modelo elegido con `wcat models ai set`, en la dirección propia de ese proveedor. Cada página se envía al proveedor como imagen, y el proveedor cobra cada página | `memo models ai set` con ese proveedor e imágenes permitidas (`--allow-remote`) |
+| `anthropic` u `openai` | El modelo elegido con `wcat models ai set`, en la dirección propia de ese proveedor. Cada página se envía al proveedor como imagen, y el proveedor cobra cada página | `wcat models ai set` con ese proveedor e imágenes permitidas (`--allow-remote`) |
 | `off` | Nadie | Los escaneos y las imágenes se guardan solo por nombre |
 
 `drive personal config set read_scans '"anthropic"'` cambia un perfil. De un archivo se leen hasta 20 páginas, y un

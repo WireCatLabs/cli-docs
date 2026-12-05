@@ -92,7 +92,7 @@ gthb session status [options]
 
 ### `gthb session end`
 
-forget this profile's token on this computer; the token itself stays valid in GitHub
+forget this profile's token on this computer; the token itself stays valid in GitHub. Delete or shorten it at https://github.com/settings/personal-access-tokens
 
 **Changes something on this computer only.**
 

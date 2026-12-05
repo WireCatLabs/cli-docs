@@ -5,6 +5,118 @@ title: "Historial de cambios"
 Cambios destacados de `@wirecat/whatsapp-cli`. Una sección por versión, la más reciente primero. Las versiones siguen
 el [versionado semántico](https://semver.org), así que antes de `1.0.0` la interfaz de comandos aún puede cambiar.
 
+## 0.55.2 — 04.12.2026
+
+### Corregido
+
+- **wa pasa a cli-core 3.12.0 y cli-base 3.2.5.** El almacén pasa a la versión 89, que añade notificaciones, así que
+  `wa` sigue leyendo un almacén que otra herramienta de WireCat con 3.12.0 ya ha migrado. Una sincronización lanzada
+  desde WireCat Desktop imprime su progreso, y Desktop lo muestra.
+
+## 0.55.1 — 03.12.2026
+
+### Novedades
+
+- **`search all --quick`** encuentra solo palabras y comienzos de palabras, para buscar mientras escribes: sin
+  búsqueda por significado, sin corrección de erratas, y no escribe nada. Construido sobre @wirecat/cli-core 3.6.0 y
+  @wirecat/cli-base 3.1.4 (antes 3.4.1 y 2.1.0).
+
+### Corregido
+
+- **Las horas se muestran en tu propia zona horaria, con el desfase.** Las líneas de texto imprimían las horas
+  guardadas en UTC sin marca, así que un mensaje enviado a las 00:30 en Madrid parecía del día anterior. Ahora
+  muestran `2026-01-15 00:30 +01:00`, y una fila `--compact` imprime la fecha completa con el año
+  (`2026-06-10 14:33 +02:00`, antes `06-10 12:33`). Una respuesta `--json` conserva cada campo en UTC y añade
+  `<field>_local` a su lado, con la zona en `meta.timezone`. Construido sobre @wirecat/cli-core 3.9.0 y
+  @wirecat/cli-base 3.2.0 (antes 3.6.0 y 3.1.4).
+- **`wa --help` es más corto y envía a los agentes primero a la skill**, y `wa commands` imprime un índice de sus
+  grupos cuando la lista completa es demasiado larga. `wa skill show follow-ups-agenda` y `follow-ups-tasks` imprimen
+  las dos partes de la skill follow-ups, y `wa mentions rebuild` acepta `tracker-key`.
+- **Una búsqueda nunca escribe en el almacén local**, así que también se busca en un almacén en el que este CLI no
+  puede escribir. Un comando que escribe indexa lo que guardó al cerrar el almacén.
+- **Las comprobaciones de la versión siguen pasando después del 2026-12-11.** La auditoría de cli-base 2.x señalaba
+  diferencias compartidas con plazo el 2026-11-27, que cli-base 3.1.4 ya ha revisado.
+- **La skill del agente empieza una pregunta con `wcat search all`** y recurre a la búsqueda propia de wa cuando wcat
+  no está instalado; wa sigue siendo la herramienta para sincronizar, leer alrededor de un mensaje y enviar.
+  `SKILL.md` pesa 5,6 KB (antes 8,2 KB). `wa --help` sugiere `search all … --compact` y `messages sync`, y
+  `wa setup --help` es más corto.
+- **La skill del agente ya no reclama cada pregunta sobre WhatsApp.** Su descripción deja a wa sincronizar, enviar,
+  cambiar y vincular, y dice que primero busques o leas lo que se dijo con `wcat search all`, aunque la pregunta
+  nombre WhatsApp; la búsqueda y las lecturas propias de wa son el respaldo cuando wcat no está instalado.
+- **wa pasa a cli-core 3.10.1 y cli-base 3.2.3**, lo que evita el fallo cuando dos copias de cli-base comparten un
+  mismo árbol de npm.
+
+## 0.55.0 — 30.11.2026
+
+### Corregido
+
+- **wa se construye sobre cli-core 3.4.1** (antes 3.4.0). Nada cambia para quien usa wa: 3.4.1 impide que las
+  búsquedas en el servidor de un mensajero y las lecturas de reuniones escriban en el almacén, y wa no tiene ninguna
+  de las dos. Detalles en el
+  [historial de cambios de cli-core](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+
+## 0.54.0 — 29.11.2026
+
+### Seguridad
+
+- **La búsqueda por significado ya no deja que ONNX Runtime informe a Microsoft** (cli-core 3.4.0, antes 3.3.0).
+  ONNX Runtime de Microsoft ejecuta los modelos de significado una vez que `wa models download` lo ha instalado. Su
+  telemetría de uso está activada por defecto: en Linux y macOS guardaba un id de dispositivo y una cola de eventos en
+  `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` (macOS:
+  `~/Library/Application Support/Microsoft/DeveloperTools/.onnxruntime/`) y enviaba eventos de uso a Microsoft.
+  Ahora wa la desactiva antes de que se cargue el runtime. Una carpeta escrita antes de esta versión se queda hasta
+  que la borres. Medido antes y después en
+  [cli-testing](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
+
+## 0.53.0 — 29.11.2026
+
+### Corregido
+
+- **Una búsqueda de contactos o personas de una o dos letras encuentra nombres** (cli-core 3.3.0, antes 3.2.0).
+  Antes, esa consulta se rechazaba. Ahora coincide con el comienzo de cualquier palabra de un nombre o un alias, sin
+  importar mayúsculas: `ан` encuentra `Анна` e `Иван Андреев`, no `Светлана`. Tres letras o más siguen coincidiendo
+  en cualquier posición.
+- **El mensaje de un bot nunca es una pregunta que espera tu respuesta.** `review --unanswered`, las reglas de tareas
+  y las estadísticas de chats ahora omiten los mensajes de bots, también cuando los leen del almacén. Las tareas
+  abiertas antes por el mensaje de un bot siguen abiertas; ciérralas a mano.
+- **El servidor MCP y la ayuda de wa nombran solo a wa.** Las instrucciones que recibe un agente empiezan una
+  búsqueda de texto con `search messages` y ya no lo envían a `search all`, a la búsqueda de correo de wcat ni a
+  `wcat facts add`.
+- **`search all` lee menos de un almacén grande**, así que una búsqueda en caliente es algo más rápida. Los
+  resultados son los mismos. Detalles en el
+  [historial de cambios de cli-core](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+- **La skill del agente ahora se activa solo con peticiones sobre WhatsApp**: un chat, persona o grupo de WhatsApp
+  con nombre, un mensaje allí, una respuesta que redactar o enviar, sincronizar un chat o vincular WhatsApp. Una
+  pregunta que no nombra ningún canal va a la búsqueda de WireCat en todas las fuentes. La skill ahora empieza una
+  búsqueda con `search messages`, los propios mensajes de WhatsApp, en lugar de `search all`, que añade notas.
+
+## 0.52.0 — 29.11.2026
+
+### Novedades
+
+- **Un agente recibe respuestas más cortas de wa por MCP** (cli-core 3.2.0, antes 3.0.0). `wa_tools_search` devuelve
+  como mucho 5 comandos, los argumentos completos solo de los dos primeros y ningún esquema de respuesta (el nombre
+  exacto con `schema: true` lo da). `availability` aparece solo en un comando que se rechaza o que pregunta primero.
+  Un listado sin consulta nombra los comandos de mantenimiento y `api *` una vez por grupo. Los registros que un
+  agente lee por MCP omiten los campos vacíos (`null`, `[]`, `{}`). La terminal, `--json` y `--full` no cambian.
+  Detalles en el
+  [historial de cambios de cli-core](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+
+## 0.51.0 — 29.11.2026
+
+### Corregido
+
+- **La guía del bot nombra el nuevo puerto del receptor.** `wa <profile> bot watch --public-url` escucha en
+  `127.0.0.1:9466` desde cli-core 3.0.0 (antes `8766`, ahora el puerto MCP de MAX). [La guía del bot](./bot.md) y
+  [la guía de acceso remoto](./remote.md) decían `8766`. El ejemplo de un segundo servidor MCP en la guía de acceso
+  remoto ahora usa `8768`, el puerto MCP propio de wa, así que ya no choca con MAX.
+- **Una instalación global no ejecuta ningún script de instalación, así que pnpm y npm no tienen nada que pedirte
+  que apruebes.** El postinstall de wa ya no existe. Instalaba la skill del agente solo cuando `WA_INSTALL_AGENT` lo
+  pedía, y reparaba el PATH en Windows. `wa skill install --for all` o `wa personal setup` pone la skill en su sitio,
+  y el instalador de Windows sigue configurando el PATH. `WA_INSTALL_AGENT` ya no hace nada.
+- **pnpm es el primer comando de instalación en la documentación**, `pnpm add -g @wirecat/whatsapp-cli`, con npm
+  como alternativa. pnpm comparte una copia de cada paquete entre todas las herramientas de WireCat.
+
 ## 0.50.0 — 29.11.2026
 
 ### Novedades

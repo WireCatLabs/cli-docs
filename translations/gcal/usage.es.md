@@ -365,9 +365,11 @@ gcal personal search all "budget"                    # transcripts beside events
   archivos; `gcal` no pide ningún acceso a Drive.
 - **Enlazada al evento.** Una llamada se une a su evento del calendario por el enlace de la sala
   (`meet.google.com/abc-defg-hij`). Meet no da título a una llamada, así que lo lleva el evento.
-- **En vivo y guardada a la vez.** `meetings list` y `meetings show` preguntan a Google y guardan lo que devuelve, y
-  luego responden desde el almacén. Cada elemento dice dónde se encontró: `found_in` es `server`, `archive` o `both`.
-  `--offline` y `--backend archive` leen solo el almacén. `meetings show` acepta el número guardado, la referencia
+- **En vivo, y guardada solo con un sync.** `meetings list` y `meetings show` preguntan a Google y nunca escriben en
+  el almacén. Cada elemento dice dónde se encontró: `found_in` es `server`, `archive` o `both`. Una llamada `server`
+  no está guardada, así que su `ref` y su `id` son `null`.
+  `gcal personal meetings sync --query 'started_at:[2026-11-01 TO 2026-11-30]'` guarda lo que lee una lista, y
+  `gcal personal meetings sync --meeting <provider_id>` guarda una llamada. `--offline` y `--backend archive` leen solo el almacén. `meetings show` acepta el número guardado, la referencia
   `meeting:` o el id de Google de la llamada (`provider_id`).
 - **Solo se listan tus propias llamadas.** Google lista solo las llamadas que organizaste. Una llamada a la que te
   uniste se abre por su id con `meetings show`.

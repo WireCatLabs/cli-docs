@@ -4,6 +4,99 @@ title: "История изменений"
 
 Заметные изменения `@wirecat/notion-cli`. Один раздел на версию, новые сверху.
 
+## 0.16.2 — 04.12.2026
+
+### Исправлено
+
+- **Собран на @wirecat/cli-core 3.12.0 и @wirecat/cli-base 3.2.5** (было 3.9.0 и 3.2.4). Синхронизация, которую
+  запускает WireCat Desktop, показывает там свой ход, а этот CLI читает хранилище и после того, как новейшие
+  инструменты WireCat перевели его на версию 89, поэтому продолжает работать рядом с ними.
+
+## 0.16.1 — 03.12.2026
+
+### Исправлено
+
+- **Время показано в вашем часовом поясе, со смещением.** Текстовые строки и строки `--compact` печатают время как
+  `2026-01-15 00:30 +01:00` в поясе компьютера, а не в UTC без пометки. Ответ `--json` сохраняет каждое поле в UTC,
+  например `last_edited_time`, и добавляет рядом `last_edited_time_local`, а пояс пишет в `meta.timezone`
+  (cli-core 3.9.0, cli-base 3.2.1).
+- **Описание навыка отправляет каждое чтение и поиск в `wcat search all`**, даже когда вопрос называет Notion.
+  Собственный поиск и чтение `notion` остаются запасным путем, когда wcat не установлен. В тесте агент выбрал навык по
+  его описанию и ни разу не попробовал wcat.
+- **Навык для агентов стал короче.** `skill show` печатает основу, типичный порядок работы и частые ошибки в 3,6 КБ
+  (было 7,1 КБ); подробности есть в `notion skill show pages` и `notion skill show sync`. Навык говорит сначала искать
+  через `wcat search all`, а собственный поиск `notion` брать, когда wcat не установлен.
+- **`notion --help` показывает, что можно сделать** с notion, в восьми строках.
+- **`databases show --help` называет `documents create --from-template`**; раньше он называл `--template`, а такого
+  флага нет.
+
+## 0.16.0 — 30.11.2026
+
+### Добавлено
+
+- **`notion store migrate`, `notion store info` и `notion store recover`.** Поиск, который видит, что локальное
+  хранилище отстает от этой сборки, советует запустить `notion store migrate`, а такой команды у этого CLI не было.
+  Для поврежденного хранилища теперь называется `notion store recover`.
+
+### Исправлено
+
+- **Собран на @wirecat/cli-core 3.6.3** (было 3.6.0). Открытие только для чтения больше не строит индексы, поэтому
+  первый поиск после обновления читает хранилище как есть.
+
+## 0.15.0 — 30.11.2026
+
+### Исправлено
+
+- **Собран на @wirecat/cli-core 3.6.0 и @wirecat/cli-base 3.1.4** (было 3.5.1 и 2.1.1).
+- **Поиск никогда не пишет в локальное хранилище**, поэтому поиск работает и по хранилищу, в которое этому CLI писать
+  нельзя. Команда, которая пишет, индексирует сохраненное, когда закрывает хранилище.
+- **`session end` после `session start --credential-storage file` удаляет `credentials.json`**, если в нем был
+  последний вход. Раньше файл оставался в виде `{}`. Файл, в котором еще есть вход другого профиля, остается.
+- **Проверки релиза проходят и после 2026-12-11.** Аудит cli-base 2.x называл общие расхождения со сроком
+  2026-11-27, а cli-base 3.1.4 их уже проверил.
+
+## 0.14.0 — 30.11.2026
+
+### Добавлено
+
+- **`notion <profile> meetings sync --query <query>` и `meetings sync --meeting <id>`** сохраняют то, что `meetings list
+  <query>` и `meetings show <id>` читают из Notion, как раньше сохраняли сами эти команды. Ни та, ни
+  другая не сдвигает позицию, с которой продолжает обычный `meetings sync`. Собран на @wirecat/cli-core 3.4.1 (было
+  3.2.0).
+
+### Изменено — может сломать вызовы
+
+- **`meetings list` и `meetings show` больше не пишут в хранилище.** Встреча, которой нет в хранилище, показывается
+  из ответа Notion с `found_in: server`, а ее `ref` и `id` равны `null`. Ответ называет `meetings sync`, который ее
+  сохранит.
+
+### Исправлено
+
+- **Агент, который просит notion «показать страницу», находит `documents show`.** `notion_tools_search` теперь ставит
+  ее в первые две по запросу "show page". Раньше ее не было даже в первых пяти, потому что справка общей команды нигде
+  не говорит "page". Это слово знает только поиск: команда и ее справка не меняются. Собран на @wirecat/cli-core 3.5.1
+  (было 3.4.1), который также приносит в `memories search` язык запросов (OR, `-word`, `"a phrase"`).
+
+### Безопасность
+
+- **Поиск по смыслу больше не дает ONNX Runtime отправлять отчеты в Microsoft** (cli-core 3.4.1, было 3.2.0). ONNX
+  Runtime от Microsoft запускает модели для поиска по смыслу, после того как их скачала команда `models download`
+  инструмента WireCat. Сбор данных об использовании в нем включен по умолчанию: в Linux и macOS он хранил id
+  устройства и очередь событий в `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` (macOS:
+  `~/Library/Application Support/Microsoft/DeveloperTools/.onnxruntime/`) и отправлял события в Microsoft. Теперь
+  notion отключает его до загрузки ONNX Runtime. Папка, записанная до этого релиза, остается, пока вы ее не удалите.
+  Замеры до и после лежат в
+  [cli-testing](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
+
+## 0.13.0 — 29.11.2026
+
+### Исправлено
+
+- **ИИ-агенты получают от notion через MCP более короткие ответы.** `notion_tools_search` возвращает не больше 5
+  совпадений, с полными аргументами только для первых 2. Точное имя с `schema: true` дает полную схему команды.
+  Записи, которые читает агент, не содержат пустых полей. Ответы в терминале, с `--json` и с `--full` не меняются.
+  `documents show` и другие команды show также принимают `ref` как ссылку. Собран на @wirecat/cli-core 3.2.0.
+
 ## 0.12.0 — 29.11.2026
 
 ### Добавлено
@@ -92,20 +185,20 @@ title: "История изменений"
   текст встречается на странице не ровно один раз, отклоняется, и ничего не отправляется, а если о части Notion все
   равно сообщает, что текст не совпал, ответ будет неполным. Почему: агент мог только переписать страницу целиком,
   поверх чьей-то более новой правки
-  ([docs/dev/DESIGN.md](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/DESIGN.md#writes)).
+  ([docs/dev/DESIGN.md](https://github.com/WireCatLabs/notion-cli/blob/v0.16.2/docs/dev/DESIGN.md#writes)).
 - **Каждая запись текста сохраняет текст, который она заменила.** Он хранится в локальных версиях профиля, а ответ
   называет его (`replaced.sha256`, `replaced.kept_at`).
 - **Прежние версии каждой синхронизированной страницы и журнал изменений.** `documents history <page>` перечисляет
   версии, которые сохранили синхронизации, а `--revision <n>` показывает одну из них. `changes --since 1d` перечисляет
   страницы, которые добавлены, изменены, удалены или больше не видны. `keep_versions_for_days` (по умолчанию 365)
   задает, сколько они хранятся. Оба — локальное чтение, поэтому агент получает их и через MCP
-  ([docs/dev/SYNC.md](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/SYNC.md)).
+  ([docs/dev/SYNC.md](https://github.com/WireCatLabs/notion-cli/blob/v0.16.2/docs/dev/SYNC.md)).
 - **Заметки встреч Notion AI во встречах WireCat.** `notion <profile> meetings sync` копирует заметки встреч, на
   которых был пользователь токена, с участниками, сводкой ИИ, заметками и расшифровкой, в общее хранилище рядом со
   звонками Zoom. `meetings list`, `show`, `transcript`, `summary`, `export` и `people` читают их офлайн, а
   `search all` находит их. Сводку, которую Notion пишет после встречи, читает следующая синхронизация. Notion не
   описывает формат строк расшифровки, поэтому ее строки хранятся как написаны, без говорящего и времени. Почему:
-  встречи владельца в Notion лежали отдельно от остальных ([docs/dev/DESIGN.md](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/DESIGN.md#meeting-notes)).
+  встречи владельца в Notion лежали отдельно от остальных ([docs/dev/DESIGN.md](https://github.com/WireCatLabs/notion-cli/blob/v0.16.2/docs/dev/DESIGN.md#meeting-notes)).
 - **Строка базы данных создается и меняется с типизированными значениями.** `documents create --into <database>`
   добавляет строку с `--title` и `--field Name=Value`. Каждое значение проверяется по свойствам базы данных и
   отправляется так, как принимает его тип: текст, число, select, status, multi-select, дата или диапазон, флажок,
@@ -115,12 +208,12 @@ title: "История изменений"
   оставляет остальные. `rows list
   <database> --filter Status=Open --filter "Due<2026-12-01"` перечисляет строки напрямую из Notion с их значениями.
   `databases show` теперь перечисляет шаблоны каждого источника данных. Почему: агент мог добавить задачу в базу
-  данных Notion только через сырые вызовы `api`, без проверки значений ([docs/dev/DESIGN.md](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/DESIGN.md#rows)).
+  данных Notion только через сырые вызовы `api`, без проверки значений ([docs/dev/DESIGN.md](https://github.com/WireCatLabs/notion-cli/blob/v0.16.2/docs/dev/DESIGN.md#rows)).
 - **`notion <profile> documents move` и `documents rename` раскладывают и называют страницы.** `move` кладет
   страницу под другую страницу (`--parent`) или в базу данных (`--into`). `rename` задает заголовок страницы или
   строки. `documents update
   --emoji` и `--cover` задают значок и обложку или убирают их с `none`. Почему: для переноса страницы нужен был сырой
-  вызов `api` ([docs/dev/DESIGN.md](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/DESIGN.md#moving-and-renaming)).
+  вызов `api` ([docs/dev/DESIGN.md](https://github.com/WireCatLabs/notion-cli/blob/v0.16.2/docs/dev/DESIGN.md#moving-and-renaming)).
 - **Комментарии есть в локальной копии и в поиске, а свои комментарии подключения можно исправить.** Синхронизация
   читает открытые комментарии страницы вместе с ее текстом и добавляет их в текст страницы для поиска, но никогда в
   ее Markdown. Страница, синхронизированная до этой версии, читается еще раз, чтобы их добавить. Подключение без
@@ -128,7 +221,7 @@ title: "История изменений"
   `comments delete` меняют или удаляют комментарий, который оставило это подключение. Notion не хранит удаленные
   комментарии, поэтому `comments delete` сначала спрашивает, как `documents delete`, и обе команды возвращают
   прежний текст комментария в `previous_text`
-  ([docs/dev/SYNC.md](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/SYNC.md#comments)).
+  ([docs/dev/SYNC.md](https://github.com/WireCatLabs/notion-cli/blob/v0.16.2/docs/dev/SYNC.md#comments)).
 
 ### Изменено — может сломать вызовы
 
@@ -154,7 +247,7 @@ title: "История изменений"
   Читаются те же страницы, с теми же ограничениями. Изменилась одна ошибка: токен, в ответе которого не названо
   рабочее пространство, теперь завершается ошибкой `source.no-account` из cli-core, а не `notion.no-workspace`.
   Почему: attio и linear уже строят свои источники из файла настроек, и новый CLI для документов теперь может делать
-  так же ([docs/dev/SYNC.md](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/SYNC.md#where-the-requests-come-from)).
+  так же ([docs/dev/SYNC.md](https://github.com/WireCatLabs/notion-cli/blob/v0.16.2/docs/dev/SYNC.md#where-the-requests-come-from)).
 
 ## 0.6.0 — 19.11.2026
 
@@ -226,7 +319,7 @@ title: "История изменений"
 - `comments list`, `comments create` и `comments reply` читают и пишут комментарии к странице Notion напрямую.
   `comments list` показывает только нерешенные комментарии, потому что API Notion других не отдает. Текст комментария
   никогда не попадает в запись запуска. См.
-  [Comments and files](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/DESIGN.md#comments-and-files).
+  [Comments and files](https://github.com/WireCatLabs/notion-cli/blob/v0.16.2/docs/dev/DESIGN.md#comments-and-files).
 - `files upload <file> --parent <page>` загружает файл и добавляет его в конец страницы как блок изображения, видео,
   аудио, PDF или файла. Файл больше 20 МБ уходит частями по 10 МБ. Отправляется только обычный файл, как и с
   `--file`.
@@ -261,7 +354,7 @@ title: "История изменений"
   `documents.delete` со значением `deny` тоже его останавливает, в том числе вызов `agent-batch`, в котором есть
   удаление. `--file` читает только обычный файл, никогда не ссылку, не файл в `/proc`, `/sys` или `/dev` и не файл с
   учетными данными. См.
-  [Writes](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/DESIGN.md#writes).
+  [Writes](https://github.com/WireCatLabs/notion-cli/blob/v0.16.2/docs/dev/DESIGN.md#writes).
 
 ### Исправлено
 
@@ -290,17 +383,17 @@ title: "История изменений"
   блок, к оригиналу которого нет доступа), пропускается с предупреждением. Страница или база данных, на которую Notion
   отвечает 403, остается как была. Удаляют ее только ответ 404 или корзина. Блок, который Notion не отдает в Markdown
   страницы, или источник данных, к которому он не принимает запросы, пропускается с предупреждением, а остальное
-  синхронизируется. См. [описание синхронизации](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/SYNC.md).
+  синхронизируется. См. [описание синхронизации](https://github.com/WireCatLabs/notion-cli/blob/v0.16.2/docs/dev/SYNC.md).
 - Синхронизация идет до 15 минут в терминале и до 45 секунд через MCP, если `--timeout` не задает другое время
   (cli-core 0.671.0). Она останавливается до своего срока, и в ежечасном проходе, и в ежедневном обходе, по одному
   запросу за раз. Она сохраняет, где остановилась, отвечает `complete: false` и называет `sync` следующим шагом.
   Дочерние страницы страницы приходят из ее списка, по 100 за запрос. `--timeout`, слишком короткий, чтобы что-то
   сохранить, завершается ошибкой `timeout` с причиной `notion.timeout-too-short`. См.
-  [описание синхронизации](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/SYNC.md).
+  [описание синхронизации](https://github.com/WireCatLabs/notion-cli/blob/v0.16.2/docs/dev/SYNC.md).
 - Одному подключению Notion соответствует один профиль. `session start` и `sync` отказываются работать с подключением,
   которое использует другой профиль с выполненным входом, а профиль, синхронизированный из одного подключения,
   отклоняет токен другого. Профиль, вошедший через `WCNOTION_TOKEN`, тоже учитывается. См.
-  [описание входа](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/DESIGN.md).
+  [описание входа](https://github.com/WireCatLabs/notion-cli/blob/v0.16.2/docs/dev/DESIGN.md).
 - Страницы внутри страниц и страница в роли выбранной папки теперь синхронизируются. В 0.1.0 говорилось, что они еще
   не готовы.
 - `folders add|list|browse|remove` сужают синхронизацию до выбранных страниц и баз данных. `folders browse` показывает
@@ -317,12 +410,12 @@ title: "История изменений"
   запуске, в том числе за 45 секунд MCP. Синхронизация читает список папки по одной странице списка и продолжает с
   того места, где остановилась (`childrenPage` из cli-core). Раньше база данных больше примерно 12 000 строк
   останавливала первую синхронизацию через MCP на одном и том же шаге в каждом запуске. См.
-  [описание синхронизации](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/SYNC.md).
+  [описание синхронизации](https://github.com/WireCatLabs/notion-cli/blob/v0.16.2/docs/dev/SYNC.md).
 - Запросы к базам данных укладываются в документированный лимит Notion, около 3 запросов в секунду, а не 60 в минуту.
-  См. [устройство инструмента](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/DESIGN.md).
+  См. [устройство инструмента](https://github.com/WireCatLabs/notion-cli/blob/v0.16.2/docs/dev/DESIGN.md).
 - `folders browse --parent` и синхронизированная копия дают странице внутри страницы ссылку в собственной форме
   Notion, `https://app.notion.com/p/{page-id}`, вместо пустого `url`. См.
-  [описание синхронизации](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/SYNC.md).
+  [описание синхронизации](https://github.com/WireCatLabs/notion-cli/blob/v0.16.2/docs/dev/SYNC.md).
 
 ## 0.1.0 — 15.11.2026
 
@@ -339,7 +432,7 @@ title: "История изменений"
   отправляют тела multipart. Проверки принимают чуть больше, чем Notion: любое значение JSON не типизировано, а три
   ограничения (`exclusiveMinimum`, `exclusiveMaximum`, `maxProperties`) отброшены в шести местах, так что нарушение
   этих ограничений отклоняет сам Notion.
-  [Покрытие API](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/API_COVERAGE.md).
+  [Покрытие API](https://github.com/WireCatLabs/notion-cli/blob/v0.16.2/docs/dev/API_COVERAGE.md).
 - `session start | status | end | list` с персональным токеном доступа Notion или токеном внутреннего подключения.
   Токен проверяется в Notion и хранится в связке ключей как `token:<profile>`. Аккаунтом считаются рабочее
   пространство и бот токена.
@@ -358,4 +451,4 @@ title: "История изменений"
   ограничения Notion в 10 000 строк на запрос. Элемент, который Notion отказывается отдать, пропускается с
   предупреждением, а прерванная синхронизация продолжается в следующий раз. Пока не поддерживаются страницы внутри
   страниц и страница в роли выбранной папки. Они ждут cli-core. См.
-  [описание синхронизации](https://github.com/WireCatLabs/notion-cli/blob/v0.12.0/docs/dev/SYNC.md).
+  [описание синхронизации](https://github.com/WireCatLabs/notion-cli/blob/v0.16.2/docs/dev/SYNC.md).

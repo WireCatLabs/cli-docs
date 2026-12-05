@@ -110,18 +110,18 @@ wa personal mcp serve --http --port 8765 --public-url "$mcpPublicUrl"
 
 ## Ejecuta varios servidores juntos
 
-Cada servidor necesita su propio puerto local y su propia dirección HTTPS pública. Por ejemplo, mantenga `tg` en `8765` local y `443` público; ejecute un segundo comando Funnel con `--https=8443 8766` y ejecute `wa` con `--port 8766`. Usa el segundo origen del embudo, con `:8443`, para el `--public-url` de `wa` y para la dirección de su conector que termina en `/mcp`. Usa el comando Tailscale de su sistema desde arriba para el segundo comando Funnel. Funnel admite los puertos públicos `443`, `8443` y `10000` ([Referencia de comando de Funnel](https://tailscale.com/docs/reference/tailscale-cli/funnel)).
+Cada servidor necesita su propio puerto local y su propia dirección HTTPS pública. Por ejemplo, mantenga `tg` en `8765` local y `443` público; ejecute un segundo comando Funnel con `--https=8443 8768` y ejecute `wa` con `--port 8768`. Usa el segundo origen del embudo, con `:8443`, para el `--public-url` de `wa` y para la dirección de su conector que termina en `/mcp`. Usa el comando Tailscale de su sistema desde arriba para el segundo comando Funnel. Funnel admite los puertos públicos `443`, `8443` y `10000` ([Referencia de comando de Funnel](https://tailscale.com/docs/reference/tailscale-cli/funnel)).
 
 ## Receptor de webhook para un bot
 
-Un número de WhatsApp Business en la Cloud API recibe sus mensajes solo mediante webhook, por lo que su receptor se publica de la misma manera ([un número de WhatsApp Business como bot](./bot.md)). `wa <profile> bot watch --public-url` escucha en `8766` local. Con Funnel, publíquelo en un puerto público que el servidor MCP no utiliza, como `10000`:
+Un número de WhatsApp Business en la Cloud API recibe sus mensajes solo mediante webhook, por lo que su receptor se publica de la misma manera ([un número de WhatsApp Business como bot](./bot.md)). `wa <profile> bot watch --public-url` escucha en `9466` local. Con Funnel, publíquelo en un puerto público que el servidor MCP no utiliza, como `10000`:
 
 ```sh
-tailscale funnel --bg --https=10000 8766
+tailscale funnel --bg --https=10000 9466
 wa cloudtest bot watch --public-url https://laptop.tail1234.ts.net:10000
 ```
 
-Ejecuta primero `tailscale funnel status` para ver qué puertos públicos están ocupados. Con un túnel de Cloudflare con nombre, agregue un segundo nombre de host público cuyo servicio local sea `http://127.0.0.1:8766`. Ingrese el mismo origen que la URL de devolución de llamada en el Panel de aplicaciones de Meta. El receptor solo guarda las entregas con una firma válida de tu aplicación.
+Ejecuta primero `tailscale funnel status` para ver qué puertos públicos están ocupados. Con un túnel de Cloudflare con nombre, agregue un segundo nombre de host público cuyo servicio local sea `http://127.0.0.1:9466`. Ingrese el mismo origen que la URL de devolución de llamada en el Panel de aplicaciones de Meta. El receptor solo guarda las entregas con una firma válida de tu aplicación.
 
 ## Alternativa: Túnel Cloudflare
 

@@ -822,7 +822,7 @@ notion notes add <document> <text> [options]
 |---|---|
 | `--title <title>` | a title for the note. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: notion commands info notes add
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 19 more; every field: notion commands info notes add
 
 **Next usually:** `notion notes show <document> <note>`, `notion notes edit <document> <note> <text>`, `notion notes remove <document> <note>`
 
@@ -846,7 +846,7 @@ notion notes list <document> [query] [options]
 | `--limit <n>` | how many notes to return. Default: `50`. |
 | `--page <n>` | which page to return. Default: `1`. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: notion commands info notes list
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 19 more; every field: notion commands info notes list
 
 **Next usually:** `notion notes show <document> <note>`, `notion notes edit <document> <note> <text>`, `notion notes remove <document> <note>`
 
@@ -865,7 +865,7 @@ notion notes show <document> <note>
 | `document` | required | page or database id or Notion link in the local copy, or a document:<n> ref. |
 | `note` | required | note:<id> reference, as notes list prints it. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: notion commands info notes show
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 19 more; every field: notion commands info notes show
 
 **Next usually:** `notion notes edit <document> <note> <text>`, `notion notes remove <document> <note>`
 
@@ -891,7 +891,7 @@ notion notes edit <document> <note> <text> [options]
 |---|---|
 | `--revision <n>` | revision from notes show; a newer note is not overwritten. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: notion commands info notes edit
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 19 more; every field: notion commands info notes edit
 
 **Next usually:** `notion notes show <document> <note>`, `notion notes remove <document> <note>`
 
@@ -958,7 +958,7 @@ notion memories list <document> [query] [options]
 |---|---|
 | `--limit <n>` | how many memories to return. Default: `50`. |
 
-**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 13 more; every field: notion commands info memories list
+**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 16 more; every field: notion commands info memories list
 
 **Example:** `notion personal memories list DOC_ID scope:work`, `notion personal memories list DOC_ID kind:preference status:confirmed`
 
@@ -1024,9 +1024,9 @@ notion memories search <document> <query>
 | `document` | required | page or database id or Notion link in the local copy, or a document:<n> ref. |
 | `query` | required | words to look for, and scope:personal or scope:work — the fields are below. |
 
-**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 13 more; every field: notion commands info memories search
+**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 16 more; every field: notion commands info memories search
 
-**Example:** `notion personal memories search DOC_ID reviews scope:work`, `notion personal memories search DOC_ID "async reviews"`
+**Example:** `notion personal memories search DOC_ID reviews scope:work`, `notion personal memories search DOC_ID 'reviews OR retros -weekly'`
 
 ### `notion memories extract`
 
@@ -1095,7 +1095,7 @@ notion facts list <document> [query] [options]
 |---|---|
 | `--limit <n>` | how many facts to return. Default: `50`. |
 
-**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 14 more; every field: notion commands info facts list
+**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 17 more; every field: notion commands info facts list
 
 **Example:** `notion personal facts list DOC_ID status:proposed`, `notion personal facts list DOC_ID kind:decision`
 
@@ -1193,7 +1193,7 @@ stored meetings and their records
 
 ### `notion meetings list`
 
-meetings, newest first: the service's and the stored ones, kept in the store
+meetings, newest first: the stored ones and the service's, which it never stores
 
 ```sh
 notion meetings list [query] [options]
@@ -1205,11 +1205,11 @@ notion meetings list [query] [options]
 
 | Option | What it does |
 |---|---|
-| `--backend <archive\|server\|both>` | where to read: the store (archive), the service (server), or both, kept in the store (default: both). |
+| `--backend <archive\|server\|both>` | where to read: the store (archive), the service (server), or both, never stored (default: both). |
 | `--limit <n>` | meetings per page; the profile's defaults.limit when absent. |
 | `--page <n>` | which page, starting at 1. |
 
-**Returns:** meeting — ref, id, provider_id, provider, account, title, url, started_at, and 12 more; every field: notion commands info meetings list
+**Returns:** meeting — ref, id, provider_id, provider, account, title, url, started_at, and 16 more; every field: notion commands info meetings list
 
 **Next usually:** `notion meetings show <meeting>`, `notion meetings transcript <meeting>`, `notion meetings summary <meeting>`
 
@@ -1229,9 +1229,9 @@ notion meetings show <meeting> [options]
 
 | Option | What it does |
 |---|---|
-| `--backend <archive\|server\|both>` | where to read: the store (archive), the service (server), or both, kept in the store (default: both). |
+| `--backend <archive\|server\|both>` | where to read: the store (archive), the service (server), or both, never stored (default: both). |
 
-**Returns:** meeting details — ref, id, provider_id, provider, account, title, url, started_at, and 21 more; every field: notion commands info meetings show
+**Returns:** meeting details — ref, id, provider_id, provider, account, title, url, started_at, and 25 more; every field: notion commands info meetings show
 
 **Next usually:** `notion meetings transcript <meeting>`, `notion meetings summary <meeting>`, `notion meetings export <meeting>`
 
@@ -1253,7 +1253,7 @@ notion meetings transcript <meeting> [options]
 |---|---|
 | `--history` | include superseded transcript versions. |
 
-**Returns:** meeting transcript — ref, meeting, source, language, superseded_at, created_at, lines, untrusted; every field: notion commands info meetings transcript
+**Returns:** meeting transcript — ref, meeting, source, language, superseded_at, created_at, lines, superseded_at_local, and 2 more; every field: notion commands info meetings transcript
 
 **Example:** `notion personal meetings transcript 1 --json`
 
@@ -1269,7 +1269,7 @@ notion meetings summary <meeting>
 |---|---|---|
 | `meeting` | required | stored meeting id. |
 
-**Returns:** meeting summary — id, meeting, source, title, overview, sections, next_steps, content, and 4 more; every field: notion commands info meetings summary
+**Returns:** meeting summary — id, meeting, source, title, overview, sections, next_steps, content, and 6 more; every field: notion commands info meetings summary
 
 **Next usually:** `notion meetings show <meeting>`, `notion meetings transcript <meeting>`, `notion meetings export <meeting>`
 
@@ -1337,6 +1337,8 @@ notion meetings sync [options]
 | `--since-time <time>` | fetch meetings starting at or after this ISO 8601 date or time, or 30m, 2h, 7d ago. |
 | `--lookback-days <days>` | revisit recent occurrences for late transcripts (0–31). |
 | `--rescan` | read the last 30 days again, not only what came after the last sync. |
+| `--query <query>` | store what `meetings list <query>` finds on the service and shows unstored; the sync's position stays. |
+| `--meeting <id>` | store one meeting as `meetings show` reads it, with its people, transcript and documents: its number, ref or the service's id. |
 
 **Returns:** meeting ingestion — meetings, participants, transcript_rows, summaries, warnings, timezone; every field: notion commands info meetings sync
 
@@ -1376,7 +1378,7 @@ notion events list [query]
 |---|---|---|
 | `query` | optional | event id, origin or time fields that narrow the list. |
 
-**Returns:** event — id, event_series_id, title, description, location, starts_at, ends_at, timezone, and 13 more; every field: notion commands info events list
+**Returns:** event — id, event_series_id, title, description, location, starts_at, ends_at, timezone, and 20 more; every field: notion commands info events list
 
 **Example:** `notion personal events list --json`
 
@@ -1401,13 +1403,13 @@ notion databases list [query] [options]
 | `--limit <n>` | at most this many, up to 100; 50 if not given. |
 | `--cursor <cursor>` | go on from where the last page stopped; page.next gives it. |
 
-**Returns:** database — id, data_source_id, title, last_edited_time; every field: notion commands info databases list
+**Returns:** database — id, data_source_id, title, last_edited_time, last_edited_time_local; every field: notion commands info databases list
 
 **Example:** `notion personal databases list`, `notion personal databases list title:Roadmap --json=id,data_source_id,title`
 
 ### `notion databases show`
 
-show one database live from Notion: its title, where it sits, and each of its data sources with its id, its properties with the options of each select and status, and its templates, which documents create --template takes. A query of the database names a data source id
+show one database live from Notion: its title, where it sits, and each of its data sources with its id, its properties with the options of each select and status, and its templates, which documents create --from-template takes. A query of the database names a data source id
 
 ```sh
 notion databases show <database>
@@ -1417,7 +1419,7 @@ notion databases show <database>
 |---|---|---|
 | `database` | required | the database's id or its Notion link. |
 
-**Returns:** database — id, title, description, url, parent, is_inline, in_trash, created_time, and 2 more; every field: notion commands info databases show
+**Returns:** database — id, title, description, url, parent, is_inline, in_trash, created_time, and 4 more; every field: notion commands info databases show
 
 **Example:** `notion personal databases show 0123456789abcdef0123456789abcdef`, `notion personal databases show https://www.notion.so/0123456789abcdef0123456789abcdef --json`
 
@@ -1443,7 +1445,7 @@ notion rows list <database> [options]
 | `--limit <n>` | at most this many, up to 100 (50 if not given). |
 | `--cursor <cursor>` | go on from where the last page stopped, as page.next gives it. |
 
-**Returns:** notion row — id, title, url, created_time, last_edited_time, properties; every field: notion commands info rows list
+**Returns:** notion row — id, title, url, created_time, last_edited_time, properties, created_time_local, last_edited_time_local; every field: notion commands info rows list
 
 **Example:** `notion personal rows list DATABASE_ID --filter Status=Open`, `notion personal rows list DATABASE_ID --filter "Due<2026-12-01" --filter Owner=me --json`, `notion personal rows list DATABASE_ID --filter "Tags~Backend" --limit 20`
 
@@ -1468,7 +1470,7 @@ notion comments list <page> [options]
 | `--limit <n>` | at most this many, up to 100; 50 if not given. |
 | `--cursor <cursor>` | go on from where the last page stopped; page.next gives it. |
 
-**Returns:** notion comment — id, discussion_id, parent, author_id, author_name, text, attachments, created_time, and 1 more; every field: notion commands info comments list
+**Returns:** notion comment — id, discussion_id, parent, author_id, author_name, text, attachments, created_time, and 3 more; every field: notion commands info comments list
 
 **Example:** `notion personal comments list PAGE_ID`, `notion personal comments list PAGE_ID --limit 20 --json`
 
@@ -2885,8 +2887,12 @@ the instructions an agent is given for this tool
 print SKILL.md — `notion skill install` puts it where Claude Code, Codex, Gemini CLI and OpenClaw look for it, and where Hermes does on request; --for prints the copy already there
 
 ```sh
-notion skill show [options]
+notion skill show [name] [options]
 ```
+
+| Argument | | What it is |
+|---|---|---|
+| `name` | optional | a part of this skill, or a skill shipped for a task: sync, pages. |
 
 | Option | What it does |
 |---|---|
@@ -3183,7 +3189,7 @@ notion runs list [query] [options]
 | `--limit <n>` | how many to show. |
 | `--page <n>` | which page, starting at 1. |
 
-**Returns:** run — run_id, command, started_at, status, cli_version, profile, completed_at, requests, and 23 more; every field: notion commands info runs list
+**Returns:** run — run_id, command, started_at, status, cli_version, profile, started_at_local, completed_at, and 25 more; every field: notion commands info runs list
 
 **Example:** `notion personal runs list --limit 10`
 
@@ -3203,7 +3209,7 @@ notion runs show <run-id> [options]
 |---|---|
 | `--problems` | only failed responses, warnings and crashes. |
 
-**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 22 more; every field: notion commands info runs show
+**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 24 more; every field: notion commands info runs show
 
 **Example:** `notion personal runs show run-101`
 
@@ -3222,6 +3228,56 @@ notion runs path <run-id>
 **Returns:** run location — path; every field: notion commands info runs path
 
 **Example:** `notion personal runs path run-101`
+
+## `notion store`
+
+the shared local store every WireCat tool reads
+
+### `notion store info`
+
+the store file: where it is, its size, its schema against the one this tool speaks, which tools used it and how many rows it holds, by provider, chat kind, account, year (UTC) and attachment kind, over every account; changes nothing
+
+```sh
+notion store info
+```
+
+**Returns:** store info — path, exists, schema, opens, error, bytes, journal_mode, pages, and 12 more; every field: notion commands info store info
+
+**Example:** `notion personal store info`
+
+### `notion store recover`
+
+check every page and search index of the store, say what is damaged, what it means and the commands that recover it; changes nothing
+
+#### `notion store recover run`
+
+copy every readable row into a new file with the sqlite3 program, rebuild the search indexes, mentions and vector index, check it, and put it in place of the store; the damaged file is kept beside it. Refuses while a WireCat timer or process has the store
+
+**Changes something on this computer only.**
+
+```sh
+notion store recover run
+```
+
+**Example:** `notion personal store recover run`
+
+### `notion store migrate`
+
+bring the store up to this build's schema, then normalize, index and stem the messages and notes stored before it
+
+**Changes something on this computer only.**
+
+```sh
+notion store migrate [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--no-backup` | migrate even when no rollback copy can be written; older tools then cannot open the store again. |
+
+**Returns:** store migration — path, exists, from, to, normalized, indexed, terms, stemmed, and 2 more; every field: notion commands info store migrate
+
+**Example:** `notion personal store migrate`
 
 ## Exit codes
 

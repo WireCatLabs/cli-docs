@@ -29,15 +29,17 @@ description: "Установите инструмент WhatsApp, привяжи
 
 ### Вручную в терминале
 
-Откройте «Терминал» в macOS или Linux либо PowerShell в Windows. Нужен Node.js 22.16 или новее в ветке 22.x либо 24 или новее, вместе с npm; см. [подготовку компьютера](/ru/docs/installation#nodejs).
+Откройте «Терминал» в macOS или Linux либо PowerShell в Windows. Нужен Node.js 22.16 или новее в ветке 22.x либо 24 или новее, вместе с pnpm или npm; см. [подготовку компьютера](/ru/docs/installation#nodejs).
 
 ```sh
-npm install -g @wirecat/whatsapp-cli
+pnpm add -g @wirecat/whatsapp-cli --config.minimumReleaseAgeExclude='@wirecat/*'
 wa --version
 wa doctor
 ```
 
-Оставьте необязательные пакеты включенными: npm устанавливает движок WhatsApp для вашей системы и процессора. Менеджер пакетов может сообщить о заблокированных сценариях установки; проверьте результат командами ниже. Если движка нет, откройте [устранение неполадок](./troubleshooting.md#the-whatsapp-engine-is-not-installed). В Windows откройте новый терминал, если команда не найдена.
+Подойдет и npm: `npm install -g @wirecat/whatsapp-cli`. pnpm хранит одну копию каждого пакета на все инструменты WireCat ([зачем pnpm](/ru/docs/installation#several-tools)). pnpm ставит только версии старше суток, а `minimumReleaseAgeExclude` снимает это ожидание для пакетов WireCat. Сценария установки у wa нет, разрешать ничего не нужно.
+
+Оставьте необязательные пакеты включенными: менеджер пакетов устанавливает движок WhatsApp для вашей системы и процессора. Если движка нет, откройте [устранение неполадок](./troubleshooting.md#the-whatsapp-engine-is-not-installed). В Windows откройте новый терминал, если команда не найдена.
 
 <a id="log-in" />
 <a id="first-run" />
@@ -171,7 +173,7 @@ wa upgrade --check    # only say whether a newer version exists; installs nothin
 ```sh
 wa personal server uninstall         # if you installed the background unit; stop it first
 wa personal session end              # unlinks the device on WhatsApp's side and deletes its keys here
-npm uninstall -g @wirecat/whatsapp-cli
+pnpm remove -g @wirecat/whatsapp-cli # or: npm uninstall -g @wirecat/whatsapp-cli
 rm -rf ~/.config/whatsapp-cli ~/.local/share/whatsapp-cli ~/.cache/whatsapp-cli
 ```
 

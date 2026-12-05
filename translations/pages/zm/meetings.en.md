@@ -42,8 +42,9 @@ Collect the meetings for Research Example, including its existing project aliase
 The agent selects the canonical project and searches its stored name, key and explicit aliases for
 cited meeting candidates, including meetings that have not been linked yet. It also reads confirmed
 membership and related labels alongside the other available sources. Review the cited passages before
-accepting a project association. The alias search reads the existing index; after importing new
-transcripts, run ordinary word search to index them first. You review uncertain links and new labels.
+accepting a project association. The alias search reads the existing index. `meetings sync` and `meetings import`
+index new transcripts before they finish; if a search marks a meeting `indexing: "pending"`, run
+`zm personal store migrate` first. You review uncertain links and new labels.
 If you start with one meeting and do not know its project, [suggest existing projects](./search.md#suggest-projects-for-one-meeting)
 from its title and cited transcript evidence. Use the search hit’s `meeting` field as the parent
 reference; a transcript `ref` identifies a passage. Suggestions remain unconfirmed until reviewed.
@@ -113,8 +114,10 @@ An exact retry reuses its receipt and accepted records. If the transcript or pro
 
 ## More control
 
-Read saved meetings and list the upcoming Zoom schedule. Replace `personal` with your profile name and `1` with an ID from your list,
+Read meetings and list the upcoming Zoom schedule. Replace `personal` with your profile name and `1` with an ID from your list,
 and replace the fictional passage reference with a transcript search hit's `ref`.
+`meetings list` also shows meetings Zoom has that are not stored yet: they carry `found_in: server` and no `id`.
+Store one with `zm personal meetings sync --meeting <Zoom ID>` before you read its transcript.
 The project key `RES` and identity ID `12` are also fictional; select existing records from wcat and participant results.
 
 ```sh

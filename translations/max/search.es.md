@@ -436,7 +436,9 @@ max personal search messages 'счёт chat:"Книжный клуб"' --backend
 max personal search messages 'счёт' --backend archive                        # только архив
 ```
 
-El servidor también busca por el comienzo de una palabra, pero no reconoce otras formas: `книгу` no encuentra «книга». Por eso, `max` trata sus resultados como candidatos: los guarda en el archivo y los comprueba con tu consulta según las reglas del archivo. `exact:`, `-слово`, las comillas y el orden de los resultados funcionan igual que sin el servidor, y los mensajes no se duplican. `max` espera al servidor como máximo 5 segundos (`--server-time`, hasta 60 segundos) y no marca nada como leído.
+El servidor también busca por el comienzo de una palabra, pero no reconoce otras formas: `книгу` no encuentra «книга». Por eso, `max` trata sus resultados como candidatos y los comprueba con tu consulta según las reglas del archivo. `exact:`, `-слово`, las comillas y el orden de los resultados funcionan igual que sin el servidor, y los mensajes no se duplican. `max` espera al servidor como máximo 5 segundos (`--server-time`, hasta 60 segundos) y no marca nada como leído.
+
+**La búsqueda no escribe nada en el archivo.** Un resultado que no está en el archivo aparece primero, marcado con `· server` en su línea (`found_in: "server"` en `--json`), y se olvida después de la respuesta. Para guardar lo que el servidor encuentra con una consulta: `max personal messages sync --query 'счёт'`.
 
 Con `--json`, cada mensaje tiene un `found_in` (`archive`, `server` o `both`). Al buscar en ambas fuentes, si el servidor no está disponible o el perfil es de solo lectura, se mantienen los resultados del archivo. Un `--backend server` explícito falla si el perfil no permite buscar en el servidor. El permiso necesario es `messages.server-search`.
 

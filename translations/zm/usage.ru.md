@@ -341,7 +341,7 @@ zm personal meetings prepare 123456789 --context-source project-notes --context-
 | `meetings projects scan <ref>` | предложить существующие проекты по ограниченной странице доказательств встречи; связи не сохраняются |
 | `meetings projects evidence <project> [query...]` | прочитать ограниченные источники по названию, ключу и псевдонимам существующего проекта |
 | `meetings link <reference>` | просмотреть или применить выбранные вами связи с событиями и людьми |
-| `meetings transcribe <meeting> <file> --model <model>` | просмотреть или локально распознать запись (MP4, M4A, WAV) в отдельную расшифровку |
+| `meetings transcribe <meeting> <file> [--model <model>]` | просмотреть или распознать запись (MP4, M4A, WAV) в отдельную расшифровку, локально или собственным сервисом профиля |
 | `models list\|download` | речевые компоненты для расшифровки; скачать или починить один |
 | `meetings passage <reference>`, `meetings evidence <reference>`, `meetings context <person>` | прочитать ограниченные источники или контекст связанного человека |
 | `meetings task-proposal <reference> --type <type>` | просмотреть задачу со ссылкой на встречу |

@@ -72,8 +72,9 @@ hubspot session start [options]
 | Option | What it does |
 |---|---|
 | `--credential-storage <storage>` | where the token is kept: keyring, which falls back to a private file by itself, or file. Default: `keyring`. |
+| `--owner <user>` | your HubSpot owner, whose deals are yours: the error without it lists them. |
 
-**Example:** `hubspot personal session start`, `hubspot personal session start --credential-storage file`
+**Example:** `hubspot work session start --owner 501`, `hubspot work session start --owner 501 --credential-storage file`
 
 ### `hubspot session status`
 
@@ -111,6 +112,22 @@ hubspot session list
 
 **Example:** `hubspot session list`, `hubspot session list --json`
 
+### `hubspot session update`
+
+change which HubSpot owner is you, one of the active ones users list shows: the next sync keeps that owner's deals and leads and their contacts and companies, and marks the rest deleted here. HubSpot is not changed
+
+**Changes something on this computer only.**
+
+```sh
+hubspot session update [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--owner <user>` | the owner's id, from users list or the error that lists them. |
+
+**Example:** `hubspot work session update --owner 501`
+
 ## `hubspot sync`
 
 bring the CRM's copy in the local store up to date: pipelines, companies, contacts, deals and leads that changed since the last sync, or everything with --rescan; a run stops before its deadline or --max-pages and the next one goes on from there
@@ -144,7 +161,7 @@ how far each kind's sync is: rows saved, partial or complete, when it last moved
 hubspot store status
 ```
 
-**Returns:** crm sync progress — kind, round, id_pass, stored, job, profile, done, total, and 6 more; every field: hubspot commands info store status
+**Returns:** crm sync progress — kind, round, id_pass, stored, job, profile, done, total, and 7 more; every field: hubspot commands info store status
 
 **Example:** `hubspot work store status --json`
 
@@ -204,7 +221,7 @@ hubspot store migrate [options]
 |---|---|
 | `--no-backup` | migrate even when no rollback copy can be written; older tools then cannot open the store again. |
 
-**Returns:** store migration — path, exists, from, to, normalized, indexed, terms, stemmed, and 1 more; every field: hubspot commands info store migrate
+**Returns:** store migration — path, exists, from, to, normalized, indexed, terms, stemmed, and 2 more; every field: hubspot commands info store migrate
 
 **Example:** `hubspot work store migrate`
 
@@ -258,7 +275,7 @@ hubspot store restore <file>
 |---|---|---|
 | `file` | required | a file `store backup` wrote, or a rollback copy; one written with --encrypt asks for its password. |
 
-**Returns:** store restore — path, restored_from, kept_at, schema, rolled_back, was, tables, rebuilt, and 1 more; every field: hubspot commands info store restore
+**Returns:** store restore — path, restored_from, kept_at, schema, kept_at_local, rolled_back, was, tables, and 2 more; every field: hubspot commands info store restore
 
 **Example:** `hubspot work store restore ./backup.db`
 
@@ -401,7 +418,7 @@ hubspot deals list [query] [options]
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 | `--format <format>` | csv: this page as a table for a spreadsheet; --json=a,b picks its columns. One of: `csv`. |
 
-**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: hubspot commands info deals list
+**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: hubspot commands info deals list
 
 **Example:** `hubspot work deals list status:open --json`, `hubspot work deals list stage:"Quote sent"`, `hubspot work deals list status:open --format csv > deals.csv`
 
@@ -417,7 +434,7 @@ hubspot deals show <deal>
 |---|---|---|
 | `deal` | required | deal:<id>, as a list shows it. |
 
-**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: hubspot commands info deals show
+**Returns:** deal — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: hubspot commands info deals show
 
 **Example:** `hubspot work deals show deal:12`
 
@@ -557,7 +574,7 @@ hubspot leads list [query] [options]
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 | `--format <format>` | csv: this page as a table for a spreadsheet; --json=a,b picks its columns. One of: `csv`. |
 
-**Returns:** lead — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: hubspot commands info leads list
+**Returns:** lead — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: hubspot commands info leads list
 
 **Example:** `hubspot work leads list status:open --json`, `hubspot work leads list stage:"Quote sent"`, `hubspot work leads list status:open --format csv > leads.csv`
 
@@ -573,7 +590,7 @@ hubspot leads show <lead>
 |---|---|---|
 | `lead` | required | lead:<id>, as a list shows it. |
 
-**Returns:** lead — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 30 more; every field: hubspot commands info leads show
+**Returns:** lead — id, ref, kind, title, summary, pipeline, pipeline_name, stage, and 32 more; every field: hubspot commands info leads show
 
 **Example:** `hubspot work leads show lead:12`
 
@@ -593,7 +610,7 @@ hubspot pipelines list [query]
 |---|---|---|
 | `query` | optional | field:value terms that narrow the list — the fields are below. |
 
-**Returns:** pipeline — id, ref, name, kind, account, external_id, stages, created_at, and 9 more; every field: hubspot commands info pipelines list
+**Returns:** pipeline — id, ref, name, kind, account, external_id, stages, created_at, and 11 more; every field: hubspot commands info pipelines list
 
 **Example:** `hubspot work pipelines list --json`, `hubspot work pipelines list kind:lead`
 
@@ -614,7 +631,7 @@ hubspot pipelines show [pipeline] [options]
 | `--since-time <time>` | count the rows made at or after this date or time (ISO 8601, or 30d ago). |
 | `--until-time <time>` | count the rows made at or before this date or time; a date alone is that whole day. |
 
-**Returns:** pipeline — id, ref, name, kind, account, external_id, stages, created_at, and 9 more; every field: hubspot commands info pipelines show
+**Returns:** pipeline — id, ref, name, kind, account, external_id, stages, created_at, and 11 more; every field: hubspot commands info pipelines show
 
 **Example:** `hubspot work pipelines show pipeline:3`, `hubspot work pipelines show Sales --since-time 30d --json`
 
@@ -660,7 +677,7 @@ hubspot people list [query] [options]
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 | `--format <format>` | csv: this page as a table for a spreadsheet; --json=a,b picks its columns. One of: `csv`. |
 
-**Returns:** crm person — id, name, first_name, last_name, position, organization_ids, assigned_to, created_at, and 6 more; every field: hubspot commands info people list
+**Returns:** crm person — id, name, first_name, last_name, position, organization_ids, assigned_to, created_at, and 8 more; every field: hubspot commands info people list
 
 **Example:** `hubspot work people list`, `hubspot work people list name:anna* --json`, `hubspot work people list --format csv > people.csv`
 
@@ -676,7 +693,7 @@ hubspot people show <person>
 |---|---|---|
 | `person` | required | the CRM's id of the person, as list prints it, the person:<id> a deal gives, or its exact name. |
 
-**Returns:** crm person — id, name, first_name, last_name, position, organization_ids, assigned_to, created_at, and 6 more; every field: hubspot commands info people show
+**Returns:** crm person — id, name, first_name, last_name, position, organization_ids, assigned_to, created_at, and 8 more; every field: hubspot commands info people show
 
 **Example:** `hubspot work people show 42`, `hubspot work people show "Anna Example" --json`
 
@@ -756,7 +773,7 @@ hubspot organizations list [query] [options]
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 | `--format <format>` | csv: this page as a table for a spreadsheet; --json=a,b picks its columns. One of: `csv`. |
 
-**Returns:** crm organization — id, name, type, own, person_ids, assigned_to, created_at, updated_at, and 5 more; every field: hubspot commands info organizations list
+**Returns:** crm organization — id, name, type, own, person_ids, assigned_to, created_at, updated_at, and 7 more; every field: hubspot commands info organizations list
 
 **Example:** `hubspot work organizations list`, `hubspot work organizations list name:anna* --json`, `hubspot work organizations list --format csv > organizations.csv`
 
@@ -772,7 +789,7 @@ hubspot organizations show <organization>
 |---|---|---|
 | `organization` | required | the CRM's id of the organization, as list prints it, the organization:<id> a deal gives, or its exact name. |
 
-**Returns:** crm organization — id, name, type, own, person_ids, assigned_to, created_at, updated_at, and 5 more; every field: hubspot commands info organizations show
+**Returns:** crm organization — id, name, type, own, person_ids, assigned_to, created_at, updated_at, and 7 more; every field: hubspot commands info organizations show
 
 **Example:** `hubspot work organizations show 42`, `hubspot work organizations show "Anna Example" --json`
 
@@ -886,7 +903,7 @@ hubspot activities list [query] [options]
 | `--limit <n>` | activities per page, 1–500. Default: `50`. |
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 
-**Returns:** crm activity — external_id, kind, subject, body, due_at, done, done_at, assignee, and 4 more; every field: hubspot commands info activities list
+**Returns:** crm activity — external_id, kind, subject, body, due_at, done, done_at, assignee, and 8 more; every field: hubspot commands info activities list
 
 **Example:** `hubspot work activities list overdue:true`, `hubspot work activities list due:today --json`, `hubspot work activities list deal:12 status:done`
 
@@ -909,12 +926,13 @@ hubspot activities create <kind> [options]
 | `--subject <ref>` | a record it is on: deal:<id>, lead:<id>, person:<id> or organization:<id> as a list or deals show gives it, or person:crm:<id> or organization:crm:<id> by the CRM's id as people list and organizations list print it; repeat it for more. Default: ``. |
 | `--title <title>` | a task's title, needed for a task; a comment's title where the CRM keeps one. |
 | `--text <text>` | a comment's text, needed for a comment; a task's description. |
+| `--text-file <path>` | read the text from this file; - reads stdin. |
 | `--due <time>` | a task's deadline: an ISO 8601 time, a date (its end), today, or 2h, 3d from now; in your time zone. |
 | `--owner <user>` | the CRM user a task is assigned to; anyone but the sign-in's own user checks crm.assign-others. |
 
 **Returns:** crm activity write — operation_id, stored, activity, untrusted; every field: hubspot commands info activities create
 
-**Example:** `hubspot work activities create comment --subject deal:12 --text "Example: asked for a discount"`, `hubspot work activities create task --subject deal:12 --title "Example: call back" --due 2026-12-01T10:00`
+**Example:** `hubspot work activities create comment --subject deal:12 --text "Example: asked for a discount"`, `hubspot work activities create task --subject deal:12 --title "Example: call back" --due 2026-12-01T10:00`, `hubspot work activities create comment --subject person:7 --text "Example: a note on the call"`
 
 ### `hubspot activities close`
 
@@ -956,7 +974,7 @@ hubspot changes list [query] [options]
 | `--cursor <cursor>` | the next page, as the last answer's page.next gave it. |
 | `--format <format>` | csv: this page as a table; report: the window as a morning digest document, for schedule command. Run by a schedule, the report starts where that schedule's last one ended. One of: `csv`, `report`. |
 
-**Returns:** crm change — change, at, kind, ref, external_id, account, title, pipeline, and 10 more; every field: hubspot commands info changes list
+**Returns:** crm change — change, at, kind, ref, external_id, account, title, pipeline, and 11 more; every field: hubspot commands info changes list
 
 **Example:** `hubspot work changes list "at>=1d"`, `hubspot work changes list change:won at>=7d --json`, `hubspot work changes list "at>=1d" --format report`
 
@@ -993,7 +1011,7 @@ search what the local store holds
 
 ### `hubspot search all`
 
-search the CRM's deals and leads by the words of their title, company, contacts and activities, and the messages, notes, calendar events and meetings other WireCat tools stored — best match first. Use it when you do not know where something was written
+search the CRM's deals and leads by the words of their title, company, contacts, activities and field values, and the messages, notes, calendar events and meetings other WireCat tools stored — best match first. Use it when you do not know where something was written
 
 ```sh
 hubspot search all <query> [options]
@@ -1001,7 +1019,7 @@ hubspot search all <query> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `query` | required | words and "phrases"; deals and leads match the words of their title, company, contacts and activities. |
+| `query` | required | words and "phrases"; deals and leads match the words of their title, company, contacts, activities and field values. |
 
 | Option | What it does |
 |---|---|
@@ -1010,9 +1028,10 @@ hubspot search all <query> [options]
 | `--limit <n>` | how many. |
 | `--page <n>` | which page, starting at 1. |
 | `--exact` | bare words and quotes match their exact form only, as exact:word does. |
+| `--quick` | words and word starts only, for typing as you go: no meaning, no typo fixes, nothing written. |
 | `--timezone <zone>` | the IANA timezone for calendar date boundaries. |
 
-**Returns:** hit — kind, ref, provider, account, title, timestamp, excerpt, url, and 19 more; every field: hubspot commands info search all
+**Returns:** hit — kind, ref, provider, account, title, timestamp, excerpt, url, and 23 more; every field: hubspot commands info search all
 
 **Example:** `hubspot work search all Example LLC`, `hubspot work search all website --only crm --json`
 
@@ -4042,7 +4061,7 @@ hubspot skill show [name] [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `name` | optional | a part of this skill, or a skill shipped for a task: api-search, api-batch, api-basic, api-advanced, api. |
+| `name` | optional | a part of this skill, or a skill shipped for a task: writing, setup, reading, output, api-search, api-batch-3, api-batch-2, api-batch-1, api-basic-5, api-basic-4, api-basic-3, api-basic-2, api-basic-1, api-advanced, api. |
 
 | Option | What it does |
 |---|---|
@@ -4389,7 +4408,7 @@ hubspot runs list [query] [options]
 | `--limit <n>` | how many to show. |
 | `--page <n>` | which page, starting at 1. |
 
-**Returns:** run — run_id, command, started_at, status, cli_version, profile, completed_at, requests, and 23 more; every field: hubspot commands info runs list
+**Returns:** run — run_id, command, started_at, status, cli_version, profile, started_at_local, completed_at, and 25 more; every field: hubspot commands info runs list
 
 **Example:** `hubspot personal runs list --limit 10`
 
@@ -4409,7 +4428,7 @@ hubspot runs show <run-id> [options]
 |---|---|
 | `--problems` | only failed responses, warnings and crashes. |
 
-**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 22 more; every field: hubspot commands info runs show
+**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 24 more; every field: hubspot commands info runs show
 
 **Example:** `hubspot personal runs show run-101`
 

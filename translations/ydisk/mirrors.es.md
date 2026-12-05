@@ -221,7 +221,9 @@ contenido nuevo a un archivo oculto junto a él, mueve el archivo viejo a la pap
 listó (el Disk lo rechaza si el archivo cambió desde entonces) y da al archivo oculto su nombre. El archivo recibe un
 id nuevo (el `resource_id` de Yandex), y el historial de versiones propio del Disk para él empieza de nuevo. Su
 contenido viejo queda en la papelera del Disk y en las versiones del espejo. Un archivo cambiado en el Disk mientras
-tanto es un conflicto, y no se reemplaza nada. Un archivo nuevo puesto en esa ruta en el instante entre los dos pasos
+tanto es un conflicto, y no se reemplaza nada. También lo es otro archivo en esa ruta, aunque tenga el mismo
+contenido: su id se comprueba antes de la subida y otra vez justo antes de que el archivo viejo vaya a la papelera. Un
+archivo nuevo puesto en esa ruta en el instante entre los dos pasos
 también es un conflicto: el archivo oculto junto a él (`.name.ext.ydisk-…`) guarda tu contenido, y el conflicto lo
 nombra.
 
@@ -241,8 +243,11 @@ escribir, y lo que reemplazó se guarda en tu ordenador.
 | El Disk | `.wirecat-trash/YYYY-MM-DD/` dentro de la carpeta local | Muévelo de vuelta; la siguiente sincronización lo envía |
 
 El Disk rechaza el borrado cuando su copia cambió después de que la sincronización la listara, así que un archivo que
-alguien acaba de editar nunca se borra: aparece como conflicto. La carpeta de papelera local está oculta, así que nunca
-se sincroniza.
+alguien acaba de editar nunca se borra: aparece como conflicto. La sincronización también comprueba el id del archivo
+(el `resource_id` de Yandex) justo antes de borrarlo: tiene que ser el id que el espejo guardó en la última
+sincronización, o el que listó esta ejecución. Un archivo distinto en esa ruta, aunque tenga el mismo contenido, se
+conserva y aparece como conflicto. `mirrors conflicts resolve` comprueba el id del mismo modo.
+La carpeta de papelera local está oculta, así que nunca se sincroniza.
 
 ## Versiones anteriores de un archivo
 

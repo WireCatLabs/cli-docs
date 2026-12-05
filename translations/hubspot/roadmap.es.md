@@ -17,7 +17,7 @@ comandos o por MCP. Cada operación de la API del CRM de HubSpot es un comando p
 
 ## Lo siguiente
 
-- Iniciar sesión como tú en el navegador, para que `hubspot` actúe con los permisos de tu propio usuario de HubSpot y
-  `owner:me` encuentre tus negociaciones. Hoy la clave pertenece a la cuenta.
+- Iniciar sesión como tú en el navegador, para que `hubspot` actúe con los permisos de tu propio usuario de HubSpot.
+  Hoy la clave pertenece a la cuenta, y nombras a tu propio propietario de HubSpot al iniciar sesión.
 
 Lo que cambió en cada versión publicada está en el [registro de cambios](./changelog.md).

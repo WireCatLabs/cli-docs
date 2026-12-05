@@ -2,13 +2,13 @@
   {
     "name": "email",
     "package": "@wirecat/mail-cli",
-    "docsRef": "v0.32.0",
+    "docsRef": "v0.43.3",
     "pages": ["translations/pages/mail/email"]
   },
   {
     "name": "zoom",
     "package": "@wirecat/zoom-cli",
-    "docsRef": "v0.82.0",
+    "docsRef": "v0.86.9",
     "pages": ["translations/pages/zm/meetings"]
   }
 ]

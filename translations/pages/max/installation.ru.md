@@ -63,10 +63,10 @@ description: "Установите max, войдите в MAX по QR-коду �
 2. **Установите max:**
 
    ```sh
-   npm install -g @wirecat/max-cli && max skill install --for all
+   pnpm add -g @wirecat/max-cli --config.minimumReleaseAgeExclude='@wirecat/*' && max skill install --for all
    ```
 
-   npm может сообщить о заблокированных сценариях установки. Вторая команда явно устанавливает инструкции агента. Прочитайте предупреждения менеджера пакетов и проверьте версию на следующем шаге. В Windows откройте новый терминал, если команда `max` не найдена.
+   Первая команда ставит max, вторая — инструкции агента. pnpm хранит одну копию каждого пакета на все инструменты WireCat ([зачем pnpm](/ru/docs/installation#several-tools)). pnpm ставит только версии старше суток, а `minimumReleaseAgeExclude` снимает это ожидание для пакетов WireCat. Без pnpm подойдут `npm install -g @wirecat/max-cli` (npm входит в Node.js) и `bun add -g @wirecat/max-cli`. Сценария установки у max нет, разрешать ничего не нужно. В Windows откройте новый терминал, если команда `max` не найдена.
 
    В Windows можно установить одной командой. Она ставит max, добавляет его в `PATH` (папки, в которых терминал ищет команды) и подключает все поддерживаемые агенты:
 
@@ -197,7 +197,7 @@ max personal setup --method sms         # то же окно, вход по но
 npx @wirecat/max-cli doctor
 ```
 
-В Windows npm иногда пропускает шаг, который добавляет max в `PATH`. Выполните это исправление в PowerShell. Другие записи `PATH` сохраняются:
+В Windows установка через npm не добавляет max в `PATH`. Если вы ставили через npm, выполните это исправление в PowerShell. Другие записи `PATH` сохраняются:
 
 ```powershell
 $maxNpmPrefix = (npm.cmd prefix -g).Trim()
@@ -291,7 +291,7 @@ max не обновляется сам. Раз в день он проверяе
 ```sh
 max personal server uninstall          # только если ставили фоновую службу
 max personal session end               # выйти и забыть вход
-npm uninstall -g @wirecat/max-cli
+pnpm remove -g @wirecat/max-cli        # или: npm uninstall -g @wirecat/max-cli
 rm -rf ~/.config/max-cli ~/.local/share/max-cli ~/.cache/max-cli
 rm -rf ~/.claude/skills/max-cli ~/.agents/skills/max-cli
 ```

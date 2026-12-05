@@ -4,6 +4,84 @@ title: "Historial de cambios"
 
 Cambios destacados de `@wirecat/tg-cli`, con una sección por versión, de la más reciente a la más antigua. Se utiliza [versionado semántico](https://semver.org); antes de `1.0.0`, la interfaz de comandos todavía puede cambiar.
 
+## 0.144.7 — 05.12.2026
+
+### Fixed
+
+- **Una entrada MCP de `tg` sobrevive a una actualización de Node con nvm.** `tg <profile> mcp add` y
+  `tg <profile> mcp config` nombraban el Node de nvm de una versión exacta (`~/.nvm/versions/node/v24.19.0/bin/node`),
+  así que la entrada se rompía al desinstalar esa versión. Cuando el enlace estable `~/.local/share/wirecat/node` lleva
+  al Node que ejecuta tg, la entrada ahora nombra el enlace, como la unidad de `tg serve`. Ejecuta
+  `tg <profile> mcp add <client>` una vez para reescribir una entrada. tg pasa a cli-core 3.14.2.
+
+## 0.144.6 — 05.12.2026
+
+### Fixed
+
+- **Una entrada MCP de `tg` instalado con pnpm sobrevive a la siguiente actualización.** `tg <profile> mcp add codex`
+  (o `claude-code`) y `tg <profile> mcp config` nombraban el script dentro de una carpeta de una versión exacta de tg
+  (`…/pnpm/global/5/.pnpm/@wirecat+tg-cli@<version>_…/`). Una actualización o `pnpm store prune` la eliminaba, y el
+  cliente ya no podía iniciar el servidor. La entrada ahora nombra `…/pnpm/global/5/node_modules/@wirecat/tg-cli/…`,
+  el enlace que pnpm mueve a cada nueva versión. Ejecuta `tg <profile> mcp add <client>` una vez para reescribir una
+  entrada. `tg upgrade` sigue listando las sesiones MCP que ejecutan la versión antigua. tg pasa a cli-core 3.14.0.
+
+## 0.144.5 — 05.12.2026
+
+### Fixed
+
+- **Una unidad de `tg serve` instalada con pnpm sobrevive a la siguiente actualización.** El lanzador `tg` de pnpm 11
+  ejecuta tg desde una carpeta de una versión exacta (`…/pnpm/global/5/.pnpm/@wirecat+tg-cli@<version>_…/`), y
+  `tg <profile> server
+  install` escribía esa carpeta en la unidad. Una actualización o `pnpm store prune` la
+  eliminaba, y el servicio fallaba. La unidad ahora nombra `…/pnpm/global/5/node_modules/@wirecat/tg-cli/…`, el
+  enlace que pnpm mueve a cada nueva versión. Ejecuta `tg <profile> server install` una vez para reescribir la
+  unidad. tg pasa a cli-core 3.13.1.
+
+## 0.144.4 — 05.12.2026
+
+### Fixed
+
+- **Una unidad de `tg serve` que no para de fallar ahora se detiene y te avisa.** Su unidad de systemd recibe
+  `StartLimitIntervalSec=1800` y `StartLimitBurst=20`: pasados 20 arranques en 30 minutos, systemd la detiene en
+  estado failed y ejecuta `OnFailure=` (`wirecat-alert@`, si está instalado). Antes, un serve que fallaba al instante
+  se reiniciaba cada 30 segundos sin fin. `tg <profile> server start` y `restart` ponen el contador a cero. Ejecuta
+  `tg <profile> server install` una vez para reescribir la unidad. tg pasa a cli-core 3.13.0 y cli-base 3.2.8.
+
+### Security
+
+- **cross-spawn 7.1.1** (GHSA-w3gc-668g-rf8f, alta: inyección de comandos en Windows cuando el comando no es un
+  simple nombre de programa o ruta), a través de cli-base 3.2.8. cli-base 3.2.5 fijaba cross-spawn 7.1.0.
+
+## 0.144.3 — 04.12.2026
+
+### Fixed
+
+- **tg vuelve a leer el almacén local compartido después de que otra herramienta de WireCat lo pasara a la versión
+  89.** Antes se detenía con «can't read storage (schema 89)». tg pasa a cli-core 3.12.2 y cli-base 3.2.5. Las
+  sincronizaciones compartidas con `--json` ahora escriben su progreso en stderr para WireCat Desktop, y `tg doctor`
+  escribe una línea en stderr, con el comando que lo arregla, cuando la guía para agentes no está instalada.
+
+## 0.144.2 — 03.12.2026
+
+### Fixed
+
+- **La skill del agente empieza una pregunta con `wcat search all`** y recurre a la búsqueda propia de tg cuando wcat
+  no está instalado; tg sigue siendo la herramienta para sincronizar, leer alrededor de un mensaje y enviar.
+  `SKILL.md` ocupa 5,8 KB (antes 9,2 KB), con el detalle en sus archivos de referencia. `tg --help` sugiere
+  `search all … --compact` y `messages sync`, y `tg setup --help` es más corto.
+- **La skill del agente ya no reclama cada pregunta sobre Telegram.** Su descripción deja a tg sincronizar, enviar,
+  cambiar y configurar, y dice que primero se busque o lea lo dicho con `wcat search all`, aunque la pregunta nombre
+  Telegram; la búsqueda y las lecturas propias de tg son la alternativa cuando wcat no está instalado.
+- **Una lectura del almacén sin sesión responde desde el almacén local**, como con `--offline`, y lo dice, en lugar de
+  fallar en el inicio de sesión. tg pasa a cli-core 3.10.1 y cli-base 3.2.3, que también evita el fallo cuando dos
+  copias de cli-base comparten un mismo árbol de npm.
+- **Las horas se muestran en tu propia zona horaria, con el desfase** (cli-core 3.9.0, cli-base 3.2.1). Las líneas de
+  texto dicen `2026-01-15 00:30 +01:00` en lugar de una hora UTC sin más, y las filas de `--compact` imprimen la fecha
+  completa con su año y desfase, no `06-10 12:33`. Una respuesta `--json` conserva cada campo UTC y añade
+  `<field>_local` a su lado, como `reacted_at_local` en `reactions list`, `since_local` y `until_local` en
+  `stats chats official`, y `at_local` en `contacts context`.
+- **`tg bot api --help` ya no lista los 185 comandos**: da su número y remite a `tg commands bot api`.
+
 ## 0.144.1 — 01.12.2026
 
 ### Added

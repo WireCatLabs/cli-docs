@@ -42,6 +42,9 @@ ajuste que quitó. El ID de cliente, la carpeta de archivos y la zona horaria no
 | `keep_runs_for_days` | cuántos días se conserva una ejecución fallida antes de borrarla; 30 por defecto |
 | `keep_successful_runs_for_days` | cuántos días se conserva una ejecución correcta; 7 por defecto |
 | `runs_size_limit_mb` | lo máximo que puede ocupar el registro de ejecuciones; las ejecuciones correctas más antiguas se borran primero; 200 por defecto |
+| `transcribe_engine` | por perfil (`zm <profile> config set …`): `local` (por defecto), un componente de voz en este ordenador, o `openai`, tu propio servicio compatible con OpenAI ([transcribir audio local](./archive.md#your-own-transcription-service)). Sin definir en el perfil, este y los dos siguientes vienen del ajuste de voz compartido de WireCat (`wcat models speech show`) |
+| `transcribe_model` | por perfil: el modelo de voz del servicio para `transcribe_engine openai`; `gpt-transcribe` si no está definido |
+| `transcribe_url` | por perfil: la dirección del servicio para `transcribe_engine openai`, https o http solo en este ordenador; si no está definido, la dirección del ajuste de voz compartido, si no la del modelo de IA compartido, si no la de OpenAI |
 
 Comprueba `zm config show` tras editar. El perfil no es un ajuste: es la primera palabra de cada comando
 ([perfiles](./sessions.md#select-a-local-profile)). Un inicio de sesión solo sirve con la app con la que

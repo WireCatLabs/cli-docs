@@ -37,9 +37,11 @@ si solo hay uno. Un comando sin perfil se detiene con el código de salida 2 y m
 
 ## La primera sincronización
 
-`sync` copia los embudos, las negociaciones y sus contactos y empresas en el almacén local. Una clave de HubSpot
-pertenece a la cuenta, no a una persona, así que la copia es la de toda la cuenta. Comandos como `deals list` leen
-después esa copia sin conexión:
+`sync` copia en el almacén local los embudos, tus negociaciones y prospectos, los que no tienen propietario, y los
+contactos y empresas que son tuyos o que esas negociaciones nombran. Una clave de HubSpot pertenece a la cuenta, no a
+una persona, así que nombras a tu propio propietario de HubSpot al iniciar sesión (`session start --owner <id>`);
+`hubspot work users list` muestra los propietarios y `hubspot work session update --owner <id>` cambia el tuyo. Las
+negociaciones de un compañero se quedan en HubSpot. Comandos como `deals list` leen después esa copia sin conexión:
 
 ```sh
 hubspot work sync
@@ -62,8 +64,8 @@ hubspot work pipelines list
 ```
 
 `deals list` acepta términos campo:valor, como `status:open` o `stage:"Contract sent"`, y `--format csv` para una hoja
-de cálculo. La clave no nombra a ningún usuario, así que `owner:me` no nombra a nadie. Toma el id del propietario de
-`hubspot work users list` y filtra por él, como `owner:51234567`. `deals show` da una negociación con su etapa, su
+de cálculo. `owner:me` es el propietario que nombraste; el id de otro propietario sale de `hubspot work users list`,
+como `owner:51234567`. `deals show` da una negociación con su etapa, su
 importe y sus personas.
 
 Los leads se leen igual con `leads list` en Sales Hub Professional o Enterprise.

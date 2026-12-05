@@ -74,7 +74,7 @@ puede leer, no los archivos. Lee adjuntos de hasta 10 MB cada uno: los ajustes d
 lee ninguno) y `max_attachment_mb` lo cambian, y `--no-attachments`, `--attachments` y `--max-attachment-mb <n>` lo
 cambian para una ejecución. Un archivo sin leer conserva su nombre y su tamaño. `messages show` de un correo con un
 archivo así vuelve a leer ese correo del servidor, cada adjunto sea cual sea su tamaño, y muestra el texto; `--offline`
-muestra el correo guardado. Para conservar un archivo, usa `attachments download`. Las reglas de la cuenta (`mail personal rules`, que memo también guarda) también valen
+muestra el correo guardado. Para conservar un archivo, usa `attachments download`. Las reglas de la cuenta (`mail personal rules`) también valen
 aquí: el correo que nombra una regla de omisión no se lee, y una regla de sobre conserva solo su remitente, su fecha y su
 tamaño.
 
@@ -118,7 +118,7 @@ Se muestran todos los correos, también los enviados a muchos; el `email` de cad
 última sincronización terminada espera a la siguiente revisión. `--new` guarda un punto por buzón y lector: el tuyo, el
 de un agente por MCP y uno por cada ejecución programada, así que una programación nunca mueve el tuyo. Sin fecha,
 `--unanswered` y `--waiting` miran los hilos activos en los últimos 30 días.
-`memo tasks agenda --source email:me@example.com` lista los mismos hilos que debes o que esperan respuesta.
+`wcat tasks agenda --source email:me@example.com` lista los mismos hilos que debes o que esperan respuesta.
 
 Un agente o una cadena de proceso que trata tu correo guarda su propia marca de hasta dónde llegó, en el almacén
 compartido y por el orden en que se guardó el correo, así que el correo guardado tarde, con una fecha antigua, no se
@@ -139,7 +139,7 @@ guardado ahora.
 `inbox` envía los hilos que cambiaron desde su última ejecución al modelo de IA que elegiste, y pone cada uno en
 necesita respuesta, para leer o puede esperar, con un motivo de una línea. El correo va directo a ese modelo, sin ningún agente
 en medio, así que también sirve un Ollama local. El modelo se elige una vez para todas las herramientas de WireCat, en WireCat Desktop
-o con `memo models ai set`.
+o con `wcat models ai set`.
 
 ```sh
 mail personal inbox                       # sort what is new, then list every sorted thread, answer first
@@ -150,7 +150,7 @@ mail personal schedule command mail-inbox --every 1h -- inbox --yes   # sort new
 
 De cada hilo envía el asunto, los remitentes y sus 3 correos más nuevos sin el correo citado ni la firma, como mucho
 1500 caracteres cada uno. El correo enviado a muchos no se envía. Una ejecución envía como mucho 40 correos y unos
-60000 tokens (`--max-messages`, `--max-tokens`). Si el modelo está fuera de este ordenador, los ajustes `local only` y `memo models
+60000 tokens (`--max-messages`, `--max-tokens`). Si el modelo está fuera de este ordenador, los ajustes `local only` y `wcat models
 chats` deciden si el correo puede ir a él. Cuando piden preguntar antes, una ejecución en una terminal te
 pregunta, y una programada necesita `--yes`. A un agente se le rechaza: lee `review --new` y ordena el correo él mismo.
 Un hilo que respondiste sale de la lista en la siguiente ejecución. `review` también muestra el veredicto, como
@@ -159,7 +159,7 @@ Un hilo que respondiste sale de la lista en la siguiente ejecución. `review` ta
 ## Buscar en tu correo
 
 `mail` busca y lee el correo que sincronizó su perfil, en el almacén local, y pregunta al servidor de correo por lo que
-`sync` aún no ha leído (`--backend archive` se queda en el almacén):
+`sync` aún no ha leído (`--backend archive` se queda en el almacén). Una búsqueda nunca escribe en el almacén:
 
 ```sh
 mail personal search messages invoice                                  # best match first, any form of the word
@@ -173,18 +173,20 @@ mail personal conversations show 'chat:email/me%40example.com/thread-1' # one th
 El lenguaje de consulta es el que usan todas las CLI de WireCat ([guía de búsqueda](https://wirecat.dev/en/docs/search)):
 `from:`, `to:`, `cc:`, `subject:`, `mailbox:` o `label:`, `list:` (un List-Id o su dominio), `is:unread`,
 `has:attachment`, `filename:`, `content:` (el texto de los adjuntos), `size>` y `date:`. Cada comando lee solo el buzón
-de su perfil; [memo](https://wirecat.dev/en/docs/memo/mail) busca en todos los buzones junto con tus mensajes y notas
-(`memo search mail`, `memo search all`). El almacén guarda texto, no el mensaje original, así que no hay código fuente
+de su perfil; [wcat](https://github.com/WireCatLabs/wirecat/blob/main/docs/mail.md) busca en todos los buzones junto con tus mensajes y notas
+(`wcat search mail`, `wcat search all`). El almacén guarda texto, no el mensaje original, así que no hay código fuente
 en bruto que mostrar.
 
 `search messages` también pregunta al servidor de correo, así que se encuentra además el correo que sync aún no ha leído:
 en Gmail con su propia búsqueda sobre All Mail, en otros servidores con IMAP SEARCH en INBOX, Sent y Archive (o las
-`folders` del perfil). Lo que encuentra el servidor se guarda y decide la misma consulta, así que cada resultado dice
-`found_in`: `archive`, `server` (nuevo del servidor) o `both`. `--backend archive` se queda en el almacén, `--backend server` responde solo lo que encontró el servidor, y `--server-time 20s` espera más que el valor por defecto: 5 segundos, 20 en Yandex, cuya búsqueda en un INBOX grande
+`folders` del perfil). La misma consulta decide lo que encuentra el servidor, y nada de ello se guarda. Cada resultado
+dice `found_in`: `archive`, `server` o `both`. Un resultado `server` está solo en el servidor (`found_in: "server"` en
+`--json`, una marca `· server` en su línea en la terminal) y va primero; `messages show` lo lee cuando
+`mail personal sync --query '<query>'` lo ha guardado, y el campo `next` de la respuesta da ese comando. `--backend archive` se queda en el almacén, `--backend server` responde solo lo que encontró el servidor, y `--server-time 20s` espera más que el valor por defecto: 5 segundos, 20 en Yandex, cuya búsqueda en un INBOX grande
 tarda de 5 a 7 segundos. La espera siempre termina antes del plazo del propio comando, así que un servidor lento da una
-respuesta parcial, no un timeout. Una búsqueda descarga solo los primeros 256 KiB de cada mensaje que encuentra el servidor:
-uno mayor se guarda con su texto y sin sus adjuntos, y la respuesta lo dice (`search.server-partial`). El siguiente `sync` lo
-lee entero y dice cuántos en `partial_emails` (`completed`, `left`); uno que el servidor ya no entrega donde se guardó se
+respuesta parcial, no un timeout. Una búsqueda descarga solo los primeros 256 KiB de cada mensaje que encuentra el servidor,
+y la respuesta dice cuándo uno era mayor (`search.server-partial`). `sync --query` guarda ese mensaje con su texto y sin
+sus adjuntos, y el siguiente `sync` lo lee entero y dice cuántos en `partial_emails` (`completed`, `left`); uno que el servidor ya no entrega donde se guardó se
 descarta tras tres intentos y se cuenta en `stuck`, y sigue legible sin sus adjuntos. El
 servidor lee palabras, `from:`, `to:`, `cc:`, `subject:`, `body:`, `is:` y `date:`; el resto de la consulta se aplica a lo que
 devuelve. IMAP SEARCH encuentra partes de palabras y ninguna otra forma de una palabra, así que un servidor puede perder un
@@ -331,7 +333,7 @@ mail personal drafts delete 5b0e1c2a@example.com --allow-dangerous              
 ## Tus propias etiquetas
 
 Las etiquetas propias van en el correo guardado y se quedan en este ordenador: el servidor nunca las ve. Son las mismas
-etiquetas que lee memo, y una búsqueda las encuentra.
+etiquetas que lee wcat, y una búsqueda las encuentra.
 
 ```sh
 mail personal tags add invoices --message 'msg:email/me%40example.com/thread-1/%3Cid%40example.com%3E'     # one email; --chat 'chat:email/me%40example.com/thread-1' tags a whole conversation

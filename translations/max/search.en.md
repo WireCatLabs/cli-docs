@@ -438,7 +438,9 @@ max personal search messages 'счёт chat:"Книжный клуб"' --backend
 max personal search messages 'счёт' --backend archive                        # только архив
 ```
 
-The server also matches word prefixes, but not other word forms: `книгу` will not find «книга». `max` therefore treats its results as candidates: it saves them in the archive and checks them against your query using the archive rules. `exact:`, `-слово`, quotes and result ordering work as they do without the server, and messages are not duplicated. `max` waits at most 5 seconds for the server (`--server-time`, up to 60 seconds) and marks nothing as read.
+The server also matches word prefixes, but not other word forms: `книгу` will not find «книга». `max` therefore treats its results as candidates and checks them against your query using the archive rules. `exact:`, `-слово`, quotes and result ordering work as they do without the server, and messages are not duplicated. `max` waits at most 5 seconds for the server (`--server-time`, up to 60 seconds) and marks nothing as read.
+
+**Search writes nothing to the archive.** A find that is not in the archive comes first, marked `· server` in its line (`found_in: "server"` in `--json`), and is forgotten after the answer. To keep what the server finds for a query: `max personal messages sync --query 'счёт'`.
 
 With `--json`, each message has `found_in` (`archive`, `server` or `both`). When searching both sources, an unavailable server or a read-only profile still allows archive results. An explicit `--backend server` fails if the profile does not allow server search. The required permission is `messages.server-search`.
 

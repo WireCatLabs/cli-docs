@@ -59,13 +59,19 @@ Qué significa cada ajuste está en [instala y conecta](./installation.md).
 
 ## Transcripción
 
-Estos dos ajustes se leen solo de la parte del archivo del propio perfil. Un valor en `defaults` no envía fuera las
-grabaciones de ningún perfil. Consulta [transcripción en la nube](./installation.md#cloud-transcription).
+Estos tres ajustes se leen de la parte del archivo del propio perfil. Un valor en `defaults` no envía fuera las
+grabaciones de ningún perfil. Cada ajuste que el perfil no define sale del ajuste de voz compartido de WireCat, que `wcat models speech
+set` elige para todas las herramientas a la vez (`wcat models speech show` lo muestra). Si
+tampoco está definido allí, vale el valor por defecto de la tabla. Consulta
+[transcripción en la nube](./installation.md#cloud-transcription).
 
 | Ajuste | Por defecto | Qué es |
 | --- | --- | --- |
-| `transcribe_engine` | `local` | `local`, en este ordenador, u `openai`, que envía la voz a OpenAI |
+| `transcribe_engine` | `local` | `local`, en este ordenador, u `openai`, que envía la voz a un servicio compatible con OpenAI |
 | `transcribe_model` | `gpt-transcribe` | el modelo de voz del servicio, para `transcribe_engine openai` |
+| `transcribe_url` | la dirección del modelo de IA compartido, si no, la de OpenAI | la dirección del servicio, para `transcribe_engine openai`: https, o http solo en este ordenador |
+
+Solo tú cambias estos ajustes: si un agente lo intenta, por MCP o en un terminal, se le rechaza.
 
 <a id="permissions"></a>
 

@@ -36,7 +36,7 @@ sin nada que registrar ([guía](./outlook.md)); Gmail puede usar OAuth con la ap
 ([pasos](./oauth-google.md)).
 
 Busca y lee el correo guardado de un perfil (`search messages`, `messages show`, `conversations`) y pregunta al servidor
-de correo por el correo que `sync` aún no ha leído. `memo` busca en todos los buzones junto con mensajes y notas. Un
+de correo por el correo que `sync` aún no ha leído. `wcat` busca en todos los buzones junto con mensajes y notas. Un
 servidor MCP da a los agentes de IA los mismos comandos, y un agente solo puede escribir al propietario. Todos los
 comandos están en la [referencia de comandos](./commands.md).
 

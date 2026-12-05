@@ -4,18 +4,15 @@ title: "Comparado con otras herramientas"
 
 <!-- cspell:words Composio PKCE baryhuang -->
 
-`hubspot` es una línea de comandos y un servidor MCP para los datos de ventas de una cuenta de HubSpot: negociaciones,
-contactos, empresas, embudos, leads, actividades y propietarios. Esta página lo pone junto a las otras herramientas
-que permiten a un agente de IA leer y cambiar el CRM de HubSpot, para que veas cuál encaja con tu tarea. Las marcas de
-`hubspot` salen de su versión actual, sus comandos y su código, revisados el 18 de noviembre de 2026, y se revisan de
-nuevo en cada versión. Las marcas de las otras herramientas salen de su propia documentación y su código, enlazados en
-la tabla, revisados el 18 de noviembre de 2026. Estas marcas no se probaron en vivo, y una herramienta
-puede hacer más de lo que dicen sus páginas. Una
-[prueba de agentes](https://github.com/WireCatLabs/cli-testing/blob/main/performance/crm/hubspot-agents/README.md) del
-24 de noviembre de 2026 hizo que un agente respondiera a las preguntas de un vendedor con `hubspot`, el Agent CLI de
-HubSpot y HubSpot MCP en dos cuentas inventadas. Sus respuestas puntuaron dentro del ruido de una sola ejecución. En la
-cuenta grande (610 negociaciones, 2850 notas), el agente con `hubspot` usó alrededor de un tercio de las llamadas a
-herramientas del Agent CLI y la mitad de su coste.
+Elige cómo trabaja tu agente de IA con el CRM de HubSpot según la tarea que necesitas. Algunas herramientas funcionan en
+la nube y no piden nada en tu ordenador. `hubspot` guarda una copia de tus negociaciones con sus contactos y empresas en
+tu ordenador, así que el agente las lee incluso sin internet.
+
+`hubspot` encaja si quieres tus negociaciones en tu ordenador y decidir qué puede hacer el agente en cada acción. En una
+[prueba de agentes](https://github.com/WireCatLabs/cli-testing/blob/main/performance/crm/hubspot-agents/README.md) con
+dos cuentas inventadas, las respuestas con `hubspot`, el Agent CLI de HubSpot y HubSpot MCP puntuaron casi igual. En la
+cuenta grande, el agente con `hubspot` usó alrededor de un tercio de las llamadas a herramientas del Agent CLI y la
+mitad de su coste. HubSpot MCP encaja si quieres HubSpot en ChatGPT o Claude en el navegador, con tu propia sesión.
 
 Las herramientas:
 
@@ -46,6 +43,9 @@ para toda la cuenta y no para una persona
 ([HubSpot](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/account-service-keys)).
 
 ✅ sí · 🟡 en parte · ❌ no · ➖ no está en su documentación · n/a no aplica
+
+Las marcas salen de la documentación y el código de cada herramienta, revisados en noviembre de 2026. Una herramienta
+puede hacer más de lo que dicen sus páginas.
 
 ## Funciones
 

@@ -85,7 +85,8 @@ b24 work deals update deal:12 --stage "Contract signed" --owner 34 --dry-run
 - Un responsable distinto del usuario del webhook (`--owner`) comprueba `crm.assign-others`.
 - `api call` comprueba `api.<method>` y la clave del comando que hace lo mismo. `api call crm.deal.update` comprueba
   `deals.update`, y con un `stageId` también `deals.move`. Así que `api.crm.deal.update: deny` también detiene
-  `deals update`, `move` y `close`.
+  `deals update`, `move` y `close`. `api call crm.timeline.comment.add`, `crm.timeline.comment.update` y
+  `crm.timeline.bindings.bind` comprueban `activities.create`, la clave de `activities create comment`.
 - `search all` deja fuera un tipo cuya clave de lista está denegada, y lo nombra en `missing`.
 
 ## Los cambios de etapa ponen en marcha los robots del portal

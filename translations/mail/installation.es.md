@@ -35,6 +35,6 @@ mail personal search messages invoice
 ```
 
 Las palabras de la consulta están en [Buscar en tu correo](./usage.md#search-your-mail).
-[Memo](https://wirecat.dev/en/docs/memo/mail) busca en todos los buzones junto con tus mensajes y notas.
+[wcat](https://github.com/WireCatLabs/wirecat/blob/main/docs/mail.md) busca en todos los buzones junto con tus mensajes y notas.
 
 Siguiente: [uso diario](./usage.md).

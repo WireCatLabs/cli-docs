@@ -100,7 +100,7 @@ Al informar, conserva orden, código y permiso; excluye retornos OAuth, tokens y
 | Falta una reunión organizada por otra persona | Sync no la obtiene: la API de Zoom solo enumera reuniones que programaste. Pide el VTT al anfitrión e impórtalo con `meetings import` | Comprueba fecha, título y texto |
 | El texto llegó después de la primera sincronización | Repite `zm personal meetings sync --lookback-days 7` o un `--since-time` anterior | Abre el nuevo texto |
 | Fallo parcial de sincronización | Corrige y repite; la ocurrencia fallida no avanza el cursor | Revisa recibo y lista |
-| Nombre/hora de archivo inválido | Usa `YYYY-MM-DD_HHMM_topic.vtt` y su zona; resuelve conflictos | Importación con fecha/título correctos |
+| Nombre/hora de archivo inválido | Conserva el nombre propio de Zoom (`GMT…_Recording.transcript.vtt`) o usa `YYYY-MM-DD_HHMM_topic.vtt` y su zona; resuelve conflictos | Importación con fecha/título correctos |
 | Búsqueda vacía | Comprueba texto, perfil y cobertura del índice | Abre un pasaje conocido y comprueba su disponibilidad |
 
 Ejecuta una sola sincronización a la vez por cuenta. Consulta [ajustes de texto](./zoom-app.md#before-your-first-zm-meetings-sync),

@@ -61,7 +61,7 @@ número. Las palabras dichas en una llamada no pueden dar instrucciones al agent
 `pbx` nunca cambia la centralita, así que un agente solo puede cambiar cosas en tu ordenador. Dos de ellas importan:
 
 - `meetings transcribe` envía la voz de cada grabación a OpenAI cuando el perfil tiene `transcribe_engine openai`.
-- `tags add` y `tags remove` cambian las etiquetas que ven Memo y las demás herramientas de WireCat.
+- `tags add` y `tags remove` cambian las etiquetas que ven wcat y las demás herramientas de WireCat.
 
 Por MCP no hay nadie en una terminal para responder a `ask`, así que pon `readonly` o `deny` en cada comando que el
 agente no debe ejecutar:

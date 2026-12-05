@@ -59,7 +59,13 @@ recibe solo lo que permiten los permisos del perfil.
   El permiso cubre toda la cuenta o carpeta; solo se resuelven y consultan los ID solicitados.
   Reinicia MCP tras cambiar o revocar selecciones. La preparación abre el almacén existente
   compatible en modo de solo lectura, sin migraciones ni mantenimiento del índice.
-- La transcripción local usa un componente instalado en el equipo y no descarga ninguno.
+- La transcripción local usa un componente instalado en el equipo y no descarga ninguno. Con
+  `transcribe_engine openai`, en el perfil o desde `wcat models speech set openai`, el audio de la grabación va en
+  fragmentos de 30 segundos al `transcribe_url` del perfil, si no a la dirección del ajuste compartido, si no a la del
+  modelo de IA compartido, si no a OpenAI, diciendo adónde antes del primer fragmento; los nombres, los ids de la
+  reunión y el nombre del archivo no se envían, y la clave se queda en el llavero del sistema. Solo el propietario
+  cambia estos ajustes: un agente que lo intenta, por `zm mcp` o en una terminal (Claude Code, Codex), recibe un rechazo.
+  Grabar una reunión y enviarla a un servicio puede requerir el consentimiento de quienes participan.
 - Cambios en reuniones de Zoom, vínculos, transcripción, trabajos, generación explícita mediante `meetings embeddings` y recuperación primero muestran un plan
   y requieren `--yes`; `--dry-run` prevalece donde está disponible. Las escrituras remotas no se reintentan.
 - La búsqueda de palabras actualiza su índice automáticamente. Con `--model` genera los vectores que

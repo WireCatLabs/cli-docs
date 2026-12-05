@@ -45,7 +45,8 @@ mail personal status
 ```
 
 `session start` finds the server, checks the app password and keeps it in the system keyring. `sync` reads new mail
-into the shared store and skips mail it already has. A large mailbox does not fit in one run: when `sync` reports
+into the shared store and skips mail it already has. Without `--since-time` it reads the last 30 days. To read
+further back on every run, set the window once: `mail personal config set sync_since 1y`. A large mailbox does not fit in one run: when `sync` reports
 `state: partial`, run it again, and use `mail personal status` to see how far it got. To keep the mailbox current, schedule it:
 `mail personal schedule command mail-personal --every 5m -- sync`. See [everyday use of mail](./usage.md) for folders,
 limits and the other commands.

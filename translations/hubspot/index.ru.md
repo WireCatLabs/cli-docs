@@ -41,8 +41,8 @@ title: "HubSpot"
 ## О чем новичок не догадается
 
 - **Ключ принадлежит аккаунту, а не вам.** Сервисный ключ HubSpot, с которым входит `hubspot`, не называет
-  пользователя. Поэтому `hubspot` копирует сделки всего аккаунта, а `owner:me` никого не находит: агент фильтрует по
-  id ответственного из `hubspot work users list`.
+  пользователя. Поэтому при входе вы называете своего ответственного в HubSpot, и `hubspot` копирует ваши сделки с их
+  контактами и компаниями, а не сделки коллег. `owner:me` это ответственный, которого вы назвали.
 - **Создайте сервисный ключ, а не приватное приложение.** HubSpot перестал создавать новые приватные приложения
   26 октября 2026 года. Токен приватного приложения, которое у вас уже есть, по-прежнему работает. Где нажимать,
   показывает [установка](./installation.md#make-a-key).
@@ -128,7 +128,7 @@ Agent:  (runs hubspot work deals move deal:12 "Contract sent")
 ```sh
 npm install -g @wirecat/hubspot-cli
 hubspot skill install                 # teaches Claude Code, Codex and Gemini CLI to use hubspot
-hubspot work session start            # paste the service key when asked
+hubspot work session start --owner <id>  # paste the service key; without --owner it lists the owners
 hubspot work sync                     # copy your deals with their contacts and companies
 hubspot work deals list status:open   # your open deals, read from the copy
 ```

@@ -120,6 +120,7 @@ vínculo de un agente te espera. `agent_decisions` no cambia esto, y las coincid
 | `WCAT_MODELS_ANALYSIS_PROVIDER`, `WCAT_MODELS_ANALYSIS_MODEL` | El proveedor de IA y el identificador del modelo (el nombre que usa el proveedor para él) a los que llama `wcat answers create --analyze`. |
 | `WCAT_MODELS_ANALYSIS_BASE_URL` | Opcional: la dirección del proveedor. |
 | `WCAT_MODEL_API_KEY` | La clave del proveedor. |
+| `WCAT_SEARCH_TIMEOUT` | Cuánto puede durar un `wcat search`, como duración (`2m`); `0` para no poner límite. 60 s si no está definida. El `--timeout` propio de una búsqueda tiene prioridad. Consulta [cuando una búsqueda tarda demasiado](./search.md#when-a-search-takes-too-long). |
 | `WCAT_READ_ONLY` | Cualquier valor salvo `0` rechaza todo cambio con `permission_error` (código de salida 5): escrituras en el almacén, en tus archivos, en el correo del proveedor, en el temporizador y en los archivos de la skill, además de `upgrade` y `answers create --allow-remote`. Las lecturas, `wcat sync`, `tasks link` siguen funcionando (el vínculo solo se propone y se rechaza vincular dos tareas); `reminders claim` se rechaza; `wcat mcp serve` mantiene visibles los comandos de escritura, pero rechaza ejecutarlos. |
 
 wcat llama a un proveedor fuera de tu ordenador solo cuando `wcat answers create` tiene a la vez `--analyze` y

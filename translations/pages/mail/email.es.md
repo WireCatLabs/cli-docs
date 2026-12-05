@@ -45,7 +45,8 @@ mail personal status
 ```
 
 `session start` encuentra el servidor, comprueba la contraseña de aplicación y la guarda en el llavero del sistema.
-`sync` lee el correo nuevo al almacén compartido y omite el que ya tiene. Un buzón grande no cabe en una sola ejecución:
+`sync` lee el correo nuevo al almacén compartido y omite el que ya tiene. Sin `--since-time` lee los últimos 30 días.
+Para que cada ejecución lea más atrás, fija la ventana una vez: `mail personal config set sync_since 1y`. Un buzón grande no cabe en una sola ejecución:
 si `sync` responde `state: partial`, ejecútalo de nuevo, y `mail personal status` muestra cuánto ha avanzado. Para mantener
 el buzón al día, prográmalo: `mail personal schedule command mail-personal --every 5m -- sync`. Las carpetas, los límites y el resto
 de comandos están en el [uso diario de mail](./usage.md).

@@ -34,7 +34,7 @@ cuenta por fuente, y así `files search notes budget --source import:handbook` e
 | `.md`, `.markdown` | Un documento cuyo título es el primer encabezado, después del front matter, o si no el nombre del archivo |
 | `.pdf`, `.docx`, `.doc`, `.rtf`, `.odt`, `.odp`, `.pptx`, `.epub`, `.csv`, `.tsv`, `.xlsx`, `.ods`, `.html`, `.htm` | Un documento que leen en este ordenador los lectores de [Archivos que puede leer](./notes.md#files-it-can-read). Su título es el del propio archivo, o si no su nombre. Un PDF escaneado no tiene texto y se omite: una importación de carpeta no lee con OCR |
 | `.vtt`, `.srt` | Una transcripción: una línea `Name: text` por intervención, como la guarda [Fuentes que añades a mano](./sources.md#add-a-source). Los tiempos y los hablantes van a `metadata.transcript` |
-| `.wav`, `.mp3`, `.m4a`, `.ogg`, `.opus`, `.flac` | Con `--transcribe`, lo que se dijo, reconocido en este ordenador ([Grabaciones](#recordings)). Sin esa opción, la grabación se omite |
+| `.wav`, `.mp3`, `.m4a`, `.ogg`, `.opus`, `.flac` | Con `--transcribe`, lo que se dijo, reconocido en este ordenador o por el servicio que elegiste ([Grabaciones](#recordings)). Sin esa opción, la grabación se omite |
 | `.json`, `.jsonl` indicado por sí solo | Registros, tal como los lee `wcat records import` ([Integraciones propias](#custom-integrations)) |
 | Una exportación conocida: Telegram, un calendario, contactos, contactos de LinkedIn | Se omite, con el comando que la lee ([Exportaciones de otras aplicaciones](#exports-of-other-apps)) |
 
@@ -76,9 +76,9 @@ ordenador. Un archivo que no empieza como la exportación se trata como cualquie
 files import ./recordings --account import:voice-memos --transcribe
 ```
 
-`--transcribe` reconoce cada grabación con el modelo de voz local `parakeet-v3`, que entiende 25 idiomas. La grabación
-nunca sale de este ordenador. Cada fragmento que reconoció el modelo es una línea del texto del documento, con el
-momento en que empieza en la grabación:
+`--transcribe` reconoce cada grabación con el modelo de voz local `parakeet-v3`, que entiende 25 idiomas. Por defecto,
+la grabación nunca sale de este ordenador. Cada fragmento que reconoció el modelo es una línea del texto del
+documento, con el momento en que empieza en la grabación:
 
 ```text
 [00:00] Depot, good morning.
@@ -96,6 +96,36 @@ momento en que empieza en la grabación:
   el decodificador no puede leer, aparece en `skipped` y el resto de la carpeta se importa.
 - Files lee MP3, Ogg, Opus y FLAC con sus propios decodificadores. WAV, M4A y otros formatos necesitan `ffmpeg`
   instalado.
+
+### Un servicio de transcripción que elegiste
+
+WireCat guarda un solo ajuste de transcripción para todas sus herramientas, y `files` lo sigue. `files` no tiene
+perfiles, así que aquí no hay un ajuste por perfil. Si elegiste un servicio con `wcat models speech set openai`,
+`--transcribe` envía allí el audio de cada grabación en lugar de reconocerlo en este ordenador:
+
+```sh
+wcat models speech set openai                                                # OpenAI's own service
+wcat models speech set openai --base-url https://speech.example.com/v1        # or your own compatible service
+wcat models ai keys set https://speech.example.com                            # its key, once, in the system keyring
+files import ./recordings --account import:voice-memos --transcribe
+```
+
+- **La ejecución dice adónde va el audio antes de que salga nada**, en stderr, por ejemplo
+  `the recordings' audio leaves this
+  computer: it goes to speech.example.com (gpt-transcribe) to be transcribed, as the shared speech setting chose
+  (wcat models speech show)`. Solo se envía el audio, en fragmentos donde alguien habla. Los nombres y las rutas
+  de los archivos no se envían.
+- **El detector de voz que encuentra el habla viene con cualquier modelo de voz local**, así que hay que descargar uno
+  una vez, como `tg models download parakeet-v3`.
+- **Una clave rechazada, quedarse sin saldo o un servicio inaccesible detienen la importación**, que indica el
+  comando que lo arregla. Si pasa en la primera grabación, no se escribe nada. Más tarde, las grabaciones ya
+  reconocidas se importan y las demás aparecen en `skipped` con la misma causa. La siguiente importación reconoce solo
+  esas. Una grabación que el servicio no pudo reconocer aparece en `skipped` y el resto sigue.
+- El documento guarda quién lo reconoció: `metadata.audio.engine` (`openai`, o el host de tu servicio) y
+  `metadata.audio.model`.
+- `--dry-run` nunca llama al servicio. `--offline` se rechaza, con las dos salidas: quita `--offline`, o
+  `wcat models speech set local`, que vuelve a dejar las grabaciones en este ordenador.
+- Solo tú eliges el servicio: un agente nunca cambia `wcat models speech`.
 
 ## Repítela cuando quieras
 

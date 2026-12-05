@@ -101,9 +101,15 @@ wcat las trata como una sola persona cuando:
 - tienen la **misma dirección de correo**, en cualquier cuenta, de trabajo o personal, y ninguna tercera persona la
   tiene. Un buzón compartido (una dirección de rol como `info@` o `support@`, o la dirección de una empresa) solo
   sugiere un vínculo.
-- tienen el **mismo número de teléfono**, nadie más lo tiene, y una de ellas lo tiene en Telegram, MAX o WhatsApp.
+- tienen el **mismo número de teléfono**, nadie más lo tiene, y una de ellas lo tiene en Telegram, MAX o WhatsApp;
+- tienen el **mismo nombre y apellido**, en una fuente o en dos, en cualquier alfabeto y orden de palabras, con una
+  forma corta leída como el nombre completo («Света Орлова» es «Светлана Орлова», y Svetlana es Светлана). Los
+  tocayos también se unen: una unión que falta te cuesta más que una equivocada, que deshaces. Un nombre de pila
+  solo, o una forma corta de dos nombres como «Саша» o «Женя», nunca une, y tampoco un bot o una empresa.
 
-Las une `wcat sync`, y también `wcat people scan`. Un nombre, un usuario o un dominio de correo que coinciden nunca
+Las une `wcat sync`, y también `wcat people scan`. `wcat people show` y `wcat context` marcan una unión hecha solo
+por el nombre (`joined by name only`, y `one of several people with this name` para tocayos) e imprimen el
+`wcat people unmerge merge:<to>-<from>` que la deshace. Un usuario o un dominio de correo que coinciden nunca
 bastan, y una dirección sin respuesta como `noreply@` no une ni sugiere a nadie. Un par que rechazaste nunca se une.
 Una prueba nueva, como la misma dirección de correo después de rechazar una coincidencia por teléfono, lo vuelve a
 sugerir. La prueba que rechazaste nunca lo hace.
@@ -270,7 +276,7 @@ y qué contiene cada fila está en [Tipos de personas y sus campos](#kinds-of-pe
 
 `people check` lista las personas cuyos nombres empiezan como las palabras que escribes, en cualquier orden y en
 alfabeto latino o cirílico, primero el mismo nombre (`same_name`): «Светлана» encuentra también Svetlana. Las búsquedas
-`name:` también encuentran un nombre en cualquiera de los dos alfabetos. wcat nunca une personas solo por el nombre:
+`name:` también encuentran un nombre en cualquiera de los dos alfabetos. wcat une personas por nombre y apellido, nunca solo por el nombre de pila:
 [vincúlalas](#link-a-persons-accounts) tú.
 
 wcat nunca une a nadie contigo por su cuenta. Una cuenta que conectas a nombre de otra persona, como el buzón de tu

@@ -122,6 +122,26 @@ amo work activities list overdue:true
 относится к сделке коллеги, никогда не сохраняется, а звонок хранит только направление, но не номер телефона и не
 запись.
 
+`activities create comment` добавляет примечание к одной сделке, контакту или компании: к сделке по ее ref, к
+контакту или компании по id в amoCRM. Примечание относится к одной записи, поэтому примечание к сделке и к ее
+контакту это две команды. Оно пишется, включена настройка activities или нет, а сохраняется, только когда она
+включена.
+
+```sh
+amo work activities create comment --subject deal:12 --text "Agreed on the price"
+amo work activities create comment --subject person:crm:4021 --text "Agreed on the price"
+```
+
+`activities create task` добавляет задачу к одной сделке, контакту или компании. `--title` задает текст задачи,
+`--due` ее срок (если его не указать, конец сегодняшнего дня: amoCRM без срока не принимает), а `--owner`
+пользователя, которому она поручена. `activities close` выполняет задачу по id, который печатает `activities list`.
+API amoCRM не умеет удалять задачи.
+
+```sh
+amo work activities create task --subject deal:12 --title "Send the offer" --due 2026-12-20
+amo work activities close task:4745251
+```
+
 `changes list` показывает, какие изменения увидели синхронизации: созданные, перемещенные, выигранные, проигранные и
 переданные другому ответственному сделки, добавленные и выполненные задачи, добавленные контакты. Это расписание
 делает утреннюю сводку за последний день:
@@ -146,8 +166,9 @@ amo work api call "GET /api/v4/leads" --params '{"limit":5,"with":"loss_reason"}
 amo work api call "PATCH /api/v4/leads/42" --body '{"price":1000}' --dry-run
 ```
 
-`--dry-run` показывает все разрешения, которые проверяет вызов, и ничего не отправляет. Задачи и примечания пишутся
-так, когда их ключи это разрешают. `api call` никогда не предлагается через MCP.
+`--dry-run` показывает все разрешения, которые проверяет вызов, и ничего не отправляет. Примечание через
+`POST /api/v4/<type>/notes` и задача через `POST /api/v4/tasks` тоже проверяют `activities.create`, а правка задачи
+через `PATCH /api/v4/tasks` проверяет `activities.close`. `api call` никогда не предлагается через MCP.
 
 ## Вывод для скриптов
 

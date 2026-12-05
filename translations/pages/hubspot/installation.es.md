@@ -7,8 +7,8 @@ qué cambió, sin que abras HubSpot. HubSpot solo deja entrar a un programa con 
 de servicio, o el token de una aplicación privada que ya tengas. Crear la clave, instalar `hubspot` e iniciar sesión
 lleva unos diez minutos.
 
-Al terminar, el agente de este ordenador lee una copia de tus negociaciones, contactos y empresas, incluso sin
-internet, y solo cambia negociaciones si das a la clave los scopes de escritura.
+Al terminar, el agente de este ordenador lee una copia de tus negociaciones con sus contactos y empresas,
+incluso sin internet, y solo cambia negociaciones si das a la clave los scopes de escritura.
 
 Puedes hacerlo todo en [WireCat Desktop](/es/docs/desktop), una aplicación que instala las herramientas por ti, o en
 un terminal con npm. En los dos casos, un superadministrador o un usuario con el permiso **Developer tools access** de
@@ -30,11 +30,12 @@ HubSpot crea la clave una vez.
 1. [Crea una clave](#make-a-key) en HubSpot.
 2. En WireCat Desktop: en la página **Herramientas**, pulsa **Instalar** en la fila de HubSpot, luego **Gestionar** e
    **Iniciar sesión aquí**, y pega la clave.
-3. O en un terminal, instala la herramienta, inicia sesión con la clave y copia tus datos:
+3. O en un terminal, instala la herramienta, inicia sesión con la clave y tu id de propietario de HubSpot, y copia tus
+   datos ([de dónde sale el id](#sign-in)):
 
 ```sh
 npm install -g @wirecat/hubspot-cli
-hubspot work session start
+hubspot work session start --owner <id>
 hubspot work sync
 ```
 
@@ -118,18 +119,26 @@ usuarios del ordenador pueden leer los ajustes.
 Elige un nombre de perfil para la cuenta, como `work`, y pega la clave cuando te la pida:
 
 ```sh
-hubspot work session start
+hubspot work session start --owner <id>
 ```
 
-La clave se lee oculta, o desde stdin (`hubspot work session start < key.txt`), nunca como argumento. `hubspot`
-pregunta a HubSpot a qué cuenta pertenece la clave y la guarda con el id de la cuenta en el llavero del sistema, o en
-un archivo que solo tú puedes leer con `--credential-storage file`. Se rechaza un segundo perfil en la misma cuenta.
+La clave se lee oculta, o desde stdin (`hubspot work session start --owner <id> < key.txt`), nunca como argumento.
+`hubspot` pregunta a HubSpot a qué cuenta pertenece la clave y la guarda con el id de la cuenta en el llavero del
+sistema, o en un archivo que solo tú puedes leer con `--credential-storage file`. Se rechaza un segundo perfil en la
+misma cuenta.
+
+Una clave pertenece a la cuenta, no a una persona, así que `--owner` indica qué propietario de HubSpot eres tú. Así la
+copia guarda tus negociaciones con sus contactos y empresas, no las de un compañero. Si aún no sabes tu id, ejecuta
+`hubspot work session start` sin `--owner`. No guarda nada y lista los propietarios activos de la cuenta con su id,
+nombre y correo. Después ejecútalo otra vez con tu id. Más adelante, `hubspot work users list` lista los propietarios
+y `hubspot work session update --owner <id>` cambia el tuyo; el siguiente `sync` guarda entonces las negociaciones de
+ese propietario. Mientras no indiques un propietario, `sync` se niega y lista los propietarios.
 
 `hubspot work setup` hace las mismas preguntas paso a paso. WireCat Desktop muestra los mismos pasos: los toma de un
 documento JSON que imprime la CLI, `hubspot work setup show --json`, en inglés, español o ruso.
 
-`WCHUBSPOT_TOKEN` en el entorno ocupa el lugar de la clave guardada para todos los perfiles, como en CI. Pon a su lado
-`WCHUBSPOT_ACCOUNT` con el id de la cuenta: `hubspot work session status --check` solo con el token lo imprime como
+`WCHUBSPOT_TOKEN` en el entorno ocupa el lugar de la clave guardada para todos los perfiles, como en CI. Indica tu
+propietario en `WCHUBSPOT_OWNER` y pon a su lado `WCHUBSPOT_ACCOUNT` con el id de la cuenta: `hubspot work session status --check` solo con el token lo imprime como
 `account`. Cada comando que llega a HubSpot comprueba antes el id contra el token. Un comando que solo lee la copia
 local necesita que antes se haya ejecutado uno de esos comandos, como `sync`. `api` no conoce así la zona horaria de la
 cuenta, así que cuando el límite diario se agota dice que lo intentes de nuevo después de una hora en UTC, la más
@@ -144,7 +153,7 @@ hubspot work session status --check
 hubspot work sync
 ```
 
-`session status --check` pregunta a HubSpot si la clave funciona y qué cuenta lee. `sync` copia las negociaciones,
-los contactos y las empresas.
+`session status --check` pregunta a HubSpot si la clave funciona y qué cuenta lee. `sync` copia tus negociaciones
+con sus contactos y empresas.
 
 Siguiente: [úsalo](./usage.md).

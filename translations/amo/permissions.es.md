@@ -42,7 +42,9 @@ cada clave que comprueba, con su nivel, y no envía nada.
 ## Lo que permite un perfil nuevo
 
 - **Permitido:** lo que leen los propios comandos de `amo`, como negociaciones, contactos, empresas, embudos, campos,
-  usuarios, tareas y eventos, y crear, cambiar, mover y cerrar negociaciones, contactos y empresas.
+  usuarios, tareas y eventos, crear, cambiar, mover y cerrar negociaciones, contactos y empresas, añadir una nota o
+  una tarea con `activities create` (`activities.create`) y completar una tarea con `activities close`
+  (`activities.close`). Una nota o una tarea con `api call` pregunta antes, y también comprueba esas claves.
 - **Pregunta antes:** cualquier otra lectura, como las notas o los no clasificados, las demás escrituras y todos los
   borrados.
 - **Denegado, también las lecturas:** conversaciones, chats, Salesbots, webhooks, widgets, botones del sitio web,

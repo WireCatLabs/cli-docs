@@ -480,27 +480,34 @@ llamada entre dos extensiones mantiene `Channel 1` y `Channel 2`, porque no tien
 
 ### Transcripción en la nube
 
-Un perfil puede enviar sus grabaciones al servicio de OpenAI que convierte voz en texto, en lugar de usar el modelo
-local. Está desactivada hasta que la activas para ese perfil. Un ajuste en los `defaults` comunes no la activa.
+Un perfil puede enviar sus grabaciones al servicio de OpenAI que convierte voz en texto, o a tu propio servicio
+compatible con OpenAI, en lugar de usar el modelo local. Está desactivada hasta que la activas: para todas las
+herramientas de WireCat con `wcat models speech set openai`, o para un perfil como se muestra abajo. El ajuste del
+propio perfil manda. Un ajuste en los `defaults` comunes no la activa.
 
 ```sh
 pbx office config set transcribe_engine openai
 pbx office config set transcribe_model gpt-transcribe        # optional; gpt-transcribe when not set
-OPENAI_API_KEY="$(secret-tool lookup service openai)" pbx office meetings transcribe
+pbx office config set transcribe_url https://speech.example.com/v1   # optional; your own service
+wcat models ai keys set https://speech.example.com           # its key, once; the address the run uses
+pbx office meetings transcribe
 ```
 
-La clave de OpenAI se pasa solo para esa ejecución y se lee de tu llavero. Por eso nunca queda en el historial de la
-terminal. En macOS, `security find-generic-password -s openai -w` la lee en lugar de `secret-tool`. Guárdala con el
-nombre que use tu llavero.
+`wcat models ai keys set` pide la clave sin mostrarla (o la lee de stdin) y la guarda en el llavero del sistema, una
+sola vez para todas las herramientas de WireCat. No cambia nada más. Para la dirección propia de OpenAI, una clave en
+`OPENAI_API_KEY` sirve para una ejecución sin wcat.
 
-De tu ordenador sale la voz de cada grabación, en trozos de diez minutos como máximo. Va a `api.openai.com`. Si
-otra herramienta de WireCat definió la dirección del modelo de IA común de WireCat, compatible con OpenAI, la voz va
-allí. El número de la llamada, los nombres, las horas y el nombre del archivo no se envían. Antes de que salga el
+De tu ordenador sale la voz de cada grabación, en trozos de diez minutos como máximo. Va al `transcribe_url` del
+perfil. Si no está, va al `--base-url` del ajuste de voz compartido. Si tampoco está, va a la dirección del modelo de
+IA común de WireCat, compatible con OpenAI, cuando otra herramienta de WireCat la definió. Si no, va a
+`api.openai.com`. El número de la llamada, los nombres, las horas y el nombre del archivo no se envían. Antes de que salga el
 primer trozo, la ejecución dice en stderr adónde va el audio. El texto vuelve y se guarda en el almacén local, igual
 que una transcripción local.
 
 La ejecución sigue necesitando un modelo de voz local descargado (`pbx models download gigaam-v3`). Con él viene el
 detector de voz que corta el habla en trozos. Sin la clave, la ejecución se detiene antes de leer una grabación.
+Una llamada que falla aparece con el servicio, la causa y `fix`, el comando que lo arregla. Una clave rechazada, la
+falta de saldo o un servicio inalcanzable detienen la ejecución ahí.
 `PBX_READ_ONLY=1` rechaza la transcripción en la nube. También la rechaza el interruptor común de WireCat «solo
 local» cuando está activo. Grabar una llamada y enviarla a un servicio puede requerir el consentimiento de las
 personas que participan; consulta [seguridad](./security.md#recordings-and-consent).

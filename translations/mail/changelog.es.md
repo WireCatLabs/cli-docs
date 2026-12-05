@@ -4,6 +4,109 @@ title: "Historial de cambios"
 
 Cambios destacados de `@wirecat/mail-cli`. Una sección por versión, de la más reciente a la más antigua.
 
+## 0.43.3 — 03.12.2026
+
+### Corregido
+
+- **mail pasa a cli-core 3.12.0 y cli-base 3.2.5.** Una sincronización que lanza WireCat Desktop muestra su avance, y
+  el almacén local pasa a la versión 89, que añade notificaciones. Todas las herramientas de WireCat pasan a esta
+  versión a la vez: una herramienta con un cli-core más antiguo no puede leer un almacén que uno más nuevo ha migrado.
+
+## 0.43.2 — 02.12.2026
+
+### Corregido
+
+- **La descripción del skill del agente manda las lecturas a wcat.** Deja a `mail` la sincronización, la clasificación,
+  las reglas, los borradores y el envío, y dice que para encontrar o leer un correo se use primero `wcat search all`,
+  aunque la pregunta nombre el correo; la búsqueda propia de `mail` es la alternativa cuando wcat no está instalado.
+- **mail pasa a cli-core 3.10.1 y cli-base 3.2.3**, lo que evita el fallo cuando dos copias de cli-base comparten un
+  mismo árbol de npm.
+
+## 0.43.1 — 02.12.2026
+
+### Corregido
+
+- **Las horas se muestran en tu zona horaria, con el desfase.** Con cli-core 3.9.0 y cli-base 3.2.1, la salida de
+  texto y las filas de `--compact` muestran una hora guardada como `2026-01-15 00:30 +01:00` en vez de UTC sin marca, y
+  un día como `2026-01-15`. Una respuesta `--json` conserva cada campo en UTC y añade `<field>_local` a su lado, como
+  `signed_in_at_local` en `mail doctor --json`.
+- **`mail --help` dirige primero a los agentes a `mail skill show`** y sustituye la larga lista de otras herramientas
+  por una línea `wcat search all` y `wcat --help`.
+- **El skill del agente es más corto y empieza con `wcat search all`.** `SKILL.md` conserva el flujo típico, los
+  límites y los errores comunes; los detalles de búsqueda, sincronización y exportación están en
+  `mail skill show reading`, y cambiar y enviar correo en `mail skill show changing`. Los agentes buscan primero con
+  wcat y usan la búsqueda propia de `mail` cuando wcat no está instalado.
+- **`mail --help` enumera lo que puedes hacer**, con las opciones que hay que usar, antes de las otras herramientas.
+
+## 0.43.0 — 30.11.2026
+
+### Añadido
+
+- **`mail store migrate`, `mail store info` y `mail store recover`.** Una búsqueda que encuentra el almacén local por
+  detrás de esta versión dice que ejecutes `mail store migrate`, y esta CLI no tenía ese comando. Un almacén dañado
+  ahora nombra `mail store
+  recover`.
+
+### Corregido
+
+- **Construido sobre @wirecat/cli-core 3.6.3 y @wirecat/cli-base 3.1.4** (eran 3.4.1 y 2.1.0).
+- **Una búsqueda nunca escribe en el almacén local**, así que también se busca en un almacén en el que esta CLI no
+  puede escribir. Un comando que escribe indexa lo que guardó al cerrar el almacén.
+- **`session end` después de `session start --credential-storage file` borra `credentials.json`** cuando tenía el
+  último inicio de sesión. Antes quedaba como `{}`. Un archivo que aún tiene el inicio de sesión de otro perfil se
+  conserva.
+- **Las comprobaciones de la versión siguen pasando después del 2026-12-11.** La auditoría de cli-base 2.x señalaba
+  diferencias compartidas con fecha 2026-11-27, que cli-base 3.1.4 ya ha revisado.
+- **Una apertura de solo lectura ya no construye índices**, así que la primera búsqueda tras una actualización lee el
+  almacén tal como está.
+
+## 0.42.0 — 29.11.2026
+
+### Cambiado — puede romper a quien llama
+
+- **Un resultado del servidor dice en un solo sitio que no está guardado** (cli-core 3.4.1, era 3.4.0). En la
+  terminal, la línea aparte "(on the mail server, not stored)" bajo cada resultado es ahora una marca `server` en la
+  línea de cabecera del resultado (`… · bill, direct · server`). En `--json` lo dice solo `found_in: "server"`: el
+  campo `ingested: false` que añadió 0.41.0 desaparece, porque solo repetía `found_in`.
+
+## 0.41.0 — 29.11.2026
+
+### Añadido
+
+- **`sync --query '<query>'` guarda solo lo que la búsqueda del servidor encuentra para una consulta**, el correo que
+  una búsqueda mostró como no guardado. Pregunta al servidor como `search messages`, etiqueta lo que guarda según las
+  reglas del propietario, guarda un correo grande a partir de sus primeros 256 KiB para que el siguiente `sync` lo lea
+  entero, y deja la ventana y la posición de `sync` como estaban. No admite ninguna otra opción de `sync`
+  ([uso](./usage.md#search-your-mail)).
+
+### Cambiado — puede romper a quien llama
+
+- **`search messages` ya no guarda lo que encuentra el servidor de correo** (decisión del propietario, 2026-11-29;
+  [wirecat#928](https://github.com/WireCatLabs/wirecat/issues/928)). Sigue preguntando al servidor (`--backend`), y la
+  misma consulta estricta decide los resultados, pero un resultado que falta en el almacén solo se muestra: va primero,
+  con `found_in: "server"` e `ingested: false` en `--json` y "on the mail server, not stored" en la terminal, y
+  `messages show` no puede leerlo hasta que se guarde. El campo `next` de la respuesta da el comando que lo guarda.
+  `MAIL_READ_ONLY` ya no desactiva la búsqueda en el servidor, porque la búsqueda no escribe nada
+  ([uso](./usage.md#search-your-mail)).
+
+### Corregido
+
+- **El skill del agente ahora solo se activa para peticiones sobre correo**: un buzón o una cuenta con nombre, un
+  correo o un hilo, un envío o un cambio, reglas de correo, configurar o sincronizar un buzón. Antes se activaba para
+  cualquier tarea que necesitara el correo del propietario. Una pregunta que no nombra ningún canal va a la búsqueda de
+  WireCat en todas las fuentes, y el skill ya no apunta a ella.
+
+## 0.40.0 — 29.11.2026
+
+### Corregido
+
+- **La búsqueda de comandos de mail que hace un agente de IA por MCP responde más corto.** Construido sobre
+  @wirecat/cli-core 3.2.0 (era 3.0.0). `mail_tools_search` da como máximo 5 coincidencias con los argumentos de las 2
+  primeras, y dice la disponibilidad de un comando solo cuando se rechaza o pregunta antes. Una lectura de mensajes y
+  hilos por MCP omite los campos vacíos. La línea de comandos, `--json` y `--full` responden como antes.
+- **`inbox` nombra `wcat models ai set` cuando no hay ningún modelo de IA elegido.** Nombraba memo, que es wcat desde
+  wcat 1.0.0. La ayuda, el README, la documentación y el skill del agente también nombran wcat.
+
 ## 0.39.0 — 28.11.2026
 
 ### Añadido

@@ -56,7 +56,8 @@ wcat show <ref> [options]
 
 | Option | What it does |
 |---|---|
-| `--max-chars <n>` | characters of each text at most, 1–200000. Default: `2000`. |
+| `--max-chars <n>` | characters of each text's page, 1–200000; without it the texts share 10000. |
+| `--page <n>` | which page of each text, from 1. Default: `1`. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat show chat:max/500/-1001 document:413`, `wcat show note:12 msg:telegram/1/77/42 --json`, `wcat show contract:2 invoice:4 --json`
@@ -333,7 +334,6 @@ wcat people confirm <ids> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--kind <kind>` | with all: all, link, split (default all). Default: `all`. |
 | `--limit <n>` | with all: as many as people review lists, up to 500. Default: `50`. |
 | `--yes` | with all: do it, not only show what would be done. |
@@ -359,7 +359,6 @@ wcat people reject <ids> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--kind <kind>` | with all: all, link, split (default all). Default: `all`. |
 | `--limit <n>` | with all: as many as people review lists, up to 500. Default: `50`. |
 | `--yes` | with all: do it, not only show what would be done. |
@@ -387,7 +386,6 @@ wcat people resolve <id> <answer> [organization] [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--name <name>` | the company's name, when no organization is named. |
 | `--mailbox <address>` | with company, on a match not about a shared mailbox: the company's address. |
 | `--all` | every match waiting on the same addresses, in this one answer; without it, only this match. |
@@ -434,10 +432,9 @@ wcat people links resolve <who> <answer> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
-**Example:** `wcat people links resolve person:42 keep`, `wcat people links resolve person:42 keep --from-app --json`, `wcat people links resolve person:42 test`
+**Example:** `wcat people links resolve person:42 keep`, `wcat people links resolve person:42 keep --json`, `wcat people links resolve person:42 test`
 
 ### `wcat people delete`
 
@@ -457,14 +454,13 @@ wcat people delete <who> [options]
 |---|---|
 | `--yes` | delete; nothing of the person can be brought back. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
 **Example:** `wcat people delete person:17`, `wcat people delete person:17 --yes`
 
 ### `wcat people scan`
 
-match people across sources now: the same address or a phone two people share joins them, the rest waits in people review; wcat sync runs it too
+match people across sources now: the same address, a phone two people share, or one first and last name (short forms read as full, namesakes too) joins them, the rest waits in people review; wcat people show marks a join by name and wcat people unmerge undoes it; wcat sync runs it too
 
 This command changes the local store or your files.
 
@@ -496,7 +492,6 @@ wcat people link <identity> <other> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
@@ -519,7 +514,6 @@ wcat people unlink <identities> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 | `--from <person>` | the person they leave, person:<uid> or person:me; refused when they sit on another. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
@@ -543,7 +537,6 @@ wcat people unmerge <merge> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
@@ -612,7 +605,6 @@ wcat bots move <who> [options]
 | `--name <name>` | with --kind bot: what to call a new bot. |
 | `--reason <text>` | why, kept in the move log. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
 **Example:** `wcat bots move bot:3 --kind person`, `wcat bots move telegram:12345 --kind bot --into bot:3`, `wcat bots move noreply@shop.example --kind bot`
@@ -1264,7 +1256,6 @@ wcat organizations update <organization> [options]
 | `--own <on\|off>` | on: one of your own companies; off: not, whatever a CRM says. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
 **Example:** `wcat organizations update organization:1 --own on`, `wcat organizations update organization:1 --own off`
 
@@ -1286,10 +1277,52 @@ wcat organizations delete <organization> [options]
 |---|---|
 | `--yes` | delete; nothing of the organization can be brought back. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
 **Example:** `wcat organizations delete organization:12`, `wcat organizations delete organization:12 --yes`
+
+### `wcat organizations merge`
+
+merge the second organization into the first: its people, deals, records, identities, notes and links move, and it is kept as merged. A later sync keeps them one. Undo with organizations unmerge <second>. WireCat merges on its own when both hold one website or company e-mail domain or tax id, or share a name and a person or phone; a name alone waits in wcat review as kind:organization_merge
+
+This command changes the local store or your files.
+
+```sh
+wcat organizations merge <keep> <other> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `keep` | required | the organization that stays: its id or organization:<id>. |
+| `other` | required | the organization merged into it. |
+
+| Option | What it does |
+|---|---|
+| `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
+| `--json` | print JSON; --json=id,title keeps only those fields. |
+
+**Example:** `wcat organizations merge organization:3 organization:7`, `wcat organizations merge 3 7 --json`
+
+### `wcat organizations unmerge`
+
+take back the merge that took this organization, whether WireCat or you made it: what the merge moved goes back and the organization is listed again. What was written to the kept one after the merge stays there; a CRM's next sync moves its own back. No rule merges the two again. Refused while the kept organization is itself merged into another: unmerge that one first
+
+This command changes the local store or your files.
+
+```sh
+wcat organizations unmerge <merged> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `merged` | required | the organization that was merged: its id or organization:<id>, as organizations show lists it under merges. |
+
+| Option | What it does |
+|---|---|
+| `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
+| `--json` | print JSON; --json=id,title keeps only those fields. |
+
+**Example:** `wcat organizations unmerge organization:7`, `wcat organizations unmerge 7 --json`
 
 ### `wcat organizations show`
 
@@ -1323,6 +1356,8 @@ wcat organizations list [query] [options]
 
 | Option | What it does |
 |---|---|
+| `--limit <n>` | most organizations on a page, up to 500. Default: `500`. |
+| `--page <n>` | which page, from 1. Default: `1`. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
 **Returns:** organization — id, ref, kind, name, scope, sector, own, own_by, and 2 more; every field: wcat commands info organizations list
@@ -1597,7 +1632,6 @@ wcat projects actions confirm <project> <id> [findings] [options]
 |---|---|
 | `--json` | print JSON; --json=id,status keeps only those fields. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--fingerprint <hash>` | a findings batch's fingerprint, as projects actions list gives it. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 
@@ -1622,7 +1656,6 @@ wcat projects actions reject <project> <id> [options]
 |---|---|
 | `--json` | print JSON; --json=id,status keeps only those fields. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--fingerprint <hash>` | a findings batch's fingerprint, as projects actions list gives it. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 
@@ -1744,7 +1777,6 @@ wcat projects key-documents add <project> <reference> [options]
 | `--reason <text>` | why it is key, in a few words. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
 **Example:** `wcat projects key-documents add HRB note:12 --reason 'the brief'`
 
@@ -1767,7 +1799,6 @@ wcat projects key-documents remove <project> <reference> [options]
 |---|---|
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
 **Example:** `wcat projects key-documents remove HRB note:12`
 
@@ -1814,7 +1845,6 @@ wcat relationships add <from> <to> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--kind <kind>` | member-of, reports-to, customer-of, partner-of, related-to. Default: `member-of`. |
 | `--role <role>` | its role: in an organization employee, contractor, founder, owner, manager, adviser, contact; in a project owner, manager, contributor, client-contact, approver; on a deal or lead owner, contact, decision-maker, influencer. A job title is not a role. |
@@ -1874,7 +1904,6 @@ wcat relationships update <id> [options]
 | `--reason <text>` | why, in a sentence. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
 **Example:** `wcat relationships update 12 --purpose sales`, `wcat relationships update 12 --engagement low`, `wcat relationships update 12 --role approver --role-note 'signs the acts'`
 
@@ -1896,7 +1925,6 @@ wcat relationships remove <id> [options]
 |---|---|
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 
 **Example:** `wcat relationships remove 4`
@@ -1919,7 +1947,6 @@ wcat relationships confirm <id> [options]
 |---|---|
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 
 **Example:** `wcat relationships confirm 4`
@@ -1943,7 +1970,6 @@ wcat relationships end <id> [options]
 | `--end-date <date>` | the last day it held, included; it ends at the start of the day after. Today when left out. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
 **Example:** `wcat relationships end 4 --end-date 2026-09-30`
 
@@ -1989,7 +2015,6 @@ wcat relationships roles add <list> <role> [options]
 | `--label <label>` | how it reads, such as 'Board member'. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
 **Example:** `wcat relationships roles add organization board-member --label 'Board member'`
 
@@ -2012,7 +2037,6 @@ wcat relationships roles remove <list> <role> [options]
 |---|---|
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
 **Example:** `wcat relationships roles remove organization board-member`
 
@@ -2208,7 +2232,6 @@ wcat owner update [options]
 | `--revision <n>` | the text's revision you read, so an edit made since is not overwritten. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
 **Example:** `wcat owner update --name 'Noor Test' --text-file bio.md`, `wcat owner update --text 'Founder of Northwind' --revision 2`
 
@@ -2260,7 +2283,6 @@ wcat owner organizations add <company> [options]
 | `--revision <n>` | the text's revision you read, so an edit made since is not overwritten. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
 **Example:** `wcat owner organizations add Northwind --domain northwind.example --role founder --position CEO`, `wcat owner organizations add organization:12`
 
@@ -2289,7 +2311,6 @@ wcat owner organizations update <organization> [options]
 | `--revision <n>` | the text's revision you read, so an edit made since is not overwritten. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
 **Example:** `wcat owner organizations update organization:12 --text-file company.md --domain northwind.example`
 
@@ -2311,7 +2332,6 @@ wcat owner organizations remove <organization> [options]
 |---|---|
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
 **Example:** `wcat owner organizations remove organization:12`
 
@@ -2500,7 +2520,6 @@ wcat memories add <text> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--quote <ref=words...>` | the words an --evidence reference says that this rests on, as <ref>=<words>, one per reference. A later check raises nothing while the source still says them. |
 | `--kind <kind>` | summary, digest, preference. |
 | `--scope <scope>` | personal or work. |
@@ -2597,7 +2616,6 @@ wcat memories confirm <ref> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 
@@ -2622,7 +2640,6 @@ wcat memories invalidate <ref> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 
@@ -2647,7 +2664,6 @@ wcat memories remove <ref> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 
@@ -2690,7 +2706,6 @@ wcat memories challenge <ref> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--evidence <ref...>` | what contradicts it: msg:, note:, meeting:, fact: or another reference. |
 | `--reason <text>` | why it no longer holds, in a sentence. |
 | `--suggest <text>` | what the memory should say instead, for you to take or leave. |
@@ -2761,7 +2776,6 @@ wcat mentions confirm <id> [person] [options]
 | `--source <accounts>` | the mailboxes a mail mention may be in: email:<account>, email or group:<name>. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
 **Example:** `wcat mentions confirm 12 person:7`, `wcat mentions confirm 40 --source email:personal`
 
@@ -2784,7 +2798,6 @@ wcat mentions reject <id> [options]
 | `--source <accounts>` | the mailboxes a mail mention may be in: email:<account>, email or group:<name>. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
 **Example:** `wcat mentions reject 12`, `wcat mentions reject 40 --source email:personal`
 
@@ -2809,7 +2822,6 @@ wcat facts add <statement> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--quote <ref=words...>` | the words an --evidence reference says that this rests on, as <ref>=<words>, one per reference. A later check raises nothing while the source still says them. |
 | `--kind <kind>` | fact, statement, question, decision, promise. |
 | `--evidence <ref...>` | what shows it: msg:, note:, meeting:, person: or another reference. |
@@ -2884,7 +2896,6 @@ wcat facts confirm <ref> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 
@@ -2909,7 +2920,6 @@ wcat facts revoke <ref> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 
@@ -2934,7 +2944,6 @@ wcat facts reverse <ref> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 
@@ -2959,7 +2968,6 @@ wcat facts reject <ref> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 
@@ -2984,7 +2992,6 @@ wcat facts remove <ref> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 
@@ -3023,7 +3030,6 @@ wcat facts challenge <ref> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--evidence <ref...>` | what contradicts it: msg:, note:, meeting:, fact: or another reference. |
 | `--reason <text>` | why it no longer holds, in a sentence. |
 | `--suggest <text>` | what the fact should say instead, for you to take or leave. |
@@ -3100,7 +3106,6 @@ wcat invoices add <amount> <currency> <description> [options]
 | `--reason <text>` | why an agent proposes it, for the owner who decides. |
 | `--evidence <ref...>` | what shows it, up to 8: msg:, note:, document: or another reference. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat invoices add 50000.00 RUB Bed rental, November --kind receivable --organization organization:3 --project HRB`, `wcat invoices add 1200.50 EUR Hosting --kind payable --person person:7 --title 2026-118 --due 2026-11-15`
@@ -3130,7 +3135,6 @@ wcat invoices lines add <invoice> <quantity> [description] [options]
 | `--product <product>` | the product or service it is: its name and price are copied onto the line. |
 | `--amount <decimal>` | the price of one, such as 10000.00; the product's when left out with --product. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat invoices lines add invoice:4 1 --product product:4`, `wcat invoices lines add invoice:4 2 Delivery --amount 1500.00`
@@ -3153,7 +3157,6 @@ wcat invoices lines remove <invoice> <position> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat invoices lines remove invoice:4 2`
@@ -3226,7 +3229,6 @@ wcat payments add <amount> <currency> [options]
 | `--reason <text>` | why an agent proposes it, for the owner who decides. |
 | `--evidence <ref...>` | what shows it, up to 8: msg:, note:, document: or another reference. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat payments add 25000.00 RUB --kind in --organization organization:3 --occurred-time 2026-11-01 --project HRB`, `wcat payments add 5000.00 RUB --kind out --organization organization:3 --refund-of payment:9`
@@ -3250,7 +3252,6 @@ wcat payments allocate <payment> <invoice> <amount> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat payments allocate payment:9 invoice:4 25000.00`
@@ -3273,7 +3274,6 @@ wcat payments unlink <payment> <invoice> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat payments unlink payment:9 invoice:4`
@@ -3346,7 +3346,6 @@ wcat orders add <shop> [amount] [currency] [options]
 | `--reason <text>` | why an agent proposes it, for the owner who decides. |
 | `--evidence <ref...>` | what shows it, up to 8: msg:, note:, document: or another reference. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat orders add 'Shop One' 2499.00 RUB --kind personal --title A-1042`, `wcat orders add 'Office Supply' --kind client --organization organization:3`
@@ -3376,7 +3375,6 @@ wcat orders lines add <order> <quantity> [description] [options]
 | `--product <product>` | the product or service it is: its name and price are copied onto the line. |
 | `--amount <decimal>` | the price of one, such as 10000.00; the product's when left out with --product. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat orders lines add order:3 12 --product product:4`, `wcat orders lines add order:3 1 Rental, first week --product product:4 --amount 2000.00`, `wcat orders lines add order:3 2 Helmet --amount 2500.00`
@@ -3399,7 +3397,6 @@ wcat orders lines remove <order> <position> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat orders lines remove order:3 2`
@@ -4178,7 +4175,6 @@ wcat contracts add <name> [options]
 | `--reason <text>` | why an agent proposes it, for the owner who decides. |
 | `--evidence <ref...>` | what shows it, up to 8: msg:, note:, document: or another reference. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat contracts add 'Rental agreement' --kind service --start-date 2026-11-01 --end-date 2027-10-31 --auto-renew on --notice-days 30 --amount 120000.00 --currency RUB`, `wcat contracts add 'NDA with the studio' --kind nda --project HRB`
@@ -4209,7 +4205,6 @@ wcat contracts update <contract> [options]
 | `--currency <code>` | an ISO 4217 code, such as RUB. |
 | `--title <title>` | its new name. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat contracts update contract:2 --status terminated`, `wcat contracts update contract:2 --end-date 2027-12-31`
@@ -4286,7 +4281,6 @@ wcat subscriptions add <name> <amount> <currency> [options]
 | `--reason <text>` | why an agent proposes it, for the owner who decides. |
 | `--evidence <ref...>` | what shows it, up to 8: msg:, note:, document: or another reference. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat subscriptions add Hosting 990.00 RUB --kind payable --supplier organization:3 --period 1-month --start-date 2026-11-01`, `wcat subscriptions add 'Bike rental' 10000.00 RUB --kind receivable --customer organization:3 --period 1-month --trial-end-date 2026-11-14 --status trial`
@@ -4318,7 +4312,6 @@ wcat subscriptions update <subscription> [options]
 | `--title <title>` | its new name. |
 | `--end-date <date>` | the last day it runs, YYYY-MM-DD. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat subscriptions update subscription:5 --status paused`, `wcat subscriptions update subscription:5 --period 1-year`
@@ -4341,7 +4334,6 @@ wcat subscriptions cancel <subscription> [options]
 |---|---|
 | `--occurred-time <time>` | the day it was cancelled, such as 2026-11-01; today when left out. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat subscriptions cancel subscription:5 --occurred-time 2026-11-30`
@@ -4371,7 +4363,6 @@ wcat subscriptions prices add <subscription> <amount> <currency> [options]
 | `--start-date <date>` | the first day the price holds, YYYY-MM-DD; the subscription's start when left out. |
 | `--reason <text>` | why an agent proposes it, for the owner who decides. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat subscriptions prices add subscription:5 1190.00 RUB --start-date 2027-01-01`
@@ -4462,7 +4453,6 @@ wcat wallets update <wallet> [options]
 | `--opening-balance <decimal>` | what it held on --opening-date, such as 1500.50; only you set it. |
 | `--opening-date <date>` | the day of the opening balance, YYYY-MM-DD. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat wallets update wallet:2 --opening-balance 15000.00 --opening-date 2026-01-01`
@@ -4534,7 +4524,6 @@ wcat transactions add <wallet> <amount> [options]
 | `--reason <text>` | why an agent proposes it, for the owner who decides. |
 | `--evidence <ref...>` | what shows it, up to 8: msg:, note:, document: or another reference. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat transactions add wallet:2 500.00 --kind out --occurred-time 2026-11-14 --description 'Coffee shop'`, `wcat transactions add wallet:2 10000.00 --kind in --payment payment:9`
@@ -4559,7 +4548,6 @@ wcat transactions update <transaction> [options]
 | `--payment <payment>` | the payment it settles, same amount, currency and direction: payment:<id>. |
 | `--description <text>` | what the statement says, as it says it. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat transactions update transaction:12 --status booked`, `wcat transactions update transaction:12 --payment payment:9`
@@ -4588,7 +4576,6 @@ wcat transactions splits add <transaction> <amount> <category> [options]
 |---|---|
 | `--project <project>` | the project this part belongs to: its key or project:<id>. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat transactions splits add transaction:12 300.00 Rent --project HRB`
@@ -4611,7 +4598,6 @@ wcat transactions splits remove <transaction> <position> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON; --json=ref,title keeps only those fields. |
 
 **Example:** `wcat transactions splits remove transaction:12 1`
@@ -4622,7 +4608,7 @@ what a source said, kept per account; what it says about money waits for your re
 
 ### `wcat records import`
 
-bring a source's records into the store, once: an envelope, a table, a folder of tables, a vCard or an export of LinkedIn, Google Contacts, a calendar or WhatsApp. The same file twice changes nothing, a lower revision is refused, and anything that feeds money totals becomes a proposal for you, never confirmed money. Each refusal is also printed on stderr as it happens, one line each, past the receipt's 1000
+bring a source's records into the store, once: an envelope, a table, a folder of tables, a vCard or an export of LinkedIn, Google Contacts, a calendar or WhatsApp. The same file twice changes nothing, a lower revision is refused, and anything that feeds money totals becomes a proposal for you, never confirmed money. Each refusal is also printed on stderr as it happens, one line each, past the receipt's 1000. After it, organizations that turn out to be one company are merged across the whole store, each undoable with wcat organizations unmerge; a shared name alone waits for your review
 
 This command changes the local store or your files.
 
@@ -4758,7 +4744,6 @@ wcat records link <record> <ref> [options]
 | `--account <account>` | the source, <provider>:<account> as the envelope's source names it, such as sheet:rentals. |
 | `--json` | print JSON; --json=type,external_id,entity keeps only those fields. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
 **Example:** `wcat records link organization:client organization:3 --account sheet:rentals`
 
@@ -4933,7 +4918,6 @@ wcat meetings actions confirm <id> <ids> [options]
 | `--json` | print JSON; --json=id,status keeps only those fields. |
 | `--fingerprint <hash>` | the exact fingerprint shown in the preview. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
 **Returns:** meeting findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 3 more; every field: wcat commands info meetings actions confirm
 
@@ -4959,7 +4943,6 @@ wcat meetings actions reject <id> [options]
 | `--json` | print JSON; --json=id,status keeps only those fields. |
 | `--fingerprint <hash>` | the exact fingerprint shown in the preview. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
 **Returns:** meeting findings — id, account, input, fingerprint, status, author, decided_by, decided_at, and 3 more; every field: wcat commands info meetings actions reject
 
@@ -5088,7 +5071,6 @@ wcat actions add <kind> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--reason <text>` | why it should be done. |
 | `--account <account>` | the account that would act: provider:account, such as telegram:1. |
 | `--target <ref>` | what it acts on: msg:, chat:, contact:, person:, task:, …. |
@@ -5154,7 +5136,6 @@ wcat actions confirm <id> [findings] [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--fingerprint <hash>` | a findings batch: the fingerprint actions show gives. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
@@ -5179,7 +5160,6 @@ wcat actions edit <id> <finding> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--fingerprint <hash>` | the fingerprint actions show gives. |
 | `--set <field=value...>` | a field and its new value: JSON for a list, null empties it. Default: ``. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
@@ -5203,7 +5183,6 @@ wcat actions reject <id> [options]
 | Option | What it does |
 |---|---|
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--fingerprint <hash>` | a findings batch: the fingerprint actions show gives. |
 | `--reason <text>` | why, in a few words; required when an agent decides for you. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
@@ -5277,7 +5256,6 @@ wcat review confirm <ids> [options]
 |---|---|
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--reason <text>` | why, in a few words; required when an agent decides. |
 | `--compact` | one line per decision. |
 
@@ -5301,7 +5279,6 @@ wcat review reject <ids> [options]
 |---|---|
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--as-owner` | act as you although an agent's terminal runs wcat (AI_AGENT or CLAUDECODE set); asks y/N at the terminal. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--reason <text>` | why it is turned down, in a few words. |
 | `--compact` | one line per decision. |
 
@@ -5803,7 +5780,7 @@ wcat models search-consents revoke [options]
 
 ### `wcat models keys`
 
-the API key write-time enrichment and search all --harder send with each request
+the API key write-time enrichment and search all --harder send with each request; the shared AI model and transcription read theirs from models ai keys
 
 #### `wcat models keys set`
 
@@ -5887,7 +5864,6 @@ wcat models ai set <provider> [options]
 | `--base-url <url>` | the service's address; https, or http only on this computer. |
 | `--secret-stdin` | read the API key from stdin, or ask for it; kept for this address only. |
 | `--allow-remote` | let images you add to memory go to this model to be read; they leave this computer. Without it, a set takes back an earlier yes. |
-| `--from-app` | you did this in WireCat Desktop. |
 | `--json` | print JSON. |
 
 **Example:** `wcat models ai set anthropic --model claude-haiku-4-5 --secret-stdin --allow-remote`, `wcat models ai set openai --model openai/gpt-4o-mini --base-url https://openrouter.ai/api/v1 --secret-stdin`, `wcat models ai set ollama --model llama3.2-vision`
@@ -5904,7 +5880,6 @@ wcat models ai unset [options]
 
 | Option | What it does |
 |---|---|
-| `--from-app` | you did this in WireCat Desktop. |
 | `--json` | print JSON. |
 
 **Example:** `wcat models ai unset`
@@ -5925,8 +5900,9 @@ wcat models ai remove [origin] [options]
 
 | Option | What it does |
 |---|---|
-| `--from-app` | you did this in WireCat Desktop. |
 | `--json` | print JSON. |
+
+**Returns:** ai key removed — origin, removed, removed_from, still_found, keyring_answered; every field: wcat commands info models ai remove
 
 **Example:** `wcat models ai remove https://api.anthropic.com`
 
@@ -5942,10 +5918,57 @@ wcat models ai revoke [options]
 
 | Option | What it does |
 |---|---|
-| `--from-app` | you did this in WireCat Desktop. |
 | `--json` | print JSON. |
 
 **Example:** `wcat models ai revoke`
+
+#### `wcat models ai keys`
+
+keys stored for an address, shared by every WireCat tool and read by the AI model and transcription; enrichment reads its own from models keys
+
+#### `wcat models ai keys set`
+
+store the API key for an address, typed at a hidden prompt or piped on stdin — never as an argument; the chosen AI model stays as it is. One key per host: it replaces the one kept for the same host
+
+This command changes the local store or your files.
+
+```sh
+wcat models ai keys set <address> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `address` | required | the service's address, for example https://api.openai.com or https://speech.example.com. |
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Returns:** ai key stored — origin, stored, source; every field: wcat commands info models ai keys set
+
+**Example:** `wcat models ai keys set https://api.openai.com`
+
+#### `wcat models ai keys remove`
+
+remove the key stored for an address; the chosen AI model stays as it is
+
+This command changes the local store or your files.
+
+```sh
+wcat models ai keys remove <address> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `address` | required | the service's address, for example https://api.openai.com. |
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Returns:** ai key removed — origin, removed, removed_from, still_found, keyring_answered; every field: wcat commands info models ai keys remove
+
+**Example:** `wcat models ai keys remove https://api.openai.com`
 
 #### `wcat models ai check`
 
@@ -5959,10 +5982,71 @@ wcat models ai check [options]
 
 | Option | What it does |
 |---|---|
-| `--from-app` | you did this in WireCat Desktop. |
 | `--json` | print JSON. |
 
 **Example:** `wcat models ai check`
+
+### `wcat models speech`
+
+how every WireCat tool transcribes recordings, unless a profile sets its own: on this computer or by a service
+
+#### `wcat models speech show`
+
+the shared transcription engine, its model and address, and whether a key is stored for it
+
+```sh
+wcat models speech show [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Returns:** speech setting — engine, chosen, model, base_url, address_from, origin, leaves_computer, key; every field: wcat commands info models speech show
+
+**Example:** `wcat models speech show`
+
+#### `wcat models speech set`
+
+choose how every WireCat tool transcribes recordings: local keeps the audio on this computer; openai sends it to OpenAI or a service that works like it. A profile's own transcribe_* settings still win. The key is stored apart: models ai keys set <address>
+
+This command changes the local store or your files.
+
+```sh
+wcat models speech set <engine> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `engine` | required | local or openai. |
+
+| Option | What it does |
+|---|---|
+| `--model <model>` | the service's speech model; gpt-transcribe when absent. |
+| `--base-url <url>` | the service's address, usually ending in /v1; https, or http only on this computer. The shared AI model's address, else OpenAI's, when absent. |
+| `--json` | print JSON. |
+
+**Returns:** speech setting chosen — engine, chosen, model, base_url, address_from, origin, leaves_computer, key, and 1 more; every field: wcat commands info models speech set
+
+**Example:** `wcat models speech set local`, `wcat models speech set openai`, `wcat models speech set openai --base-url https://speech.example.com/v1 --model whisper-large-v3`
+
+#### `wcat models speech unset`
+
+go back to transcribing on this computer; a stored key stays until models ai keys remove
+
+This command changes the local store or your files.
+
+```sh
+wcat models speech unset [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Returns:** speech setting off — engine, chosen, model, base_url, address_from, origin, leaves_computer, key, and 1 more; every field: wcat commands info models speech unset
+
+**Example:** `wcat models speech unset`
 
 ### `wcat models local-only`
 
@@ -5998,7 +6082,6 @@ wcat models local-only set <state> [options]
 
 | Option | What it does |
 |---|---|
-| `--from-app` | you did this in WireCat Desktop. |
 | `--json` | print JSON. |
 
 **Example:** `wcat models local-only set on`, `wcat models local-only set off`
@@ -6039,7 +6122,6 @@ wcat models chats set <mode> [options]
 
 | Option | What it does |
 |---|---|
-| `--from-app` | you did this in WireCat Desktop. |
 | `--json` | print JSON. |
 
 **Returns:** chat sending — mode, meaning, since, since_local, changed; every field: wcat commands info models chats set
@@ -6082,7 +6164,6 @@ wcat models picture-reading set <mode> [options]
 |---|---|
 | `--agent <agent>` | the coding agent that reads: claude or codex. One of: `claude`, `codex`. |
 | `--model <model>` | the agent's model; its own default if not given. |
-| `--from-app` | you did this in WireCat Desktop. |
 | `--json` | print JSON. |
 
 **Example:** `wcat models picture-reading set request --agent claude`, `wcat models picture-reading set request --agent codex --model gpt-5`, `wcat models picture-reading set never`
@@ -6165,7 +6246,7 @@ wcat templates show <key> [options]
 
 | Option | What it does |
 |---|---|
-| `--channel <channel>` | telegram (Bot API HTML), email (HTML with inline styles) or text. One of: `telegram`, `email`, `text`. |
+| `--channel <channel>` | telegram (Bot API HTML), email (HTML with inline styles) or text; prompts (prompt/…) need none. One of: `telegram`, `email`, `text`, `ai`. |
 | `--locale <code>` | the template's language, ISO 639-1; the owner's first language if not given. |
 | `--json` | print JSON. |
 
@@ -6187,7 +6268,7 @@ wcat templates edit <key> [options]
 
 | Option | What it does |
 |---|---|
-| `--channel <channel>` | telegram (Bot API HTML), email (HTML with inline styles) or text. One of: `telegram`, `email`, `text`. |
+| `--channel <channel>` | telegram (Bot API HTML), email (HTML with inline styles) or text; prompts (prompt/…) need none. One of: `telegram`, `email`, `text`, `ai`. |
 | `--locale <code>` | the template's language, ISO 639-1; the owner's first language if not given. |
 | `--file <file>` | take the new template from this file instead of opening an editor; - reads stdin. |
 | `--undo` | put back the body your last change replaced; twice is back where you were. |
@@ -6209,7 +6290,7 @@ wcat templates preview <key> [options]
 
 | Option | What it does |
 |---|---|
-| `--channel <channel>` | telegram (Bot API HTML), email (HTML with inline styles) or text. One of: `telegram`, `email`, `text`. |
+| `--channel <channel>` | telegram (Bot API HTML), email (HTML with inline styles) or text; prompts (prompt/…) need none. One of: `telegram`, `email`, `text`, `ai`. |
 | `--locale <code>` | the template's language, ISO 639-1; the owner's first language if not given. |
 | `--file <file>` | preview this draft instead of the template that applies; - reads stdin. |
 | `--json` | print JSON. |
@@ -6232,11 +6313,426 @@ wcat templates reset <key> [options]
 
 | Option | What it does |
 |---|---|
-| `--channel <channel>` | telegram (Bot API HTML), email (HTML with inline styles) or text. One of: `telegram`, `email`, `text`. |
+| `--channel <channel>` | telegram (Bot API HTML), email (HTML with inline styles) or text; prompts (prompt/…) need none. One of: `telegram`, `email`, `text`, `ai`. |
 | `--locale <code>` | the template's language, ISO 639-1; the owner's first language if not given. |
 | `--json` | print JSON. |
 
 **Example:** `wcat templates reset report/morning-digest --channel telegram`
+
+### `wcat templates create`
+
+add your own prompt (prompt/<name>) for the steps of recording rules; it must render on a call with and without a known client
+
+This command changes the local store or your files.
+
+```sh
+wcat templates create <key> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `key` | required | the prompt, prompt/<name>, such as prompt/call-review. |
+
+| Option | What it does |
+|---|---|
+| `--file <file>` | the prompt's text, Liquid; - reads stdin. |
+| `--locale <code>` | the template's language, ISO 639-1; the owner's first language if not given. |
+| `--json` | print JSON. |
+
+**Example:** `wcat templates create prompt/call-review --file call-review.liquid`
+
+### `wcat templates delete`
+
+remove your own prompt in every language; its text stays in the history. Refused while a recording rule uses it
+
+This command changes the local store or your files.
+
+```sh
+wcat templates delete <key> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `key` | required | the prompt, prompt/<name>. |
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Example:** `wcat templates delete prompt/call-review`
+
+## `wcat recordings`
+
+what WireCat makes of recorded calls and meetings: the rules that pick recordings, the prompts and models that process them, and where the results go
+
+### `wcat recordings rules`
+
+your rules for recordings: which sources and recordings, the steps with their prompts and models, where the results go, and the limits
+
+#### `wcat recordings rules list`
+
+every recording rule, oldest first, with its sources, steps, destinations and limits
+
+```sh
+wcat recordings rules list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Returns:** recording rule — id, name, enabled, sources, steps, deliver, limits, created_at, and 4 more; every field: wcat commands info recordings rules list
+
+**Example:** `wcat recordings rules list`, `wcat recordings rules list enabled:true`
+
+#### `wcat recordings rules show`
+
+one rule in full, as it runs: every field, the defaults filled in
+
+```sh
+wcat recordings rules show <rule> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `rule` | required | the rule's name or id. |
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Example:** `wcat recordings rules show "sales calls"`
+
+#### `wcat recordings rules create`
+
+save a new rule from a JSON file; every source, profile, prompt and step is checked first, and a failed check saves nothing and lists each problem with its fix. Owner only
+
+This command changes the local store or your files.
+
+```sh
+wcat recordings rules create <name> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `name` | required | the rule's name. |
+
+| Option | What it does |
+|---|---|
+| `--file <file>` | the rule as JSON; - reads stdin. |
+| `--status <state>` | enabled (the default) or disabled, to save it switched off. One of: `enabled`, `disabled`. |
+| `--json` | print JSON. |
+
+**Example:** `wcat recordings rules create "sales calls" --file sales-calls.json`
+
+#### `wcat recordings rules update`
+
+change a rule: the whole rule from a file, its name, a limit or ask_first with --field, or switch it on or off; checked as create checks it. Owner only
+
+This command changes the local store or your files.
+
+```sh
+wcat recordings rules update <rule> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `rule` | required | the rule's name or id. |
+
+| Option | What it does |
+|---|---|
+| `--file <file>` | the whole rule as JSON; - reads stdin. |
+| `--name <name>` | a new name. |
+| `--field <key=value>` | set one field, repeat for more: tokens_per_day, tokens_per_run, recordings_per_run, ask_first (defaults 1000000, 60000, 20, false). |
+| `--status <state>` | enabled or disabled; a disabled rule is kept and not run. One of: `enabled`, `disabled`. |
+| `--json` | print JSON. |
+
+**Example:** `wcat recordings rules update "sales calls" --field tokens_per_day=2000000`, `wcat recordings rules update "sales calls" --file sales-calls.json`, `wcat recordings rules update "sales calls" --status disabled`
+
+#### `wcat recordings rules delete`
+
+remove a rule and its run log. Notes, comments and files it already wrote stay where they are. Owner only
+
+This command changes the local store or your files.
+
+```sh
+wcat recordings rules delete <rule> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `rule` | required | the rule's name or id. |
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Example:** `wcat recordings rules delete "sales calls"`
+
+#### `wcat recordings rules export`
+
+a rule as a file, with the text of your own prompts it uses, to import on another computer; it carries no key and no recording
+
+This command changes the local store or your files.
+
+```sh
+wcat recordings rules export <rule> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `rule` | required | the rule's name or id. |
+
+| Option | What it does |
+|---|---|
+| `--output <file>` | write it to this new file instead of printing it. |
+| `--json` | print JSON. |
+
+**Example:** `wcat recordings rules export "sales calls" --output sales-calls.wirecat.json`
+
+#### `wcat recordings rules import`
+
+add a rule from a file `export` wrote, with its prompts; it lands switched off. Every source and profile is checked against this computer. Owner only
+
+This command changes the local store or your files.
+
+```sh
+wcat recordings rules import <file> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `file` | required | the exported rule; - reads stdin. |
+
+| Option | What it does |
+|---|---|
+| `--name <name>` | save it under this name; needed when the name is taken. |
+| `--json` | print JSON. |
+
+**Example:** `wcat recordings rules import sales-calls.wirecat.json`, `wcat recordings rules import sales-calls.wirecat.json --name "sales calls 2"`
+
+#### `wcat recordings rules test`
+
+what a rule would do with stored recordings: which it takes, whether each has a transcript, about how many tokens, and for one recording the whole prompt. Nothing is saved, and no model is called without --draft. Owner only
+
+**Reads from an outside service.**
+
+```sh
+wcat recordings rules test <rule> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `rule` | required | the rule's name or id. |
+
+| Option | What it does |
+|---|---|
+| `--meeting <id>` | only this recording, with the whole prompt: its ref from recordings list. |
+| `--since <time>` | recordings from this time on: 7d ago, or a date. Default: `7d`. |
+| `--draft` | with --meeting: also ask the model, which costs tokens, and show what it writes. |
+| `--yes` | send the transcript to a model outside this computer when `models chats` is ask. |
+| `--json` | print JSON. |
+
+**Example:** `wcat recordings rules test "sales calls" --since 7d`, `wcat recordings rules test "sales calls" --meeting meeting:1/42 --draft`
+
+#### `wcat recordings rules run`
+
+run one rule, or every enabled one, now: transcribe what is missing, call each step's model and keep the results on the recording. A limit, a refusal or a failure says what to do. Owner only
+
+**Reads from an outside service.**
+
+```sh
+wcat recordings rules run [rule] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `rule` | optional | the rule's name or id; every enabled rule without it. |
+
+| Option | What it does |
+|---|---|
+| `--meeting <id>` | only this recording, by its ref, even one the rule's filter leaves out. |
+| `--since <time>` | older recordings too, from this time on: 30d ago, or a date. |
+| `--replace` | make the outputs again where there are some, after a prompt changed; nothing is posted twice. |
+| `--yes` | send transcripts to a model outside this computer when `models chats` is ask. |
+| `--json` | print JSON. |
+
+**Example:** `wcat recordings rules run "sales calls"`, `wcat recordings rules run "sales calls" --since 30d`, `wcat recordings rules run "sales calls" --meeting meeting:1/42 --replace`
+
+### `wcat recordings list`
+
+the recordings your rules worked on, newest first. The status is done, failed, skipped, pending (your agent writes it) or waiting (the next run goes on)
+
+```sh
+wcat recordings list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | how many per page. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
+| `--json` | print JSON. |
+
+**Returns:** recording run — ref, title, provider, started_at, rule, status, steps, tokens, and 6 more; every field: wcat commands info recordings list
+
+**Example:** `wcat recordings list`, `wcat recordings list status:failed`
+
+### `wcat recordings show`
+
+one recording's run log: for each rule every step and delivery, with its output, prompt version, model, tokens and cost, and why it failed
+
+```sh
+wcat recordings show <recording> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `recording` | required | the recording, as recordings list or meetings list gives it. |
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Example:** `wcat recordings show meeting:1/42`
+
+### `wcat recordings start`
+
+process recordings in the background: every 15 minutes each enabled rule takes the recordings that arrived since it was made. It is off until you start it, and then asks nothing unless a rule says so. Owner only
+
+This command changes the local store or your files.
+
+```sh
+wcat recordings start [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Example:** `wcat recordings start`
+
+### `wcat recordings stop`
+
+stop processing recordings in the background; rules, prompts and what was made stay. Owner only
+
+This command changes the local store or your files.
+
+```sh
+wcat recordings stop [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Example:** `wcat recordings stop`
+
+### `wcat recordings status`
+
+whether recordings are processed in the background, the last run, and for each enabled rule how many recordings wait, the tokens used today and what stops it
+
+```sh
+wcat recordings status [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Example:** `wcat recordings status`
+
+### `wcat recordings retry`
+
+send again, as a new attempt, each write of a recording that failed. One that may have arrived (outcome_unknown) is sent again only when [place] names it: look in that place first. Owner only
+
+**Reads from an outside service.**
+
+```sh
+wcat recordings retry <ref> [place] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `ref` | required | the recording's meeting ref, as recordings list prints it. |
+| `place` | optional | only this place, as recordings show names it; an outcome_unknown write too. |
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Example:** `wcat recordings retry meeting:1/42`, `wcat recordings retry meeting:1/42 hubspot/work:comment:contact`
+
+### `wcat recordings confirm`
+
+send what a rule with ask_first proposed for one place, as it is or with the text of --file (- reads stdin); an edited text is marked edited. recordings show lists the proposals with their ids. Owner only
+
+**Reads from an outside service.**
+
+```sh
+wcat recordings confirm <id> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `id` | required | the proposal's id, as recordings show prints it. |
+
+| Option | What it does |
+|---|---|
+| `--file <file>` | send this text instead of the proposed one; - reads stdin. |
+| `--json` | print JSON. |
+
+**Example:** `wcat recordings confirm 7`, `wcat recordings confirm 7 --file edited.md`, `wcat recordings confirm 7 --file -`
+
+### `wcat recordings reject`
+
+drop what a rule with ask_first proposed for one place: it is not sent, and not proposed again. Its text is kept 30 days. Owner only
+
+This command changes the local store or your files.
+
+```sh
+wcat recordings reject <id> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `id` | required | the proposal's id, as recordings show prints it. |
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Example:** `wcat recordings reject 7`
+
+### `wcat recordings update`
+
+write the answer of a step whose model is "agent", while it waits: recordings show prints its prompt and the shape it takes (text, or the note or tasks JSON). The next run goes on with the later steps and the places. It changes no rule or prompt
+
+This command changes the local store or your files.
+
+```sh
+wcat recordings update <ref> <rule> <step> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `ref` | required | the recording's meeting ref, as recordings list prints it. |
+| `rule` | required | the rule's name or id. |
+| `step` | required | the step's id. |
+
+| Option | What it does |
+|---|---|
+| `--file <file>` | the answer: a file, or - for standard input. |
+| `--json` | print JSON. |
+
+**Example:** `wcat recordings update meeting:1/42 "sales calls" summary --file answer.json`
 
 ## `wcat search`
 
@@ -6267,8 +6763,9 @@ wcat search all <query> [options]
 | `--harder` | a hosted model reorders the first 30 hits; sends the question and those hits to the provider you chose with wcat models search-consents set <provider> --yes, only after that. |
 | `--project <project>` | rank the key documents of this project (id, project:<id>, key, exact name or alias) first; nothing is left out. |
 | `--no-later` | leave out the newer records under the first hits. |
+| `--timeout <duration>` | give up on the search after this — 90s, 2m; 0 for no limit (default: WCAT_SEARCH_TIMEOUT, else 60s). |
 
-**Returns:** hit — kind, ref, provider, account, title, timestamp, excerpt, url, and 22 more; every field: wcat commands info search all
+**Returns:** hit — kind, ref, provider, account, title, timestamp, excerpt, url, and 23 more; every field: wcat commands info search all
 
 **Example:** `wcat search all 'budget harbour'`, `wcat search all 'Rental agreement' --only business`, `wcat search all 'release date' --source zoom:work,notes --json`
 
@@ -6292,6 +6789,7 @@ wcat search messages <query> [options]
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 | `--brief` | each message as reference, time, sender and excerpt only. |
 | `--full` | each message with its whole text; --json still gives the excerpt. |
+| `--timeout <duration>` | give up on the search after this — 90s, 2m; 0 for no limit (default: WCAT_SEARCH_TIMEOUT, else 60s). |
 
 **Returns:** message hit — ref, timestamp, sender_name, sender_is_me, chat_title, timestamp_local, excerpt, matched_in, and 10 more; every field: wcat commands info search messages
 
@@ -6321,6 +6819,7 @@ wcat search mail <query> [options]
 | `--full` | each email with its whole text; --json still gives the excerpt. |
 | `--source <accounts>` | the mailboxes to search (default: every one): email:<address>, email or group:<name>. |
 | `--plain-order` | best first by the words alone, without moving mail from suspicious senders down. |
+| `--timeout <duration>` | give up on the search after this — 90s, 2m; 0 for no limit (default: WCAT_SEARCH_TIMEOUT, else 60s). |
 
 **Returns:** message hit — ref, timestamp, sender_name, sender_is_me, chat_title, timestamp_local, excerpt, matched_in, and 10 more; every field: wcat commands info search mail
 
@@ -6350,6 +6849,7 @@ wcat search notes <query> [options]
 | `--source <accounts>` | only these notes accounts, separated by commas: notes:internal for notes written in wcat, notes:<folder id> as a hit shows it, notes or group:<name>. |
 | `--page <n>` | which page, from 1. Default: `1`. |
 | `--project <project>` | rank the key documents of this project (id, project:<id>, key, exact name or alias) first, labelled key; nothing is left out. |
+| `--timeout <duration>` | give up on the search after this — 90s, 2m; 0 for no limit (default: WCAT_SEARCH_TIMEOUT, else 60s). |
 
 **Returns:** note hit — ref, source, folder_id, path, title, updated_at, kind, provider, and 7 more; every field: wcat commands info search notes
 
@@ -6372,6 +6872,7 @@ wcat search memories <query> [options]
 | `--limit <n>` | most memories, up to 200. Default: `20`. |
 | `--exact` | words as written; skip meaning search. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
+| `--timeout <duration>` | give up on the search after this — 90s, 2m; 0 for no limit (default: WCAT_SEARCH_TIMEOUT, else 60s). |
 
 **Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 16 more; every field: wcat commands info search memories
 
@@ -6379,7 +6880,7 @@ wcat search memories <query> [options]
 
 ### `wcat search people`
 
-people whose name, username or alias holds every word, or who have the one e-mail address given, in every account unless --source narrows it; each with its person:<id> for --contact and its identities
+people whose name, username or alias holds every word, or who have the one e-mail address given, in every account unless --source narrows it; without --source, also those whose company or position holds every word (search people acme finds who works at Acme). Each with its person:<id> for --contact, its identities and where it works
 
 ```sh
 wcat search people <name> [options]
@@ -6387,13 +6888,14 @@ wcat search people <name> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `name` | required | parts of the name, username or alias, or one e-mail address; case and accents do not matter. |
+| `name` | required | parts of the name, username, alias, company or position, or one e-mail address; case and accents do not matter. |
 
 | Option | What it does |
 |---|---|
 | `--source <accounts>` | which accounts, separated by commas: provider:account (email:personal), a provider (email), a kind (mail, notes, documents) or group:<name>. |
 | `--limit <n>` | most people, at most 100. Default: `20`. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
+| `--timeout <duration>` | give up on the search after this — 90s, 2m; 0 for no limit (default: WCAT_SEARCH_TIMEOUT, else 60s). |
 
 **Returns:** person — ref, name, identities; every field: wcat commands info search people
 
@@ -6429,6 +6931,7 @@ wcat search meetings <query> [options]
 | `--max-read-bytes <bytes>` | most stored bytes to read, 1 through 67108864 (default 4194304). |
 | `--source <accounts>` | the meeting account: provider:account (zoom:me@example.com), or a provider that has one. |
 | `--json` | print the standard JSON answer. |
+| `--timeout <duration>` | give up on the search after this — 90s, 2m; 0 for no limit (default: WCAT_SEARCH_TIMEOUT, else 60s). |
 
 **Returns:** meeting hit — ref, meeting, scope, id, excerpt, offset_ms, language, line, and 8 more; every field: wcat commands info search meetings
 
@@ -6511,7 +7014,7 @@ wcat answers create <question> [query] [options]
 
 ## `wcat sync`
 
-embed the mail already stored for search by meaning, match people across sources (wcat people scan), and run files sync when the files CLI is installed, which brings notes folders up to date; the mail CLI syncs the mail itself (mail <profile> sync)
+embed the mail, memories and calendar events already stored for search by meaning, match people across sources (wcat people scan), and run files sync when the files CLI is installed, which brings notes folders up to date; the mail CLI syncs the mail itself (mail <profile> sync)
 
 This command changes the local store or your files.
 
@@ -6970,6 +7473,7 @@ wcat schedule agent <name> <harness> <prompt> [options]
 | `--on-new-mail <holder>` | run only when mail is stored past this holder's mark — after a sync brought new mail; may check every 5m. |
 | `--mail-wait <duration>` | with --on-new-mail: start once the oldest waiting email has waited this long (default 30m, or the config file's). |
 | `--mail-batch <n>` | with --on-new-mail: or once this many emails wait (default 10, or the config file's). |
+| `--on-pending-recordings` | run only when a recording rule's step waits for this agent to write it; may check every 5m. |
 | `--json` | print JSON. |
 
 **Example:** `wcat schedule agent triage claude 'read wcat review status and list what needs me today' --at 08:45 --max-cost 1`, `wcat schedule agent mail-triage claude 'Run wcat skill show mail-triage and follow it.' --every 5m --on-new-mail mail-triage --mail-wait 1h --mail-batch 20 --max-cost 1 --max-cost-per-day 5`, `wcat schedule agent weekly claude 'read wcat review status and sum up the week' --at 09:00 --model opus`
@@ -7235,7 +7739,6 @@ wcat digest add <name> [options]
 | `--max-cost <usd>` | stop a run that costs more than this, in US dollars; only for an agent that reports its cost. |
 | `--max-cost-per-day <usd>` | start no run for the rest of the day once its runs cost this much, in US dollars; 0 for no cap. |
 | `--json` | print JSON. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
 **Example:** `wcat digest add evening --title 'Evening digest' --at 18:00 --deliver-to telegram-bot:personal/user:42`, `wcat digest add weekly --title 'The week' --at 'mon 09:00' --source telegram,mail,tasks`
 
@@ -7266,7 +7769,6 @@ wcat digest edit <name> [options]
 | `--max-cost <usd>` | stop a run that costs more than this, in US dollars; only for an agent that reports its cost. |
 | `--max-cost-per-day <usd>` | start no run for the rest of the day once its runs cost this much, in US dollars; 0 for no cap. |
 | `--json` | print JSON. |
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 
 **Example:** `wcat digest edit evening --at 08:30 --at 18:00`, `wcat digest edit weekly --source all --deliver-to none`
 
@@ -7286,7 +7788,6 @@ wcat digest run <name> [options]
 
 | Option | What it does |
 |---|---|
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--no-notify` | keep it here: send it nowhere. |
 | `--deliver-to <route>` | send it only along this one of the digest's routes; repeat it for more. |
 | `--json` | print JSON. |
@@ -7307,7 +7808,6 @@ wcat digest pause <name> [options]
 
 | Option | What it does |
 |---|---|
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON. |
 
 **Example:** `wcat digest pause weekly`
@@ -7326,7 +7826,6 @@ wcat digest resume <name> [options]
 
 | Option | What it does |
 |---|---|
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON. |
 
 **Example:** `wcat digest resume weekly`
@@ -7345,7 +7844,6 @@ wcat digest remove <name> [options]
 
 | Option | What it does |
 |---|---|
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--json` | print JSON. |
 
 **Example:** `wcat digest remove weekly`
@@ -7386,7 +7884,6 @@ wcat digest backfill [digest] [options]
 
 | Option | What it does |
 |---|---|
-| `--from-app` | you did this in WireCat Desktop: record it as yours, with no terminal question. |
 | `--since-time <time>` | the first day, YYYY-MM-DD. |
 | `--until-time <time>` | the last day, YYYY-MM-DD; not a day whose run time is still ahead. |
 | `--yes` | build them; without it, only the estimate is printed. |
@@ -7568,6 +8065,277 @@ wcat runs path <run-id> [options]
 **Returns:** run location — path; every field: wcat commands info runs path
 
 **Example:** `wcat runs path 20261025T090000Z-mail-sync-a81f2c`
+
+## `wcat system-events`
+
+what happened in the tools: syncs, expired sign-ins, schedules, serves, store changes — typed, few, no content
+
+### `wcat system-events list`
+
+events of every tool and profile, oldest first; without --cursor the newest, with it those after it, so a reader keeps its place; a profile typed first reads only that profile's
+
+```sh
+wcat system-events list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--cursor <cursor>` | go on after this point: page.next_cursor, or on the last page the last event's seq; 0 for the oldest kept. |
+| `--limit <n>` | events at most, 1–1000; 100 if not given. |
+| `--json` | print JSON. |
+
+**Returns:** system event — seq, type, category, level, tool, profile, account_id, subject, and 7 more; every field: wcat commands info system-events list
+
+**Example:** `wcat system-events list "level:(warning OR error)"`, `wcat system-events list type:sync.* --cursor 812`
+
+### `wcat system-events types`
+
+every event type there is: its category, level, the data keys it keeps, and whether it can notify
+
+```sh
+wcat system-events types [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Example:** `wcat system-events types --json`
+
+### `wcat system-events watch`
+
+print events as they are written, by any tool, until Ctrl-C or --timeout; a replaced store (reset, restore) prints {"type":"reset"} and goes on from its head
+
+```sh
+wcat system-events watch [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--cursor <cursor>` | start after this point, a page's next_cursor; left out, from now. |
+| `--jsonl` | print one JSON object per line. |
+
+**Returns:** system event — seq, type, category, level, tool, profile, account_id, subject, and 7 more; every field: wcat commands info system-events watch
+
+**Example:** `wcat system-events watch level:error --jsonl`
+
+## `wcat notifications`
+
+what the tools told you, such as an expired sign-in or a failed sync, where each went, and the rules for it
+
+### `wcat notifications list`
+
+notifications, newest first, with each route's state: sent, pending, held, failed, suppressed
+
+```sh
+wcat notifications list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--cursor <cursor>` | go on after the previous page: its page.next_cursor. |
+| `--limit <n>` | notifications at most, 1–200; 50 if not given. |
+| `--json` | print JSON. |
+
+**Returns:** notification — id, rule, event_seq, key, level, tool, profile, subject, and 8 more; every field: wcat commands info notifications list
+
+**Example:** `wcat notifications list read:false`, `wcat notifications list level:error --limit 20`
+
+### `wcat notifications show`
+
+one notification in full, with every route it went to and why one failed
+
+```sh
+wcat notifications show <id> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `id` | required | the notification's id, from notifications list. |
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Example:** `wcat notifications show 12`
+
+### `wcat notifications mark-read`
+
+mark notifications read, here and in WireCat Desktop; nobody else sees it. Owner only
+
+This command changes the local store or your files.
+
+```sh
+wcat notifications mark-read <ids> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `ids` | required | notification ids, or all. |
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Example:** `wcat notifications mark-read 12`, `wcat notifications mark-read all`
+
+### `wcat notifications retry`
+
+send a notification again on the routes where it failed, at the end of this command; the failed tries stay in its record. Owner only
+
+This command changes the local store or your files.
+
+```sh
+wcat notifications retry <id> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `id` | required | the notification's id, from notifications list. |
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Example:** `wcat notifications retry 12`
+
+### `wcat notifications rules`
+
+the rules that turn system events into notifications: which events, which routes, quiet hours, repeats
+
+#### `wcat notifications rules list`
+
+every rule, the shipped ones first, with what each takes and where it sends
+
+```sh
+wcat notifications rules list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Returns:** notification rule — name, enabled, shipped, changed, match, to, quiet_hours, bypass_quiet, and 1 more; every field: wcat commands info notifications rules list
+
+**Example:** `wcat notifications rules list`, `wcat notifications rules list enabled:false`
+
+#### `wcat notifications rules show`
+
+one rule in full, the defaults filled in
+
+```sh
+wcat notifications rules show <rule> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `rule` | required | the rule's name. |
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Example:** `wcat notifications rules show sign-in`
+
+#### `wcat notifications rules create`
+
+save a new rule from a JSON file such as {"match": "level:error tool:tg", "to": ["os", "desktop"], "quiet_hours": "22:00-08:00"}; checked first, and a failed check saves nothing. Owner only
+
+This command changes the local store or your files.
+
+```sh
+wcat notifications rules create <name> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `name` | required | the rule's name: lower-case letters, digits and dashes. |
+
+| Option | What it does |
+|---|---|
+| `--file <file>` | the rule as JSON; - reads stdin. |
+| `--status <state>` | enabled (the default) or disabled. One of: `enabled`, `disabled`. |
+| `--json` | print JSON. |
+
+**Example:** `wcat notifications rules create tg-errors --file tg-errors.json`
+
+#### `wcat notifications rules update`
+
+change a rule from a file, or switch it on or off; a shipped rule is changed for you only. Owner only
+
+This command changes the local store or your files.
+
+```sh
+wcat notifications rules update <rule> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `rule` | required | the rule's name. |
+
+| Option | What it does |
+|---|---|
+| `--file <file>` | the whole rule as JSON; - reads stdin. |
+| `--status <state>` | enabled or disabled; a disabled rule is kept and does nothing. One of: `enabled`, `disabled`. |
+| `--json` | print JSON. |
+
+**Example:** `wcat notifications rules update sign-in --status disabled`, `wcat notifications rules update tg-errors --file tg-errors.json`
+
+#### `wcat notifications rules delete`
+
+remove your rule; for a shipped rule, undo your changes to it. Notifications it made stay. Owner only
+
+This command changes the local store or your files.
+
+```sh
+wcat notifications rules delete <rule> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `rule` | required | the rule's name. |
+
+| Option | What it does |
+|---|---|
+| `--json` | print JSON. |
+
+**Example:** `wcat notifications rules delete tg-errors`
+
+#### `wcat notifications rules test`
+
+run a rule over the stored events and say which it would have told you about; sends nothing and saves nothing
+
+```sh
+wcat notifications rules test <rule> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `rule` | required | the rule's name; with --file, the name the file would be saved under. |
+
+| Option | What it does |
+|---|---|
+| `--file <file>` | try this rule file instead of the saved rule. |
+| `--limit <n>` | the newest events to try, 1–1000; 200 if not given. |
+| `--json` | print JSON. |
+
+**Example:** `wcat notifications rules test sign-in`, `wcat notifications rules test tg-errors --file tg-errors.json`
 
 ## Exit codes
 
