@@ -14,9 +14,7 @@ on:
       - scripts/docs-contracts.ts
       - .github/workflows/docs-updates.yml
 
-permissions:
-  contents: read
-  issues: write
+permissions: {}
 
 concurrency:
   group: documentation-release-check
@@ -25,9 +23,16 @@ concurrency:
 jobs:
   check-releases:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    env:
+      BRANCH: docs-updates/next
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -38,15 +43,66 @@ jobs:
       # The site's commands are checked against each newer npm release, so the pages must exist.
       - run: pnpm sync
         continue-on-error: true
-      - name: Compare published releases and maintain a review issue
-        run: pnpm docs:updates --notify
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
+      # Before the pins are raised: freshness reads them from tools.json.
       - name: Report which tool docs lag npm, including hand-written guides
         continue-on-error: true
         shell: bash
         run: pnpm --silent docs:freshness | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Compare published releases, maintain a review issue and raise the pins
+        run: pnpm docs:updates --notify --prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+      # The new pins go to one draft pull request, so the work waits where it is merged. CI rejects it until the
+      # translations are reviewed; that checklist is its description. The job never rewrites someone else's commits.
+      - name: Keep one pull request with the new pins
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          BOT_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          set -euo pipefail
+          open=$(gh pr list --repo "$REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if git diff --quiet -- tools.json; then
+            if [ -n "$open" ]; then
+              gh pr close "$open" --repo "$REPOSITORY" --delete-branch \
+                --comment "Every tool's pages now match its latest release on npm."
+            fi
+            exit 0
+          fi
+          push=true
+          if git fetch --quiet origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH" 2>/dev/null; then
+            if git log --format=%ae "origin/main..origin/$BRANCH" | grep -qvxF "$BOT_EMAIL"; then
+              echo "Someone works on $BRANCH: its commits stay, only the description is updated."
+              push=false
+            elif git merge-base --is-ancestor origin/main "origin/$BRANCH" && git diff --quiet "origin/$BRANCH" -- tools.json; then
+              push=false
+            fi
+          fi
+          if [ "$push" = true ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "$BOT_EMAIL"
+            git switch -C "$BRANCH"
+            git add tools.json
+            git commit --quiet -m "docs: pin every tool at its latest release" \
+              -m "Prepared by the Documentation release check. Translations and reviews are still to do."
+            git push --quiet --force "https://x-access-token:${GH_TOKEN}@github.com/${REPOSITORY}.git" "HEAD:refs/heads/$BRANCH"
+          fi
+          workflow="https://github.com/${REPOSITORY}/actions/workflows/docs-updates.yml"
+          {
+            echo "The [Documentation release check]($workflow) keeps this pull request. It raises \`docsRef\` in \`tools.json\` to each tool's latest release. CI rejects it until the pages below are translated and reviewed."
+            echo
+            echo "To finish it, check out \`$BRANCH\` and run \`pnpm sync\`. Then update every page \`pnpm docs:localize\` lists (RU and ES; EN and ES for max), run \`pnpm docs:translation accept\` for each, record the reviews in \`docs/release-notes-review.json\` and push to this branch. Once someone else pushes here, the job stops rewriting the branch and only refreshes this description."
+            echo
+            head -c 60000 .docs-updates/report.md
+          } > "$RUNNER_TEMP/pull-request.md"
+          if [ -n "$open" ]; then
+            gh pr edit "$open" --repo "$REPOSITORY" --body-file "$RUNNER_TEMP/pull-request.md"
+          elif ! gh pr create --repo "$REPOSITORY" --draft --base main --head "$BRANCH" \
+            --title "docs: pin every tool at its latest release" --body-file "$RUNNER_TEMP/pull-request.md"; then
+            echo "::warning::GitHub refused to open the pull request. Allow it in Settings, Actions, General: 'Allow GitHub Actions to create and approve pull requests'. The issue still lists the updates."
+          fi
       - name: Write the review report to the run summary
         if: always()
         run: |
