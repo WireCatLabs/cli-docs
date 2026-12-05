@@ -19,6 +19,7 @@ import { DocsTocPopover } from "@/components/docs-toc-popover"
 import { getMDXComponents } from "@/components/mdx"
 import { ReaderGuide } from "@/components/reader-guide"
 import { StructuredData } from "@/components/structured-data"
+import { betaLabel, betaNote } from "@/lib/beta-tools"
 import { docsPage } from "@/lib/docs-pages"
 import { guideOrientation, guideStartLink } from "@/lib/guide-orientation"
 import { readerGuide } from "@/lib/reader-guides"
@@ -158,6 +159,11 @@ export default async function Page(props: Props) {
         </Link>
       )}
       <DocsBody lang={written}>
+        {page.slugs.length === 1 && betaNote(tool?.name, lang) && (
+          <p data-beta-note lang={lang}>
+            <strong>{betaLabel[lang] ?? betaLabel.en}.</strong> {betaNote(tool?.name, lang)}
+          </p>
+        )}
         {!taskGuide && guideOrientation(page.slugs, lang) && (
           <p data-guide-orientation lang={lang}>
             {guideOrientation(page.slugs, lang)}
