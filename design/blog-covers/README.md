@@ -21,6 +21,21 @@ node design/blog-covers/render.mjs wirecat-desktop-0-7 0.7 box 226,60,1179,656 \
 - `box`: a framed screenshot centred on the right, for a wide strip. `bleed`: a big screenshot that runs off the
   right and bottom edges, for a whole page.
 
+## Feature posts: the same card with its own words
+
+A post about one feature, not a Desktop version, puts its topic where «Desktop» and the version go, so it does not
+look like the release post next to it in the list. `--word` takes the small line in en, ru and es. The big line is the
+second argument and shrinks to fit when it is longer than a version. `--accent green` swaps the violet for the site's
+green. The screenshot path may be absolute.
+
+```sh
+node design/blog-covers/render.mjs whats-new-calls "→ CRM" box 250,55,1222,457 \
+  /path/to/recordings-run-{lang}.png --word "Calls,Звонки,Llamadas" --accent green
+```
+
+The shots for this one came from wirecat-desktop's `scripts/capture.mjs` on `?showcase&section=recordings`, dark, one
+per language, with the call with Dana Ortiz opened.
+
 ## Articles: a generated picture
 
 Articles use an image from OpenAI `gpt-image-2` (1536×1024, quality high), cropped to 16:9, resized to 1600×900,

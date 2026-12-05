@@ -4,7 +4,7 @@ description: "WireCat's recording rules now run. A new call or meeting recording
 date: 2026-12-04
 tags: [release-notes, ai-agents]
 cover: ./cover.jpg
-coverAlt: "The WireCat Desktop 0.12 card next to the Rules tab of the Recordings page in dark mode: the follow ups rule takes Beeline calls and sends the summary to WireCat, a CRM, Notion and a Markdown folder."
+coverAlt: "A green WireCat card that reads Calls, an arrow and CRM, next to one call on the Recordings page in dark mode: the call with Dana Ortiz went through the summary and todo steps, and the summary was sent to WireCat."
 author: viacheslav-ptsarev
 draft: false
 ---
