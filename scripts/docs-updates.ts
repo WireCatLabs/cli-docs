@@ -230,15 +230,16 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeFileSync(join(output, "updates.json"), `${JSON.stringify(updates, null, 2)}\n`)
   writeFileSync(join(output, "report.md"), updateReport(updates))
   console.log(updateReport(updates))
+  // The issue is updated first: a release GitHub has and npm lacks stops preparation, not the report.
+  if (values.notify) {
+    if (!process.env.GH_TOKEN || !process.env.GITHUB_REPOSITORY)
+      throw new Error("Notification requires GH_TOKEN and GITHUB_REPOSITORY")
+    await notifyUpdates(process.env.GITHUB_REPOSITORY, updates)
+  }
   if (values.prepare) {
     prepareUpdates(root, tools, updates)
     console.log(
       "Source snapshots prepared. Translation fingerprints and corrections remain unchanged; review them before publishing.",
     )
-  }
-  if (values.notify) {
-    if (!process.env.GH_TOKEN || !process.env.GITHUB_REPOSITORY)
-      throw new Error("Notification requires GH_TOKEN and GITHUB_REPOSITORY")
-    await notifyUpdates(process.env.GITHUB_REPOSITORY, updates)
   }
 }
