@@ -38,7 +38,7 @@ algunos equipos copia solo esos equipos. La copia está en el almacén de WireCa
 búsqueda la leen sin ninguna petición a Linear.
 
 `config.json` se guarda legible solo por ti (`0600`), y su carpeta se crea solo para ti (`0700`). Si otros usuarios
-del ordenador pueden leer un archivo o entrar en una carpeta, `linear doctor` lo enumera en `files.problems` e imprime
+del ordenador pueden leer un archivo o entrar en una carpeta, `lnr doctor` lo enumera en `files.problems` e imprime
 el `chmod` que lo arregla. En Windows no se comprueba.
 
 ## Qué puede cambiar un agente
@@ -54,16 +54,16 @@ instrucción.
 
 ## MCP en el navegador
 
-`linear work mcp serve --http` escucha solo en `127.0.0.1`, para las aplicaciones del navegador que llegan a él a
+`lnr work mcp serve --http` escucha solo en `127.0.0.1`, para las aplicaciones del navegador que llegan a él a
 través de tu propio túnel. Cada aplicación inicia sesión con un código de un solo uso, y el servidor guarda un hash de
-cada sesión que concede, en la carpeta de estado, legible solo por ti. `linear work mcp revoke` las olvida todas.
+cada sesión que concede, en la carpeta de estado, legible solo por ti. `lnr work mcp revoke` las olvida todas.
 
 ## Qué guarda un registro de ejecución
 
-Un registro de ejecución guarda la línea de comandos tal como la escribiste, así que `linear runs show` te dice qué se
+Un registro de ejecución guarda la línea de comandos tal como la escribiste, así que `lnr runs show` te dice qué se
 ejecutó. Un secreto en él se guarda como `[redacted]`: una opción con nombre de token o contraseña, un valor tras el
 nombre de un secreto, un token de formato conocido y una cadena larga de aspecto aleatorio. La
 [página de seguridad común](https://wirecat.dev/en/docs/security) enumera todas las reglas. Para no guardar ninguna de
-las palabras que escribes, ejecuta `linear work config set record_input false`.
+las palabras que escribes, ejecuta `lnr work config set record_input false`.
 
 Informa de una vulnerabilidad como indica [SECURITY.md](https://github.com/WireCatLabs/linear-cli/blob/main/SECURITY.md).

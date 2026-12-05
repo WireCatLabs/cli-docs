@@ -22,6 +22,10 @@ commit. The overview and installation disclose the source/client prerequisites. 
 certify an npm release and does not change release gates for published tools. Source tools can omit
 changelog from their sidebar until there is a release to document.
 
+A tool's `name` is its docs address (`/docs/<name>`) and, by default, its command. When the command differs,
+`command` names it: linear-cli's command is `lnr`, and its pages stay at `/docs/linear`. The command contract and the
+example checks use `command`.
+
 Some pages are written on this site, not in a tool's release: the comparison (`compare`, every tool)
 and the guides that cross tools (`email` in Mail, `meetings` in Zoom). `siteOwnedPages` in
 `scripts/localize.ts` lists them, with the sidebar page each follows. Their sources are
