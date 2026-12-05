@@ -20,7 +20,10 @@ import { publishSkills, writeSkillsIndex } from "./skills-index.ts"
 import { checkoutCommit, checkoutSource, sourceInstallation } from "./source-install.ts"
 
 export type Tool = {
+  /** The docs address (`/docs/<name>`), and the command too unless `command` says otherwise. */
   name: string
+  /** The command a user types, when it is not `name`: linear-cli's is `lnr`, its pages stay at /docs/linear. */
+  command?: string
   repo: string
   package: string
   lang: string

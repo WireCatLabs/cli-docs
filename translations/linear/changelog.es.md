@@ -4,6 +4,138 @@ title: "Registro de cambios"
 
 Cambios destacados de `@wirecat/linear-cli`. Una sección por versión, la más reciente primero.
 
+## 0.10.0 — 04.12.2026
+
+### Cambios — pueden romper scripts
+
+- **El comando ahora es `lnr`**, así que ya no ocupa el nombre de otras herramientas de Linear. Los perfiles, los
+  inicios de sesión, las incidencias copiadas y los temporizadores de sincronización siguen donde estaban. Las
+  herramientas MCP son `lnr_read`, `lnr_write` y `lnr_tools_search`, y la entrada del servidor es `lnr-<profile>`: un
+  agente que permitió las herramientas `linear_*` vuelve a preguntar. `lnr <profile> mcp add claude-code` (o `codex`)
+  añade la entrada nueva.
+- **`linear` funciona hasta la 0.11.0**: imprime un aviso y ejecuta `lnr`. Un agente que ejecuta `linear mcp serve`
+  también sigue funcionando. Quita su antiguo servidor `linear` cuando hayas añadido `lnr`.
+
+## 0.9.0 — 03.12.2026
+
+### Añadido
+
+- **Los documentos se pueden escribir**: `documents create` y `documents update`, que responden con la `url` del
+  documento.
+- **Hitos**: `milestones list` y `create`, `milestone:` en `issues list` y `--milestone` en una incidencia.
+- **Vencimientos**: `due:2026-12-04`, un intervalo o `due:none` en `issues list`, y `--due` en una incidencia.
+- **Nombres donde hacía falta un id**: un nombre de usuario, un nombre de pila, parte del nombre de un proyecto o
+  `P-ENG-12`, en los filtros, las escrituras y las escrituras directas de `api`.
+
+### Cambios — pueden romper scripts
+
+- **Una escritura directa de `api` que asigna una incidencia a alguien que no seas tú necesita
+  `issues.assign-others`**, igual que `issues update`. Por defecto se rechaza:
+  `linear <profile> config set permissions.issues.assign-others allow` lo permite.
+- **`--dry-run` rechaza un id o un nombre que la copia de Linear no tiene**, en vez de informar de un éxito.
+
+### Corregido
+
+- **Una escritura directa de `api` responde con la `url`** y el `slugId` de lo que creó, y la copia tiene el cambio al
+  momento.
+- **La skill también se encuentra para proyectos, hitos y documentos**, no solo para incidencias.
+
+## 0.8.4 — 03.12.2026
+
+### Corregido
+
+- **Basado en @wirecat/cli-core 3.9.0** (antes 3.8.10) y **@wirecat/cli-base 3.2.1** (antes 3.1.7). Las horas en la
+  salida de texto se muestran ahora en la zona horaria del ordenador con su desfase, como `2026-01-15 00:30 +01:00`, en
+  vez de en UTC sin ninguna marca. Una respuesta `--json` conserva todos los campos en UTC y añade `<field>_local` al
+  lado, con la zona en `meta.timezone`. Las filas de `--compact` imprimen la fecha completa con su año y su desfase.
+  `linear --help` remite a los agentes primero a la skill, y `linear api --help` enumera los grupos de la API en vez de
+  todos los comandos. La referencia de API de la skill para un grupo grande se divide en partes numeradas, como
+  `api-issue-1.md`.
+- **La descripción de la skill manda toda lectura y búsqueda a `wcat search all`**, incluso cuando la pregunta nombra
+  Linear. La búsqueda y las lecturas propias de `linear` son la alternativa cuando wcat no está instalado. En una
+  prueba, un agente eligió una skill por su descripción y nunca probó wcat.
+- **Una skill para agentes más corta que coincide con los comandos.** `skill show` imprime lo esencial, el flujo
+  habitual y los errores comunes en 3,4 KB. Dice que se busque primero con `wcat search all` y que se use la búsqueda
+  propia de `linear` cuando wcat no está instalado. Ya no dice que los campos de `issues list` solo aceptan ids: también
+  aceptan un nombre, como dice `issues list --help`.
+- **`linear --help` enumera lo que puedes hacer** con linear, en siete líneas.
+
+## 0.8.3 — 01.12.2026
+
+### Añadido
+
+- **Una incidencia conserva los enlaces de GitHub del propio Linear.** Una sincronización guarda el nombre de la rama
+  de cada incidencia, sus adjuntos (las pull requests, issues y commits que enlazó la integración de GitHub de Linear,
+  con su URL y su origen) y sus relaciones con otras incidencias (bloquea, duplicada, relacionada, similar), e
+  `issues show` las devuelve, así que un CLI de GitHub puede unir incidencias de Linear con pull requests. Las
+  incidencias se leen de 25 en 25 por página en vez de 50, para no pasar el límite de complejidad de Linear
+  ([DESIGN.md](https://github.com/WireCatLabs/linear-cli/blob/v0.10.0/docs/dev/DESIGN.md#further-answers)).
+
+### Corregido
+
+- **Basado en @wirecat/cli-core 3.8.10** (antes 3.6.3) y **@wirecat/cli-base 3.1.7** (antes 3.1.4). La referencia
+  `tracker:` que imprimen `search all` e `issues search` ahora abre la incidencia en `issues show`, `issues assign`,
+  `issues update` e `issues comments create`. Antes respondían que la copia no tenía esa incidencia. `search all`
+  también pone debajo de un resultado un registro más reciente que puede corregirlo, y pone arriba el chat privado de
+  una persona nombrada. `issues show` e `issues
+  list` marcan como no fiable el texto de los enlaces de una incidencia, porque el título de una pull request es texto
+  de cualquiera. La clave de una incidencia, como `ENG-214`, en un mensaje, una nota o un documento enlaza ahora con la
+  incidencia sincronizada que tiene esa clave. El primer comando tras la actualización pasa el almacén local a la
+  versión 85 una sola vez. Las versiones anteriores aún lo abren.
+- **Un perfil mal escrito se nombra como tal.** Un comando del gestor de incidencias con un perfil que este ordenador
+  nunca ha visto respondía "not signed in" con un motivo no registrado. Ahora responde `not_found` con
+  `profile.unknown` y los perfiles de este ordenador, y mantiene la pista para iniciar sesión en un perfil nuevo a
+  propósito, como hacen todos los demás CLI de WireCat.
+
+### Seguridad
+
+- **cross-spawn 7.1.0** a través de cli-base 3.1.7 (GHSA-ghv9-86vm-4v8m, crítico en Windows), así que el paquete
+  publicado vuelve a pasar `npm audit`.
+
+## 0.8.2 — 30.11.2026
+
+### Añadido
+
+- **`linear store migrate`, `linear store info` y `linear store recover`.** Una búsqueda que encuentra el almacén local
+  por detrás de esta versión pide ejecutar `linear store migrate`, y este CLI no tenía ese comando. Un almacén dañado
+  ahora nombra `linear store recover`.
+
+### Corregido
+
+- **Basado en @wirecat/cli-core 3.6.3 y @wirecat/cli-base 3.1.4** (antes 3.4.1 y 2.1.0).
+- **Una búsqueda nunca escribe en el almacén local**, así que también se busca en un almacén en el que este CLI no puede
+  escribir. Un comando que escribe indexa lo que guardó al cerrar el almacén.
+- **`session end` después de `session start --credential-storage file` borra `credentials.json`** cuando tenía el
+  último inicio de sesión. Antes se quedaba como `{}`. Un archivo que aún tiene el inicio de sesión de otro perfil se
+  conserva.
+- **Las comprobaciones de publicación siguen pasando después del 2026-12-11.** La auditoría de cli-base 2.x señalaba
+  diferencias compartidas con fecha límite del 2026-11-27, que cli-base 3.1.4 ya ha revisado.
+- **Basado en @wirecat/cli-core 3.6.3** (antes 3.6.0). Una apertura de solo lectura ya no construye índices, así que la
+  primera búsqueda tras una actualización lee el almacén tal como está.
+
+## 0.8.1 — 30.11.2026
+
+### Seguridad
+
+- **La búsqueda por significado ya no deja que ONNX Runtime informe a Microsoft** (cli-core 3.4.1, antes 3.2.0). ONNX
+  Runtime de Microsoft ejecuta los modelos de significado una vez que `models download` de una herramienta de WireCat
+  los ha colocado. Su telemetría de uso está activada por defecto: en Linux y macOS guardaba un id de dispositivo y una
+  cola de eventos en
+  `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` (macOS:
+  `~/Library/Application Support/Microsoft/DeveloperTools/.onnxruntime/`) y enviaba eventos de uso a Microsoft. linear
+  ahora la desactiva antes de que se cargue el runtime. Una carpeta escrita antes de esta versión se queda hasta que la
+  borres. Medido antes y después en
+  [cli-testing](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
+
+## 0.8.0 — 29.11.2026
+
+### Corregido
+
+- **Los agentes de IA reciben respuestas más cortas de linear por MCP.** `linear_tools_search` devuelve como mucho 5
+  coincidencias, con los argumentos completos solo de las 2 primeras. Un nombre exacto con `schema: true` da el esquema
+  completo de un comando. Los registros que lee un agente omiten los campos vacíos. Las respuestas de la terminal,
+  `--json` y `--full` no cambian. Basado en @wirecat/cli-core 3.2.0.
+
 ## 0.7.0 — 28.11.2026
 
 ### Añadido

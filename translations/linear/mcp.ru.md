@@ -4,38 +4,38 @@ title: "MCP"
 
 Дайте ваши тикеты, проекты и документы Linear ИИ-агенту, который не может запускать команды, например Claude Desktop,
 Cursor, а также ChatGPT и Claude в браузере. MCP (Model Context Protocol) — это способ, которым такой агент спрашивает
-программу, что она умеет, и потом вызывает ее, и `linear` отдает свои команды именно так.
+программу, что она умеет, и потом вызывает ее, и `lnr` отдает свои команды именно так.
 
 Тогда агент читает ваши тикеты и документы из копии на вашем компьютере, а создает, двигает и комментирует тикеты в
 пределах разрешений профиля.
 
 Агенту с терминалом, например Claude Code или Codex, так же хорошо подходят команды и навык
-(`linear skill install`). Нужен профиль, в который вы вошли ([установка](./installation.md)), и сначала загляните в
+(`lnr skill install`). Нужен профиль, в который вы вошли ([установка](./installation.md)), и сначала загляните в
 [разрешения](./permissions.md): через MCP запись на уровне `ask` выполняется.
 
 **На этой странице:**
 
-1. [Подключите linear к агенту](#add-linear-to-an-agent)
+1. [Подключите lnr к агенту](#add-lnr-to-an-agent)
 2. [Что видит агент](#what-the-agent-sees)
 3. [Записи остаются под вашим контролем](#keep-writes-yours)
 4. [ChatGPT и Claude в браузере](#chatgpt-and-claude-in-the-browser)
 
-## Подключите linear к агенту
+## Подключите lnr к агенту
 
 ```sh
-linear work mcp add claude-code --allow-writes   # or codex
-linear work mcp check                            # the handshake and the tool list, as the client sees them
+lnr work mcp add claude-code --allow-writes   # or codex
+lnr work mcp check                            # the handshake and the tool list, as the client sees them
 ```
 
 `--allow-writes` подтверждает, что вы знаете: профиль предлагает инструменты, которые пишут. Это запись тикетов и
-запись через группу `api`. Для Claude Desktop, Cursor или любого другого клиента `linear work mcp config` печатает
+запись через группу `api`. Для Claude Desktop, Cursor или любого другого клиента `lnr work mcp config` печатает
 запись с полными путями, которую нужно вставить в его настройки. Вручную для Claude Code:
 
 ```sh
-claude mcp add linear -- linear work mcp serve
+claude mcp add lnr -- lnr work mcp serve
 ```
 
-Один сервер может обслуживать несколько профилей: `linear mcp serve --profiles work,personal` или `--profiles all`.
+Один сервер может обслуживать несколько профилей: `lnr mcp serve --profiles work,personal` или `--profiles all`.
 Тогда каждый вызов называет свой профиль.
 
 ## Что видит агент
@@ -65,14 +65,14 @@ claude mcp add linear -- linear work mcp serve
   тикетов тоже, а чтение работает по-прежнему:
 
   ```sh
-  linear work config set permissions.api readonly
+  lnr work config set permissions.api readonly
   ```
 
 Чтобы один сервер был строже профиля, дайте ему свои уровни. Они никогда не ослабляют профиль:
 
 ```sh
-linear work mcp add claude-code --allow-writes --permission api=readonly
-linear work mcp serve --permission issues.update=deny
+lnr work mcp add claude-code --allow-writes --permission api=readonly
+lnr work mcp serve --permission issues.update=deny
 ```
 
 Или включите подтверждение для инструмента `linear_write` в клиенте агента, чтобы клиент спрашивал вас перед каждой
@@ -83,13 +83,13 @@ linear work mcp serve --permission issues.update=deny
 Браузерное приложение доходит до сервера по HTTP через ваш собственный туннель, например Tailscale Funnel:
 
 ```sh
-linear work mcp serve --http --public-url https://laptop.example.ts.net
+lnr work mcp serve --http --public-url https://laptop.example.ts.net
 ```
 
 Сервер слушает только `127.0.0.1`, порт 8765 (`--port` его меняет). Браузерное приложение входит по одноразовому
-коду, который печатает команда. `linear work mcp revoke` завершает все входы.
+коду, который печатает команда. `lnr work mcp revoke` завершает все входы.
 
-`linear work mcp server start` запускает тот же сервер в фоне. `mcp server status` показывает его порт, код входа и
+`lnr work mcp server start` запускает тот же сервер в фоне. `mcp server status` показывает его порт, код входа и
 вошедшие приложения, а `mcp server stop` его останавливает.
 
-Еще: [разрешения](./permissions.md), [безопасность](./security.md), [справочник команд](./commands.md#linear-mcp).
+Еще: [разрешения](./permissions.md), [безопасность](./security.md), [справочник команд](./commands.md#lnr-mcp).

@@ -2,12 +2,12 @@
 title: "Hoja de ruta"
 ---
 
-Mira lo que `linear` ya hace por ti y lo que todavía no hace, antes de montar un apaño para una función que falta. No
+Mira lo que `lnr` ya hace por ti y lo que todavía no hace, antes de montar un apaño para una función que falta. No
 hay fechas. Para pedir algo, abre un [issue en GitHub](https://github.com/WireCatLabs/linear-cli/issues).
 
 ## Qué funciona hoy
 
-`linear` inicia sesión con tu clave de API personal de Linear y copia tus incidencias, proyectos, sprints (lo que
+`lnr` inicia sesión con tu clave de API personal de Linear y copia tus incidencias, proyectos, sprints (lo que
 Linear llama ciclos) y comentarios, con sus equipos, estados y etiquetas, en el almacén local de tu ordenador. La
 misma sincronización copia los documentos de los proyectos que eliges. Tú y tu agente listáis incidencias por equipo,
 sprint, estado, responsable o etiqueta, abrís una con sus comentarios y encontráis incidencias por sus palabras, o por

@@ -75,11 +75,11 @@ export function InstallTool({
               </Link>
               <CopyText
                 lang={lang}
-                text={`npm install -g ${tool.package} && ${tool.name} skill install --for all`}
+                text={`npm install -g ${tool.package} && ${tool.command ?? tool.name} skill install --for all`}
                 tracking={{ tool: tool.name as "tg" | "max" | "wa", locale: lang, surface: "installation" }}
               />
               <p className="text-sm font-medium">{ui.login}</p>
-              <CopyText lang={lang} text={`${tool.name} personal setup`} />
+              <CopyText lang={lang} text={`${tool.command ?? tool.name} personal setup`} />
               <Link href={`/${lang}/docs/${tool.name}/sessions`} className="inline-block text-sm">
                 {words.docs} →
               </Link>

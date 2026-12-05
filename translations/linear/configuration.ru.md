@@ -6,14 +6,14 @@ title: "Настройки"
 настройка занимает одну строку, а `config show` говорит, откуда взялось каждое значение: из файла, из переменной или
 по умолчанию.
 
-Настройки хранятся в одном файле, `config.json`, в папке, которую показывает `linear doctor`. У каждого профиля своя
+Настройки хранятся в одном файле, `config.json`, в папке, которую показывает `lnr doctor`. У каждого профиля своя
 часть, а `defaults` действуют для всех профилей.
 
 ```sh
-linear work config show
-linear work config set limit 50
-linear work config unset limit
-linear work config set limit 20 --defaults           # for every profile
+lnr work config show
+lnr work config set limit 50
+lnr work config unset limit
+lnr work config set limit 20 --defaults           # for every profile
 ```
 
 ## Разрешения
@@ -22,8 +22,8 @@ linear work config set limit 20 --defaults           # for every profile
 ключа разрешения. Ключ это имя команды, например `issues.update`, или группа, например `api`:
 
 ```sh
-linear work config set permissions.api readonly              # the Linear API reads, never writes
-linear work config set permissions.issues.assign-others allow   # let issues go to colleagues
+lnr work config set permissions.api readonly              # the Linear API reads, never writes
+lnr work config set permissions.issues.assign-others allow   # let issues go to colleagues
 ```
 
 По MCP спросить некого, поэтому `ask` пропускает команду. `WCLINEAR_READ_ONLY=1` запрещает любую запись, что бы ни
@@ -31,7 +31,7 @@ linear work config set permissions.issues.assign-others allow   # let issues go 
 
 ## Записи запусков
 
-Каждая команда сохраняется как запуск для `linear runs list` и `runs show`. Если `record` равен `false`, сохраняются
+Каждая команда сохраняется как запуск для `lnr runs list` и `runs show`. Если `record` равен `false`, сохраняются
 только неудачи, а `--no-record` не сохраняет ничего. `session status --check` работает внутри запуска, поэтому
 `--record` его сохраняет. `record_input` решает, хранит ли запуск введенные вами слова. Он равен `true`, пока вы не
 поставите `false`. Секреты маскируются в любом случае, см. [Безопасность](./security.md).

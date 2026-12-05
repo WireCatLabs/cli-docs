@@ -4,38 +4,38 @@ title: "MCP"
 
 Da tus incidencias, proyectos y documentos de Linear a un agente de IA que no puede ejecutar comandos, como Claude
 Desktop, Cursor, o ChatGPT y Claude en el navegador. MCP (Model Context Protocol) es la forma en que un agente así
-pregunta a un programa qué sabe hacer y luego lo llama, y `linear` sirve sus comandos de esa forma.
+pregunta a un programa qué sabe hacer y luego lo llama, y `lnr` sirve sus comandos de esa forma.
 
 Así el agente lee tus incidencias y documentos de la copia de tu ordenador, y crea, mueve y comenta incidencias hasta
 donde lo permiten los permisos del perfil.
 
 A un agente con terminal, como Claude Code o Codex, le sirven igual de bien los comandos y la skill
-(`linear skill install`). Necesitas un perfil con sesión iniciada ([instalación](./installation.md)), y antes un
+(`lnr skill install`). Necesitas un perfil con sesión iniciada ([instalación](./installation.md)), y antes un
 vistazo a los [permisos](./permissions.md): por MCP una escritura en `ask` sigue adelante.
 
 **En esta página:**
 
-1. [Añade linear a un agente](#add-linear-to-an-agent)
+1. [Añade lnr a un agente](#add-lnr-to-an-agent)
 2. [Qué ve el agente](#what-the-agent-sees)
 3. [Que las escrituras sigan siendo tuyas](#keep-writes-yours)
 4. [ChatGPT y Claude en el navegador](#chatgpt-and-claude-in-the-browser)
 
-## Añade linear a un agente
+## Añade lnr a un agente
 
 ```sh
-linear work mcp add claude-code --allow-writes   # or codex
-linear work mcp check                            # the handshake and the tool list, as the client sees them
+lnr work mcp add claude-code --allow-writes   # or codex
+lnr work mcp check                            # the handshake and the tool list, as the client sees them
 ```
 
 `--allow-writes` indica que sabes que el perfil ofrece herramientas que escriben: las escrituras de incidencias y las
-del grupo `api`. Para Claude Desktop, Cursor o cualquier otro cliente, `linear work mcp config` imprime la entrada que
+del grupo `api`. Para Claude Desktop, Cursor o cualquier otro cliente, `lnr work mcp config` imprime la entrada que
 hay que pegar en sus ajustes, con rutas completas. A mano, para Claude Code:
 
 ```sh
-claude mcp add linear -- linear work mcp serve
+claude mcp add lnr -- lnr work mcp serve
 ```
 
-Un servidor puede servir varios perfiles: `linear mcp serve --profiles work,personal`, o `--profiles all`. Cada
+Un servidor puede servir varios perfiles: `lnr mcp serve --profiles work,personal`, o `--profiles all`. Cada
 llamada nombra entonces su perfil.
 
 ## Qué ve el agente
@@ -65,14 +65,14 @@ Dos cosas detienen una escritura. Usa al menos una antes de añadir el servidor:
   las escrituras de incidencias, y las lecturas siguen funcionando:
 
   ```sh
-  linear work config set permissions.api readonly
+  lnr work config set permissions.api readonly
   ```
 
 Para que un servidor sea más estricto que el perfil, dale sus propios niveles. Nunca aflojan el perfil:
 
 ```sh
-linear work mcp add claude-code --allow-writes --permission api=readonly
-linear work mcp serve --permission issues.update=deny
+lnr work mcp add claude-code --allow-writes --permission api=readonly
+lnr work mcp serve --permission issues.update=deny
 ```
 
 O activa la aprobación para la herramienta `linear_write` en el cliente de tu agente, para que el cliente te pregunte
@@ -83,13 +83,13 @@ antes de cada escritura.
 Una app del navegador llega al servidor por HTTP a través de tu propio túnel, como Tailscale Funnel:
 
 ```sh
-linear work mcp serve --http --public-url https://laptop.example.ts.net
+lnr work mcp serve --http --public-url https://laptop.example.ts.net
 ```
 
 El servidor escucha solo en `127.0.0.1`, puerto 8765 (`--port` lo cambia). Una app del navegador inicia sesión con un
-código de un solo uso que imprime el comando. `linear work mcp revoke` termina todas las sesiones.
+código de un solo uso que imprime el comando. `lnr work mcp revoke` termina todas las sesiones.
 
-`linear work mcp server start` ejecuta el mismo servidor en segundo plano. `mcp server status` muestra su puerto, el
+`lnr work mcp server start` ejecuta el mismo servidor en segundo plano. `mcp server status` muestra su puerto, el
 código de inicio de sesión y las apps conectadas, y `mcp server stop` lo detiene.
 
-Más: [permisos](./permissions.md), [seguridad](./security.md), [la referencia de comandos](./commands.md#linear-mcp).
+Más: [permisos](./permissions.md), [seguridad](./security.md), [la referencia de comandos](./commands.md#lnr-mcp).

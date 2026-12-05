@@ -27,7 +27,7 @@ title: "Как пользоваться"
 которой нужен аккаунт:
 
 ```sh
-linear work issues list
+lnr work issues list
 ```
 
 `WCLINEAR_PROFILE=work` делает то же для одного сеанса оболочки. Профиль никогда не подставляется сам, даже
@@ -36,10 +36,10 @@ linear work issues list
 ## Скопируйте рабочее пространство
 
 ```sh
-linear work sync
+lnr work sync
 ```
 
-Первый `sync` копирует команды, пользователей, статусы, метки, проекты, спринты, тикеты и комментарии, которые видит
+Первый `sync` копирует команды, пользователей, статусы, метки, проекты, вехи, спринты, тикеты и комментарии, которые видит
 ваш ключ. Каждый следующий `sync` берет только изменения. Раз в день он еще находит, что удалили в Linear, и его ответ
 говорит, когда будет следующая проверка. `sync --rescan` копирует все заново.
 
@@ -49,11 +49,13 @@ linear work sync
 ## Найдите тикеты
 
 ```sh
-linear work issues list type:started                  # in progress
-linear work issues list label:Bug assignee:none       # bugs nobody has
-linear work issues show ENG-12                        # one issue with its state, assignee and comments
-linear work issues search invoice currency            # every word, in any order
-linear work issues search "why do refunds round wrong?"
+lnr work issues list type:started                  # in progress
+lnr work issues list label:Bug assignee:none       # bugs nobody has
+lnr work issues list type:open due:2026-12-04      # open and due that day
+lnr work issues list assignee:anna project:billing # a first name or part of a name is enough
+lnr work issues show ENG-12                        # one issue with its state, assignee and comments
+lnr work issues search invoice currency            # every word, in any order
+lnr work issues search "why do refunds round wrong?"
 ```
 
 `issues search` ищет в тикетах, проектах и комментариях копии. Должно совпасть каждое слово, в любой форме, а слова в
@@ -67,11 +69,12 @@ linear work issues search "why do refunds round wrong?"
 Спринты в Linear называются циклами.
 
 ```sh
-linear work sprints list                              # each team's sprints: number, start and end
-linear work issues list sprint:none                   # issues in no sprint
-linear work projects list                             # status, lead, teams and target date
-linear work teams list
-linear work users list
+lnr work sprints list                              # each team's sprints: number, start and end
+lnr work issues list sprint:none                   # issues in no sprint
+lnr work projects list                             # status, lead, teams and target date
+lnr work milestones list project:billing           # a project's milestones
+lnr work teams list
+lnr work users list
 ```
 
 `states list` и `labels list` показывают названия, которые принимают `issues create` и `issues update`.
@@ -79,17 +82,20 @@ linear work users list
 ## Измените тикет
 
 ```sh
-linear work issues create --title "Export invoices as CSV" --team ENG --label Bug
-linear work issues update ENG-12 --status Done
-linear work issues update ENG-12 --assignee anna@example.com --priority high
-linear work issues comments create ENG-12 --text "Fixed in the next release"
+lnr work issues create --title "Export invoices as CSV" --team ENG --label Bug
+lnr work issues update ENG-12 --status Done
+lnr work issues update ENG-12 --assignee anna@example.com --priority high
+lnr work issues update ENG-12 --add-label Bug --due 2026-12-10 --milestone Beta
+lnr work issues comments create ENG-12 --text "Fixed in the next release"
+lnr work milestones create --title Beta --project billing --due 2026-12-20
 ```
 
 Каждое изменение уходит в Linear, а копия потом сохраняет ответ Linear. То, что вы не указали, сохраняет свое
 значение. Статус, метку, проект или команду называйте так, как их показывает Linear.
 
-Изменение тикета выполняется без вопроса, если вы не поставили его разрешение на `ask`. `--dry-run` показывает, что
-отправило бы изменение и какие разрешения оно проверяет, и ничего не отправляет. Назначить тикет кому-то кроме вас
+Изменение тикета выполняется без вопроса, если вы не поставили его разрешение на `ask`. `--dry-run` показывает каждое
+поле до и после изменения и какие разрешения оно проверяет, и ничего не отправляет. Имя или id, которых нет в Linear,
+дают ошибку уже на этом шаге. Назначить тикет кому-то кроме вас
 нельзя, пока вы не разрешите `issues.assign-others`, как показывают [разрешения](./permissions.md).
 
 ## Ваши тикеты как задачи
@@ -100,7 +106,7 @@ linear work issues comments create ENG-12 --text "Fixed in the next release"
 Чтобы следить за чужим тикетом, сделайте его своей задачей вручную:
 
 ```sh
-linear work issues assign ENG-15 --due 2026-12-01
+lnr work issues assign ENG-15 --due 2026-12-01
 ```
 
 В Linear это ничего не меняет. Каждый `sync` держит ключ и заголовок задачи актуальными.
@@ -110,17 +116,24 @@ linear work issues assign ENG-15 --due 2026-12-01
 `sync` копирует документы Linear только из проектов, которые вы выбрали:
 
 ```sh
-linear work folders add linear:all                    # the documents of every project
-linear work folders add linear:elsewhere              # documents outside any project
-linear work sync
-linear work documents list
-linear work search "release checklist"
-linear work changes --since 7d                        # documents added, changed or removed
+lnr work folders add linear:all                    # the documents of every project
+lnr work folders add linear:elsewhere              # documents outside any project
+lnr work sync
+lnr work documents list
+lnr work search "release checklist"
+lnr work changes --since 7d                        # documents added, changed or removed
 ```
 
 `folders add` принимает и id одного проекта, а `folders remove` перестает копировать проект. `search` находит
 документы по словам, а после индексации и по смыслу. `documents show` печатает один документ, а
 `documents export --output release.md` записывает его в файл Markdown.
+
+`documents create` создает документ в Linear и отвечает ссылкой на него. `documents update` заменяет его текст или
+заголовок:
+
+```sh
+lnr work documents create --title "Release notes" --project billing --text - < notes.md
+```
 
 ## Вывод для скриптов
 
@@ -130,16 +143,16 @@ linear work changes --since 7d                        # documents added, changed
 
 ## Агенты
 
-`linear skill install` кладет навык инструмента туда, где его ищут Claude Code, Codex, Gemini CLI и OpenClaw. Агент с
-терминалом потом сам запускает `linear`. `linear skill install --for hermes` еще и добавляет эту папку в настройки
+`lnr skill install` кладет навык инструмента туда, где его ищут Claude Code, Codex, Gemini CLI и OpenClaw. Агент с
+терминалом потом сам запускает `lnr`. `lnr skill install --for hermes` еще и добавляет эту папку в настройки
 Hermes Agent, поэтому простой `skill install` Hermes не трогает.
 
 Приложение без терминала, например Claude Desktop или Cursor, подключается через MCP. `mcp config` печатает запись,
 которую нужно вставить в его настройки, а `mcp add` так же настраивает Claude Code или Codex:
 
 ```sh
-linear work mcp config                                # the entry for Claude Desktop, Cursor and others
-linear work mcp add claude-code --allow-writes        # or codex
+lnr work mcp config                                # the entry for Claude Desktop, Cursor and others
+lnr work mcp add claude-code --allow-writes        # or codex
 ```
 
 Через MCP у терминала никого нет, чтобы ответить, поэтому запись на уровне `ask` выполняется. Прочитайте

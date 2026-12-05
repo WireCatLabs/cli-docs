@@ -2,7 +2,7 @@
 title: "Permisos"
 ---
 
-Deja que un agente de IA trabaje con tus incidencias de Linear a través de `linear` y conserva la última palabra sobre
+Deja que un agente de IA trabaje con tus incidencias de Linear a través de `lnr` y conserva la última palabra sobre
 lo que cambia. Una clave con acceso **Write** puede cambiar todo lo que puede tu usuario de Linear, así que sin tus
 propios límites un agente podría hacer lo mismo.
 
@@ -12,7 +12,7 @@ valen digan lo que digan los ajustes.
 
 Cada comando tiene una clave de permiso, su nombre como `issues.update` o `api.issue-delete`, o un grupo como `api`,
 donde gana la clave más larga. Cada clave tiene un nivel: `deny`, `readonly`, `ask` o `allow`.
-`linear work config set` los pone, y `--dry-run` muestra qué claves comprueba un comando.
+`lnr work config set` los pone, y `--dry-run` muestra qué claves comprueba un comando.
 
 **En esta página:**
 
@@ -32,9 +32,9 @@ donde gana la clave más larga. Cada clave tiene un nivel: `deny`, `readonly`, `
 | `allow` | El comando se ejecuta sin preguntar. |
 
 ```sh
-linear work config set permissions.api readonly        # every api operation reads, none writes
-linear work config set permissions.issues.update deny  # no changes to issues on this profile
-linear work config show                                # each key with its level and where it came from
+lnr work config set permissions.api readonly        # every api operation reads, none writes
+lnr work config set permissions.issues.update deny  # no changes to issues on this profile
+lnr work config show                                # each key with its level and where it came from
 ```
 
 Un rechazo es `permission_error` (código de salida 5) y nombra la clave. No significa que el inicio de sesión esté roto.
@@ -46,7 +46,7 @@ ejecutes tú en una terminal.
 
 | Clave | Nivel integrado | Por qué |
 |---|---|---|
-| `issues.assign-others` | `deny` | Asignar una incidencia a alguien que no seas tú espera a que lo permitas. |
+| `issues.assign-others` | `deny` | Asignar una incidencia a alguien que no seas tú espera a que lo permitas, también a través de `api`. |
 | `api.<operation>` que borra o archiva, como `api.issue-delete` | `ask` | También comprueba `linear.delete`. |
 | `linear.delete` | `ask` | Una clave para todo borrado y archivado. Ponla en `deny` para detenerlos todos. |
 | Cualquier otro comando, incluidos `issues create`, `issues update` e `issues comments create` | `allow` | |
@@ -60,16 +60,16 @@ Una escritura de incidencia también comprueba la clave `api` de la operación d
 `--dry-run` nombra cada clave que comprueba un comando, con su nivel, y no envía nada:
 
 ```sh
-linear work issues update ENG-12 --assignee anna@example.com --dry-run
+lnr work issues update ENG-12 --assignee anna@example.com --dry-run
 ```
 
 Cualquiera de estas opciones mantiene las escrituras bajo tu control:
 
 - **Una clave Read.** Crea la clave de Linear solo con acceso **Read**, como muestra la [instalación](./installation.md).
   Entonces el propio Linear rechaza toda escritura.
-- **`api` en `readonly`.** `linear work config set permissions.api readonly`. Todas las lecturas siguen funcionando, y
+- **`api` en `readonly`.** `lnr work config set permissions.api readonly`. Todas las lecturas siguen funcionando, y
   toda escritura se rechaza: los comandos de incidencias envían a través de las mismas operaciones.
-- **Sin borrados.** `linear work config set permissions.linear.delete deny` detiene todo borrado y deja las demás
+- **Sin borrados.** `lnr work config set permissions.linear.delete deny` detiene todo borrado y deja las demás
   escrituras como están.
 
 ## Agentes y MCP

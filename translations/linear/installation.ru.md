@@ -4,7 +4,7 @@ title: "Установка"
 
 Подключите рабочее пространство Linear один раз, и дальше ИИ-агент отвечает о ваших тикетах, а вам не нужно
 вставлять их в чат. Linear пускает программу только по персональному API-ключу, который вы создаете в настройках
-Linear. Создать ключ, установить `linear` и войти можно примерно за пять минут.
+Linear. Создать ключ, установить `lnr` и войти можно примерно за пять минут.
 
 Когда все готово, агент на этом компьютере читает копию ваших тикетов, проектов и комментариев, даже без интернета, и
 меняет тикеты в пределах вашего ключа и ваших разрешений.
@@ -34,8 +34,8 @@ Linear. Создать ключ, установить `linear` и войти м�
 
 ```sh
 npm install -g @wirecat/linear-cli
-linear work session start
-linear work sync
+lnr work session start
+lnr work sync
 ```
 
 <a id="what-you-need" />
@@ -73,12 +73,12 @@ Desktop еще и дает вашим ИИ-агентам навык инстр�
 
 ## В терминале
 
-Установите `linear` один раз на каждый компьютер, где с ним работаете вы или агент:
+Установите `lnr` один раз на каждый компьютер, где с ним работаете вы или агент:
 
 ```sh
 npm install -g @wirecat/linear-cli
-linear --version
-linear doctor
+lnr --version
+lnr doctor
 ```
 
 `doctor` не ходит в сеть и не открывает связку ключей. Он показывает версию, где лежат настройки, какие есть профили и
@@ -88,7 +88,7 @@ linear doctor
 к MCP-серверам, работает с инструментом по MCP, как показано в разделе [как пользоваться](./usage.md#agents).
 
 ```sh
-linear skill install
+lnr skill install
 ```
 
 <a id="sign-in" />
@@ -99,7 +99,7 @@ linear skill install
 для аккаунта. Войдите в профиль с ключом:
 
 ```sh
-linear work session start
+lnr work session start
 ```
 
 Команда спрашивает ключ и не показывает его на экране, или читает его из stdin, но никогда не берет аргументом.
@@ -111,9 +111,9 @@ linear work session start
 ## Проверьте, что все работает
 
 ```sh
-linear work session status --check
-linear work sync
-linear work issues list type:started
+lnr work session status --check
+lnr work sync
+lnr work issues list type:started
 ```
 
 `session status --check` спрашивает у Linear, чей это ключ. `sync` копирует пространство, а `issues list` показывает
@@ -123,7 +123,7 @@ linear work issues list type:started
 
 ## Выход
 
-`linear work session end` забывает ключ на этом компьютере. Сам ключ в Linear остается действующим, пока вы не
+`lnr work session end` забывает ключ на этом компьютере. Сам ключ в Linear остается действующим, пока вы не
 отзовете его на той же странице настроек.
 
 Дальше: [как пользоваться](./usage.md).

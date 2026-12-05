@@ -2,7 +2,7 @@
 title: "Разрешения"
 ---
 
-Пусть ИИ-агент работает с вашими тикетами в Linear через `linear`, а решение о том, что он меняет, остается за вами.
+Пусть ИИ-агент работает с вашими тикетами в Linear через `lnr`, а решение о том, что он меняет, остается за вами.
 Ключ с доступом **Write** может изменить все, что может ваш пользователь Linear, поэтому без ваших собственных
 ограничений агент мог бы сделать то же самое.
 
@@ -12,7 +12,7 @@ title: "Разрешения"
 
 У каждой команды есть ключ разрешения, ее имя, например `issues.update` или `api.issue-delete`, или группа, например
 `api`, и более длинный ключ побеждает. У каждого ключа есть уровень: `deny`, `readonly`, `ask` или `allow`. Уровни
-задаются через `linear work config set`, а `--dry-run` показывает, какие ключи проверяет команда.
+задаются через `lnr work config set`, а `--dry-run` показывает, какие ключи проверяет команда.
 
 **На этой странице:**
 
@@ -32,9 +32,9 @@ title: "Разрешения"
 | `allow` | Команда выполняется без вопроса. |
 
 ```sh
-linear work config set permissions.api readonly        # every api operation reads, none writes
-linear work config set permissions.issues.update deny  # no changes to issues on this profile
-linear work config show                                # each key with its level and where it came from
+lnr work config set permissions.api readonly        # every api operation reads, none writes
+lnr work config set permissions.issues.update deny  # no changes to issues on this profile
+lnr work config show                                # each key with its level and where it came from
 ```
 
 Отказ это `permission_error` (код выхода 5), и он называет ключ. Он не значит, что вход сломан.
@@ -46,7 +46,7 @@ linear work config show                                # each key with its level
 
 | Ключ | Встроенный уровень | Почему |
 |---|---|---|
-| `issues.assign-others` | `deny` | Назначить тикет кому-то кроме вас можно только после вашего разрешения. |
+| `issues.assign-others` | `deny` | Назначить тикет кому-то кроме вас можно только после вашего разрешения, в том числе через `api`. |
 | `api.<operation>`, которая удаляет или архивирует, например `api.issue-delete` | `ask` | Она проверяет еще `linear.delete`. |
 | `linear.delete` | `ask` | Один ключ для любого удаления и архивирования. Поставьте `deny`, чтобы остановить их все. |
 | Любая другая команда, включая `issues create`, `issues update` и `issues comments create` | `allow` | |
@@ -60,16 +60,16 @@ linear work config show                                # each key with its level
 `--dry-run` называет каждый ключ, который проверяет команда, с его уровнем, и ничего не отправляет:
 
 ```sh
-linear work issues update ENG-12 --assignee anna@example.com --dry-run
+lnr work issues update ENG-12 --assignee anna@example.com --dry-run
 ```
 
 Записи останутся за вами при любом из этих вариантов:
 
 - **Ключ Read.** Создайте ключ Linear только с доступом **Read**, как показывает [установка](./installation.md).
   Тогда любую запись отклоняет сам Linear.
-- **`api` на `readonly`.** `linear work config set permissions.api readonly`. Все чтение работает, а любая запись
+- **`api` на `readonly`.** `lnr work config set permissions.api readonly`. Все чтение работает, а любая запись
   отклоняется: команды тикетов отправляют через те же операции.
-- **Без удалений.** `linear work config set permissions.linear.delete deny` останавливает любое удаление и оставляет
+- **Без удалений.** `lnr work config set permissions.linear.delete deny` останавливает любое удаление и оставляет
   остальную запись как есть.
 
 ## Агенты и MCP

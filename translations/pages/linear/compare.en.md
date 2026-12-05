@@ -2,9 +2,9 @@
 title: "Compared with other tools"
 ---
 
-`linear` is a command line and an MCP server for Linear: issues, projects, milestones, documents, teams, workflow states, labels and comments.
+`lnr` is a command line and an MCP server for Linear: issues, projects, milestones, documents, teams, workflow states, labels and comments.
 This page puts it next to the other tools that let an AI agent read and change Linear, so you can see which one fits
-your job. The marks for `linear` come from its release, its commands and its documentation, checked on
+your job. The marks for `lnr` come from its release, its commands and its documentation, checked on
 4 December 2026 against linear-cli 0.9.0, not against a live workspace. They are checked again at each release. The
 marks for the other tools come from their own documentation and source, linked in the table: schpet/linear-cli
 checked on 4 December 2026 against its 4.0.0 release and Linear MCP on 4 December 2026, the others on 19 November 2026, and their documents, milestone and due-date rows on 4
@@ -17,7 +17,8 @@ The tools:
 - **[Linear MCP](https://linear.app/docs/mcp)**: Linear's official MCP server, run by Linear at `mcp.linear.app`. You
   connect an AI app to it and sign in to Linear in the browser.
 - **[schpet/linear-cli](https://github.com/schpet/linear-cli)**: the most starred open-source Linear command line (1,068
-  stars, changed on 3 December 2026). Its command is also `linear`. It works next to git and jj: it starts an issue
+  stars, changed on 3 December 2026). Its command is `linear`, the name WireCat's tool had before `lnr`. It works
+  next to git and jj: it starts an issue
   on a new branch and opens a pull request for it.
 - **[linearis](https://github.com/linearis-oss/linearis)**: a Linear command line made for AI agents, with JSON
   output only (267 stars, changed on 28 October 2026). It covers the operations of daily work, not the whole API.
@@ -74,7 +75,7 @@ Notes on the Linear MCP column:
   projects, comments and documents, and its example asks it to organize issues into milestones. The marks follow
   that page and [Linear's changelog](https://linear.app/changelog).
 
-Notes on the `linear` column:
+Notes on the `lnr` column:
 
 - **Sign-in.** A personal API key acts with the rights of the Linear user who made it. `session start` reads it from
   stdin or a hidden prompt, never from an argument, and checks it with Linear before it keeps it. It is kept in the
@@ -90,7 +91,7 @@ Notes on the `linear` column:
   are named by name, not by id. Each write checks its own permission key, and `--dry-run` shows what it would send.
 - **Due dates.** `issues list due:2026-12-10` lists the issues due that day, and `due:2026-12-01..2026-12-05` those
   due in a range.
-- **The api group.** `linear <profile> api` has one command for each query and mutation of Linear's GraphQL schema,
+- **The api group.** `lnr <profile> api` has one command for each query and mutation of Linear's GraphQL schema,
   each with its own flags and help. `api list` names them all.
 - **Your task.** After each `sync`, every open issue assigned to you is a WireCat task, titled with the issue's key
   and title, and it closes when the issue is done, canceled or goes to someone else. `issues assign ENG-12` makes any
@@ -119,4 +120,4 @@ Notes on the `linear` column:
 - **mcp-linear**: an agent works only over MCP and should reach areas such as webhooks, customers, templates and
   project updates through tools with their own names.
 
-If `linear` fits, start with [installation](./installation.md). To use it with an agent, see [usage](./usage.md).
+If `lnr` fits, start with [installation](./installation.md). To use it with an agent, see [usage](./usage.md).

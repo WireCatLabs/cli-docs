@@ -4,7 +4,7 @@ title: "Instalación"
 
 Conecta tu espacio de trabajo de Linear una vez y, desde entonces, tu agente de IA responde sobre tus incidencias sin
 que tengas que pegarlas en el chat. Linear solo deja entrar a un programa con una clave de API personal que creas en
-sus ajustes. Crear la clave, instalar `linear` e iniciar sesión lleva unos cinco minutos.
+sus ajustes. Crear la clave, instalar `lnr` e iniciar sesión lleva unos cinco minutos.
 
 Al terminar, el agente de este ordenador lee una copia de tus incidencias, proyectos y comentarios, incluso sin
 internet, y cambia incidencias dentro de lo que permiten tu clave y tus permisos.
@@ -34,8 +34,8 @@ un terminal con npm. En los dos casos necesitas una clave de API personal.
 
 ```sh
 npm install -g @wirecat/linear-cli
-linear work session start
-linear work sync
+lnr work session start
+lnr work sync
 ```
 
 <a id="what-you-need" />
@@ -73,12 +73,12 @@ Desktop también da a tus agentes de IA la skill de la herramienta, así que pue
 
 ## En un terminal
 
-Instala `linear` una vez en cada ordenador donde lo uses tú o un agente:
+Instala `lnr` una vez en cada ordenador donde lo uses tú o un agente:
 
 ```sh
 npm install -g @wirecat/linear-cli
-linear --version
-linear doctor
+lnr --version
+lnr doctor
 ```
 
 `doctor` no usa la red ni abre el llavero. Muestra la versión, dónde están los ajustes, qué perfiles existen y si otros
@@ -88,7 +88,7 @@ Da a tu agente de terminal la skill de la herramienta, la guía breve de sus com
 servidores MCP usa la herramienta por MCP, como explica [úsalo](./usage.md#agents).
 
 ```sh
-linear skill install
+lnr skill install
 ```
 
 <a id="sign-in" />
@@ -99,7 +99,7 @@ Un perfil es el nombre que eliges para una cuenta de Linear, como `work`. Es la 
 usa una cuenta. Inicia sesión en el perfil con tu clave:
 
 ```sh
-linear work session start
+lnr work session start
 ```
 
 El comando pide la clave sin mostrarla, o la lee de stdin, nunca como argumento. Primero Linear comprueba la clave.
@@ -111,9 +111,9 @@ ningún llavero.
 ## Comprueba que funciona
 
 ```sh
-linear work session status --check
-linear work sync
-linear work issues list type:started
+lnr work session status --check
+lnr work sync
+lnr work issues list type:started
 ```
 
 `session status --check` pregunta a Linear de quién es la clave. `sync` copia el espacio de trabajo e `issues list`
@@ -123,7 +123,7 @@ muestra desde la copia las incidencias en curso.
 
 ## Cierra la sesión
 
-`linear work session end` olvida la clave en este ordenador. La clave sigue siendo válida en Linear hasta que la
+`lnr work session end` olvida la clave en este ordenador. La clave sigue siendo válida en Linear hasta que la
 revoques en la misma página de ajustes.
 
 Siguiente: [úsalo](./usage.md).

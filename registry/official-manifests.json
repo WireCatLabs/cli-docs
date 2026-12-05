@@ -530,10 +530,10 @@
     }
   },
   "linear": {
-    "version": "0.8.3",
-    "manifestSha256": "34c955aac9fc312498e5e233c9e1ef007a58d7c1a6cb7ff926d334913559e898",
-    "bin": "wcat-linear",
-    "bins": ["linear", "wcat-linear"],
+    "version": "0.10.0",
+    "manifestSha256": "ac9d1d452dffc411208964c3215840203ea1b5dc224270eae5999072e1d8e132",
+    "bin": "wcat-lnr",
+    "bins": ["linear", "lnr", "wcat-linear", "wcat-lnr"],
     "desktop": {
       "tagline": "Linear issues and projects in your local WireCat store",
       "profiles": {

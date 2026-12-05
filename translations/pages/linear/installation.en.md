@@ -4,7 +4,7 @@ title: "Install"
 
 Connect your Linear workspace once, and from then on your AI agent answers about your issues without you pasting
 them into the chat. Linear lets a program in only with a personal API key that you make in Linear's settings. Making
-the key, installing `linear` and signing in take about five minutes.
+the key, installing `lnr` and signing in take about five minutes.
 
 When you finish, the agent on this computer reads a copy of your issues, projects and comments, even without the
 internet, and changes issues as far as your key and your permissions allow.
@@ -32,8 +32,8 @@ with npm. Either way you need one personal API key.
 
 ```sh
 npm install -g @wirecat/linear-cli
-linear work session start
-linear work sync
+lnr work session start
+lnr work sync
 ```
 
 ## What you need
@@ -63,12 +63,12 @@ Desktop also gives your AI agents the tool's skill, so you can skip the rest of 
 
 ## In a terminal
 
-Install `linear` once on each computer where you or an agent use it:
+Install `lnr` once on each computer where you or an agent use it:
 
 ```sh
 npm install -g @wirecat/linear-cli
-linear --version
-linear doctor
+lnr --version
+lnr doctor
 ```
 
 `doctor` needs no network and opens no keyring. It shows the version, where settings live, the profiles that exist,
@@ -78,7 +78,7 @@ Give your terminal agent the tool's skill, the short guide to its commands. An a
 the tool over MCP instead, as [use it](./usage.md#agents) shows.
 
 ```sh
-linear skill install
+lnr skill install
 ```
 
 ## Sign in
@@ -87,7 +87,7 @@ A profile is a name you choose for one Linear account, such as `work`. It is the
 an account. Sign the profile in with your key:
 
 ```sh
-linear work session start
+lnr work session start
 ```
 
 The command asks for the key without showing it, or reads it from stdin, never as an argument. Linear checks the key
@@ -97,9 +97,9 @@ works.
 ## Check that it works
 
 ```sh
-linear work session status --check
-linear work sync
-linear work issues list type:started
+lnr work session status --check
+lnr work sync
+lnr work issues list type:started
 ```
 
 `session status --check` asks Linear whose key it is. `sync` copies the workspace, and `issues list` shows the issues in
@@ -107,7 +107,7 @@ progress from the copy.
 
 ## Sign out
 
-`linear work session end` forgets the key on this computer. The key itself stays valid in Linear until you revoke it
+`lnr work session end` forgets the key on this computer. The key itself stays valid in Linear until you revoke it
 in the same settings page.
 
 Next: [use it](./usage.md).

@@ -70,14 +70,16 @@ export async function captureContract(
   const { env } = createSandbox("discovery")
   const binary = join(
     packageRoot,
-    typeof installed.bin === "string" ? installed.bin : (installed.bin[tool.name] ?? Object.values(installed.bin)[0]),
+    typeof installed.bin === "string"
+      ? installed.bin
+      : (installed.bin[tool.command ?? tool.name] ?? Object.values(installed.bin)[0]),
   )
   const raw = execFileSync(
     process.execPath,
     ["--import", join(root, "scripts/discovery-offline.mjs"), binary, "commands", "--json"],
     { env, encoding: "utf8", timeout: 30000, maxBuffer: 15_000_000 },
   )
-  const program = discoveryContract(JSON.parse(raw), tool.name)
+  const program = discoveryContract(JSON.parse(raw), tool.command ?? tool.name)
   mkdirSync(target, { recursive: true })
   writeFileSync(
     join(target, `${tool.name}.json`),
