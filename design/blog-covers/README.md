@@ -26,7 +26,9 @@ node design/blog-covers/render.mjs wirecat-desktop-0-7 0.7 box 226,60,1179,656 \
 A post about one feature, not a Desktop version, puts its topic where «Desktop» and the version go, so it does not
 look like the release post next to it in the list. `--word` takes the small line in en, ru and es. The big line is the
 second argument and shrinks to fit when it is longer than a version. `--accent green` swaps the violet for the site's
-green. The screenshot path may be absolute.
+green, `--accent amber` for amber and `--accent blue` for light blue, so two feature posts next to each other in the list differ. The screenshot
+path may be absolute. When no Desktop screen shows the feature, a terminal window with made-up output works too
+(`people-joined-by-name`).
 
 ```sh
 node design/blog-covers/render.mjs whats-new-calls "→ CRM" box 250,55,1222,457 \

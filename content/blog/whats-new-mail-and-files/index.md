@@ -1,7 +1,7 @@
 ---
 title: "Search only reads, and mail knows all your addresses"
 description: "Search in tg and mail no longer changes your archive, mail counts all your own addresses as yours, and Word and Excel files in Google Drive can be edited in place with history."
-date: 2026-12-14
+date: 2026-12-18
 tags: [release-notes, cli]
 cover: ./cover.jpg
 coverAlt: "A closed grey archive box with a brass magnifying glass on its lid, a bundle of envelopes in violet, beige and grey tied with one violet ribbon, and a sheet of paper under translucent tracing paper with a pencil on top"
@@ -72,12 +72,11 @@ files notes links add telegram:'Kai Sample' ~/Notes/People/Kai.md
 
 - **Zoom transcripts** are read up to 100 MiB, up from 10 MiB.
 - **The agent server for mail and Zoom starts from WireCat Desktop**, from the tool's page.
-- **`search meetings`** in zm finds a meeting by its title and by a participant's name.
 - **`files doctor`** checks notes folders again, for example a folder that's gone missing or two folders that overlap.
 
 ## Get it
 
-WireCat Desktop updates the tools itself, and starting the mail and Zoom servers from it came in Desktop 0.10. In a terminal, each tool has its own command.
+In WireCat Desktop click **Update all** on the Tools page, and starting the mail and Zoom servers from it came in Desktop 0.10. In a terminal, each tool has its own command.
 
 ```sh
 tg upgrade
