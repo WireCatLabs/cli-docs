@@ -1,7 +1,7 @@
 ---
 title: "Search tells you which months it is missing, and finds more"
 description: "WireCat search shows which months of your chats and mail are synced, reads a query the same way in mail, notes and memories, stops counting bots as people to answer, and no longer tries to send telemetry to Microsoft."
-date: 2026-12-09
+date: 2026-12-14
 tags: [release-notes, search, security]
 cover: ./cover.jpg
 coverAlt: "A long wooden cabinet with a row of card index drawers. Most are full of cards, but the first two on the left are open and empty. In front, a small tin toy robot sits apart from a stack of handwritten letters."
@@ -39,7 +39,7 @@ Your agent sees it too. The wcat skill now tells it to check these dates before 
 
 **Find a Zoom meeting by its title or a participant.** `zm personal search meetings 'miner'` finds the meeting AsicMinerValue, and part of a surname finds a meeting with that person, when they are linked to a person card.
 
-These rules are in wcat, mail, files and zm already. tg and wa's own message search doesn't have them yet, but `wcat search all` searches the same messages the new way. The contacts search in tg and wa now takes 1 or 2 letters, it used to refuse such a short query. How to write a query is on the [Search](/en/docs/search) page.
+These rules are in wcat, mail, files and zm, and with their latest versions in tg and wa's own message search too. The contacts search in tg and wa now takes 1 or 2 letters, it used to refuse such a short query. How to write a query is on the [Search](/en/docs/search) page.
 
 ## Bots and strangers apart from people
 
@@ -57,7 +57,7 @@ Bots stay apart, as before, in `wcat bots list`.
 
 **ONNX Runtime telemetry is off.** Search by meaning runs on your computer with ONNX Runtime, a library from Microsoft. Once you downloaded the models (`models download`), the library turned on its own telemetry by default. It created a folder with a device id and an event queue, and tried to send events to a Microsoft server. I tested it with the network blocked, and in two 45 second runs the library tried to connect 8 times. WireCat tools now turn the telemetry off before the library loads, and the same test showed no folder and no connection.
 
-I ran it on Linux. On macOS the code is the same, and Windows I checked by reading the source only. Every WireCat tool has the fix except amo, which doesn't have it yet. The old memo doesn't have it either, so if you haven't moved to wcat yet, now is a good time. What was written and where it tried to go is in [the measurement on GitHub](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
+I ran it on Linux. On macOS the code is the same, and Windows I checked by reading the source only. Every WireCat tool has the fix. Only the old memo doesn't, so if you haven't moved to wcat yet, now is a good time. What was written and where it tried to go is in [the measurement on GitHub](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
 
 A folder written before the update stays until you delete it. On Linux it is `~/.cache/Microsoft/DeveloperTools/.onnxruntime/`, on macOS `~/Library/Application Support/Microsoft/DeveloperTools/.onnxruntime/`. Any program with ONNX Runtime creates the same folder, so yours may not come from WireCat.
 

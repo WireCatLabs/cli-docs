@@ -1,7 +1,7 @@
 ---
 title: "El índice que SQLite no quería usar: por qué una búsqueda de 3 letras leía 45 MB del disco"
 description: "Con la caché fría, una búsqueda de 3 letras en WireCat tardaba casi un segundo, y la de personas hasta 11 segundos. El tiempo en mi portátil mentía, así que medí los bytes leídos del disco, encontré con un bisect un solo commit y aprendí que SQLite nunca elige por sí mismo un índice que empieza por el rowid."
-date: 2026-12-11
+date: 2026-12-10
 tags: [search, benchmarks, cli]
 cover: ./cover.jpg
 coverAlt: "Un disco duro abierto con escarcha en los bordes y una larga cinta de papel perforada que sale de él y se amontona. Al lado, una caja de fichero de madera con una llave de latón en la cerradura, sin tocar y con polvo en la tapa."
@@ -121,13 +121,13 @@ Hasta que se construyen los índices, la base se lee más o menos como antes de 
 
 ## Qué hacer
 
-Actualiza wcat con `wcat upgrade` (hace falta la 3.7 o más nueva, ahora es la 3.10) y ejecuta una vez:
+Actualiza wcat con `wcat upgrade` (hace falta la 3.7 o más nueva) y ejecuta una vez:
 
 ```sh
 wcat store migrate
 ```
 
-Si no lo haces, el siguiente `wcat sync` construye los índices, solo que hasta entonces una búsqueda en frío lee tanto como antes. Y en Desktop 0.12 prueba Ctrl+Alt+Shift+Space y las 3 primeras letras de alguien con quien hablaste hace poco.
+Si no lo haces, los índices se construyen igual más tarde, solo que hasta entonces una búsqueda en frío lee tanto como antes. Y en Desktop 0.12 prueba Ctrl+Alt+Shift+Space y las 3 primeras letras de alguien con quien hablaste hace poco.
 
 ## Lo que no medí
 

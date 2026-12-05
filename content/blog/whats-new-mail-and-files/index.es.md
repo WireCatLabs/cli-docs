@@ -1,7 +1,7 @@
 ---
 title: "La búsqueda solo lee, y el correo conoce todas tus direcciones"
 description: "Buscar en tg y en el correo ya no cambia tu archivo, el correo cuenta como tuyas todas tus direcciones, y los archivos de Word y Excel en Google Drive se editan en su sitio con historial."
-date: 2026-12-14
+date: 2026-12-18
 tags: [release-notes, cli]
 cover: ./cover.jpg
 coverAlt: "Una caja de archivo gris cerrada con una lupa de latón sobre la tapa, un fajo de sobres de varios colores atado con una sola cinta violeta y una hoja de papel bajo un papel de calco translúcido con un lápiz encima"
@@ -72,12 +72,11 @@ files notes links add telegram:'Lucía Ortega' ~/Notes/People/Lucia.md
 
 - **Las transcripciones de Zoom** se leen hasta 100 MiB, antes 10 MiB.
 - **El servidor para agentes del correo y de Zoom se inicia desde WireCat Desktop**, en la página de la herramienta.
-- **`search meetings`** en zm encuentra una reunión por su título y por el nombre de un participante.
 - **`files doctor`** vuelve a revisar las carpetas de notas, por ejemplo una carpeta que ya no existe o dos que se solapan.
 
 ## Cómo conseguirlo
 
-WireCat Desktop actualiza las herramientas solo, e iniciar los servidores del correo y de Zoom desde él llegó con Desktop 0.10. En una terminal, cada herramienta tiene su propio comando.
+En WireCat Desktop pulsa **Actualizar todo** en la página de herramientas, e iniciar los servidores del correo y de Zoom desde él llegó con Desktop 0.10. En una terminal, cada herramienta tiene su propio comando.
 
 ```sh
 tg upgrade

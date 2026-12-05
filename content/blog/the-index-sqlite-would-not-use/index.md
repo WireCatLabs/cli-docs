@@ -1,7 +1,7 @@
 ---
 title: "The index SQLite would not use: why a 3-letter search read 45 MB from the disk"
 description: "With a cold cache, a 3-letter search in WireCat took about a second, and the people search up to 11 seconds. Time on my laptop lied, so I measured bytes read from the disk, bisected it to one commit and learned that SQLite never picks an index that starts with the rowid on its own."
-date: 2026-12-11
+date: 2026-12-10
 tags: [search, benchmarks, cli]
 cover: ./cover.jpg
 coverAlt: "An opened hard disk with frost on its edges and a long perforated paper tape pulled out of it in a heap. Next to it a neat wooden card index box with a brass key in the lock stands untouched, with dust on its lid."
@@ -121,13 +121,13 @@ Until the indexes are built, the store reads about as before all of this, 50.2 M
 
 ## What to do
 
-Update wcat with `wcat upgrade` (you need 3.7 or newer, it's 3.10 now) and run once:
+Update wcat with `wcat upgrade` (you need 3.7 or newer) and run once:
 
 ```sh
 wcat store migrate
 ```
 
-If you don't, the next `wcat sync` builds the indexes, it's just that until then a cold search reads as much as it used to. And in Desktop 0.12, try Ctrl+Alt+Shift+Space and the first 3 letters of someone you wrote to recently.
+If you don't, the indexes still get built later, it's just that until then a cold search reads as much as it used to. And in Desktop 0.12, try Ctrl+Alt+Shift+Space and the first 3 letters of someone you wrote to recently.
 
 ## What I did not measure
 

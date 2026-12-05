@@ -329,7 +329,9 @@ Read: bitrix24:example.bitrix24.com, google-calendar:owner@northstar.example, te
 ```
 
 Su contacto del CRM se unió a su dirección de correo porque la dirección es la misma. La cuenta de Telegram se
-unió porque tú la vinculaste, por ejemplo con `tg personal contacts link`. Un nombre igual nunca une dos cuentas.
+unió porque tú la vinculaste, por ejemplo con `tg personal contacts link`. Un nombre de pila solo, como Alice aquí,
+nunca une a dos personas. Un mismo nombre y apellido sí: `wcat sync` une a esas personas, y `wcat people show` marca
+la unión con el `wcat people unmerge` que la deshace.
 
 **Una organización con empleados y clientes.** Tu propia empresa muestra a su gente y a sus clientes:
 

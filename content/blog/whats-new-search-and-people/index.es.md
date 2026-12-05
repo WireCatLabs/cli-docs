@@ -1,7 +1,7 @@
 ---
 title: "La búsqueda te dice qué meses le faltan, y encuentra más"
 description: "La búsqueda de WireCat muestra qué meses de tus chats y tu correo están sincronizados, lee una consulta igual en el correo, las notas y los recuerdos, deja de contar los bots como gente a la que responder y ya no intenta enviar telemetría a Microsoft."
-date: 2026-12-09
+date: 2026-12-14
 tags: [release-notes, search, security]
 cover: ./cover.jpg
 coverAlt: "Un mueble largo de madera con una fila de cajones de fichero. Casi todos están llenos de fichas, pero los dos primeros de la izquierda están abiertos y vacíos. Delante, un pequeño robot de hojalata está apartado de un montón de cartas escritas a mano."
@@ -39,7 +39,7 @@ Tu agente también lo ve. La skill de wcat ahora le dice que mire estas fechas a
 
 **Encuentra una reunión de Zoom por su título o por un participante.** `zm personal search meetings 'miner'` encuentra la reunión AsicMinerValue, y parte de un apellido encuentra una reunión con esa persona, si está vinculada a una ficha de persona.
 
-Estas reglas ya están en wcat, mail, files y zm. La búsqueda de mensajes propia de tg y wa todavía no las tiene, pero `wcat search all` busca en esos mismos mensajes de la forma nueva. La búsqueda de contactos en tg y wa ahora acepta 1 o 2 letras, antes rechazaba una consulta tan corta. Cómo escribir una consulta está en la página [Búsqueda](/es/docs/search).
+Estas reglas están en wcat, mail, files y zm, y con sus últimas versiones también en la búsqueda de mensajes propia de tg y wa. La búsqueda de contactos en tg y wa ahora acepta 1 o 2 letras, antes rechazaba una consulta tan corta. Cómo escribir una consulta está en la página [Búsqueda](/es/docs/search).
 
 ## Bots y desconocidos aparte de las personas
 
@@ -57,7 +57,7 @@ Los bots siguen aparte, como antes, en `wcat bots list`.
 
 **La telemetría de ONNX Runtime está apagada.** La búsqueda por significado funciona en tu ordenador con ONNX Runtime, una librería de Microsoft. Una vez descargados los modelos (`models download`), la librería encendía su propia telemetría por defecto. Creaba una carpeta con un id de dispositivo y una cola de eventos, e intentaba enviar eventos a un servidor de Microsoft. Lo probé con la red bloqueada, y en dos ejecuciones de 45 segundos la librería intentó conectarse 8 veces. Ahora las herramientas de WireCat apagan la telemetría antes de que se cargue la librería, y la misma prueba no mostró ni carpeta ni conexiones.
 
-Lo ejecuté en Linux. En macOS el código es el mismo, y Windows lo comprobé solo leyendo el código fuente. Todas las herramientas de WireCat tienen el arreglo menos amo, que todavía no lo tiene. Tampoco lo tiene el antiguo memo, así que si aún no te has pasado a wcat, es buen momento. Qué se escribía y adónde intentaba ir está en [la medición en GitHub](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md) (en inglés).
+Lo ejecuté en Linux. En macOS el código es el mismo, y Windows lo comprobé solo leyendo el código fuente. Todas las herramientas de WireCat tienen el arreglo. Solo el antiguo memo no lo tiene, así que si aún no te has pasado a wcat, es buen momento. Qué se escribía y adónde intentaba ir está en [la medición en GitHub](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md) (en inglés).
 
 La carpeta creada antes de la actualización se queda hasta que la borres. En Linux es `~/.cache/Microsoft/DeveloperTools/.onnxruntime/`, en macOS `~/Library/Application Support/Microsoft/DeveloperTools/.onnxruntime/`. Cualquier programa con ONNX Runtime crea la misma carpeta, así que la tuya puede no venir de WireCat.
 

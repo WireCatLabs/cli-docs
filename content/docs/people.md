@@ -320,7 +320,9 @@ Read: bitrix24:example.bitrix24.com, google-calendar:owner@northstar.example, te
 ```
 
 Her CRM contact joined her mail address because the address is the same. The Telegram account joined because you
-linked it, for example with `tg personal contacts link`. A matching name never joins two accounts.
+linked it, for example with `tg personal contacts link`. A first name alone, like Alice here, never joins two people.
+One first and last name does: `wcat sync` joins such people, and `wcat people show` marks the join with the
+`wcat people unmerge` that undoes it.
 
 **An organization with employees and customers.** Your own company shows its people and its customers:
 
