@@ -75,6 +75,9 @@ Slack дает программе доступ к сообщениям толь�
    [api.slack.com/apps](https://api.slack.com/apps): там список ваших приложений. Нажмите на название своего,
    **WireCat slk**. Если открылась страница **Installed apps**, это список приложений пространства, а не ваш:
    нажмите **Build** вверху.
+
+   ![Список Your Apps в Slack с приложением WireCat slk](/screenshots/slack/slack-app-your-apps.png)
+
 2. В меню приложения слева, в разделе **Features**, нажмите **OAuth & Permissions**. Адрес страницы выглядит так:
    api.slack.com/apps/A0123456789/oauth. Slack может открыть ту же страницу и по адресу
    app.slack.com/app-settings/T0123456789/A0123456789/oauth.
