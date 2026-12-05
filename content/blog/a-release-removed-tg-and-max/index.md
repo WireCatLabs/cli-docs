@@ -15,24 +15,24 @@ If your own scripts and CLIs run on a schedule, after this post a failed job wil
 - how to make any failed systemd job report itself
 - how not to miss posts when the schedule runs on timers and CI
 
-Every day at 18:00 Madrid time a digest timer starts on my laptop. It looks at what WireCat tools reached npm, Claude writes a short text about it, the text goes to Discord, and the Russian text for Telegram and a short one for X landed in my Telegram Saved Messages, so I could check and post them. And the site plans a post every day or every other day since December. All of this runs on systemd timers.
+Every day at 18:00 Madrid time a digest timer starts on my laptop. It looks at what WireCat tools reached npm, Claude writes a short text about it, the text goes to Discord, and the Russian text for Telegram and a short one for X landed in my Telegram Saved Messages, so I could check and post them. And the site plans a post every day or every other day from December. All of this runs on systemd timers.
 
 ## 4 failures in 5 days
 
-| Date | What failed | Why |
+| Day | What failed | Why |
 | --- | --- | --- |
-| 29 Nov | the digest went to Discord, the Telegram and X texts were lost | `spawnSync tg ENOENT`: the service's PATH had the nvm folder, and tg lived in the pnpm folder by then |
-| 1 Dec | the digest didn't run | `git pull` over ssh, and the ssh agent refused to sign |
-| 2 Dec | the digest didn't run | the same `git pull` hung, and systemd killed it after 30 minutes |
-| 3 Dec, at night | `max` and `tg` vanished | the max-cli 0.129.2 release reinstalled max through pnpm and got a 404 |
+| 1 | the digest went to Discord, the Telegram and X texts were lost | `spawnSync tg ENOENT`: the service's PATH had the nvm folder, and tg lived in the pnpm folder by then |
+| 3 | the digest didn't run | `git pull` over ssh, and the ssh agent refused to sign |
+| 4 | the digest didn't run | the same `git pull` hung, and systemd killed it after 30 minutes |
+| 5, at night | `max` and `tg` vanished | the max-cli 0.129.2 release reinstalled max through pnpm and got a 404 |
 
-The first one is the simplest. tg moved from the nvm folder to `~/.local/share/pnpm`, and a service's PATH is written when it is installed, so the service didn't see tg anymore. On 1 Dec I fixed the install, it now always adds the pnpm folder to PATH, and I installed the service again. But the system never said that Discord had the post while the Russian text was gone, it was only in the journal.
+The first one is the simplest. tg moved from the nvm folder to `~/.local/share/pnpm`, and a service's PATH is written when it is installed, so the service didn't see tg anymore. A couple of days later I fixed the install, it now always adds the pnpm folder to PATH, and I installed the service again. But the system never said that Discord had the post while the Russian text was gone, it was only in the journal.
 
-Rows 2 and 3 are the same `git pull`. The digest has its own copy of the repository and updates it before every run. It updated over ssh, and on 1 Dec the ssh agent just refused (`agent refused operation`). On 2 Dec the pull didn't answer at all and hung until systemd killed it at `TimeoutStartSec=30min`. Both days there was no digest.
+Rows 2 and 3 are the same `git pull`. The digest has its own copy of the repository and updates it before every run. It updated over ssh, and the first time the ssh agent just refused (`agent refused operation`). The next day the pull didn't answer at all and hung until systemd killed it at `TimeoutStartSec=30min`. Both days there was no digest.
 
 ## How a release removed tg and max
 
-On 3 Dec at 00:56 UTC max-cli 0.129.2 was published. After publishing, the max-cli release script installs the new version globally, so my computer has the fresh max right away. 3 minutes later it ran `pnpm add -g @wirecat/max-cli@0.129.2` and got this:
+The next night, at 00:56 UTC, max-cli 0.129.2 was published. After publishing, the max-cli release script installs the new version globally, so my computer has the fresh max right away. 3 minutes later it ran `pnpm add -g @wirecat/max-cli@0.129.2` and got this:
 
 ```text
 Packages: +6 -5
@@ -51,7 +51,7 @@ If you install something globally right after `npm publish`, I'd do the same. On
 
 All 4 times systemd wrote the error to the journal, but nobody opened the journal, and from the outside a job with `Failed with result 'exit-code'` looks just like one that worked.
 
-On top of that, 3 Dec was the day of the site post about WireCat Desktop 0.12. It wasn't merged, so in the morning it wasn't on the site, and nothing reminded anyone either. The scheduled site Deploy failed the same day. The post was merged and went out only in the evening. Before the merge it was clear that we keep missing posts and announcements, and I decided to make posts go out on schedule.
+On top of that, the same day was the planned day of the site post about WireCat Desktop 0.12. It wasn't merged, so in the morning it wasn't on the site, and nothing reminded anyone either. The scheduled site Deploy failed the same day. The post was merged and went out only in the evening. Before the merge it was clear that we keep missing posts and announcements, and I decided to make posts go out on schedule.
 
 ## What reports itself now
 
@@ -61,7 +61,7 @@ On top of that, 3 Dec was the day of the site post about WireCat Desktop 0.12. I
 
 **Texts aren't lost anymore.** If Discord already has the post and Saved Messages failed, the Telegram and X texts are saved to `~/.local/state/wirecat-digest/telegram-<date>.md`, and the error message names that file.
 
-The very first real notice reached nobody. On 3 Dec at 17:00 Madrid time the posts check wanted to show a list that started with `- `, and `notify-send` read it as its own flag. And Telegram didn't get it, because tg wasn't back yet. Only the log line was left, with `NOT SENT` for both, so the log did exactly what it was added for. The fix is `--` before the title and the text, a classic.
+The very first real notice reached nobody. The same day at 17:00 Madrid time the posts check wanted to show a list that started with `- `, and `notify-send` read it as its own flag. And Telegram didn't get it, because tg wasn't back yet. Only the log line was left, with `NOT SENT` for both, so the log did exactly what it was added for. The fix is `--` before the title and the text, a classic.
 
 ## The post calendar and a Deploy that runs hours late
 
@@ -69,9 +69,9 @@ Posts now live in one table, `CALENDAR.md`, each with its date, its site PR and 
 
 A separate check reads the table. It looks at the site's main branch and at wirecat.dev itself and writes to me, for example when tomorrow's post isn't merged, or is merged but not on the site, or when it's time to post the teasers, and when the scheduled Deploy failed. The check publishes nothing, it only tells.
 
-At first it ran once a day, at 07:30. But the site's scheduled Deploy has a cron of 05:17 UTC, and from 27 Nov to 1 Dec it started at 15:05, 14:12, 14:15, 16:55 and 23:53 UTC. GitHub [doesn't promise](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) to start schedules on the minute, under load they are delayed, but this is up to 18 and a half hours late. With one check at 07:30 almost every post would look "merged but not on the site", and the teaser reminder would come a day late. So now there are 4 checks, at 07:30, 10:30, 14:30 and 18:30 Madrid time, and it writes only when its list changed that day. For a post that is merged but not out, it gives the command that starts a Deploy by hand.
+At first it ran once a day, at 07:30. But the site's scheduled Deploy has a cron of 05:17 UTC, and 5 days in a row it started at 15:05, 14:12, 14:15, 16:55 and 23:53 UTC. GitHub [doesn't promise](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) to start schedules on the minute, under load they are delayed, but this is up to 18 and a half hours late. With one check at 07:30 almost every post would look "merged but not on the site", and the teaser reminder would come a day late. So now there are 4 checks, at 07:30, 10:30, 14:30 and 18:30 Madrid time, and it writes only when its list changed that day. For a post that is merged but not out, it gives the command that starts a Deploy by hand.
 
-On 4 Dec it already worked. At 07:30 the check wrote that the day's post wasn't merged and that the scheduled Deploy had failed, and by 11 in the morning the post was on the site.
+The next day it already worked. At 07:30 the check wrote that the day's post wasn't merged and that the scheduled Deploy had failed, and by 11 in the morning the post was on the site.
 
 ## What I didn't check
 
