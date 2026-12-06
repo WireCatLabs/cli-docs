@@ -140,6 +140,7 @@ export const sidebarIcons = {
   "cli-contract": FileCode2,
   limits: Gauge,
   compare: ArrowRightLeft,
+  "compare-memory": ChartColumn,
   mirrors: ArrowRightLeft,
   mount: FolderOpen,
   replies: Reply,
