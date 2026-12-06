@@ -51,10 +51,15 @@ aplicación original. `wcat messages show <ref> --before-n 5 --after-n 5` añade
 `search all` busca en mensajes, correo, notas, eventos de calendario, negociaciones y leads del CRM,
 [datos de negocio](./business.md#find-it-again) y reuniones a la vez. Las negociaciones y los leads se encuentran por las palabras
 de su título, su empresa y sus contactos, por las notas, llamadas, correos y tareas que un CLI de CRM copió en ellos
-(con su ajuste `activities` activado) y por el texto de los archivos del CRM que descargó. Cuando el `sync --embed` del
-CLI de CRM creó sus vectores, también por el significado de esas actividades. Los campos personalizados del CRM no se
-buscan. `--only crm` busca solo en ellos. Las tareas no son un tipo que liste `search all`: cuando tareas abiertas
-tienen las palabras en su título o descripción, su `next` nombra `wcat tasks list <words>`, que las lista. Cuando los [`permissions`](./configuration.md#permissions) de wcat
+(con su ajuste `activities` activado) y por el texto de los archivos del CRM que descargó. Cuando el `sync` del
+CLI de CRM o `wcat sync` creó sus vectores, también por el significado de esas actividades. Los campos personalizados
+del CRM no se buscan. `--only crm` busca solo en ellos. Tus tareas se encuentran por las palabras de su título, su
+clave y su descripción, y los pagos, los movimientos bancarios, las tareas, las personas y las transcripciones de
+reuniones también por significado una vez que `wcat sync` los indexó. Un solo `wcat sync` indexa todos los tipos que
+guardó cualquier CLI de WireCat, incluidos los mensajes de tg, max, slk y wa, hasta su límite de tiempo; el campo
+`remaining` de su respuesta cuenta los fragmentos que aún no tienen vector, y 0 significa que todos los registros se
+encuentran por significado. `--only tasks` busca solo en las tareas. Cuando hay tareas abiertas con esas palabras,
+`next` también nombra `wcat tasks list <words>`, que las lista. Cuando los [`permissions`](./configuration.md#permissions) de wcat
 niegan `deals` o `leads`, `search all` los deja fuera y lo dice. Una pregunta sobre quién es alguien o cómo se
 relacionan las cosas se responde mejor primero con `wcat context person:<id>`, `wcat organizations context` o
 `wcat relationships list`, y después buscas las pruebas. Los eventos vienen de cada calendario

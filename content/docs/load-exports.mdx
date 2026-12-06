@@ -1,21 +1,21 @@
 ---
 title: "Load your exports"
-description: "Bring LinkedIn connections, Google contacts, calendars, WhatsApp and Telegram chats and your own tables into the local store, and find them with your agent."
+description: "Bring contacts, calendars, chats, mail, call logs and bank statements from other apps into the local store, and find them with your agent."
 ---
 
-Keep your contacts, chats and calendars from other apps on your computer, in one place your AI agent can search. Many
-apps give a tool no way to read your data, but almost every one lets you download a copy of it: an export. Load that
-copy once, and it stays searchable here, also after you leave the app.
+Keep your contacts, chats, calls and payments from other apps on your computer, in one place your AI agent can
+search. Many apps give a tool no way to read your data, but almost every one lets you download a copy of it: an
+export. Load that copy once, and it stays searchable here, also after you leave the app.
 
-You then find a LinkedIn connection by name and see where they work, read an old WhatsApp chat next to your Telegram
-messages, or learn who came to a meeting last spring. Your agent answers the same questions and shows which import
-each answer came from.
+You then find a LinkedIn connection by name and see where they work, read last year's Slack threads next to your
+Telegram messages, or check who called on the day a card payment went out. Your agent answers the same questions and
+shows which import each answer came from.
 
-Two command-line tools do the loading. `wcat`, the tool that searches across all your sources, reads the exports of
-LinkedIn, Google and WhatsApp, address books, calendars and tables you prepare yourself. `tg`, the Telegram tool,
-reads a Telegram Desktop export into your Telegram profile. Both read the files on your computer and send them
-nowhere. You need `wcat` installed ([installation](./wcat/installation.md)), and for Telegram a `tg` profile you have
-signed in to.
+`wcat`, the tool that searches across all your sources, loads most exports. A Telegram, Slack or Gmail export goes
+into that service's own tool instead (`tg`, `slk` or `mail`), so it joins the history that tool already keeps. Every
+tool reads the files on your computer and sends them nowhere. You need `wcat` installed
+([installation](./wcat/installation.md)), and for Telegram, Slack or Gmail a profile of that tool you have signed in
+to.
 
 **On this page:**
 
@@ -26,10 +26,14 @@ signed in to.
 5. [Calendar](#calendar)
 6. [WhatsApp chat](#whatsapp-chat)
 7. [Telegram](#telegram)
-8. [Your own tables](#your-own-tables)
-9. [A folder of tables](#a-folder-of-tables)
-10. [Find it afterwards](#find-it-afterwards)
-11. [Remove an import](#remove-an-import)
+8. [Slack](#slack)
+9. [Gmail](#gmail)
+10. [Phone call log](#phone-call-log)
+11. [Bank statement](#bank-statement)
+12. [Your own tables](#your-own-tables)
+13. [A folder of tables](#a-folder-of-tables)
+14. [Find it afterwards](#find-it-afterwards)
+15. [Remove an import](#remove-an-import)
 
 ## Short version
 
@@ -48,10 +52,16 @@ messenger's own account.
 | Calendar (`.ics`, or a `.zip` of them) | `wcat records import calendar-export.zip --account import:calendar` |
 | WhatsApp chat (`.txt` or its `.zip`) | `wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --account import:whatsapp --me 'Noor Haddad'` |
 | Telegram Desktop (`result.json`) | `tg personal import ~/Downloads/Telegram/result.json --yes` |
+| Slack workspace export (`.zip` or its folder) | `slk personal import ~/Downloads/acme-slack-export.zip --yes` |
+| Gmail from Google Takeout (`.mbox`) | `mail personal messages import ~/Takeout/Mail/gmail.mbox` |
+| Phone call log (`calls-….xml` or `.csv`) | `wcat records import calls-20261130.xml --account import:phone --region gb` |
+| Bank statement (OFX, QFX, QBO or `.csv`) | `wcat records import statement.ofx --account import:bank` |
 | Your own table (`.csv` or `.json`) | `wcat records import people.csv --type person --account import:crm` |
 | A folder of tables | `wcat records import ./crm-export --account import:crm` |
 
-Run `wcat records check` with the same arguments first, and `tg personal import` with `--dry-run` in place of `--yes`.
+Run `wcat records check` with the same arguments first, and `tg personal import` or `slk personal import` with
+`--dry-run` in place of `--yes`. The Gmail import has no check step: it only adds mail and never changes what you
+already have.
 `wcat` tells the kind of export from the file names and their first lines. When it cannot, add `--format`, such as
 `--format whatsapp`.
 
@@ -226,6 +236,104 @@ the files.
   profile that made it.
 - **Size.** A file up to 256 MB is read. Export a large chat on its own, or a shorter period, and load each file.
 
+## Slack
+
+**Get it.** A workspace owner or admin exports the workspace in Slack: **Admin** → **Workspace settings** →
+**Security** → **Import & export data** → **Export**, then chooses a date range. On the Free and Pro plans the export
+holds public channels only ([Slack Help](https://slack.com/help/articles/201658943-Export-your-workspace-data)).
+
+**Load it** into the Slack profile of that workspace. In these examples the profile is `personal`: put your own.
+
+```sh
+slk personal import ~/Downloads/acme-slack-export.zip --dry-run
+slk personal import ~/Downloads/acme-slack-export.zip --yes
+```
+
+`--dry-run` counts what it would add and skip, and changes nothing. `--yes` writes. Give the `.zip` as it came, or the
+folder you unpacked it into. Nothing connects to Slack.
+
+**What it becomes.** Channels, private channels, DMs and group DMs in your Slack history, kept the same way a sync
+keeps them, with threads, reactions and file details. Joins, topic changes and renames become chat events, and bot
+messages stay marked as bots. A message you already have stays as it is, and a second import or a later sync adds no
+copies.
+
+**Not kept.** The files themselves stay in Slack: they are named, and their links lose the access token the export
+puts in them. DMs, group DMs and private channels you are not in are skipped. A public channel you are not in is
+kept.
+
+- **Another workspace's export** is refused. The profile must have been signed in once, so `slk` knows who you are.
+- **Size.** A `.zip` over 2 GB is refused: unzip it and load the folder.
+
+## Gmail
+
+**Get it.** In [Google Takeout](https://takeout.google.com), choose **Mail** and create the export. Google emails a
+link to the archive ([Google Help](https://support.google.com/accounts/answer/3024190)). Inside it, the mail is one
+`.mbox` file.
+
+**Load it** into the `mail` profile of that Gmail address. In these examples the profile is `personal`:
+
+```sh
+mail personal messages import ~/Takeout/Mail/gmail.mbox
+mail personal messages import ~/Takeout/Mail/gmail.mbox --since-time 2015-01-01
+```
+
+The whole file is read in one run, and every 200 emails are saved as they are read. If a run stops early, run the same
+command again: mail already stored is not added twice. `--since-time` loads only mail received since that date, and
+`--max-messages 5000` stops after that many new emails.
+
+**What it becomes.** Mail in that profile's stored mail, next to what `mail` syncs. The export keeps Gmail's own ids,
+so an email that both the file and a sync bring is stored once.
+
+**Not kept.** Spam and Trash, and mail your mail rules skip. Mail missing from the file is never marked deleted.
+
+## Phone call log
+
+**Get it.** On an Android phone, the SMS Backup & Restore app backs up your calls to a `calls-….xml` file. Other
+phones and apps can save the call log as a `.csv` file.
+
+**Load it.** `--region` is the country for numbers written without `+`, as for contacts.
+
+```sh
+wcat records check calls-20261130.xml --account import:phone --region gb
+wcat records import calls-20261130.xml --account import:phone --region gb
+```
+
+**What it becomes.** One event per call: incoming, outgoing or missed, with its number, name, time and length. A
+voicemail, a rejected or a blocked call is a missed call with that word in its description. A backup that overlaps the
+last one adds nothing. `wcat events list event_type:call` lists the calls.
+
+- **Time.** The XML file holds each call's exact moment. A CSV file's times are read in your computer's zone, or in
+  `--timezone Europe/Madrid`. When its dates cannot tell whether the day or the month comes first, add
+  `--date-order dmy` or `--date-order mdy`.
+
+**Not kept.** A call from a hidden number has nothing to keep it by: it is left out, and `check` counts it.
+
+## Bank statement
+
+**Get it.** In your bank's online banking, download a statement as OFX (also called QFX or QBO) or as a `.csv` file.
+
+**Load it:**
+
+```sh
+wcat records check statement.ofx --account import:bank
+wcat records import statement.ofx --account import:bank
+```
+
+**What it becomes.** The bank account as a wallet, with only the last four digits of its number, and its
+transactions. Each transaction is a proposal that waits for you in `wcat review`: only the ones you confirm count in
+your totals. Search finds a transaction by its description, and `wcat transactions list` narrows them by wallet,
+status or category.
+
+- **OFX** names its accounts, currency and an id for each transaction, so a download that overlaps the last one adds
+  nothing.
+- **A CSV file** names no account: each file becomes the one account you give in `--account`. Load each card or
+  account into its own, such as `import:current` and `import:card`. The currency comes from a currency column, or
+  from `--currency EUR`; without either, the file is refused. Amounts with a decimal comma and columns split by `;`
+  are read as Spanish and German banks write them.
+
+**Not kept.** Balances. The payee comes only from a payee or counterparty column and is never guessed from the
+description.
+
 ## Your own tables
 
 A table you prepare in a spreadsheet works too: people, companies, messages, meetings, deals or documents, one kind
@@ -316,4 +424,16 @@ wcat records clear --account import:whatsapp --yes
 ```
 
 Without `--yes` it only counts what it would remove. A person you tagged or gave a task to, or one another source
-knows, stays. A Telegram export is part of your Telegram history, so it is not removed this way.
+knows, stays. People that the import joined by a name, an address or an account are split again, so a corrected
+export loaded afterwards starts clean. A link you or your agent made stays.
+
+A Telegram, Slack or Gmail export is part of that tool's history, so it is not removed this way. To load a corrected
+Slack export, for example one that gave colleagues the wrong names, remove the profile with its data, then set it up
+again and import the new file:
+
+```sh
+slk personal account remove --delete-data --yes
+```
+
+This removes everything the profile holds, the messages a sync saved too, and signs it out. The joins its names made
+go with it.

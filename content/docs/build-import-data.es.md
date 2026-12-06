@@ -407,8 +407,8 @@ wcat search all "Rental agreement" --only business --json
 - `records show` da los campos del presupuesto tal como llegaron, con el JSON anidado, y su vínculo con la
   negociación.
 - `search all --only business` busca en los títulos de facturas, pagos, pedidos, contratos, suscripciones, productos y
-  cuentas. Cada resultado nombra la fuente de la que vino. Las transacciones bancarias y los registros propios no
-  están, se encuentran con `transactions list` y `records list`.
+  cuentas, y las transacciones bancarias por su descripción. Cada resultado nombra la fuente de la que vino. Los
+  registros propios no están, se encuentran con `records list`; `transactions list` filtra las transacciones por campo.
 
 ## Siguiente
 

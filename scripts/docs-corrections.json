@@ -567,5 +567,30 @@
         }
       ]
     }
+  },
+  {
+    "tool": "drive",
+    "slug": "scenarios",
+    "reason": "drive v0.81.6 indexes for meaning on every sync and hides --embed, kept only so old scripts run (CHANGELOG 0.81.6, docs/dev/test-matrix.md). Its scenarios still show `sync --embed`, which the released help no longer lists. Fix upstream in drive-cli scenarios, then drop this correction at the next docsRef bump.",
+    "replacements": {
+      "en": [
+        {
+          "before": "   drive personal sync --embed\n",
+          "after": "   drive personal sync\n"
+        }
+      ],
+      "ru": [
+        {
+          "before": "   drive personal sync --embed\n",
+          "after": "   drive personal sync\n"
+        }
+      ],
+      "es": [
+        {
+          "before": "   drive personal sync --embed\n",
+          "after": "   drive personal sync\n"
+        }
+      ]
+    }
   }
 ]

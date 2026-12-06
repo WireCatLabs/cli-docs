@@ -4608,7 +4608,7 @@ what a source said, kept per account; what it says about money waits for your re
 
 ### `wcat records import`
 
-bring a source's records into the store, once: an envelope, a table, a folder of tables, a vCard or an export of LinkedIn, Google Contacts, a calendar or WhatsApp. The same file twice changes nothing, a lower revision is refused, and anything that feeds money totals becomes a proposal for you, never confirmed money. Each refusal is also printed on stderr as it happens, one line each, past the receipt's 1000. After it, organizations that turn out to be one company are merged across the whole store, each undoable with wcat organizations unmerge; a shared name alone waits for your review
+bring a source's records into the store, once: an envelope, a table, a folder of tables, a vCard or an export of LinkedIn, Google Contacts, a calendar, WhatsApp, a phone's call log or a bank. The same file twice changes nothing, a lower revision is refused, and anything that feeds money totals becomes a proposal for you, never confirmed money. Each refusal is also printed on stderr as it happens, one line each, past the receipt's 1000. After it, organizations that turn out to be one company are merged across the whole store, each undoable with wcat organizations unmerge; a shared name alone waits for your review
 
 This command changes the local store or your files.
 
@@ -4618,18 +4618,19 @@ wcat records import <path> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `path` | required | a records envelope as JSON or JSONL (a header line, then a record per line, read as it streams); a table of one --type: a CSV sheet or a JSON array of rows; a folder of tables (people.csv, companies.csv, messages.csv, events.csv: each file's name gives its type), imported in one run; a vCard address book (.vcf); an export of another app, told by its files: a LinkedIn archive (zip or folder), a Google Contacts CSV, an .ics calendar or a WhatsApp chat (.txt or zip); - for stdin. |
+| `path` | required | a records envelope as JSON or JSONL (a header line, then a record per line, read as it streams); a table of one --type: a CSV sheet or a JSON array of rows; a folder of tables (people.csv, companies.csv, messages.csv, events.csv: each file's name gives its type), imported in one run; a vCard address book (.vcf); an export of another app, told by its files: a LinkedIn archive (zip or folder), a Google Contacts CSV, an .ics calendar, a WhatsApp chat (.txt or zip), a phone's call log (SMS Backup & Restore's calls .xml, or a call log CSV) or bank statements (OFX, QFX, QBO or a statement CSV); - for stdin. |
 
 | Option | What it does |
 |---|---|
 | `--dry-run` | check and plan the import; write nothing. a dry run holds the store's write lock and grows the write-ahead log for its length. |
-| `--format <format>` | what the path holds, instead of telling it from its files: linkedin, google-contacts, vcard, ics, whatsapp, tables, envelope; needed for an export on stdin. |
+| `--format <format>` | what the path holds, instead of telling it from its files: linkedin, google-contacts, vcard, ics, whatsapp, calls, statement, tables, envelope; needed for an export on stdin. |
 | `--type <type>` | the one type a CSV sheet or JSON rows file holds, not for a folder: invoice, payment, person, organization, project, order, product, contract, subscription, wallet, transaction, deal, lead, message, event, document, pipeline. |
 | `--account <account>` | the source the records are for: <provider>:<account> (sheet:rentals) or its source.account alone; messages and events go to import:<name>; an export of another app to import:<name>; a vCard file to phone:<device> or import:<name>. |
-| `--region <country>` | the country for phone numbers without + in a vCard, a Google Contacts CSV, a WhatsApp chat or a table, such as ru or gb; without it they are kept, not matched. |
+| `--region <country>` | the country for phone numbers without + in a vCard, a Google Contacts CSV, a WhatsApp chat, a call log or a table, such as ru or gb; without it they are kept, not matched. |
 | `--me <name>` | a WhatsApp chat: your name as the chat writes it, so your messages are outgoing. |
-| `--date-order <order>` | a WhatsApp chat whose dates cannot tell: dmy (day first) or mdy (month first); never guessed. |
-| `--timezone <zone>` | a WhatsApp chat: the zone its times were written in, such as Europe/Madrid; this machine's by default. |
+| `--date-order <order>` | a WhatsApp chat, a call log CSV or a statement CSV whose dates cannot tell: dmy (day first) or mdy (month first); never guessed. |
+| `--timezone <zone>` | a WhatsApp chat or a call log CSV: the zone its times were written in, such as Europe/Madrid; this machine's by default. |
+| `--currency <code>` | a statement CSV with no currency column: its currency, such as EUR; OFX names its own. |
 | `--json` | print JSON; --json=created,errors keeps only those fields. |
 
 **Example:** `wcat records import payments.jsonl --account rentals --dry-run`, `wcat records import Basic_LinkedInDataExport.zip --account import:linkedin`, `wcat records import 'WhatsApp Chat with Lena.txt' --account import:whatsapp --me 'Noor Haddad' --date-order dmy`
@@ -4646,17 +4647,18 @@ wcat records check <path> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `path` | required | a records envelope as JSON or JSONL (a header line, then a record per line, read as it streams); a table of one --type: a CSV sheet or a JSON array of rows; a folder of tables (people.csv, companies.csv, messages.csv, events.csv: each file's name gives its type), imported in one run; a vCard address book (.vcf); an export of another app, told by its files: a LinkedIn archive (zip or folder), a Google Contacts CSV, an .ics calendar or a WhatsApp chat (.txt or zip); - for stdin. |
+| `path` | required | a records envelope as JSON or JSONL (a header line, then a record per line, read as it streams); a table of one --type: a CSV sheet or a JSON array of rows; a folder of tables (people.csv, companies.csv, messages.csv, events.csv: each file's name gives its type), imported in one run; a vCard address book (.vcf); an export of another app, told by its files: a LinkedIn archive (zip or folder), a Google Contacts CSV, an .ics calendar, a WhatsApp chat (.txt or zip), a phone's call log (SMS Backup & Restore's calls .xml, or a call log CSV) or bank statements (OFX, QFX, QBO or a statement CSV); - for stdin. |
 
 | Option | What it does |
 |---|---|
-| `--format <format>` | what the path holds, instead of telling it from its files: linkedin, google-contacts, vcard, ics, whatsapp, tables, envelope; needed for an export on stdin. |
+| `--format <format>` | what the path holds, instead of telling it from its files: linkedin, google-contacts, vcard, ics, whatsapp, calls, statement, tables, envelope; needed for an export on stdin. |
 | `--type <type>` | the one type a CSV sheet or JSON rows file holds, not for a folder: invoice, payment, person, organization, project, order, product, contract, subscription, wallet, transaction, deal, lead, message, event, document, pipeline. |
 | `--account <account>` | the source the records are for: <provider>:<account> (sheet:rentals) or its source.account alone; messages and events go to import:<name>; an export of another app to import:<name>; a vCard file to phone:<device> or import:<name>. |
-| `--region <country>` | the country for phone numbers without + in a vCard, a Google Contacts CSV, a WhatsApp chat or a table, such as ru or gb; without it they are kept, not matched. |
+| `--region <country>` | the country for phone numbers without + in a vCard, a Google Contacts CSV, a WhatsApp chat, a call log or a table, such as ru or gb; without it they are kept, not matched. |
 | `--me <name>` | a WhatsApp chat: your name as the chat writes it, so your messages are outgoing. |
-| `--date-order <order>` | a WhatsApp chat whose dates cannot tell: dmy (day first) or mdy (month first); never guessed. |
-| `--timezone <zone>` | a WhatsApp chat: the zone its times were written in, such as Europe/Madrid; this machine's by default. |
+| `--date-order <order>` | a WhatsApp chat, a call log CSV or a statement CSV whose dates cannot tell: dmy (day first) or mdy (month first); never guessed. |
+| `--timezone <zone>` | a WhatsApp chat or a call log CSV: the zone its times were written in, such as Europe/Madrid; this machine's by default. |
+| `--currency <code>` | a statement CSV with no currency column: its currency, such as EUR; OFX names its own. |
 | `--json` | print JSON; --json=created,errors keeps only those fields. |
 
 **Example:** `wcat records check ./crm-export --account import:crm`, `wcat records check google-contacts.csv --account import:google --region es`, `wcat records check calendar.ics --account import:calendar`
@@ -6391,7 +6393,7 @@ wcat recordings rules list [query] [options]
 
 #### `wcat recordings rules show`
 
-one rule in full, as it runs: every field, the defaults filled in
+one rule in full, as it runs: every field, the defaults filled in, and who writes each step: its model, or your agent (model "agent", or "default" while no AI model is set)
 
 ```sh
 wcat recordings rules show <rule> [options]
@@ -6517,7 +6519,7 @@ wcat recordings rules import <file> [options]
 
 #### `wcat recordings rules test`
 
-what a rule would do with stored recordings: which it takes, whether each has a transcript, about how many tokens, and for one recording the whole prompt. Nothing is saved, and no model is called without --draft. Owner only
+what a rule would do with stored recordings: who writes each step (a model, or your agent when no AI model is set), which recordings it takes, whether each has a transcript, about how many tokens, and for one recording the whole prompt. Nothing is saved, and no model is called without --draft. Owner only
 
 **Reads from an outside service.**
 
@@ -6713,7 +6715,7 @@ wcat recordings reject <id> [options]
 
 ### `wcat recordings update`
 
-write the answer of a step whose model is "agent", while it waits: recordings show prints its prompt and the shape it takes (text, or the note or tasks JSON). The next run goes on with the later steps and the places. It changes no rule or prompt
+write the answer of a step left to your agent (model "agent", or "default" while no AI model is set), while it waits: recordings show prints its prompt and the shape it takes (text, or the note or tasks JSON). The next run goes on with the later steps and the places. It changes no rule or prompt
 
 This command changes the local store or your files.
 
@@ -6756,7 +6758,7 @@ wcat search all <query> [options]
 | `--exact` | words as written; skip meaning search. |
 | `--timezone <zone>` | IANA timezone for calendar date boundaries. |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
-| `--only <resources>` | messages,mail,notes,events,crm,business,meetings,tracker,people,tags,projects,organizations,memories,posts, separated by commas. |
+| `--only <resources>` | messages,mail,notes,events,crm,business,meetings,tracker,code,people,tags,projects,organizations,memories,posts,tasks, separated by commas. |
 | `--source <accounts>` | only these accounts, separated by commas: provider:account as a hit shows it, a provider, a kind or group:<name>; each resource reads the ones of its kind, and one it names none of is left out. |
 | `--plain-order` | best first by the words alone, without moving mail from suspicious senders down. |
 | `--quick` | words and word starts only, for typing as you go: no meaning, no typo fixes, nothing written. |
@@ -7014,7 +7016,7 @@ wcat answers create <question> [query] [options]
 
 ## `wcat sync`
 
-embed the mail, memories and calendar events already stored for search by meaning, match people across sources (wcat people scan), and run files sync when the files CLI is installed, which brings notes folders up to date; the mail CLI syncs the mail itself (mail <profile> sync)
+embed what every WireCat CLI stored that has no vector yet (mail, memories, calendar events, notes, documents, issues, CRM activities, payments, transactions, tasks, people, meeting transcripts, posts and the messages of every account) for search by meaning, until its time budget; match people across sources (wcat people scan), and run files sync when the files CLI is installed, which brings notes folders up to date; the mail CLI syncs the mail itself (mail <profile> sync)
 
 This command changes the local store or your files.
 
@@ -7025,8 +7027,8 @@ wcat sync [options]
 | Option | What it does |
 |---|---|
 | `--only <resources>` | notes,mail,people, separated by commas; notes runs files sync, mail embeds stored mail only, people links who is who. |
-| `--no-embed` | skip embedding notes and mail for search by meaning this run. |
-| `--timeout <duration>` | stop after this long, e.g. 10m; progress so far is kept (default: no limit). |
+| `--no-embed` | skip embedding for search by meaning this run. |
+| `--timeout <duration>` | stop after this long, e.g. 10m; progress so far is kept (default: no limit, and embedding for search by meaning stops after 10m). |
 | `--json` | print JSON; --json=id,title keeps only those fields. |
 
 **Example:** `wcat sync`, `wcat sync --only mail`, `wcat sync --only people --no-embed`

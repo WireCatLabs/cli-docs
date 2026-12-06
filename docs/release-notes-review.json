@@ -12,22 +12,22 @@
     "conclusion": "Reviewed MAX v0.124.0 to v0.129.3 from the changelog and the docs diff (Russian source). New: `messages sync --query` stores what the server finds, and search no longer writes to the archive. Times show in the local time zone with `<field>_local` in `--json`, `search all --quick` arrives, ONNX telemetry is turned off, and the agent skill starts with `wcat search all`. EN/ES of every changed page updated. Roadmap unchanged; no planned item shipped."
   },
   "zm": {
-    "version": "v0.86.9",
+    "version": "v0.86.10",
     "roadmapSha256": "4f33fd88e6105f93bef47b54b5000dd7193c158d8b1e491da2db3a42850fef63",
-    "reviewedAt": "2026-12-05",
-    "conclusion": "Reviewed zoom-cli v0.84.0 to v0.86.9 from the changelog and the docs diff. New: `meetings list` and `meetings show` no longer write to the store (`meetings sync --query|--meeting` saves what they read), `zm store migrate`, local times with `_local` fields, transcription by your own OpenAI-compatible service (`transcribe_engine`, `transcribe_model`, `transcribe_url`, or WireCat's shared speech setting), and import of Zoom's own transcript file names and English `.txt` headers. RU/ES of every changed page updated. The roadmap did not change and no planned item shipped."
+    "reviewedAt": "2026-12-06",
+    "conclusion": "Reviewed zoom-cli v0.86.10 from the changelog and the docs diff. New: `meetings embeddings --yes` saves every 32 passages and stops on its own before its deadline (`stopped: \"deadline\"`, `has_more`), so a run cut short keeps its work and the next run continues; the command now has 5 minutes in a terminal instead of 30 s. RU/ES of every changed page updated. The roadmap did not change and no planned item shipped."
   },
   "drive": {
-    "version": "v0.81.5",
+    "version": "v0.81.6",
     "roadmapSha256": "fd34ff458b91b7da7a2a12bef09a46849efac55cdaf4711adce00313cc23f4a9",
-    "reviewedAt": "2026-12-05",
-    "conclusion": "Reviewed Google Drive v0.81.0 to v0.81.5 from the changelog and the docs diff. New: `drive store migrate` builds the search indexes after an upgrade, so a search no longer writes to the store. Times show in the local time zone with `<field>_local` fields in `--json`. `drive memories search` ranks by bm25 with `OR`, `-word` and phrases, and the agent skill starts with `wcat search all`, with editing moved to `drive skill show changing`. RU/ES of every changed page updated. The roadmap is unchanged and no planned item shipped."
+    "reviewedAt": "2026-12-06",
+    "conclusion": "Reviewed Google Drive v0.81.6 from the changelog and the docs diff. New: built on cli-core 3.15.5 and cli-base 3.2.10, every `sync` indexes what it saved for search by meaning until its time limit instead of 600 passages a run, so `--embed` is no longer needed (still accepted; the commands page drops it); without the model the sync still saves and names `drive models download <model>`. RU/ES of every changed page updated (new changelog entries stay in English, as the page says). The roadmap is unchanged and no planned item shipped."
   },
   "wcat": {
-    "version": "v3.10.30",
+    "version": "v3.10.38",
     "roadmapSha256": "2f31c893a680c81748f5d387bd90f5e7da4a9b6db480977f41124492c7ff120c",
-    "reviewedAt": "2026-12-05",
-    "conclusion": "Reviewed wcat v3.10.9 to v3.10.30 from the changelog and the docs diff. New: recording rules (`wcat recordings rules`, then `start|run|test|list|show|retry|confirm`, CRM, Notion and folder delivery, Bitrix24 calls as a source) with `models speech` and `models ai keys`, `wcat notifications` and `wcat system-events`, people joined by first and last name (`joined by name only`, `unmerge`), organizations merged across sources, `show` paging long texts, and a 60 s search limit with `--timeout`/`WCAT_SEARCH_TIMEOUT`. 3.10.30: a timer sync defers a step when another tool holds the store (`store.busy`, exit 0) instead of crashing, and `wcat sync` now embeds imported calendar events for search by meaning. RU/ES of every changed page updated (new changelog entries stay in English, as the page says), and the installation page caught up with wirecat#932. Roadmap unchanged and none of its planned items shipped."
+    "reviewedAt": "2026-12-06",
+    "conclusion": "Reviewed wcat v3.10.31 to v3.10.38 from the changelog and the docs diff. New: one `wcat sync` embeds every record any WireCat CLI stored that has no vector yet (payments, transactions, tasks, people, meeting transcripts, posts, imported messages, other CLIs' notes, issues, CRM activities and messages), until a 10-minute budget instead of 600 chunks a step, with `remaining` counting what is left; `wcat records import` reads phone call logs (SMS Backup & Restore XML, CSV) and bank statements (OFX, QFX, QBO, CSV, new `--currency`); bank transactions are searchable; `search all --only code` and `--only tasks`; `search all` ranking spreads the first page across kinds; an over-long transcript is left out (`left_out`) instead of failing the sync; the meetings step no longer holds the store lock for seconds; the agent skill text is back to 3.10.33's. RU/ES of every changed page updated (new changelog entries stay in English, as the page says). Roadmap unchanged and none of its planned items shipped."
   },
   "wa": {
     "version": "v0.55.2",
@@ -42,16 +42,16 @@
     "conclusion": "Reviewed gcal v0.38.0 to v0.41.2 from the changelog and the docs diff. New: `meetings list` and `meetings show` no longer write to the store (`meetings sync --query|--meeting` keeps what they read), the shared `store` commands (`migrate`, `info`, `check`, `backup`, `restore`, `recover`), `search all --quick`, local times with `<field>_local` in JSON, a shorter agent skill that sends calendar reads to `wcat search all`, ONNX Runtime telemetry turned off, and cli-core 3.12.0 with store version 89. RU/ES of every changed page updated. The roadmap did not change and nothing was planned, so nothing shipped."
   },
   "mail": {
-    "version": "v0.43.3",
+    "version": "v0.43.4",
     "roadmapSha256": "6e233226cb9c7e60cbe90d38c1f13609834039dd8e07aceeb524c0c55f9d05e8",
-    "reviewedAt": "2026-12-05",
-    "conclusion": "Reviewed mail v0.39.0 to v0.43.3 from the changelog and the docs diff. New: `sync --query` stores what a server search finds, while `search messages` no longer stores anything and marks server-only results with a `server` tag. Also new: `mail store info|recover|migrate`, local times with `<field>_local` in JSON, a shorter agent skill that sends reads to `wcat search all`, and cli-core 3.12.0 with store version 89; memo is renamed wcat throughout. RU/ES of every changed page updated. The roadmap changed only by that rename and still says \"Nothing else is planned yet\"; nothing planned shipped."
+    "reviewedAt": "2026-12-06",
+    "conclusion": "Reviewed mail v0.43.4 from the changelog and the docs diff. New: built on cli-core 3.15.5 and cli-base 3.2.10, `messages import` reads a whole mbox file in one run, 200 emails a saved round, instead of stopping after the first 200 (`--max-messages` still caps it), and the store moves to version 90. RU/ES of every changed page updated (only the changelog changed). The roadmap did not change and still says \"Nothing else is planned yet\"; nothing planned shipped."
   },
   "b24": {
-    "version": "v0.36.3",
+    "version": "v0.36.6",
     "roadmapSha256": "6c9caba0b0a3bc0433cef4b9378d3f07ebd166806ab38681f4c17008903ccbde",
-    "reviewedAt": "2026-12-05",
-    "conclusion": "Reviewed Bitrix24 v0.30.0 to v0.36.3 from the changelog and the docs diff. New: `activities create comment` writes timeline comments to deals, leads, contacts and companies; transcription follows WireCat's shared speech setting with `--offline` refusing any service; `meetings sync --meeting` copies one call and `meetings list --backend server` searches any employee's calls; stereo calls name Manager and Client by a first-speaker guess; built on cli-core 3.14.2 (store version 89). RU/ES of calls, changelog, commands, permissions, roadmap, security and usage updated. Roadmap adds the comment command to what b24 does now; contacts and companies from the local store and their custom fields are still under Next and did not ship."
+    "reviewedAt": "2026-12-06",
+    "conclusion": "Reviewed Bitrix24 v0.36.4 to v0.36.6 from the changelog and the docs diff. New: `meetings transcribe --replace` stores new speaker names over an earlier identical transcript; `sync` copies a lead's own phones and makes a lead without a contact a client of its own, so a call from that number joins it (`b24 work sync --rescan` once for older leads); a client joined to a call keeps its name (cli-core 3.14.4); a correction to the 0.35.0 entry about store compatibility and name joining; `meetings transcribe` stops before its time limit and answers `stopped: true` with the finished calls and a next step instead of a bare `timeout`. RU/ES of calls and changelog updated. The roadmap did not change; contacts and companies from the local store and their custom fields are still under Next and did not ship."
   },
   "pbx": {
     "version": "v0.17.1",

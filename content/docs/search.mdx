@@ -146,6 +146,12 @@ max personal search all invoice
 Each result says whether it is a message or a note. `tg` and `max` do not search mail: `wcat search mail`
 does, and `wcat search all invoice` searches messages, mail and notes at once.
 
+`wcat search all` keeps the first page for the hits that answer. One kind of record, such as documents, takes at most
+three of every ten lines while another kind has a hit almost as close, so the mail or message you need is not pushed
+to page two. Copies of one thing, such as mails of one thread or versions of a document under one title, stand newest
+first with their dates: you read the latest version first and still see the older one. A long note or document found
+by meaning shows the passage it was found by, not its first lines.
+
 ## Search in other tools
 
 The same requests work in the other tools: name the tool in your request instead of `tg`. Each one searches what it copied to your computer, and some ask their service too.
@@ -154,7 +160,7 @@ The same requests work in the other tools: name the tool in your request instead
 - **Slack:** `slk search messages` also asks Slack's server by default, as `tg` does. [Slack](./slk/usage.md)
 - **Mail:** `mail search messages` also asks the mail server for mail not downloaded yet. [Search your mail](./mail/usage.md#search-your-mail)
 - **Zoom:** `zm search meetings` finds words in your saved meetings, and searches by meaning with `--model`. [Zoom search](./zm/search.md)
-- **Documents:** `drive search`, `notion search` and `ydisk search` find words in the documents they copied, and search by meaning once the documents are indexed.
+- **Documents:** `drive search`, `notion search` and `ydisk search` find words in the documents they copied, and search by meaning once the documents are indexed. `drive` and `notion` index them on every sync. `wcat sync` indexes whatever any tool left without an index, messages included, and its `remaining` says how many passages are still waiting: 0 means everything is found by meaning.
 
 ## If a result is missing
 

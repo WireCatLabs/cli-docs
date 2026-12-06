@@ -55,6 +55,31 @@ un resultado que la copia no tiene sale primero, marcado `· server` en su líne
 `slk personal messages sync "#general"` guarda el historial de un canal en esa copia, con las respuestas nuevas de los
 hilos de hasta 14 días de antigüedad.
 
+## Carga una exportación del espacio de trabajo
+
+```sh
+slk personal import ~/Downloads/"Acme Slack export Jan 1 2025 - Dec 1 2026.zip" --dry-run
+slk personal import ~/Downloads/"Acme Slack export Jan 1 2025 - Dec 1 2026.zip" --yes
+```
+
+Un administrador del espacio de trabajo hace la exportación en Slack, en **Workspace settings → Import/Export data**
+([cómo leerla](https://slack.com/help/articles/220556107-How-to-read-Slack-data-exports)). `import` lee el zip o la
+carpeta que sale al descomprimirlo, y guarda sus canales, canales privados, mensajes directos y mensajes directos de
+grupo en la copia de tu ordenador, tal como los habría guardado una sincronización. Los hilos, las reacciones y los
+datos de los archivos vienen con ellos; los archivos se quedan en Slack, y sus enlaces pierden el token de acceso que
+les pone la exportación. Las entradas a un canal, los cambios de tema y los cambios de nombre pasan a ser eventos del
+chat. Nada se conecta a Slack.
+
+- La exportación tiene que ser del espacio de trabajo del perfil, y el perfil tiene que haber iniciado sesión una vez,
+  para que `slk` sepa quién eres. En una exportación de Enterprise Grid (`org_users.json`) solo se comprueba tu id de
+  usuario: elige tú el perfil del espacio de trabajo correcto.
+- Lo que la copia ya tiene se queda como está: una segunda importación, o una sincronización después, no añade copias.
+- Los mensajes directos, los mensajes directos de grupo y los canales privados en los que no estás se omiten. Un canal
+  público en el que no estás se guarda, marcado `public`.
+- Un zip de más de 2 GB se rechaza: descomprime el archivo e importa la carpeta.
+- `--dry-run` cuenta lo que añadiría y omitiría, y no cambia nada. Escribir pide `--yes`
+  (`permissions.store.import`, `ask` por defecto).
+
 ## Responde, edita o reacciona
 
 ```sh

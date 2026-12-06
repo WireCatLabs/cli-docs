@@ -80,7 +80,7 @@ tool may do more than its pages say.
   Notion's API search, which `ntn api v1/search` and notion-mcp-server call, finds pages by their title. Notion MCP
   runs Notion's own workspace search. Databases and the workspace itself are not search results in `notion`, only
   pages and rows.
-- **By meaning.** `notion sync --embed` indexes the text with a model already downloaded to your computer, and then
+- **By meaning.** Every `notion sync` indexes the text with a model already downloaded to your computer, and then
   `notion search` finds a page by its meaning too. Notion MCP searches by meaning on Notion's side.
 - **With your chats and mail.** The copy is in the local store every WireCat tool shares, so `wcat search` and
   `wcat search all` find a page next to your messages, mail and files from the other WireCat tools. Each hit names

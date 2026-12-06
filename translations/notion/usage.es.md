@@ -46,8 +46,8 @@ notion personal documents get https://www.notion.so/Roadmap-0123456789abcdef0123
 ```
 
 `search` encuentra las palabras en cualquiera de sus formas, y `--exact` las busca tal como las escribes. Si ya tienes
-un modelo de texto descargado en tu ordenador, `notion personal sync --embed` también indexa el texto nuevo, y la
-búsqueda encuentra una página por su sentido. `documents show` lee una página de la copia, y `documents get` la lee en
+un modelo de texto descargado en tu ordenador, cada `notion personal sync` también indexa el texto nuevo hasta su
+límite de tiempo, y la búsqueda encuentra una página por su sentido; sin modelo, la sincronización nombra la descarga. `documents show` lee una página de la copia, y `documents get` la lee en
 vivo.
 
 ## Comentarios

@@ -42,7 +42,7 @@
     "repo": "WireCatLabs/slack-cli",
     "package": "@wirecat/slack-cli",
     "lang": "en",
-    "docsRef": "v0.8.2",
+    "docsRef": "v0.8.5",
     "summary": {
       "en": "Your Slack channels, DMs and threads for your AI agent: it reads and searches them as you, with a Slack app of your own.",
       "ru": "Каналы, личные сообщения и ветки Slack для вашего ИИ-агента: он читает и ищет их от вашего имени, через ваше собственное приложение Slack.",
@@ -55,7 +55,7 @@
     "repo": "WireCatLabs/drive-cli",
     "package": "@wirecat/drive-cli",
     "lang": "en",
-    "docsRef": "v0.81.5",
+    "docsRef": "v0.81.6",
     "summary": {
       "en": "Search the Google Drive folders you choose on your computer, with a link to each document, and let your AI agent change a Doc or a Sheet when you allow it.",
       "ru": "Ищите по выбранным папкам Google Drive на своем компьютере, со ссылкой на каждый документ, а ИИ-агент поправит документ или таблицу Google, когда вы разрешите.",
@@ -81,7 +81,7 @@
     "repo": "WireCatLabs/notion-cli",
     "package": "@wirecat/notion-cli",
     "lang": "en",
-    "docsRef": "v0.16.2",
+    "docsRef": "v0.16.3",
     "summary": {
       "en": "Keep your Notion pages and databases on your computer, search them offline and give your AI agent the context.",
       "ru": "Храните страницы и базы данных Notion на своём компьютере, ищите по ним без интернета и давайте ИИ-агенту контекст.",
@@ -107,7 +107,7 @@
     "repo": "WireCatLabs/mail-cli",
     "package": "@wirecat/mail-cli",
     "lang": "en",
-    "docsRef": "v0.43.3",
+    "docsRef": "v0.43.4",
     "summary": {
       "en": "Sync your mailbox over IMAP into the shared WireCat store, search it offline, and organise it on the server (flags, moves, Trash with undo, folders), keep drafts, and send mail over SMTP.",
       "ru": "Синхронизируйте почтовый ящик по IMAP в общее хранилище WireCat, ищите по нему без интернета и наводите порядок на сервере: флаги, перемещение, корзина с отменой, папки, храните черновики и отправляйте письма по SMTP.",
@@ -120,7 +120,7 @@
     "repo": "WireCatLabs/zoom-cli",
     "package": "@wirecat/zoom-cli",
     "lang": "en",
-    "docsRef": "v0.86.9",
+    "docsRef": "v0.86.10",
     "summary": {
       "en": "Keep Zoom transcripts and recordings, search meeting evidence and give your agent context for the next call.",
       "ru": "Сохраняйте расшифровки и записи Zoom, ищите обсуждения и давайте агенту контекст для следующего созвона.",
@@ -138,7 +138,7 @@
       "ru": "Почта, сообщения, встречи и заметки в одном месте для вашего ИИ-агента: поиск, люди, задачи и память, на вашем компьютере.",
       "es": "Tu correo, mensajes, reuniones y notas en un solo lugar para tu agente de IA: búsqueda, personas, tareas y recuerdos, en tu ordenador."
     },
-    "docsRef": "v3.10.30",
+    "docsRef": "v3.10.38",
     "profile": false
   },
   {
@@ -161,7 +161,7 @@
     "repo": "WireCatLabs/bitrix24-cli",
     "package": "@wirecat/bitrix24-cli",
     "lang": "en",
-    "docsRef": "v0.36.3",
+    "docsRef": "v0.36.6",
     "tier": "extra",
     "category": "crm",
     "summary": {
