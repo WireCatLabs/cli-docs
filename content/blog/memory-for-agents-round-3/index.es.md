@@ -139,7 +139,7 @@ A WireCat lo fui arreglando durante la prueba y a los rivales no los toqué. Cad
 ## Lo que no medí
 
 - **Archivos de otras personas.** Aquí hay 1 persona y 1 plan de archivo. Con otro archivo las cifras pueden salir distintas, y eso no lo comprobé.
-- **Más de 1 ejecución.** Solo se repitieron 2 filas, en 20 preguntas.
+- **Más de 1 ejecución.** Solo se repitieron 2 sistemas, en 20 preguntas.
 - **Cientos de miles de registros.** De momento son 9 778. Tengo planeado un archivo 10 veces más grande, pero aún no lo he ejecutado.
 - **Espacio en disco y RAM.** No medí cuánto ocupa el almacén de cada sistema ni cuánta memoria usa.
 - **Tiempo en una máquina libre.** Los tiempos de arriba se midieron en un portátil cargado, y habrá una ejecución en una máquina libre.
