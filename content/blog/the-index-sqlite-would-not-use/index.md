@@ -18,7 +18,7 @@ I spent a week making search in WireCat behave the same way in every source, and
 
 ## Why search from 3 letters at all
 
-WireCat Desktop has a quick search window. Since version 0.12 it opens with Ctrl+Alt+Shift+Space from any program (Cmd+Option+Shift+Space on macOS), or with Ctrl+K inside the app (Cmd+K on macOS), and it searches as you type. In a window like that you type 3 letters and see results right away, so 3 letters have to match the start of a word. Before, a word start needed 4 letters, so `ana` looked for the whole word "ana" and found nothing. Now `ana` finds Anastasia.
+WireCat Desktop has a quick search window. Since version 0.11 it opens with Ctrl+Alt+Shift+Space from any program (Cmd+Option+Shift+Space on macOS), or with Ctrl+K inside the app (Cmd+K on macOS), and it searches as you type. In a window like that you type 3 letters and see results right away, so 3 letters have to match the start of a word. Before, a word start needed 4 letters, so `ana` looked for the whole word "ana" and found nothing. Now `ana` finds Anastasia.
 
 After that I ran the search benchmark again. With a warm cache it was fine, the quick mode gave 69 ms median for 3 letters. With a cold cache it looked like this:
 

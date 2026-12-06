@@ -15,7 +15,7 @@ El 4 de diciembre escribí sobre las reglas para grabaciones y el ajuste compart
 
 ## Beeline: por título y por participante
 
-Antes `search meetings` miraba solo las palabras de la transcripción. Ahora mira también el título de la llamada y los nombres de los participantes, y corrige una errata a la grafía más cercana que tengan tus llamadas.
+Antes `search meetings` miraba solo las palabras de la transcripción. Ahora mira también el título de la llamada y los nombres de los participantes, y cambia una errata por la forma más cercana que aparece en tus llamadas.
 
 ```sh
 beeline work search meetings "entrega"
@@ -49,7 +49,7 @@ El primer comando muestra los empleados con sus ids. El segundo encuentra en el 
 
 El portal muestra solo lo que puede ver el usuario del webhook. Hace falta el permiso `telephony`, y el empleado que creó el webhook necesita el derecho de ver las estadísticas de llamadas. Si solo puede ver sus propias llamadas, solo encontrará las suyas. La búsqueda no necesita el permiso `api`. Buscar y copiar solo leen - WireCat no hace llamadas ni toca tus líneas. La grabación de una llamada se queda en el portal hasta que actives la descarga (`download_recordings`).
 
-Las mismas versiones ponen además el nombre del empleado en la llamada, y el título ahora dice Incoming call u Outgoing call en vez del número del cliente, así el número no va al modelo con cada prompt. Las llamadas que copiaste antes conservan el título viejo hasta `meetings sync --rescan`. En una grabación estéreo los canales se llaman Manager y Client. Es una suposición según quién habló primero, y desde la 0.36.3 una grabación que empieza a mitad de la conversación se queda con Channel 1 y Channel 2, para que los papeles no se crucen.
+Las mismas versiones ponen además el nombre del empleado en la llamada, y el título ahora dice Incoming call u Outgoing call en vez del número del cliente, así el número no va al modelo con cada prompt. Las llamadas que copiaste antes conservan el título viejo hasta `meetings sync --rescan`. En una grabación estéreo los canales se llaman Manager y Client. Es una suposición según quién habló primero, y desde la 0.36.3 una grabación que empieza a mitad de la conversación se queda con Channel 1 y Channel 2, para que los roles no se inviertan.
 
 ## Attio: reuniones con lo que se dijo en ellas
 
@@ -62,7 +62,7 @@ attio work config set crm.attio:0f3c1a2b-0000-4000-8000-000000000000.activities 
 attio work sync
 ```
 
-Solo tú puedes activarlo, a un agente se le rechaza. El token de Attio necesita además los permisos `meeting:read` y `call_recording:read`. Sin `meeting:read` no se copia ninguna reunión, y todo lo demás se copia como siempre. El mismo ajuste copia las notas y tareas de negociaciones, personas y empresas, que necesitan `note:read` y `task:read`.
+Solo tú puedes activarlo. Si lo intenta un agente, se le deniega. El token de Attio necesita además los permisos `meeting:read` y `call_recording:read`. Sin `meeting:read` no se copia ninguna reunión, y todo lo demás se copia como siempre. El mismo ajuste copia las notas y tareas de negociaciones, personas y empresas, que necesitan `note:read` y `task:read`.
 
 La grabación de llamadas en Attio viene con el plan Pro o superior. La transcripción llega solo para una llamada cuya grabación ya está lista, y de una llamada larga se quedan los primeros 20.000 caracteres, unos 20 minutos de conversación. La API de reuniones de Attio sigue en beta, así que algo aún puede cambiar por su parte.
 
