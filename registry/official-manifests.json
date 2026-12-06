@@ -157,7 +157,7 @@
     }
   },
   "b24": {
-    "version": "0.36.2",
+    "version": "0.36.6",
     "manifestSha256": "1b5b92008c6bb2aad40fac8bee0b14aff013190f233c6f066e3b5f5523e039e8",
     "bin": "wcat-b24",
     "bins": ["b24", "wcat-b24"],
@@ -322,7 +322,7 @@
     }
   },
   "files": {
-    "version": "0.6.9",
+    "version": "0.6.10",
     "manifestSha256": "29d43cecc162a223fd1bd4328a14e69c7f285ef81355bc77cb4fbcabe8824add",
     "bin": "wcat-files",
     "bins": ["files", "wcat-files"],
@@ -451,8 +451,8 @@
     }
   },
   "gthb": {
-    "version": "0.1.0",
-    "manifestSha256": "86cae31b347981485d888477273de671939fde7e5d71d4818af5a3f9b15f6c0d",
+    "version": "0.2.2",
+    "manifestSha256": "c7bb8df32a4112e4c693bf3df7d0914a6422121c127f4f551b728fefa1dae4bd",
     "bin": "wcat-gthb",
     "bins": ["gthb", "wcat-github", "wcat-gthb"],
     "desktop": {
@@ -469,16 +469,27 @@
       "search": null,
       "setup": ["{profile}", "session", "start"],
       "signIn": {
-        "gives": "Lets your agent read the repositories you choose: issues, comments, labels, milestones, pull requests, reviews, commits with their authors' and committers' names and e-mails and the paths of the files they changed, branches, tags, releases and READMEs. Never the code itself, and it never writes.",
-        "asks": "A fine-grained personal access token with read-only access to the repositories you choose.",
+        "gives": "Lets your agent read the repositories you choose: issues, comments, labels, milestones, pull requests, reviews, commits with their authors' and committers' names and e-mails and the paths of the files they changed, branches, tags, releases and READMEs. Never the code itself.",
+        "asks": "Install WireCat App on your GitHub account or organization and choose its repositories, then enter a code on GitHub. Or paste a read-only fine-grained token.",
         "methods": [
           {
+            "id": "app",
+            "label": "WireCat App",
+            "words": ["{profile}", "session", "start", "--json", "--timeout", "15m"],
+            "owner": "--owner",
+            "kind": "device"
+          },
+          {
             "id": "token",
-            "label": "GitHub fine-grained token",
-            "words": ["{profile}", "session", "start", "--json"],
-            "stdin": true
+            "label": "Fine-grained token",
+            "words": ["{profile}", "session", "start", "token", "--json"],
+            "stdin": true,
+            "owner": "--owner"
           }
-        ]
+        ],
+        "links": ["github.com"],
+        "identity": ["{profile}", "session", "status", "--no-record", "--json"],
+        "identityCheck": "--check"
       },
       "skill": {
         "status": ["skill", "status", "--no-record", "--json"],
@@ -1033,8 +1044,8 @@
     }
   },
   "slk": {
-    "version": "0.8.1",
-    "manifestSha256": "ceee472b39613ed7b4d748bc71fa4d88ff8369d42c4a1eea9557a7cfeb687e97",
+    "version": "0.8.4",
+    "manifestSha256": "ff9ae246b7b40305999da4f95c895e5f10b2b4ca7d498a4559b4b11ea348886a",
     "bin": "wcat-slk",
     "bins": ["slk", "wcat-slk"],
     "desktop": {
@@ -1106,7 +1117,7 @@
     }
   },
   "tg": {
-    "version": "0.144.6",
+    "version": "0.144.7",
     "manifestSha256": "370c495c323a6b15941f0e160f0165ee18aff9e7cf18e3c1a5d9cbefbb76b320",
     "bin": "wcat-tg",
     "bins": ["tg", "wcat-tg"],
@@ -1269,7 +1280,7 @@
     }
   },
   "wcat": {
-    "version": "3.10.28",
+    "version": "3.10.37",
     "manifestSha256": "ed1d80f57f681f8a6bd318176eb2ebc72b694d1a234e11c5b4477c0baedd66d8",
     "bin": "wcat-wirecat",
     "bins": ["wcat-wirecat"],
@@ -1474,7 +1485,7 @@
     }
   },
   "zm": {
-    "version": "0.86.9",
+    "version": "0.86.10",
     "manifestSha256": "c6171115613bf4df00c5ad4d0095e5185dbcb65f60dae0f39cc2078c32c0a6dd",
     "bin": "wcat-zm",
     "bins": ["wcat-zm", "zm"],
