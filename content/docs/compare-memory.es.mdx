@@ -4,7 +4,7 @@ sidebarTitle: "Memorias comparadas"
 description: "WireCat, qmd, Mem0, Basic Memory, OpenViking, MemPalace y Memory Bank con las mismas preguntas y el mismo agente: respuestas correctas, coste de una pregunta en tokens, adónde van tus datos y qué puede cargar cada herramienta."
 ---
 
-{/* PENDING: la fila final de WireCat (marcadores {{FIX3:...}}) y el post y la página de resultados publicados. No publicar hasta rellenar cada {{...}}. */}
+{/* PENDING: el post (/en, /ru, /es) y la página de resultados de cli-testing aún no están publicados. Publicar con ellos. */}
 
 Elige la memoria para tu agente de IA por resultados medidos, no por promesas. WireCat y seis herramientas de memoria
 que la gente da a sus agentes respondieron a las mismas preguntas sobre el mismo archivo, con el mismo agente y los
@@ -47,9 +47,6 @@ tablas están en el [post sobre la prueba](/es/blog/memory-for-agents-round-3) y
   modelos en tu ordenador por defecto. Mem0 extrae hechos con un modelo en la nube por defecto, OpenViking necesita un
   modelo para sus resúmenes de carpetas y los archivos de Memory Bank los escribe el modelo de tu agente de código.
 
-La versión final de WireCat acertó `{{FIX3:all}}` de 90, `{{FIX3:gap}}` puntos respecto a WireCat 3.10.36 de las
-tablas.
-
 ## Cómo se hizo la prueba
 
 Todas las filas comparten la misma base:
@@ -75,7 +72,8 @@ filas puede venir del formato más limpio. Memory Bank leyó la exportación sin
 
 La última fila es el mismo agente sin ninguna herramienta de memoria: busca en la exportación sin procesar con
 comandos normales de archivos. Muestra hasta dónde llega un agente por sí solo. Es una referencia, no un producto, y
-no entra en la clasificación. Las versiones probadas de cada herramienta están en la
+no entra en la clasificación. WireCat se midió en la versión 3.10.36. Las versiones probadas de las demás
+herramientas están en la
 [página de resultados](https://github.com/WireCatLabs/cli-testing/tree/main/performance/agents/memory-r3).
 
 ## Respuestas correctas
@@ -84,11 +82,10 @@ Cuántas de las 90 preguntas con respuesta acertó el agente. «Parcialmente cor
 el rango del 95% de cada total. La diferencia con WireCat se calcula sobre las mismas preguntas, por eso es más
 estrecha que dos intervalos uno al lado del otro.
 
-| Memoria | Conjunto 1, de 39 | Conjunto 2, de 14 | Conjunto 3, de 37 | Total, de 90 | Intervalo del 95% | Diferencia con WireCat 3.10.36, puntos (95%) | Consultas a la memoria, mediana |
+| Memoria | Conjunto 1, de 39 | Conjunto 2, de 14 | Conjunto 3, de 37 | Total, de 90 | Intervalo del 95% | Diferencia con WireCat, puntos (95%) | Consultas a la memoria, mediana |
 | --- | ---: | ---: | ---: | ---: | --- | --- | ---: |
-| WireCat `{{FIX3:version}}` | `{{FIX3:h1}}` | `{{FIX3:h2}}` | `{{FIX3:h3}}` | `{{FIX3:all}}` | `{{FIX3:wilson}}` | `{{FIX3:gap}}` | `{{FIX3:calls}}` |
 | qmd | 25 | 11 | 25 | 61 | 58–77% | +1,1 (−8,9 a +11,1) | 11 |
-| WireCat 3.10.36 | 27 | 7 | 26 | 60 | 56–76% | – | 7 |
+| WireCat | 27 | 7 | 26 | 60 | 56–76% | – | 7 |
 | Basic Memory | 25 | 8 | 23 | 56 | 52–72% | −4,4 (−14,4 a +5,6) | 10 |
 | Mem0 | 24 | 7 | 24 | 55 | 51–71% | −5,6 (−15,6 a +4,4) | 3 |
 | OpenViking | 25 | 8 | 21 | 54 | 50–70% | −6,7 (−15,6 a +2,2) | 11 |
@@ -111,9 +108,8 @@ apareció en un proyecto parecido. La respuesta correcta es «esto no está en l
 
 | Memoria | Dijo «no encontrado», de 20 |
 | --- | ---: |
-| WireCat `{{FIX3:version}}` | `{{FIX3:unans}}` |
 | Memory Bank | 8 |
-| WireCat 3.10.36 | 4 |
+| WireCat | 4 |
 | Basic Memory | 4 |
 | Mem0 | 4 |
 | MemPalace | 4 |
@@ -133,9 +129,8 @@ caché se muestra aparte, por pregunta y para toda la ejecución.
 
 | Memoria | Tokens de entrada, mediana / percentil 90 | Sin caché, mediana | Sin caché, toda la ejecución | Tokens de salida, mediana | Consultas a la memoria, mediana |
 | --- | --- | ---: | ---: | ---: | ---: |
-| WireCat `{{FIX3:version}}` | `{{FIX3:input}}` | `{{FIX3:uncached}}` | `{{FIX3:uncached-run}}` | `{{FIX3:output}}` | `{{FIX3:calls}}` |
 | Mem0 | 34 070 / 81 707 | 12 709 | 1,8 M | 258 | 3 |
-| WireCat 3.10.36 | 46 645 / 123 843 | 14 063 | 1,6 M | 486 | 7 |
+| WireCat | 46 645 / 123 843 | 14 063 | 1,6 M | 486 | 7 |
 | MemPalace | 54 296 / 240 438 | 18 584 | 2,8 M | 571 | 8 |
 | qmd | 105 602 / 248 469 | 26 834 | 2,9 M | 858 | 11 |
 | OpenViking | 146 517 / 401 451 | 40 710 | 5,0 M | 1069 | 11 |
@@ -155,11 +150,10 @@ es solo una guía aproximada. Se volverá a medir en una máquina libre.
 
 | Memoria | Segundos por pregunta, mediana / percentil 90 | Segundos por consulta a la memoria, mediana |
 | --- | --- | ---: |
-| WireCat `{{FIX3:version}}` | `{{FIX3:wall}}` | `{{FIX3:call-seconds}}` |
 | Mem0 | 39 / 61 | 2,9 |
 | MemPalace | 62 / 122 | 5,3 |
 | qmd | 75 / 135 | 1,8 |
-| WireCat 3.10.36 | 77 / 150 | 5,3 |
+| WireCat | 77 / 150 | 5,3 |
 | Memory Bank | 89 / 157 | 0,4 |
 | OpenViking | 124 / 192 | 2,3 |
 | Basic Memory | 175 / 318 | 25,0 |

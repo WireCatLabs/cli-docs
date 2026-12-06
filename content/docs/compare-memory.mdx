@@ -4,7 +4,7 @@ sidebarTitle: "Memory tools compared"
 description: "WireCat, qmd, Mem0, Basic Memory, OpenViking, MemPalace and Memory Bank on the same questions with the same agent: right answers, cost of a question in tokens, where your data goes and what each tool can load."
 ---
 
-{/* PENDING: the final WireCat row ({{FIX3:...}} placeholders) and the live post and results pages. Do not publish before every {{...}} is filled. */}
+{/* PENDING: the post (/en, /ru, /es) and the cli-testing results page are not live yet. Publish with them. */}
 
 Choose memory for your AI agent by measured results, not by promises. WireCat and six memory tools people give their
 agents answered the same questions from the same archive, with the same agent and the same judges, so the difference
@@ -47,8 +47,6 @@ every table are in the [benchmark post](/en/blog/memory-for-agents-round-3) and 
   with models on your computer by default. Mem0 extracts facts with a cloud model by default, OpenViking needs a model
   for its folder summaries, and Memory Bank's files are written by your coding agent's model.
 
-The final WireCat build answered `{{FIX3:all}}` of 90, `{{FIX3:gap}}` points from WireCat 3.10.36 in the tables.
-
 ## How the test was run
 
 Every row shares the same baseline:
@@ -72,8 +70,8 @@ per message, email or event. Most users would not make that copy, and part of th
 cleaner format. Memory Bank read the raw export, as its protocol describes.
 
 The last row is the same agent with no memory tool at all: it searches the raw export with ordinary file commands.
-It shows how far an agent gets on its own. It is a reference, not a product, and is not ranked. The tested versions
-of every tool are on the
+It shows how far an agent gets on its own. It is a reference, not a product, and is not ranked. WireCat was measured
+at version 3.10.36. The tested versions of every other tool are on the
 [results page](https://github.com/WireCatLabs/cli-testing/tree/main/performance/agents/memory-r3).
 
 ## Right answers
@@ -82,11 +80,10 @@ How many of the 90 questions with an answer the agent got right. "Partly right" 
 95% range for each total. The difference to WireCat is counted on the same questions, so it is narrower than two
 intervals side by side.
 
-| Memory | Set 1, of 39 | Set 2, of 14 | Set 3, of 37 | All, of 90 | 95% interval | Difference from WireCat 3.10.36, points (95%) | Memory calls, median |
+| Memory | Set 1, of 39 | Set 2, of 14 | Set 3, of 37 | All, of 90 | 95% interval | Difference from WireCat, points (95%) | Memory calls, median |
 | --- | ---: | ---: | ---: | ---: | --- | --- | ---: |
-| WireCat `{{FIX3:version}}` | `{{FIX3:h1}}` | `{{FIX3:h2}}` | `{{FIX3:h3}}` | `{{FIX3:all}}` | `{{FIX3:wilson}}` | `{{FIX3:gap}}` | `{{FIX3:calls}}` |
 | qmd | 25 | 11 | 25 | 61 | 58–77% | +1.1 (−8.9 to +11.1) | 11 |
-| WireCat 3.10.36 | 27 | 7 | 26 | 60 | 56–76% | – | 7 |
+| WireCat | 27 | 7 | 26 | 60 | 56–76% | – | 7 |
 | Basic Memory | 25 | 8 | 23 | 56 | 52–72% | −4.4 (−14.4 to +5.6) | 10 |
 | Mem0 | 24 | 7 | 24 | 55 | 51–71% | −5.6 (−15.6 to +4.4) | 3 |
 | OpenViking | 25 | 8 | 21 | 54 | 50–70% | −6.7 (−15.6 to +2.2) | 11 |
@@ -108,9 +105,8 @@ topic that came up only in a similar project. The right answer is "this is not i
 
 | Memory | Said "not found", of 20 |
 | --- | ---: |
-| WireCat `{{FIX3:version}}` | `{{FIX3:unans}}` |
 | Memory Bank | 8 |
-| WireCat 3.10.36 | 4 |
+| WireCat | 4 |
 | Basic Memory | 4 |
 | Mem0 | 4 |
 | MemPalace | 4 |
@@ -130,9 +126,8 @@ own, per question and for the whole run.
 
 | Memory | Input tokens, median / 90th percentile | Not from the cache, median | Not from the cache, whole run | Output tokens, median | Memory calls, median |
 | --- | --- | ---: | ---: | ---: | ---: |
-| WireCat `{{FIX3:version}}` | `{{FIX3:input}}` | `{{FIX3:uncached}}` | `{{FIX3:uncached-run}}` | `{{FIX3:output}}` | `{{FIX3:calls}}` |
 | Mem0 | 34,070 / 81,707 | 12,709 | 1.8M | 258 | 3 |
-| WireCat 3.10.36 | 46,645 / 123,843 | 14,063 | 1.6M | 486 | 7 |
+| WireCat | 46,645 / 123,843 | 14,063 | 1.6M | 486 | 7 |
 | MemPalace | 54,296 / 240,438 | 18,584 | 2.8M | 571 | 8 |
 | qmd | 105,602 / 248,469 | 26,834 | 2.9M | 858 | 11 |
 | OpenViking | 146,517 / 401,451 | 40,710 | 5.0M | 1,069 | 11 |
@@ -152,11 +147,10 @@ guide. It will be measured again on a quiet machine.
 
 | Memory | Seconds per question, median / 90th percentile | Seconds per memory call, median |
 | --- | --- | ---: |
-| WireCat `{{FIX3:version}}` | `{{FIX3:wall}}` | `{{FIX3:call-seconds}}` |
 | Mem0 | 39 / 61 | 2.9 |
 | MemPalace | 62 / 122 | 5.3 |
 | qmd | 75 / 135 | 1.8 |
-| WireCat 3.10.36 | 77 / 150 | 5.3 |
+| WireCat | 77 / 150 | 5.3 |
 | Memory Bank | 89 / 157 | 0.4 |
 | OpenViking | 124 / 192 | 2.3 |
 | Basic Memory | 175 / 318 | 25.0 |
