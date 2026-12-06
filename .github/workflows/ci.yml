@@ -29,16 +29,15 @@ jobs:
       - run: pnpm docs:contracts
       - run: pnpm docs:check
       - run: pnpm typecheck
-      # On 4 cores Turbopack minifies the server chunks in parallel and next build peaks near 22 GB (3757 pages,
-      # 2026-12-06), past the runner's 16 GB plus 8 GB of swap: the runner thrashes and the job stalls until its limit.
-      # On 2 cores it peaks near 14 GB and finishes in about 9 minutes.
+      # next build peaks near 17 GB (Turbopack plus its loader processes), above the runner's 16 GB, and some runners
+      # have no swap: there the build stalls instead of failing. 8 GB of swap lets it finish in about 4 minutes.
       - name: Add swap for next build
         run: |
           sudo fallocate -l 8G /mnt/next-build.swap
           sudo chmod 600 /mnt/next-build.swap
           sudo mkswap /mnt/next-build.swap
           sudo swapon /mnt/next-build.swap
-      - run: taskset -c 0,1 pnpm exec next build
+      - run: pnpm exec next build
       - run: pnpm check:assets
       - run: pnpm check:links
       - run: pnpm check:seo
@@ -74,14 +73,15 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm sync
       - run: pnpm docs:release-notes
-      # Two cores keep next build near 14 GB; the build job above says why.
+      # next build peaks near 17 GB (Turbopack plus its loader processes), above the runner's 16 GB, and some runners
+      # have no swap: there the build stalls instead of failing. 8 GB of swap lets it finish in about 4 minutes.
       - name: Add swap for next build
         run: |
           sudo fallocate -l 8G /mnt/next-build.swap
           sudo chmod 600 /mnt/next-build.swap
           sudo mkswap /mnt/next-build.swap
           sudo swapon /mnt/next-build.swap
-      - run: taskset -c 0,1 pnpm exec next build
+      - run: pnpm exec next build
       - run: pnpm check:assets
       - run: pnpm exec playwright install --with-deps chromium
       # The dev server compiles each route on its first request; parallel workers time out waiting for it.
