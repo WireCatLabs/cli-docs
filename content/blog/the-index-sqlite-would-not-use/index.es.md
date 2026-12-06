@@ -18,7 +18,7 @@ Pasé una semana haciendo que la búsqueda de WireCat se comportara igual en tod
 
 ## Para qué buscar desde 3 letras
 
-WireCat Desktop tiene una ventana de búsqueda rápida. Desde la versión 0.12 se abre con Ctrl+Alt+Shift+Space desde cualquier programa (en macOS Cmd+Option+Shift+Space), o con Ctrl+K dentro de la app (en macOS Cmd+K), y busca mientras escribes. En una ventana así escribes 3 letras y ves resultados al momento, así que 3 letras tienen que encontrar el comienzo de una palabra. Antes el comienzo de palabra empezaba en 4 letras, así que `ana` buscaba la palabra entera "ana" y no encontraba nada. Ahora `ana` encuentra Anastasia.
+WireCat Desktop tiene una ventana de búsqueda rápida. Desde la versión 0.11 se abre con Ctrl+Alt+Shift+Space desde cualquier programa (en macOS Cmd+Option+Shift+Space), o con Ctrl+K dentro de la app (en macOS Cmd+K), y busca mientras escribes. En una ventana así escribes 3 letras y ves resultados al momento, así que 3 letras tienen que encontrar el comienzo de una palabra. Antes el comienzo de palabra empezaba en 4 letras, así que `ana` buscaba la palabra entera "ana" y no encontraba nada. Ahora `ana` encuentra Anastasia.
 
 Después de eso volví a pasar el benchmark de búsqueda. Con la caché caliente iba bien, el modo rápido daba 69 ms de mediana para 3 letras. Con la caché fría salió esto:
 
