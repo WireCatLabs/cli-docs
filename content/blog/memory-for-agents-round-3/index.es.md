@@ -87,7 +87,7 @@ La fila de WireCat es una compilación local con la misma búsqueda y el mismo s
 
 MemPalace, Memory Bank y grep están más abajo, 10-11 preguntas por detrás de WireCat. Pero la prueba pareada exacta les da una p de alrededor de 0,05-0,06, y al corregir por 7 comparaciones ninguna diferencia se sostiene. Así que están más abajo, pero tras la corrección no se distinguen de WireCat.
 
-**¿Y grep?** La vez pasada había 10 000 registros sobre 10 proyectos, y un modelo fuerte sacaba la respuesta de los archivos él solo. Aquí son 2 años de una vida, una docena de tipos de registros, un hecho suele cambiar varias veces, y hay que encontrar no cualquier registro sobre él sino el último. El agente con grep hace 17 comandos por pregunta (mediana) y saca 50 de 90. Pero hay que compararlo con cuidado: leyó formatos en bruto, no la copia limpia, y en 24 de 90 sesiones lo paró el límite de 30 comandos. Cuánto sacaría con la copia limpia o sin límite, no lo medí.
+**¿Y grep?** La vez pasada había 10 000 registros sobre 10 proyectos, y un modelo fuerte sacaba la respuesta de los archivos él solo. Aquí son 2 años de una vida, una docena de tipos de registros, un hecho suele cambiar varias veces, y hay que encontrar no cualquier registro sobre él sino el último. El agente con grep hace 17 comandos por pregunta (mediana) y saca 50 de 90 (3 de sus sesiones fueron ejecuciones fallidas contadas como error, sin ellas 50 de 87). Pero hay que compararlo con cuidado: leyó formatos en bruto, no la copia limpia, y en 24 de 90 sesiones lo paró el límite de 30 comandos. Cuánto sacaría con la copia limpia o sin límite, no lo medí.
 
 ## Cuánto cuesta
 
