@@ -87,7 +87,7 @@ The WireCat row is a local build with the same search and skill as version 3.10.
 
 MemPalace, Memory Bank and grep are lower, 10-11 questions behind WireCat. But the exact paired test gives them p of about 0.05-0.06, and after correcting for 7 comparisons none of the gaps holds. So they are lower, but not distinguishable from WireCat after the correction.
 
-**And grep?** Last time there were 10,000 records about 10 projects, and a strong model pulled the answer out of the files on its own. Here it is two years of a life, a dozen kinds of records, a fact often changes several times, and you need not just any record about it but the latest one. The grep agent runs 17 commands per question (median) and gets 50 of 90. But compare it with care: it read raw formats, not the clean copy, and in 24 of 90 sessions the 30-command limit stopped it. How it would do with the clean copy or without the limit, I did not measure.
+**And grep?** Last time there were 10,000 records about 10 projects, and a strong model pulled the answer out of the files on its own. Here it is two years of a life, a dozen kinds of records, a fact often changes several times, and you need not just any record about it but the latest one. The grep agent runs 17 commands per question (median) and gets 50 of 90 (3 of its sessions were invalid runs counted as wrong, 50 of 87 without them). But compare it with care: it read raw formats, not the clean copy, and in 24 of 90 sessions the 30-command limit stopped it. How it would do with the clean copy or without the limit, I did not measure.
 
 ## What it costs
 
