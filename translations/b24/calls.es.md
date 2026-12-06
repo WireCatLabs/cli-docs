@@ -119,8 +119,10 @@ escrito y no se une a nadie. Con él, una llamada desde un móvil se une al cont
 Telegram, o a las llamadas de otra centralita que tienen el mismo número. Un fijo no se une a nadie por sí solo: una
 línea de oficina es de todos los que trabajan allí.
 
-El número solo encuentra un contacto que tenga tu copia, que `sync` toma de los usuarios que elegiste en `unassigned`,
-si no de ti.
+El número solo encuentra un contacto o prospecto que tenga tu copia, que `sync` toma de los usuarios que elegiste en
+`unassigned`, si no de ti. Un prospecto sin contacto es un cliente propio, con el nombre que da el prospecto, así que
+una llamada desde su móvil se une a él; varios prospectos con un mismo número son un solo cliente. Los prospectos
+copiados por un b24 más antiguo aún no tienen teléfono: `b24 work sync --rescan` los vuelve a leer.
 Una llamada de un compañero copiada con `--meeting` encuentra a su cliente solo cuando ese compañero está en
 `unassigned` (el webhook de un administrador puede elegir a cualquier empleado) y `b24 work sync` se ha ejecutado. El
 vínculo propio del portal entre una llamada y un registro del CRM se muestra en los metadatos de la llamada, pero nunca
@@ -164,6 +166,10 @@ b24 models download gigaam-v3        # once, a few hundred megabytes
 b24 work meetings transcribe         # calls of five seconds or more with no text yet, newest first
 b24 work meetings transcript 12      # one call's text
 ```
+
+En una terminal, una ejecución tiene 15 minutos salvo que indiques `--timeout`; la de un agente por MCP tiene 45
+segundos. Cerca de ese límite se detiene sola y guarda cada transcripción terminada. Su respuesta nombra las llamadas
+que terminó y el comando que transcribe el resto.
 
 Una grabación guardada por `download_recordings` se lee de este ordenador. Cualquier otra se descarga para la
 transcripción, y se guarda solo cuando `download_recordings` está activado. Bitrix24 no dice qué lado de una

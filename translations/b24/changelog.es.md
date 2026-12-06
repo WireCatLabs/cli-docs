@@ -4,6 +4,44 @@ title: "Historial de cambios"
 
 Cambios destacados de `@wirecat/bitrix24-cli`. Una sección por versión, de la más reciente a la más antigua.
 
+## 0.36.6 — 06.12.2026
+
+### Corregido
+
+- **`meetings transcribe` conserva su respuesta cuando llega a su límite de tiempo.** Una ejecución sobre varias
+  llamadas que llegaba a sus 15 minutos respondía solo `timeout` y salía con 9, aunque las llamadas terminadas estaban
+  guardadas. Ahora no empieza una llamada que no acabaría antes del límite, y corta una llamada que tarda demasiado
+  mientras aún hay tiempo para responder. La respuesta tiene `stopped: true` y `meta.complete: false`, y su siguiente
+  paso nombra las llamadas terminadas y ejecuta las que no alcanzó: el mismo comando otra vez, o las llamadas que
+  faltan por id después de `--replace`.
+
+## 0.36.5 — 05.12.2026
+
+### Corregido
+
+- **Una llamada de un cliente que solo dejó prospectos lo encuentra.** `sync` ahora copia los teléfonos del propio
+  prospecto, y un prospecto que no nombra ningún contacto pasa a ser un cliente propio, con el nombre que da el
+  prospecto, así que una llamada desde ese móvil se une a él y muestra el nombre. Varios prospectos con un mismo número
+  son un solo cliente cuando dan un mismo nombre. Los prospectos copiados antes aún no tienen teléfono: ejecuta
+  `b24 work sync --rescan` una vez. Un `leads list` o `leads get` en vivo sigue sin leer los teléfonos de los
+  prospectos.
+- **Un cliente unido a su llamada conserva su nombre.** Antes, un contacto del CRM unido a un interlocutor conocido
+  solo por su número perdía a menudo su nombre en la llamada. Construido sobre @wirecat/cli-core 3.14.4 (antes 3.14.3).
+- **Corrección a 0.35.0**, cuya entrada se conserva tal como era en una sección ya publicada. Decía que un CLI con un
+  cli-core más antiguo no puede leer el almacén y que el primer `sync` une los contactos por nombre. Toda herramienta
+  con cli-core 3.0 o posterior lee el almacén (su versión legible más antigua sigue siendo la 79), y solo el escaneo de
+  personas de `wcat` une por nombre; el `sync` de b24 no lo hace.
+
+## 0.36.4 — 05.12.2026
+
+### Corregido
+
+- **`meetings transcribe --replace` guarda los nuevos nombres de los hablantes en una llamada transcrita antes.**
+  Cuando la nueva ejecución daba la misma transcripción que una anterior ya reemplazada (por ejemplo "Channel 1" y
+  "Channel 2" en una grabación que empieza a mitad de la conversación), el almacén la contaba como repetida. La
+  ejecución informaba de éxito y la llamada conservaba los papeles de gestor y cliente cambiados. Ahora la nueva
+  ejecución pasa a ser la transcripción vigente. Construido sobre @wirecat/cli-core 3.14.3 (antes 3.14.2).
+
 ## 0.36.3 — 05.12.2026
 
 ### Corregido
@@ -718,13 +756,13 @@ Cambios destacados de `@wirecat/bitrix24-cli`. Una sección por versión, de la 
 
 ### Corregido
 
-- **El inicio rápido copia negociaciones.** El [README](https://github.com/WireCatLabs/bitrix24-cli/blob/v0.36.3/README.md)
+- **El inicio rápido copia negociaciones.** El [README](https://github.com/WireCatLabs/bitrix24-cli/blob/v0.36.6/README.md)
   ahora elige de quién copiar negociaciones y prospectos antes del primer `sync`, que hasta entonces no copia nada.
   Ya no dice que un administrador copia todo el CRM, dice que por MCP un borrado con `ask` se ejecuta, y nombra
   `wcat-b24` para cuando se encuentra primero el comando `b24` de otro paquete.
   [Solución de problemas](./troubleshooting.md) incluye el error "no CRM user is chosen".
 - **Por MCP, `ask` no detiene una escritura.** El
-  [README](https://github.com/WireCatLabs/bitrix24-cli/blob/v0.36.3/README.md), [seguridad](./security.md) y la
+  [README](https://github.com/WireCatLabs/bitrix24-cli/blob/v0.36.6/README.md), [seguridad](./security.md) y la
   primera pantalla recomendaban poner `deals.move` en `ask` frente a los robots del portal, pero eso solo detiene un
   movimiento en una terminal. Por MCP nadie responde, así que la escritura sigue adelante. Ahora dicen que se ponga
   `readonly` o `deny`, o que se active la aprobación en el cliente del agente.

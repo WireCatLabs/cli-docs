@@ -4,6 +4,16 @@ title: "История изменений"
 
 Технические сведения о выпусках ниже сохранены на языке исходного проекта. Практические инструкции доступны в переведенных руководствах.
 
+## 0.81.6 — 06.12.2026
+
+### Fixed
+
+- **Built on @wirecat/cli-core 3.15.5 and @wirecat/cli-base 3.2.10** (were 3.12.0 and 3.2.5). Every sync indexes what
+  it saved for search by meaning, and this CLI keeps reading the store beside the newest WireCat tools.
+- **Every `sync` indexes what it saved for search by meaning, until its time limit, not 600 passages a run.**
+  `--embed` is no longer needed and stays accepted. Without the meaning model the sync still saves the documents and
+  names `drive models download <model>` instead of failing.
+
 ## 0.81.5 — 04.12.2026
 
 ### Fixed

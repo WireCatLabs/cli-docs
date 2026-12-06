@@ -218,7 +218,6 @@ notion sync [options]
 |---|---|
 | `--limit <n>` | how many pages to read from Notion in this run. Default: `200`. |
 | `--rescan` | read every chosen folder again instead of only what changed; each --rescan starts the walk over, so run it once and continue with a plain sync. |
-| `--embed` | also index pending text for meaning search, with a model already downloaded. |
 
 **Example:** `notion personal sync`, `notion personal sync --rescan --limit 500`
 
@@ -1337,7 +1336,7 @@ notion meetings sync [options]
 | `--lookback-days <days>` | revisit recent occurrences for late transcripts (0–31). |
 | `--rescan` | read the last 30 days again, not only what came after the last sync. |
 | `--query <query>` | store what `meetings list <query>` finds on the service and shows unstored; the sync's position stays. |
-| `--meeting <id>` | store one meeting as `meetings show` reads it, with its people, transcript and documents: its number, ref or the service's id. |
+| `--meeting <id>` | store one meeting as `meetings show` reads it, with its people, transcript, documents and files: its number, ref or the service's id. |
 
 **Returns:** meeting ingestion — meetings, participants, transcript_rows, summaries, warnings, timezone; every field: notion commands info meetings sync
 

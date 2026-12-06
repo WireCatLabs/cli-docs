@@ -1,22 +1,22 @@
 ---
 title: "Carga tus exportaciones"
-description: "Lleva tus contactos de LinkedIn y Google, tus calendarios, tus chats de WhatsApp y Telegram y tus propias tablas al almacén local, y encuéntralos con tu agente."
+description: "Lleva tus contactos, calendarios, chats, correo, registro de llamadas y extractos bancarios de otras aplicaciones al almacén local, y encuéntralos con tu agente."
 ---
 
-Guarda tus contactos, chats y calendarios de otras aplicaciones en tu ordenador, en un solo lugar donde tu agente de
-IA puede buscarlos. Muchas aplicaciones no dejan que una herramienta lea tus datos, pero casi todas te permiten
+Guarda tus contactos, chats, llamadas y pagos de otras aplicaciones en tu ordenador, en un solo lugar donde tu agente
+de IA puede buscarlos. Muchas aplicaciones no dejan que una herramienta lea tus datos, pero casi todas te permiten
 descargar una copia: una exportación. Cárgala una vez y seguirás encontrándola aquí, también cuando dejes la
 aplicación.
 
-Después encontrarás a un contacto de LinkedIn por su nombre y verás dónde trabaja, leerás un chat antiguo de WhatsApp
-junto a tus mensajes de Telegram o sabrás quién vino a una reunión la primavera pasada. Tu agente responde a las mismas
-preguntas y muestra de qué importación sale cada respuesta.
+Después encontrarás a un contacto de LinkedIn por su nombre y verás dónde trabaja, leerás los hilos de Slack del año
+pasado junto a tus mensajes de Telegram o comprobarás quién llamó el día en que salió un pago con tarjeta. Tu agente
+responde a las mismas preguntas y muestra de qué importación sale cada respuesta.
 
-La carga la hacen dos herramientas de línea de comandos. `wcat`, la herramienta que busca en todas tus fuentes, lee
-las exportaciones de LinkedIn, Google y WhatsApp, las agendas, los calendarios y las tablas que preparas tú. `tg`, la
-herramienta de Telegram, lee una exportación de Telegram Desktop en tu perfil de Telegram. Las dos leen los archivos en
-tu ordenador y no los envían a ningún sitio. Necesitas `wcat` instalado ([instalación](./wcat/installation.md)) y,
-para Telegram, un perfil de `tg` con la sesión iniciada.
+`wcat`, la herramienta que busca en todas tus fuentes, carga la mayoría de las exportaciones. Una exportación de
+Telegram, Slack o Gmail va a la herramienta de su servicio (`tg`, `slk` o `mail`) y se suma al historial que esa
+herramienta ya guarda. Cada herramienta lee los archivos en tu ordenador y no los envía a ningún sitio. Necesitas
+`wcat` instalado ([instalación](./wcat/installation.md)) y, para Telegram, Slack o Gmail, un perfil de esa herramienta
+con la sesión iniciada.
 
 **En esta página:**
 
@@ -27,10 +27,14 @@ para Telegram, un perfil de `tg` con la sesión iniciada.
 5. [Calendario](#calendario)
 6. [Chat de WhatsApp](#chat-de-whatsapp)
 7. [Telegram](#telegram)
-8. [Tus propias tablas](#tus-propias-tablas)
-9. [Una carpeta de tablas](#una-carpeta-de-tablas)
-10. [Encontrarlo después](#encontrarlo-después)
-11. [Quitar una importación](#quitar-una-importación)
+8. [Slack](#slack)
+9. [Gmail](#gmail)
+10. [Registro de llamadas](#registro-de-llamadas)
+11. [Extracto bancario](#extracto-bancario)
+12. [Tus propias tablas](#tus-propias-tablas)
+13. [Una carpeta de tablas](#una-carpeta-de-tablas)
+14. [Encontrarlo después](#encontrarlo-después)
+15. [Quitar una importación](#quitar-una-importación)
 
 ## Versión corta
 
@@ -50,11 +54,16 @@ pongas nunca una exportación en la cuenta propia de un servicio de mensajería.
 | Calendario (`.ics`, o un `.zip` con ellos) | `wcat records import calendar-export.zip --account import:calendar` |
 | Chat de WhatsApp (`.txt` o su `.zip`) | `wcat records import 'WhatsApp Chat with Lena Ortiz.txt' --account import:whatsapp --me 'Noor Haddad'` |
 | Telegram Desktop (`result.json`) | `tg personal import ~/Downloads/Telegram/result.json --yes` |
+| Exportación de un espacio de trabajo de Slack (`.zip` o su carpeta) | `slk personal import ~/Downloads/acme-slack-export.zip --yes` |
+| Gmail desde Google Takeout (`.mbox`) | `mail personal messages import ~/Takeout/Mail/gmail.mbox` |
+| Registro de llamadas (`calls-….xml` o `.csv`) | `wcat records import calls-20261130.xml --account import:phone --region gb` |
+| Extracto bancario (OFX, QFX, QBO o `.csv`) | `wcat records import statement.ofx --account import:bank` |
 | Tu propia tabla (`.csv` o `.json`) | `wcat records import people.csv --type person --account import:crm` |
 | Una carpeta de tablas | `wcat records import ./crm-export --account import:crm` |
 
-Ejecuta antes `wcat records check` con los mismos argumentos, y `tg personal import` con `--dry-run` en lugar de
-`--yes`. `wcat` reconoce el tipo de exportación por los nombres de los archivos y sus primeras líneas. Si no lo reconoce,
+Ejecuta antes `wcat records check` con los mismos argumentos, y `tg personal import` o `slk personal import` con
+`--dry-run` en lugar de `--yes`. La importación de Gmail no tiene paso de comprobación: solo añade correo y nunca
+cambia lo que ya tienes. `wcat` reconoce el tipo de exportación por los nombres de los archivos y sus primeras líneas. Si no lo reconoce,
 añade `--format`, como `--format whatsapp`.
 
 ## LinkedIn
@@ -237,6 +246,112 @@ no se copian: guarda la carpeta de la exportación si quieres los archivos.
 - **Tamaño.** Se lee un archivo de hasta 256 MB. Exporta un chat grande por separado, o un periodo más corto, y carga
   cada archivo.
 
+## Slack
+
+**Cómo obtenerla.** Un propietario o administrador del espacio de trabajo lo exporta en Slack: **Admin** →
+**Workspace settings** → **Security** → **Import & export data** → **Export**, y elige un periodo. En los planes Free y
+Pro la exportación solo tiene los canales públicos
+([ayuda de Slack](https://slack.com/help/articles/201658943-Export-your-workspace-data)).
+
+**Cómo cargarla** en el perfil de Slack de ese espacio de trabajo. En los ejemplos el perfil es `personal`: pon el
+tuyo.
+
+```sh
+slk personal import ~/Downloads/acme-slack-export.zip --dry-run
+slk personal import ~/Downloads/acme-slack-export.zip --yes
+```
+
+`--dry-run` cuenta lo que añadiría y lo que dejaría fuera, y no cambia nada. `--yes` lo escribe. Indica el `.zip` tal
+como llegó, o la carpeta donde lo descomprimiste. No se conecta nada a Slack.
+
+**En qué se convierte.** Canales, canales privados, mensajes directos y mensajes directos de grupo en tu historial de
+Slack, guardados igual que los guarda una sincronización, con hilos, reacciones y los datos de los archivos. Las
+entradas, los cambios de tema y los cambios de nombre pasan a ser eventos del chat, y los mensajes de bots siguen
+marcados como de bots. Un mensaje que ya tienes se queda como está, y una segunda importación o una sincronización
+posterior no añaden copias.
+
+**Qué no se guarda.** Los archivos en sí se quedan en Slack: se nombran, y sus enlaces pierden la clave de acceso que
+la exportación les pone. Se dejan fuera los mensajes directos, los de grupo y los canales privados en los que no
+estás. Un canal público en el que no estás se guarda.
+
+- **La exportación de otro espacio de trabajo** se rechaza. El perfil tiene que haber iniciado sesión una vez, para
+  que `slk` sepa quién eres.
+- **Tamaño.** Un `.zip` de más de 2 GB se rechaza: descomprime el archivo y carga la carpeta.
+
+## Gmail
+
+**Cómo obtenerla.** En [Google Takeout](https://takeout.google.com), elige **Correo** y crea la exportación. Google te
+envía por correo un enlace al archivo ([ayuda de Google](https://support.google.com/accounts/answer/3024190?hl=es)).
+Dentro, el correo es un único archivo `.mbox`.
+
+**Cómo cargarla** en el perfil de `mail` de esa dirección de Gmail. En los ejemplos el perfil es `personal`:
+
+```sh
+mail personal messages import ~/Takeout/Mail/gmail.mbox
+mail personal messages import ~/Takeout/Mail/gmail.mbox --since-time 2015-01-01
+```
+
+El archivo se lee entero en una ejecución, y cada 200 correos se guardan a medida que se leen. Si una ejecución se
+detiene antes, vuelve a lanzar el mismo comando: el correo ya guardado no se añade dos veces. `--since-time` carga solo
+el correo recibido desde esa fecha, y `--max-messages 5000` se detiene tras ese número de correos nuevos.
+
+**En qué se convierte.** Correo en el correo guardado de ese perfil, junto a lo que sincroniza `mail`. La exportación
+conserva los ids propios de Gmail, así que un correo que traen tanto el archivo como una sincronización se guarda una
+sola vez.
+
+**Qué no se guarda.** Spam y Papelera, y el correo que tus reglas de correo omiten. El correo que falta en el archivo
+nunca se marca como borrado.
+
+## Registro de llamadas
+
+**Cómo obtenerlo.** En un teléfono Android, la aplicación SMS Backup & Restore guarda tus llamadas en un archivo
+`calls-….xml`. Otros teléfonos y aplicaciones pueden guardar el registro de llamadas como archivo `.csv`.
+
+**Cómo cargarlo.** `--region` es el país de los números escritos sin `+`, como en los contactos.
+
+```sh
+wcat records check calls-20261130.xml --account import:phone --region gb
+wcat records import calls-20261130.xml --account import:phone --region gb
+```
+
+**En qué se convierte.** Un evento por llamada: entrante, saliente o perdida, con su número, nombre, hora y duración.
+Un buzón de voz, una llamada rechazada o una bloqueada es una llamada perdida con esa palabra en su descripción. Una
+copia que se solapa con la anterior no añade nada. `wcat events list event_type:call` muestra las llamadas.
+
+- **Hora.** El archivo XML guarda el momento exacto de cada llamada. Las horas de un archivo CSV se leen en la zona de
+  tu ordenador, o en `--timezone Europe/Madrid`. Cuando sus fechas no dejan ver si va primero el día o el mes, añade
+  `--date-order dmy` o `--date-order mdy`.
+
+**Qué no se guarda.** Una llamada de un número oculto no tiene número con el que guardarla: se deja fuera, y `check`
+la cuenta.
+
+## Extracto bancario
+
+**Cómo obtenerlo.** En la banca en línea de tu banco, descarga un extracto en formato OFX (también llamado QFX o QBO)
+o como archivo `.csv`.
+
+**Cómo cargarlo:**
+
+```sh
+wcat records check statement.ofx --account import:bank
+wcat records import statement.ofx --account import:bank
+```
+
+**En qué se convierte.** La cuenta bancaria como cartera, con solo los cuatro últimos dígitos de su número, y sus
+movimientos. Cada movimiento es una propuesta que te espera en `wcat review`: solo los que confirmas cuentan en tus
+totales. La búsqueda encuentra un movimiento por su descripción, y `wcat transactions list` los filtra por cartera,
+estado o categoría.
+
+- **OFX** indica sus cuentas, su moneda y un id por movimiento, así que una descarga que se solapa con la anterior no
+  añade nada.
+- **Un archivo CSV** no indica ninguna cuenta: cada archivo pasa a ser la cuenta que das en `--account`. Carga cada
+  tarjeta o cuenta en la suya, como `import:current` e `import:card`. La moneda sale de una columna de moneda, o de
+  `--currency EUR`; sin ninguna de las dos, el archivo se rechaza. Los importes con coma decimal y las columnas
+  separadas por `;` se leen como los escriben los bancos españoles y alemanes.
+
+**Qué no se guarda.** Los saldos. El beneficiario sale solo de una columna de beneficiario o contraparte y nunca se
+adivina a partir de la descripción.
+
 ## Tus propias tablas
 
 Una tabla que preparas en una hoja de cálculo también sirve: personas, empresas, mensajes, reuniones, negociaciones o
@@ -327,4 +442,16 @@ wcat records clear --account import:whatsapp --yes
 ```
 
 Sin `--yes` solo cuenta lo que quitaría. Una persona a la que diste una etiqueta o una tarea, o que conoce otra fuente,
-se queda. Una exportación de Telegram pasa a ser parte de tu historial de Telegram, así que no se quita de esta forma.
+se queda. Las personas que la importación unió por un nombre, una dirección o una cuenta se separan de nuevo, así que
+una exportación corregida que cargues después empieza de cero. Un vínculo que hiciste tú o que hizo tu agente se queda.
+
+Una exportación de Telegram, Slack o Gmail pasa a ser parte del historial de su herramienta, así que no se quita de
+esta forma. Para cargar una exportación de Slack corregida, por ejemplo una que dio a tus compañeros nombres
+equivocados, quita el perfil con sus datos, configúralo de nuevo e importa el archivo nuevo:
+
+```sh
+slk personal account remove --delete-data --yes
+```
+
+Esto quita todo lo que guarda el perfil, también los mensajes que guardó una sincronización, y cierra su sesión. Las
+uniones que hicieron sus nombres se van con él.

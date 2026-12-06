@@ -75,7 +75,7 @@ necesita perfil ni inicio de sesión, y todas las herramientas de WireCat de est
 
 ```sh
 drive models download e5-small
-drive personal sync --embed
+drive personal sync
 drive personal search 'what did we agree to spend?' --json
 ```
 

@@ -152,6 +152,8 @@ exportación va a una cuenta de importación propia, que nombras tú: `--account
 | vCard (`.vcf`) | `wcat records import contacts.vcf --account import:contacts` | personas, como en [Importar los contactos de un teléfono](./people.md#bring-in-a-phones-contacts) |
 | Calendario (`.ics`, un archivo o una carpeta o un zip de ellos) | `wcat records import calendar.ics --account import:calendar` | eventos con sus asistentes y su organizador; un evento que se repite, una vez, con su regla guardada |
 | Chat de WhatsApp (`.txt` o su zip) | `wcat records import 'WhatsApp Chat with Lena.txt' --account import:whatsapp --me 'Noor Haddad'` | un hilo por chat, sus mensajes y sus remitentes |
+| Registro de llamadas del teléfono: el `calls-….xml` de SMS Backup & Restore, o un CSV de registro de llamadas | `wcat records import calls-20261130.xml --account import:phone --region gb` | una llamada por cada una, entrante, saliente o perdida, con su número, nombre, hora y duración; `wcat events list event_type:call` las lista |
+| Extracto bancario: OFX, QFX, QBO o el CSV del banco | `wcat records import statement.ofx --account import:bank` | la cuenta (solo los cuatro últimos dígitos de su número) y sus movimientos, que te esperan en `wcat review` |
 
 `wcat records check` lee la exportación de la misma forma y no escribe nada. El recibo nombra lo que contenía la
 exportación pero la importación dejó fuera o leyó de otra forma, un `notice <file>:<line>: …` por cada cosa, como un
@@ -161,6 +163,17 @@ evento cancelado o los avisos de un chat.
   mensajes son entrantes, y un aviso lo dice. Si va primero el día o el mes se deduce de las fechas; un chat cuyas
   fechas no lo aclaran se rechaza hasta que pases `--date-order dmy` o `--date-order mdy`. La exportación no indica
   zona horaria: sus horas se leen en la de este equipo, o en `--timezone Europe/Madrid`, y el recibo dice cuál.
+- **Registro de llamadas.** El XML guarda el momento de cada llamada sin zona horaria que adivinar. La fecha y la hora
+  de un CSV se leen en la zona de este equipo, o en `--timezone`; el orden de día y mes, como en un chat de WhatsApp,
+  con `--date-order` cuando las fechas no lo aclaran. Un buzón de voz, una llamada rechazada o una bloqueada es una
+  llamada perdida con esa palabra en su descripción. Una llamada desde un número oculto no tiene número por el que
+  guardarla: se deja fuera, y el recibo la cuenta.
+- **Extractos bancarios.** OFX nombra sus cuentas, su moneda y un id por movimiento, así que una descarga que se solapa
+  con la anterior no añade nada. Un CSV no nombra ninguna cuenta: es una sola cuenta con el nombre de `--account`, así
+  que importa cada tarjeta o cuenta en la suya (`import:current`, `import:card`). Su moneda sale de una columna de
+  moneda, o de `--currency GBP`; sin ninguna de las dos, el archivo se rechaza. Los importes con coma decimal y `;`
+  entre columnas se leen como los escriben los bancos españoles y alemanes. El beneficiario sale solo de una columna
+  de beneficiario o contraparte, nunca se adivina por la descripción; los saldos no se guardan.
 - **LinkedIn desde el 2026-12-20.** El `Connections.csv` de LinkedIn ya no contiene dirección, empresa ni cargo.
   Importado en la cuenta de una exportación anterior, quita a esas personas sus empresas; impórtalo en una cuenta
   aparte, como `import:linkedin-2026-12`, y el recibo lo dice.
@@ -196,8 +209,8 @@ sus números y nombres, junto a tus mensajes, correo y notas. `--only business` 
 wcat search all 'Rental agreement' --only business
 ```
 
-Los movimientos bancarios no entran en la búsqueda: son demasiados. `wcat transactions list` los filtra por cartera, estado,
-categoría o proyecto. Una palabra de búsqueda con un operador, como `budg*`, deja fuera los datos de negocio y dice por qué.
+Los movimientos bancarios se encuentran igual, por su descripción. `wcat transactions list` los filtra por cartera,
+estado, categoría o proyecto. Una palabra de búsqueda con un operador, como `budg*`, deja fuera los datos de negocio y dice por qué.
 
 Por MCP, la búsqueda de un agente lee los datos de negocio salvo que lo prohíbas: pon la clave `business.list` de
 [`permissions`](./configuration.md#permissions) en `deny`, y `search all` los deja fuera y lo indica.

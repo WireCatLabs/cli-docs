@@ -4,6 +4,16 @@ title: "Historial de cambios"
 
 Cambios destacados de `@wirecat/mail-cli`. Una sección por versión, de la más reciente a la más antigua.
 
+## 0.43.4 — 06.12.2026
+
+### Corregido
+
+- **mail pasa a cli-core 3.15.5 y cli-base 3.2.10.** `mail <profile> messages import` lee un archivo mbox entero en
+  una sola ejecución, 200 correos por ronda y cada ronda guardada, en vez de detenerse tras los primeros 200;
+  `--max-messages` sigue deteniéndolo en esa cantidad. El almacén local pasa a la versión 90, que las otras
+  herramientas de WireCat ya usan: una herramienta con un cli-core más antiguo no puede leer un almacén que uno más
+  nuevo ha migrado.
+
 ## 0.43.3 — 03.12.2026
 
 ### Corregido

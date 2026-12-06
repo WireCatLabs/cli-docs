@@ -8,6 +8,148 @@ title: "История изменений"
 
 Точные технические записи новых выпусков сохранены на английском. Инструкции по использованию переведены в соответствующих руководствах.
 
+## 3.10.38 — 06.12.2026
+
+### Fixed
+
+- **One `wcat sync` makes every record any WireCat CLI stored findable by meaning, until its time budget.** It now
+  also embeds what the messengers (tg, max, slk, wa) synced, the notes and documents of files, drive and ydisk, the
+  issues and comments of lnr and gthb, and the CRM activities of amo, attio, hubspot and b24, when their own sync ran
+  out of time. A passage a CLI already embedded has a vector and is skipped. Messages go last, so a large messenger
+  archive does not hold the other kinds back. The answer's `remaining` counts the passages still without a vector;
+  0 means everything is found by meaning. Built on @wirecat/cli-core 3.15.5, whose syncs embed by default.
+- **`search all` points to `wcat sync` when messages or events have no vectors yet**, not to a messenger's
+  `conversations rebuild` or `gcal sync --embed`.
+
+## 3.10.37 — 06.12.2026
+
+### Fixed
+
+- **The "meetings by meaning" step of `wcat sync` no longer blocks other tools writing to the store.** It wrote a page
+  of up to 100 meeting transcripts in one write and held the store's lock for 5 to 7 s. Another tool writing at the
+  same time (a `gthb sync`, another step) waited at most 5 s, so it failed with "database is locked". With cli-core
+  3.15.4 each transcript is written in its own short write, a few milliseconds each, with a pause after it.
+- **`wcat skill show search` and the business guide no longer say bank transactions are left out of `search all`.**
+  They are part of the business results; `wcat transactions list` still filters them by field.
+
+## 3.10.36 — 06.12.2026
+
+### Fixed
+
+- **`wcat search all` gives the first page to the hits that answer, not to one kind.** With cli-core 3.15.1:
+  - Documents no longer take six of ten lines. One kind holds at most three things in a block of ten while another
+    kind has a hit almost as close, so the mail or message that answers stays on page one.
+  - A weak best hit of each source no longer leads the page.
+  - Copies of one thing (a document under one title, mails of one thread) stand newest first inside their block of
+    ten, with their dates, so the latest version is read first and the older one is still there.
+  - `later` now reads mail: an older mail gets its thread's newest mail, and a document gets the newest document under
+    its title, however late they came.
+  - A long note found by meaning shows the passage of its best chunk instead of its first lines.
+- **The wcat skill is back to the text that answered most questions in the memory benchmark.** The instructions
+  agents read (`SKILL.md` and `wcat skill show search`) are again those of 3.10.33. An agent starts with the owner's
+  whole question, checks each hit against the question's details, searches again on a near miss and lets the latest
+  record win. The not-found wording added in 3.10.34 is gone: on held-out questions the older text answered more.
+
+## 3.10.35 — 06.12.2026
+
+### Added
+
+- **`wcat search all --only code` searches synced GitHub pull requests alone.** cli-core 3.15.0 added `code` to
+  `search all`, and a plain `search all` already reads it; `--only` now accepts it too.
+
+## 3.10.34 — 06.12.2026
+
+### Added
+
+- **`wcat records import` reads a phone's call log and bank statements as they are.** SMS Backup & Restore's calls
+  XML and a call log CSV come in as calls (`wcat events list event_type:call`), one per call, so an overlapping
+  backup adds nothing. OFX, QFX, QBO and a bank's CSV statement come in as the account and its transactions, which
+  wait for you in `wcat review`. `--date-order` now also reads a call log or statement CSV, `--timezone` a call log
+  CSV, and the new `--currency` names a statement CSV's currency when it has no column for it
+  ([Bring in another app's export](./business.md)).
+
+### Fixed
+
+- **A long meeting transcript no longer fails `wcat sync`.** The "meetings by meaning" step failed with "Transcript
+  exceeds the vector text read budget" once the stored transcripts passed 4 MiB together, so every timer run exited
+  1 and raised its desktop alert. cli-core 3.15.0 reads them a page at a time within that budget. A transcript over it
+  on its own (over 4 MiB or 10000 lines) is left out: the sync names how many under `left_out` and in `meta.issues`,
+  search still finds them by words, and the run exits 0.
+- **Agents using the wcat skill say "not found" when no record states the asked fact.** On questions the archive
+  could not answer, agents answered from a record on the same topic that stated another fact: the new time of a moved
+  event when the owner asked for the original one, a message when a call was asked. The skill now has the agent
+  answer only from records that state the facts the answer rests on. Without one, the agent says "not found", what it
+  searched, and the closest record with how it differs. A judgement worked out from stated facts (free or not, a
+  count) still counts, and a record that states the fact is still the answer.
+- **One `wcat sync` embeds the whole backlog for search by meaning.** Each step of a sync embedded at most 600
+  chunks, scaled down by the model's speed: with EmbeddingGemma, the default model, a sync embedded 97 meeting chunks,
+  so 1,500 took about fifteen syncs. Now every step embeds until nothing is left or the sync's time budget is spent:
+  `--timeout` when given, otherwise 10 minutes from the start of the sync. Each batch is saved, so a sync stopped by
+  the budget answers `left` with the next step `wcat sync`, and the next run goes on. `--no-embed` and a missing
+  model work as before. Notes are embedded by the files CLI and keep its own limit per run. A long sync holds the
+  sync lock longer, so a `wcat sync` started by hand during a timer run is refused with `sync.running` for up to
+  about 10 minutes.
+
+## 3.10.33 — 05.12.2026
+
+### Added
+
+- **`wcat sync` embeds posts for search by meaning.** The posts and pages a content CLI keeps in the store (WordPress,
+  LinkedIn) get their vectors in every sync, a bounded batch a run, as memories and calendar events do, and the
+  answer says `posts by meaning: N chunks embedded`. `posts search` in those CLIs and `wcat search all` then find a
+  post by what it means, not only by its words. See [the archive guide](./archive.md).
+
+### Fixed
+
+- **A timer run of a wcat build in a checkout or worktree leaves the systemd timer as it is.** A `wcat sync` with
+  `WCAT_AUTO=1` from such a build rewrote `wcat-import.service` to start that build and enabled the timer again, and
+  with a config that had the timer off it removed the timer. Now a timer run changes the timer only from the wcat the unit
+  already starts or from a global install of npm, pnpm or Bun. That is the check any wcat command makes before it
+  moves the timer to a new install. Any other build says on stderr that it left the timer as it is.
+- **Search by meaning starts about a second sooner with embeddinggemma.** cli-core 3.14.8 loads the model's
+  tokenizer from a cache written on first use (`tokenizer.cache.v8` beside the model) instead of rebuilding it from
+  its 20 MB `tokenizer.json` on every call. On a benchmark store, `wcat search all` went from about 4.3 s to 3.45 s.
+- **The archive page says where a phone recorder's calls get their vectors.** They are stored as documents and
+  embedded with the notes; the meetings step covers meeting accounts such as the ones `zm` imports
+  ([archive](./archive.md)).
+
+## 3.10.32 — 05.12.2026
+
+### Fixed
+
+- **`wcat sync` embeds meeting transcripts and people.** Meetings that `zm` imported and a phone recorder's
+  transcripts were found by words only until someone ran `zm meetings embeddings` for each account. Every sync now
+  splits and embeds the transcripts of every meeting account, reports `meetings_embedded {chunks, left}`, and the
+  `sync.embed-more` step names meetings while any are left. People get a chunk each with payments, transactions and
+  tasks ([archive](./archive.md)).
+- **cli-core 3.14.6.** Cancelled calendar events are found, with "Cancelled." in their text; one-to-one chats are
+  built for search by meaning after group chats; embedding a meeting batch no longer loses it on a timeout.
+- **The wcat skill no longer answers from a near miss.** An agent searched once, the right record was not in the
+  first hits, and it answered from a record on the same topic with another year, event or person. The skill now has
+  the agent check each hit against the question's person, event, date and "now", search again with names, other
+  words, a `date:[… TO …]` window or `--source` when the hits only nearly fit, and say "not found" with what it
+  searched rather than answer from a near record. When records disagree, the latest one that states the value wins,
+  and the answer names the older value. A long text is read on through the `--page 2` its answer names, opened alone
+  with `wcat show` so it keeps the whole page. The claim that the answer is nearly always in the first five hits is
+  gone.
+
+## 3.10.31 — 05.12.2026
+
+### Added
+
+- **Payments, bank transactions and tasks are found by meaning.** Every `wcat sync` embeds each of them as one chunk
+  of its own fields, reports `records_embedded {chunks, left}`, and `search all` finds them by meaning as well as by
+  words ([archive](./archive.md)).
+
+### Fixed
+
+- **`wcat sync` embeds messages imported through wcat.** A WhatsApp chat or SMS brought in with `wcat records import`
+  was never split into chunks, so it had no vectors and was found by words only. Every sync now embeds them after
+  the calendar events, reports `messages_embedded {chunks, left}`, and the `sync.embed-more` step names imported
+  messages while any are left ([archive](./archive.md)).
+- **cli-core 3.14.5.** A list query reads `field>=A field<B` as one date range, and the rest of cli-core 3.14.3 to
+  3.14.5.
+
 ## 3.10.30 — 05.12.2026
 
 ### Fixed
@@ -905,7 +1047,7 @@ title: "История изменений"
 ### Fixed
 
 - **`memo import`, notes folders and `sources add` read a file up to 10 GB, not 50 MiB.** The limit is cli-core's
-  shared file budget: `MESSAGING_ATTACHMENT_MAX_MIB` sets another one, in MiB ([import](https://github.com/WireCatLabs/wirecat/blob/v3.10.30/docs/import.md#limits)).
+  shared file budget: `MESSAGING_ATTACHMENT_MAX_MIB` sets another one, in MiB ([import](https://github.com/WireCatLabs/wirecat/blob/v3.10.38/docs/import.md#limits)).
   A notes file skipped for its size is read on the next import. A file is read whole into memory, so a large one
   needs that much free memory. A recording is heard up to 2 GiB, not 256 MiB, and still up to an hour.
 
@@ -1153,7 +1295,7 @@ title: "История изменений"
   direction, length, the employee who took it and the start of what was said, in one list (`history` in JSON). `--limit`
   ends the page; `history.before_time` gives the time for `--before-time` to read the page before it, and `--since-time` bounds
   it (`30d`, a date). A recorded call or meeting under `meetings` has `snippet`, the start of its transcript. The texts
-  are other people's words: `untrusted` names them. See [the person-brief scenario](https://github.com/WireCatLabs/wirecat/blob/v3.10.30/scenarios/person-brief.md).
+  are other people's words: `untrusted` names them. See [the person-brief scenario](https://github.com/WireCatLabs/wirecat/blob/v3.10.38/scenarios/person-brief.md).
 
 ### Fixed
 
@@ -1260,10 +1402,10 @@ title: "История изменений"
   `obsidian`, so a `#word` in plain Markdown became a tag. The `--json` answer names where the format came from
   (`format_from`: `detected`, `option` or `saved`). `--format` still wins, and a folder memo already knows keeps
   its format. A bare path written before folder ids counts as never chosen, so it is detected too.
-  See [Add a folder](https://github.com/WireCatLabs/wirecat/blob/v3.10.30/docs/notes.md#add-a-folder).
+  See [Add a folder](https://github.com/WireCatLabs/wirecat/blob/v3.10.38/docs/notes.md#add-a-folder).
 - **`memo folders add` refuses a folder inside or around one memo already reads.** Each file under both would be
   two notes. The `validation_error` names both folders, with reason `folder.overlap`; `memo doctor` reports such a
-  pair in an existing config. See [Add a folder](https://github.com/WireCatLabs/wirecat/blob/v3.10.30/docs/notes.md#add-a-folder).
+  pair in an existing config. See [Add a folder](https://github.com/WireCatLabs/wirecat/blob/v3.10.38/docs/notes.md#add-a-folder).
 - **A `readonly` level no longer stops a sync** (cli-core 0.662.0, was 0.661.0). A command that only fetches from a
   service into the local store runs at `readonly`; `deny` still refuses it. Commands that write the owner's files or
   call another service stay blocked by `readonly`.
@@ -1279,7 +1421,7 @@ title: "История изменений"
 - **Changing a folder's format reads its notes again.** After `memo folders add --format` or `memo folders update
   --format` with another format, the next `memo sync --only notes` parses every note of that folder again, even
   unchanged ones, so tags and links read in the old format are replaced. See
-  [Markdown or Obsidian](https://github.com/WireCatLabs/wirecat/blob/v3.10.30/docs/notes.md#markdown-or-obsidian).
+  [Markdown or Obsidian](https://github.com/WireCatLabs/wirecat/blob/v3.10.38/docs/notes.md#markdown-or-obsidian).
 
 ## 0.133.0 — 14.11.2026
 
@@ -1306,11 +1448,11 @@ title: "История изменений"
   `phone:<exchange>`, keyed by its path in the folder: the same folder twice changes nothing, an edited file updates
   its own document, a recording is heard once, and a file gone from the folder is kept. A `.json` or `.jsonl` file
   goes to the records import. Links are not followed, nothing leaves the computer, and `--dry-run` writes nothing
-  ([Import files and records](https://github.com/WireCatLabs/wirecat/blob/v3.10.30/docs/import.md)).
+  ([Import files and records](https://github.com/WireCatLabs/wirecat/blob/v3.10.38/docs/import.md)).
 - **`memo sources add` keeps meeting transcripts.** A `.vtt` (WebVTT) or `.srt` (SubRip) file exported from a video
   call is kept as searchable text, one `Name: text` line per turn without the timings; before, it was refused as
   `source.unsupported`. WireCat Desktop's "Add to memory" takes them too
-  ([Sources you add by hand](https://github.com/WireCatLabs/wirecat/blob/v3.10.30/docs/sources.md#add-a-source)).
+  ([Sources you add by hand](https://github.com/WireCatLabs/wirecat/blob/v3.10.38/docs/sources.md#add-a-source)).
 - **An agent over MCP may run a schedule you made.** `schedule list`, `agents list`, `run` and `exec` are offered, as
   in every WireCat CLI. Making, removing, pausing or resuming a schedule needs `mcp.authority`, which defaults to
   `deny`. See [MCP](./mcp.md).
@@ -1628,7 +1770,7 @@ title: "История изменений"
   or an example envelope (`--format json`); **`records templates list`** lists the types and their columns. WireCat Desktop's Storage import uses both.
 - **`memo sources preview <url>`: a web page as `sources add` would read it, with nothing kept.** It answers the
   title, site, description, the first lines of the text and its size, and refuses what `sources add` refuses. WireCat
-  Desktop shows it in "Add to memory" before you save ([Sources you add by hand](https://github.com/WireCatLabs/wirecat/blob/v3.10.30/docs/sources.md#look-at-a-page-before-adding-it)).
+  Desktop shows it in "Add to memory" before you save ([Sources you add by hand](https://github.com/WireCatLabs/wirecat/blob/v3.10.38/docs/sources.md#look-at-a-page-before-adding-it)).
 
 ### Changed — may break callers
 

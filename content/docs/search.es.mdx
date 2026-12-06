@@ -146,6 +146,13 @@ max personal search all invoice
 Cada resultado indica si es un mensaje o una nota. `tg` y `max` no buscan en el correo: lo hace
 `wcat search mail`, y `wcat search all invoice` busca en mensajes, correo y notas a la vez.
 
+`wcat search all` reserva la primera página para los resultados que responden. Un tipo de registro, como los
+documentos, ocupa como mucho tres de cada diez líneas mientras otro tipo tenga un resultado casi igual de cercano, así
+que el correo o el mensaje que buscas no pasa a la página dos. Las copias de una misma cosa, como los correos de un
+hilo o las versiones de un documento con el mismo título, van de la más nueva a la más antigua y con sus fechas: lees
+primero la última versión y sigues viendo la anterior. Una nota o un documento largo encontrado por significado muestra
+el fragmento por el que se encontró, no sus primeras líneas.
+
 ## Buscar en otras herramientas
 
 Las mismas peticiones funcionan en las demás herramientas: nombra en tu petición la herramienta en lugar de `tg`. Cada una busca en lo que copió a tu ordenador, y algunas consultan también su servicio.
@@ -154,7 +161,7 @@ Las mismas peticiones funcionan en las demás herramientas: nombra en tu petici�
 - **Slack:** `slk search messages` consulta también por defecto el servidor de Slack, como `tg`. [Slack](./slk/usage.md)
 - **Correo:** `mail search messages` consulta también al servidor de correo por el correo que aún no se descargó. [Correo](./mail/usage.md)
 - **Zoom:** `zm search meetings` encuentra palabras en tus reuniones guardadas y busca por significado con `--model`. [Búsqueda en Zoom](./zm/search.md)
-- **Documentos:** `drive search`, `notion search` y `ydisk search` encuentran palabras en los documentos que copiaron y, una vez indexados, buscan también por significado.
+- **Documentos:** `drive search`, `notion search` y `ydisk search` encuentran palabras en los documentos que copiaron y, una vez indexados, buscan también por significado. `drive` y `notion` los indexan en cada sincronización. `wcat sync` indexa lo que cualquier herramienta dejó sin indexar, también los mensajes, y su `remaining` dice cuántos fragmentos esperan aún: 0 significa que todo se encuentra por significado.
 
 ## Si falta un resultado
 

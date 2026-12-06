@@ -4,6 +4,48 @@ title: "Historial de cambios"
 
 Cambios notables de `@wirecat/slack-cli`. Una sección por versión, la más nueva primero.
 
+## 0.8.5 — 06.12.2026
+
+### Corregido
+
+- **Con cli-core 3.15.5, una sincronización de mensajes hace que lo guardado se encuentre por significado.**
+  `slk <profile> messages sync` construye las conversaciones de los chats que cambiaron y las indexa después de la
+  descarga, hasta su plazo, así que los mensajes nuevos no necesitan un `conversations rebuild` aparte
+  (`--no-catch-up` lo omite). Sin el modelo de significado, sigue respondiendo como completa y nombra
+  `models download <model>`. `conversations rebuild` y `messages sync` responden `meta.complete: false` mientras
+  queden mensajes o chats sin vector, en vez de detenerse antes, y `next` es el mismo comando.
+
+## 0.8.4 — 06.12.2026
+
+### Añadido
+
+- **`slk <profile> import <path>`** carga una exportación de un espacio de trabajo de Slack, el zip o su carpeta
+  descomprimida, en el almacén local del perfil, con las mismas claves de chats y mensajes que una sincronización: una
+  segunda importación o una sincronización posterior no añade copias, y lo que el almacén ya tiene se queda como está.
+  Los hilos, las reacciones y los datos de los archivos vienen con ellos; los archivos se nombran y nunca se
+  descargan, y el enlace de un archivo pierde el token que le pone la exportación. Las entradas a un canal, los cambios
+  de tema y los cambios de nombre pasan a ser eventos del chat, y los mensajes de bots siguen marcados como de bots.
+  Los mensajes directos, los mensajes directos de grupo y los canales privados en los que no está el propietario se
+  omiten. Una exportación de otro espacio de trabajo se rechaza. `--dry-run` cuenta lo que añadiría y omitiría.
+  Escribir pide `--yes` (`permissions.store.import`, `ask` por defecto).
+
+### Corregido
+
+- **Sobre cli-core 3.15.0.** El nombre del remitente de un mensaje ya no cambia el nombre de una persona que nombró la
+  lista de personas. `search all` gana un apartado `code` para las pull requests sincronizadas de los servicios de
+  código; Slack no tiene ninguna, así que las respuestas de slk no cambian.
+
+## 0.8.3 — 05.12.2026
+
+### Corregido
+
+- **Los mensajes directos se encuentran por significado.** `slk conversations rebuild` y
+  `conversations search --refresh` construían solo los chats de grupo salvo que se nombrara un chat con `--chat`, así
+  que un mensaje directo nunca recibía vectores. Con cli-core 3.14.6 se construyen después de los chats de grupo,
+  dentro del mismo límite de `--max-chats`; los canales siguen construyéndose solo cuando se nombran. Los eventos de
+  calendario cancelados, las personas y las transcripciones de reuniones del almacén compartido también se encuentran
+  por significado.
+
 ## 0.8.2 — 05.12.2026
 
 ### Añadido
@@ -42,7 +84,7 @@ Cambios notables de `@wirecat/slack-cli`. Una sección por versión, la más nue
   show`, y una lista `commands` larga o el `--help` de un grupo imprime un índice de sus
   grupos.
 - **`slk session start --help` cabe en su límite de tamaño.** La guía remite al paso 2 de la
-  [sección de inicio de sesión](https://github.com/WireCatLabs/slack-cli/blob/v0.8.2/README.md#sign-in-with-your-own-slack-app) del README para el enlace de la app, que lleva todo el manifiesto,
+  [sección de inicio de sesión](https://github.com/WireCatLabs/slack-cli/blob/v0.8.5/README.md#sign-in-with-your-own-slack-app) del README para el enlace de la app, que lleva todo el manifiesto,
   en lugar de imprimir ese enlace de 1,4 KB. `slk setup` y WireCat Desktop siguen dando el enlace en sí.
 - **La referencia de la API de administración se divide en tres partes** (cli-base 3.2.1):
   `slk skill show api-admin-1`, `api-admin-2` y `api-admin-3`.
@@ -158,7 +200,7 @@ Cambios notables de `@wirecat/slack-cli`. Una sección por versión, la más nue
 - **`messages sync` ya no pierde una respuesta enviada mientras lee un historial largo.** La siguiente sincronización
   pide las respuestas de los hilos desde un momento anterior a la lectura de ese historial. Qué hilos vuelve a leer una
   sincronización es ahora un paso común de cli-core, así que funciona igual en todos los mensajeros de WireCat.
-  [DESIGN.md](https://github.com/WireCatLabs/slack-cli/blob/v0.8.2/docs/dev/DESIGN.md) tiene los detalles.
+  [DESIGN.md](https://github.com/WireCatLabs/slack-cli/blob/v0.8.5/docs/dev/DESIGN.md) tiene los detalles.
 
 ## 0.3.0 — 25.11.2026
 
@@ -252,7 +294,7 @@ Cambios notables de `@wirecat/slack-cli`. Una sección por versión, la más nue
 - **`setup` y el README enlazan a la creación de la app de Slack con el manifiesto ya rellenado.** Un clic abre
   **Create New App** con los permisos de slk. Pegar `docs/slack-app-manifest.json` a mano sigue funcionando.
 - **Inicia sesión con tu propia app de Slack: `slk <profile> session start`.** Crea una app en tu espacio de trabajo
-  a partir del [manifiesto](https://github.com/WireCatLabs/slack-cli/blob/v0.8.2/docs/slack-app-manifest.json), instálala y pega su User OAuth Token (`xoxp-`) en la
+  a partir del [manifiesto](https://github.com/WireCatLabs/slack-cli/blob/v0.8.5/docs/slack-app-manifest.json), instálala y pega su User OAuth Token (`xoxp-`) en la
   pregunta oculta o por stdin. slack lo comprueba con `auth.test` de Slack y lo guarda en el llavero del sistema, con
   el espacio de trabajo y la persona a la que pertenece. Un token de bot (`xoxb-`) y uno rotativo (`xoxe.`) se
   rechazan antes de enviar nada, porque slack lee como tú y no puede renovar un token que dura 12 horas.
@@ -269,7 +311,7 @@ Cambios notables de `@wirecat/slack-cli`. Una sección por versión, la más nue
   Cualquier otro borrado pide `slack.delete`. Once GET que envían, comparten o publican (`views publish`,
   `files remote-share` …) cuentan como escrituras: un perfil de solo lectura los rechaza, y nunca se envían dos veces.
   Los 15 métodos que solo aceptan un formulario y los cuatro que responden con un token o un enlace secreto quedan
-  fuera, cada uno con su motivo en `slk api show` y en [cobertura de la API](https://github.com/WireCatLabs/slack-cli/blob/v0.8.2/docs/dev/API_COVERAGE.md).
+  fuera, cada uno con su motivo en `slk api show` y en [cobertura de la API](https://github.com/WireCatLabs/slack-cli/blob/v0.8.5/docs/dev/API_COVERAGE.md).
 
 ### Cambios — pueden romper llamadas
 

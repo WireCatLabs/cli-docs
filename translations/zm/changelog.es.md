@@ -4,6 +4,16 @@ title: "Historial de cambios"
 
 Las entradas nuevas están traducidas; el historial anterior conserva su inglés original. Los comandos y límites corresponden a las versiones indicadas.
 
+## 0.86.10 — 05.12.2026
+
+### Corregido
+
+- **`meetings embeddings --yes` conserva su trabajo cuando se queda sin tiempo.** Indexaba todo el `--limit` en un
+  solo lote y lo guardaba al final. Un modelo local ocupa el proceso mientras indexa, así que el plazo de 30 s saltaba
+  minutos tarde, el lote se perdía y cada nueva ejecución empezaba de cero. Ahora guarda cada 32 fragmentos, se
+  detiene sola entre lotes antes del plazo con `stopped: "deadline"` y `has_more`, y la siguiente ejecución continúa.
+  El comando tiene ahora 5 minutos en una terminal en lugar de 30 s.
+
 ## 0.86.9 — 05.12.2026
 
 ### Corregido

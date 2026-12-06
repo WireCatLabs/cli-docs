@@ -14,9 +14,13 @@ El correo y los mensajes se mantienen al día con sus propias herramientas: `mai
 wcat sync
 ```
 
-Esto importa todas las carpetas de notas que añadiste y prepara el correo, los recuerdos y los eventos de
-calendario guardados para la búsqueda por significado. Los eventos que importaste con `wcat records import` (un
-archivo `.ics`, un registro de llamadas) reciben aquí sus vectores. Informa de lo que encontró en cada carpeta:
+Esto importa todas las carpetas de notas que añadiste y prepara el correo, los recuerdos, los eventos de
+calendario y las publicaciones guardados para la búsqueda por significado. Los eventos y mensajes que importaste con
+`wcat records import` (un archivo `.ics`, un registro de llamadas, un chat de WhatsApp, SMS) reciben aquí sus
+vectores, y también los pagos, las transacciones bancarias, las tareas, las personas, las transcripciones de cada
+cuenta de reuniones (como las reuniones que importó `zm`) y las publicaciones y páginas que guarda un CLI de contenido
+(WordPress, LinkedIn), que `posts search` y `search all` encuentran luego por significado. Informa de lo que encontró
+en cada carpeta:
 
 ```text
 notes /path/to/notes: 24 notes, 2 changed, 0 moved, 0 gone

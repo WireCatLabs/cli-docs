@@ -73,7 +73,7 @@ ID, заголовки и текст вкладок, таблицы и снос�
 
 ```sh
 drive models download e5-small
-drive personal sync --embed
+drive personal sync
 drive personal search 'what did we agree to spend?' --json
 ```
 

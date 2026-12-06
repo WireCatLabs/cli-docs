@@ -397,8 +397,8 @@ wcat search all "Rental agreement" --only business --json
   `example-erp:demo`.
 - `records show` gives the quote's fields as they were sent, nested JSON included, and its relation to the deal.
 - `search all --only business` searches the titles of invoices, payments, orders, contracts, subscriptions, products
-  and wallets. Each hit names the source it came from. Bank transactions and custom records are not in it, so reach
-  them with `transactions list` and `records list`.
+  and wallets, and bank transactions by their description. Each hit names the source it came from. Custom records are
+  not in it, so reach them with `records list`; `transactions list` narrows transactions by field.
 
 ## Next
 

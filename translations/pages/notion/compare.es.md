@@ -87,7 +87,7 @@ comentarios, archivos y personas. Una herramienta puede hacer más de lo que dic
   páginas por su título.
   Notion MCP usa la búsqueda propia de Notion en el espacio de trabajo. Las bases de datos y el propio espacio de
   trabajo no salen en los resultados de `notion`, solo las páginas y las filas.
-- **Por significado.** `notion sync --embed` indexa el texto con un modelo ya descargado en tu ordenador, y después
+- **Por significado.** Cada `notion sync` indexa el texto con un modelo ya descargado en tu ordenador, y después
   `notion search` encuentra una página también por su significado. Notion MCP busca por significado en el lado de
   Notion.
 - **Con tus chats y tu correo.** La copia está en el almacén local que comparten las herramientas de WireCat, así

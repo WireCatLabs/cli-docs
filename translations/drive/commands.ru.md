@@ -437,7 +437,6 @@ drive <profile> sync [options]
 |---|---|
 | `--limit <n>` | how many documents to read from Google in this run. Default: `200`. |
 | `--rescan` | read every chosen folder again instead of only what changed; each --rescan starts the walk over, so run it once and continue with a plain sync. |
-| `--embed` | also index pending text for meaning search, with a model already downloaded. |
 
 **Example:** `drive personal sync`, `drive personal sync --rescan --limit 500`
 
