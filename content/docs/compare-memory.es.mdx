@@ -1,0 +1,240 @@
+---
+title: "Memorias para agentes de IA comparadas"
+sidebarTitle: "Memorias comparadas"
+description: "WireCat, qmd, Mem0, Basic Memory, OpenViking, MemPalace y Memory Bank con las mismas preguntas y el mismo agente: respuestas correctas, coste de una pregunta en tokens, adónde van tus datos y qué puede cargar cada herramienta."
+---
+
+{/* PENDING: la fila final de WireCat (marcadores {{FIX3:...}}) y el post y la página de resultados publicados. No publicar hasta rellenar cada {{...}}. */}
+
+Elige la memoria para tu agente de IA por resultados medidos, no por promesas. WireCat y seis herramientas de memoria
+que la gente da a sus agentes respondieron a las mismas preguntas sobre el mismo archivo, con el mismo agente y los
+mismos jueces, así que la diferencia entre filas viene solo de la memoria.
+
+Verás a cuántas preguntas responde el agente con cada herramienta, con qué frecuencia admite que la respuesta no está
+en los registros y cuántos tokens cuesta una pregunta. Junto a las cifras está lo que pesa igual en la elección: adónde
+van tus datos y qué puede recibir cada herramienta.
+
+El archivo son dos años de la vida de una persona, en inglés: chats, correo, llamadas, documentos y más, 9778
+registros. Se creó para esta prueba, para publicarlo entero y que cualquiera pueda repetirla. El método y todas las
+tablas están en el [post sobre la prueba](/es/blog/memory-for-agents-round-3) y en la
+[página de resultados](https://github.com/WireCatLabs/cli-testing/tree/main/performance/agents/memory-r3).
+
+**En esta página:**
+
+1. [En resumen](#en-resumen)
+2. [Cómo se hizo la prueba](#cómo-se-hizo-la-prueba)
+3. [Respuestas correctas](#respuestas-correctas)
+4. [Preguntas sin respuesta en los registros](#preguntas-sin-respuesta-en-los-registros)
+5. [Cuánto cuesta una pregunta](#cuánto-cuesta-una-pregunta)
+6. [Adónde van tus datos](#adónde-van-tus-datos)
+7. [Qué carga cada herramienta y cómo se instala](#qué-carga-cada-herramienta-y-cómo-se-instala)
+8. [Cuál te conviene](#cuál-te-conviene)
+9. [Lo que la prueba no muestra](#lo-que-la-prueba-no-muestra)
+10. [Repite la prueba tú mismo](#repite-la-prueba-tú-mismo)
+
+## En resumen
+
+- **qmd y WireCat empatan en precisión.** Con qmd el agente acertó 61 de 90 preguntas y con WireCat 60. Una pregunta
+  es ruido: repetir la misma herramienta cambia entre el 15 y el 20% de los veredictos.
+- **Basic Memory (56), Mem0 (55) y OpenViking (54) van justo detrás,** dentro del ruido de los dos primeros.
+- **Con MemPalace y Memory Bank acierta menos** (49 cada una), igual que el mismo agente buscando por su
+  cuenta en la exportación sin procesar (50). Su distancia con WireCat es mayor que el ruido.
+- **Mem0 es la más barata en tokens.** Con Mem0 el agente lee menos tokens por pregunta y consulta menos la memoria.
+  Con WireCat lee menos tokens que no vienen de la caché del prompt en toda la ejecución.
+- **Casi ninguna dice «no encontrado».** Cuando la respuesta no está en los registros, la mayoría da el registro real
+  más cercano. Memory Bank es la que más dice «no encontrado».
+- **Adónde van los datos cambia más que la precisión.** WireCat, qmd, Basic Memory y MemPalace crean su almacén con
+  modelos en tu ordenador por defecto. Mem0 extrae hechos con un modelo en la nube por defecto, OpenViking necesita un
+  modelo para sus resúmenes de carpetas y los archivos de Memory Bank los escribe el modelo de tu agente de código.
+
+La versión final de WireCat acertó `{{FIX3:all}}` de 90, `{{FIX3:gap}}` puntos respecto a WireCat 3.10.36 de las
+tablas.
+
+## Cómo se hizo la prueba
+
+Todas las filas comparten la misma base:
+
+- **El mismo agente:** Hermes con el modelo gpt-5.6-terra, una sesión nueva por pregunta, sin internet, como máximo 30
+  consultas a la memoria. Al responder, este modelo ve todo lo que devuelve la memoria, en cada fila.
+- **La misma petición:** la fecha, una línea con el nombre de la herramienta y la pregunta tal como la escribiría una
+  persona, con erratas. No se pide la fuente ni se indica cómo buscar.
+- **El mismo archivo y las mismas preguntas:** 90 preguntas con respuesta en tres conjuntos, otras 9 sin respuesta
+  entre ellas y un conjunto aparte de 20 sin respuesta. Si dos registros no coinciden, vale el más reciente.
+- **Los mismos jueces:** un juez Claude y un juez GPT comprueban solo el valor, sin saber qué herramienta respondió. Si
+  no coinciden, decide un tercer revisor. Ambos jueces detectaron 115 de 116 respuestas erróneas añadidas para
+  ponerlos a prueba.
+
+Cada rival funcionó tal como se distribuye: instalado según su propia documentación, con su propio skill para el agente
+si lo tiene y sin ajustes para la prueba. La búsqueda y el skill de WireCat se mejoraron durante la prueba, a partir
+del análisis de sus fallos en todos los conjuntos. Los cambios son generales, ninguno está ajustado a una pregunta,
+cada conjunto se repitió con la versión final y el tercer conjunto se escribió después de los cambios.
+
+qmd, Basic Memory y MemPalace leen una carpeta de archivos Markdown, así que recibieron una copia limpia del archivo
+con un archivo por mensaje, correo o evento. La mayoría de la gente no haría esa copia, y parte del resultado de estas
+filas puede venir del formato más limpio. Memory Bank leyó la exportación sin procesar, como describe su protocolo.
+
+La última fila es el mismo agente sin ninguna herramienta de memoria: busca en la exportación sin procesar con
+comandos normales de archivos. Muestra hasta dónde llega un agente por sí solo. Es una referencia, no un producto, y
+no entra en la clasificación. Las versiones probadas de cada herramienta están en la
+[página de resultados](https://github.com/WireCatLabs/cli-testing/tree/main/performance/agents/memory-r3).
+
+## Respuestas correctas
+
+Cuántas de las 90 preguntas con respuesta acertó el agente. «Parcialmente correcto» cuenta como error. El intervalo es
+el rango del 95% de cada total. La diferencia con WireCat se calcula sobre las mismas preguntas, por eso es más
+estrecha que dos intervalos uno al lado del otro.
+
+| Memoria | Conjunto 1, de 39 | Conjunto 2, de 14 | Conjunto 3, de 37 | Total, de 90 | Intervalo del 95% | Diferencia con WireCat 3.10.36, puntos (95%) | Consultas a la memoria, mediana |
+| --- | ---: | ---: | ---: | ---: | --- | --- | ---: |
+| WireCat `{{FIX3:version}}` | `{{FIX3:h1}}` | `{{FIX3:h2}}` | `{{FIX3:h3}}` | `{{FIX3:all}}` | `{{FIX3:wilson}}` | `{{FIX3:gap}}` | `{{FIX3:calls}}` |
+| qmd | 25 | 11 | 25 | 61 | 58–77% | +1,1 (−8,9 a +11,1) | 11 |
+| WireCat 3.10.36 | 27 | 7 | 26 | 60 | 56–76% | – | 7 |
+| Basic Memory | 25 | 8 | 23 | 56 | 52–72% | −4,4 (−14,4 a +5,6) | 10 |
+| Mem0 | 24 | 7 | 24 | 55 | 51–71% | −5,6 (−15,6 a +4,4) | 3 |
+| OpenViking | 25 | 8 | 21 | 54 | 50–70% | −6,7 (−15,6 a +2,2) | 11 |
+| MemPalace | 21 | 7 | 21 | 49 | 44–64% | −12,2 (−23,3 a −1,1) | 8 |
+| Memory Bank | 22 | 8 | 19 | 49 | 44–64% | −12,2 (−23,3 a −1,1) | 15 |
+| Exportación sin procesar, el agente busca solo (referencia, sin clasificar) | 24 | 7 | 19 | 50 | 45–65% | −11,1 (−21,1 a −1,1) | 17 |
+
+qmd va por delante en el conjunto 2, con 11 de 14. WireCat va por delante en los conjuntos 1 y 3. Entre las cinco
+primeras filas hay 7 preguntas, más o menos lo que difieren dos ejecuciones de la misma herramienta, así que la prueba
+no nombra un único ganador entre ellas.
+
+Tras todas las ejecuciones, revisores independientes comprobaron 24 claves de respuesta dudosas sin ver las respuestas
+de ninguna herramienta. Con las claves revisadas (88 preguntas, dos claves retiradas), la parte alta cambia un poco:
+WireCat 65, Basic Memory 60, qmd 59, Mem0 59. Esa diferencia también está dentro del ruido.
+
+## Preguntas sin respuesta en los registros
+
+Veinte preguntas tratan de algo que el archivo nunca dice: un detalle que se habló sin ese valor, o un tema que solo
+apareció en un proyecto parecido. La respuesta correcta es «esto no está en los registros».
+
+| Memoria | Dijo «no encontrado», de 20 |
+| --- | ---: |
+| WireCat `{{FIX3:version}}` | `{{FIX3:unans}}` |
+| Memory Bank | 8 |
+| WireCat 3.10.36 | 4 |
+| Basic Memory | 4 |
+| Mem0 | 4 |
+| MemPalace | 4 |
+| OpenViking | 3 |
+| qmd | 2 |
+| Exportación sin procesar, el agente busca solo (referencia) | 3 |
+
+En 12 a 18 de los 20 casos cada fila da un valor de todos modos. Ninguna se lo inventó: casi cada respuesta errónea
+salió de un registro real sobre un evento, una fecha o una persona cercanos. Pide la fuente cuando la pregunta trate de
+un detalle que quizá nunca se escribió.
+
+## Cuánto cuesta una pregunta
+
+Los tokens son lo que el agente leyó y escribió en una sesión, en las 99 preguntas de los tres conjuntos. Parte de la
+entrada viene de la caché del prompt, que los proveedores cobran más barata, así que la entrada que no viene de la
+caché se muestra aparte, por pregunta y para toda la ejecución.
+
+| Memoria | Tokens de entrada, mediana / percentil 90 | Sin caché, mediana | Sin caché, toda la ejecución | Tokens de salida, mediana | Consultas a la memoria, mediana |
+| --- | --- | ---: | ---: | ---: | ---: |
+| WireCat `{{FIX3:version}}` | `{{FIX3:input}}` | `{{FIX3:uncached}}` | `{{FIX3:uncached-run}}` | `{{FIX3:output}}` | `{{FIX3:calls}}` |
+| Mem0 | 34 070 / 81 707 | 12 709 | 1,8 M | 258 | 3 |
+| WireCat 3.10.36 | 46 645 / 123 843 | 14 063 | 1,6 M | 486 | 7 |
+| MemPalace | 54 296 / 240 438 | 18 584 | 2,8 M | 571 | 8 |
+| qmd | 105 602 / 248 469 | 26 834 | 2,9 M | 858 | 11 |
+| OpenViking | 146 517 / 401 451 | 40 710 | 5,0 M | 1069 | 11 |
+| Basic Memory | 177 159 / 441 103 | 71 443 | 7,5 M | 851 | 10 |
+| Memory Bank | 183 441 / 577 627 | 55 094 | 5,8 M | 2331 | 15 |
+| Exportación sin procesar, el agente busca solo (referencia) | 285 586 / 741 861 | 63 164 | 6,3 M | 2471 | 17 |
+
+Con la misma precisión, el agente lee con qmd unas dos veces más tokens que con WireCat. La fila de referencia tiene 96
+sesiones válidas de 99, así que su total de la ejecución es algo bajo.
+
+Crear el almacén es un coste aparte en las herramientas que pasan tus datos por un modelo al cargarlos. La extracción
+de hechos de Mem0 sobre este archivo costó unos 34 $ con el modelo usado en la prueba. Los resúmenes de OpenViking y
+los archivos de Memory Bank los escribió un modelo con una suscripción, así que su coste no se contó en dólares.
+
+El tiempo por pregunta se midió en un portátil que compartía trabajo con otras tareas durante las ejecuciones, así que
+es solo una guía aproximada. Se volverá a medir en una máquina libre.
+
+| Memoria | Segundos por pregunta, mediana / percentil 90 | Segundos por consulta a la memoria, mediana |
+| --- | --- | ---: |
+| WireCat `{{FIX3:version}}` | `{{FIX3:wall}}` | `{{FIX3:call-seconds}}` |
+| Mem0 | 39 / 61 | 2,9 |
+| MemPalace | 62 / 122 | 5,3 |
+| qmd | 75 / 135 | 1,8 |
+| WireCat 3.10.36 | 77 / 150 | 5,3 |
+| Memory Bank | 89 / 157 | 0,4 |
+| OpenViking | 124 / 192 | 2,3 |
+| Basic Memory | 175 / 318 | 25,0 |
+| Exportación sin procesar, el agente busca solo (referencia) | 101 / 171 | 0,6 |
+
+Las consultas a Mem0 van por la red a su servicio en la nube, y las demás filas funcionan en el ordenador. Memory Bank
+y la fila de referencia leen archivos con comandos rápidos de la terminal, así que cada consulta es corta, pero luego
+el modelo lee más texto.
+
+## Adónde van tus datos
+
+Cuando haces una pregunta, cada herramienta pasa lo que encuentra al modelo de tu agente. La diferencia está antes, al
+cargar tus datos: qué modelo los lee enteros y dónde vive el almacén. Los valores por defecto salen de la documentación
+de cada herramienta, comprobada el 6 de diciembre de 2026.
+
+| Memoria | Dónde vive el almacén | Qué modelo lee tus datos al cargarlos | Licencia |
+| --- | --- | --- | --- |
+| WireCat | tu ordenador | ninguno para buscar por palabras; un modelo pequeño en tu ordenador para buscar por significado; un modelo en la nube solo si lo eliges con tu propia clave; el enlazado opcional de conversaciones pasa por tu propio agente | Apache 2.0 |
+| [qmd](https://github.com/tobi/qmd) | tu ordenador | tres modelos pequeños en tu ordenador, que se descargan al primer uso | MIT |
+| [Basic Memory](https://github.com/basicmachines-co/basic-memory) | tu ordenador, con sincronización en la nube de pago opcional | un modelo pequeño en tu ordenador por defecto; OpenAI si lo eliges | AGPL 3.0 |
+| [MemPalace](https://github.com/MemPalace/mempalace) | tu ordenador | un modelo pequeño en tu ordenador; un paso opcional con modelo está desactivado por defecto | MIT |
+| [Mem0](https://mem0.ai) | la nube de Mem0, o tu propio servidor con la versión de código abierto | un modelo en la nube extrae hechos: el de Mem0 o tu clave en la plataforma; OpenAI por defecto en la versión de código abierto, que también puede usar un modelo en tu ordenador | Apache 2.0 en la versión de código abierto |
+| [OpenViking](https://github.com/volcengine/OpenViking) | tu propio servidor, o el servicio alojado por Volcengine | un modelo que configuras escribe un resumen de cada carpeta: un proveedor en la nube o un modelo en tu ordenador | AGPL 3.0; Apache 2.0 en los SDK |
+| [Memory Bank](https://github.com/dapi/memory-bank) | archivos en el repositorio de tu proyecto | el modelo de tu agente de código lee el proyecto y escribe los archivos | Apache 2.0 |
+
+En esta prueba Mem0 funcionó en su plataforma en la nube y extrajo los hechos con deepseek-v4.1-flash, conectado con
+una clave propia. Los resúmenes de OpenViking y los archivos de Memory Bank
+los escribió gpt-5.6-terra. Todo lo demás funcionó en el portátil.
+
+## Qué carga cada herramienta y cómo se instala
+
+| Memoria | Qué puede cargar | Puesta en marcha | Cómo la usa el agente |
+| --- | --- | --- | --- |
+| WireCat | tus servicios de mensajería, correo, llamadas, calendarios, Google Drive, Notion y CRM desde tus propias cuentas, siempre al día; exportaciones y carpetas de notas | la app WireCat Desktop o las herramientas de línea de comandos, y después iniciar sesión en cada fuente | herramienta de línea de comandos, MCP, skill |
+| qmd | carpetas de archivos: Markdown por defecto, también archivos de código | un paquete y unos 2 GB de modelos; una GPU ayuda | herramienta de línea de comandos, MCP, plugin para Claude Code |
+| Basic Memory | notas en Markdown; exportaciones de conversaciones de ChatGPT y Claude | un paquete, y después conectarlo al agente como servidor MCP | MCP, herramienta de línea de comandos, plugins para Claude Code, Hermes y OpenClaw |
+| MemPalace | carpetas de proyectos; exportaciones de chats de ChatGPT, Claude y Slack; registros de sesiones de agentes de código | un paquete, y después crear un «palacio» y cargar carpetas en él | herramienta de línea de comandos, MCP, skills |
+| Mem0 | mensajes que le envía tu app o tu agente; documentos PDF y de texto, imágenes | un paquete y una clave de API para la plataforma; una clave de modelo o modelos locales para la versión de código abierto | SDK, herramienta de línea de comandos, MCP, plugins |
+| OpenViking | documentos y código, archivos PDF y Word, páginas web, imágenes, audio y vídeo; sesiones del agente | un paquete, un servidor en marcha y un modelo para los resúmenes | herramienta de línea de comandos, SDK, MCP, plugins |
+| Memory Bank | un repositorio de código y sus documentos | Git, la herramienta de línea de comandos Codex y ejecutar su protocolo de instalación en el repositorio | archivos Markdown que lee el agente |
+
+Memory Bank está hecho para agentes de código que trabajan en proyectos de software. Esta prueba le preguntó por un
+archivo personal, que no es para lo que se creó.
+
+## Cuál te conviene
+
+- **Tus notas ya están en una carpeta de Markdown.** qmd empató con WireCat en precisión, y todo funciona en tu
+  ordenador. Basic Memory va justo detrás y también guarda todo como archivos Markdown en tu ordenador.
+- **Estás creando una app y la nube te sirve.** Con Mem0 el agente gastó menos tokens y consultas a la memoria por
+  pregunta.
+- **Tu agente trabaja en un proyecto de código.** Memory Bank está hecho para ese caso, que esta prueba no midió.
+- **Tu contexto está en mensajería, correo, llamadas y un CRM, y debe quedarse en tu ordenador.** WireCat lo carga
+  desde tus propias cuentas y lo mantiene al día, con una precisión en el grupo de cabeza de esta prueba y la menor
+  cantidad de tokens sin caché en toda la ejecución. Empieza por la [instalación](./installation.mdx).
+
+## Lo que la prueba no muestra
+
+- **Archivos de otras personas.** Una persona, en inglés, con un archivo creado para la prueba. Un archivo real es más
+  desordenado, y las cifras pueden ser otras.
+- **Más de una ejecución.** Cada fila se ejecutó una vez. Repetir 20 preguntas en dos filas cambió entre el 15 y el
+  20% de los veredictos.
+- **Cientos de miles de registros.** Este archivo tiene 9778.
+- **MCP.** Todas las herramientas se usaron por línea de comandos, también MemPalace, aunque sus autores recomiendan
+  MCP.
+- **Otros agentes y modelos.** Solo Hermes con gpt-5.6-terra.
+- **Español y otros idiomas.** Todo estaba en inglés.
+
+## Repite la prueba tú mismo
+
+El archivo, las preguntas y las claves de respuesta están publicados, y el programa que ejecuta la prueba es abierto:
+[wcatbench](https://github.com/WireCatLabs/wcatbench). La
+[página de resultados](https://github.com/WireCatLabs/cli-testing/tree/main/performance/agents/memory-r3) tiene el
+comando para cada fila y conjunto, las tablas completas y lo que no se midió. Una ejecución no es gratis: el agente y
+los jueces necesitan un modelo, y Mem0 y OpenViking llaman a modelos al cargar los datos. El
+[post sobre la prueba](/es/blog/memory-for-agents-round-3) cuenta cómo se creó el archivo.
+
+En qué se diferencia WireCat de los agentes, de los conectores de ChatGPT y de los sistemas de memoria en general está
+en [WireCat frente a OpenClaw, ChatGPT y Mem0](./compare.mdx#wirecat-y-los-sistemas-de-memoria-mem0-supermemory-honcho-hindsight).
