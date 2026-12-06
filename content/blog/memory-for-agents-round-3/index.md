@@ -3,8 +3,10 @@ title: Memory for AI agents on two years of one person's life - 7 tools, 90 ques
 description: "One agent with WireCat, qmd, Basic Memory, Mem0, MemPalace, OpenViking and Memory Bank on an open two-year archive anyone can rerun. How many answers each got, what it costs in tokens, which tool fits whom, and what they all do with questions that have no answer."
 date: 2026-12-06
 tags: [ai-agents, benchmarks, search]
+cover: ./cover.jpg
+coverAlt: "A WireCat card that reads Memory and 7 × 90, next to a dark terminal window with the results table: qmd 61, WireCat 60, Basic Memory 56, Mem0 55, OpenViking 54, MemPalace 49 and Memory Bank 49 answers of 90, grep 50 as the reference row, with tokens per question beside each."
 author: viacheslav-ptsarev
-draft: true
+draft: false
 ---
 
 In the [last post](/en/blog/memory-for-agents-benchmark) a plain folder of files did as well as the memory engines. I said then that I wanted a bigger test, one where I expected files to start losing. Here it is: an open archive covering two years of one person's life, 9,778 records, 7 memory tools and the same agent for all of them.
