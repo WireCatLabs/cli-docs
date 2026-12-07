@@ -571,5 +571,19 @@
   "gthb/changelog.ru": "016e996e87ef7dfac76e146c42622b7512be0ddbf05b76ce3604c9a671909956",
   "gthb/changelog.es": "016e996e87ef7dfac76e146c42622b7512be0ddbf05b76ce3604c9a671909956",
   "gthb/commands.ru": "56b8d6e607b75761407420e961a10f4fd6481b67a7a01abcb1587d9db95a2b06",
-  "gthb/commands.es": "56b8d6e607b75761407420e961a10f4fd6481b67a7a01abcb1587d9db95a2b06"
+  "gthb/commands.es": "56b8d6e607b75761407420e961a10f4fd6481b67a7a01abcb1587d9db95a2b06",
+  "lnkd/installation.ru": "0dfa474a584b171aeed8b73599c843abc47aeb2c9f328e809b494e9ddc8575e0",
+  "lnkd/installation.es": "0dfa474a584b171aeed8b73599c843abc47aeb2c9f328e809b494e9ddc8575e0",
+  "lnkd/usage.ru": "1e6946cf69d7f32678f045448ba6f1618299466d82abdd09babc969808f9519d",
+  "lnkd/usage.es": "1e6946cf69d7f32678f045448ba6f1618299466d82abdd09babc969808f9519d",
+  "lnkd/configuration.ru": "5101a3dfc0a30f8c3bb037edb89fc48f36f7e9b093bb0846f0bddd1b2798429f",
+  "lnkd/configuration.es": "5101a3dfc0a30f8c3bb037edb89fc48f36f7e9b093bb0846f0bddd1b2798429f",
+  "lnkd/troubleshooting.ru": "128c6ceab59e66959169d6628a24bc95b7d68f048742cf98b619cfa232750308",
+  "lnkd/troubleshooting.es": "128c6ceab59e66959169d6628a24bc95b7d68f048742cf98b619cfa232750308",
+  "lnkd/security.ru": "4d7c03e9b960fd61e6b02b123e1ea6a53c86f558c7b981e787e5f5f6c7accf85",
+  "lnkd/security.es": "4d7c03e9b960fd61e6b02b123e1ea6a53c86f558c7b981e787e5f5f6c7accf85",
+  "lnkd/changelog.ru": "e52cad82681e9a826391a71c0623c7d6a686bbfc16efb69e220e832ed16df7ae",
+  "lnkd/changelog.es": "e52cad82681e9a826391a71c0623c7d6a686bbfc16efb69e220e832ed16df7ae",
+  "lnkd/commands.ru": "168c6ae3a1d35470c8c2c9ffe880404394a4f295c74686dbf4e448bac782cfee",
+  "lnkd/commands.es": "168c6ae3a1d35470c8c2c9ffe880404394a4f295c74686dbf4e448bac782cfee"
 }

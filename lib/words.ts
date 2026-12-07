@@ -49,7 +49,7 @@ export type Words = {
 export const nodeMinimum = (tool: string) => (tool === "tg" ? "22.19" : "22.16")
 
 // These tools have no `setup`: they sign in with `session start`, so the default request would name a missing command.
-const sessionSignIn = new Set(["ydisk", "notion", "gcal", "mail", "attio", "wordpress", "linear", "gthb"])
+const sessionSignIn = new Set(["ydisk", "notion", "gcal", "mail", "attio", "wordpress", "linear", "gthb", "lnkd"])
 
 const sessionPrompts: Record<string, (tool: string, pkg: string) => string> = {
   en: (

@@ -268,6 +268,21 @@ describe("tool folders in the sidebar", () => {
     ).toEqual(["/ru/docs/linear", "/ru/docs/gthb"])
   })
 
+  it("puts LinkedIn in the open Messengers group after Slack, keeping its URL", () => {
+    const folder = (tool: string): Node => ({
+      type: "folder",
+      name: tool,
+      index: { type: "page", name: tool, url: `/en/docs/${tool}` },
+      children: [],
+    })
+    const tree = unifiedDocsTree({ name: "Docs", children: [folder("slk"), folder("lnkd")] }, "en")
+    const [group] = tree.children
+    expect(group.type === "folder" && !group.index && group.defaultOpen).toBe(true)
+    expect(
+      group.type === "folder" && group.children.map((child) => child.type === "folder" && child.index?.url),
+    ).toEqual(["/en/docs/slk", "/en/docs/lnkd"])
+  })
+
   it("puts WordPress in an open Sites and blogs group, keeping its URL", () => {
     const folder = (tool: string): Node => ({
       type: "folder",

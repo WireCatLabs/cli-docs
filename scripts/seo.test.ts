@@ -176,6 +176,12 @@ describe("localized SEO", () => {
       for (const slug of [...slugs, "changelog", "compare", "roadmap"])
         expect(() => documentationDescription(lang, ["gthb", slug]), `${lang} gthb/${slug}`).not.toThrow()
   })
+  it("describes every page the LinkedIn CLI publishes in every locale", () => {
+    const slugs = ["index", "installation", "usage", "commands", "configuration", "troubleshooting", "security"]
+    for (const lang of seoLocales)
+      for (const slug of [...slugs, "changelog", "compare"])
+        expect(() => documentationDescription(lang, ["lnkd", slug]), `${lang} lnkd/${slug}`).not.toThrow()
+  })
   it("describes every page the Asterisk CLI publishes in every locale", () => {
     const slugs = ["index", "installation", "usage", "commands", "configuration", "troubleshooting", "security"]
     for (const lang of seoLocales)

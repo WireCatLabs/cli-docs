@@ -106,6 +106,7 @@ export const sidebarIcons = {
   wordpress: Newspaper,
   linear: SquareKanban,
   gthb: SquareKanban,
+  lnkd: MessageSquare,
   slk: MessageSquare,
   attio: Handshake,
   hubspot: Handshake,
@@ -269,7 +270,7 @@ export function withCommunityGroup(children: Node[], lang: string, list: readonl
 // place of the group's first tool.
 // The folder has no page, so the tools keep their URLs. `open` is whether it starts expanded.
 const toolGroups = {
-  messengers: { tools: ["tg", "max", "wa", "slk"], open: true, icon: MessageSquare },
+  messengers: { tools: ["tg", "max", "wa", "slk", "lnkd"], open: true, icon: MessageSquare },
   crm: { tools: ["attio", "hubspot", "b24", "amo"], open: false, icon: Handshake },
   meetingsCalls: { tools: ["zm", "google-meet", "telemost", "pbx", "beeline"], open: true, icon: Phone },
   documentsFiles: { tools: ["drive", "notion", "ydisk", "markdown"], open: true, icon: Files },
@@ -375,7 +376,7 @@ export function unifiedDocsTree(tree: Root, lang = "en"): Root {
     }
     if (node.type !== "page") return node
     const slug =
-      /\/docs\/(tg|max|wa|drive|notion|gcal|mail|wcat|files|zm|ydisk|b24|amo|attio|hubspot|pbx|wordpress|linear|slk|gthb)\/?$/.test(
+      /\/docs\/(tg|max|wa|drive|notion|gcal|mail|wcat|files|zm|ydisk|b24|amo|attio|hubspot|pbx|wordpress|linear|slk|gthb|lnkd)\/?$/.test(
         node.url,
       )
         ? "index"

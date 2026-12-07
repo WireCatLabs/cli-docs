@@ -157,7 +157,7 @@
     }
   },
   "b24": {
-    "version": "0.36.6",
+    "version": "0.36.7",
     "manifestSha256": "1b5b92008c6bb2aad40fac8bee0b14aff013190f233c6f066e3b5f5523e039e8",
     "bin": "wcat-b24",
     "bins": ["b24", "wcat-b24"],
@@ -244,7 +244,7 @@
     }
   },
   "drive": {
-    "version": "0.81.5",
+    "version": "0.81.6",
     "manifestSha256": "fc1bbd703e42cde1d4743a5f75c7f107b1996fc9a3a7f4e9e8890d6834ae2a2c",
     "bin": "wcat-drive",
     "bins": ["drive", "wcat-drive"],
@@ -451,8 +451,8 @@
     }
   },
   "gthb": {
-    "version": "0.2.2",
-    "manifestSha256": "c7bb8df32a4112e4c693bf3df7d0914a6422121c127f4f551b728fefa1dae4bd",
+    "version": "0.2.5",
+    "manifestSha256": "dfc128711ccc10e43a6ed227966d7119837942ee3726a0af68700b2200c7c945",
     "bin": "wcat-gthb",
     "bins": ["gthb", "wcat-github", "wcat-gthb"],
     "desktop": {
@@ -684,8 +684,85 @@
       }
     }
   },
+  "lnkd": {
+    "version": "0.1.0",
+    "manifestSha256": "cb7ce6690b11f69b2b94892a9323ead6d1d5d9d9d7ca0e09cbd5ca21356c6674",
+    "bin": "wcat-lnkd",
+    "bins": ["lnkd", "wcat-linkedin", "wcat-lnkd"],
+    "desktop": {
+      "tagline": "Your LinkedIn messages and contacts, and your posts",
+      "profiles": {
+        "args": ["session", "list", "--no-record", "--json"],
+        "shape": "items"
+      },
+      "doctor": ["{profile}", "doctor", "--record", "--json"],
+      "runs": {
+        "list": ["runs", "list", "{query}", "--limit", "{limit}", "--page", "{page}", "--no-record", "--json"],
+        "show": ["runs", "show", "{run}", "--no-record", "--json"]
+      },
+      "search": null,
+      "setup": ["{profile}", "session", "start"],
+      "signIn": {
+        "gives": "Lets your agent read your own LinkedIn data through LinkedIn's official data portability API: messages, connections, invitations and profile. Only for members in the EEA and Switzerland. A second profile can publish your posts, each after you say yes.",
+        "asks": "An access token from your own LinkedIn developer app, with the Member Data Portability API (Member); for posting, a token of a second app with Share on LinkedIn.",
+        "methods": [
+          {
+            "id": "token",
+            "label": "LinkedIn access token",
+            "words": ["{profile}", "session", "start", "--json"],
+            "stdin": true
+          }
+        ]
+      },
+      "skill": {
+        "status": ["skill", "status", "--no-record", "--json"],
+        "install": ["skill", "install", "--for", "{target}", "--json"],
+        "show": ["skill", "show", "--no-record", "--json"]
+      },
+      "mcpServer": {
+        "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
+        "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
+        "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
+        "revoke": ["mcp", "revoke", "--profiles", "all", "--json"],
+        "config": ["mcp", "config", "--profiles", "all", "--no-record", "--json"]
+      },
+      "tasks": null,
+      "sync": {
+        "run": ["{profile}", "sync", "--record", "--json"],
+        "last": ["runs", "list", "command:sync", "status:success", "--limit", "50", "--no-record", "--json"],
+        "lastShape": "runs",
+        "what": "messages, contacts, invitations, profile",
+        "note": null
+      },
+      "storeInfo": null,
+      "storeTables": null,
+      "storeTableSizes": null,
+      "storeCheck": null,
+      "storeBackup": null,
+      "storeBackupEncrypted": null,
+      "storeResetPreview": null,
+      "storeReset": null,
+      "storage": {
+        "app": "linkedin-cli",
+        "env": "LNKD"
+      },
+      "settings": null,
+      "accountRemove": {
+        "signOut": ["{profile}", "session", "end", "--record", "--json"],
+        "remove": {
+          "minVersion": "0.0.0",
+          "keepData": ["{profile}", "account", "remove", "--keep-data", "--record", "--json"],
+          "deleteData": ["{profile}", "account", "remove", "--delete-data", "--record", "--json"],
+          "dryRun": "--dry-run",
+          "confirm": "--yes"
+        },
+        "removes": ["signIn"],
+        "keeps": ["settings", "data", "listed"]
+      }
+    }
+  },
   "mail": {
-    "version": "0.43.3",
+    "version": "0.43.4",
     "manifestSha256": "fb1c7497d8febf64449d4931a9bf72e6cf432012c85408ee43b39f218d73875b",
     "bin": "wcat-mail",
     "bins": ["mail", "wcat-mail"],
@@ -870,7 +947,7 @@
     }
   },
   "notion": {
-    "version": "0.16.2",
+    "version": "0.16.3",
     "manifestSha256": "8a911984b9a8b0867d095ce242a588744f70cc43b0f6fa48f66192ad4fa71eb1",
     "bin": "wcat-notion",
     "bins": ["notion", "wcat-notion"],
@@ -1044,7 +1121,7 @@
     }
   },
   "slk": {
-    "version": "0.8.4",
+    "version": "0.8.5",
     "manifestSha256": "ff9ae246b7b40305999da4f95c895e5f10b2b4ca7d498a4559b4b11ea348886a",
     "bin": "wcat-slk",
     "bins": ["slk", "wcat-slk"],
@@ -1280,7 +1357,7 @@
     }
   },
   "wcat": {
-    "version": "3.10.37",
+    "version": "3.10.42",
     "manifestSha256": "ed1d80f57f681f8a6bd318176eb2ebc72b694d1a234e11c5b4477c0baedd66d8",
     "bin": "wcat-wirecat",
     "bins": ["wcat-wirecat"],

@@ -22,7 +22,7 @@ describe("agent installation requests", () => {
       ["wcat", "wcat-wirecat skill install --for all"],
       ["zm", "zm personal session start"],
       ["files", "files folders add"],
-      ...["ydisk", "notion", "gcal", "mail", "attio", "wordpress", "linear", "gthb"].map((tool) => [
+      ...["ydisk", "notion", "gcal", "mail", "attio", "wordpress", "linear", "gthb", "lnkd"].map((tool) => [
         tool,
         `${tool} personal session start`,
       ]),
