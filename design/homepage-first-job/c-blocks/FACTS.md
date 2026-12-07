@@ -1,0 +1,80 @@
+# What the page may say (fact sheet, 2026-12-07)
+
+Every claim on a variant page comes from this list, or from the doc it cites. A claim that is not here is left out.
+Paths are relative to the repository root. Sample people and numbers are invented and shown without an "example"
+label (owner, 2026-10-02).
+
+## Product
+
+- WireCat connects the agent you already use (Claude Code, Codex, Cursor, Gemini CLI, OpenCode, OpenClaw, Claude
+  Desktop, ChatGPT) to your sources. No model or AI subscription is bundled. `content/docs/features.mdx:9`,
+  `content/docs/desktop/index.mdx:64-66`
+- One tool per source, 21 tools (`tools.json`): Telegram (tg), WhatsApp (wa), MAX (max, Russian page only at the
+  top), Slack (slk), Google Drive (drive), Yandex Disk (ydisk), Notion (notion), Google Calendar and Google Meet
+  (gcal), mail over IMAP (mail), Zoom (zm), local files and folders (files), Bitrix24 (b24), amoCRM / Kommo (amo),
+  Attio (attio), HubSpot (hubspot), Asterisk / FreePBX calls (pbx), WordPress (wordpress), Linear (linear), GitHub
+  (gthb, beta), LinkedIn (lnkd, beta, EEA and Switzerland), and wcat, which searches all of them at once.
+  What each reads: `content/docs/index.mdx:40-70`
+- WireCat Desktop for macOS, Windows and Linux installs the tools and gives each agent it finds a skill.
+  `content/docs/desktop/index.mdx:55-66`
+- Open source, Apache 2.0. Free.
+
+## Data and models
+
+- History is copied to a local store on your computer. `content/docs/security.mdx:58`
+- `wcat search all` searches that copy. Word search in `tg` and `max` also asks the messenger's server by default.
+  `content/docs/what-is-indexed.md:23`
+- Search by words needs no model. Search by meaning uses a small model on your computer. A cloud model only if you
+  choose one with your own key. `content/docs/compare-memory.mdx:168`
+- Voice notes become text with a speech model on your computer, the recording does not leave it. The model is
+  downloaded once, on request. `content/docs/what-is-indexed.md:96`
+- Your agent receives the messages it reads for your question. If its model is online, that provider sees them.
+  A locally run model keeps that work on your computer. `content/docs/security.mdx:61-63`
+- Answers point back to the messages they came from, and the agent can read the messages around them.
+  `content/docs/search.mdx:86`, `:131`
+- When something was not searched (a chat not downloaded yet), the result says so and names the step that fixes it.
+  `content/docs/search.mdx:135`
+- The first sync of a large account takes time. Signing in does not download all history. `content/docs/search.mdx:37`
+
+## What the agent can do
+
+- Find what was said, an agreement or a file, even from part of a phrase or what it was about. `search.mdx:7`
+- Who is waiting for your reply: per messenger (`tg … review --unanswered`, `max …`). There is no single
+  cross-source command for this yet, so do not show one. `content/docs/group-analytics.mdx:227-228`
+- Questions you have not answered and promises others made you kept as tasks, today's agenda. `features.mdx:98`
+- A decision or a promise with its evidence: `wcat facts list`. `search.mdx:223`
+- Recall a decision from a call next to the chats and mail on the same subject. `features.mdx:78`
+- One person's accounts kept together once you confirm they match. `features.mdx:15-19`
+- Photos found by the chat around them. `what-is-indexed.md:116-126`
+- Bots and group moderation through the official Bot API (Telegram, MAX). `content/docs/bot-api.mdx:12`
+
+## Control
+
+- Profiles can be read-only, with allowed chats and a limit on sends per hour. Deleting asks for confirmation.
+  Nothing is sent, marked read or deleted unless the command asked for it. `PRODUCT.md`, Capabilities
+- Messages can carry instructions meant to trick an agent (prompt injection). `content/docs/security.mdx:73`
+
+## Setup per agent
+
+- Set up by the app: Claude Code, Codex, Cursor, Gemini CLI, OpenCode, OpenClaw. `desktop/index.mdx:64-66`
+- Claude Desktop: add the MCP server to its settings file. `content/docs/agents.mdx` (#cursor-and-claude-desktop)
+- ChatGPT and other browser apps: remote MCP, a Tailscale account with Funnel, the computer kept awake.
+  `content/docs/browser-apps.mdx:7, 32-38`
+
+## Alternatives (only with the source URL from research/COMPETITORS.md and research/JTBD.md)
+
+- Telegram search: keywords only. Telegram AI summaries cover long channel posts. Guest AI bots see only the message
+  they are tagged in.
+- Export to NotebookLM: a snapshot on the export date, Telegram Desktop only.
+- Existing Telegram MCP tools: see recent dialogs only (Habr 1071576).
+- Beeper Desktop API: chats only, needs Beeper running.
+
+## Do not say
+
+- "Everything stays on your computer" (the agent's model sees what it reads).
+- Anything about account bans, "unofficial", "at your own risk" (PRODUCT.md).
+- OCR of pictures or screenshots (not in the docs).
+- Time saved, user counts, stars, downloads, customers, testimonials.
+- "ChatGPT in a few clicks" (needs a one-time Tailscale setup).
+- A cross-source "who is waiting for my reply" command.
+- WhatsApp business bots under Bot API coverage.
