@@ -44,7 +44,10 @@ label (owner, 2026-10-02).
 - Questions you have not answered and promises others made you kept as tasks, today's agenda. `features.mdx:98`
 - A decision or a promise with its evidence: `wcat facts list`. `search.mdx:223`
 - Recall a decision from a call next to the chats and mail on the same subject. `features.mdx:78`
-- One person's accounts kept together once you confirm they match. `features.mdx:15-19`
+- One person's accounts join without asking on the same personal mail, the same phone, or the same first and last name;
+  a doubtful match is proposed; `people unmerge` undoes a join. Code: cli-core `src/store/sqlite/person-match-scan.ts`
+  (`sameNameMerge`, owner's ruling 2026-12-03), `src/store/identity-links.ts:204-211`; docs `wcat/people.md:100-106`.
+  `features.mdx:70` ("Matching names alone do not merge people") is out of date.
 - Photos found by the chat around them. `what-is-indexed.md:116-126`
 - Bots and group moderation through the official Bot API (Telegram, MAX). `content/docs/bot-api.mdx:12`
 
