@@ -44,8 +44,8 @@ El primer comando vuelve a iniciar sesión, ahora con acceso de lectura a Google
 llamadas de los últimos 30 días. La lista las muestra de la más reciente a la más antigua, y `meetings transcript`
 muestra lo que se dijo en la llamada 12, línea a línea.
 
-Un nuevo inicio de sesión sustituye los permisos que tenía el perfil. Si también cambias eventos con `gcal`, pide los
-dos a la vez: `gcal personal session start --grant write,meetings`. Si inicias sesión con tu propia aplicación de
+Volver a iniciar sesión conserva todos los permisos que ya tiene el perfil, y `gcal` pide además cambiar eventos salvo
+que añadas `--access read`. Si inicias sesión con tu propia aplicación de
 Google, activa antes la [API de Google Meet](https://console.cloud.google.com/apis/library/meet.googleapis.com) en su
 proyecto.
 
@@ -92,8 +92,9 @@ Markdown guarda toda la reunión. WebVTT guarda solo la transcripción, como sub
 
 ## Un enlace de Meet o una sala nueva
 
-Para dar a un evento nuevo su propio enlace de Meet, inicia sesión con `--grant write`; no necesita ningún permiso de
-Meet:
+Un evento nuevo recibe su propio enlace de Meet con cualquier inicio de sesión que pueda cambiar eventos, que es lo
+predeterminado. No necesita ningún permiso de Meet. Un perfil que iniciaste solo para leer consigue ese derecho tras
+volver a ejecutar `gcal personal session start`.
 
 ```sh
 gcal personal events create 3 --title "Sync" --start-time 2026-11-20T10:00 --end-time 2026-11-20T10:30 \
@@ -103,7 +104,7 @@ gcal personal events create 3 --title "Sync" --start-time 2026-11-20T10:00 --end
 Un evento que ya tiene enlace se rechaza (`event.conference-exists`), para que sus asistentes conserven el suyo. Más
 sobre cambiar eventos en [la guía de uso](./gcal/usage.md#change-events).
 
-Una sala es el lugar con un solo enlace donde ocurren las llamadas. Tras `session start --grant write,meetings`,
+Una sala es el lugar con un solo enlace donde ocurren las llamadas. Tras `session start --grant meetings` sin `--access read`,
 `meetings create` crea una sala que empieza ahora, y `meetings update` cambia una sala que creó `gcal`:
 
 ```sh

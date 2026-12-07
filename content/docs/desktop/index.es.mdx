@@ -114,7 +114,7 @@ Cómo entra cada herramienta:
 | MAX | Un código QR, o un token copiado de la versión web de MAX |
 | WhatsApp | Un código QR, o tu número de teléfono y un código que escribes en el teléfono |
 | Zoom | Tu navegador. La primera vez, una lista de pasos te guía para crear tu propia app de Zoom |
-| Google Drive, Google Calendar | Tu navegador |
+| Google Drive, Google Calendar | Tu navegador. **Permitir cambios** está activado por defecto. Si lo desactivas, inicias sesión solo para leer |
 | Correo | Primero tu dirección de correo. Gmail entra con Google (**Entrar con Google**, recomendado), sin configurar nada tuyo en Google Cloud. Una cuenta de Microsoft abre el inicio de sesión de Microsoft. Otros servidores de correo, y Gmail en **Otras formas**, usan una contraseña de aplicación, una contraseña creada solo para este programa, con pasos guiados. [Preparar el buzón](../mail/providers.md) muestra cómo la crea cada proveedor |
 | Bitrix24 | Un webhook entrante o una aplicación local de tu portal. Mira [Bitrix24: un webhook o una aplicación local](#bitrix24-un-webhook-o-una-aplicación-local) |
 | amoCRM, Kommo | La dirección de la cuenta y un token de larga duración de una integración privada. Mira [amoCRM: una integración privada](#amocrm-una-integración-privada) |
@@ -257,6 +257,9 @@ formato lee, como Zoom, queda fuera de la comprobación.
 - **Permisos:** lo que los agentes pueden hacer con cada grupo de comandos, por perfil: **Permitir**,
   **Preguntar antes**, **Solo lectura** o **Bloquear**. **Preguntar antes** solo pregunta en una terminal. A un agente
   conectado por MCP no se le pregunta: su cambio se ejecuta. Para detenerlo, elige **Solo lectura** o **Bloquear**.
+- **Permitir cambios:** un interruptor para toda la herramienta. Desactivado, la herramienta solo lee, digan lo que
+  digan los permisos. Mira
+  [Desactivar los cambios](../configuration.mdx#desactivar-los-cambios-en-una-herramienta-o-en-todas).
 - **Servicio en segundo plano** (Telegram, MAX y WhatsApp): la herramienta recibe mensajes nuevos solo mientras su
   servicio funciona. Cada cuenta muestra si funciona y si se inicia al entrar en tu sesión. **Iniciar y mantener**
   lo inicia y hace que arranque al entrar, **Detener** lo detiene y **No iniciar al entrar**, que aparece cuando
@@ -507,6 +510,8 @@ comandos y lo que imprimen las herramientas no se traducen. De arriba abajo, la 
   adónde envía datos cada función ahora. Mira [Solo este ordenador](./ai-model.mdx#solo-este-ordenador).
 - **Leer imágenes:** si tu agente de programación puede leer el texto de una imagen que eliges. Mira
   [Leer imágenes](./ai-model.mdx#leer-imágenes).
+- **Cambios en todas las herramientas:** un interruptor para todas las herramientas de WireCat. Desactivado, ninguna
+  herramienta envía, cambia ni borra nada. Solo tú puedes activarlo, aquí o en una terminal.
 - **Ajustes de las herramientas**, la segunda pestaña de la página: los ajustes de cada herramienta y de WireCat, como lista o como **JSON**. La aplicación los lee
   de la herramienta y los guarda con el comando `config` de la propia herramienta, así que la herramienta comprueba
   cada valor antes de escribirlo.

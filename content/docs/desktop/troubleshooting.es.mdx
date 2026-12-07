@@ -179,7 +179,7 @@ del error en Registros.
 | `validation_error` | El comando o sus datos no son correctos | Lee el texto del error, dice qué está mal | 2 |
 | `configuration_error` | Falta un ajuste, o el archivo de ajustes está roto | El texto del error nombra el comando que lo arregla. `doctor` revisa los ajustes | 3 |
 | `authentication_error` | El inicio de sesión ya no funciona: la sesión caducó o la clave se revocó | Vuelve a iniciar sesión en la tarjeta de la cuenta | 4 |
-| `permission_error` | La cuenta no puede hacer esto, o se lo prohibiste a los agentes | Revisa los permisos de la cuenta en el servicio, o los permisos en la página del servicio en WireCat | 5 |
+| `permission_error` | La cuenta no puede hacer esto, el inicio de sesión no permite cambiar, los cambios están desactivados, o se lo prohibiste a los agentes | Si el mensaje termina con un comando, ejecútalo tú. Si no, revisa los permisos de la cuenta en el servicio, o los permisos y **Permitir cambios** en la página del servicio en WireCat | 5 |
 | `not_found` | No existe ese chat, registro o perfil | Revisa el nombre o el id, y la cuenta | 6 |
 | `confirmation_required` | El comando cambia algo y espera que lo confirmes | Confirma si estás de acuerdo con el cambio | 7 |
 | `rate_limited` | El servicio pide esperar | Espera. Una sincronización sigue sola | 8 |
