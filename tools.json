@@ -265,12 +265,12 @@
     "repo": "WireCatLabs/github-cli",
     "package": "@wirecat/github-cli",
     "lang": "en",
-    "docsRef": "v0.1.1",
+    "docsRef": "v0.2.6",
     "category": "tracker",
     "summary": {
-      "en": "Your GitHub issues, comments and READMEs on your computer, so your AI agent reads them offline and reads the rest of GitHub through its API, without ever writing to it.",
-      "ru": "Тикеты, комментарии и README из GitHub на вашем компьютере: ИИ-агент читает их без интернета, а остальное в GitHub читает через его API и ничего там не меняет.",
-      "es": "Tus incidencias, comentarios y README de GitHub en tu ordenador, para que tu agente de IA los lea sin conexión y lea el resto de GitHub por su API, sin escribir nunca en él."
+      "en": "Your GitHub issues, pull requests, commits and READMEs on your computer, so your AI agent reads them offline, and writes to GitHub only what you turn on.",
+      "ru": "Тикеты, pull request, коммиты и README из GitHub на вашем компьютере: ИИ-агент читает их без интернета, а пишет в GitHub только то, что вы включили.",
+      "es": "Tus incidencias, pull requests, commits y README de GitHub en tu ordenador, para que tu agente de IA los lea sin conexión, y escriba en GitHub solo lo que actives."
     }
   },
   {

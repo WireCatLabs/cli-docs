@@ -4,9 +4,9 @@ export const betaLabel: Record<string, string> = { en: "Beta", ru: "Бета", e
 
 export const betaTools: Record<string, Record<string, string>> = {
   gthb: {
-    en: "GitHub support is new. You can already copy issues with their comments, and READMEs, and read them offline. Command names, settings and what a sync copies may still change.",
-    ru: "Поддержка GitHub появилась недавно. Вы уже можете копировать тикеты с комментариями и README и читать их без интернета. Названия команд, настройки и то, что копирует синхронизация, еще могут измениться.",
-    es: "La conexión con GitHub es nueva. Ya puedes copiar incidencias con sus comentarios, y README, y leerlos sin conexión. Los nombres de los comandos, los ajustes y lo que copia una sincronización aún pueden cambiar.",
+    en: "GitHub support is new. You can already copy issues, pull requests, commits and releases and read them offline, and comment on issues and pull requests once you turn that on. Command names, settings and what a sync copies may still change.",
+    ru: "Поддержка GitHub появилась недавно. Вы уже можете копировать тикеты, pull request, коммиты и релизы и читать их без интернета, а после того как включите запись, комментировать тикеты и pull request. Названия команд, настройки и то, что копирует синхронизация, еще могут измениться.",
+    es: "La conexión con GitHub es nueva. Ya puedes copiar incidencias, pull requests, commits y releases y leerlos sin conexión, y comentar incidencias y pull requests cuando actives la escritura. Los nombres de los comandos, los ajustes y lo que copia una sincronización aún pueden cambiar.",
   },
   lnkd: {
     en: "LinkedIn support is new. Reading and syncing your data, text posts and video posts are tried on a real account. Link and photo posts follow LinkedIn's docs and are not tried yet. Command names, settings and what a sync copies may still change.",

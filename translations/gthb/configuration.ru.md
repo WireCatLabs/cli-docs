@@ -33,9 +33,11 @@ gthb work config set permissions.api deny               # no live GitHub API for
 gthb work config set permissions.memories deny          # no memories on the READMEs
 ```
 
-`gthb` никогда не пишет в GitHub, поэтому права здесь решают, что агент может читать и что он может записывать в
-копию на вашем компьютере, например заметки и теги. По MCP спросить некого, поэтому при `ask` команда выполняется.
-`GTHB_READ_ONLY=1` запрещает любую запись в копию, что бы ни говорили права. `mcp serve --permission
+Права решают, что агент может читать, что он может записывать в копию на вашем компьютере, например заметки и теги,
+и какие записи в GitHub выполняются. Каждая запись в GitHub равна `deny`, пока вы не зададите ее собственный ключ:
+`issues.create`, `issues.update`, `issues.comments.create` и `issues.assign-others`, чтобы назначить кого-то кроме
+вас. Более широкий ключ, например `issues: allow`, этот `deny` не снимает. По MCP спросить некого, поэтому при `ask`
+команда выполняется. `GTHB_READ_ONLY=1` запрещает любую запись в копию и в GitHub, что бы ни говорили права. `mcp serve --permission
 api.list=deny` делает один ключ строже только для этого сервера.
 
 ## Переменные
@@ -43,7 +45,8 @@ api.list=deny` делает один ключ строже только для �
 | Переменная | Что делает |
 | --- | --- |
 | `GTHB_PROFILE` | профиль на весь сеанс оболочки |
-| `GTHB_TOKEN`, `GTHB_TOKEN_OWNER` | токен и его владелец для скрипта или задания CI, вместо `session start` |
+| `GTHB_TOKEN`, `GTHB_TOKEN_OWNER` | fine-grained токен и его владелец для скрипта или задания CI, вместо `session start` |
+| `GTHB_GITHUB_CLIENT_ID` | client ID вашего собственного GitHub App для `session start`, вместо WireCat App |
 | `GTHB_READ_ONLY` | `1` запрещает любую запись |
 | `GTHB_NO_UPDATE_CHECK` | `1` выключает ежедневную проверку новой версии |
 
@@ -57,5 +60,5 @@ api.list=deny` делает один ключ строже только для �
 
 ## Поиск по смыслу
 
-`sync --embed` создает векторы для поиска по смыслу. `embedding_provider` по умолчанию `local`, это модель на этом
+Каждый `sync` создает векторы для поиска по смыслу по тому, что он сохранил. `embedding_provider` по умолчанию `local`, это модель на этом
 компьютере. Ставьте `openai`, только если вы согласны, что текст ваших тикетов и README уходит в OpenAI.

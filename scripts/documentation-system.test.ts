@@ -1,3 +1,6 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
 import type { CommandInfo } from "@wirecat/cli-base/commands"
 import { describe, expect, it } from "vitest"
 import { diagramStructure, diagramSvg } from "../lib/mermaid"
@@ -7,6 +10,7 @@ import {
   examples,
   type Program,
   referenceCoverage,
+  retiredNameFindings,
   validateInvocation,
 } from "./docs-quality"
 import { affectedDocumentationTasks } from "./docs-updates"
@@ -90,6 +94,18 @@ describe("released documentation contracts", () => {
     expect(validateInvocation("messages list|invented", program, false)?.kind).toBe("invalid")
     expect(validateInvocation("tg messages list|send <chat>", program, false)?.kind).toBe("syntax")
     expect(validateInvocation("messages list\\|send", program, false)?.kind).toBe("syntax")
+  })
+  it("fails an example that starts with a tool's retired command name", () => {
+    const root = mkdtempSync(join(tmpdir(), "docs-quality-"))
+    mkdirSync(join(root, "content/docs/linear"), { recursive: true })
+    writeFileSync(
+      join(root, "content/docs/linear/index.md"),
+      "Install `linear` from npm.\n\n```sh\nlinear work sync\ntg messages list chat\n```\n",
+    )
+    const findings = retiredNameFindings(root, "linear", "lnr")
+    rmSync(root, { recursive: true })
+    expect(findings.map((finding) => finding.command)).toEqual(["linear", "linear work sync"])
+    expect(findings.every((finding) => finding.kind === "invalid")).toBe(true)
   })
   it("reports reference gaps independently from examples", () => {
     const coverage = referenceCoverage("## `tg messages`\n\n### `tg messages list`\n\n--json\n", program)

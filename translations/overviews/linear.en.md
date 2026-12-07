@@ -3,7 +3,7 @@ title: "Linear: start here"
 description: "A Linear CLI and Linear MCP server: copy your issues and projects to your computer, so your AI agent reads them offline and works with the whole Linear API."
 ---
 
-Let your AI agent read your Linear issues, projects and comments without pasting them into the chat. The `linear`
+Let your AI agent read your Linear issues, projects and comments without pasting them into the chat. The `lnr`
 command-line tool copies your workspace to your computer, so the agent answers from that copy, even without the
 internet. When you allow it, the same tool creates and changes issues through the Linear API.
 
@@ -11,7 +11,7 @@ You can ask your agent which issues of a team are still in progress, what was sa
 which issues nobody has taken. The agent finds them in the local copy and names each issue by its key. An open issue
 assigned to you becomes a [task](/en/docs/tasks) in the local store, next to the tasks from your chats.
 
-`linear` is both a Linear CLI for your terminal and a Linear MCP server for apps such as Claude Desktop,
+`lnr` is both a Linear CLI for your terminal and a Linear MCP server for apps such as Claude Desktop,
 and for ChatGPT through a tunnel you run.
 You need a Linear personal API key, which you make once in Linear's settings.
 
@@ -49,7 +49,7 @@ on stdin, never as an argument, so it does not end up in your shell history. Rea
 
 ## How it works
 
-- **A copy on your computer.** `linear` keeps your issues, projects, sprints and comments, with their teams, states
+- **A copy on your computer.** `lnr` keeps your issues, projects, sprints and comments, with their teams, states
   and labels, in the local store, one file on your computer that every WireCat tool shares. Lists and search read this
   copy, not Linear.
 - **The copy is yours.** Linear shows each member a different set of teams, so the copy holds what your own key can
@@ -58,7 +58,7 @@ on stdin, never as an argument, so it does not end up in your shell history. Rea
   day it notices what was deleted in Linear. An issue you move to Linear's trash leaves the copy at that daily check,
   and comes back if you restore it. Archived issues stay in the copy, marked. A sync with nothing new says so.
 - **A profile for each account.** A profile is a name you choose for one Linear account, such as `work`. Every command
-  that uses an account names it first: `linear work issues show ENG-12`.
+  that uses an account names it first: `lnr work issues show ENG-12`.
 - **The whole API as commands.** Each of the 493 queries and mutations of the Linear API is a command of its own in the
   `api` group, with its own options and help. Your agent uses the same commands, at a terminal or over MCP.
 
@@ -72,22 +72,22 @@ Linear describes the options on its [API and webhooks page](https://linear.app/d
 
 ## Connect and copy your workspace
 
-1. [Install `linear`](./installation.md) with WireCat Desktop or from npm. In Desktop you sign in with the key in its
+1. [Install `lnr`](./installation.md) with WireCat Desktop or from npm. In Desktop you sign in with the key in its
    window. The commands here do the same in a terminal.
 2. Sign in. `work` is a profile, a name you choose for one Linear account. The tool asks for the key hidden and checks
    it with Linear before it keeps it.
 
 ```sh
-linear work session start
+lnr work session start
 ```
 
 3. Copy your workspace, then look at the issues that are in progress.
 
 ```sh
-linear work sync
-linear work issues list type:started
-linear work issues show ENG-12
-linear work issues search invoice currency
+lnr work sync
+lnr work issues list type:started
+lnr work issues show ENG-12
+lnr work issues search invoice currency
 ```
 
 `issues search` finds the issues that have every word, in any order. Words in quotes are matched as one phrase.
@@ -96,7 +96,7 @@ Run `sync` again later to bring in what changed.
 4. Connect your agent. A terminal agent gets the skill:
 
 ```sh
-linear skill install
+lnr skill install
 ```
 
 An app that connects to MCP servers gets the server, as described in [use it](./usage.md#agents).

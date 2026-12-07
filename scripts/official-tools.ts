@@ -8,8 +8,8 @@
  * Facts about a CLI come from its own manifest, `contracts/wirecat.json` in the npm package of its latest release:
  * the same `desktop` object its `--wcat-describe` prints (cli-base docs/REFERENCE.md), read without running the
  * package. The manifests are committed, so the job that signs the list reads only reviewed files and fetches nothing.
- * What a manifest has no place for (the Desktop id, translations, an icon, an MCP port, a sign-in screen of the app's
- * own) is in registry/official.json.
+ * What a manifest has no place for (the Desktop id, translations, an icon, a sign-in screen of the app's own) is in
+ * registry/official.json. A CLI of ours names its MCP port in its own manifest (cli-base's `mcpPort`).
  *
  * No npm imports, like desktop-registry.ts.
  */

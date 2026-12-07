@@ -6,9 +6,9 @@ Encuentra la incidencia detrás de una pregunta, mira qué sigue abierto en un r
 terminal o pidiéndoselo a tu agente con tus propias palabras. El agente ejecuta los mismos comandos, así que cada
 ejemplo de aquí también es una petición que puedes hacerle.
 
-Las incidencias, los comentarios y los README salen de una copia en tu ordenador, así que las listas y la búsqueda
-responden al momento, incluso sin conexión. Los pull requests, los commits y las releases se leen de GitHub cuando los
-pides. Necesitas un perfil con la sesión iniciada con tu token, como muestra la [instalación](./installation.md).
+Las incidencias, los comentarios, los README, los pull requests, los commits y las releases salen de una copia en tu
+ordenador, así que las listas y la búsqueda responden al momento, incluso sin conexión. El resto de GitHub se lee
+cuando lo pides. Necesitas un perfil con la sesión iniciada, como muestra la [instalación](./installation.md).
 
 **En esta página:**
 
@@ -33,8 +33,9 @@ gthb work issues list
 `GTHB_PROFILE=work` hace lo mismo para una sesión de la terminal. Nunca se da un perfil por supuesto, ni siquiera el
 único. Un comando sin perfil se detiene con el código de salida 2 y muestra los perfiles de este ordenador.
 
-Un perfil lee un solo propietario, un usuario o una organización, porque un token fine-grained lee los repositorios de
-un solo propietario. Para tus repositorios personales y los de tu empresa, inicia sesión en dos perfiles.
+Un perfil lee un solo propietario, un usuario o una organización: aquel en el que está instalada WireCat App, o aquel
+para el que se creó un token fine-grained. Para tus repositorios personales y los de tu empresa, inicia sesión en dos
+perfiles, con `session start --owner <name>` cuando la app está instalada en los dos.
 
 ## Elige repositorios y cópialos
 
@@ -47,7 +48,7 @@ gthb work repos list
 gthb work sync
 ```
 
-`repos add` comprueba con GitHub que el token puede leer el repositorio antes de guardarlo. `repos remove` deja de
+`repos add` comprueba con GitHub que el perfil puede leer el repositorio antes de guardarlo. `repos remove` deja de
 copiar uno: sus incidencias salen de las listas y de la búsqueda, y vuelven cuando lo añades otra vez.
 
 `sync` copia las incidencias con sus comentarios, etiquetas, hitos y responsables, y el README de cada repositorio.
@@ -57,9 +58,12 @@ sincronización posterior llega 30 días más atrás, hasta 90. Cada `sync` post
 sin cambios no gasta nada de tu límite de peticiones.
 
 `gthb` envía como mucho 60 peticiones por minuto, así que tu propio `gh` y otras herramientas conservan una parte del
-límite de GitHub. Un primer sync grande se detiene antes de su límite de tiempo y lo dice con `complete: false`.
-Ejecuta `sync` otra vez y sigue desde donde se detuvo. Un repositorio que GitHub rechaza aparece en `gaps`, y los demás
-se sincronizan.
+límite de GitHub. Para cambiarlo, pon `requests_per_minute` en el perfil
+(`gthb work config set requests_per_minute 120`) o `GTHB_REQUESTS_PER_MINUTE` para una ejecución. Con `0` envía sin
+ritmo.
+
+Un primer sync grande se detiene antes de su límite de tiempo y lo dice con `complete: false`. Ejecuta `sync` otra
+vez y sigue desde donde se detuvo. Un repositorio que GitHub rechaza aparece en `gaps`, y los demás se sincronizan.
 
 `gthb work status` muestra la última sincronización y lo que está pendiente.
 
@@ -68,23 +72,25 @@ se sincronizan.
 ```sh
 gthb work issues search login token                    # every word, in any order
 gthb work issues search "why does the session expire?"
-gthb work issues list type:unstarted                   # open issues
-gthb work issues list type:completed label:bug
-gthb work issues list assignee:none team:"octo-org/app"  # nobody assigned, one repository
+gthb work issues list is:open                          # open issues
+gthb work issues list is:closed label:bug 'closed>=7d'  # bugs closed in the last 7 days
+gthb work issues list assignee:none 'repo:"octo-org/app"'  # nobody assigned, one repository
 ```
 
 `issues search` busca en las incidencias y los comentarios de la copia. Todas las palabras deben coincidir, en
-cualquier forma, y las palabras entre comillas van juntas como una frase. Después de `sync --embed` también encuentra
-incidencias por significado, con un modelo de embeddings que ya está en tu ordenador.
+cualquier forma, y las palabras entre comillas van juntas como una frase. Una vez que `sync` se ha ejecutado, también
+encuentra incidencias por significado, con un modelo de embeddings que ya está en tu ordenador.
 
-`issues list` filtra por campos. `gthb` usa los mismos campos que los demás gestores de incidencias de WireCat, así que
-algunos tienen otro nombre en GitHub:
+`issues list` filtra por campos, con las palabras de GitHub. También funcionan `team:` y `sprint:`, los de los demás
+gestores de incidencias de WireCat:
 
 | Campo | En GitHub | Ejemplo |
 | --- | --- | --- |
-| `team:` | el repositorio, entre comillas | `team:"octo-org/app"` |
-| `sprint:` | el hito | `sprint:"v2.4"` |
-| `type:` | abierta o cerrada | `type:unstarted` para abiertas, `type:completed`, `type:canceled` (cerrada como no planificada) o `type:duplicate` |
+| `repo:` | el repositorio, entre comillas dobles dentro de comillas simples | `'repo:"octo-org/app"'` |
+| `milestone:` | el nombre o el número del hito | `milestone:v2.4` |
+| `is:` | abierta o cerrada | `is:open` o `is:closed` |
+| `type:` | cómo se cerró | `type:completed`, `type:canceled` (cerrada como no planificada) o `type:duplicate` |
+| `created:`, `updated:`, `closed:` | un día, un intervalo o los últimos días. Pon entre comillas un `>=` o un intervalo | `'updated>=7d'` |
 | `label:` | una etiqueta | `label:bug` |
 | `assignee:` | el login del primer responsable | `assignee:octocat` o `assignee:none` |
 
@@ -102,6 +108,9 @@ Esto no cambia nada en GitHub.
 gthb work issues show octo-org/app#12
 gthb work issues context octo-org/app#12
 ```
+
+Una incidencia también se encuentra por su número (`12` o `'#12'`), como `app#12` o por su dirección web. Un número
+que comparten dos repositorios de la copia se rechaza con el nombre completo de cada incidencia.
 
 `issues show` es la incidencia con su estado, su responsable y sus comentarios. `issues context` es lo que necesita un
 agente para responder sobre ella: la incidencia, sus comentarios más recientes, su hito y sus etiquetas, y una lista
@@ -122,9 +131,27 @@ en un archivo Markdown. Puedes etiquetar un README, escribir notas sobre él y g
 
 ## Pull requests, commits y releases
 
-`sync` guarda los pull requests, las revisiones, los commits y las releases en el almacén de WireCat de tu ordenador,
-pero `gthb` no tiene ningún comando que los liste desde ahí. Para leer uno, usa el grupo `api`: pregunta a GitHub en
-directo, con un comando por cada operación de lectura de GitHub, y necesita la red.
+`sync` guarda los pull requests, las revisiones, los commits y las releases en el almacén de WireCat de tu ordenador.
+`pulls search` encuentra ahí pull requests, sus revisiones y comentarios, y releases por sus palabras, sin ninguna
+petición a GitHub, y `pulls show` abre un resultado con sus revisiones y comentarios (sin diff):
+
+```sh
+gthb work pulls search cache limit
+gthb work pulls show octo-org/app#431                  # or the ref a search hit printed
+```
+
+`pulls list`, `commits list` y `releases list` muestran la copia empezando por lo más reciente, filtrada con términos
+`field:value`, también sin ninguna petición a GitHub:
+
+```sh
+gthb work pulls list state:open author:octocat         # repo:, state:, author:, created:, updated:, merged:
+gthb work pulls list 'merged>=7d'
+gthb work commits list repo:app 'date>=2026-11-01'       # repo:, author:, date:, path:
+gthb work releases list 'repo:"octo-org/app"'          # repo:, date:
+```
+
+El `owner/name` de un repositorio y una ruta van entre comillas, y su nombre solo no. Todo lo demás pasa por el grupo
+`api`: pregunta a GitHub en directo, con un comando por cada operación de lectura de GitHub, y necesita la red.
 
 ```sh
 gthb work api list                                     # every operation, without calling GitHub
@@ -159,8 +186,10 @@ gthb work mcp add claude-code --allow-writes           # or codex
 gthb work mcp check                                    # the tools the agent gets
 ```
 
-`gthb` solo lee GitHub, así que un agente por MCP no puede cambiar nada allí. Aun así puede escribir en la copia de tu
-ordenador, como notas y etiquetas, y por eso `mcp add` pide `--allow-writes`. Para mantener a un agente lejos de la API
+De entrada `gthb` solo lee GitHub, así que un agente por MCP no puede cambiar nada allí. Aun así puede escribir en la
+copia de tu ordenador, como notas y etiquetas, y por eso `mcp add` pide `--allow-writes`. Una escritura en GitHub que
+activas ([ajustes](./configuration.md)) en `ask` se ejecuta por MCP sin pregunta. Deja en `deny` lo que un agente no
+debe hacer. Para mantener a un agente lejos de la API
 en directo, deniega el grupo: `gthb work config set permissions.api deny`.
 
 Para ChatGPT y Claude en el navegador, necesitas tu propio túnel a este ordenador, como Tailscale Funnel, y su

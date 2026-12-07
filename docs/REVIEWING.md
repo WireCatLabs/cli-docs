@@ -172,7 +172,8 @@ release. The design is in wirecat-desktop
   `--wcat-describe` prints, so nothing is installed or run.
 - **The rest comes from `registry/official.json`,** keyed by the tools.json name: `id` when Desktop's id is another
   (`b24` is `bitrix`), `name`, `icon` (one SVG path on a 24 by 24 box, path commands and numbers only),
-  `mcpPort` (from 8700 to 8769, one per tool), `screen` (the Desktop id whose sign-in screens the tool uses, never a
+  `mcpPort` (from 8700 to 8769, one per tool, only for a tool whose package cannot name its port: a CLI of ours names
+  it in its own identity, cli-base's `mcpPort`), `screen` (the Desktop id whose sign-in screens the tool uses, never a
   bot's) and `i18n` with `en`, `ru` and `es` texts: `name`, `tagline`, `summary`, `gives`, `asks`, `syncNote`.
 - **A tool built into Desktop** takes only `i18n`, `icon` and `screen` from the list. Its commands stay the ones its
   catalog entry was tested with. **A tool Desktop does not have yet** takes everything: the manifest's commands, the
@@ -189,8 +190,7 @@ release. The design is in wirecat-desktop
   `mcpPort` or Desktop's catalog gives another tool.
 
 To add a new official CLI: list it in `tools.json` like any of our tools, give it an entry in
-`registry/official.json` (the Russian and Spanish texts, and `mcpPort` when it has an MCP server whose manifest
-names no port), run
+`registry/official.json` (the Russian and Spanish texts), run
 `pnpm registry:official`, and merge. The next deploy signs the list, and each Desktop picks it up at its next start
 after the daily fetch.
 

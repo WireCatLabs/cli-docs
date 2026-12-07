@@ -81,8 +81,8 @@ description: "LinkedIn CLI и MCP-сервер: ваши сообщения и �
 
 ## Подключите и скопируйте данные
 
-1. Установите `lnkd` из npm. В WireCat Desktop его пока нет. Нужен Node.js 22.16 или более новый 22.x, либо 24 и
-   новее. См. [установку](./installation.md).
+1. Установите `lnkd` из npm. Нужен Node.js 22.16 или более новый 22.x, либо 24 и новее. См.
+   [установку](./installation.md).
 
 ```sh
 npm install -g @wirecat/linkedin-cli
@@ -147,7 +147,6 @@ lnkd personal-post posts create --text 'Version 2 is out' --visibility connectio
 - Он никогда не ищет профили других людей. Он читает только те данные, которые LinkedIn хранит о владельце токена.
 - Он не работает для участников за пределами ЕЭЗ и Швейцарии. Они могут скачать архив LinkedIn и
   [загрузить его в хранилище](/ru/docs/load-exports#linkedin).
-- В WireCat Desktop его пока нет.
 
 ## Найдите инструкцию под свою задачу
 

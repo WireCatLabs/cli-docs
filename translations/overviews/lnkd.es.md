@@ -80,8 +80,8 @@ LinkedIn no da ningún token de renovación: cuando el token caduca, `lnkd` lo d
 
 ## Conecta y copia tus datos
 
-1. Instala `lnkd` desde npm. Todavía no está en WireCat Desktop. Necesitas Node.js 22.16 o un 22.x posterior, o 24 o
-   posterior. Consulta [instalar](./installation.md).
+1. Instala `lnkd` desde npm. Necesitas Node.js 22.16 o un 22.x posterior, o 24 o posterior. Consulta
+   [instalar](./installation.md).
 
 ```sh
 npm install -g @wirecat/linkedin-cli
@@ -146,7 +146,6 @@ publica una sola publicación por comando, sin programación y sin que un agente
 - Nunca busca perfiles de otras personas. Lee solo los datos que LinkedIn tiene del propio miembro del token.
 - No funciona para miembros de fuera del EEE y Suiza. Pueden descargar su archivo de LinkedIn y
   [cargarlo en el almacén](/es/docs/load-exports#linkedin) en su lugar.
-- Todavía no está en WireCat Desktop.
 
 ## Encuentra la guía para tu tarea
 

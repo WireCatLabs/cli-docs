@@ -276,6 +276,25 @@ const filesIn = (folder: string): string[] =>
         ? [join(folder, entry.name)]
         : [],
   )
+/**
+ * A tool whose command is not its tools.json name (linear's is lnr) no longer installs that name, so an example that
+ * starts with it fails for the reader. The validator never sees such an example: it looks only for `cli`.
+ */
+export function retiredNameFindings(root: string, retired: string, cli: string): Finding[] {
+  return filesIn(join(root, "content/docs"))
+    .filter((file) => !/\/(changelog|roadmap|compare)(?:\.[a-z]{2})?\.md$/.test(file))
+    .flatMap((file) =>
+      examples(readFileSync(file, "utf8"))
+        .filter((example) => commandSegments(example.text).some((segment) => segment.split(" ")[0] === retired))
+        .map((example) => ({
+          file: file.slice(root.length + 1),
+          line: example.line,
+          command: example.text.trim(),
+          kind: "invalid" as const,
+          reason: `${retired} is not a command; the tool installs ${cli}`,
+        })),
+    )
+}
 export function exampleFindings(
   root: string,
   cli: string,
@@ -285,8 +304,9 @@ export function exampleFindings(
     program: Program,
     executable: boolean,
   ) => ReturnType<typeof validateInvocation> = validateInvocation,
+  retired?: string,
 ): { checked: number; findings: Finding[] } {
-  const findings: Finding[] = []
+  const findings: Finding[] = retired ? retiredNameFindings(root, retired, cli) : []
   let checked = 0
   for (const file of filesIn(join(root, "content/docs"))) {
     if (
@@ -362,7 +382,11 @@ export function exampleFindings(
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = join(dirname(fileURLToPath(import.meta.url)), "..")
-  const tools = JSON.parse(readFileSync(join(root, "tools.json"), "utf8")) as { name: string; docsRef: string }[]
+  const tools = JSON.parse(readFileSync(join(root, "tools.json"), "utf8")) as {
+    name: string
+    command?: string
+    docsRef: string
+  }[]
   const findings: Finding[] = []
   let checkedExamples = 0
   const references: { tool: string; docsRef: string; commands: ReturnType<typeof referenceCoverage> }[] = []
@@ -379,7 +403,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         contract.program,
       ),
     })
-    const result = exampleFindings(root, tool.name, contract.program)
+    const result = exampleFindings(
+      root,
+      tool.command ?? tool.name,
+      contract.program,
+      validateInvocation,
+      tool.command && tool.command !== tool.name ? tool.name : undefined,
+    )
     checkedExamples += result.checked
     findings.push(...result.findings)
   }
