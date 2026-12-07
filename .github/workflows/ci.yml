@@ -29,9 +29,11 @@ jobs:
       - run: pnpm docs:contracts
       - run: pnpm docs:check
       - run: pnpm typecheck
+      - run: pnpm agent-files
       - name: Add swap for next build
         run: sh scripts/ci-swap.sh
       - run: pnpm exec next build
+      - run: cp -R .agent-files/. out/
       - run: pnpm check:assets
       - run: pnpm check:links
       - run: pnpm check:seo
@@ -67,9 +69,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm sync
       - run: pnpm docs:release-notes
+      - run: pnpm agent-files
       - name: Add swap for next build
         run: sh scripts/ci-swap.sh
       - run: pnpm exec next build
+      - run: cp -R .agent-files/. out/
       - run: pnpm check:assets
       - run: pnpm exec playwright install --with-deps chromium
       # The dev server compiles each route on its first request; parallel workers time out waiting for it.

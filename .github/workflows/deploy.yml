@@ -61,14 +61,19 @@ jobs:
       - run: pnpm test
       - run: pnpm docs:release-notes
         if: env.REF == ''
-      - run: pnpm docs:contracts
-      - run: |
+      # The agent files take about 3 minutes, as long as these checks, which use little memory, so they run side by side.
+      - name: Agent files, alongside the docs checks
+        run: |
+          pnpm agent-files &
+          agent_files=$!
+          pnpm docs:contracts
           if [ -n "$REF" ]; then
             pnpm docs:lint
             pnpm docs:quality
           else
             pnpm docs:check
           fi
+          wait "$agent_files"
       - run: pnpm typecheck
       - name: Add swap for next build
         run: sh scripts/ci-swap.sh
@@ -76,6 +81,7 @@ jobs:
       - run: pnpm exec next build
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - run: cp -R .agent-files/. out/
       - run: pnpm check:assets
       - run: pnpm check:links
       - run: pnpm check:seo

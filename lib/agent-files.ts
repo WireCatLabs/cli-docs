@@ -1,13 +1,42 @@
+// The files agents and the site search read: llms.txt, llms-full.txt, a Markdown copy of every docs page and the
+// search index. scripts/agent-files.ts writes them before `next build`; `next dev` serves them from app/**/route.dev.ts.
+// As production routes they imported every compiled docs page, and Next bundled and minified that 200 MB of server
+// code once more per route group: the build peaked at 20 GB in one process and stalled deploys (2026-12-07).
 import type { Node } from "fumadocs-core/page-tree"
-import { isCommunity, isSecondaryPage, toolSections } from "@/lib/agent-docs"
+import { inFullText, isCommunity, isSecondaryPage, toolSections } from "@/lib/agent-docs"
 import { blogMarkdownPath, blogPosts } from "@/lib/blog"
 import { i18n } from "@/lib/i18n"
+import { searchIndex } from "@/lib/search-index"
 import { documentationDescription, documentationTitle } from "@/lib/seo"
 import { appName, getPageMarkdownUrl, siteUrl, tools } from "@/lib/shared"
-import { source } from "@/lib/source"
+import { docsLlms, source } from "@/lib/source"
+import { staticSearchResponse } from "@/lib/static-search-response"
 import { wordsFor } from "@/lib/words"
 
-export const revalidate = false
+/** llms-full.txt: every English page agents need, in one file. */
+export async function llmsFull(): Promise<string> {
+  const pages = source.getPages(i18n.defaultLanguage).filter((page) => inFullText(page.slugs))
+  return (await Promise.all(pages.map((page) => docsLlms.page(page)))).join("\n\n")
+}
+
+/** Every docs page by the path of its Markdown copy, /llms.mdx/docs/[lang/]…/content.md. */
+export const markdownPages = () =>
+  new Map(
+    i18n.languages.flatMap((lang) =>
+      source.getPages(lang).map((page) => [getPageMarkdownUrl(page).url, page] as const),
+    ),
+  )
+
+export const pageMarkdown = (page: Page) => docsLlms.page(page)
+
+/**
+ * One language per compressed file: Pages limits uploaded assets to 25 MiB.
+ * The client decodes the gzip asset independently of HTTP transfer encoding.
+ */
+export async function searchFile(lang: string): Promise<Response> {
+  const all = (await (await searchIndex.staticGET()).json()) as { type: string; data: Record<string, unknown> }
+  return staticSearchResponse({ type: all.type, data: { [lang]: all.data[lang] } })
+}
 
 const urlsOf = (nodes: readonly Node[]): string[] =>
   nodes.flatMap((node) => {
@@ -30,8 +59,8 @@ const entry = (page: Page) => {
 
 const isSecondary = (page: Page) => isSecondaryPage(page.slugs)
 
-// English index in sidebar order; localized pages follow the same paths under /ru or /es.
-export function GET() {
+/** llms.txt: the English index in sidebar order; localized pages follow the same paths under /ru or /es. */
+export function llmsIndex(): string {
   const pages = new Map(source.getPages(i18n.defaultLanguage).map((page) => [page.url, page]))
   // Sidebar order first, then pages the sidebar leaves out, so a page missing from meta.json still gets listed.
   const inTree = urlsOf(source.getPageTree(i18n.defaultLanguage).children).flatMap((url) => {
@@ -92,5 +121,5 @@ export function GET() {
     ...ordered.filter(isSecondary).map((page) => `- [${titleOf(page)}](${markdownLink(page)})`),
     "",
   ].join("\n")
-  return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } })
+  return text
 }

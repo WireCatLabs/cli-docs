@@ -3,6 +3,8 @@
 
 # generated content
 .source
+# written by `pnpm agent-files`, copied into out/ after next build
+/.agent-files/
 
 # test & build
 /coverage
