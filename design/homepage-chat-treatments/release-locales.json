@@ -724,7 +724,6 @@
     "Works with the agent you already use. No new AI subscription.": "Работает с агентом, который у вас уже есть. Новая подписка на ИИ не нужна.",
     "Download WireCat Desktop": "Скачать WireCat Desktop",
     "Set up in the terminal": "Установить в терминале",
-    "Your history is copied to your computer and searched there. Your agent and its model see only what it reads to answer you.": "История копируется на ваш компьютер, и поиск идет там же. Агент и его модель видят только то, что он прочитал, чтобы ответить вам.",
     "What price did we agree with Anna for the redesign?": "О какой цене мы договорились с Анной за редизайн?",
     "wcat search all \"Anna redesign price\"": "wcat search all \"Анна редизайн цена\"",
     "3 sources: Telegram, Gmail, Zoom": "3 источника: Telegram, Gmail, Zoom",
@@ -766,7 +765,6 @@
     "Work tools": "Рабочие инструменты",
     "All integrations": "Все интеграции",
     "What stays on your computer": "Что остается на вашем компьютере",
-    "Your messages, mail and transcripts are copied to your computer and searched there.": "Ваши сообщения, письма и расшифровки копируются на компьютер, и поиск идет там же.",
     "Your agent reads what it needs for your question. If its model runs online, that provider sees what it reads.": "Агент читает то, что нужно для вашего вопроса. Если его модель работает онлайн, этот провайдер видит прочитанное.",
     "Profiles can be read-only, with a list of allowed chats and a limit on sends per hour.": "Профили могут работать только на чтение, со списком разрешенных чатов и лимитом отправок в час.",
     "Open source, Apache 2.0.": "Открытый код, Apache 2.0.",
@@ -776,7 +774,10 @@
     "An MCP server and an agent skill in each tool.": "MCP-сервер и навык для агента в каждом инструменте.",
     "for any model.": "для любой модели.",
     "Architecture": "Архитектура",
-    "A question to your agent, its search and the answer with sources": "Вопрос агенту, его поиск и ответ с источниками"
+    "A question to your agent, its search and the answer with sources": "Вопрос агенту, его поиск и ответ с источниками",
+    "Your history is copied to your computer, and WireCat searches that copy. Your agent and its model see only what it reads to answer you.": "История копируется на ваш компьютер, и WireCat ищет по этой копии. Агент и его модель видят только то, что он прочитал, чтобы ответить вам.",
+    "Your messages, mail and transcripts are copied to your computer, and WireCat searches that copy.": "Сообщения, почта и расшифровки копируются на ваш компьютер, и WireCat ищет по этой копии.",
+    "One search across every source:": "Один поиск по всем источникам:"
   },
   "es": {
     "Personal chats": "Chats personales",
@@ -1497,7 +1498,6 @@
     "Works with the agent you already use. No new AI subscription.": "Funciona con el agente que ya usas. Sin otra suscripción de IA.",
     "Download WireCat Desktop": "Descargar WireCat Desktop",
     "Set up in the terminal": "Instalar desde la terminal",
-    "Your history is copied to your computer and searched there. Your agent and its model see only what it reads to answer you.": "Tu historial se copia a tu ordenador y se busca allí. Tu agente y su modelo solo ven lo que lee para responderte.",
     "What price did we agree with Anna for the redesign?": "¿Qué precio acordamos con Anna por el rediseño?",
     "wcat search all \"Anna redesign price\"": "wcat search all \"Anna rediseño precio\"",
     "3 sources: Telegram, Gmail, Zoom": "3 fuentes: Telegram, Gmail, Zoom",
@@ -1541,7 +1541,6 @@
     "Bitrix24": "Bitrix24",
     "All integrations": "Todas las integraciones",
     "What stays on your computer": "Qué se queda en tu ordenador",
-    "Your messages, mail and transcripts are copied to your computer and searched there.": "Tus mensajes, correo y transcripciones se copian a tu ordenador y se buscan allí.",
     "Your agent reads what it needs for your question. If its model runs online, that provider sees what it reads.": "Tu agente lee lo que necesita para tu pregunta. Si su modelo funciona en línea, ese proveedor ve lo que lee.",
     "Profiles can be read-only, with a list of allowed chats and a limit on sends per hour.": "Los perfiles pueden ser de solo lectura, con una lista de chats permitidos y un límite de envíos por hora.",
     "Open source, Apache 2.0.": "Código abierto, Apache 2.0.",
@@ -1551,6 +1550,9 @@
     "An MCP server and an agent skill in each tool.": "Un servidor MCP y una skill para agentes en cada herramienta.",
     "for any model.": "para cualquier modelo.",
     "Architecture": "Arquitectura",
-    "A question to your agent, its search and the answer with sources": "Una pregunta a tu agente, su búsqueda y la respuesta con sus fuentes"
+    "A question to your agent, its search and the answer with sources": "Una pregunta a tu agente, su búsqueda y la respuesta con sus fuentes",
+    "Your history is copied to your computer, and WireCat searches that copy. Your agent and its model see only what it reads to answer you.": "Tu historial se copia a tu ordenador y WireCat busca en esa copia. Tu agente y su modelo solo ven lo que lee para responderte.",
+    "Your messages, mail and transcripts are copied to your computer, and WireCat searches that copy.": "Tus mensajes, correo y transcripciones se copian a tu ordenador y WireCat busca en esa copia.",
+    "One search across every source:": "Una búsqueda en todas las fuentes:"
   }
 }

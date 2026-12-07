@@ -189,9 +189,11 @@ export function Editorial({ html, lang, className }: { html: string; lang: strin
     const surface = (element: Element) =>
       element.closest(".footer-host")
         ? ("footer" as const)
-        : element.closest(".setup")
-          ? ("closing" as const)
-          : ("hero" as const)
+        : element.closest(".site-header")
+          ? ("header" as const)
+          : element.closest(".setup")
+            ? ("closing" as const)
+            : ("hero" as const)
     for (const button of all<HTMLButtonElement>("[data-copy]")) {
       prepareInstallationButton(button)
       copyLabels.set(button, button.getAttribute("aria-label"))
@@ -428,6 +430,8 @@ export function Editorial({ html, lang, className }: { html: string; lang: strin
         const guideTool = trackedTool(button instanceof HTMLAnchorElement ? button.hash.slice(1) || "tg" : undefined)
         if (button instanceof HTMLAnchorElement && /\/docs\/installation$/.test(button.pathname) && guideTool)
           trackSiteEvent("setup_guide_open", { tool: guideTool, locale: lang, surface: surface(button) })
+        if (button instanceof HTMLAnchorElement && /\/download$/.test(button.pathname))
+          trackSiteEvent("desktop_download_open", { tool: "desktop", locale: lang, surface: surface(button) })
         if (
           button instanceof HTMLAnchorElement &&
           button.origin === location.origin &&

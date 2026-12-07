@@ -36,6 +36,7 @@ describe("selected editorial production snapshots", () => {
       expect(pages.home).toContain(`href="/${lang}/docs/security"`)
       expect(pages.home).toContain(`href="/${lang}/docs/browser-apps"`)
       expect(pages.home).toContain(`href="/${lang}/features"`)
+      expect(pages.home).toContain(`href="/${lang}/docs/wcat"`)
       expect(pages.home).toContain('href="https://github.com/WireCatLabs"')
       expect(pages.header).toContain(`class="button connect-download" href="/${lang}/download"`)
       expect(pages.header).not.toContain(`href="/${lang}/examples"`)

@@ -64,8 +64,7 @@ Telegram is the first source in the example, not the product.
 - Primary button: **Download WireCat Desktop** -> `/en/download`
 - Secondary link: **Set up in the terminal** -> `/en/docs/installation`
 - Small links: GitHub (`https://github.com/WireCatLabs`) · Docs (`/en/docs`)
-- Local line: Your history is copied to your computer and searched there. Your agent and its model see only what it
-  reads to answer you.
+- Local line: Your history is copied to your computer, and WireCat searches that copy. Your agent and its model see only what it reads to answer you.
 
 ### RU
 
@@ -76,8 +75,7 @@ Telegram is the first source in the example, not the product.
 - Primary button: **Скачать WireCat Desktop** -> `/ru/download`
 - Secondary link: **Установить в терминале** -> `/ru/docs/installation`
 - Small links: GitHub · Документация (`/ru/docs`)
-- Local line: История копируется на ваш компьютер, и поиск идет там же. Агент и его модель видят только то, что он
-  прочитал, чтобы ответить вам.
+- Local line: История копируется на ваш компьютер, и WireCat ищет по этой копии. Агент и его модель видят только то, что он прочитал, чтобы ответить вам.
 
 ### ES
 
@@ -88,8 +86,7 @@ Telegram is the first source in the example, not the product.
 - Primary button: **Descargar WireCat Desktop** -> `/es/download`
 - Secondary link: **Instalar desde la terminal** -> `/es/docs/installation`
 - Small links: GitHub · Documentación (`/es/docs`)
-- Local line: Tu historial se copia a tu ordenador y se busca allí. Tu agente y su modelo solo ven lo que lee para
-  responderte.
+- Local line: Tu historial se copia a tu ordenador y WireCat busca en esa copia. Tu agente y su modelo solo ven lo que lee para responderte.
 
 ## Example: question -> answer -> sources
 
@@ -157,7 +154,7 @@ What people ask it
 
 What stays on your computer
 
-- Your messages, mail and transcripts are copied to your computer and searched there.
+- Your messages, mail and transcripts are copied to your computer, and WireCat searches that copy.
 - Your agent reads what it needs for your question. If its model runs online, that provider sees what it reads.
 - Profiles can be read-only, with a list of allowed chats and a limit on sends per hour.
 - Open source, Apache 2.0.
