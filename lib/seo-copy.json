@@ -60,7 +60,8 @@
       "gthb": "GitHub MCP server and CLI, read-only, offline issues",
       "slk": "Slack MCP server and CLI for your own account",
       "attio": "Attio MCP server and CLI for your CRM",
-      "hubspot": "HubSpot MCP server and CLI for your CRM"
+      "hubspot": "HubSpot MCP server and CLI for your CRM",
+      "lnkd": "LinkedIn MCP server and CLI with offline messages"
     },
     "products": {
       "tg": "Telegram",
@@ -82,7 +83,8 @@
       "gthb": "GitHub",
       "slk": "Slack",
       "attio": "Attio",
-      "hubspot": "HubSpot"
+      "hubspot": "HubSpot",
+      "lnkd": "LinkedIn"
     },
     "labels": {
       "max": "MAX",
@@ -211,7 +213,8 @@
       "gthb": "GitHub: MCP-сервер и CLI с тикетами без интернета",
       "slk": "Slack: MCP-сервер и CLI для вашего аккаунта",
       "attio": "Attio: MCP-сервер и CLI для CRM",
-      "hubspot": "HubSpot: MCP-сервер и CLI для CRM"
+      "hubspot": "HubSpot: MCP-сервер и CLI для CRM",
+      "lnkd": "LinkedIn: MCP-сервер и CLI с сообщениями без интернета"
     },
     "products": {
       "tg": "Telegram",
@@ -233,7 +236,8 @@
       "gthb": "GitHub",
       "slk": "Slack",
       "attio": "Attio",
-      "hubspot": "HubSpot"
+      "hubspot": "HubSpot",
+      "lnkd": "LinkedIn"
     },
     "labels": {
       "mail": "Почта",
@@ -362,7 +366,8 @@
       "gthb": "Servidor MCP y CLI de GitHub de solo lectura, sin conexión",
       "slk": "Servidor MCP y CLI de Slack para tu propia cuenta",
       "attio": "Servidor MCP y CLI para el CRM de Attio",
-      "hubspot": "Servidor MCP y CLI para el CRM de HubSpot"
+      "hubspot": "Servidor MCP y CLI para el CRM de HubSpot",
+      "lnkd": "Servidor MCP y CLI de LinkedIn con mensajes sin conexión"
     },
     "products": {
       "tg": "Telegram",
@@ -384,7 +389,8 @@
       "gthb": "GitHub",
       "slk": "Slack",
       "attio": "Attio",
-      "hubspot": "HubSpot"
+      "hubspot": "HubSpot",
+      "lnkd": "LinkedIn"
     },
     "labels": {
       "mail": "Correo"

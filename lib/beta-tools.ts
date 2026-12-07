@@ -8,6 +8,11 @@ export const betaTools: Record<string, Record<string, string>> = {
     ru: "Поддержка GitHub появилась недавно. Вы уже можете копировать тикеты с комментариями и README и читать их без интернета. Названия команд, настройки и то, что копирует синхронизация, еще могут измениться.",
     es: "La conexión con GitHub es nueva. Ya puedes copiar incidencias con sus comentarios, y README, y leerlos sin conexión. Los nombres de los comandos, los ajustes y lo que copia una sincronización aún pueden cambiar.",
   },
+  lnkd: {
+    en: "LinkedIn support is new. Reading and syncing your data, text posts and video posts are tried on a real account. Link and photo posts follow LinkedIn's docs and are not tried yet. Command names, settings and what a sync copies may still change.",
+    ru: "Поддержка LinkedIn появилась недавно. Чтение и синхронизация ваших данных, текстовые посты и посты с видео проверены на реальном аккаунте. Посты со ссылкой и с фото сделаны по документации LinkedIn и еще не проверены. Названия команд, настройки и то, что копирует синхронизация, еще могут измениться.",
+    es: "La conexión con LinkedIn es nueva. La lectura y la sincronización de tus datos, y las publicaciones de texto y de vídeo están probadas en una cuenta real. Las publicaciones con enlace y con foto siguen la documentación de LinkedIn y aún no están probadas. Los nombres de los comandos, los ajustes y lo que copia una sincronización aún pueden cambiar.",
+  },
 }
 
 export const betaNote = (tool: string | undefined, lang: string) =>

@@ -272,5 +272,18 @@
       "ru": "Тикеты, комментарии и README из GitHub на вашем компьютере: ИИ-агент читает их без интернета, а остальное в GitHub читает через его API и ничего там не меняет.",
       "es": "Tus incidencias, comentarios y README de GitHub en tu ordenador, para que tu agente de IA los lea sin conexión y lea el resto de GitHub por su API, sin escribir nunca en él."
     }
+  },
+  {
+    "name": "lnkd",
+    "displayName": "LinkedIn",
+    "repo": "WireCatLabs/linkedin-cli",
+    "package": "@wirecat/linkedin-cli",
+    "lang": "en",
+    "docsRef": "v0.1.0",
+    "summary": {
+      "en": "Your LinkedIn messages, connections, invitations and profile on your computer, so your AI agent finds them next to your mail and chats, through LinkedIn's official API for members in the EEA and Switzerland.",
+      "ru": "Сообщения, контакты, приглашения и профиль из LinkedIn на вашем компьютере: ИИ-агент находит их рядом с почтой и чатами. Через официальный API LinkedIn для участников из ЕЭЗ и Швейцарии.",
+      "es": "Tus mensajes, contactos, invitaciones y perfil de LinkedIn en tu ordenador, para que tu agente de IA los encuentre junto a tu correo y tus chats, con la API oficial de LinkedIn para miembros del EEE y Suiza."
+    }
   }
 ]

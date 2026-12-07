@@ -65,6 +65,8 @@ Los equipos llegarán más tarde. Seis objetivos llevan hasta ahí:
 - **[Slack](./slk/index.md)**: tus canales, mensajes directos e hilos, con todo lo no leído en una respuesta.
 - **[GitHub](./gthb/index.md)**: las incidencias y los README de los repositorios que eliges sin conexión, de solo
   lectura, y la incidencia asignada a ti guardada como tu tarea.
+- **[LinkedIn](./lnkd/index.md)**: tus mensajes, contactos e invitaciones sin conexión, para miembros del EEE y Suiza,
+  y las publicaciones que escribes, publicadas cuando dices que sí.
 - **[Google Meet](./google-meet.mdx)**: tus llamadas con quién se unió y la transcripción, guardadas después de que
   Google las borre.
 - **[Contactos en WireCat Desktop](./desktop/contacts.mdx)**: cada persona una sola vez, con sus cuentas de Telegram,

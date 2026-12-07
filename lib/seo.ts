@@ -9,6 +9,7 @@ import { gcalDescriptions } from "./gcal-descriptions"
 import { githubDescriptions } from "./github-descriptions"
 import { hubspotDescriptions } from "./hubspot-descriptions"
 import { linearDescriptions } from "./linear-descriptions"
+import { linkedinDescriptions } from "./linkedin-descriptions"
 import { mailDescriptions } from "./mail-descriptions"
 import { notionDescriptions } from "./notion-descriptions"
 import { pbxDescriptions } from "./pbx-descriptions"
@@ -157,6 +158,7 @@ export function documentationDescription(lang: string, slugs: string[], authored
     notion: notionDescriptions,
     linear: linearDescriptions,
     gthb: githubDescriptions,
+    lnkd: linkedinDescriptions,
     pbx: pbxDescriptions,
     slk: slackDescriptions,
     wa: whatsappDescriptions,

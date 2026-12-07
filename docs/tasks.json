@@ -474,5 +474,20 @@
     "id": "messenger-slack-upkeep",
     "pages": ["slk/configuration.md", "slk/troubleshooting.md"],
     "families": { "slk": ["config", "doctor", "runs", "upgrade"] }
+  },
+  {
+    "id": "messenger-linkedin-connect",
+    "pages": ["lnkd/installation.md", "lnkd/usage.md", "lnkd/security.md"],
+    "families": { "lnkd": ["session", "account", "skill", "mcp"] }
+  },
+  {
+    "id": "messenger-linkedin-read-post",
+    "pages": ["lnkd/index.md", "lnkd/commands.md"],
+    "families": { "lnkd": ["sync", "status", "chats", "messages", "search", "posts", "api", "commands"] }
+  },
+  {
+    "id": "messenger-linkedin-upkeep",
+    "pages": ["lnkd/configuration.md", "lnkd/troubleshooting.md"],
+    "families": { "lnkd": ["config", "doctor", "runs", "upgrade", "store"] }
   }
 ]

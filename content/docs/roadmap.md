@@ -64,6 +64,8 @@ later. Six goals lead there:
 - **[Slack](./slk/index.md)**: your channels, DMs and threads, with everything unread in one answer.
 - **[GitHub](./gthb/index.md)**: the issues and READMEs of the repositories you choose offline, read-only, and an
   issue assigned to you kept as your task.
+- **[LinkedIn](./lnkd/index.md)**: your messages, connections and invitations offline, for members in the EEA and
+  Switzerland, and the posts you write published after you say yes.
 - **[Google Meet](./google-meet.mdx)**: your calls with who joined and the transcript, kept after Google deletes them.
 - **[Contacts in WireCat Desktop](./desktop/contacts.mdx)**: each person once, with their accounts in Telegram, mail and
   your CRM, and bots and companies kept apart.
