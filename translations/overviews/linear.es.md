@@ -4,7 +4,7 @@ description: "Una CLI de Linear y un servidor MCP de Linear: tus incidencias y p
 ---
 
 Deja que tu agente de IA lea tus incidencias, proyectos y comentarios de Linear sin pegarlos en el chat. La
-herramienta de línea de comandos `linear` copia tu espacio de trabajo a tu ordenador, y el agente responde a partir de
+herramienta de línea de comandos `lnr` copia tu espacio de trabajo a tu ordenador, y el agente responde a partir de
 esa copia, incluso sin conexión. Si lo permites, la misma herramienta crea y cambia incidencias con la API de Linear.
 
 Puedes preguntar a tu agente qué incidencias de un equipo siguen en curso, qué se dijo en los comentarios de ENG-12 o
@@ -12,7 +12,7 @@ qué incidencias no tienen responsable. El agente las encuentra en la copia loca
 Una incidencia abierta asignada a ti se convierte en una [tarea](/es/docs/tasks) en el almacén local, junto a las
 tareas de tus chats.
 
-`linear` es a la vez una CLI de Linear para tu terminal y un servidor MCP de Linear para aplicaciones como Claude
+`lnr` es a la vez una CLI de Linear para tu terminal y un servidor MCP de Linear para aplicaciones como Claude
 Desktop, y para ChatGPT a través de un túnel que ejecutas tú. Necesitas una clave de API personal de Linear, que creas una vez en los ajustes de Linear.
 
 **En esta página:**
@@ -53,7 +53,7 @@ oculta o por stdin, nunca como argumento, así que no acaba en el historial de l
 
 ## Cómo funciona
 
-- **Una copia en tu ordenador.** `linear` guarda tus incidencias, proyectos, sprints y comentarios, con sus equipos,
+- **Una copia en tu ordenador.** `lnr` guarda tus incidencias, proyectos, sprints y comentarios, con sus equipos,
   estados y etiquetas, en el almacén local, un archivo de tu ordenador que comparten todas las
   herramientas de WireCat. Las listas y la búsqueda leen esta copia, no Linear.
 - **La copia es tuya.** Linear muestra a cada miembro equipos distintos, así que la copia guarda lo que ve tu propia
@@ -63,7 +63,7 @@ oculta o por stdin, nunca como argumento, así que no acaba en el historial de l
   comprobación diaria, y vuelve si la restauras. Las incidencias archivadas siguen en la copia, marcadas. Una
   sincronización sin nada nuevo lo dice.
 - **Un perfil para cada cuenta.** Un perfil es un nombre que eliges para una cuenta de Linear, como `work`. Cada
-  comando que usa una cuenta lo nombra primero: `linear work issues show ENG-12`.
+  comando que usa una cuenta lo nombra primero: `lnr work issues show ENG-12`.
 - **Toda la API como comandos.** Cada una de las 493 consultas y mutaciones de la API de Linear es un comando propio
   del grupo `api`, con sus opciones y su ayuda. Tu agente usa los mismos comandos, en una terminal o por MCP.
 
@@ -78,22 +78,22 @@ claves de API para los miembros. Linear describe las opciones en su
 
 ## Conecta y copia tu espacio de trabajo
 
-1. [Instala `linear`](./installation.md) con WireCat Desktop o desde npm. En Desktop inicias sesión con la clave en
+1. [Instala `lnr`](./installation.md) con WireCat Desktop o desde npm. En Desktop inicias sesión con la clave en
    su ventana. Los comandos de aquí hacen lo mismo en un terminal.
 2. Inicia sesión. `work` es un perfil, un nombre que eliges para una cuenta de Linear. La herramienta pide la clave
    oculta y la comprueba con Linear antes de guardarla.
 
 ```sh
-linear work session start
+lnr work session start
 ```
 
 3. Copia tu espacio de trabajo y mira las incidencias en curso.
 
 ```sh
-linear work sync
-linear work issues list type:started
-linear work issues show ENG-12
-linear work issues search invoice currency
+lnr work sync
+lnr work issues list type:started
+lnr work issues show ENG-12
+lnr work issues search invoice currency
 ```
 
 `issues search` encuentra las incidencias que tienen todas las palabras, en cualquier orden. Las palabras entre
@@ -103,7 +103,7 @@ Vuelve a ejecutar `sync` más tarde para traer lo que cambió.
 4. Conecta tu agente. Un agente de terminal recibe la skill:
 
 ```sh
-linear skill install
+lnr skill install
 ```
 
 Una aplicación que se conecta a servidores MCP recibe el servidor, como se explica en [úsalo](./usage.md#agents).

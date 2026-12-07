@@ -76,8 +76,8 @@ token: when the token expires, `lnkd` says so and shows these steps again.
 
 ## Connect and copy your data
 
-1. Install `lnkd` from npm. It is not in WireCat Desktop yet. You need Node.js 22.16 or a later 22.x, or 24 or
-   later. See [install](./installation.md).
+1. Install `lnkd` from npm. You need Node.js 22.16 or a later 22.x, or 24 or later. See
+   [install](./installation.md).
 
 ```sh
 npm install -g @wirecat/linkedin-cli
@@ -140,7 +140,6 @@ posting, so `lnkd` posts one post per command you type, with no schedule and no 
 - It never looks up other people's profiles. It reads only the data LinkedIn holds for the token's own member.
 - It does not work for members outside the EEA and Switzerland. They can download their LinkedIn archive and
   [load it into the store](/en/docs/load-exports#linkedin) instead.
-- It is not in WireCat Desktop yet.
 
 ## Find a guide for your task
 

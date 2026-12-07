@@ -188,8 +188,12 @@ export async function newestRejections(
   const pinnedProfile =
     newest.profile && (await capture(tool, root, join(root, ".docs-updates/contracts-pinned"))).profile
   const requireProfile = Boolean(newest.profile && !pinnedProfile)
-  return exampleFindings(root, tool.name, newest, (text, program, executable) =>
-    validateInvocation(text, program, executable, requireProfile),
+  return exampleFindings(
+    root,
+    tool.command ?? tool.name,
+    newest,
+    (text, program, executable) => validateInvocation(text, program, executable, requireProfile),
+    tool.command && tool.command !== tool.name ? tool.name : undefined,
   ).findings.filter((finding) => finding.kind === "invalid")
 }
 

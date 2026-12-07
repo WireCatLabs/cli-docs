@@ -150,6 +150,18 @@
     "until": "2027-02-28"
   },
   {
+    "tool": "drive",
+    "key": "signIn.asks",
+    "why": "Desktop shows its own words and never takes texts from the CLI (wirecat-desktop #476). Its catalog says the Google page opens from WireCat with one button, drive-cli says your browser opens Google. Which wording wins is the owner's open call (wirecat-desktop journal FIND-282).",
+    "until": "2027-02-28"
+  },
+  {
+    "tool": "zm",
+    "key": "signIn.asks",
+    "why": "Desktop shows its own words and never takes texts from the CLI (wirecat-desktop #476). Its catalog says the Zoom page opens from WireCat with one button, zoom-cli says your browser opens Zoom. Which wording wins is the owner's open call (wirecat-desktop journal FIND-282).",
+    "until": "2027-02-28"
+  },
+  {
     "tool": "tg",
     "key": "tagline",
     "why": "Desktop shows its own words and never takes texts from the CLI (wirecat-desktop #476). Which wording wins is the owner's open call (wirecat-desktop journal FIND-282).",

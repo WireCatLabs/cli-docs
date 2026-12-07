@@ -62,8 +62,8 @@ later. Six goals lead there:
 - **[Attio](./attio/index.md)**: your deals and the people and companies they name, searchable next to your messages.
 - **[HubSpot](./hubspot/index.md)**: your deals with their contacts and companies, and what changed since yesterday.
 - **[Slack](./slk/index.md)**: your channels, DMs and threads, with everything unread in one answer.
-- **[GitHub](./gthb/index.md)**: the issues and READMEs of the repositories you choose offline, read-only, and an
-  issue assigned to you kept as your task.
+- **[GitHub](./gthb/index.md)**: the issues, pull requests and READMEs of the repositories you choose offline,
+  writes to GitHub only when you turn them on, and an issue assigned to you kept as your task.
 - **[LinkedIn](./lnkd/index.md)**: your messages, connections and invitations offline, for members in the EEA and
   Switzerland, and the posts you write published after you say yes.
 - **[Google Meet](./google-meet.mdx)**: your calls with who joined and the transcript, kept after Google deletes them.

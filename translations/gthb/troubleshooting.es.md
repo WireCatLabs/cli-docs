@@ -7,7 +7,7 @@ se arregla en un paso, y el mensaje de error nombra ese paso. Esta página te ay
 comprobar que vuelve a funcionar.
 
 `gthb doctor` muestra lo que está configurado sin conectarse a GitHub, y `gthb work session status --check` pregunta a
-GitHub de quién es el token del perfil. Empieza por ahí cuando no sepas qué falla.
+GitHub de quién es el inicio de sesión del perfil. Empieza por ahí cuando no sepas qué falla.
 
 **En esta página:**
 
@@ -18,10 +18,11 @@ GitHub de quién es el token del perfil. Empieza por ahí cuando no sepas qué f
 
 ## Qué pasó
 
-- **El token es de otro tipo, o ya no vale.** `gthb` acepta solo un token fine-grained, y GitHub lo detiene en su
-  fecha de caducidad o cuando lo borras.
-- **El token no ve un repositorio.** Se creó para otros repositorios, para otro propietario o sin uno de los cuatro
-  permisos de lectura.
+- **Falta el inicio de sesión, terminó o es de otro tipo.** WireCat App no está instalada donde inicias sesión, el
+  código caducó o el inicio de sesión se agotó. Un token tiene que ser fine-grained, y GitHub lo detiene en su fecha
+  de caducidad o cuando lo borras.
+- **El inicio de sesión no ve un repositorio.** No se le dio a la app, o el token se creó para otros repositorios,
+  para otro propietario o sin uno de los cinco permisos de lectura.
 - **El comando no tiene perfil.** Un perfil es un nombre que eliges para un propietario de GitHub, y un comando que usa
   una cuenta nunca lo adivina.
 - **La copia todavía no está completa.** Un primer sync grande se detiene antes de su límite de tiempo y sigue en la
@@ -35,13 +36,18 @@ Busca en la tabla lo que ves, haz lo que dice su fila y ejecuta el comando otra 
 | Lo que ves | Qué hacer |
 | --- | --- |
 | No se encuentra `gthb` | Abre una terminal nueva y comprueba que la carpeta global de npm está en `PATH`. |
-| "name a profile" | Pon el perfil primero, como en `gthb work issues list`, o define `GTHB_PROFILE=work`. Un perfil nuevo empieza con `gthb work session start --owner octo-org`. |
-| "no profile named work on this computer" | Ese perfil nunca ha iniciado sesión. Ejecuta `gthb work session start --owner octo-org`, o usa un perfil de la lista que imprime el error. |
-| "work is not signed in" | Ejecuta `gthb work session start --owner octo-org` y pega el token. |
-| "give the owner whose data the token reads" | Añade `--owner` con el usuario o la organización que elegiste como resource owner del token. |
-| "this is not a fine-grained personal access token" | Pegaste un token clásico o de OAuth. [Crea un token fine-grained de solo lectura](./installation.md#make-a-read-only-token) e inicia sesión otra vez. |
-| GitHub deja de aceptar el token después de que funcionara (`authentication_error`) | El token caducó o se borró, o la organización lo revocó. Crea uno nuevo y ejecuta otra vez `gthb work session start --owner octo-org`. |
-| "the organization refuses fine-grained tokens that stay valid longer than its policy allows" (`token.lifetime`) | Abre la página del token que enlaza el mensaje, pon una fecha de caducidad más temprana o crea un token nuevo, y ejecuta otra vez `gthb work session start --owner octo-org`. |
+| "name a profile" | Pon el perfil primero, como en `gthb work issues list`, o define `GTHB_PROFILE=work`. Un perfil nuevo empieza con `gthb work session start`. |
+| "no profile named work on this computer" | Ese perfil nunca ha iniciado sesión. Ejecuta `gthb work session start`, o usa un perfil de la lista que imprime el error. |
+| "work is not signed in" | Ejecuta `gthb work session start` e introduce en la página de GitHub el código que muestra. |
+| "WireCat App is not installed on …" (`github.app-not-installed`) | [Instala la app](https://github.com/apps/wirecat-app/installations/new) en esa cuenta u organización, elige sus repositorios y ejecuta otra vez `session start`. `details.owners` muestra dónde está instalada. |
+| "WireCat App reads …; a profile reads one owner" (`github.owner-choice`) | La app está instalada en varios propietarios. Ejecuta `gthb work session start --owner octo-org` con el que lee este perfil. |
+| "WireCat App cannot read `octo-org/app`" (`github.repo-not-granted`) | No se le dio a la app ese repositorio. Añádelo en la página de `details.configure_url` y ejecuta otra vez `repos add`. |
+| El código caducó, o "the run's time limit ended before the GitHub code was entered" (`oauth.timeout`) | Ejecuta otra vez `session start` e introduce el código nuevo antes de 15 minutos. |
+| El inicio de sesión terminó después de que funcionara (`oauth.expired`) | El token de renovación se agotó (6 meses), o la app se revocó o se desinstaló. Ejecuta otra vez `gthb work session start`. |
+| "give the owner whose data the token reads" | Con `session start token`, añade `--owner` con el usuario o la organización que elegiste como resource owner del token. |
+| "this is not a fine-grained personal access token" | Pegaste un token clásico o de OAuth. Inicia sesión con `gthb work session start`, o [crea un token fine-grained de solo lectura](./installation.md#or-sign-in-with-a-fine-grained-token) y ejecuta otra vez `session start token`. |
+| GitHub deja de aceptar el token después de que funcionara (`authentication_error`) | El token caducó o se borró, o la organización lo revocó. Crea uno nuevo y ejecuta otra vez `gthb work session start token --owner octo-org`. |
+| "the organization refuses fine-grained tokens that stay valid longer than its policy allows" (`token.lifetime`) | Abre la página del token que enlaza el mensaje, pon una fecha de caducidad más temprana o crea un token nuevo, y ejecuta otra vez `gthb work session start token --owner octo-org`. |
 | "`work` reads `octo-org`'s repositories" | Un perfil lee un solo propietario. Inicia sesión en otro perfil para el otro propietario, como muestra el mensaje. |
 | `repos add` dice que no encuentra el repositorio | El nombre del repositorio tiene una errata, o el token no tiene acceso a él. Añade el repositorio en el **Repository access** del token en GitHub. |
 | "moved or was renamed on GitHub" | Ejecuta `repos add` con el nombre nuevo del repositorio. |
