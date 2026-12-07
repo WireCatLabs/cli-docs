@@ -31,7 +31,10 @@ pnpm dev                 # http://localhost:3000
 :3000 and this site on :4321, each from its own worktree at `origin/main`, with `NEXT_PUBLIC_IDEAS_API_URL` pointing the
 page at the local API (read only by `next dev`; builds use `ideas.apiUrl`). It prints how to sign in. Ctrl+C stops both.
 
-`pnpm build` is `pnpm sync` (release tags) and `next build`, into `out/`. Then:
+`pnpm build` is `pnpm sync` (release tags), `pnpm agent-files` (llms.txt, llms-full.txt, the pages as Markdown and
+the search index, into `.agent-files/`), `next build` into `out/`, and a copy of `.agent-files/` into `out/`. Outside
+Next, those files keep the build from bundling every compiled page three more times (see `lib/agent-files.ts`).
+`pnpm dev` serves them live. Then:
 
 ```sh
 pnpm lint && pnpm typecheck && pnpm test
