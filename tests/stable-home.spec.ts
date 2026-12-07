@@ -22,15 +22,9 @@ test("English home is published only at /, and English subpages stay under /en",
   expect((await request.get("/en/about")).status()).toBe(200)
 })
 
-test("demo choices and return-home navigation keep the URL clean", async ({ page }) => {
-  await page.goto("/?scenario=commitments&messenger=wa#search-playground")
-  await expect(page.locator("[data-hero-case=commitments]")).toHaveAttribute("aria-selected", "true")
-  await expect(page.locator('[data-demo-provider="wa"]')).toHaveAttribute("aria-pressed", "true")
-  await expect.poll(() => new URL(page.url()).search).toBe("")
-  expect(new URL(page.url()).hash).toBe("#search-playground")
-  await page.locator("[data-hero-case]").nth(1).click()
-  await page.locator('[data-demo-provider="tg"]').click()
-  expect(new URL(page.url()).search).toBe("")
+test("home navigation keeps the URL clean", async ({ page }) => {
+  await page.goto("/")
+  await expect(page.locator(".first-job .example")).toBeVisible()
   await page.locator('.site-header nav a[href="/en/about"]').click()
   await page.locator(".site-header .site-brand").click()
   await expect(page).toHaveURL(/\/$/)

@@ -204,6 +204,7 @@ const files = [
   "interactions.css",
   "home-lines.css",
   "headline-glow.css",
+  "first-job.css",
 ]
 const combined = postcss.parse(
   (await Promise.all(files.map((name) => readFile(new URL(name, sourceDir), "utf8")))).join("\n"),
