@@ -43,7 +43,7 @@
       <p class="small-links"><a href="https://github.com/WireCatLabs">GitHub</a> · <a href="/ru/docs">Документация</a></p>
       <p class="local">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
-        <span>История копируется на ваш компьютер, и поиск идет там же. Агент и его модель видят только то, что он прочитал, чтобы ответить вам.</span>
+        <span>История копируется на ваш компьютер, и WireCat ищет по этой копии. Агент и его модель видят только то, что он прочитал, чтобы ответить вам.</span>
       </p>
     </div>
 
@@ -494,18 +494,80 @@
       select(0, false)
     })
   </script>
-  <div class="wrap">
-    <footer class="foot">
-      <a href="/ru/docs">Документация</a>
-      <a href="/ru/features">Возможности</a>
-      <a href="/ru/examples">Примеры</a>
-      <a href="/ru/docs/security">Безопасность</a>
-      <a href="/ru/about">О проекте</a>
-      <a href="https://github.com/WireCatLabs">GitHub</a>
-      <a href="index.html" hreflang="en" lang="en">English</a>
-      <span class="copy">© 2026 WireCat</span>
-    </footer>
-  </div>
 </main>
+<footer class="site-foot" aria-label="Подвал сайта">
+  <div class="wrap">
+    <div class="site-foot-grid">
+      <div class="site-foot-brand">
+        <a class="site-foot-logo" href="/ru" aria-label="WireCat, главная">
+          <picture>
+            <source srcset="../../../logo/wirecat-lockup-dark.svg" media="(prefers-color-scheme: dark)">
+            <img src="../../../logo/wirecat-lockup.svg" alt="WireCat" width="128" height="24">
+          </picture>
+        </a>
+        <p>Память для вашего агента: чаты, почта, встречи, документы и заметки хранятся на вашем компьютере, и найти в них можно все сразу.</p>
+        <ul class="site-foot-contacts">
+          <li><a href="mailto:hello@wirecat.dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 6 9 7 9-7"></path></svg>hello@wirecat.dev</a></li>
+          <li><a href="https://t.me/wirecatdev" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-7-5 17-5-6-4 3 1-6 10-6-8 8Z"></path></svg>Telegram · @wirecatdev</a></li>
+        </ul>
+      </div>
+      <nav class="site-foot-col" aria-labelledby="sf-docs">
+        <h2 id="sf-docs">Документация</h2>
+        <ul>
+          <li><a href="/ru/docs">Начните здесь</a></li>
+          <li><a href="/ru/docs/installation">Установка</a></li>
+          <li><a href="/ru/docs/first-tasks">Первые задачи</a></li>
+          <li><a href="/ru/docs/desktop">Приложение для компьютера</a></li>
+          <li><a href="/ru/docs/configuration">Настройки</a></li>
+        </ul>
+      </nav>
+      <nav class="site-foot-col" aria-labelledby="sf-guides">
+        <h2 id="sf-guides">Руководства</h2>
+        <ul>
+          <li><a href="/ru/features">Возможности</a></li>
+          <li><a href="/ru/examples">Примеры</a></li>
+          <li><a href="/ru/docs/search">Поиск</a></li>
+          <li><a href="/ru/docs/security">Безопасность</a></li>
+          <li><a href="/ru/docs/roadmap">Планы</a></li>
+        </ul>
+      </nav>
+      <nav class="site-foot-col" aria-labelledby="sf-agents">
+        <h2 id="sf-agents">Для ИИ-агентов</h2>
+        <ul>
+          <li><a href="/ru/docs/agents">Подключить агента</a></li>
+          <li><a href="/ru/docs/prompting">Как формулировать запросы</a></li>
+          <li><a href="/ru/docs/browser-apps">В браузере или на телефоне</a></li>
+          <li><a href="/llms.txt"><code>/llms.txt</code></a></li>
+        </ul>
+      </nav>
+      <nav class="site-foot-col" aria-labelledby="sf-project">
+        <h2 id="sf-project">Проект</h2>
+        <ul>
+          <li><a href="https://github.com/WireCatLabs" target="_blank" rel="noopener noreferrer">Исходный код на GitHub</a></li>
+          <li><a href="https://discord.gg/DebENqbRrJ" target="_blank" rel="noopener noreferrer">Сообщество в Discord</a></li>
+          <li><a href="https://www.npmjs.com/org/wirecat" target="_blank" rel="noopener noreferrer">Пакеты на npm</a></li>
+          <li><a href="/ru/blog">Блог</a></li>
+          <li><a href="/ru/ideas">Идеи</a></li>
+          <li><a href="/ru/about">О проекте</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-foot-install">
+      <p>WireCat Desktop · все инструменты без терминала</p>
+      <div class="site-foot-install-actions">
+        <a class="pill pill-primary" href="/ru/download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"></path></svg>Скачать приложение для компьютера</a>
+        <a class="site-foot-other" href="/ru/download#other-systems">Другие системы</a>
+      </div>
+    </div>
+    <div class="site-foot-bottom">
+      <p>© 2026 WireCat · лицензия Apache 2.0 · Windows, macOS, Linux</p>
+      <ul>
+        <li><a href="/ru/privacy">Конфиденциальность</a></li>
+        <li><a href="/ru/terms">Условия</a></li>
+        <li><a href="index.html" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

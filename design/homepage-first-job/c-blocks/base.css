@@ -233,6 +233,40 @@ section.block { padding-top: 88px; }
 .foot a:hover { color: var(--ink); }
 .foot .copy { margin-left: auto; }
 
+.site-foot { margin-top: 88px; border-top: 1px solid var(--hairline); font-size: 14px; color: var(--body); }
+.site-foot a { color: var(--body); text-decoration: none; }
+.site-foot a:hover { color: var(--ink); }
+.site-foot-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 40px 32px; padding: 56px 0 48px; }
+.site-foot-logo { display: inline-block; }
+.site-foot-logo img { height: 24px; width: auto; }
+.site-foot-brand p { margin-top: 18px; max-width: 34ch; line-height: 1.6; }
+.site-foot-contacts { margin-top: 18px; display: grid; gap: 10px; }
+.site-foot-contacts a { display: inline-flex; align-items: center; gap: 8px; }
+.site-foot svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.site-foot-col h2 { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink); }
+.site-foot-col ul { margin-top: 16px; display: grid; gap: 12px; }
+.site-foot-col code { font-size: 13px; }
+.site-foot-install { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 24px 0; border-top: 1px solid var(--hairline); }
+.site-foot-install p { font-family: var(--display); font-size: 16px; font-weight: 500; color: var(--ink); }
+.site-foot-install-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.site-foot .site-foot-install .pill-primary { color: var(--canvas); gap: 8px; }
+.site-foot .site-foot-install .pill-primary:hover { color: var(--canvas); }
+.site-foot-other { text-decoration: underline; text-decoration-color: var(--hairline-strong); text-underline-offset: 3px; }
+.site-foot-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 20px 0 40px; border-top: 1px solid var(--hairline); font-size: 13px; color: var(--mute); }
+.site-foot-bottom ul { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+@media (max-width: 1100px) {
+  .site-foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-foot-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .site-foot { margin-top: 56px; }
+  .site-foot-grid { padding: 40px 0 32px; gap: 32px 20px; }
+  .site-foot-install-actions .pill { flex: 1 1 100%; justify-content: center; }
+}
+@media (max-width: 360px) {
+  .site-foot-grid { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 1100px) {
   .hero { grid-template-columns: 1fr; min-height: 0; max-height: none; gap: 40px; padding-bottom: 24px; }
   .nav-links { display: none; }
