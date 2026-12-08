@@ -341,8 +341,10 @@ html:has(:is(.hub-home, .page-shell)) .wirecat-editorial.public-site::before {
   background: var(--h-ink);
   color: var(--h-canvas);
 }
+/* Hover repeats fill and text: the editorial base tints every <button> on hover, and a pill must not change. */
 .wirecat-editorial .pill.pill-primary:is(:hover, :focus-visible) {
   background: #262626;
+  color: var(--h-canvas);
 }
 html.dark .wirecat-editorial .pill.pill-primary:is(:hover, :focus-visible) {
   background: #d4d4d4;
@@ -354,6 +356,8 @@ html.dark .wirecat-editorial .pill.pill-primary:is(:hover, :focus-visible) {
 }
 .wirecat-editorial .pill.pill-secondary:is(:hover, :focus-visible) {
   border-color: var(--h-ink);
+  background: var(--h-canvas);
+  color: var(--h-ink);
 }
 /* The older copy buttons on features and examples follow the same hover. */
 .wirecat-editorial .button.secondary.copy-agent:is(:hover, :focus-visible) {

@@ -200,13 +200,16 @@ html.dark .wirecat-editorial .board {
 .wirecat-editorial .board .board-select select {
   height: 32px;
   padding: 0 28px 0 10px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--h-hairline-strong);
   border-radius: var(--r-2);
-  background: var(--paper);
+  background: var(--h-canvas);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   appearance: none;
   cursor: pointer;
+  transition:
+    border-color var(--h-dur) var(--h-ease),
+    background-color var(--h-dur) var(--h-ease);
 }
 .wirecat-editorial .board .board-select::after {
   position: absolute;
@@ -221,16 +224,12 @@ html.dark .wirecat-editorial .board {
   transform: rotate(45deg);
   opacity: 0.6;
 }
-.wirecat-editorial .board .board-select select:hover {
-  border-color: color-mix(in srgb, var(--ink) 30%, var(--line));
+.wirecat-editorial .board .board-select select:hover,
+.wirecat-editorial .board .board-select[data-set] select {
+  border-color: var(--h-ink);
 }
 .wirecat-editorial .board .board-select[data-set] select {
-  border-color: color-mix(in srgb, var(--primary) 50%, var(--line));
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-.wirecat-editorial .board .board-select[data-set]::after {
-  color: var(--accent);
+  background: var(--h-soft);
 }
 
 /* Shared: progress, skeleton, empty */
