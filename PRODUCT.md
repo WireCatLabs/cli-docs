@@ -72,7 +72,12 @@ sets limits (allowed chats, sends per hour, read-only profiles) — a fact, stat
 - Site languages: English, Russian, Spanish. Tool guides are localized from reviewed releases; the generated Telegram Bot API method appendix retains its English descriptions with an explicit locale-specific notice.
 - Hero headline (implemented, 2026-11-19): "Memory for your agent. Connect all your chats, mail and meetings, then
   find anything." From 2026-11-02 it was "Everything you've said. Ready for your agent.", before that "Memory for
-  your messages. Context for your agent." The selected editorial landing is released in English, Russian and Spanish, with reviewed localized copy. Its open Personal/Bots/Admin capability lists, paper outcomes band, complete conversations, trust strip and editable estimate retain the owner-selected composition.
+  your messages. Context for your agent." The home (owner-approved h1-hub design, 2026-12-08; the previous home is kept in
+  `design/homepage-archive/2026-12-live/`) is released in English, Russian and Spanish: hero with the agent and
+  source hub (MAX among the sources only in Russian), Download before the terminal link, a trust strip, three
+  questions with one worked answer, the data flow, two Desktop screenshots, the tools in five groups, a start block
+  with a tool picker and the copy command, and a link-out to features and examples. The header carries Docs,
+  Features, Examples, GitHub, the language menu, the theme switch and Download. Source: `design/homepage-first-job/c-blocks/h1-hub`.
 
 ## Brand Commitments
 

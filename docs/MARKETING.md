@@ -28,14 +28,16 @@ WireCat делает две вещи: копирует данные из зак�
 
 ## Прежний вариант — 2026-10-09
 
-Главная страница: компактная редакционная композиция с белым блоком результатов.
-Заголовки:
+Главная страница (дизайн h1-hub, одобрен владельцем 2026-12-08): схема "агент, wcat search all, источники" в
+первом экране, три вопроса с одним разобранным ответом, путь данных, два снимка Desktop, инструменты по группам,
+блок старта с выбором инструмента и ссылки на возможности и примеры. Прежняя главная сохранена в
+`design/homepage-archive/2026-12-live/`. Заголовки:
 
-- EN: Memory for your messages. Context for your agent.
-- RU: Память для ваших сообщений. Контекст для вашего агента.
-- ES: Memoria para tus mensajes. Contexto para tu agente.
+- EN: Memory for your agent. Connect all your chats, mail and meetings, then find anything.
+- RU: Память для вашего агента. Подключите все чаты, почту, встречи и найдите все.
+- ES: Memoria para tu agente. Conecta todos tus chats, correo y reuniones y encuéntralo todo.
 
-Главное действие — подключить собственного ИИ-агента к tg/max. Почта через собственный инструмент mail и
+Главное действие: скачать WireCat Desktop или подключить собственного ИИ-агента через терминал. Почта через собственный инструмент mail и
 Markdown/Obsidian могут участвовать в процессе через агента; это не отдельные продукты WireCat.
 Публичные возможности и примеры — отдельные локализованные страницы. Студия и варианты остаются
 частными страницами для локального просмотра. Текущий исходник: `lib/editorial/`; все прошлые идеи
@@ -134,7 +136,7 @@ Markdown/Obsidian могут участвовать в процессе чере
 
    Identifica dónde hace falta tu decisión, quién espera respuesta y qué se ha acordado. Convierte las preguntas abiertas en un plan claro.
 
-Текущий испанский hero: **Deja de buscar. Solo pregunta.** Короткая версия подчёркивает действие; подключение агента объясняется рядом в подзаголовке.
+Прежний испанский hero: **Deja de buscar. Solo pregunta.** Текущий заголовок указан в начале файла.
 
 
 ## Полный Bot API
