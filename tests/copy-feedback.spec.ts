@@ -8,7 +8,7 @@ for (const lang of ["en", "ru", "es"] as const) {
     await context.grantPermissions(["clipboard-read", "clipboard-write"])
     await page.goto(lang === "en" ? "/" : `/${lang}`)
     const toast = page.locator("[data-copy-feedback]")
-    const copy = page.locator(".hub-start .h-inst-copy")
+    const copy = page.locator(".hub-start .h-inst .h-inst-copy")
     for (const tool of ["tg", "whatsapp-cli"]) {
       if (tool !== "tg") {
         await page.locator(".hub-start [data-pick] > summary").click()
@@ -35,7 +35,7 @@ test("failed clipboard writes show an error instead of a success toast", async (
       },
     })
   })
-  await page.locator(".hub-start .h-inst-copy").click()
+  await page.locator(".hub-start .h-inst .h-inst-copy").click()
   await expect(page.locator("[data-copy-feedback]")).toContainText("Не удалось скопировать")
-  await expect(page.locator(".hub-start .h-inst-copy")).not.toHaveAttribute("data-copied", "")
+  await expect(page.locator(".hub-start .h-inst .h-inst-copy")).not.toHaveAttribute("data-copied", "")
 })

@@ -76,8 +76,9 @@ sets limits (allowed chats, sends per hour, read-only profiles) — a fact, stat
   your messages. Context for your agent." The home (owner-approved h1-hub design, 2026-12-08; the previous home is kept in
   `design/homepage-archive/2026-12-live/`) is released in English, Russian and Spanish: hero with the agent and
   source hub (MAX only in Russian), Download before the terminal link, a trust strip, three
-  questions with one worked answer, the data flow, two Desktop screenshots, the tools in five groups, a start block
-  with a tool picker and the copy command, and a link-out to features and first tasks. The header carries Docs,
+  questions with one worked answer that plays once as a live dialog (static with reduced motion), the data flow, two
+  Desktop screenshots, the tools in five groups, a start block with a tool picker, the copy command and four ready first
+  requests to copy (counted as `first_prompt_copy`), and a link-out to features and first tasks. The header carries Docs,
   Features, About, Blog, GitHub, the language menu, the theme switch and Download (owner, 2026-12-08). Source:
   `design/homepage-first-job/c-blocks/h1-hub`. Behind the hero runs a particle network (tsParticles), static with
   reduced motion. The features page (`design/homepage-first-job/c-blocks/features`) uses the same header, footer,

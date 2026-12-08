@@ -186,9 +186,17 @@ test.describe("with a PostHog project key", () => {
           .map((event) => [event.event, event.properties.tool, event.properties.locale, event.properties.surface])
       await page.goto(`https://wirecat.dev${lang === "en" ? "/" : `/${lang}`}`)
       await expect(page.locator("[data-consent-banner]")).toBeVisible()
-      const copy = page.locator(".hub-start .h-inst-copy")
+      const copy = page.locator(".hub-start .h-inst .h-inst-copy")
       await copy.click()
       await expect.poll(intents).toEqual([["installation_command_copy", "tg", lang, "closing"]])
+      await page.locator(".hub-start .h-prompt-copy").first().click()
+      await expect
+        .poll(() =>
+          events
+            .filter((event) => event.event === "first_prompt_copy")
+            .map((event) => [event.properties.tool, event.properties.locale, event.properties.surface]),
+        )
+        .toEqual([["wcat", lang, "closing"]])
       await page.evaluate(() => {
         ;(window as typeof window & { failAuditCopy?: boolean }).failAuditCopy = true
       })

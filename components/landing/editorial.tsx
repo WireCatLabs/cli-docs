@@ -97,7 +97,7 @@ export function Editorial({ html, lang, className }: { html: string; lang: strin
       const gap = Number.parseFloat(getComputedStyle(header).columnGap) || 0
       const controlGap = Number.parseFloat(getComputedStyle(controls).columnGap) || 0
       const linkGap = 20
-      const anchors = [...links.querySelectorAll<HTMLAnchorElement>(":scope > a")]
+      const anchors = [...links.querySelectorAll<HTMLAnchorElement>(":scope > a:not(.header-download)")]
       const linkWidth =
         anchors.reduce((sum, anchor) => sum + width(anchor.querySelector(".link-label") ?? anchor), 0) +
         linkGap * Math.max(0, anchors.length - 1)

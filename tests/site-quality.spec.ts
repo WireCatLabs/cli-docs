@@ -182,7 +182,7 @@ for (const lang of ["en", "ru", "es"]) {
       Object.defineProperty(navigator, "clipboard", { value: { writeText: async () => {} } }),
     )
     await page.goto(lang === "en" ? "/" : `/${lang}`)
-    const button = page.locator(".hub-start .h-inst-copy")
+    const button = page.locator(".hub-start .h-inst .h-inst-copy")
     await button.click()
     const copied = { en: "Copied", ru: "Скопировано", es: "Copiado" }[lang] ?? "Copied"
     await expect(button).toBeVisible()
