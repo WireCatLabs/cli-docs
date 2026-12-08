@@ -211,8 +211,6 @@
 .hub-home .h-try-grid .h-actions { margin-top: 24px; }
 .hub-home .h-try-grid .h-or { margin-top: 20px; font-size: 14px; color: var(--h-mute); }
 .hub-home .h-try-grid .h-small-links { margin-top: 12px; }
-.hub-home .h-try-grid .h-rows { margin-top: 0; }
-.hub-home .h-try-grid .h-rows li { grid-template-columns: 180px minmax(0, 1fr); }
 .hub-home .h-wh { font: 500 13px/1.4 var(--h-sans); color: var(--h-mute); margin-bottom: 10px; }
 .hub-home .hub { margin: 0; border: 1px solid var(--h-hairline); border-radius: var(--h-r-lg); background: var(--h-soft); padding: 20px 22px 26px; }
 .hub-home .hub-heads { display: grid; grid-template-columns: var(--hub-cols); margin-bottom: 12px; }
@@ -319,7 +317,6 @@
   .hub-home .h-shots { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .hub-home .h-more-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .hub-home .h-more-row a { padding: 12px; font-size: 14px; }
-  .hub-home .h-try-grid .h-rows li { grid-template-columns: 1fr; gap: 4px; }
   .hub-home .h-drow > summary { grid-template-columns: minmax(0, 1fr) 24px; gap: 10px 12px; }
   .hub-home .h-drow > summary .h-tg-icons { grid-row: 2; grid-column: 1 / -1; }
   .hub-home .h-drow > summary .h-chev { grid-row: 1; grid-column: 2; }
@@ -400,8 +397,8 @@
 .hub-home .h-more-row a:is(:hover, :focus-visible) { background: var(--h-soft); }
 .hub-home .h-more-row a svg { transition: transform var(--h-dur) var(--h-ease); }
 .hub-home .h-more-row a:is(:hover, :focus-visible) svg { transform: translateX(2px); }
-.hub-home .h-flow-last a, .hub-home .h-section-link a, .hub-home .h-small-links a, .hub-home .h-try-grid .h-rows a { text-decoration-line: underline; text-decoration-color: var(--h-hairline-strong); text-underline-offset: 3px; }
-.hub-home .h-flow-last a:is(:hover, :focus-visible), .hub-home .h-section-link a:is(:hover, :focus-visible), .hub-home .h-small-links a:is(:hover, :focus-visible), .hub-home .h-try-grid .h-rows a:is(:hover, :focus-visible) { color: var(--h-brand); text-decoration-color: currentColor; }
+.hub-home .h-flow-last a, .hub-home .h-section-link a, .hub-home .h-small-links a, .hub-home .h-try-grid :is(.h-stage-link, .h-agents-more a) { text-decoration-line: underline; text-decoration-color: var(--h-hairline-strong); text-underline-offset: 3px; }
+.hub-home .h-flow-last a:is(:hover, :focus-visible), .hub-home .h-section-link a:is(:hover, :focus-visible), .hub-home .h-small-links a:is(:hover, :focus-visible), .hub-home .h-try-grid :is(.h-stage-link, .h-agents-more a):is(:hover, :focus-visible) { color: var(--h-brand); text-decoration-color: currentColor; }
 .hub-home .h-trows { padding: 0 0 14px; }
 .hub-home .h-trow { padding: 12px 10px; border-radius: var(--h-r-md); transition: background-color var(--h-dur) var(--h-ease); }
 .hub-home .h-trow + .h-trow { border-top-color: var(--h-hairline); }
@@ -425,7 +422,7 @@
 .hub-home .h-trow .h-pkg:is(:hover, :focus-visible) { color: var(--h-brand); }
 .hub-home .h-pkg:is(:hover, :focus-visible)::after { opacity: 1; translate: 0 0; }
   .dark .hub-home .h-trow:hover, .dark .hub-home .h-trow:focus-within { background: #151515; }
-  .dark .hub-home .h-trow .h-pkg:is(:hover, :focus-visible), .dark .hub-home .h-flow-last a:is(:hover, :focus-visible), .dark .hub-home .h-section-link a:is(:hover, :focus-visible), .dark .hub-home .h-small-links a:is(:hover, :focus-visible), .dark .hub-home .h-try-grid .h-rows a:is(:hover, :focus-visible) { color: #8f95ff; }
+  .dark .hub-home .h-trow .h-pkg:is(:hover, :focus-visible), .dark .hub-home .h-flow-last a:is(:hover, :focus-visible), .dark .hub-home .h-section-link a:is(:hover, :focus-visible), .dark .hub-home .h-small-links a:is(:hover, :focus-visible), .dark .hub-home .h-try-grid :is(.h-stage-link, .h-agents-more a):is(:hover, :focus-visible) { color: #8f95ff; }
 .hub-home .hub-agents > li, .hub-home .hub-srcs > li { min-width: 0; }
 .hub-home .hub-agent, .hub-home .hub-src { color: var(--h-ink); text-decoration: none; }
 .hub-home .hub-src { display: block; }
@@ -444,18 +441,30 @@
   border-color: var(--h-brand); transform: scale(1.05); box-shadow: 0 0 0 7px var(--h-soft), 0 0 0 8px var(--h-brand);
 }
 .hub-home .hub-grid:has(.hub-agent:is(:hover, :focus-visible), .hub-src:is(:hover, :focus-visible)) .hub-cmd, .hub-home .hub-mid:hover .hub-cmd { color: var(--h-brand-ink); }
+/* Each card and group lights its own line and pulse by name, never by position: a pulse path follows every line. */
 .hub-home .hub-grid:has(.hub-mid:hover) .hub-lines path,
-.hub-home .hub-grid:has(.hub-agents > li:nth-child(1) > .hub-agent:is(:hover, :focus-visible)) .h-l-a path:nth-of-type(1),
-.hub-home .hub-grid:has(.hub-agents > li:nth-child(2) > .hub-agent:is(:hover, :focus-visible)) .h-l-a path:nth-of-type(2),
-.hub-home .hub-grid:has(.hub-agents > li:nth-child(3) > .hub-agent:is(:hover, :focus-visible)) .h-l-a path:nth-of-type(3),
-.hub-home .hub-grid:has(.hub-agents > li:nth-child(4) > .hub-agent:is(:hover, :focus-visible)) .h-l-a path:nth-of-type(4),
-.hub-home .hub-grid:has(.hub-agents > li:nth-child(5) > .hub-agent:is(:hover, :focus-visible)) .h-l-a path:nth-of-type(5),
-.hub-home .hub-grid:has(.hub-agents > li:nth-child(6) > .hub-agent:is(:hover, :focus-visible)) .h-l-a path:nth-of-type(6),
-.hub-home .hub-grid:has(.hub-agents > li:nth-child(7) > .hub-agent:is(:hover, :focus-visible)) .h-l-a path:nth-of-type(7),
-.hub-home .hub-grid:has(.hub-srcs > li:nth-child(1) > .hub-src:is(:hover, :focus-visible)) .h-l-s path:nth-of-type(1),
-.hub-home .hub-grid:has(.hub-srcs > li:nth-child(2) > .hub-src:is(:hover, :focus-visible)) .h-l-s path:nth-of-type(2),
-.hub-home .hub-grid:has(.hub-srcs > li:nth-child(3) > .hub-src:is(:hover, :focus-visible)) .h-l-s path:nth-of-type(3),
-.hub-home .hub-grid:has(.hub-srcs > li:nth-child(4) > .hub-src:is(:hover, :focus-visible)) .h-l-s path:nth-of-type(4) { stroke: var(--h-brand); stroke-width: 2.25; }
+.hub-home .hub-grid:has([data-line="claude"]:is(:hover, :focus-visible)) .hub-lines path[data-line="claude"]:not(.h-flow),
+.hub-home .hub-grid:has([data-line="codex"]:is(:hover, :focus-visible)) .hub-lines path[data-line="codex"]:not(.h-flow),
+.hub-home .hub-grid:has([data-line="cursor"]:is(:hover, :focus-visible)) .hub-lines path[data-line="cursor"]:not(.h-flow),
+.hub-home .hub-grid:has([data-line="antigravity"]:is(:hover, :focus-visible)) .hub-lines path[data-line="antigravity"]:not(.h-flow),
+.hub-home .hub-grid:has([data-line="opencode"]:is(:hover, :focus-visible)) .hub-lines path[data-line="opencode"]:not(.h-flow),
+.hub-home .hub-grid:has([data-line="openclaw"]:is(:hover, :focus-visible)) .hub-lines path[data-line="openclaw"]:not(.h-flow),
+.hub-home .hub-grid:has([data-line="hermes"]:is(:hover, :focus-visible)) .hub-lines path[data-line="hermes"]:not(.h-flow),
+.hub-home .hub-grid:has([data-line="messengers"]:is(:hover, :focus-visible)) .hub-lines path[data-line="messengers"]:not(.h-flow),
+.hub-home .hub-grid:has([data-line="mail"]:is(:hover, :focus-visible)) .hub-lines path[data-line="mail"]:not(.h-flow),
+.hub-home .hub-grid:has([data-line="docs"]:is(:hover, :focus-visible)) .hub-lines path[data-line="docs"]:not(.h-flow),
+.hub-home .hub-grid:has([data-line="crm"]:is(:hover, :focus-visible)) .hub-lines path[data-line="crm"]:not(.h-flow) { stroke: var(--h-brand); stroke-width: 2.25; }
+.hub-home .hub-grid:has([data-line="claude"]:is(:hover, :focus-visible)) .hub-lines path.h-flow[data-line="claude"],
+.hub-home .hub-grid:has([data-line="codex"]:is(:hover, :focus-visible)) .hub-lines path.h-flow[data-line="codex"],
+.hub-home .hub-grid:has([data-line="cursor"]:is(:hover, :focus-visible)) .hub-lines path.h-flow[data-line="cursor"],
+.hub-home .hub-grid:has([data-line="antigravity"]:is(:hover, :focus-visible)) .hub-lines path.h-flow[data-line="antigravity"],
+.hub-home .hub-grid:has([data-line="opencode"]:is(:hover, :focus-visible)) .hub-lines path.h-flow[data-line="opencode"],
+.hub-home .hub-grid:has([data-line="openclaw"]:is(:hover, :focus-visible)) .hub-lines path.h-flow[data-line="openclaw"],
+.hub-home .hub-grid:has([data-line="hermes"]:is(:hover, :focus-visible)) .hub-lines path.h-flow[data-line="hermes"],
+.hub-home .hub-grid:has([data-line="messengers"]:is(:hover, :focus-visible)) .hub-lines path.h-flow[data-line="messengers"],
+.hub-home .hub-grid:has([data-line="mail"]:is(:hover, :focus-visible)) .hub-lines path.h-flow[data-line="mail"],
+.hub-home .hub-grid:has([data-line="docs"]:is(:hover, :focus-visible)) .hub-lines path.h-flow[data-line="docs"],
+.hub-home .hub-grid:has([data-line="crm"]:is(:hover, :focus-visible)) .hub-lines path.h-flow[data-line="crm"] { stroke-width: 3.5; }
 @supports selector(::details-content) {
   .hub-home details:not(.h-pick) { interpolate-size: allow-keywords; }
   .hub-home details:not(.h-pick)::details-content {
@@ -509,7 +518,6 @@
   .hub-home details::details-content { transition: none !important; }
   .hub-home .h-step:hover, .hub-home .h-shot-frame:hover, .hub-home .hub-agent:is(:hover, :focus-visible), .hub-home .hub-src:is(:hover, :focus-visible), .hub-home .hub-ring, .hub-home .h-pkg::after { transform: none !important; translate: none; }
 }
-.hub-home .h-try-grid .h-rows code { white-space: nowrap; font-size: 13px; }
 .hub-home .hub-lines path.h-flow { stroke: var(--h-brand); stroke-width: 2.25; stroke-linecap: round; stroke-dasharray: 12 400; stroke-dashoffset: -190px; opacity: 0; filter: drop-shadow(0 0 2px color-mix(in srgb, var(--h-brand) 35%, transparent)); }
 .hub-home .hub-mid { isolation: isolate; }
 .hub-home .hub-mid .hub-ring { position: relative; }
@@ -593,15 +601,59 @@ html:not(.dark) .hub-home .h-bg-wash i { background: radial-gradient(closest-sid
   }
 }
 
-/* Ready first requests in the start block, copied with the same button as the install command. */
-.hub-home .h-prompts { margin-top: 10px; display: grid; gap: 8px; }
-.hub-home .h-prompt {
-  display: flex; align-items: stretch; border: 1px solid var(--h-hairline); border-radius: var(--h-r-lg); background: var(--h-canvas);
-  transition: border-color var(--h-dur) var(--h-ease);
+/* The start block: numbered stages, the last one a short list of first requests to copy. */
+.hub-home .h-stages { margin-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; counter-reset: h-stage; }
+.hub-home .h-stages > li { position: relative; min-width: 0; padding-left: 36px; counter-increment: h-stage; }
+.hub-home .h-stages > li::before {
+  content: counter(h-stage); position: absolute; left: 0; top: 0; width: 24px; height: 24px; display: grid; place-items: center;
+  border: 1px solid var(--h-hairline-strong); border-radius: var(--h-r-pill); font: 600 12px/1 var(--h-sans); color: var(--h-ink);
 }
-.hub-home .h-prompt:hover { border-color: var(--h-hairline-strong); }
-.hub-home .h-prompt p { flex: 1; min-width: 0; padding: 10px 14px; font-size: 14px; line-height: 1.45; color: var(--h-ink); }
-.hub-home .h-prompt-tag { display: block; margin-bottom: 2px; font-size: 12px; color: var(--h-mute); }
+.hub-home .h-stage-t { font-weight: 600; font-size: 15px; line-height: 24px; color: var(--h-ink); }
+.hub-home .h-stages > li > p:not(.h-stage-t) { margin-top: 2px; font-size: 14px; line-height: 1.5; color: var(--h-mute); }
+.hub-home .h-stages .h-inst { margin-top: 8px; }
+.hub-home .h-stage-link { display: inline-block; margin-top: 4px; font-size: 13.5px; color: var(--h-charcoal); }
+.hub-home .h-prompts { margin: 4px 0 0 -10px; display: grid; gap: 2px; }
+.hub-home .h-prompt {
+  display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 4px 4px 4px 10px; border-radius: var(--h-r-md);
+  font-size: 14px; line-height: 1.4; color: var(--h-ink); transition: background-color .2s ease-out;
+}
+.hub-home .h-prompt:is(:hover, :focus-within) { background: var(--h-soft); }
+.hub-home .h-prompt > span { flex: 1; min-width: 0; }
+.hub-home .h-prompt-copy {
+  flex: none; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: var(--h-r-sm);
+  background: none; color: var(--h-mute); cursor: pointer; opacity: 0; transition: opacity .2s ease-out, color .2s ease-out;
+}
+.hub-home .h-prompt:is(:hover, :focus-within) .h-prompt-copy, .hub-home .h-prompt-copy[data-copied] { opacity: 1; }
+.hub-home .h-prompt-copy:is(:hover, :focus-visible) { color: var(--h-brand-ink); }
+.hub-home .h-prompt-copy:focus-visible { outline: 3px solid var(--h-focus); outline-offset: 1px; }
+.hub-home .h-prompt-copy svg { width: 16px; height: 16px; }
+@media (hover: none) { .hub-home .h-prompt-copy { opacity: 1; } }
+
+/* Two ways in, CLI and MCP, and the agents from the hero hub. */
+.hub-home .h-key { margin-top: 10px; font-size: 15.5px; line-height: 1.5; color: var(--h-ink); }
+.hub-home .h-routes { margin-top: 14px; display: grid; gap: 10px; }
+.hub-home .h-route {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; padding: 12px 14px;
+  border: 1px solid var(--h-hairline); border-radius: var(--h-r-lg); background: var(--h-canvas);
+}
+.hub-home .h-route-tag {
+  grid-row: 1 / span 3; align-self: start; padding: 5px 7px; border-radius: var(--h-r-sm);
+  background: var(--h-brand-tint); color: var(--h-brand-ink); font: 600 11.5px/1 var(--h-mono);
+}
+.hub-home .h-route > :not(.h-route-tag) { grid-column: 2; }
+.hub-home .h-route-t { font-weight: 600; font-size: 14.5px; color: var(--h-ink); }
+.hub-home .h-route-t + p { font-size: 14px; line-height: 1.5; color: var(--h-mute); }
+.hub-home .h-agents { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+.hub-home .h-agents a {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 7px; border: 1px solid var(--h-hairline);
+  border-radius: var(--h-r-md); background: var(--h-canvas); font-size: 13.5px; color: var(--h-ink); text-decoration: none;
+  transition: border-color .2s ease-out;
+}
+.hub-home .h-agents a:is(:hover, :focus-visible) { border-color: var(--h-hairline-strong); }
+.hub-home .h-agents a:focus-visible { outline: 3px solid var(--h-focus); outline-offset: 2px; }
+.hub-home .h-agents img { width: 16px; height: 16px; object-fit: contain; }
+.hub-home .h-agents-more { margin-top: 10px; font-size: 14px; color: var(--h-mute); }
+.hub-home .h-agents-more a { color: var(--h-charcoal); }
 
 /* The worked answer plays as a dialog (lib/hub-home.ts). Steps only fade, so the card keeps its final height. */
 .hub-home .h-chip { display: inline-flex; align-items: center; gap: 6px; transition: opacity .3s var(--h-ease), filter .3s var(--h-ease); }

@@ -13855,12 +13855,6 @@ html.dark .wirecat-editorial .hub-home .h-trust a:is(:hover, :focus-visible) svg
 .wirecat-editorial .hub-home .h-try-grid .h-small-links {
   margin-top: 12px;
 }
-.wirecat-editorial .hub-home .h-try-grid .h-rows {
-  margin-top: 0;
-}
-.wirecat-editorial .hub-home .h-try-grid .h-rows li {
-  grid-template-columns: 180px minmax(0, 1fr);
-}
 .wirecat-editorial .hub-home .h-wh {
   font: 500 13px / 1.4 var(--h-sans);
   color: var(--h-mute);
@@ -14252,10 +14246,6 @@ html.dark .wirecat-editorial .hub-home .hub-ring {
     padding: 12px;
     font-size: 14px;
   }
-  .wirecat-editorial .hub-home .h-try-grid .h-rows li {
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
   .wirecat-editorial .hub-home .h-drow > summary {
     grid-template-columns: minmax(0, 1fr) 24px;
     gap: 10px 12px;
@@ -14591,7 +14581,7 @@ html.dark .wirecat-editorial .hub-home .hub-ring {
 .wirecat-editorial .hub-home .h-flow-last a,
 .wirecat-editorial .hub-home .h-section-link a,
 .wirecat-editorial .hub-home .h-small-links a,
-.wirecat-editorial .hub-home .h-try-grid .h-rows a {
+.wirecat-editorial .hub-home .h-try-grid :is(.h-stage-link, .h-agents-more a) {
   text-decoration-line: underline;
   text-decoration-color: var(--h-hairline-strong);
   text-underline-offset: 3px;
@@ -14599,7 +14589,7 @@ html.dark .wirecat-editorial .hub-home .hub-ring {
 .wirecat-editorial .hub-home .h-flow-last a:is(:hover, :focus-visible),
 .wirecat-editorial .hub-home .h-section-link a:is(:hover, :focus-visible),
 .wirecat-editorial .hub-home .h-small-links a:is(:hover, :focus-visible),
-.wirecat-editorial .hub-home .h-try-grid .h-rows a:is(:hover, :focus-visible) {
+.wirecat-editorial .hub-home .h-try-grid :is(.h-stage-link, .h-agents-more a):is(:hover, :focus-visible) {
   color: var(--h-brand);
   text-decoration-color: currentColor;
 }
@@ -14688,7 +14678,7 @@ html.dark .wirecat-editorial .hub-home .h-trow .h-pkg:is(:hover, :focus-visible)
 html.dark .wirecat-editorial .hub-home .h-flow-last a:is(:hover, :focus-visible),
 html.dark .wirecat-editorial .hub-home .h-section-link a:is(:hover, :focus-visible),
 html.dark .wirecat-editorial .hub-home .h-small-links a:is(:hover, :focus-visible),
-html.dark .wirecat-editorial .hub-home .h-try-grid .h-rows a:is(:hover, :focus-visible) {
+html.dark .wirecat-editorial .hub-home .h-try-grid :is(.h-stage-link, .h-agents-more a):is(:hover, :focus-visible) {
   color: #8f95ff;
 }
 .wirecat-editorial .hub-home .hub-agents > li,
@@ -14760,64 +14750,122 @@ html.dark .wirecat-editorial .hub-home .h-try-grid .h-rows a:is(:hover, :focus-v
 .wirecat-editorial .hub-home .hub-mid:hover .hub-cmd {
   color: var(--h-brand-ink);
 }
+/* Each card and group lights its own line and pulse by name, never by position: a pulse path follows every line. */
 .wirecat-editorial .hub-home .hub-grid:has(.hub-mid:hover) .hub-lines path,
 .wirecat-editorial
   .hub-home
-  .hub-grid:has(.hub-agents > li:nth-child(1) > .hub-agent:is(:hover, :focus-visible))
-  .h-l-a
-  path:nth-of-type(1),
+  .hub-grid:has([data-line="claude"]:is(:hover, :focus-visible))
+  .hub-lines
+  path[data-line="claude"]:not(.h-flow),
 .wirecat-editorial
   .hub-home
-  .hub-grid:has(.hub-agents > li:nth-child(2) > .hub-agent:is(:hover, :focus-visible))
-  .h-l-a
-  path:nth-of-type(2),
+  .hub-grid:has([data-line="codex"]:is(:hover, :focus-visible))
+  .hub-lines
+  path[data-line="codex"]:not(.h-flow),
 .wirecat-editorial
   .hub-home
-  .hub-grid:has(.hub-agents > li:nth-child(3) > .hub-agent:is(:hover, :focus-visible))
-  .h-l-a
-  path:nth-of-type(3),
+  .hub-grid:has([data-line="cursor"]:is(:hover, :focus-visible))
+  .hub-lines
+  path[data-line="cursor"]:not(.h-flow),
 .wirecat-editorial
   .hub-home
-  .hub-grid:has(.hub-agents > li:nth-child(4) > .hub-agent:is(:hover, :focus-visible))
-  .h-l-a
-  path:nth-of-type(4),
+  .hub-grid:has([data-line="antigravity"]:is(:hover, :focus-visible))
+  .hub-lines
+  path[data-line="antigravity"]:not(.h-flow),
 .wirecat-editorial
   .hub-home
-  .hub-grid:has(.hub-agents > li:nth-child(5) > .hub-agent:is(:hover, :focus-visible))
-  .h-l-a
-  path:nth-of-type(5),
+  .hub-grid:has([data-line="opencode"]:is(:hover, :focus-visible))
+  .hub-lines
+  path[data-line="opencode"]:not(.h-flow),
 .wirecat-editorial
   .hub-home
-  .hub-grid:has(.hub-agents > li:nth-child(6) > .hub-agent:is(:hover, :focus-visible))
-  .h-l-a
-  path:nth-of-type(6),
+  .hub-grid:has([data-line="openclaw"]:is(:hover, :focus-visible))
+  .hub-lines
+  path[data-line="openclaw"]:not(.h-flow),
 .wirecat-editorial
   .hub-home
-  .hub-grid:has(.hub-agents > li:nth-child(7) > .hub-agent:is(:hover, :focus-visible))
-  .h-l-a
-  path:nth-of-type(7),
+  .hub-grid:has([data-line="hermes"]:is(:hover, :focus-visible))
+  .hub-lines
+  path[data-line="hermes"]:not(.h-flow),
 .wirecat-editorial
   .hub-home
-  .hub-grid:has(.hub-srcs > li:nth-child(1) > .hub-src:is(:hover, :focus-visible))
-  .h-l-s
-  path:nth-of-type(1),
+  .hub-grid:has([data-line="messengers"]:is(:hover, :focus-visible))
+  .hub-lines
+  path[data-line="messengers"]:not(.h-flow),
 .wirecat-editorial
   .hub-home
-  .hub-grid:has(.hub-srcs > li:nth-child(2) > .hub-src:is(:hover, :focus-visible))
-  .h-l-s
-  path:nth-of-type(2),
+  .hub-grid:has([data-line="mail"]:is(:hover, :focus-visible))
+  .hub-lines
+  path[data-line="mail"]:not(.h-flow),
 .wirecat-editorial
   .hub-home
-  .hub-grid:has(.hub-srcs > li:nth-child(3) > .hub-src:is(:hover, :focus-visible))
-  .h-l-s
-  path:nth-of-type(3),
+  .hub-grid:has([data-line="docs"]:is(:hover, :focus-visible))
+  .hub-lines
+  path[data-line="docs"]:not(.h-flow),
 .wirecat-editorial
   .hub-home
-  .hub-grid:has(.hub-srcs > li:nth-child(4) > .hub-src:is(:hover, :focus-visible))
-  .h-l-s
-  path:nth-of-type(4) {
+  .hub-grid:has([data-line="crm"]:is(:hover, :focus-visible))
+  .hub-lines
+  path[data-line="crm"]:not(.h-flow) {
   stroke: var(--h-brand);
   stroke-width: 2.25;
+}
+.wirecat-editorial
+  .hub-home
+  .hub-grid:has([data-line="claude"]:is(:hover, :focus-visible))
+  .hub-lines
+  path.h-flow[data-line="claude"],
+.wirecat-editorial
+  .hub-home
+  .hub-grid:has([data-line="codex"]:is(:hover, :focus-visible))
+  .hub-lines
+  path.h-flow[data-line="codex"],
+.wirecat-editorial
+  .hub-home
+  .hub-grid:has([data-line="cursor"]:is(:hover, :focus-visible))
+  .hub-lines
+  path.h-flow[data-line="cursor"],
+.wirecat-editorial
+  .hub-home
+  .hub-grid:has([data-line="antigravity"]:is(:hover, :focus-visible))
+  .hub-lines
+  path.h-flow[data-line="antigravity"],
+.wirecat-editorial
+  .hub-home
+  .hub-grid:has([data-line="opencode"]:is(:hover, :focus-visible))
+  .hub-lines
+  path.h-flow[data-line="opencode"],
+.wirecat-editorial
+  .hub-home
+  .hub-grid:has([data-line="openclaw"]:is(:hover, :focus-visible))
+  .hub-lines
+  path.h-flow[data-line="openclaw"],
+.wirecat-editorial
+  .hub-home
+  .hub-grid:has([data-line="hermes"]:is(:hover, :focus-visible))
+  .hub-lines
+  path.h-flow[data-line="hermes"],
+.wirecat-editorial
+  .hub-home
+  .hub-grid:has([data-line="messengers"]:is(:hover, :focus-visible))
+  .hub-lines
+  path.h-flow[data-line="messengers"],
+.wirecat-editorial
+  .hub-home
+  .hub-grid:has([data-line="mail"]:is(:hover, :focus-visible))
+  .hub-lines
+  path.h-flow[data-line="mail"],
+.wirecat-editorial
+  .hub-home
+  .hub-grid:has([data-line="docs"]:is(:hover, :focus-visible))
+  .hub-lines
+  path.h-flow[data-line="docs"],
+.wirecat-editorial
+  .hub-home
+  .hub-grid:has([data-line="crm"]:is(:hover, :focus-visible))
+  .hub-lines
+  path.h-flow[data-line="crm"] {
+  stroke-width: 3.5;
 }
 @supports selector(::details-content) {
   .wirecat-editorial .hub-home details:not(.h-pick) {
@@ -14985,10 +15033,6 @@ html.dark .wirecat-editorial .hub-home .h-try-grid .h-rows a:is(:hover, :focus-v
     transform: none !important;
     translate: none;
   }
-}
-.wirecat-editorial .hub-home .h-try-grid .h-rows code {
-  white-space: nowrap;
-  font-size: 13px;
 }
 .wirecat-editorial .hub-home .hub-lines path.h-flow {
   stroke: var(--h-brand);
@@ -15225,36 +15269,198 @@ html.dark .wirecat-editorial .hub-home .h-hero h1 strong {
   }
 }
 
-/* Ready first requests in the start block, copied with the same button as the install command. */
-.wirecat-editorial .hub-home .h-prompts {
-  margin-top: 10px;
+/* The start block: numbered stages, the last one a short list of first requests to copy. */
+.wirecat-editorial .hub-home .h-stages {
+  margin-top: 14px;
   display: grid;
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  counter-reset: h-stage;
+}
+.wirecat-editorial .hub-home .h-stages > li {
+  position: relative;
+  min-width: 0;
+  padding-left: 36px;
+  counter-increment: h-stage;
+}
+.wirecat-editorial .hub-home .h-stages > li::before {
+  content: counter(h-stage);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--h-hairline-strong);
+  border-radius: var(--h-r-pill);
+  font: 600 12px / 1 var(--h-sans);
+  color: var(--h-ink);
+}
+.wirecat-editorial .hub-home .h-stage-t {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--h-ink);
+}
+.wirecat-editorial .hub-home .h-stages > li > p:not(.h-stage-t) {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--h-mute);
+}
+.wirecat-editorial .hub-home .h-stages .h-inst {
+  margin-top: 8px;
+}
+.wirecat-editorial .hub-home .h-stage-link {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--h-charcoal);
+}
+.wirecat-editorial .hub-home .h-prompts {
+  margin: 4px 0 0 -10px;
+  display: grid;
+  gap: 2px;
 }
 .wirecat-editorial .hub-home .h-prompt {
   display: flex;
-  align-items: stretch;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 4px 4px 4px 10px;
+  border-radius: var(--h-r-md);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--h-ink);
+  transition: background-color 0.2s ease-out;
+}
+.wirecat-editorial .hub-home .h-prompt:is(:hover, :focus-within) {
+  background: var(--h-soft);
+}
+.wirecat-editorial .hub-home .h-prompt > span {
+  flex: 1;
+  min-width: 0;
+}
+.wirecat-editorial .hub-home .h-prompt-copy {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--h-r-sm);
+  background: none;
+  color: var(--h-mute);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.2s ease-out,
+    color 0.2s ease-out;
+}
+.wirecat-editorial .hub-home .h-prompt:is(:hover, :focus-within) .h-prompt-copy,
+.wirecat-editorial .hub-home .h-prompt-copy[data-copied] {
+  opacity: 1;
+}
+.wirecat-editorial .hub-home .h-prompt-copy:is(:hover, :focus-visible) {
+  color: var(--h-brand-ink);
+}
+.wirecat-editorial .hub-home .h-prompt-copy:focus-visible {
+  outline: 3px solid var(--h-focus);
+  outline-offset: 1px;
+}
+.wirecat-editorial .hub-home .h-prompt-copy svg {
+  width: 16px;
+  height: 16px;
+}
+@media (hover: none) {
+  .wirecat-editorial .hub-home .h-prompt-copy {
+    opacity: 1;
+  }
+}
+
+/* Two ways in, CLI and MCP, and the agents from the hero hub. */
+.wirecat-editorial .hub-home .h-key {
+  margin-top: 10px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--h-ink);
+}
+.wirecat-editorial .hub-home .h-routes {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+.wirecat-editorial .hub-home .h-route {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 12px;
+  padding: 12px 14px;
   border: 1px solid var(--h-hairline);
   border-radius: var(--h-r-lg);
   background: var(--h-canvas);
-  transition: border-color var(--h-dur) var(--h-ease);
 }
-.wirecat-editorial .hub-home .h-prompt:hover {
-  border-color: var(--h-hairline-strong);
+.wirecat-editorial .hub-home .h-route-tag {
+  grid-row: 1 / span 3;
+  align-self: start;
+  padding: 5px 7px;
+  border-radius: var(--h-r-sm);
+  background: var(--h-brand-tint);
+  color: var(--h-brand-ink);
+  font: 600 11.5px / 1 var(--h-mono);
 }
-.wirecat-editorial .hub-home .h-prompt p {
-  flex: 1;
-  min-width: 0;
-  padding: 10px 14px;
-  font-size: 14px;
-  line-height: 1.45;
+.wirecat-editorial .hub-home .h-route > :not(.h-route-tag) {
+  grid-column: 2;
+}
+.wirecat-editorial .hub-home .h-route-t {
+  font-weight: 600;
+  font-size: 14.5px;
   color: var(--h-ink);
 }
-.wirecat-editorial .hub-home .h-prompt-tag {
-  display: block;
-  margin-bottom: 2px;
-  font-size: 12px;
+.wirecat-editorial .hub-home .h-route-t + p {
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--h-mute);
+}
+.wirecat-editorial .hub-home .h-agents {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.wirecat-editorial .hub-home .h-agents a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px 0 7px;
+  border: 1px solid var(--h-hairline);
+  border-radius: var(--h-r-md);
+  background: var(--h-canvas);
+  font-size: 13.5px;
+  color: var(--h-ink);
+  text-decoration: none;
+  transition: border-color 0.2s ease-out;
+}
+.wirecat-editorial .hub-home .h-agents a:is(:hover, :focus-visible) {
+  border-color: var(--h-hairline-strong);
+}
+.wirecat-editorial .hub-home .h-agents a:focus-visible {
+  outline: 3px solid var(--h-focus);
+  outline-offset: 2px;
+}
+.wirecat-editorial .hub-home .h-agents img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+.wirecat-editorial .hub-home .h-agents-more {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--h-mute);
+}
+.wirecat-editorial .hub-home .h-agents-more a {
+  color: var(--h-charcoal);
 }
 
 /* The worked answer plays as a dialog (lib/hub-home.ts). Steps only fade, so the card keeps its final height. */

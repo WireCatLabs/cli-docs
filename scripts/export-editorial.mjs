@@ -29,6 +29,8 @@ const anchors = {
     "#cursor-and-claude-desktop": "#cursor-и-claude-desktop",
     "#prompt-injection": "#инъекция-инструкций",
     "#group-admins": "#администраторам-групп",
+    "#set-up-by-hand": "#настройте-вручную",
+    "#before-connecting": "#перед-подключением",
   },
   es: {
     "#where-your-information-goes": "#adónde-va-tu-información",
@@ -36,6 +38,8 @@ const anchors = {
     "#cursor-and-claude-desktop": "#cursor-y-claude-desktop",
     "#prompt-injection": "#inyección-de-instrucciones",
     "#group-admins": "#administradores-de-grupos",
+    "#set-up-by-hand": "#configura-a-mano",
+    "#before-connecting": "#antes-de-conectar",
   },
 }
 for (const lang of ["en", "ru", "es"]) {

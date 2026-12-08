@@ -77,11 +77,15 @@ sets limits (allowed chats, sends per hour, read-only profiles) — a fact, stat
   `design/homepage-archive/2026-12-live/`) is released in English, Russian and Spanish: hero with the agent and
   source hub (MAX only in Russian), Download before the terminal link, a trust strip, three
   questions with one worked answer that plays once as a live dialog (static with reduced motion), the data flow, two
-  Desktop screenshots, the tools in five groups, a start block with a tool picker, the copy command and four ready first
-  requests to copy (counted as `first_prompt_copy`), and a link-out to features and first tasks. The header carries Docs,
+  Desktop screenshots, the tools in five groups, a start block, and a link-out to features and first tasks. The start
+  block numbers the stages in the order of the installation guide (install with the tool picker and copy command,
+  connect a source, connect the agent, the MCP server for chat apps only, ask your agent with four first requests to copy,
+  counted as `first_prompt_copy`), and shows the two ways in (CLI for agents with a terminal, MCP for chat apps) with the
+  hub's agents. Each hub card lights its own line by `data-line`, never by position. The header carries Docs,
   Features, About, Blog, GitHub, the language menu, the theme switch and Download (owner, 2026-12-08). Source:
   `design/homepage-first-job/c-blocks/h1-hub`. Behind the hero runs a particle network (tsParticles), static with
-  reduced motion. The features page (`design/homepage-first-job/c-blocks/features`) uses the same header, footer,
+  reduced motion. Blocks below the first screen rise in once on scroll (script only, never with reduced motion). The
+  features page (`design/homepage-first-job/c-blocks/features`) uses the same header, footer,
   width and blocks: a one-question comparison, six jobs as tabs with links to each tool's scenarios, what an answer
   carries, controls, Desktop screens, a comparison table, bots and groups, and a FAQ. The examples page was removed
   (owner, 2026-12-08); `/examples` redirects to features.
