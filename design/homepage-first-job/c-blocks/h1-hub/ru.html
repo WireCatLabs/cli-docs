@@ -16,7 +16,7 @@
     <a href="/ru/docs">Документация</a>
     <a href="/ru/features">Возможности</a>
     <a href="/ru/examples">Примеры</a>
-    <a href="https://github.com/WireCatLabs">GitHub</a>
+    <a class="gh-link" href="https://github.com/WireCatLabs"><svg class="gh-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a>
   </nav>
   <div class="nav-right">
     <details class="lang-menu" data-lang-menu>
@@ -30,6 +30,11 @@
   </div>
 </header>
 <script>
+document.querySelectorAll(".nav .brand").forEach((brand) => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+  brand.classList.add("is-intro")
+  setTimeout(() => brand.classList.remove("is-intro"), 1600)
+})
 document.querySelectorAll("[data-lang-menu]").forEach((menu) => {
   const summary = menu.querySelector("summary")
   const sync = () => summary.setAttribute("aria-expanded", String(menu.open))
@@ -70,12 +75,12 @@ document.querySelectorAll("[data-lang-menu]").forEach((menu) => {
           <li class="hub-agent"><img src="../../../logos/claude-spark.svg" alt=""><span>Claude Code</span></li>
           <li class="hub-agent"><picture><source srcset="../../../logos/openai-blossom-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../../logos/openai-blossom.svg" alt=""></picture><span>Codex</span></li>
           <li class="hub-agent"><picture><source srcset="../../../logos/cursor-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../../logos/cursor.svg" alt=""></picture><span>Cursor</span></li>
-          <li class="hub-agent txt"><span>Gemini CLI</span></li>
-          <li class="hub-agent txt"><span>OpenCode</span></li>
+          <li class="hub-agent"><img src="../../../logos/antigravity.svg" alt=""><span>Antigravity</span></li>
+          <li class="hub-agent"><picture><source srcset="../../../logos/opencode-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../../logos/opencode.svg" alt=""></picture><span>OpenCode</span></li>
           <li class="hub-agent"><img src="../../../logos/openclaw.svg" alt=""><span>OpenClaw</span></li>
-          <li class="hub-agent"><img src="../../../logos/claude-icon.svg" alt=""><span>Claude Desktop</span></li>
+          <li class="hub-agent"><picture><source srcset="../../../logos/hermes-agent-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../../logos/hermes-agent.svg" alt=""></picture><span>Hermes</span></li>
         </ul>
-        <svg class="hub-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <svg class="hub-lines l-a" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 7.143 C55 7.143 45 50 100 50" pathLength="1" style="--d:0.0s"/>
         <path d="M0 21.429 C55 21.429 45 50 100 50" pathLength="1" style="--d:0.05s"/>
         <path d="M0 35.714 C55 35.714 45 50 100 50" pathLength="1" style="--d:0.1s"/>
@@ -88,7 +93,7 @@ document.querySelectorAll("[data-lang-menu]").forEach((menu) => {
           <div class="hub-ring"><img src="../../../logo/wirecat-mark.svg" alt="WireCat" width="46" height="46"></div>
           <code class="hub-cmd">wcat search all</code>
         </div>
-        <svg class="hub-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <svg class="hub-lines l-s" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 50 C55 50 45 12.5 100 12.5" pathLength="1" style="--d:0.45s"/>
         <path d="M0 50 C55 50 45 37.5 100 37.5" pathLength="1" style="--d:0.51s"/>
         <path d="M0 50 C55 50 45 62.5 100 62.5" pathLength="1" style="--d:0.57s"/>
@@ -104,22 +109,22 @@ document.querySelectorAll("[data-lang-menu]").forEach((menu) => {
     </figure>
   </div>
 
-  <!-- Q: Что я на самом деле буду у него спрашивать? | source: CONTENT-MAP.md §3 блок 1, research/JTBD.md J1, J2, J4; FACTS.md (search.mdx:223, gcal/usage.md:289, tasks.md:203, mail/usage.md:114); формат живой секции "Search, connect and remember" -->
+  <!-- Q: Что я на самом деле буду у него спрашивать? | source: владелец, раунд 5 (его вопросы); gcal/usage.md:286-318 (events prepare: участники, последние чаты и письма, прошлые встречи), tg/usage.md:710-714 и tg/changelog.md:2361-2370, 2611 (polls show, итоги, voters в неанонимном опросе), tasks.md:1-10 и mail/usage.md:112-121 (обещания, долги и ожидание ответа) -->
   <section class="block wrap" aria-labelledby="ask-h">
     <h2 id="ask-h">Спросите, как спросили бы коллегу</h2>
     <p class="lead">Обычные вопросы о ваших чатах, почте и созвонах.</p>
     <div class="ask-cols">
       <article class="ask-col">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>О чем договорились</span></h3>
-        <blockquote>«О какой цене мы договорились с Анной за редизайн?»</blockquote>
-        <p>Один поиск по чатам, почте и созвонам, со ссылкой на каждое сообщение из ответа.</p>
-        <a class="go" href="/ru/docs/search">Как устроен поиск<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Перед созвоном</span></h3>
+        <blockquote>«Что сделать перед завтрашним созвоном с Денисом?»</blockquote>
+        <p>Встреча и то, что чаты, почта и прошлый созвон говорят о каждом участнике.</p>
+        <a class="go" href="/ru/docs/gcal">Подготовка к встрече<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
       </article>
       <article class="ask-col">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Перед созвоном</span></h3>
-        <blockquote>«Что у нас открыто с Денисом перед созвоном в 15:00?»</blockquote>
-        <p>Ближайшая встреча и то, что чаты, почта и прошлый созвон говорят о каждом участнике.</p>
-        <a class="go" href="/ru/docs/gcal">Подготовка к встрече<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="5" y="11" width="3.5" height="6" rx="1"/><rect x="10.25" y="5" width="3.5" height="12" rx="1"/><rect x="15.5" y="8" width="3.5" height="9" rx="1"/></svg><span>Голосование в группе</span></h3>
+        <blockquote>«Как проголосовали за увеличение бюджета?»</blockquote>
+        <p>Агент находит опрос в группе Telegram и читает, чем он закончился. Если опрос не анонимный, скажет, кто что выбрал.</p>
+        <a class="go" href="/ru/docs/tg/commands-personal#tg-polls">Опросы в Telegram<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
       </article>
       <article class="ask-col">
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 2 2 3.5-3.5M4 15.5l2 2 3.5-3.5"/><path d="M13 8h7M13 16.5h7"/></svg><span>Что еще висит</span></h3>
@@ -129,19 +134,20 @@ document.querySelectorAll("[data-lang-menu]").forEach((menu) => {
       </article>
     </div>
     <details class="ask-card" open>
-      <summary><span class="who">Вы спрашиваете</span><span class="q">О какой цене мы договорились с Анной за редизайн?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <summary><span class="who">Вы спрашиваете</span><span class="q">Что сделать перед завтрашним созвоном с Денисом?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="term">
         <div class="term-bar" aria-hidden="true"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
         <div class="term-body">
               <ol class="timeline">
-                <li><span class="tpill search">Ищет</span><code class="tcmd">wcat search all "Анна редизайн цена"</code></li>
-                <li><span class="tpill read">Читает</span><span class="tread">3 источника: <img src="../../../../public/logos/telegram.svg" alt="">Telegram, <img src="../../../../public/logos/gmail.svg" alt="">Gmail, <img src="../../../../public/logos/zoom.svg" alt="">Zoom</span></li>
-                <li><span class="tpill done">Готово</span><p class="answer"><strong>480&nbsp;000&nbsp;₽ двумя платежами.</strong> Анна просила 520&nbsp;000&nbsp;₽ в Telegram 14 марта, на созвоне 20 марта сошлись на 480&nbsp;000&nbsp;₽, а в ее счете от 2 апреля первая часть, 240&nbsp;000&nbsp;₽.</p></li>
+                <li><span class="tpill search">Ищет</span><code class="tcmd">gcal personal events prepare event:42</code></li>
+                <li><span class="tpill read">Читает</span><span class="tread">4 источника: <img src="../../../../public/logos/google-calendar.svg" alt="">Календарь, <img src="../../../../public/logos/telegram.svg" alt="">Telegram, <img src="../../../../public/logos/gmail.svg" alt="">Gmail, <img src="../../../../public/logos/zoom.svg" alt="">Zoom</span></li>
+                <li><span class="tpill done">Готово</span><p class="answer"><strong>Три дела до 11:00.</strong> Отправить Денису новую смету, вы обещали ее в Telegram в понедельник. Дать ему доступ к тестовому серверу, он просил об этом в письме в среду. Подготовить расходы на хостинг, об этом договорились на прошлом созвоне 2 декабря.</p></li>
               </ol>
               <ul class="srcs">
-                <li><img src="../../../../public/logos/telegram.svg" alt="Telegram"><div><p class="meta">Telegram · Анна · 14 мар</p><p class="quote">«За полный редизайн я бы сказала 520, лендинг и экраны приложения.»</p></div></li>
-                <li><img src="../../../../public/logos/zoom.svg" alt="Zoom"><div><p class="meta">Zoom · Созвон с Анной · 20 мар, 00:31:12</p><p class="quote">«Хорошо, тогда 480, половина сейчас и половина после запуска.»</p></div></li>
-                <li><img src="../../../../public/logos/gmail.svg" alt="Gmail"><div><p class="meta">Gmail · Анна · 2 апр</p><p class="quote">«Прикладываю счет №112, первая часть, 240&nbsp;000&nbsp;₽.»</p></div></li>
+                <li><img src="../../../../public/logos/google-calendar.svg" alt="Google Календарь"><div><p class="meta">Google Календарь · Созвон с Денисом · завтра, 11:00</p><p class="quote">«Денис Орлов, вы. Повестка: дата запуска и бюджет.»</p></div></li>
+                <li><img src="../../../../public/logos/telegram.svg" alt="Telegram"><div><p class="meta">Telegram · Денис · пн</p><p class="quote">«Скинешь новую смету до созвона?»</p></div></li>
+                <li><img src="../../../../public/logos/gmail.svg" alt="Gmail"><div><p class="meta">Gmail · Денис · ср</p><p class="quote">«Дай, пожалуйста, доступ к тестовому серверу до звонка.»</p></div></li>
+                <li><img src="../../../../public/logos/zoom.svg" alt="Zoom"><div><p class="meta">Zoom · Созвон с Денисом · 2 дек, 00:18:40</p><p class="quote">«В следующий раз принеси цифры по хостингу, тогда и решим.»</p></div></li>
               </ul>
         </div>
       </div>
@@ -398,8 +404,37 @@ document.querySelectorAll("[data-lang-menu]").forEach((menu) => {
         <div class="actions">
           <a class="pill pill-primary" href="/ru/download">Скачать WireCat Desktop</a>
         </div>
-        <p class="or">Или поставьте один инструмент в терминале</p>
-        <p class="cmdpill"><code>npm i -g @wirecat/tg-cli</code></p>
+        <p class="or" id="inst-l">Или поставьте один инструмент в терминале</p>
+        <div class="inst" role="group" aria-labelledby="inst-l" data-inst data-copied-text="Скопировано">
+          <details class="pick" data-pick>
+            <summary><span class="sr">Инструмент: </span><span class="pick-cur"><span class="pick-ic"><img src="../../../../public/logos/telegram.svg" alt=""></span><span class="pick-nm">Telegram</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ul class="pick-list">
+            <li><button type="button" data-pkg="tg-cli" aria-current="true"><span class="pick-ic"><img src="../../../../public/logos/telegram.svg" alt=""></span><span class="pick-nm">Telegram</span><code>tg</code></button></li>
+            <li><button type="button" data-pkg="whatsapp-cli"><span class="pick-ic"><img src="../../../../public/logos/whatsapp.svg" alt=""></span><span class="pick-nm">WhatsApp</span><code>wa</code></button></li>
+            <li><button type="button" data-pkg="max-cli"><span class="pick-ic"><img src="../../../../public/logos/max.png" alt=""></span><span class="pick-nm">MAX</span><code>max</code></button></li>
+            <li><button type="button" data-pkg="slack-cli"><span class="pick-ic"><img src="../../../../public/logos/slack.svg" alt=""></span><span class="pick-nm">Slack</span><code>slk</code></button></li>
+            <li><button type="button" data-pkg="linkedin-cli"><span class="pick-ic"><img src="../../../../public/logos/linkedin.svg" alt=""></span><span class="pick-nm">LinkedIn</span><code>lnkd</code></button></li>
+            <li><button type="button" data-pkg="mail-cli"><span class="pick-ic"><img src="../../../../public/logos/gmail.svg" alt=""></span><span class="pick-nm">Почта (IMAP)</span><code>mail</code></button></li>
+            <li><button type="button" data-pkg="gcal-cli"><span class="pick-ic"><img src="../../../../public/logos/google-calendar.svg" alt=""></span><span class="pick-nm">Google Календарь</span><code>gcal</code></button></li>
+            <li><button type="button" data-pkg="zoom-cli"><span class="pick-ic"><img src="../../../../public/logos/zoom.svg" alt=""></span><span class="pick-nm">Zoom</span><code>zm</code></button></li>
+            <li><button type="button" data-pkg="asterisk-cli"><span class="pick-ic txt">pbx</span><span class="pick-nm">Asterisk, FreePBX</span><code>pbx</code></button></li>
+            <li><button type="button" data-pkg="drive-cli"><span class="pick-ic"><img src="../../../../public/logos/google-drive.svg" alt=""></span><span class="pick-nm">Google Диск</span><code>drive</code></button></li>
+            <li><button type="button" data-pkg="notion-cli"><span class="pick-ic"><img src="../../../../public/logos/notion.svg" alt=""></span><span class="pick-nm">Notion</span><code>notion</code></button></li>
+            <li><button type="button" data-pkg="yandex-disk-cli"><span class="pick-ic"><img src="../../../../public/logos/yandex-disk.png" alt=""></span><span class="pick-nm">Яндекс Диск</span><code>ydisk</code></button></li>
+            <li><button type="button" data-pkg="files-cli"><span class="pick-ic"><img class="invert-dark" src="../../../../public/logos/markdown.svg" alt=""></span><span class="pick-nm">Файлы и заметки</span><code>files</code></button></li>
+            <li><button type="button" data-pkg="wordpress-cli"><span class="pick-ic"><img src="../../../../public/logos/wordpress.svg" alt=""></span><span class="pick-nm">WordPress</span><code>wordpress</code></button></li>
+            <li><button type="button" data-pkg="bitrix24-cli"><span class="pick-ic"><img src="../../../../public/logos/bitrix24.svg" alt=""></span><span class="pick-nm">Битрикс24</span><code>b24</code></button></li>
+            <li><button type="button" data-pkg="amo-cli"><span class="pick-ic"><img src="../../../../public/logos/amocrm.png" alt=""></span><span class="pick-nm">amoCRM, Kommo</span><code>amo</code></button></li>
+            <li><button type="button" data-pkg="attio-cli"><span class="pick-ic"><img src="../../../../public/logos/attio.png" alt=""></span><span class="pick-nm">Attio</span><code>attio</code></button></li>
+            <li><button type="button" data-pkg="hubspot-cli"><span class="pick-ic"><img src="../../../../public/logos/hubspot.png" alt=""></span><span class="pick-nm">HubSpot</span><code>hubspot</code></button></li>
+            <li><button type="button" data-pkg="linear-cli"><span class="pick-ic"><img src="../../../../public/logos/linear.svg" alt=""></span><span class="pick-nm">Linear</span><code>lnr</code></button></li>
+            <li><button type="button" data-pkg="github-cli"><span class="pick-ic"><img class="invert-dark" src="../../../../public/logos/github.svg" alt=""></span><span class="pick-nm">GitHub</span><code>gthb</code></button></li>
+            <li><button type="button" data-pkg="wirecat"><span class="pick-ic"><img src="../../../logo/wirecat-mark.svg" alt=""></span><span class="pick-nm">WireCat, все сразу</span><code>wcat</code></button></li>
+            </ul>
+          </details>
+          <code class="inst-cmd"><span class="inst-pr" aria-hidden="true">$</span><span data-cmd>npm i -g @wirecat/tg-cli</span></code>
+          <button class="inst-copy" type="button" data-copy hidden aria-label="Скопировать команду"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg><span class="inst-done" aria-live="polite"></span></button>
+        </div>
         <p class="small-links"><a href="/ru/docs/installation">Установка и подключение</a> · <a href="/ru/docs/security">Безопасность</a></p>
       </div>
       <div>
@@ -407,6 +442,8 @@ document.querySelectorAll("[data-lang-menu]").forEach((menu) => {
         <ul class="rows">
           <li><span class="k">Настраивает приложение</span><span class="v"><a href="/ru/docs/agents#claude-code">Claude Code</a>, <a href="/ru/docs/agents#codex">Codex</a>, <a href="/ru/docs/agents#cursor">Cursor</a>, <a href="/ru/docs/agents#gemini-cli">Gemini CLI</a>, <a href="/ru/docs/agents">OpenCode</a>, <a href="/ru/docs/agents#openclaw">OpenClaw</a>.</span></li>
           <li><span class="k">Один шаг вручную</span><span class="v"><a href="/ru/docs/agents#cursor-and-claude-desktop">Claude Desktop</a>. Добавьте MCP-сервер в его файл настроек.</span></li>
+          <li><span class="k">Одна команда</span><span class="v"><a href="/ru/docs/agents#hermes">Hermes Agent</a>. Выполните <code>wcat skill install --for hermes</code>.</span></li>
+          <li><span class="k">Другие агенты с MCP</span><span class="v">Antigravity и другие. Дайте агенту навык инструмента или добавьте MCP-сервер в его настройки. <a href="/ru/docs/agents#other-agents">Как подключить</a></span></li>
           <li><span class="k">Нужен публичный адрес</span><span class="v"><a href="/ru/docs/browser-apps">ChatGPT и другие приложения в браузере</a>, через удаленный MCP и аккаунт Tailscale с Funnel. Компьютер должен оставаться включенным.</span></li>
         </ul>
       </div>
@@ -423,6 +460,7 @@ document.querySelectorAll("[data-lang-menu]").forEach((menu) => {
       <li><a href="/ru/features#faq"><span>Вопросы перед началом</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
     </ul>
   </section>
+  <script src="blocks.js" defer></script>
 </main>
 <footer class="site-foot" aria-label="Подвал сайта">
   <div class="wrap">
@@ -472,7 +510,7 @@ document.querySelectorAll("[data-lang-menu]").forEach((menu) => {
       <nav class="site-foot-col" aria-labelledby="sf-project">
         <h2 id="sf-project">Проект</h2>
         <ul>
-          <li><a href="https://github.com/WireCatLabs" target="_blank" rel="noopener noreferrer">Исходный код на GitHub</a></li>
+          <li><a href="https://github.com/WireCatLabs" target="_blank" rel="noopener noreferrer" class="gh-link"><svg class="gh-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a></li>
           <li><a href="https://discord.gg/DebENqbRrJ" target="_blank" rel="noopener noreferrer">Сообщество в Discord</a></li>
           <li><a href="https://www.npmjs.com/org/wirecat" target="_blank" rel="noopener noreferrer">Пакеты на npm</a></li>
           <li><a href="/ru/blog">Блог</a></li>

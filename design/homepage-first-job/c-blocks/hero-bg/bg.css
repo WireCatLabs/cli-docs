@@ -1,0 +1,114 @@
+:root {
+  --hbg-accent: 59 59 219;
+  --hbg-ink: 23 23 23;
+  --hbg-canvas: 255 255 255;
+  --hbg-k: 1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) { --hbg-accent: 128 134 255; --hbg-ink: 250 250 250; --hbg-canvas: 10 10 10; --hbg-k: 0.85; }
+}
+html.dark { --hbg-accent: 128 134 255; --hbg-ink: 250 250 250; --hbg-canvas: 10 10 10; --hbg-k: 0.85; }
+
+/* z-index -1 keeps the layer above body's canvas paint and below all content, so menus keep their stacking. */
+.hbg {
+  position: absolute; z-index: -1; top: 0; left: 0; width: 100%; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 0, #000 calc(100% - 240px), transparent);
+  mask-image: linear-gradient(#000 0, #000 calc(100% - 240px), transparent);
+}
+.hbg > * { position: absolute; inset: 0; }
+.hbg-c { width: 100%; height: 100%; display: none; }
+.hbg[data-kind="canvas"] .hbg-c { display: block; }
+.hbg-css { display: none; }
+.hbg-css i { position: absolute; display: block; }
+
+/* Text veils: one soft patch of page colour per text block, so muted text keeps its contrast. */
+.hbg-veil span {
+  position: absolute; border-radius: 24px;
+  background: rgb(var(--hbg-canvas)); box-shadow: 0 0 20px 12px rgb(var(--hbg-canvas));
+}
+
+/* 4: soft blobs */
+.hbg[data-bg="4"] .hbg-css { display: block; }
+.hbg[data-bg="4"] .hbg-css i { width: 62vmax; height: 62vmax; border-radius: 50%; will-change: transform; }
+.hbg[data-bg="4"] .hbg-css i:nth-child(1) {
+  left: 38%; top: -30vmax;
+  background: radial-gradient(closest-side, rgb(var(--hbg-accent) / calc(0.13 * var(--hbg-k))), transparent);
+  animation: hbg-drift-a 38s ease-in-out infinite alternate;
+}
+.hbg[data-bg="4"] .hbg-css i:nth-child(2) {
+  left: -22%; top: -12vmax;
+  background: radial-gradient(closest-side, rgb(140 150 190 / calc(0.12 * var(--hbg-k))), transparent);
+  animation: hbg-drift-b 46s ease-in-out infinite alternate;
+}
+.hbg[data-bg="4"] .hbg-css i:nth-child(3) {
+  left: 62%; top: 8vmax; width: 44vmax; height: 44vmax;
+  background: radial-gradient(closest-side, rgb(170 140 220 / calc(0.09 * var(--hbg-k))), transparent);
+  animation: hbg-drift-c 31s ease-in-out infinite alternate;
+}
+@keyframes hbg-drift-a { to { transform: translate(-14vw, 10vh) scale(1.12); } }
+@keyframes hbg-drift-b { to { transform: translate(18vw, 6vh) scale(0.9); } }
+@keyframes hbg-drift-c { to { transform: translate(-10vw, -8vh) scale(1.15); } }
+
+/* 5: grain with a slow light sweep */
+.hbg[data-bg="5"] .hbg-css { display: block; }
+.hbg[data-bg="5"] .hbg-css i:nth-child(1) {
+  inset: 0; opacity: calc(0.07 * var(--hbg-k));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.2 0 0 0 0 0.6 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html.dark .hbg[data-bg="5"] .hbg-css i:nth-child(1) { opacity: 0.09; filter: invert(1) hue-rotate(180deg); }
+@media (prefers-color-scheme: dark) { :root:not(.light) .hbg[data-bg="5"] .hbg-css i:nth-child(1) { opacity: 0.09; filter: invert(1) hue-rotate(180deg); } }
+.hbg[data-bg="5"] .hbg-css i:nth-child(2) {
+  top: -20%; bottom: -20%; left: 0; width: 46%;
+  background: linear-gradient(100deg, transparent, rgb(var(--hbg-accent) / calc(0.08 * var(--hbg-k))) 45%,
+    rgb(var(--hbg-accent) / calc(0.11 * var(--hbg-k))) 50%, rgb(var(--hbg-accent) / calc(0.08 * var(--hbg-k))) 55%, transparent);
+  transform: translateX(-110%) skewX(-12deg); will-change: transform;
+  animation: hbg-sweep 16s cubic-bezier(.45, 0, .3, 1) infinite;
+  animation-delay: -6s;
+}
+@keyframes hbg-sweep { 0% { transform: translateX(-110%) skewX(-12deg); } 70%, 100% { transform: translateX(250%) skewX(-12deg); } }
+
+/* 10: blueprint grid with a scanning line */
+.hbg[data-bg="10"] .hbg-css { display: block; }
+.hbg[data-bg="10"] .hbg-css i:nth-child(1) {
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(var(--hbg-accent) / calc(0.09 * var(--hbg-k))) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--hbg-accent) / calc(0.09 * var(--hbg-k))) 1px, transparent 1px),
+    linear-gradient(rgb(var(--hbg-accent) / calc(0.04 * var(--hbg-k))) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--hbg-accent) / calc(0.04 * var(--hbg-k))) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 16px 16px, 16px 16px;
+  background-position: -1px -1px;
+}
+.hbg[data-bg="10"] .hbg-css i:nth-child(2) {
+  left: 0; right: 0; top: 0; height: 140px; bottom: auto;
+  background: linear-gradient(transparent, rgb(var(--hbg-accent) / calc(0.07 * var(--hbg-k))) 96%,
+    rgb(var(--hbg-accent) / calc(0.35 * var(--hbg-k))) 99%, transparent);
+  transform: translateY(-140px); will-change: transform;
+  animation: hbg-scan 11s linear infinite; animation-delay: -4s;
+}
+@keyframes hbg-scan { to { transform: translateY(var(--hbg-h, 900px)); } }
+
+.hbg.paused .hbg-css i { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .hbg .hbg-css i { animation-play-state: paused; }
+}
+
+.hbg-switch {
+  position: fixed; right: 12px; bottom: 12px; z-index: 100; max-width: calc(100vw - 24px);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px 8px;
+  font: 500 12px/1 system-ui, sans-serif; color: #333; background: rgb(255 255 255 / 0.94);
+  border: 1px dashed #999; border-radius: 8px; box-shadow: 0 2px 10px rgb(0 0 0 / 0.12);
+}
+.hbg-switch span { margin-right: 4px; }
+.hbg-switch button {
+  min-width: 26px; height: 26px; padding: 0 4px; font: inherit; color: inherit; cursor: pointer;
+  background: #fff; border: 1px solid #ccc; border-radius: 5px;
+}
+.hbg-switch button[aria-pressed="true"] { background: #3b3bdb; border-color: #3b3bdb; color: #fff; }
+.hbg-switch button:focus-visible { outline: 2px solid #3b3bdb; outline-offset: 1px; }
+.hbg-switch output { flex-basis: 100%; color: #666; padding-top: 2px; }
+@media (max-width: 520px) {
+  .hbg-switch { gap: 3px; padding: 5px 6px; }
+  .hbg-switch button { min-width: 23px; height: 23px; padding: 0 2px; }
+  .hbg-switch output { display: none; }
+}

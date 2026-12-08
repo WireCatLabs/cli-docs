@@ -114,7 +114,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .nav { height: 64px; display: flex; align-items: center; gap: 28px; }
 .nav .brand img { height: 26px; width: auto; }
 .nav-links { display: flex; gap: 22px; font-size: 14px; font-weight: 500; margin-left: 8px; }
-.nav-links a { text-decoration: none; color: var(--charcoal); }
+.nav-links a { text-decoration: none; color: var(--charcoal); transition: color .2s ease-out; }
+.gh-link { display: inline-flex; align-items: center; gap: 6px; }
+.gh-mark { width: 16px; height: 16px; flex: none; }
 .nav-links a:hover { color: var(--ink); }
 .nav-right { margin-left: auto; display: flex; align-items: center; gap: 14px; font-size: 14px; }
 .lang { color: var(--mute); text-decoration: none; font-weight: 500; }
@@ -125,9 +127,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .wirecat-logo-ring { fill: none; stroke: var(--wirecat-brand-tone); stroke-width: 1.5; opacity: 0; transform-origin: 16px 16px; }
 .wirecat-logo-pulse { fill: none; stroke: #c9ccff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 3 60; stroke-dashoffset: 3; opacity: 0; }
 .brand:is(:hover, :focus-visible) .wirecat-logo-mark { transform: rotate(-10deg) scale(1.06); }
-.brand:is(:hover, :focus-visible) .wirecat-logo-wire { animation: wirecat-draw .6s ease-out; }
-.brand:is(:hover, :focus-visible) .wirecat-logo-pulse { animation: wirecat-pulse .9s .35s ease-out; }
-.brand:is(:hover, :focus-visible) .wirecat-logo-ring { animation: wirecat-ring .9s .2s ease-out; }
+.brand.is-intro .wirecat-logo-mark { animation: wirecat-tilt 1.1s cubic-bezier(.34, 1.56, .64, 1); }
+.brand:is(:hover, :focus-visible, .is-intro) .wirecat-logo-wire { animation: wirecat-draw .6s ease-out; }
+.brand:is(:hover, :focus-visible, .is-intro) .wirecat-logo-pulse { animation: wirecat-pulse .9s .35s ease-out; }
+.brand:is(:hover, :focus-visible, .is-intro) .wirecat-logo-ring { animation: wirecat-ring .9s .2s ease-out; }
+@keyframes wirecat-tilt {
+  0%, 100% { transform: none; }
+  45% { transform: rotate(-10deg) scale(1.06); }
+}
 @keyframes wirecat-draw {
   from { stroke-dasharray: 40; stroke-dashoffset: 40; }
   to { stroke-dasharray: 40; stroke-dashoffset: 0; }
@@ -143,6 +150,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .brand:is(:hover, :focus-visible) .wirecat-logo-mark { transform: none; }
+  .brand :is(.wirecat-logo-mark, .wirecat-logo-wire, .wirecat-logo-pulse, .wirecat-logo-ring) { animation: none; }
 }
 
 .lang-menu { position: relative; }
@@ -287,7 +295,7 @@ section.block { padding-top: 88px; }
 .foot .copy { margin-left: auto; }
 
 .site-foot { margin-top: 88px; border-top: 1px solid var(--hairline); font-size: 14px; color: var(--body); }
-.site-foot a { color: var(--body); text-decoration: none; }
+.site-foot a { color: var(--body); text-decoration: none; transition: color .2s ease-out; }
 .site-foot a:hover { color: var(--ink); }
 .site-foot-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 40px 32px; padding: 56px 0 48px; }
 .site-foot-logo { display: inline-block; }
