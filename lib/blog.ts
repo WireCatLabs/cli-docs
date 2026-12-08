@@ -49,7 +49,11 @@ export const showDrafts = process.env.NODE_ENV !== "production" || process.env.B
 export const blogPath = (lang: string, ...rest: string[]) => [`/${lang}/blog`, ...rest].join("/")
 export const blogMarkdownPath = (lang: string, slug?: string) =>
   ["/llms.mdx/blog", lang, ...(slug ? [slug] : []), "content.md"].join("/")
-export const blogSocialImage = (post: Pick<BlogPost, "lang" | "slug">) => `/og/blog-${post.lang}-${post.slug}.png`
+/** The post's cover, one picture for every language; a post without one (a draft) gets a generated title card. */
+export const blogSocialImage = (post: Pick<BlogPost, "lang" | "slug" | "coverImage">) =>
+  post.coverImage
+    ? { pathname: post.coverImage.src, width: post.coverImage.width, height: post.coverImage.height }
+    : { pathname: `/og/blog-${post.lang}-${post.slug}.png`, width: 1200, height: 630 }
 
 const wordsPerMinute = 200
 

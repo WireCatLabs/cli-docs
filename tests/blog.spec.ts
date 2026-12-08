@@ -9,7 +9,12 @@ const posts = blogFrontmatters()
   .filter((post) => post.value && (!exported || isPublished(post.value)))
   .map((post) => {
     const [slug, name] = post.file.split(/[\\/]/)
-    return { slug, lang: /index\.(ru|es)\./.exec(name ?? "")?.[1] ?? "en", tags: post.value?.tags ?? [] }
+    return {
+      slug,
+      lang: /index\.(ru|es)\./.exec(name ?? "")?.[1] ?? "en",
+      tags: post.value?.tags ?? [],
+      cover: Boolean(post.value?.cover),
+    }
   })
 
 for (const lang of ["en", "ru", "es"]) {
@@ -58,8 +63,16 @@ for (const post of posts) {
     const text = await markdown.text()
     expect(text).toMatch(new RegExp(`^# .+ \\(https://wirecat\\.dev/${post.lang}/blog/${post.slug}\\)`))
     expect(text).not.toMatch(/\[#[\w-]+\]$/m)
-    const image = await request.get(`/og/blog-${post.lang}-${post.slug}.png`)
-    expect(image.headers()["content-type"]).toBe("image/png")
+    const social = new URL((await page.locator('meta[property="og:image"]').getAttribute("content")) ?? "")
+    // A post shares its own cover; a draft without one falls back to a generated title card.
+    const [file, width, height, type] = post.cover
+      ? [/^\/_next\/static\/media\/cover\.[\w-]+\.jpg$/, "1600", "900", "image/jpeg"]
+      : [new RegExp(`^/og/blog-${post.lang}-${post.slug}\\.png$`), "1200", "630", "image/png"]
+    expect(social.pathname).toMatch(file)
+    await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute("content", width)
+    await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute("content", height)
+    const image = await request.get(social.pathname)
+    expect(image.headers()["content-type"]).toBe(type)
     for (const tag of post.tags) expect((await request.get(`/${post.lang}/blog/tags/${tag}`)).ok()).toBe(true)
 
     await page.setViewportSize({ width: 390, height: 844 })

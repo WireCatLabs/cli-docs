@@ -58,15 +58,15 @@ export function pageMetadata({
   description: string
   available?: SiteLocale[]
   article?: boolean
-  socialImage?: { pathname: string; alt: string }
+  socialImage?: { pathname: string; alt: string; width?: number; height?: number }
   /** Where the original lives, when the page republishes it. */
   canonical?: string
   published?: { date: string; updated?: string; tags: string[] }
 }): Metadata {
   const image = {
     url: absoluteUrl(socialImage?.pathname ?? `/og/${localeOf(lang)}.png`),
-    width: 1200,
-    height: 630,
+    width: socialImage?.width ?? 1200,
+    height: socialImage?.height ?? 630,
     alt: socialImage?.alt ?? seoWords(lang).socialTitle,
   }
   const alternates = pageAlternates(lang, suffix, available)
