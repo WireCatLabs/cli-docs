@@ -47,7 +47,8 @@ export default async function AboutPage({ params }: Props) {
     lang === "ru" ? [tool("beeline", "Билайн", "WireCatLabs/beeline-cli", "@wirecat/beeline-cli")] : []
   const products: Product[] = [
     ...allTools
-      .filter((entry) => !isCommunity(entry))
+      // MAX is named only on Russian pages.
+      .filter((entry) => !isCommunity(entry) && (lang === "ru" || entry.name !== "max"))
       .map((entry) =>
         tool(entry.name, names[entry.name] ?? entry.displayName ?? entry.name, entry.repo, entry.package),
       ),

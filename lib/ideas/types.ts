@@ -1,5 +1,7 @@
 // "memo" stays the key the ideas API stores; the board labels it wcat.
 export const ideaTools = ["tg", "max", "wa", "mail", "gcal", "drive", "zm", "memo", "desktop", "other"] as const
+/** The tools a reader can pick: MAX is named only on Russian pages. */
+export const ideaToolsFor = (lang: string) => ideaTools.filter((tool) => lang === "ru" || tool !== "max")
 export const ideaStatuses = ["new", "planned", "in_progress", "done", "not_planned"] as const
 export const ideaSorts = ["top", "trending", "new"] as const
 export const maxTags = 3

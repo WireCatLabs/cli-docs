@@ -4,7 +4,7 @@ import { ArrowRight, ChevronRight, Plus, Search, X } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { PageColumns } from "@/components/page-shell"
 import { boardWords } from "@/lib/ideas/board-words"
-import { ideaSorts, ideaStatuses, ideaTools, tagName } from "@/lib/ideas/types"
+import { ideaSorts, ideaStatuses, ideaToolsFor, tagName } from "@/lib/ideas/types"
 import { ideasWords } from "@/lib/ideas/words"
 import { MemberBar } from "../member-bar"
 import { Modal } from "./modal"
@@ -157,7 +157,7 @@ export function IdeasPage({ lang }: { lang: string }) {
             label={ideas.tool}
             anyLabel={ideas.allTools}
             value={board.query.tool}
-            options={ideaTools.map((tool) => ({ value: tool, label: ideas.tools[tool] }))}
+            options={ideaToolsFor(board.lang).map((tool) => ({ value: tool, label: ideas.tools[tool] }))}
             onChange={(tool) => board.setQuery({ tool })}
           />
           <FilterSelect

@@ -5,7 +5,7 @@ import { type FormEvent, type ReactNode, useId, useState } from "react"
 import { GoogleIcon } from "@/components/brand-icons"
 import { ideaPath } from "@/lib/ideas"
 import { boardWords, formatAgo } from "@/lib/ideas/board-words"
-import { type Comment, type Idea, ideaTools, maxTags, tagName } from "@/lib/ideas/types"
+import { type Comment, type Idea, ideaToolsFor, maxTags, tagName } from "@/lib/ideas/types"
 import { errorText, ideasWords } from "@/lib/ideas/words"
 import { localizedPath } from "@/lib/site-routes"
 import { StatusLabel } from "../status-label"
@@ -343,7 +343,7 @@ export function ComposerFields({
       <fieldset className="board-field board-choice">
         <legend>{form.toolLabel}</legend>
         <div className="board-choice-options">
-          {ideaTools.map((tool) => (
+          {ideaToolsFor(board.lang).map((tool) => (
             <label key={tool} className="board-option">
               <input
                 type="radio"

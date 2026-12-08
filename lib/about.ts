@@ -5,7 +5,7 @@ export const aboutCopy = {
     back: "Home",
     docs: "Documentation",
     intro:
-      "WireCat connects the AI agent you already use — Claude, ChatGPT, Codex and others — to your chats, mail, meetings, documents, calendar and notes, and keeps all of it on your computer.",
+      "WireCat connects the AI agent you already use, such as Claude, ChatGPT or Codex, to your chats, mail, meetings, documents, calendar and notes, and keeps all of it on your computer.",
     sections: [
       {
         title: "Why WireCat exists",
@@ -41,7 +41,7 @@ export const aboutCopy = {
       items: [
         {
           title: "Your data stays on your computer.",
-          text: "Messages, mail and documents are kept in a local store. WireCat has no servers to send them to; your agent receives only what a task needs.",
+          text: "Messages, mail and documents are kept in a local store. WireCat has no servers to send them to. Your agent receives only what a task needs.",
         },
         {
           title: "Your accounts, your limits.",
@@ -111,7 +111,7 @@ export const aboutCopy = {
     back: "Главная",
     docs: "Документация",
     intro:
-      "WireCat подключает ИИ-агента, которым вы уже пользуетесь, — Claude, ChatGPT, Codex и другие — к вашим чатам, почте, встречам, документам, календарю и заметкам. Все это хранится на вашем компьютере.",
+      "WireCat подключает ИИ-агента, которым вы уже пользуетесь, например Claude, ChatGPT или Codex, к вашим чатам, почте, встречам, документам, календарю и заметкам. Все это хранится на вашем компьютере.",
     sections: [
       {
         title: "Зачем нужен WireCat",
@@ -124,14 +124,14 @@ export const aboutCopy = {
         title: "Что такое WireCat сейчас",
         paragraphs: [
           "Набор инструментов командной строки, по одному на каждый источник. Каждый работает с вашим собственным аккаунтом, хранит копию для поиска на вашем компьютере и позволяет ИИ-агенту читать, искать и готовить ответы. WireCat Desktop устанавливает, обновляет и проверяет их, помогает войти в аккаунты и дает агентам инструкции, как ими пользоваться. Терминал не нужен.",
-          "Вы выбираете агента и то, что ему можно делать. Инструментами пользуется любой агент, который выполняет команды в терминале: Claude Code, Codex, Cursor, Gemini CLI, Hermes и другие. Приложения без терминала, например ChatGPT или Claude, подключаются через MCP — стандарт для подключения ИИ-приложений к инструментам.",
+          "Вы выбираете агента и то, что ему можно делать. Инструментами пользуется любой агент, который выполняет команды в терминале: Claude Code, Codex, Cursor, Gemini CLI, Hermes и другие. Приложения без терминала, например ChatGPT или Claude, подключаются через MCP. Это стандарт для подключения ИИ-приложений к инструментам.",
         ],
       },
       {
         title: "Что дальше",
         paragraphs: [
           "Новые источники и более тесные связи между ними, чтобы агент мог проследить человека или проект через чаты, почту, встречи и заметки.",
-          "Цель прежняя: вы владеете своими данными и используете их в работе. Собирайте нужный контекст, превращайте договоренности в задачи и продвигайте проекты — с теми инструментами и тем агентом, которые выбрали сами.",
+          "Цель прежняя: вы владеете своими данными и используете их в работе. Собирайте нужный контекст, превращайте договоренности в задачи и продвигайте проекты с теми инструментами и тем агентом, которые выбрали сами.",
         ],
       },
       {
@@ -147,7 +147,7 @@ export const aboutCopy = {
       items: [
         {
           title: "Данные остаются на вашем компьютере.",
-          text: "Сообщения, письма и документы хранятся локально. У WireCat нет серверов, куда бы они отправлялись; агент получает только то, что нужно для задачи.",
+          text: "Сообщения, письма и документы хранятся локально. У WireCat нет серверов, куда бы они отправлялись. Агент получает только то, что нужно для задачи.",
         },
         {
           title: "Ваши аккаунты, ваши ограничения.",
@@ -207,7 +207,7 @@ export const aboutCopy = {
     blog: "Блог",
     contactText: "Поделитесь идеей, задайте вопрос об инструментах или обсудите интеграцию.",
     agentGuide: "Подключить ИИ-агента",
-    openSource: "WireCat — проект с открытым кодом под лицензией Apache 2.0.",
+    openSource: "Код WireCat открыт под лицензией Apache 2.0.",
     ideasButton: "Предложить идею",
     contactTitle: "Связаться с нами",
     emailButton: "Написать по почте",
@@ -219,7 +219,7 @@ export const aboutCopy = {
     back: "Inicio",
     docs: "Documentación",
     intro:
-      "WireCat conecta el agente de IA que ya usas —Claude, ChatGPT, Codex y otros— con tus chats, correo, reuniones, documentos, calendario y notas, y lo guarda todo en tu ordenador.",
+      "WireCat conecta el agente de IA que ya usas, como Claude, ChatGPT o Codex, con tus chats, correo, reuniones, documentos, calendario y notas, y lo guarda todo en tu ordenador.",
     sections: [
       {
         title: "Por qué existe WireCat",
@@ -255,7 +255,7 @@ export const aboutCopy = {
       items: [
         {
           title: "Tus datos se quedan en tu ordenador.",
-          text: "Mensajes, correos y documentos se guardan en un almacén local. WireCat no tiene servidores a los que enviarlos; tu agente recibe solo lo que necesita para la tarea.",
+          text: "Mensajes, correos y documentos se guardan en un almacén local. WireCat no tiene servidores a los que enviarlos. Tu agente recibe solo lo que necesita para la tarea.",
         },
         {
           title: "Tus cuentas, tus límites.",
