@@ -559,6 +559,8 @@
 }
 .dark .hub-home .h-bg-wash i:nth-child(1) { background: radial-gradient(closest-side, rgb(128 134 255 / calc(.11 * var(--k))), transparent); }
 .hub-home .h-bg-wash i:nth-child(1) { left: 40%; top: -30vmax; }
+/* In light the wash gathers behind the hub, so the network reads as part of it rather than as noise. */
+html:not(.dark) .hub-home .h-bg-wash i:nth-child(1) { left: 44%; top: -24vmax; background: radial-gradient(closest-side, rgb(59 59 219 / .16), transparent); }
 .hub-home .h-bg-wash i:nth-child(2) { left: -22%; top: -14vmax; background: radial-gradient(closest-side, rgb(140 150 200 / calc(.1 * var(--k))), transparent); }
 .hub-home .h-bg-wash i:nth-child(3) { left: 62%; top: 8vmax; width: 44vmax; height: 44vmax; background: radial-gradient(closest-side, rgb(170 140 230 / calc(.08 * var(--k))), transparent); }
 /* One soft patch of page colour under each text block, so muted text keeps its contrast over the network. */

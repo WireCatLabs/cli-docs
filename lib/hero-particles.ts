@@ -17,7 +17,8 @@ export async function mountParticles(
     .then(() => loadInteractivityPlugin(tsParticles))
     .then(() => loadParticlesLinksInteraction(tsParticles))
   await plugins
-  const dot = dark ? "#6a6ff0" : "#9a9df2"
+  // Light was tuned after review: pale lavender on white read as grey scratches, so it takes the brand blue.
+  const dot = dark ? "#6a6ff0" : "#4b53f0"
   return tsParticles.load({
     element,
     options: {
@@ -26,16 +27,16 @@ export async function mountParticles(
       detectRetina: !mobile,
       fpsLimit: mobile ? 20 : 30,
       particles: {
-        number: { value: mobile ? 30 : 80 },
+        number: { value: mobile ? 34 : dark ? 80 : 96 },
         paint: { color: { value: dot } },
         color: { value: dot },
-        opacity: { value: dark ? 0.6 : 0.5 },
-        size: { value: { min: 1.2, max: 2.6 } },
+        opacity: { value: dark ? 0.6 : 0.7 },
+        size: { value: dark ? { min: 1.2, max: 2.6 } : { min: 1.4, max: 3 } },
         links: {
           enable: true,
           distance: mobile ? 110 : 150,
-          color: dark ? "#4a4ec8" : "#a9acf2",
-          opacity: 0.55,
+          color: dark ? "#4a4ec8" : "#6d73ee",
+          opacity: dark ? 0.55 : 0.5,
           width: 1,
         },
         move: { enable: true, speed: 0.5, outModes: { default: "out" } },

@@ -15159,6 +15159,12 @@ html.dark .wirecat-editorial .hub-home .h-bg-wash i:nth-child(1) {
   left: 40%;
   top: -30vmax;
 }
+/* In light the wash gathers behind the hub, so the network reads as part of it rather than as noise. */
+html:not(.dark) .wirecat-editorial .hub-home .h-bg-wash i:nth-child(1) {
+  left: 44%;
+  top: -24vmax;
+  background: radial-gradient(closest-side, rgb(59 59 219 / 0.16), transparent);
+}
 .wirecat-editorial .hub-home .h-bg-wash i:nth-child(2) {
   left: -22%;
   top: -14vmax;
