@@ -186,7 +186,7 @@ en los dos lados a la vez, y se niega sin escribir nada si algún lado cambió d
 
 ²⁵ `rclone lsjson` y otros comandos responden en JSON, pero no hay skill para agentes.
 
-²⁶ El servidor MCP ofrece todos los comandos que cambian el Disk, y un permiso en `ask` se ejecuta sin preguntar por MCP. Para un agente que solo lee, pon `YDISK_READ_ONLY=1` o los permisos en `deny`. `mcp add` pide `--allow-writes` antes de conectar un agente.
+²⁶ El servidor MCP ofrece todos los comandos que cambian el Disk, y un permiso en `ask` se ejecuta sin preguntar por MCP. Para un agente que solo lee, pon `WCYDISK_READ_ONLY=1` o los permisos en `deny`. `mcp add` pide `--allow-writes` antes de conectar un agente.
 
 ²⁷ Por defecto el agente te pregunta antes de cada cambio, también antes de un borrado o un enlace público.
 

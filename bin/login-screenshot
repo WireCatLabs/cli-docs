@@ -13,11 +13,11 @@ dir="$(mktemp -d)"
 trap 'rm -rf "$dir"' EXIT
 
 # Empty folders make the CLI behave like a first install: it cannot see your real login, archive or settings.
-unset TG_PROFILE TG_PROFILE_LOCK MAX_PROFILE MAX_PROFILE_LOCK MAX_TOKEN
+unset WCTG_PROFILE WCTG_PROFILE_LOCK WCMAX_PROFILE WCMAX_PROFILE_LOCK WCMAX_TOKEN
 if [[ "$tool" == "tg" ]]; then
-  export TG_CONFIG_DIR="$dir/config" TG_STATE_DIR="$dir/state" TG_CACHE_DIR="$dir/cache"
+  export WCTG_CONFIG_DIR="$dir/config" WCTG_STATE_DIR="$dir/state" WCTG_CACHE_DIR="$dir/cache"
 else
-  export MAX_CONFIG_DIR="$dir/config" MAX_STATE_DIR="$dir/state"
+  export WCMAX_CONFIG_DIR="$dir/config" WCMAX_STATE_DIR="$dir/state"
   max config set serve false >/dev/null
 fi
 

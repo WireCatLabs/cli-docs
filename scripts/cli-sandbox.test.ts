@@ -10,7 +10,7 @@ describe("sandbox env for released CLIs", () => {
     vi.stubEnv("XDG_STATE_HOME", "/home/owner/.local/state")
     vi.stubEnv("XDG_CACHE_HOME", "/home/owner/.cache")
     vi.stubEnv("MESSAGING_STORE", "/home/owner/messages.db")
-    vi.stubEnv("TG_CONFIG_DIR", "/home/owner/tg")
+    vi.stubEnv("WCTG_CONFIG_DIR", "/home/owner/tg")
     const { dir, env } = createSandbox("test")
     const { PATH: _path, ...rest } = env
     for (const value of Object.values(rest)) expect(value).not.toContain("/home/owner")

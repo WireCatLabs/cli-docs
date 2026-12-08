@@ -157,9 +157,9 @@ wa upgrade            # with the package manager that installed wa
 wa upgrade --check    # only say whether a newer version exists; installs nothing
 ```
 
-`upgrade` запрашивает npm, поэтому `--offline` отклоняется с кодом выхода `2`. `upgrade --check` работает под управлением `WA_READ_ONLY`; `upgrade` без него не обходится.
+`upgrade` запрашивает npm, поэтому `--offline` отклоняется с кодом выхода `2`. `upgrade --check` работает под управлением `WCWA_READ_ONLY`; `upgrade` без него не обходится.
 
-После обновления `wa upgrade` перезапускает каждый работающий фоновый `serve`, поэтому старый код не продолжает выполняться. Движок поставляется в виде пакета `wa`, поэтому он обновляется вместе с ним. Раз в день `wa` сообщает в stderr, когда существует более новая версия; `WA_NO_UPDATE_CHECK=1` или `update_check: false` в настройках отключает это.
+После обновления `wa upgrade` перезапускает каждый работающий фоновый `serve`, поэтому старый код не продолжает выполняться. Движок поставляется в виде пакета `wa`, поэтому он обновляется вместе с ним. Раз в день `wa` сообщает в stderr, когда существует более новая версия; `WCWA_NO_UPDATE_CHECK=1` или `update_check: false` в настройках отключает это.
 
 Из исходного кода: `git pull && pnpm install && pnpm build && pnpm engine:build`.
 

@@ -128,7 +128,7 @@ Notas sobre la columna de `gcal`:
 - **Archivos iCalendar.** `events export <query> --output week.ics` escribe como archivo `.ics` los eventos que
   mostraría una lista. `events import <calendar> <file.ics>` añade los eventos de un archivo mediante Google, no envía
   correo a nadie y pregunta antes. Por MCP un agente recibe el texto `.ics` en la respuesta a través de `gcal_read`,
-  así que un perfil de solo lectura (`GCAL_READ_ONLY`) también puede exportar. Escribir un archivo con `--output`
+  así que un perfil de solo lectura (`WCGCAL_READ_ONLY`) también puede exportar. Escribir un archivo con `--output`
   queda en la línea de comandos, y el bloqueo de solo lectura lo rechaza.
 - **Feeds de calendario.** `calendars add <url> --title Holidays` sigue una dirección `.ics` publicada, como un
   calendario de festivos, el de una liga deportiva o el de un colega, como calendario de solo lectura junto a los de
@@ -145,7 +145,7 @@ Notas sobre la columna de `gcal`:
   Después de `--` ejecuta en su lugar tu propio programa para cada una, como una notificación de escritorio o un
   mensaje de Telegram, con el evento como JSON en su entrada estándar. No lo ejecuta ninguna shell, así que un
   título que escribió otra persona nunca llega a una línea de comandos. Ejecutar un programa está en `deny` hasta
-  que pongas `permissions.events.remind.hook allow`; `--yes` no lo levanta, `GCAL_READ_ONLY` lo rechaza y ninguna
+  que pongas `permissions.events.remind.hook allow`; `--yes` no lo levanta, `WCGCAL_READ_ONLY` lo rechaza y ninguna
   herramienta MCP ofrece la orden. `--dry-run` muestra de qué avisaría y no cambia nada.
   Un solo comando instala el temporizador en systemd, launchd o el Programador de tareas:
   `gcal personal schedule command reminders --every 5m -- events remind --due-within 10m -- /home/me/bin/meeting-reminder`;

@@ -120,7 +120,7 @@ Notes on the `gcal` column:
 - **iCalendar files.** `events export <query> --output week.ics` writes the events a list would show as an `.ics`
   file. `events import <calendar> <file.ics>` adds a file's events through Google, mails nobody, and asks first.
   Over MCP an agent gets the `.ics` text in the answer through `gcal_read`, so a read-only profile
-  (`GCAL_READ_ONLY`) can export too. Writing a file with `--output` stays on the command line, and the read-only
+  (`WCGCAL_READ_ONLY`) can export too. Writing a file with `--output` stays on the command line, and the read-only
   lock refuses it.
 - **Calendar feeds.** `calendars add <url> --title Holidays` follows a published `.ics` address, such as a holiday
   calendar, a sports schedule or a colleague's calendar, as a read-only calendar beside your Google ones. Google's API
@@ -136,7 +136,7 @@ Notes on the `gcal` column:
   program for each one instead, such as a desktop notification or a Telegram message, with the event as JSON on its
   standard input. No shell runs the program, so a title that someone else wrote never reaches a command line.
   Running a program is `deny` until you set `permissions.events.remind.hook allow`; `--yes` does not lift it,
-  `GCAL_READ_ONLY` refuses it, and no MCP tool offers the command. `--dry-run` shows what it would remind and
+  `WCGCAL_READ_ONLY` refuses it, and no MCP tool offers the command. `--dry-run` shows what it would remind and
   changes nothing. One command installs the timer on systemd, launchd or Task Scheduler:
   `gcal personal schedule command reminders --every 5m -- events remind --due-within 10m -- /home/me/bin/meeting-reminder`;
   `schedule list`, `run` and `remove` look after it. Installing it does not allow your program.

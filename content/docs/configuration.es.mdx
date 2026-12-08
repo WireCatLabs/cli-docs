@@ -100,8 +100,8 @@ tg work config show
 drive personal sync
 ```
 
-Indica el perfil en cada comando y petición al agente: `tg work …`, o `TG_PROFILE=work` para toda
-una sesión (`tg` lee `TG_PROFILE` y `max` lee `MAX_PROFILE`; `zm` usa el ajuste `account.profile`; `wcat` y `drive` no leen ninguna variable de perfil, así que indica el perfil en el comando). Nunca se elige un perfil por ti. Un
+Indica el perfil en cada comando y petición al agente: `tg work …`, o `WCTG_PROFILE=work` para toda
+una sesión (`tg` lee `WCTG_PROFILE` y `max` lee `WCMAX_PROFILE`; `zm` usa el ajuste `account.profile`; `wcat` y `drive` no leen ninguna variable de perfil, así que indica el perfil en el comando). Nunca se elige un perfil por ti. Un
 comando que necesita perfil y no lo indica se detiene con un error que lista los perfiles de este
 ordenador. `profiles.work` se aplica a ese
 perfil y `defaults` aporta valores ausentes. Un perfil no es otro usuario del SO: un agente con acceso
@@ -243,10 +243,10 @@ permitan lo que permitan los permisos guardados. Un cambio rechazado sale con el
 
 | Herramienta | Variable | Qué rechaza |
 |---|---|---|
-| tg, max | `TG_READ_ONLY=1`, `MAX_READ_ONLY=1` | Enviar y otros cambios; el agente puede leer y preparar el texto de la respuesta. |
-| Zoom | `ZM_READ_ONLY=1` | Cambios en Zoom, el acceso, la configuración y lo que añadiste; leer y sincronizar desde Zoom siguen funcionando. |
-| Google Drive | `DRIVE_READ_ONLY` (cualquier valor salvo `0` o vacío) | Cualquier cambio, en este ordenador o en Google, como `--read-only`. |
-| Google Calendar | `GCAL_READ_ONLY` (cualquier valor salvo `0` o vacío) | Cualquier cambio en Google Calendar y en la configuración; leer y `gcal sync` siguen funcionando. |
+| tg, max | `WCTG_READ_ONLY=1`, `WCMAX_READ_ONLY=1` | Enviar y otros cambios; el agente puede leer y preparar el texto de la respuesta. |
+| Zoom | `WCZM_READ_ONLY=1` | Cambios en Zoom, el acceso, la configuración y lo que añadiste; leer y sincronizar desde Zoom siguen funcionando. |
+| Google Drive | `WCDRIVE_READ_ONLY` (cualquier valor salvo `0` o vacío) | Cualquier cambio, en este ordenador o en Google, como `--read-only`. |
+| Google Calendar | `WCGCAL_READ_ONLY` (cualquier valor salvo `0` o vacío) | Cualquier cambio en Google Calendar y en la configuración; leer y `gcal sync` siguen funcionando. |
 | wcat | `WCAT_READ_ONLY` (cualquier valor salvo `0`) | Cualquier cambio; leer, `wcat sync` y el `tasks link` de un agente programado siguen funcionando. `wcat mcp serve` mantiene visibles los comandos de escritura, pero rechaza ejecutarlos. |
 
 ### Límites y reglas detalladas

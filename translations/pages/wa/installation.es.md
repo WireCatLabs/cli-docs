@@ -158,9 +158,9 @@ wa upgrade            # with the package manager that installed wa
 wa upgrade --check    # only say whether a newer version exists; installs nothing
 ```
 
-`upgrade` pregunta a npm, por lo que se rechaza `--offline` con el código de salida `2`. `upgrade --check` se ejecuta bajo `WA_READ_ONLY`; `upgrade` sin él no lo hace.
+`upgrade` pregunta a npm, por lo que se rechaza `--offline` con el código de salida `2`. `upgrade --check` se ejecuta bajo `WCWA_READ_ONLY`; `upgrade` sin él no lo hace.
 
-Después de una actualización, `wa upgrade` reinicia cada `serve` en ejecución en segundo plano, por lo que no sigue ejecutando el código anterior. El motor viene como paquete `wa`, por lo que se actualiza con él. Una vez al día, `wa` dice en stderr cuando existe una versión más nueva; `WA_NO_UPDATE_CHECK=1`, o `update_check: false` en la configuración, lo desactiva.
+Después de una actualización, `wa upgrade` reinicia cada `serve` en ejecución en segundo plano, por lo que no sigue ejecutando el código anterior. El motor viene como paquete `wa`, por lo que se actualiza con él. Una vez al día, `wa` dice en stderr cuando existe una versión más nueva; `WCWA_NO_UPDATE_CHECK=1`, o `update_check: false` en la configuración, lo desactiva.
 
 De fuente: `git pull && pnpm install && pnpm build && pnpm engine:build`.
 

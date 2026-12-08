@@ -94,7 +94,7 @@ Notas sobre la columna de `slk`:
 - **El grupo api.** `slk <profile> api` tiene un comando para cada método de la Slack Web API, cada uno con sus
   opciones y su ayuda. `slk api list` los nombra todos.
 - **Permitir, preguntar o rechazar.** Cada comando y cada método de la API tiene su clave, con `allow`, `ask`,
-  `readonly` o `deny` por perfil en [los ajustes](./configuration.md#permissions). `SLACK_READ_ONLY=1` rechaza
+  `readonly` o `deny` por perfil en [los ajustes](./configuration.md#permissions). `WCSLACK_READ_ONLY=1` rechaza
   cualquier escritura.
 - **Por MCP.** No hay nadie para responder a `ask`, así que `ask` deja seguir al agente. Cada escritura del agente
   queda en `runs list`. Para impedir escrituras, pon `permissions.api` en `readonly`, o un método en `deny`.
