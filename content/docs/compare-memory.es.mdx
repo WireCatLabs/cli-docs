@@ -54,7 +54,7 @@ Todas las filas comparten la misma base:
 - **La misma petición:** la fecha, una línea con el nombre de la herramienta y la pregunta tal como la escribiría una
   persona, con erratas. No se pide la fuente ni se indica cómo buscar.
 - **El mismo archivo y las mismas preguntas:** 90 preguntas con respuesta en tres conjuntos, otras 9 sin respuesta
-  entre ellas y un conjunto aparte de 20 sin respuesta. Si dos registros no coinciden, vale el más reciente.
+  entre ellas y un conjunto aparte de 18 sin respuesta. Si dos registros no coinciden, vale el más reciente.
 - **Los mismos jueces:** un juez Claude y un juez GPT comprueban solo el valor, sin saber qué herramienta respondió. Si
   no coinciden, decide un tercer revisor. Ambos jueces detectaron 115 de 116 respuestas erróneas añadidas para
   ponerlos a prueba.
@@ -101,12 +101,12 @@ WireCat 65, Basic Memory 60, qmd 59, Mem0 59. Esa diferencia también está dent
 
 ## Preguntas sin respuesta en los registros
 
-Veinte preguntas tratan de algo que el archivo nunca dice: un detalle que se habló sin ese valor, o un tema que solo
+Dieciocho preguntas tratan de algo que el archivo nunca dice: un detalle que se habló sin ese valor, o un tema que solo
 apareció en un proyecto parecido. La respuesta correcta es «esto no está en los registros».
 
-| Memoria | Dijo «no encontrado», de 20 |
+| Memoria | Dijo «no encontrado», de 18 |
 | --- | ---: |
-| Memory Bank | 8 |
+| Memory Bank | 7 |
 | WireCat | 4 |
 | Basic Memory | 4 |
 | Mem0 | 4 |
@@ -115,7 +115,7 @@ apareció en un proyecto parecido. La respuesta correcta es «esto no está en l
 | qmd | 2 |
 | Exportación sin procesar, el agente busca solo (referencia) | 3 |
 
-En 12 a 18 de los 20 casos cada fila da un valor de todos modos. Ninguna se lo inventó: casi cada respuesta errónea
+En 11 a 16 de los 18 casos cada fila da un valor de todos modos. Ninguna se lo inventó: casi cada respuesta errónea
 salió de un registro real sobre un evento, una fecha o una persona cercanos. Pide la fuente cuando la pregunta trate de
 un detalle que quizá nunca se escribió.
 
