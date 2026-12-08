@@ -7,6 +7,7 @@ import { notifyCopyFeedback } from "@/lib/copy-feedback"
 import { detectOs } from "@/lib/desktop-releases"
 import { bindDisclosureMenus } from "@/lib/disclosure-menus"
 import { downloadWords } from "@/lib/download"
+import { bindHubHome, playBrandIntro } from "@/lib/hub-home"
 import { prepareInstallationButton } from "@/lib/installation-command"
 import { bindScreenshotLightbox } from "@/lib/screenshot-lightbox"
 import { searchDemo } from "@/lib/search-playground/engine"
@@ -88,9 +89,10 @@ export function Editorial({ html, lang, className }: { html: string; lang: strin
     closeMenu()
     const controls = header?.querySelector<HTMLElement>(".public-site-controls")
     const links = header?.querySelector<HTMLElement>(".public-site-menu")
-    const connect = controls?.querySelector<HTMLElement>("[data-connect]")
+    const download = controls?.querySelector<HTMLElement>(".header-download")
+    playBrandIntro(header?.querySelector<HTMLElement>(".site-brand"))
     const fitHeader = () => {
-      if (!header || !controls || !links || !menuToggle || !connect) return
+      if (!header || !controls || !links || !menuToggle || !download) return
       const width = (element: Element | null | undefined) => element?.getBoundingClientRect().width ?? 0
       const gap = Number.parseFloat(getComputedStyle(header).columnGap) || 0
       const controlGap = Number.parseFloat(getComputedStyle(controls).columnGap) || 0
@@ -102,19 +104,19 @@ export function Editorial({ html, lang, className }: { html: string; lang: strin
       const brandWidth = width(header.querySelector(".brand"))
       const languageWidth = width(controls.querySelector(".editorial-language summary"))
       const themeWidth = width(controls.querySelector(".theme-switch"))
-      const connectWidth = width(connect.querySelector("summary"))
+      const downloadWidth = width(download)
       const available = header.clientWidth
-      const controlsWidth = languageWidth + themeWidth + connectWidth + controlGap * 2
+      const controlsWidth = languageWidth + themeWidth + downloadWidth + controlGap * 2
       const collapsed = brandWidth + linkWidth + controlsWidth + gap * 2 > available
       header.classList.toggle("text-menu-collapsed", collapsed)
-      const moveConnect = collapsed && brandWidth + controlsWidth + 44 + gap * 2 > available
-      header.classList.toggle("connect-in-menu", moveConnect)
-      const parent = moveConnect ? links : controls
-      if (connect.parentElement !== parent) parent.append(connect)
+      const moveDownload = collapsed && brandWidth + controlsWidth + 44 + gap * 2 > available
+      header.classList.toggle("download-in-menu", moveDownload)
+      const parent = moveDownload ? links : controls
+      if (download.parentElement !== parent) parent.append(download)
       if (!collapsed) closeMenu()
     }
     const headerObserver = new ResizeObserver(fitHeader)
-    if (header && controls && links && connect) {
+    if (header && controls && links && download) {
       headerObserver.observe(header)
       fitHeader()
       document.fonts.ready.then(() => {
@@ -191,14 +193,14 @@ export function Editorial({ html, lang, className }: { html: string; lang: strin
         ? ("footer" as const)
         : element.closest(".site-header")
           ? ("header" as const)
-          : element.closest(".setup")
+          : element.closest(".setup, .hub-start")
             ? ("closing" as const)
             : ("hero" as const)
     for (const button of all<HTMLButtonElement>("[data-copy]")) {
       prepareInstallationButton(button)
       copyLabels.set(button, button.getAttribute("aria-label"))
     }
-    for (const code of all<HTMLElement>("pre,code")) if (!code.closest(".cli-picker")) code.tabIndex = 0
+    for (const code of all<HTMLElement>("pre,code")) if (!code.closest(".cli-picker, [data-pick]")) code.tabIndex = 0
     const pickerList = (picker: Element) => picker.querySelector<HTMLElement>(".cli-picker-list")
     const pickerButton = (picker: Element) => picker.querySelector<HTMLButtonElement>(".cli-picker-button")
     const closePicker = (picker: Element, focus = false) => {
@@ -437,6 +439,7 @@ export function Editorial({ html, lang, className }: { html: string; lang: strin
           button.origin === location.origin &&
           !button.target &&
           !button.hasAttribute("download") &&
+          !(button.pathname === location.pathname && button.hash) &&
           !/\.(?:txt|md|json|pdf|zip|png|svg)$/.test(button.pathname) &&
           event instanceof MouseEvent &&
           event.button === 0 &&
@@ -547,6 +550,7 @@ export function Editorial({ html, lang, className }: { html: string; lang: strin
     )
     bindDisclosureMenus(root, "[data-connect],[data-language-switcher]", signal)
     bindScreenshotLightbox(root, downloadWords(lang).gallery, signal)
+    bindHubHome(root, signal)
     const parameters = new URL(location.href)
     const initialScenario = all<HTMLElement>("[data-hero-case]").find(
       (b) => b.dataset.heroCase === parameters.searchParams.get("scenario"),

@@ -1,3 +1,4 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: Shell rules override the exported editorial cascade by order, not by selector shape. */
 .wirecat-editorial .about-project-card dd a {
   display: inline-flex;
   align-items: center;
@@ -274,4 +275,439 @@ html.dark .wirecat-editorial .footer-host .theme-moon {
 }
 .wirecat-editorial .footer-host .foot-consent[hidden] {
   display: none;
+}
+
+/* Shared tokens of the h1-hub design (design/homepage-first-job/c-blocks), used by the header, the home and the footer. */
+.wirecat-editorial {
+  --h-ink: #000;
+  --h-charcoal: #525252;
+  --h-body: #5f5f5f;
+  --h-mute: #737373;
+  --h-canvas: #fff;
+  --h-soft: #fafafa;
+  --h-hairline: #e5e5e5;
+  --h-hairline-strong: #d4d4d4;
+  --h-dark: #171717;
+  --h-brand: #2f37d9;
+  --h-brand-tint: #eef0fd;
+  --h-brand-ink: #2f37d9;
+  --h-focus: rgba(75, 83, 240, 0.55);
+  --h-t-search: #9fc9a2;
+  --h-t-read: #9fbbe0;
+  --h-t-done: #e2b77a;
+  --h-display: "Onest", ui-rounded, system-ui, sans-serif;
+  --h-sans: "WireCat Inter", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --h-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --h-r-sm: 4px;
+  --h-r-md: 6px;
+  --h-r-lg: 8px;
+  --h-r-pill: 9999px;
+  --h-dur: 0.2s;
+  --h-ease: ease-out;
+  --h-raised: #fff;
+  --h-menu-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 8px 20px -6px rgba(0, 0, 0, 0.14);
+}
+html.dark .wirecat-editorial {
+  --h-ink: #fafafa;
+  --h-charcoal: #d4d4d4;
+  --h-body: #a3a3a3;
+  --h-mute: #8f8f8f;
+  --h-canvas: #0a0a0a;
+  --h-soft: #151515;
+  --h-hairline: #262626;
+  --h-hairline-strong: #333;
+  --h-dark: #1c1c1c;
+  --h-brand: #4b53f0;
+  --h-brand-tint: #171a3a;
+  --h-brand-ink: #8f95ff;
+  --h-t-search: #2f4a32;
+  --h-t-read: #2c3f5a;
+  --h-t-done: #5a4220;
+  --h-raised: #171717;
+  --h-menu-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 24px -6px rgba(0, 0, 0, 0.6);
+}
+html:has(.hub-home) .wirecat-editorial {
+  --bg: var(--h-canvas);
+  --paper: var(--h-canvas);
+  --line: var(--h-hairline);
+  --ink: var(--h-ink);
+}
+html:has(.hub-home) .wirecat-editorial.public-site::before {
+  display: none;
+}
+
+/* One button style for every pill: the secondary one changes only its border on hover. */
+.wirecat-editorial .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--h-r-pill);
+  font: 500 14px / 1 var(--h-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--h-dur) var(--h-ease),
+    border-color var(--h-dur) var(--h-ease),
+    color var(--h-dur) var(--h-ease),
+    transform var(--h-dur) var(--h-ease),
+    box-shadow var(--h-dur) var(--h-ease);
+}
+.wirecat-editorial .pill:focus-visible {
+  outline: 3px solid var(--h-focus);
+  outline-offset: 2px;
+}
+.wirecat-editorial .pill:is(:hover, :focus-visible) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.45);
+}
+.wirecat-editorial .pill:active {
+  transform: none;
+  box-shadow: none;
+}
+.wirecat-editorial .pill.pill-primary {
+  background: var(--h-ink);
+  color: var(--h-canvas);
+}
+.wirecat-editorial .pill.pill-primary:is(:hover, :focus-visible) {
+  background: #262626;
+}
+html.dark .wirecat-editorial .pill.pill-primary:is(:hover, :focus-visible) {
+  background: #d4d4d4;
+}
+.wirecat-editorial .pill.pill-secondary {
+  border-color: var(--h-hairline-strong);
+  background: var(--h-canvas);
+  color: var(--h-ink);
+}
+.wirecat-editorial .pill.pill-secondary:is(:hover, :focus-visible) {
+  border-color: var(--h-ink);
+}
+.wirecat-editorial .pill-sm {
+  height: 34px;
+  padding: 0 16px;
+}
+.wirecat-editorial .gh-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.wirecat-editorial .gh-link svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  stroke: none;
+  transition: transform var(--h-dur) var(--h-ease);
+}
+.wirecat-editorial .gh-link:is(:hover, :focus-visible) svg {
+  transform: translateY(-1px);
+}
+
+/* Header */
+.wirecat-editorial.public-site .site-header.wrap {
+  width: auto;
+  max-width: 1200px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 0 32px;
+  gap: 28px;
+  font-family: var(--h-sans);
+}
+.wirecat-editorial .site-header .brand {
+  gap: 8px;
+  color: var(--h-ink);
+  text-decoration: none;
+}
+.wirecat-editorial .site-header .brand .wirecat-logo-mark {
+  width: 28px;
+  height: 28px;
+}
+.wirecat-editorial .site-header .brand .wirecat-logo-word {
+  width: 104px;
+  height: 24px;
+}
+.wirecat-editorial .site-header > .public-site-menu {
+  margin-left: 8px;
+  gap: 22px;
+}
+.wirecat-editorial.public-site .site-header > .public-site-menu > a {
+  font: 500 14px / 1.4 var(--h-sans);
+  color: var(--h-charcoal);
+  text-decoration: none;
+  transition: color var(--h-dur) var(--h-ease);
+}
+.wirecat-editorial.public-site .site-header > .public-site-menu > a:is(:hover, :focus-visible) {
+  color: var(--h-ink);
+}
+.wirecat-editorial .site-header > .public-site-controls {
+  margin-left: auto;
+  gap: 10px;
+  font-size: 14px;
+}
+.wirecat-editorial .site-header .theme-switch {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: var(--h-r-md);
+  background: transparent;
+  color: var(--h-charcoal);
+  transition:
+    color var(--h-dur) var(--h-ease),
+    background-color var(--h-dur) var(--h-ease);
+}
+.wirecat-editorial .site-header .theme-switch:is(:hover, :focus-visible) {
+  background: var(--h-soft);
+  color: var(--h-ink);
+}
+.wirecat-editorial .site-header.text-menu-collapsed > .public-site-menu {
+  margin-left: 0;
+  background: var(--h-raised);
+  border-color: var(--h-hairline);
+  box-shadow: var(--h-menu-shadow);
+}
+.wirecat-editorial .site-header.download-in-menu > .public-site-menu .header-download {
+  align-self: stretch;
+  justify-content: center;
+}
+@media (max-width: 760px) {
+  .wirecat-editorial.public-site .site-header.wrap {
+    min-height: 56px;
+    padding: 0 18px;
+    gap: 10px;
+  }
+  .wirecat-editorial .site-header .brand .wirecat-logo-mark {
+    width: 26px;
+    height: 26px;
+  }
+  .wirecat-editorial .site-header .brand .wirecat-logo-word {
+    width: 95px;
+    height: 22px;
+  }
+}
+
+/* Language menu: plain trigger, the current language carries a check. */
+.wirecat-editorial .language-switcher[data-language-switcher] > summary {
+  min-height: 34px;
+  height: 34px;
+  padding: 0 10px;
+  gap: 6px;
+  border: 0;
+  border-radius: var(--h-r-md);
+  background: transparent;
+  color: var(--h-charcoal);
+  font: 500 14px / 1 var(--h-sans);
+  transition:
+    color var(--h-dur) var(--h-ease),
+    background-color var(--h-dur) var(--h-ease);
+}
+.wirecat-editorial .language-switcher[data-language-switcher] > summary:is(:hover, :focus-visible),
+.wirecat-editorial .language-switcher[data-language-switcher][open] > summary {
+  background: var(--h-soft);
+  color: var(--h-ink);
+}
+.wirecat-editorial .language-switcher .language-chevron {
+  transition: transform var(--h-dur) var(--h-ease);
+}
+.wirecat-editorial .language-switcher[open] .language-chevron {
+  transform: rotate(180deg);
+}
+.wirecat-editorial .language-switcher[data-language-switcher] > .language-options {
+  min-width: 176px;
+  padding: 4px;
+  gap: 2px;
+  border-color: var(--h-hairline);
+  border-radius: var(--h-r-lg);
+  background: var(--h-raised);
+  box-shadow: var(--h-menu-shadow);
+  font-family: var(--h-sans);
+}
+.wirecat-editorial .language-switcher .language-options a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--h-r-sm);
+  color: var(--h-charcoal);
+  transition:
+    color var(--h-dur) var(--h-ease),
+    background-color var(--h-dur) var(--h-ease);
+}
+.wirecat-editorial .language-switcher .language-options a:is(:hover, :focus-visible) {
+  background: var(--h-soft);
+  color: var(--h-ink);
+}
+.wirecat-editorial .language-switcher .language-options a[aria-current="page"] {
+  color: var(--h-ink);
+  font-weight: 500;
+}
+.wirecat-editorial .language-switcher .language-options a[aria-current="page"]::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: var(--h-brand);
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+html.dark .wirecat-editorial .language-switcher .language-options a[aria-current="page"]::after {
+  background: var(--h-brand-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wirecat-editorial .pill:is(:hover, :focus-visible),
+  .wirecat-editorial .gh-link:is(:hover, :focus-visible) svg {
+    transform: none;
+  }
+}
+
+/* Footer in the h1-hub design: one width with the header, Inter, black download pill. */
+.wirecat-editorial .footer-host .site-footer-shell {
+  padding-block-start: 88px;
+}
+.wirecat-editorial .footer-host footer.site {
+  padding: 0;
+  border-top: 1px solid var(--h-hairline);
+  background: transparent;
+  color: var(--h-body);
+  font: 400 14px / 1.5 var(--h-sans);
+}
+.wirecat-editorial .footer-host footer.site > .wrap {
+  width: auto;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.wirecat-editorial .footer-host footer.site .foot {
+  grid-template-columns: 1.4fr repeat(4, 1fr);
+  gap: 40px 32px;
+  padding: 56px 0 48px;
+}
+.wirecat-editorial .footer-host footer.site .foot-brand p {
+  max-width: 34ch;
+  margin: 18px 0;
+  color: var(--h-body);
+  line-height: 1.6;
+}
+.wirecat-editorial .footer-host footer.site .foot h2 {
+  margin-bottom: 16px;
+  color: var(--h-ink);
+  font: 600 13px / 1.4 var(--h-sans);
+}
+.wirecat-editorial .footer-host footer.site .foot ul {
+  display: grid;
+  gap: 12px;
+}
+.wirecat-editorial .footer-host footer.site .foot a {
+  min-height: 0;
+  color: var(--h-body);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color var(--h-dur) var(--h-ease);
+}
+.wirecat-editorial .footer-host footer.site .foot a:is(:hover, :focus-visible) {
+  color: var(--h-ink);
+}
+.wirecat-editorial .footer-host .footer-install {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin: 0;
+  padding: 24px 0;
+  border: 0;
+  border-top: 1px solid var(--h-hairline);
+  border-radius: 0;
+  background: transparent;
+}
+.wirecat-editorial .footer-host .footer-install-label {
+  color: var(--h-ink);
+  font: 500 16px / 1.4 var(--h-display);
+}
+.wirecat-editorial .footer-host .footer-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+.wirecat-editorial .footer-host a.footer-download-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--h-r-pill);
+  background: var(--h-ink);
+  color: var(--h-canvas);
+  font: 500 14px / 1 var(--h-sans);
+  box-shadow: none;
+  transition:
+    background-color var(--h-dur) var(--h-ease),
+    transform var(--h-dur) var(--h-ease),
+    box-shadow var(--h-dur) var(--h-ease);
+}
+.wirecat-editorial .footer-host a.footer-download-button:is(:hover, :focus-visible) {
+  background: #262626;
+  color: var(--h-canvas);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.45);
+}
+html.dark .wirecat-editorial .footer-host a.footer-download-button:is(:hover, :focus-visible) {
+  background: #d4d4d4;
+}
+.wirecat-editorial .footer-host a.footer-download-button svg {
+  width: 16px;
+  height: 16px;
+}
+.wirecat-editorial .footer-host .footer-download-other {
+  color: var(--h-body);
+  font-size: 14px;
+}
+.wirecat-editorial .footer-host .foot-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 20px 0 40px;
+  border-top: 1px solid var(--h-hairline);
+  color: var(--h-mute);
+  font-size: 13px;
+}
+.wirecat-editorial .footer-host .foot-bottom a {
+  color: var(--h-mute);
+}
+@media (max-width: 1100px) {
+  .wirecat-editorial .footer-host footer.site .foot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wirecat-editorial .footer-host footer.site .foot-brand {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 760px) {
+  .wirecat-editorial .footer-host .site-footer-shell {
+    padding-block-start: 56px;
+  }
+  .wirecat-editorial .footer-host footer.site > .wrap {
+    padding: 0 18px;
+  }
+  .wirecat-editorial .footer-host footer.site .foot {
+    gap: 32px 20px;
+    padding: 40px 0 32px;
+  }
+  .wirecat-editorial .footer-host .footer-download,
+  .wirecat-editorial .footer-host a.footer-download-button {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 360px) {
+  .wirecat-editorial .footer-host footer.site .foot {
+    grid-template-columns: 1fr;
+  }
 }

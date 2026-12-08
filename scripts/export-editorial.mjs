@@ -26,6 +26,19 @@ const ui = {
   },
   es: { language: "Idioma", skip: "Ir al contenido", title: "WireCat", features: "Funciones", examples: "Ejemplos" },
 }
+// Docs headings are slugged in each language; these anchors have no shared id.
+const anchors = {
+  ru: {
+    "#where-your-information-goes": "#куда-попадает-информация",
+    "#another-agent": "#другой-агент",
+    "#cursor-and-claude-desktop": "#cursor-и-claude-desktop",
+  },
+  es: {
+    "#where-your-information-goes": "#adónde-va-tu-información",
+    "#another-agent": "#otro-agente",
+    "#cursor-and-claude-desktop": "#cursor-y-claude-desktop",
+  },
+}
 for (const lang of ["en", "ru", "es"]) {
   const dict = lang === "en" ? {} : locales[lang]
   const text = (value) => {
@@ -37,6 +50,7 @@ for (const lang of ["en", "ru", "es"]) {
     // MAX is offered only to Russian readers at the top of the page; everywhere else it stays.
     let html = original
       .replace(/<!--ru-only-->([\s\S]*?)<!--\/ru-only-->/g, (_, kept) => (lang === "ru" ? kept : ""))
+      .replace(/<!--not-ru-->([\s\S]*?)<!--\/not-ru-->/g, (_, kept) => (lang === "ru" ? "" : kept))
       .replace(/<nav[^>]*class="[^"]*compact-compare-nav[^>]*>[\s\S]*?<\/nav>/, "")
     const setupPrompt = escapeHtml(wordsFor(lang).onboarding.prompt("tg", "@wirecat/tg-cli"))
     html = html
@@ -79,7 +93,7 @@ for (const lang of ["en", "ru", "es"]) {
       )
     html = html.replace(
       /href="(https:\/\/wirecat\.dev)?\/(en|ru|es)\/([^"#]*)([^"]*)"/g,
-      (_, _origin, _locale, path, rest) => `href="/${lang}/${path}${rest}"`,
+      (_, _origin, _locale, path, rest) => `href="/${lang}/${path}${anchors[lang]?.[rest] ?? rest}"`,
     )
     html = html.replace(
       /href="\/(landing|features-roles|features|examples)([?][^"]*)?"/g,
@@ -147,26 +161,28 @@ for (const lang of ["en", "ru", "es"]) {
       )
     )
       throw Error(`Private link in ${kind}/${lang}`)
-    // Keep the animated underline on the label, leaving adjacent icons untouched.
-    html = html.replace(/(<a\b[^>]*>)([\s\S]*?)(<\/a>)/g, (_, open, body, close) => {
-      if (/class="[^"]*\b(?:button|brand|wirecat-brand|skip)\b/.test(open)) return open + body + close
-      const label = body.replace(/<svg\b[\s\S]*?<\/svg>/g, "").trim()
-      if (!label || label.includes("<")) return open + body + close
-      const link = /class="/.test(open)
-        ? open.replace('class="', 'class="animated-text-link ')
-        : open.replace("<a", '<a class="animated-text-link"')
-      return link + body.replace(label, `<span class="link-label">${label}</span>`) + close
-    })
+    // Keep the animated underline on the label, leaving adjacent icons untouched. The hub home styles its own links.
+    const underline = (part) =>
+      part.replace(/(<a\b[^>]*>)([\s\S]*?)(<\/a>)/g, (_, open, body, close) => {
+        if (/class="[^"]*\b(?:button|brand|wirecat-brand|skip|pill)\b/.test(open)) return open + body + close
+        const label = body.replace(/<svg\b[\s\S]*?<\/svg>/g, "").trim()
+        if (!label || label.includes("<")) return open + body + close
+        const link = /class="/.test(open)
+          ? open.replace('class="', 'class="animated-text-link ')
+          : open.replace("<a", '<a class="animated-text-link"')
+        return link + body.replace(label, `<span class="link-label">${label}</span>`) + close
+      })
+    const [before, hubHome = "", after = ""] = html.split(/(<main id="main" class="hub-home"[\s\S]*?<\/main>)/)
+    html = underline(before) + hubHome + underline(after)
     pages[kind] = `<a class="skip" href="#main">${ui[lang].skip}</a>${html}`
   }
   pages.header = pages.home
     .match(/<header class="wrap site-header"[\s\S]*?<\/header>/)[0]
-    .replace(/<a\b[^>]*href="\/(?:en|ru|es)\/(?:features|examples)"[^>]*>[\s\S]*?<\/a>/g, "")
     .replace(
       '<nav aria-label="Site navigation">',
       '<nav class="public-site-menu" id="public-site-menu" aria-label="Site navigation">',
     )
-    .replace('<a class="brand"', '<a class="brand site-brand"')
+    .replace('<a class="brand"', '<a class="brand site-brand wirecat-brand"')
     .replace(
       '<details class="language-switcher editorial-language" data-language-switcher>',
       '</nav><div class="public-site-controls"><details class="language-switcher editorial-language" data-language-switcher>',
@@ -204,7 +220,7 @@ const files = [
   "interactions.css",
   "home-lines.css",
   "headline-glow.css",
-  "first-job.css",
+  "hub-home.css",
 ]
 const combined = postcss.parse(
   (await Promise.all(files.map((name) => readFile(new URL(name, sourceDir), "utf8")))).join("\n"),
