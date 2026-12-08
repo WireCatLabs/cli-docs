@@ -33,7 +33,7 @@ const collection = defineCollections({
 })
 
 type Entry = (typeof collection.entries)[number]
-type CoverImage = { src: string; width: number; height: number }
+type CoverImage = { src: string; width: number; height: number; small?: string }
 
 export type BlogPost = Omit<Entry, "cover"> & {
   slug: string
@@ -50,6 +50,10 @@ export const blogPath = (lang: string, ...rest: string[]) => [`/${lang}/blog`, .
 export const blogMarkdownPath = (lang: string, slug?: string) =>
   ["/llms.mdx/blog", lang, ...(slug ? [slug] : []), "content.md"].join("/")
 /** The post's cover, one picture for every language; a post without one (a draft) gets a generated title card. */
+/** srcset and sizes for a cover shown at most `width` CSS pixels wide. */
+export const coverSources = (cover: CoverImage, sizes: string) =>
+  cover.small ? { srcSet: `${cover.small} 800w, ${cover.src} ${cover.width}w`, sizes } : {}
+
 export const blogSocialImage = (post: Pick<BlogPost, "lang" | "slug" | "coverImage">) =>
   post.coverImage
     ? { pathname: post.coverImage.src, width: post.coverImage.width, height: post.coverImage.height }
@@ -69,12 +73,16 @@ const all: BlogPost[] = collection.entries
       0,
     )
     const cover = entry._exports.cover as CoverImage | string | undefined
+    const small = entry._exports.coverSmall as { src: string } | string | undefined
     return {
       ...entry,
       slug,
       lang: lang as BlogLocale,
       url: blogPath(lang, slug),
-      coverImage: typeof cover === "string" ? { src: cover, width: 1600, height: 900 } : cover,
+      coverImage: cover && {
+        ...(typeof cover === "string" ? { src: cover, width: 1600, height: 900 } : cover),
+        small: typeof small === "string" ? small : small?.src,
+      },
       minutes: Math.max(1, Math.round(words / wordsPerMinute)),
     }
   })

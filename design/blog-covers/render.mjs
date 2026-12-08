@@ -1,5 +1,6 @@
 // node design/blog-covers/render.mjs [slug ...]
-// Renders content/blog/<slug>/cover.jpg for every row of covers.json (or only the slugs given).
+// Renders content/blog/<slug>/cover.jpg and its 800px cover-800.webp for every row of covers.json
+// (or only the slugs given).
 import { createRequire } from "node:module"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
@@ -32,6 +33,7 @@ for (const row of todo) {
     jpg = await sharp(png).jpeg({ quality, mozjpeg: true }).toBuffer()
   }
   await sharp(jpg).toFile(out)
+  await sharp(png).resize(800).webp({ quality: 78 }).toFile(out.replace(/\.jpg$/, "-800.webp"))
   console.log(`${row.slug} ${Math.round(jpg.length / 1024)} KB q${quality}${warnings.length ? ` WARN ${warnings}` : ""}`)
 }
 await browser.close()

@@ -1,7 +1,15 @@
 import { ArrowLeft, ArrowRight, Hash, MessagesSquare, Rss, Search, Sparkles } from "lucide-react"
 import Link from "next/link"
 import type { ComponentProps } from "react"
-import { adjacentPosts, type BlogPost, blogPath, blogPostLocales, blogTag, relatedPosts } from "@/lib/blog"
+import {
+  adjacentPosts,
+  type BlogPost,
+  blogPath,
+  blogPostLocales,
+  blogTag,
+  coverSources,
+  relatedPosts,
+} from "@/lib/blog"
 import { blogWords } from "@/lib/blog-words"
 import siteConfig from "@/site.config.json"
 import { AuthorByline, AuthorCard } from "./blog-author"
@@ -129,6 +137,7 @@ export function BlogPostPage({ lang, post }: { lang: string; post: BlogPost }) {
           {/* biome-ignore lint/performance/noImgElement: The static export has no image optimisation server. */}
           <img
             src={post.coverImage.src}
+            {...coverSources(post.coverImage, "(max-width: 44rem) 100vw, 720px")}
             width={post.coverImage.width}
             height={post.coverImage.height}
             alt={post.coverAlt ?? ""}
