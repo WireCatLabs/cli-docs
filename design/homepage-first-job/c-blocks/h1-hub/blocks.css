@@ -477,3 +477,29 @@ html.lb-lock { overflow: hidden; scrollbar-gutter: stable; }
   .lb-prev { left: calc(50% - 56px); }
   .lb-next { right: calc(50% - 56px); }
 }
+
+/* Hub flow: pulses run from the sources into WireCat, then out to the agents */
+.hub-lines path.flow { stroke: var(--brand); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: .2 1.4; stroke-dashoffset: -1.2; opacity: 0; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--brand) 55%, transparent)); }
+.hub-mid { isolation: isolate; }
+.hub-mid .hub-ring { position: relative; }
+.hub-mid .hub-ring::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--brand); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hub-lines path.flow { animation: hub-flow 5.6s cubic-bezier(.45, 0, .25, 1) infinite; animation-delay: var(--fd, 0s); }
+  @keyframes hub-flow {
+    0% { stroke-dashoffset: -1.2; opacity: 0; }
+    6% { opacity: 1; }
+    40% { opacity: 1; }
+    46%, 100% { stroke-dashoffset: .22; opacity: 0; }
+  }
+  .hub-mid .hub-ring::after { animation: hub-breathe 2.8s ease-out infinite; animation-delay: 1.6s; }
+  @keyframes hub-breathe {
+    0% { transform: scale(1); opacity: .8; }
+    70%, 100% { transform: scale(1.55); opacity: 0; }
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .hub-mid::before, .hub-mid::after { background: linear-gradient(to bottom, var(--hairline-strong) 0 100%), linear-gradient(to bottom, transparent, var(--brand), transparent); background-size: 100% 100%, 100% 10px; background-repeat: no-repeat; background-blend-mode: normal; animation: hub-drip 2.4s linear infinite; }
+  .hub-mid::before { background-image: linear-gradient(to bottom, transparent, var(--brand), transparent), linear-gradient(var(--hairline-strong), var(--hairline-strong)); background-size: 100% 10px, 100% 100%; }
+  .hub-mid::after { background-image: linear-gradient(to bottom, transparent, var(--brand), transparent), linear-gradient(var(--hairline-strong), var(--hairline-strong)); background-size: 100% 10px, 100% 100%; animation-delay: 1.2s; }
+  @keyframes hub-drip { from { background-position: 0 -10px, 0 0; } to { background-position: 0 26px, 0 0; } }
+}

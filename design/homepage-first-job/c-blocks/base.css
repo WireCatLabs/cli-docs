@@ -220,8 +220,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .pill-primary { background: var(--ink); color: var(--canvas); }
 .pill-primary:is(:hover, :focus-visible) { background: #262626; }
 .pill-secondary { border: 1px solid var(--hairline-strong); color: var(--ink); background: var(--canvas); }
-.pill-secondary:is(:hover, :focus-visible) { border-color: var(--ink); background: var(--soft); }
-.nav-right .pill-secondary:is(:hover, :focus-visible) { background: var(--ink); color: var(--canvas); }
+.pill-secondary:is(:hover, :focus-visible) { border-color: var(--ink); }
 .pill-sm { height: 34px; padding: 0 16px; }
 @media (prefers-color-scheme: dark) { .pill-primary:is(:hover, :focus-visible) { background: #d4d4d4; } }
 

@@ -152,3 +152,17 @@ document.querySelectorAll("[data-lightbox]").forEach((group) => {
     else if (dy > 80 && Math.abs(dy) > Math.abs(dx)) shut()
   })
 })
+
+const hubFlow = () => {
+  const sources = [...document.querySelectorAll(".hub-lines.l-s path:not(.flow)")]
+  const agents = [...document.querySelectorAll(".hub-lines.l-a path:not(.flow)")]
+  const add = (path, delay) => {
+    const flow = path.cloneNode()
+    flow.classList.add("flow")
+    flow.style.setProperty("--fd", `${delay.toFixed(2)}s`)
+    path.after(flow)
+  }
+  sources.forEach((path, i) => add(path, 1 + i * 1.4))
+  agents.forEach((path, i) => add(path, 2.6 + ((i * 3) % agents.length) * 0.8))
+}
+hubFlow()
