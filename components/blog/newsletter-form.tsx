@@ -76,10 +76,19 @@ export function NewsletterForm({
         <p role="status">{words.done}</p>
       ) : (
         <form onSubmit={submit}>
-          <label htmlFor="blog-newsletter-email">{words.label}</label>
+          <label className="ps-label" htmlFor="blog-newsletter-email">
+            {words.label}
+          </label>
           <div>
-            <input id="blog-newsletter-email" name="email" type="email" autoComplete="email" required />
-            <button type="submit" disabled={state === "sending" || !token}>
+            <input
+              className="ps-input"
+              id="blog-newsletter-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+            />
+            <button className="pill pill-primary" type="submit" disabled={state === "sending" || !token}>
               {state === "sending" ? words.sending : words.submit}
             </button>
           </div>

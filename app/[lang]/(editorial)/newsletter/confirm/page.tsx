@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { NewsletterConfirm } from "@/components/blog/newsletter-confirm"
+import { PageIntro, PageShell } from "@/components/page-shell"
 import { blogPath } from "@/lib/blog"
 import { blogWords } from "@/lib/blog-words"
 import { i18n } from "@/lib/i18n"
@@ -27,12 +28,10 @@ export default async function NewsletterConfirmPage({ params }: Props) {
   const { lang } = await params
   const words = blogWords(lang).newsletter.confirm
   return (
-    <div className="wirecat-blog">
-      <main id="main" className="wrap blog-page">
-        <h1>{words.title}</h1>
-        <NewsletterConfirm lang={lang} apiUrl={siteConfig.newsletter.apiUrl} blogHref={blogPath(lang)} />
-      </main>
-    </div>
+    <PageShell className="wirecat-blog">
+      <PageIntro title={words.title} />
+      <NewsletterConfirm lang={lang} apiUrl={siteConfig.newsletter.apiUrl} blogHref={blogPath(lang)} />
+    </PageShell>
   )
 }
 
