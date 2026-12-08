@@ -60,14 +60,19 @@ export function Editorial({ html, lang, className }: { html: string; lang: strin
       const controlGap = Number.parseFloat(getComputedStyle(controls).columnGap) || 0
       const linkGap = 20
       const anchors = [...links.querySelectorAll<HTMLAnchorElement>(":scope > a:not(.header-download)")]
+      const inline = (element: Element) => {
+        const style = getComputedStyle(element)
+        return Number.parseFloat(style.paddingLeft) + Number.parseFloat(style.paddingRight)
+      }
       const linkWidth =
         anchors.reduce((sum, anchor) => sum + width(anchor.querySelector(".link-label") ?? anchor), 0) +
-        linkGap * Math.max(0, anchors.length - 1)
+        linkGap * Math.max(0, anchors.length - 1) +
+        inline(links)
       const brandWidth = width(header.querySelector(".brand"))
       const languageWidth = width(controls.querySelector(".editorial-language summary"))
       const themeWidth = width(controls.querySelector(".theme-switch"))
       const downloadWidth = width(download)
-      const available = header.clientWidth
+      const available = header.clientWidth - inline(header)
       const controlsWidth = languageWidth + themeWidth + downloadWidth + controlGap * 2
       const collapsed = brandWidth + linkWidth + controlsWidth + gap * 2 > available
       header.classList.toggle("text-menu-collapsed", collapsed)
