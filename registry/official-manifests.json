@@ -157,8 +157,8 @@
     }
   },
   "b24": {
-    "version": "0.36.7",
-    "manifestSha256": "1b5b92008c6bb2aad40fac8bee0b14aff013190f233c6f066e3b5f5523e039e8",
+    "version": "0.36.8",
+    "manifestSha256": "e87b45ccb9c3eb87601ca198a484411d1511a0addfbdd72e8a62a5f3d856b78e",
     "bin": "wcat-b24",
     "bins": ["b24", "wcat-b24"],
     "desktop": {
@@ -322,8 +322,8 @@
     }
   },
   "files": {
-    "version": "0.6.10",
-    "manifestSha256": "29d43cecc162a223fd1bd4328a14e69c7f285ef81355bc77cb4fbcabe8824add",
+    "version": "0.6.11",
+    "manifestSha256": "ed4709a82c043f09dc15f0657dfdd8171239d59ef890b38caf32eb3c1ceee06f",
     "bin": "wcat-files",
     "bins": ["files", "wcat-files"],
     "desktop": {
@@ -343,6 +343,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8751,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
         "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
         "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
@@ -451,8 +452,8 @@
     }
   },
   "gthb": {
-    "version": "0.2.6",
-    "manifestSha256": "164be5a664133537fc8fb0d4d2c5c3cd8fdb56bb84ee87ae542ba7c6ad6d9764",
+    "version": "0.2.7",
+    "manifestSha256": "3766b34fe07287e347e0af5fe8df3b88e807a13e2a5c1811f73a3b3644d59e21",
     "bin": "wcat-gthb",
     "bins": ["gthb", "wcat-github", "wcat-gthb"],
     "desktop": {
@@ -469,8 +470,8 @@
       "search": null,
       "setup": ["{profile}", "session", "start"],
       "signIn": {
-        "gives": "Lets your agent read the repositories you choose: issues, comments, labels, milestones, pull requests, reviews, commits with their authors' and committers' names and e-mails and the paths of the files they changed, branches, tags, releases and READMEs. Never the code itself.",
-        "asks": "Install WireCat App on your GitHub account or organization and choose its repositories, then enter a code on GitHub. Or paste a read-only fine-grained token.",
+        "gives": "Lets your agent read the repositories you choose: issues, pull requests, reviews, comments, labels, commits with their authors' names and e-mails and changed paths, branches, releases and READMEs, not code. It comments on, labels, closes and reopens issues and pull requests, and opens issues.",
+        "asks": "Install WireCat App on your GitHub account or organization and choose its repositories, then enter a code on GitHub. Or paste a fine-grained token.",
         "methods": [
           {
             "id": "app",
@@ -613,7 +614,7 @@
     }
   },
   "linear": {
-    "version": "0.11.0",
+    "version": "0.11.1",
     "manifestSha256": "ac9d1d452dffc411208964c3215840203ea1b5dc224270eae5999072e1d8e132",
     "bin": "wcat-lnr",
     "bins": ["lnr", "wcat-linear", "wcat-lnr"],
@@ -685,8 +686,8 @@
     }
   },
   "lnkd": {
-    "version": "0.1.0",
-    "manifestSha256": "cb7ce6690b11f69b2b94892a9323ead6d1d5d9d9d7ca0e09cbd5ca21356c6674",
+    "version": "0.1.1",
+    "manifestSha256": "17abbe4cb0525d382211d6086ca30c5117401936e2e2b726b1be537c12978931",
     "bin": "wcat-lnkd",
     "bins": ["lnkd", "wcat-linkedin", "wcat-lnkd"],
     "desktop": {
@@ -720,6 +721,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8749,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
         "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
         "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
@@ -1357,7 +1359,7 @@
     }
   },
   "wcat": {
-    "version": "3.10.44",
+    "version": "3.10.46",
     "manifestSha256": "ed1d80f57f681f8a6bd318176eb2ebc72b694d1a234e11c5b4477c0baedd66d8",
     "bin": "wcat-wirecat",
     "bins": ["wcat-wirecat"],
