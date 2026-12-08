@@ -205,25 +205,7 @@ for (const lang of ["en", "ru", "es"]) {
   }
   await writeFile(new URL(`../lib/editorial/${lang}.json`, import.meta.url), `${JSON.stringify(pages, null, 2)}\n`)
 }
-const files = [
-  "production-landing.css",
-  "production-theme.css",
-  "production-footer.css",
-  "base.css",
-  "styles.css",
-  "refinement.css",
-  "chat.css",
-  "updates.css",
-  "feature-variants.css",
-  "refinement-3.css",
-  "landing-4.css",
-  "landing-5.css",
-  "interactions.css",
-  "home-lines.css",
-  "headline-glow.css",
-  "hub-home.css",
-  "hub-features.css",
-]
+const files = ["hub-base.css", "hub-home.css", "hub-features.css"]
 const combined = postcss.parse(
   (await Promise.all(files.map((name) => readFile(new URL(name, sourceDir), "utf8")))).join("\n"),
 )
