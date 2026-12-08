@@ -79,10 +79,12 @@ const all: BlogPost[] = collection.entries
       slug,
       lang: lang as BlogLocale,
       url: blogPath(lang, slug),
-      coverImage: cover && {
-        ...(typeof cover === "string" ? { src: cover, width: 1600, height: 900 } : cover),
-        small: typeof small === "string" ? small : small?.src,
-      },
+      coverImage: cover
+        ? {
+            ...(typeof cover === "string" ? { src: cover, width: 1600, height: 900 } : cover),
+            small: typeof small === "string" ? small : small?.src,
+          }
+        : undefined,
       minutes: Math.max(1, Math.round(words / wordsPerMinute)),
     }
   })
