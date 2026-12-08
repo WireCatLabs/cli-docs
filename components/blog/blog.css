@@ -1192,9 +1192,6 @@ html.dark .wirecat-blog .blog-newsletter [role="alert"] {
 }
 
 /* Changing the topic: the pills crossfade, the old list fades out and the new one rises in (blog-list.tsx). */
-::view-transition {
-  pointer-events: none;
-}
 ::view-transition-group(.blog-pills) {
   animation-duration: 200ms;
 }
@@ -1219,8 +1216,6 @@ html.dark .wirecat-blog .blog-newsletter [role="alert"] {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root),
   ::view-transition-group(.blog-pills),
   ::view-transition-group(.blog-swap),
   ::view-transition-old(.blog-swap),

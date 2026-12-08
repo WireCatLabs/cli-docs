@@ -1,6 +1,6 @@
 import "../../docs.css"
 import { DocsLayout } from "fumadocs-ui/layouts/docs"
-import type { CSSProperties } from "react"
+import { type CSSProperties, ViewTransition } from "react"
 import { preload } from "react-dom"
 import { documentationFonts } from "@/lib/docs-fonts"
 import "@/lib/docs-fonts.css"
@@ -67,7 +67,9 @@ export default async function Layout({
           } as CSSProperties,
         }}
       >
-        {children}
+        <ViewTransition update="page-fade" default="none">
+          {children}
+        </ViewTransition>
       </DocsLayout>
       <div className="wirecat-editorial wirecat-docs-footer">
         <div className="wirecat-landing footer-host">

@@ -654,3 +654,38 @@ html.dark .wirecat-editorial .language-switcher .language-options a[aria-current
   font-weight: 600;
   color: var(--h-ink);
 }
+
+/* Moving between pages: the page content crossfades on its own; the header, sidebar and footer sit in the root
+   snapshot, where unchanged pixels show no change (both layouts). */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(.page-fade) {
+  animation-duration: 200ms;
+}
+::view-transition-old(.page-fade) {
+  animation: page-fade-out 120ms ease-in both;
+}
+::view-transition-new(.page-fade) {
+  animation: page-fade-in 200ms ease-out 60ms both;
+}
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(.page-fade),
+  ::view-transition-old(.page-fade),
+  ::view-transition-new(.page-fade) {
+    animation: none;
+  }
+}

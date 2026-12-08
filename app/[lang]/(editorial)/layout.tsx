@@ -1,3 +1,4 @@
+import { ViewTransition } from "react"
 import { preload } from "react-dom"
 import { HomeProvider } from "@/components/home-provider"
 import { SiteFooter } from "@/components/site-footer"
@@ -31,7 +32,9 @@ export default async function Layout({
           {lang === "ru" ? "Перейти к содержимому" : lang === "es" ? "Ir al contenido" : "Skip to content"}
         </a>
         <SiteHeader lang={lang} html={content.header} blogPaths={paths} />
-        {children}
+        <ViewTransition update="page-fade" default="none">
+          {children}
+        </ViewTransition>
         <div className="wirecat-landing footer-host">
           <SiteFooter html={content.footer} blogPaths={paths} />
         </div>
