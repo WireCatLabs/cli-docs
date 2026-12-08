@@ -1,41 +1,43 @@
 {
-  "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt",
-  "copied": "2026-10-04",
+  "license": "OFL.txt (SIL Open Font License 1.1, shipped in the npm package below)",
+  "package": "@fontsource-variable/inter@5.3.1",
+  "copied": "2026-12-08",
+  "why": "The earlier Next.js build assets had no prep table. In Chromium on Linux their letters drifted apart at 12 to 15px for weights above 400.",
   "files": [
     {
       "subset": "cyrillic-ext",
-      "sha256": "fccca918fea40089dacadc7045861314d1a6bc91f1f323cc1eeb22ebcdb321b5",
-      "source": "Existing Next.js Inter build asset"
+      "sha256": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd",
+      "source": "files/inter-cyrillic-ext-wght-normal.woff2"
     },
     {
       "subset": "cyrillic",
-      "sha256": "aebf2ab4a4ce6810d73c1ac7be7cafb4e5ec4cee2d6db5fb3e09691747ec4bd6",
-      "source": "Existing Next.js Inter build asset"
+      "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075",
+      "source": "files/inter-cyrillic-wght-normal.woff2"
     },
     {
       "subset": "greek-ext",
-      "sha256": "a2e2c783ca6f9c20486e81e72a279203e86730bbf8f01ff6a5ee9dbd09e1c271",
-      "source": "Existing Next.js Inter build asset"
+      "sha256": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190",
+      "source": "files/inter-greek-ext-wght-normal.woff2"
     },
     {
       "subset": "greek",
-      "sha256": "46dd4cdca58c26ae87cc6927657bf83b2e8abfc39ffd0ab176e301a8d28d22bf",
-      "source": "Existing Next.js Inter build asset"
+      "sha256": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6",
+      "source": "files/inter-greek-wght-normal.woff2"
     },
     {
       "subset": "vietnamese",
-      "sha256": "8db00ff46c67b22cda8bed865acf7077651cac8d2841d5b40980556b48961931",
-      "source": "Existing Next.js Inter build asset"
+      "sha256": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2",
+      "source": "files/inter-vietnamese-wght-normal.woff2"
     },
     {
       "subset": "latin-ext",
-      "sha256": "a28eb6d3ccb534ae0c94ca999371df024aab60b08c3c8a5720ee9e32fa0faaa2",
-      "source": "Existing Next.js Inter build asset"
+      "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+      "source": "files/inter-latin-ext-wght-normal.woff2"
     },
     {
       "subset": "latin",
-      "sha256": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4",
-      "source": "Existing Next.js Inter build asset"
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+      "source": "files/inter-latin-wght-normal.woff2"
     }
   ]
 }

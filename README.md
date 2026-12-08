@@ -179,8 +179,10 @@ Social cards are generated locally at `/og/{en,ru,es}.png`. JSON-LD describes pa
 released source facts. Adding an undocumented tool reference without reviewed description copy
 fails the build. Production builds also reject a missing or local public origin.
 
-Documentation uses the same licensed Inter font, stored under `public/fonts/docs-inter/` with its
-source hashes and licence. Docs routes preload their Latin/Cyrillic subsets through the shared layout;
+Documentation and the public pages use Inter from `@fontsource-variable/inter` (OFL), stored under
+`public/fonts/docs-inter/` with its source hashes and licence. `scripts/docs-inter-font.test.ts` checks
+the hashes and that each subset keeps its `prep` table: the older build assets lacked it and spaced
+letters apart at small sizes. Docs routes preload their Latin/Cyrillic subsets through the shared layout;
 landing routes use the existing selected heading/body fonts.
 
 The browser quality suite checks representative landing, installation and long-reference pages
