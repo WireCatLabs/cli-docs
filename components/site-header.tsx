@@ -7,10 +7,9 @@ import { languageSwitcherHtml } from "@/lib/language-switcher"
 /** One reviewed navigation for every public page. */
 export function SiteHeader({ lang, html, blogPaths }: { lang: string; html: string; blogPaths?: string[] }) {
   const pathname = usePathname()
-  // The 404 renders under Next's internal /_not-found route, which no language has: its switcher offers the homes.
   const header = html.replace(
     /<details class="language-switcher editorial-language"[\s\S]*?<\/details>/,
-    languageSwitcherHtml(lang, pathname.startsWith("/_not-found") ? "/" : pathname, blogPaths),
+    languageSwitcherHtml(lang, pathname, blogPaths),
   )
   return (
     <>

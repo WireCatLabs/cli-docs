@@ -5,8 +5,12 @@ const labels = { en: "Language", ru: "Язык", es: "Idioma" }
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c)
 
-/** A blog post or topic may be missing in a language; then the menu opens that language's blog instead. */
+/**
+ * A blog post or topic may be missing in a language; then the menu opens that language's blog instead. The 404 renders
+ * under Next's internal /_not-found route, which no language has, so there the menu offers the homes.
+ */
 function destination(pathname: string, code: string, blogPaths?: readonly string[]) {
+  if (/^(?:\/(?:en|ru|es))?\/_not-found$/.test(pathname)) return localizedPath("/", code)
   const target = localizedPath(pathname, code)
   return blogPaths && /^\/(?:en|ru|es)\/blog\/./.test(pathname) && !blogPaths.includes(target)
     ? `/${code}/blog`
