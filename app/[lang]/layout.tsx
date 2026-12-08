@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { CopyFeedback } from "@/components/copy-feedback"
 import { SiteAnalytics } from "@/components/site-analytics"
+import { SiteTracking } from "@/components/site-tracking"
 import { i18n } from "@/lib/i18n"
 import { pageMetadata, seoWords } from "@/lib/seo"
 import { appName, siteUrl } from "@/lib/shared"
@@ -19,6 +20,7 @@ export default async function Layout({
     <html lang={lang} suppressHydrationWarning>
       <body className="flex flex-col min-h-screen">
         <SiteAnalytics lang={lang} />
+        <SiteTracking lang={lang} />
         {children}
         <CopyFeedback lang={lang} />
       </body>

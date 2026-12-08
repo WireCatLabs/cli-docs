@@ -1,5 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { copiedInstallationTool, enableSiteEvents, type SiteEventSink, trackSiteEvent } from "../lib/site-events"
+import {
+  copiedInstallationTool,
+  enableSiteEvents,
+  installerFile,
+  linkDestination,
+  readDepth,
+  type SiteEventSink,
+  trackSiteEvent,
+} from "../lib/site-events"
 
 const context = { tool: "tg" as const, locale: "en", surface: "hero" as const }
 let browser: { location: { hostname: string }; wirecatEvents?: unknown[]; sessionStorage: { setItem: unknown } }
@@ -74,5 +82,54 @@ describe("installation intent measurement", () => {
     expect(copiedInstallationTool("npm install -g @wirecat/max-cli && max skill install --for all")).toBe("max")
     expect(copiedInstallationTool("& (...) -Tool max -Agent all")).toBe("max")
     expect(copiedInstallationTool("tg mcp config")).toBeUndefined()
+  })
+  it("recognizes every published tool's package, not only the messengers", () => {
+    expect(copiedInstallationTool("npm install -g @wirecat/zoom-cli")).toBe("zm")
+    expect(copiedInstallationTool("npm i -g @wirecat/wirecat")).toBe("wcat")
+    expect(copiedInstallationTool("& (...) -Tool gcal -Agent all")).toBe("gcal")
+    expect(copiedInstallationTool("npm i -g @wirecat/unknown-cli")).toBeUndefined()
+    enableSiteEvents(sink)
+    trackSiteEvent("installation_command_copy", { tool: "mail", locale: "en", surface: "docs" })
+    trackSiteEvent("installation_command_copy", { tool: "not-a-tool", locale: "en", surface: "docs" })
+    expect(sink.capture).toHaveBeenCalledExactlyOnceWith(
+      "installation_command_copy",
+      { tool: "mail", locale: "en", surface: "docs" },
+      { send_instantly: true },
+    )
+  })
+})
+
+describe("downloads, outbound links and reading", () => {
+  it("tells an installer file from other GitHub links", () => {
+    const release = "https://github.com/WireCatLabs/wirecat-desktop/releases/download/v0.12.16/"
+    expect(installerFile(new URL(`${release}WireCat_0.12.16_universal.dmg`))).toBe("dmg")
+    expect(installerFile(new URL(`${release}wirecat_0.12.16_amd64.AppImage`))).toBe("appimage")
+    expect(installerFile(new URL(`${release}latest.json`))).toBeUndefined()
+    expect(installerFile(new URL("https://github.com/WireCatLabs/wirecat-desktop/releases"))).toBeUndefined()
+  })
+  it("names only the community and code destinations", () => {
+    expect(linkDestination(new URL("https://github.com/WireCatLabs"))).toBe("github")
+    expect(linkDestination(new URL("https://www.npmjs.com/org/wirecat"))).toBe("npm")
+    expect(linkDestination(new URL("https://discord.gg/abc"))).toBe("discord")
+    expect(linkDestination(new URL("https://t.me/wirecatdev"))).toBe("telegram")
+    expect(linkDestination(new URL("https://example.com/page"))).toBeUndefined()
+  })
+  it("rounds scroll depth down to a quarter of the page", () => {
+    expect([0, 0.3, 0.74, 0.99, 1, 1.4].map(readDepth)).toEqual([0, 25, 50, 75, 100, 100])
+  })
+  it("sends only the fields each event allows", () => {
+    enableSiteEvents(sink)
+    trackSiteEvent("desktop_installer_download", {
+      file: "exe",
+      locale: "es",
+      surface: "download",
+      href: "https://example.com/private",
+    } as never)
+    trackSiteEvent("outbound_link_open", { destination: "mastodon", locale: "en", surface: "page" } as never)
+    trackSiteEvent("docs_page_read", { depth: 50, locale: "ru" })
+    expect(sink.capture.mock.calls.map(([name, properties]) => [name, properties])).toEqual([
+      ["desktop_installer_download", { file: "exe", locale: "es", surface: "download" }],
+      ["docs_page_read", { depth: 50, locale: "ru" }],
+    ])
   })
 })
