@@ -168,5 +168,6 @@ for (const [lang, title] of [
     await expect(page.locator("html")).toHaveAttribute("lang", lang)
     await expect(page.locator("header.site-header")).toHaveCount(1)
     await expect(page.locator("footer.site")).toHaveCount(1)
+    await expect(page.locator('.site-header [data-language-switcher] a[href="/ru"]')).toHaveCount(1)
   })
 }
