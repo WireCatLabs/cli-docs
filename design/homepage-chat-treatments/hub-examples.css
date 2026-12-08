@@ -4,6 +4,8 @@
   --muted: var(--h-mute); --accent: var(--h-brand); --accent-soft: var(--h-brand-tint); --button: var(--h-brand); --button-ink: #fff;
   max-width: 1200px; margin: 0 auto; padding: 48px 32px 72px; font-family: var(--h-sans); color: var(--h-ink);
 }
+/* The legacy .wrap margin would double the gutter; the padding above is the page gutter, as on the home. */
+.examples-page.wrap { width: auto; margin-inline: auto; }
 .examples-page :is(h1, h2, h3) { font-family: var(--h-display); letter-spacing: 0; }
 .examples-page :is(a, button, summary, select) {
   transition: color var(--h-dur) var(--h-ease), background-color var(--h-dur) var(--h-ease),

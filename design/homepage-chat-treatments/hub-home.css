@@ -220,13 +220,14 @@
 .hub-home .hub-heads p { font: 500 12px/1.4 var(--h-sans); color: var(--h-mute); }
 .hub-home .hub-heads p:last-child { grid-column: 5; }
 .hub-home .hub {
-  --hub-cols: minmax(0, 158px) minmax(28px, 1fr) 96px minmax(28px, 1fr) minmax(0, 186px);
+  /* The middle column is exactly the ring's width, so the lines end on the ring's edge. */
+  --hub-cols: minmax(0, 158px) minmax(28px, 1fr) 92px minmax(28px, 1fr) minmax(0, 186px);
 }
 .hub-home .hub-grid { display: grid; grid-template-columns: var(--hub-cols); height: 380px; }
 .hub-home .hub-agents, .hub-home .hub-srcs { display: grid; align-items: center; }
 .hub-home .hub-agents { grid-template-rows: repeat(7, minmax(0, 1fr)); }
 .hub-home .hub-srcs { grid-template-rows: repeat(4, minmax(0, 1fr)); }
-.hub-home .hub-lines { width: 100%; height: 100%; overflow: visible; color: var(--h-hairline-strong); }
+.hub-home .hub-lines { position: relative; z-index: 1; width: 100%; height: 100%; overflow: visible; color: var(--h-hairline-strong); pointer-events: none; }
 .hub-home .hub-lines path { fill: none; stroke: currentColor; stroke-width: 1.25; vector-effect: non-scaling-stroke; transition: stroke .2s ease-out, stroke-width .2s ease-out; }
 .hub-home .hub-agent {
   display: flex; align-items: center; gap: 9px; height: 38px; padding: 0 12px 0 8px;
@@ -508,7 +509,7 @@
   .hub-home .h-step:hover, .hub-home .h-shot-frame:hover, .hub-home .hub-agent:is(:hover, :focus-visible), .hub-home .hub-src:is(:hover, :focus-visible), .hub-home .hub-ring, .hub-home .h-pkg::after { transform: none !important; translate: none; }
 }
 .hub-home .h-try-grid .h-rows code { white-space: nowrap; font-size: 13px; }
-.hub-home .hub-lines path.h-flow { stroke: var(--h-brand); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: .2 1.4; stroke-dashoffset: -1.2; opacity: 0; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--h-brand) 55%, transparent)); }
+.hub-home .hub-lines path.h-flow { stroke: var(--h-brand); stroke-width: 2.25; stroke-linecap: round; stroke-dasharray: .2 1.4; stroke-dashoffset: -1.2; opacity: 0; filter: drop-shadow(0 0 2px color-mix(in srgb, var(--h-brand) 35%, transparent)); }
 .hub-home .hub-mid { isolation: isolate; }
 .hub-home .hub-mid .hub-ring { position: relative; }
 .hub-home .hub-mid .hub-ring::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--h-brand); opacity: 0; pointer-events: none; }
@@ -516,8 +517,8 @@
   .hub-home .hub-lines path.h-flow { animation: hub-flow 5.6s cubic-bezier(.45, 0, .25, 1) infinite; animation-delay: var(--fd, 0s); }
   @keyframes hub-flow {
     0% { stroke-dashoffset: -1.2; opacity: 0; }
-    6% { opacity: 1; }
-    40% { opacity: 1; }
+    6% { opacity: .6; }
+    40% { opacity: .6; }
     46%, 100% { stroke-dashoffset: .22; opacity: 0; }
   }
   .hub-home .hub-mid .hub-ring::after { animation: hub-breathe 2.8s ease-out infinite; animation-delay: 1.6s; }
@@ -527,8 +528,61 @@
   }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-  .hub-home .hub-mid::before, .hub-home .hub-mid::after { background: linear-gradient(to bottom, var(--h-hairline-strong) 0 100%), linear-gradient(to bottom, transparent, var(--h-brand), transparent); background-size: 100% 100%, 100% 10px; background-repeat: no-repeat; background-blend-mode: normal; animation: hub-drip 2.4s linear infinite; }
-  .hub-home .hub-mid::before { background-image: linear-gradient(to bottom, transparent, var(--h-brand), transparent), linear-gradient(var(--h-hairline-strong), var(--h-hairline-strong)); background-size: 100% 10px, 100% 100%; }
-  .hub-home .hub-mid::after { background-image: linear-gradient(to bottom, transparent, var(--h-brand), transparent), linear-gradient(var(--h-hairline-strong), var(--h-hairline-strong)); background-size: 100% 10px, 100% 100%; animation-delay: 1.2s; }
+  .hub-home .hub-mid::before, .hub-home .hub-mid::after { background: linear-gradient(to bottom, var(--h-hairline-strong) 0 100%), linear-gradient(to bottom, transparent, color-mix(in srgb, var(--h-brand) 60%, transparent), transparent); background-size: 100% 100%, 100% 10px; background-repeat: no-repeat; background-blend-mode: normal; animation: hub-drip 2.4s linear infinite; }
+  .hub-home .hub-mid::before { background-image: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--h-brand) 60%, transparent), transparent), linear-gradient(var(--h-hairline-strong), var(--h-hairline-strong)); background-size: 100% 10px, 100% 100%; }
+  .hub-home .hub-mid::after { background-image: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--h-brand) 60%, transparent), transparent), linear-gradient(var(--h-hairline-strong), var(--h-hairline-strong)); background-size: 100% 10px, 100% 100%; animation-delay: 1.2s; }
   @keyframes hub-drip { from { background-position: 0 -10px, 0 0; } to { background-position: 0 26px, 0 0; } }
+}
+
+/* Hero background: variant 9 of design/homepage-first-job/c-blocks/hero-bg2, placed by lib/hub-home.ts. */
+.hub-home .h-hero { position: relative; isolation: isolate; }
+.hub-home .h-bg {
+  position: absolute; z-index: -1; top: 0; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 56px, #000 calc(100% - 220px), transparent);
+  mask-image: linear-gradient(transparent, #000 56px, #000 calc(100% - 220px), transparent);
+}
+.hub-home .h-bg > div { position: absolute; inset: 0; }
+.hub-home .h-bg-stage { opacity: 0; transition: opacity .8s ease-out; }
+.hub-home .h-bg.is-ready .h-bg-stage { opacity: 1; }
+.hub-home .h-bg-stage canvas { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; }
+.hub-home .h-bg-wash { --k: 1; }
+.dark .hub-home .h-bg-wash { --k: .8; }
+.hub-home .h-bg-wash i {
+  position: absolute; display: block; width: 62vmax; height: 62vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(59 59 219 / calc(.11 * var(--k))), transparent);
+}
+.dark .hub-home .h-bg-wash i:nth-child(1) { background: radial-gradient(closest-side, rgb(128 134 255 / calc(.11 * var(--k))), transparent); }
+.hub-home .h-bg-wash i:nth-child(1) { left: 40%; top: -30vmax; }
+.hub-home .h-bg-wash i:nth-child(2) { left: -22%; top: -14vmax; background: radial-gradient(closest-side, rgb(140 150 200 / calc(.1 * var(--k))), transparent); }
+.hub-home .h-bg-wash i:nth-child(3) { left: 62%; top: 8vmax; width: 44vmax; height: 44vmax; background: radial-gradient(closest-side, rgb(170 140 230 / calc(.08 * var(--k))), transparent); }
+/* One soft patch of page colour under each text block, so muted text keeps its contrast over the network. */
+.hub-home .h-bg-veil span {
+  position: absolute; border-radius: 28px;
+  background: color-mix(in srgb, var(--h-canvas) 82%, transparent);
+  box-shadow: 0 0 28px 18px color-mix(in srgb, var(--h-canvas) 82%, transparent);
+}
+
+/* A soft brand gleam slides across the first line of the hero heading, as on the previous home. */
+.hub-home .h-hero h1 strong { --h-gleam: color-mix(in srgb, var(--h-brand) 70%, var(--h-ink)); }
+.dark .hub-home .h-hero h1 strong { --h-gleam: #a5a9ff; }
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hub-home .h-hero.is-live h1 strong {
+      background-image:
+        linear-gradient(105deg, transparent 38%, var(--h-gleam) 50%, transparent 62%),
+        linear-gradient(var(--h-ink), var(--h-ink));
+      background-size: 50% 100%, 100% 100%;
+      background-repeat: no-repeat;
+      background-position: -100% 0, 0 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: h-gleam 4.4s linear infinite;
+    }
+    .hub-home .h-hero.is-live h1 strong::selection { -webkit-text-fill-color: var(--h-ink); }
+    @keyframes h-gleam {
+      0%, 12% { background-position: -100% 0, 0 0; }
+      68%, 100% { background-position: 200% 0, 0 0; }
+    }
+  }
 }

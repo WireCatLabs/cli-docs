@@ -153,11 +153,128 @@ function bindToc(toc: HTMLElement, root: HTMLElement, signal: AbortSignal) {
   signal.addEventListener("abort", () => observer.disconnect())
 }
 
+/**
+ * The particle network behind the home hero, loaded after the page is idle and never with reduced motion (the static
+ * wash stays). It runs only while the hero is on screen and the tab is visible; `is-live` also drives the heading
+ * shine. Veils of page colour sit under each text block so muted text keeps its contrast.
+ */
+function bindHeroBackground(hero: HTMLElement, signal: AbortSignal) {
+  const html = document.documentElement
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)")
+  const layer = document.createElement("div")
+  layer.className = "h-bg"
+  layer.setAttribute("aria-hidden", "true")
+  layer.innerHTML =
+    '<div class="h-bg-wash"><i></i><i></i><i></i></div><div class="h-bg-stage"></div><div class="h-bg-veil"></div>'
+  hero.prepend(layer)
+  const veil = layer.querySelector<HTMLElement>(".h-bg-veil") as HTMLElement
+  let stage = layer.querySelector<HTMLElement>(".h-bg-stage") as HTMLElement
+  let container: { pause(): void; play(): void; destroy(): void } | undefined
+  let token = 0
+  let onScreen = true
+  let mobile = false
+  let dark = html.classList.contains("dark")
+
+  const measure = () => {
+    const box = hero.getBoundingClientRect()
+    Object.assign(layer.style, {
+      left: `${-box.left}px`,
+      width: `${html.clientWidth}px`,
+      height: `${box.height + 140}px`,
+    })
+    mobile = html.clientWidth < 760
+    const origin = layer.getBoundingClientRect()
+    veil.replaceChildren(
+      ...[...hero.querySelectorAll(":scope > div > :is(h1, .h-sub, .h-needs, .h-actions, .h-trust)")].map((text) => {
+        const r = text.getBoundingClientRect()
+        const patch = document.createElement("span")
+        Object.assign(patch.style, {
+          left: `${r.left - origin.left}px`,
+          top: `${r.top - origin.top}px`,
+          width: `${r.width}px`,
+          height: `${r.height}px`,
+        })
+        return patch
+      }),
+    )
+  }
+
+  const run = () => {
+    const live = onScreen && !document.hidden && !reduce.matches
+    hero.classList.toggle("is-live", live)
+    if (live) container?.play()
+    else container?.pause()
+  }
+
+  const mount = async () => {
+    const mine = ++token
+    container?.destroy()
+    container = undefined
+    layer.classList.remove("is-ready")
+    const fresh = document.createElement("div")
+    fresh.className = "h-bg-stage"
+    stage.replaceWith(fresh)
+    stage = fresh
+    measure()
+    if (reduce.matches) return run()
+    try {
+      const { mountParticles } = await import("./hero-particles")
+      const made = await mountParticles(stage, dark, mobile)
+      if (mine !== token || signal.aborted) return made?.destroy()
+      container = made
+      layer.classList.add("is-ready")
+    } catch {
+      // The static wash under the stage is the fallback.
+    }
+    run()
+  }
+
+  let resizeTimer = 0
+  const resized = new ResizeObserver(() => {
+    clearTimeout(resizeTimer)
+    resizeTimer = window.setTimeout(() => {
+      const wasMobile = mobile
+      measure()
+      if (wasMobile !== mobile) void mount()
+    }, 150)
+  })
+  resized.observe(hero)
+  const seen = new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting
+    run()
+  })
+  seen.observe(layer)
+  const themed = new MutationObserver(() => {
+    if (html.classList.contains("dark") === dark) return
+    dark = !dark
+    void mount()
+  })
+  themed.observe(html, { attributes: true, attributeFilter: ["class"] })
+  document.addEventListener("visibilitychange", run, { signal })
+  reduce.addEventListener("change", () => void mount(), { signal })
+
+  const idle = window.requestIdleCallback ?? ((done: () => void) => window.setTimeout(done, 200))
+  idle(() => {
+    if (!signal.aborted) void mount()
+  })
+  signal.addEventListener("abort", () => {
+    token++
+    clearTimeout(resizeTimer)
+    resized.disconnect()
+    seen.disconnect()
+    themed.disconnect()
+    container?.destroy()
+    layer.remove()
+    hero.classList.remove("is-live")
+  })
+}
+
 /** Behaviour of the h1-hub home and the features page that their static HTML cannot carry. */
 export function bindHubHome(root: HTMLElement, signal: AbortSignal) {
   for (const inst of root.querySelectorAll<HTMLElement>("[data-inst]")) bindToolPicker(inst, signal)
   for (const jobs of root.querySelectorAll<HTMLElement>("[data-jobs]")) bindJobs(jobs, root, signal)
   for (const toc of root.querySelectorAll<HTMLElement>(".h-toc")) bindToc(toc, root, signal)
+  for (const hero of root.querySelectorAll<HTMLElement>(".hub-home .h-hero")) bindHeroBackground(hero, signal)
   // A source group in the hub opens its list of tools below before the page jumps to it.
   for (const link of root.querySelectorAll<HTMLAnchorElement>('.hub-src[href^="#"]'))
     link.addEventListener(
