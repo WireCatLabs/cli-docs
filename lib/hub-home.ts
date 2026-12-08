@@ -301,18 +301,20 @@ function bindLiveAnswer(card: HTMLElement, signal: AbortSignal) {
   }
   const play = () => {
     ready()
-    let at = 300
+    let at = 120
     const later = (delay: number, act: () => void) => {
       at += delay
       timers.push(window.setTimeout(act, at))
     }
-    for (let count = 1; count <= full.length; count++) later(28, () => show(count))
-    later(500, () => steps[0]?.classList.add("is-on"))
-    later(600, () => steps[1]?.classList.add("is-on"))
-    for (const chip of chips) later(250, () => chip.classList.add("is-on"))
-    later(900, () => steps[2]?.classList.add("is-on"))
-    for (const source of sources) later(150, () => source.classList.add("is-on"))
-    later(300, () => {
+    // About 1.1 s for the whole question in any language.
+    const tick = Math.min(28, 1100 / Math.max(1, full.length))
+    for (let count = 1; count <= full.length; count++) later(tick, () => show(count))
+    later(300, () => steps[0]?.classList.add("is-on"))
+    later(350, () => steps[1]?.classList.add("is-on"))
+    for (const chip of chips) later(150, () => chip.classList.add("is-on"))
+    later(500, () => steps[2]?.classList.add("is-on"))
+    for (const source of sources) later(100, () => source.classList.add("is-on"))
+    later(200, () => {
       card.classList.remove("is-live")
       replay.hidden = false
     })
@@ -333,7 +335,7 @@ function bindLiveAnswer(card: HTMLElement, signal: AbortSignal) {
       seen.disconnect()
       play()
     },
-    { rootMargin: "0px 0px -30% 0px" },
+    { rootMargin: "0px 0px -12% 0px" },
   )
   seen.observe(card)
   replay.addEventListener("click", () => (reduce.matches ? finish() : play()), { signal })
@@ -346,6 +348,49 @@ function bindLiveAnswer(card: HTMLElement, signal: AbortSignal) {
   })
 }
 
+// Containers whose items rise one after another instead of as one piece.
+const revealGroups =
+  ".h-ask-cols, .h-flow, .h-drows, .h-more-row, .h-try-grid, .h-desk, .h-cmp, .h-gal, .h-faq, .h-ctl, .h-anat"
+
+/**
+ * Blocks below the first screen rise in once as they scroll into view. The hidden state is added here, never in the
+ * HTML, so the page reads in full without script, with reduced motion and for anything already on screen.
+ */
+function bindReveals(root: HTMLElement, signal: AbortSignal) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return
+  const items = [...root.querySelectorAll<HTMLElement>(".hub-home section.h-block")].flatMap((section) =>
+    [...section.children].flatMap((child) => (child.matches(revealGroups) ? [...child.children] : [child])),
+  )
+  const below = items.filter((item): item is HTMLElement => {
+    return item instanceof HTMLElement && item.getBoundingClientRect().top > innerHeight
+  })
+  const done = (item: HTMLElement) => {
+    item.classList.remove("h-rv", "is-in")
+    item.style.removeProperty("--h-rv-delay")
+  }
+  const seen = new IntersectionObserver(
+    (entries) => {
+      const shown = entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target as HTMLElement)
+      shown.forEach((item, index) => {
+        seen.unobserve(item)
+        item.style.setProperty("--h-rv-delay", `${Math.min(index, 4) * 70}ms`)
+        item.classList.add("is-in")
+        // Dropping the classes afterwards gives the element back its own hover transitions.
+        window.setTimeout(() => done(item), 450 + Math.min(index, 4) * 70 + 50)
+      })
+    },
+    { rootMargin: "0px 0px -8% 0px" },
+  )
+  for (const item of below) {
+    item.classList.add("h-rv")
+    seen.observe(item)
+  }
+  signal.addEventListener("abort", () => {
+    seen.disconnect()
+    for (const item of below) done(item)
+  })
+}
+
 /** Behaviour of the h1-hub home and the features page that their static HTML cannot carry. */
 export function bindHubHome(root: HTMLElement, signal: AbortSignal) {
   for (const inst of root.querySelectorAll<HTMLElement>("[data-inst]")) bindToolPicker(inst, signal)
@@ -353,6 +398,7 @@ export function bindHubHome(root: HTMLElement, signal: AbortSignal) {
   for (const toc of root.querySelectorAll<HTMLElement>(".h-toc")) bindToc(toc, root, signal)
   for (const hero of root.querySelectorAll<HTMLElement>(".hub-home .h-hero")) bindHeroBackground(hero, signal)
   for (const card of root.querySelectorAll<HTMLElement>(".hub-home [data-live]")) bindLiveAnswer(card, signal)
+  bindReveals(root, signal)
   // A source group in the hub opens its list of tools below before the page jumps to it.
   for (const link of root.querySelectorAll<HTMLAnchorElement>('.hub-src[href^="#"]'))
     link.addEventListener(

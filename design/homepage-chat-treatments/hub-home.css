@@ -557,10 +557,10 @@
 }
 .dark .hub-home .h-bg-wash i:nth-child(1) { background: radial-gradient(closest-side, rgb(128 134 255 / calc(.11 * var(--k))), transparent); }
 .hub-home .h-bg-wash i:nth-child(1) { left: 40%; top: -30vmax; }
-/* In light the wash gathers behind the hub, so the network reads as part of it rather than as noise. */
-html:not(.dark) .hub-home .h-bg-wash i:nth-child(1) { left: 44%; top: -24vmax; background: radial-gradient(closest-side, rgb(59 59 219 / .16), transparent); }
 .hub-home .h-bg-wash i:nth-child(2) { left: -22%; top: -14vmax; background: radial-gradient(closest-side, rgb(140 150 200 / calc(.1 * var(--k))), transparent); }
 .hub-home .h-bg-wash i:nth-child(3) { left: 62%; top: 8vmax; width: 44vmax; height: 44vmax; background: radial-gradient(closest-side, rgb(170 140 230 / calc(.08 * var(--k))), transparent); }
+/* On a white page any tinted wash reads as a coloured patch, so light keeps only a faint grey-blue shade. */
+html:not(.dark) .hub-home .h-bg-wash i { background: radial-gradient(closest-side, rgb(96 102 140 / .045), transparent); }
 /* One soft patch of page colour under each text block, so muted text keeps its contrast over the network. */
 .hub-home .h-bg-veil span {
   position: absolute; border-radius: 28px;
@@ -619,3 +619,39 @@ html:not(.dark) .hub-home .h-bg-wash i:nth-child(1) { left: 44%; top: -24vmax; b
   .hub-home .h-ask-card .h-who { min-height: 34px; display: flex; align-items: center; }
   .hub-home .h-replay { top: 12px; right: 44px; }
 }
+
+/* Quiet backgrounds that set a few blocks apart. They run the full width and stay behind the content. */
+.hub-home section:is(.h-band, .h-dots) { position: relative; isolation: isolate; }
+.hub-home section:is(.h-band, .h-dots)::before {
+  content: ""; position: absolute; z-index: -1; left: calc(50% - 50vw); width: 100vw; pointer-events: none;
+}
+.hub-home section.h-band { margin-top: 72px; padding-block: 72px; }
+.hub-home section.h-band::before {
+  inset-block: 0; border-block: 1px solid var(--h-hairline);
+  background: color-mix(in srgb, var(--h-brand) 3%, var(--h-soft));
+}
+.hub-home section.h-dots::before {
+  inset-block: 40px -40px;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--h-brand) 30%, var(--h-hairline-strong)) 1.1px, transparent 1.6px); background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 48% 58% at 50% 55%, #000, transparent);
+  mask-image: radial-gradient(ellipse 48% 58% at 50% 55%, #000, transparent);
+}
+.hub-home .h-band .h-start { padding-block: 0; }
+/* Features sections sit beside the contents column, not in the page centre, so there the band is a panel. */
+.hub-home section.h-band:not(.h-wrap)::before {
+  left: -32px; right: -32px; width: auto; border: 1px solid var(--h-hairline); border-radius: var(--h-r-lg);
+}
+@media (max-width: 760px) {
+  .hub-home section.h-band { margin-top: 48px; padding-block: 48px; }
+  .hub-home section.h-band:not(.h-wrap)::before { left: -12px; right: -12px; }
+}
+
+/* Blocks rise in gently as they scroll into view (lib/hub-home.ts adds the classes, only below the first screen). */
+@media (prefers-reduced-motion: no-preference) {
+  .hub-home .h-rv { opacity: 0; translate: 0 10px; }
+  .hub-home .h-rv.is-in {
+    opacity: 1; translate: none;
+    transition: opacity .45s var(--h-ease), translate .45s var(--h-ease); transition-delay: var(--h-rv-delay, 0s);
+  }
+}
+@media print { .hub-home .h-rv { opacity: 1; translate: none; } }
