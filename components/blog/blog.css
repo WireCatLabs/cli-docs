@@ -507,7 +507,10 @@
   font-weight: 500;
   text-decoration: none;
 }
-.wirecat-blog .blog-byline:hover span:last-child {
+.wirecat-blog .blog-byline span:last-child {
+  transition: color var(--h-dur) var(--h-ease);
+}
+.wirecat-blog .blog-byline:is(:hover, :focus-visible) span:last-child {
   color: var(--h-brand-ink);
 }
 .wirecat-blog .blog-author {

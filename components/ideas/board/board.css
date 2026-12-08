@@ -1218,6 +1218,23 @@ html.dark .wirecat-editorial .board {
   }
 }
 
+.wirecat-editorial
+  .board
+  :is(
+    .board-link-button,
+    .board-tag,
+    .board-ask-close,
+    .board-post-this,
+    .board-row-title,
+    .board-modal-close,
+    .board-pager button
+  ) {
+  transition:
+    background-color var(--h-dur) var(--h-ease),
+    color var(--h-dur) var(--h-ease),
+    text-decoration-color var(--h-dur) var(--h-ease);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wirecat-editorial .board *,
   .wirecat-editorial .board *::before,
