@@ -329,13 +329,13 @@ html.dark .wirecat-editorial {
   --h-raised: #171717;
   --h-menu-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 24px -6px rgba(0, 0, 0, 0.6);
 }
-html:has(.hub-home) .wirecat-editorial {
+html:has(.hub-home, .examples-page) .wirecat-editorial {
   --bg: var(--h-canvas);
   --paper: var(--h-canvas);
   --line: var(--h-hairline);
   --ink: var(--h-ink);
 }
-html:has(.hub-home) .wirecat-editorial.public-site::before {
+html:has(.hub-home, .examples-page) .wirecat-editorial.public-site::before {
   display: none;
 }
 

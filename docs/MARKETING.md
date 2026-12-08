@@ -21,10 +21,13 @@ WireCat делает две вещи: копирует данные из зак�
 - RU: Всё, что вы сказали — под рукой у агента.
 - ES: Todo lo que has dicho. Listo para tu agente.
 
-Сначала конкретные мессенджеры (Telegram, WhatsApp; MAX — только для русскоязычных читателей вверху
-страницы), затем почта, встречи, документы, календарь и заметки. «Личный контекст» — только в
-объяснениях, не в заголовке и не как название категории. Позиционирование — в
+Сначала конкретные мессенджеры (Telegram, WhatsApp), затем почта, встречи, документы, календарь и заметки.
+«Личный контекст» — только в объяснениях, не в заголовке и не как название категории. Позиционирование — в
 [PRODUCT.md](../PRODUCT.md).
+
+MAX называем только на русских страницах сайта: главная, возможности, примеры, списки инструментов и выбор
+инструмента. На английских и испанских страницах нет ни названия MAX, ни логотипа, ни команд `max` (владелец,
+2026-12-08). Документация MAX остается на всех языках.
 
 ## Прежний вариант — 2026-10-09
 
@@ -142,7 +145,7 @@ Markdown/Obsidian могут участвовать в процессе чере
 ## Полный Bot API
 
 - **RU:** Все методы Bot API. Все методы официальных Bot API Telegram и MAX доступны через CLI — вместе с удобными командами для сообщений, файлов и управления чатами.
-- **EN:** All Bot API methods. Every method of the official Telegram and MAX Bot APIs is exposed through the CLI, alongside simple commands for messages, files and chat administration.
-- **ES:** Todos los métodos de la Bot API. Todos los métodos de las Bot API oficiales de Telegram y MAX están disponibles desde la CLI, junto con comandos sencillos para mensajes, archivos y administración de chats.
+- **EN:** All Bot API methods. Every method of the official Telegram Bot API is exposed through the CLI, alongside simple commands for messages, files and chat administration.
+- **ES:** Todos los métodos de la Bot API. Todos los métodos de la Bot API oficial de Telegram están disponibles desde la CLI, junto con comandos sencillos para mensajes, archivos y administración de chats.
 
 Покрытие относится к нативному интерфейсу `tg bot api` / `max bot api`. MCP предоставляет отдельные инструменты для типичных задач. Доступность операций определяется провайдером; полного live-прогона всех методов не заявляем. Текст соответствует опубликованным Telegram CLI 0.25.0 и MAX CLI 0.25.0; общий guide указывает эти минимальные версии.

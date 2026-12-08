@@ -376,7 +376,7 @@
 .hub-home .h-inst-copy:is(:hover, :focus-visible) { color: var(--h-brand-ink); background: var(--h-brand-tint); }
 .hub-home .h-inst-copy:focus-visible { outline: 3px solid var(--h-focus); outline-offset: 2px; }
 .hub-home .h-inst-copy svg { width: 18px; height: 18px; }
-.hub-home main a { transition: color var(--h-dur) var(--h-ease), text-decoration-color var(--h-dur) var(--h-ease), border-color var(--h-dur) var(--h-ease), background-color var(--h-dur) var(--h-ease); }
+.hub-home a { transition: color var(--h-dur) var(--h-ease), text-decoration-color var(--h-dur) var(--h-ease), border-color var(--h-dur) var(--h-ease), background-color var(--h-dur) var(--h-ease); }
 .hub-home .h-ask-col h3 svg { transition: color var(--h-dur) var(--h-ease), transform var(--h-dur) var(--h-ease); }
 .hub-home .h-ask-col:hover h3 svg, .hub-home .h-ask-col:focus-within h3 svg { color: var(--h-brand); transform: translateY(-1px); }
 .hub-home .h-ask-card { transition: border-color var(--h-dur) var(--h-ease); }
@@ -427,7 +427,7 @@
 .hub-home .hub-agents > li, .hub-home .hub-srcs > li { min-width: 0; }
 .hub-home .hub-agent, .hub-home .hub-src { color: var(--h-ink); text-decoration: none; }
 .hub-home .hub-src { display: block; }
-.hub-home main .hub-agent, .hub-home main .hub-src {
+.hub-home .hub-agent, .hub-home .hub-src {
   transition: border-color var(--h-dur) var(--h-ease), background-color var(--h-dur) var(--h-ease), transform var(--h-dur) var(--h-ease), box-shadow var(--h-dur) var(--h-ease);
 }
 .hub-home .hub-agent:is(:hover, :focus-visible), .hub-home .hub-src:is(:hover, :focus-visible) {
@@ -455,15 +455,15 @@
 .hub-home .hub-grid:has(.hub-srcs > li:nth-child(3) > .hub-src:is(:hover, :focus-visible)) .h-l-s path:nth-of-type(3),
 .hub-home .hub-grid:has(.hub-srcs > li:nth-child(4) > .hub-src:is(:hover, :focus-visible)) .h-l-s path:nth-of-type(4) { stroke: var(--h-brand); stroke-width: 2.25; }
 @supports selector(::details-content) {
-  .hub-home main details:not(.h-pick) { interpolate-size: allow-keywords; }
-  .hub-home main details:not(.h-pick)::details-content {
+  .hub-home details:not(.h-pick) { interpolate-size: allow-keywords; }
+  .hub-home details:not(.h-pick)::details-content {
     block-size: 0; opacity: 0; overflow: clip;
     transition: block-size .22s ease-out, opacity .22s ease-out, content-visibility .22s ease-out allow-discrete;
   }
-  .hub-home main details:not(.h-pick)[open]::details-content { block-size: auto; opacity: 1; }
+  .hub-home details:not(.h-pick)[open]::details-content { block-size: auto; opacity: 1; }
 }
 @supports not selector(::details-content) {
-  .hub-home main details[open] > :not(summary) { animation: reveal .2s ease-out; }
+  .hub-home details[open] > :not(summary) { animation: reveal .2s ease-out; }
 }
 .hub-home .h-pick[open] .h-pick-list { animation: reveal .16s ease-out; }
 @keyframes reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
@@ -503,8 +503,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hub-home main * { transition: none !important; animation: none !important; }
-  .hub-home main details::details-content { transition: none !important; }
+  .hub-home * { transition: none !important; animation: none !important; }
+  .hub-home details::details-content { transition: none !important; }
   .hub-home .h-step:hover, .hub-home .h-shot-frame:hover, .hub-home .hub-agent:is(:hover, :focus-visible), .hub-home .hub-src:is(:hover, :focus-visible), .hub-home .hub-ring, .hub-home .h-pkg::after { transform: none !important; translate: none; }
 }
 .hub-home .h-try-grid .h-rows code { white-space: nowrap; font-size: 13px; }

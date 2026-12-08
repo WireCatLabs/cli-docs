@@ -10,7 +10,7 @@ describe("selected editorial production snapshots", () => {
       expect(html).not.toMatch(/127\.0\.0\.1|localhost|\/block-library|\/studio|\/features-compact/)
       expect(html).not.toMatch(/\b(?:tg|max)(?: personal)? messages search\b/)
       expect(pages.examples).toMatch(/tg personal search messages/)
-      expect(pages.examples).toMatch(/max personal search messages/)
+      expect(/max personal search messages/.test(pages.examples)).toBe(lang === "ru")
       expect(pages.home).toContain(`href="/${lang}/docs/agents#`)
       expect(pages.footer).toContain('href="/llms.txt"')
       expect(pages.footer).toContain("<!--email_off-->")
@@ -48,11 +48,12 @@ describe("selected editorial production snapshots", () => {
       expect(home).toMatch(new RegExp(`/screenshots/desktop/agents-dark-${lang}\\.webp`))
       expect(home.match(/data-lightbox-item/g)).toHaveLength(2)
       expect(home.match(/<details class="h-drow"/g)).toHaveLength(5)
-      expect(home.match(/class="h-trow"/g)).toHaveLength(21)
+      const tools = lang === "ru" ? 21 : 20
+      expect(home.match(/class="h-trow"/g)).toHaveLength(tools)
       const start = home.slice(home.indexOf("hub-start"))
       expect(start).toContain(`class="pill pill-primary" href="/${lang}/download"`)
       expect(start).toContain('data-copy="npm i -g @wirecat/tg-cli"')
-      expect(start.match(/data-pkg=/g)).toHaveLength(21)
+      expect(start.match(/data-pkg=/g)).toHaveLength(tools)
       expect(home.slice(home.indexOf("h-linkout"))).toContain(`href="/${lang}/features"`)
       expect(home).not.toMatch(/data-calc|ru-only|not-ru|data-hero-case|<!--|<script|first-job/)
       expect(home).toContain(`href="/${lang}/docs/browser-apps"`)
@@ -64,6 +65,27 @@ describe("selected editorial production snapshots", () => {
       expect(pages.footer).toContain(`href="/${lang}/examples"`)
       for (const service of ["github.com/WireCatLabs", "discord.gg/", "www.npmjs.com/org/wirecat"])
         expect(pages.footer).toContain(`class="gh-link" href="https://${service}`)
+    })
+
+    it(`${lang}: names MAX only on Russian pages`, () => {
+      const pages = JSON.parse(readFileSync(`lib/editorial/${lang}.json`, "utf8")) as Record<string, string>
+      for (const kind of ["home", "features", "examples"]) {
+        const visible = pages[kind].replace(/--max-actions/g, "")
+        expect(/\bMAX\b|max\.png|\/docs\/max\b|max-cli|\bmax personal\b/.test(visible), kind).toBe(lang === "ru")
+      }
+    })
+
+    it(`${lang}: features page in the h1-hub design, with jobs that work without JavaScript`, () => {
+      const features = (JSON.parse(readFileSync(`lib/editorial/${lang}.json`, "utf8")) as Record<string, string>)
+        .features
+      expect(features).toMatch(/<main id="main" class="hub-home">/)
+      expect(features).not.toMatch(/ru-only|not-ru|only-(?:en|ru|es)|<script/)
+      expect(features.match(/<details class="h-job" id="job-\d" open>/g)).toHaveLength(6)
+      expect(features.match(/role="tab" id="jt-\d" aria-controls="job-\d"/g)).toHaveLength(6)
+      expect(features).toMatch(/class="h-job-tabs" role="tablist"[^>]*hidden/)
+      expect(features.match(/data-lightbox-item/g)).toHaveLength(5)
+      expect(features).toContain(`href="/${lang}/download"`)
+      expect(features).toContain("hub-start")
     })
   }
 })

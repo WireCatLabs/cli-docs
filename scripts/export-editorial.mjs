@@ -32,11 +32,15 @@ const anchors = {
     "#where-your-information-goes": "#куда-попадает-информация",
     "#another-agent": "#другой-агент",
     "#cursor-and-claude-desktop": "#cursor-и-claude-desktop",
+    "#prompt-injection": "#инъекция-инструкций",
+    "#group-admins": "#администраторам-групп",
   },
   es: {
     "#where-your-information-goes": "#adónde-va-tu-información",
     "#another-agent": "#otro-agente",
     "#cursor-and-claude-desktop": "#cursor-y-claude-desktop",
+    "#prompt-injection": "#inyección-de-instrucciones",
+    "#group-admins": "#administradores-de-grupos",
   },
 }
 for (const lang of ["en", "ru", "es"]) {
@@ -47,10 +51,11 @@ for (const lang of ["en", "ru", "es"]) {
   }
   const pages = {}
   for (const [kind, original] of Object.entries(source)) {
-    // MAX is offered only to Russian readers at the top of the page; everywhere else it stays.
+    // MAX is named only on Russian pages. Markup whose word order differs per language is kept once per language.
     let html = original
       .replace(/<!--ru-only-->([\s\S]*?)<!--\/ru-only-->/g, (_, kept) => (lang === "ru" ? kept : ""))
       .replace(/<!--not-ru-->([\s\S]*?)<!--\/not-ru-->/g, (_, kept) => (lang === "ru" ? "" : kept))
+      .replace(/<!--only-(en|ru|es)-->([\s\S]*?)<!--\/only-\1-->/g, (_, only, kept) => (lang === only ? kept : ""))
       .replace(/<nav[^>]*class="[^"]*compact-compare-nav[^>]*>[\s\S]*?<\/nav>/, "")
     const setupPrompt = escapeHtml(wordsFor(lang).onboarding.prompt("tg", "@wirecat/tg-cli"))
     html = html
@@ -221,6 +226,8 @@ const files = [
   "home-lines.css",
   "headline-glow.css",
   "hub-home.css",
+  "hub-features.css",
+  "hub-examples.css",
 ]
 const combined = postcss.parse(
   (await Promise.all(files.map((name) => readFile(new URL(name, sourceDir), "utf8")))).join("\n"),
