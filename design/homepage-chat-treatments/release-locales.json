@@ -1,5 +1,7 @@
 {
   "ru": {
+    "Site navigation": "Навигация по сайту",
+    "Switch theme": "Сменить тему",
     "Personal chats": "Личные переписки",
     "Bring together the messages you need before you decide or reply.": "Соберите нужные сообщения, прежде чем принять решение или ответить.",
     "Gather context across chats": "Собирайте контекст из разных чатов",
@@ -805,6 +807,8 @@
     "Three things before 11:00.": "Три дела до 11:00.",
     "Send Denis the new estimate, you promised it in Telegram on Monday. Give him access to the staging server, he asked by mail on Wednesday. Bring the hosting costs, you agreed on that on the last call, 2 December.": "Отправить Денису новую смету, вы обещали ее в Telegram в понедельник. Дать ему доступ к тестовому серверу, он просил об этом в письме в среду. Подготовить расходы на хостинг, об этом договорились на прошлом созвоне 2 декабря.",
     "Google Calendar · Call with Denis · Tomorrow, 11:00": "Google Календарь · Созвон с Денисом · завтра, 11:00",
+    "Telegram · Denis · Mon": "Telegram · Денис · пн",
+    "Gmail · Denis · Wed": "Gmail · Денис · ср",
     "\"Denis Orlov, you. Agenda: launch date and budget.\"": "«Денис Орлов, вы. Повестка: дата запуска и бюджет.»",
     "\"Can you send me the new estimate before we talk?\"": "«Скинешь новую смету до созвона?»",
     "\"Could you give me access to staging before the call?\"": "«Дай, пожалуйста, доступ к тестовому серверу до звонка.»",
@@ -1154,7 +1158,7 @@
     "Search by": "Искать по",
     "One search result": "Один результат поиска",
     "Open the full screenshot: Tasks": "Открыть снимок целиком: Задачи",
-    "WireCat Desktop, Tasks board: open, to do, in progress and done, with the agent working on each task": "WireCat Desktop, доска задач: открытые, в работе и готовые, у каждой видно, какой агент ей занят",
+    "WireCat Desktop, Tasks board: open, to do, in progress and done, with the agent working on each task": "WireCat Desktop, доска задач: открытые, в работе и готовые, у каждой видно, какой агент ею занят",
     "Open the full screenshot: Memory": "Открыть снимок целиком: Память",
     "WireCat Desktop, Memory: decisions and preferences that agents suggested, each with Approve and Reject": "WireCat Desktop, Память: решения и предпочтения, которые предложили агенты, с кнопками подтвердить и отклонить",
     "Open the full screenshot: Digests": "Открыть снимок целиком: Сводки",
@@ -1187,6 +1191,8 @@
     "Replay": "Повторить"
   },
   "es": {
+    "Site navigation": "Navegación del sitio",
+    "Switch theme": "Cambiar tema",
     "Personal chats": "Chats personales",
     "Bring together the messages you need before you decide or reply.": "Reúne los mensajes que necesitas antes de decidir o responder.",
     "Gather context across chats": "Reúne contexto de distintos chats",
@@ -1987,7 +1993,7 @@
     "Done": "Listo",
     "Three things before 11:00.": "Tres cosas antes de las 11:00.",
     "Send Denis the new estimate, you promised it in Telegram on Monday. Give him access to the staging server, he asked by mail on Wednesday. Bring the hosting costs, you agreed on that on the last call, 2 December.": "Envía a Denis el nuevo presupuesto, se lo prometiste en Telegram el lunes. Dale acceso al servidor de pruebas, te lo pidió por correo el miércoles. Lleva los costes de hosting, lo acordasteis en la última llamada, el 2 de diciembre.",
-    "Google Calendar · Call with Denis · Tomorrow, 11:00": "Google Calendar · Llamada con Denis · Mañana, 11:00",
+    "Google Calendar · Call with Denis · Tomorrow, 11:00": "Google Calendar · Llamada con Denis · mañana, 11:00",
     "\"Denis Orlov, you. Agenda: launch date and budget.\"": "«Denis Orlov y tú. Temas: fecha de lanzamiento y presupuesto.»",
     "Telegram · Denis · Mon": "Telegram · Denis · lun",
     "\"Can you send me the new estimate before we talk?\"": "«¿Me mandas el nuevo presupuesto antes de hablar?»",
@@ -2203,7 +2209,7 @@
     "chat \"Print shop\" is not downloaded": "chat \"Imprenta\" sin descargar",
     "tg personal messages sync \"Print shop\" --since-time 30d": "tg personal messages sync \"Imprenta\" --since-time 30d",
     "It points to one message": "Apunta a un mensaje",
-    "Your agent can open it with the messages around it, because one line may miss a later correction.": "Tu agente puede abrirlo con los mensajes de alrededor, porque una sola línea puede perderse una corrección posterior.",
+    "Your agent can open it with the messages around it, because one line may miss a later correction.": "Tu agente puede abrirlo con los mensajes de alrededor, porque en una sola línea puede perderse una corrección posterior.",
     "It says where it matched": "Dice dónde coincidió",
     "In the text, a voice note transcript, a file name or the file itself.": "En el texto, en la transcripción de una nota de voz, en el nombre de un archivo o en el propio archivo.",
     "It says what was not searched": "Dice qué no se buscó",

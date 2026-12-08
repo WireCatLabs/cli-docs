@@ -178,10 +178,7 @@ for (const lang of ["en", "ru", "es"]) {
   }
   pages.header = pages.home
     .match(/<header class="wrap site-header"[\s\S]*?<\/header>/)[0]
-    .replace(
-      '<nav aria-label="Site navigation">',
-      '<nav class="public-site-menu" id="public-site-menu" aria-label="Site navigation">',
-    )
+    .replace(/<nav aria-label="([^"]*)">/, '<nav class="public-site-menu" id="public-site-menu" aria-label="$1">')
     .replace('<a class="brand"', '<a class="brand site-brand wirecat-brand"')
     .replace(
       '<details class="language-switcher editorial-language" data-language-switcher>',
