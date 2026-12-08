@@ -1,33 +1,10 @@
 /* biome-ignore-all lint/style/noDescendingSpecificity: Shell rules override the exported editorial cascade by order, not by selector shape. */
-.wirecat-editorial .about-project-card dd a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
 /* One shell for the homepage, About, and public editorial pages. */
 .wirecat-editorial.public-site {
   min-height: 100vh;
 }
 .wirecat-editorial .site-menu-toggle {
   display: none;
-}
-.wirecat-editorial .wirecat-about .about-page .text-link {
-  color: var(--accent);
-}
-.wirecat-editorial .wirecat-about .text-link svg {
-  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.wirecat-editorial .wirecat-about .text-link:is(:hover, :focus-visible) svg {
-  transform: translateX(3px);
-}
-.wirecat-editorial .wirecat-about .about-contact-actions a {
-  transition:
-    background-color 180ms ease-out,
-    border-color 180ms ease-out;
-}
-.wirecat-editorial .wirecat-about .about-contact-actions a:active {
-  background: var(--accent-soft);
 }
 .wirecat-editorial .footer-host .wirecat-logo {
   display: inline-flex;
@@ -208,22 +185,10 @@ html.dark .wirecat-editorial .footer-host .theme-moon {
   .wirecat-editorial .site-header.menu-open > .public-site-menu {
     animation: none;
   }
-  .wirecat-editorial .wirecat-about .text-link svg {
-    transition: none;
-    transform: none;
-  }
 }
 
 .wirecat-editorial.public-site > .wirecat-editorial {
   min-height: 0;
-}
-.wirecat-editorial .wirecat-about .wirecat-logo-mark {
-  width: 28px;
-  height: 28px;
-}
-.wirecat-editorial .wirecat-about .wirecat-logo-word {
-  width: 104px;
-  height: 24px;
 }
 .wirecat-editorial.wirecat-docs-footer {
   min-height: 0;
@@ -329,13 +294,15 @@ html.dark .wirecat-editorial {
   --h-raised: #171717;
   --h-menu-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 24px -6px rgba(0, 0, 0, 0.6);
 }
-html:has(.hub-home) .wirecat-editorial {
+/* Two classes outrank the warm palette in site-palette.css, which loads later with html.dark. The header is its own
+   .wirecat-editorial inside .public-site. */
+html:has(:is(.hub-home, .page-shell)) :is(.wirecat-editorial.public-site, .public-site .wirecat-editorial) {
   --bg: var(--h-canvas);
   --paper: var(--h-canvas);
   --line: var(--h-hairline);
   --ink: var(--h-ink);
 }
-html:has(.hub-home) .wirecat-editorial.public-site::before {
+html:has(:is(.hub-home, .page-shell)) .wirecat-editorial.public-site::before {
   display: none;
 }
 
