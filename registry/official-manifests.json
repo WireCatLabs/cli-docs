@@ -157,8 +157,8 @@
     }
   },
   "b24": {
-    "version": "0.36.7",
-    "manifestSha256": "1b5b92008c6bb2aad40fac8bee0b14aff013190f233c6f066e3b5f5523e039e8",
+    "version": "0.36.9",
+    "manifestSha256": "ed128f26104bbce2a5dde7f3cd136325bc618d9fc2363f9cfac4fc11c37b196d",
     "bin": "wcat-b24",
     "bins": ["b24", "wcat-b24"],
     "desktop": {
@@ -244,8 +244,8 @@
     }
   },
   "drive": {
-    "version": "0.81.6",
-    "manifestSha256": "fc1bbd703e42cde1d4743a5f75c7f107b1996fc9a3a7f4e9e8890d6834ae2a2c",
+    "version": "0.82.0",
+    "manifestSha256": "6aad3fb7fd89fcc8b1d7b6357bf4f5bf653d6b5838cdf3804833204fd82befc8",
     "bin": "wcat-drive",
     "bins": ["drive", "wcat-drive"],
     "desktop": {
@@ -262,8 +262,8 @@
       "search": null,
       "setup": ["{profile}", "session", "start"],
       "signIn": {
-        "gives": "Lets your agent find and read your Google Drive files. It cannot change them.",
-        "asks": "Your browser opens Google: choose the account and allow read-only access to Drive.",
+        "gives": "Lets your agent find, read and change your Google Drive files. Turn off changes for read-only access.",
+        "asks": "Your browser opens Google: choose the account and allow drive to read and change your Drive files.",
         "methods": [
           {
             "id": "browser",
@@ -322,8 +322,8 @@
     }
   },
   "files": {
-    "version": "0.6.10",
-    "manifestSha256": "29d43cecc162a223fd1bd4328a14e69c7f285ef81355bc77cb4fbcabe8824add",
+    "version": "0.7.0",
+    "manifestSha256": "4a953c77bfceead38889598f25dc0324f9d53467b9c7966387384af9b84aa922",
     "bin": "wcat-files",
     "bins": ["files", "wcat-files"],
     "desktop": {
@@ -343,6 +343,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8751,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
         "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
         "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
@@ -373,8 +374,8 @@
     }
   },
   "gcal": {
-    "version": "0.41.2",
-    "manifestSha256": "0887a54195aa4f2e2eb52f1b26d70d1bfd0a09c917e7d9cc7561a885d33c3fe0",
+    "version": "0.42.0",
+    "manifestSha256": "6da64830eca9894e46bc076953cf36d46d51c8f64aa74eb05951cfff79d1b03d",
     "bin": "wcat-gcal",
     "bins": ["gcal", "wcat-gcal"],
     "desktop": {
@@ -391,8 +392,8 @@
       "search": null,
       "setup": ["{profile}", "session", "start"],
       "signIn": {
-        "gives": "Lets your agent read your Google calendars, and change events when you allow it.",
-        "asks": "Google asks you to sign in and allow read-only access to your calendars.",
+        "gives": "Lets your agent read your Google calendars and create, change and delete events; read-only is an option.",
+        "asks": "Google asks you to sign in and allow reading your calendars and changing their events, or reading only.",
         "methods": [
           {
             "id": "browser",
@@ -451,8 +452,8 @@
     }
   },
   "gthb": {
-    "version": "0.2.5",
-    "manifestSha256": "dfc128711ccc10e43a6ed227966d7119837942ee3726a0af68700b2200c7c945",
+    "version": "0.2.8",
+    "manifestSha256": "f999d3c7f4c198e081db902066a74edcd43ec860bcd8ba45f9eaccfa6eb8bee5",
     "bin": "wcat-gthb",
     "bins": ["gthb", "wcat-github", "wcat-gthb"],
     "desktop": {
@@ -469,8 +470,8 @@
       "search": null,
       "setup": ["{profile}", "session", "start"],
       "signIn": {
-        "gives": "Lets your agent read the repositories you choose: issues, comments, labels, milestones, pull requests, reviews, commits with their authors' and committers' names and e-mails and the paths of the files they changed, branches, tags, releases and READMEs. Never the code itself.",
-        "asks": "Install WireCat App on your GitHub account or organization and choose its repositories, then enter a code on GitHub. Or paste a read-only fine-grained token.",
+        "gives": "Lets your agent read the repositories you choose: issues, pull requests, reviews, comments, labels, commits with their authors' names and e-mails and changed paths, branches, releases and READMEs, not code. It comments on, labels, closes and reopens issues and pull requests, and opens issues.",
+        "asks": "Install WireCat App on your GitHub account or organization and choose its repositories, then enter a code on GitHub. Or paste a fine-grained token.",
         "methods": [
           {
             "id": "app",
@@ -613,7 +614,7 @@
     }
   },
   "linear": {
-    "version": "0.11.0",
+    "version": "0.11.1",
     "manifestSha256": "ac9d1d452dffc411208964c3215840203ea1b5dc224270eae5999072e1d8e132",
     "bin": "wcat-lnr",
     "bins": ["lnr", "wcat-linear", "wcat-lnr"],
@@ -685,8 +686,8 @@
     }
   },
   "lnkd": {
-    "version": "0.1.0",
-    "manifestSha256": "cb7ce6690b11f69b2b94892a9323ead6d1d5d9d9d7ca0e09cbd5ca21356c6674",
+    "version": "0.1.1",
+    "manifestSha256": "17abbe4cb0525d382211d6086ca30c5117401936e2e2b726b1be537c12978931",
     "bin": "wcat-lnkd",
     "bins": ["lnkd", "wcat-linkedin", "wcat-lnkd"],
     "desktop": {
@@ -720,6 +721,7 @@
         "show": ["skill", "show", "--no-record", "--json"]
       },
       "mcpServer": {
+        "port": 8749,
         "start": ["mcp", "server", "start", "--port", "{port}", "--public-url", "{url}", "--profiles", "all", "--json"],
         "stop": ["mcp", "server", "stop", "--profiles", "all", "--json"],
         "status": ["mcp", "server", "status", "--profiles", "all", "--no-record", "--json"],
@@ -762,8 +764,8 @@
     }
   },
   "mail": {
-    "version": "0.43.4",
-    "manifestSha256": "fb1c7497d8febf64449d4931a9bf72e6cf432012c85408ee43b39f218d73875b",
+    "version": "0.44.0",
+    "manifestSha256": "e5db11c399b6e2d2d3b5a2fb20c427f7af171321e0ee6e45f82ba0a7eb45c0aa",
     "bin": "wcat-mail",
     "bins": ["mail", "wcat-mail"],
     "desktop": {
@@ -860,8 +862,8 @@
     }
   },
   "max": {
-    "version": "0.129.3",
-    "manifestSha256": "8365ebbec4658c28f9253bdc836e448c82267e37acda67e4860d17e2dc716fbe",
+    "version": "0.130.1",
+    "manifestSha256": "c677c4bae2f77cc9cf4212f030287dc3843b4355952b0655bd34044341e7e89c",
     "bin": "wcat-max",
     "bins": ["max", "wcat-max"],
     "desktop": {
@@ -1194,8 +1196,8 @@
     }
   },
   "tg": {
-    "version": "0.144.7",
-    "manifestSha256": "370c495c323a6b15941f0e160f0165ee18aff9e7cf18e3c1a5d9cbefbb76b320",
+    "version": "0.144.9",
+    "manifestSha256": "429bf8368d0eafed0c404c3217ed5e45f5cc1d8d9dfaad478c7c80e80699314c",
     "bin": "wcat-tg",
     "bins": ["tg", "wcat-tg"],
     "desktop": {
@@ -1281,8 +1283,8 @@
     }
   },
   "wa": {
-    "version": "0.55.2",
-    "manifestSha256": "923bba646e563a9938f03539d2d09f53c28193b1050a743db495bcc259f9c62b",
+    "version": "0.56.0",
+    "manifestSha256": "4e80b26151d0d2045640bdb0bb53de5ebd78d84baf8134039156ce5424af7f06",
     "bin": "wcat-wa",
     "bins": ["wa", "wcat-wa"],
     "desktop": {
@@ -1357,7 +1359,7 @@
     }
   },
   "wcat": {
-    "version": "3.10.42",
+    "version": "3.10.50",
     "manifestSha256": "ed1d80f57f681f8a6bd318176eb2ebc72b694d1a234e11c5b4477c0baedd66d8",
     "bin": "wcat-wirecat",
     "bins": ["wcat-wirecat"],
@@ -1562,8 +1564,8 @@
     }
   },
   "zm": {
-    "version": "0.86.10",
-    "manifestSha256": "c6171115613bf4df00c5ad4d0095e5185dbcb65f60dae0f39cc2078c32c0a6dd",
+    "version": "0.87.1",
+    "manifestSha256": "c934a3de0cf1249580c0ec02d033b2bd4d85912e93b455e5033e63da87b5616b",
     "bin": "wcat-zm",
     "bins": ["wcat-zm", "zm"],
     "desktop": {

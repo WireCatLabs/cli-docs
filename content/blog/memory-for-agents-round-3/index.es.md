@@ -11,7 +11,7 @@ draft: false
 
 En el [post anterior](/es/blog/memory-for-agents-benchmark) una carpeta normal con archivos no lo hizo peor que los motores de memoria. Entonces escribí que quería una prueba más grande, donde pensaba que los archivos empezarían a fallar. Aquí está: un archivo abierto de una persona durante 2 años, 9 778 registros, 7 sistemas de memoria y el mismo agente para todos.
 
-| Memoria | Acertó, de 90 | Dijo "no lo encontré", de 20 | Tokens por pregunta sin caché, mediana |
+| Memoria | Acertó, de 90 | Dijo "no lo encontré", de 18 | Tokens por pregunta sin caché, mediana |
 | --- | ---: | ---: | ---: |
 | qmd | 61 | 2 | 27 mil |
 | WireCat | 60 | 4 | 14 mil |
@@ -19,12 +19,12 @@ En el [post anterior](/es/blog/memory-for-agents-benchmark) una carpeta normal c
 | Mem0 | 55 | 4 | 13 mil |
 | OpenViking | 54 | 3 | 41 mil |
 | MemPalace | 49 | 4 | 19 mil |
-| Memory Bank | 49 | 8 | 55 mil |
+| Memory Bank | 49 | 7 | 55 mil |
 | El mismo agente con la exportación en bruto (grep) | 50 | 3 | 63 mil |
 
 WireCat (`wcat`) respondió 60 de 90 preguntas y qmd 61. Una pregunta de diferencia es ruido. Basic Memory, Mem0 y OpenViking tampoco se alejan mucho. MemPalace y Memory Bank sacaron 49 cada uno, y el mismo agente que hace grep sobre la exportación en bruto, 50. Esos tres están 10-11 preguntas por debajo de WireCat, pero con una sola ejecución eso está al límite del ruido.
 
-En tokens la diferencia es mayor que en precisión: con qmd el agente gasta más o menos el doble que con WireCat, y el que menos gasta es Mem0. En las preguntas cuya respuesta no está en ningún registro, casi todos los sistemas responden con el registro parecido más cercano, y el que más dice "no lo encontré" es Memory Bank, 8 de 20.
+En tokens la diferencia es mayor que en precisión: con qmd el agente gasta más o menos el doble que con WireCat, y el que menos gasta es Mem0. En las preguntas cuya respuesta no está en ningún registro, casi todos los sistemas responden con el registro parecido más cercano, y el que más dice "no lo encontré" es Memory Bank, 7 de 18.
 
 Además, si simplemente repites el mismo sistema otra vez, cambia el 15-20% de los veredictos (lo medí en 20 preguntas con Memory Bank y grep). Es más o menos lo mismo que la diferencia entre la mayoría de las filas de la tabla.
 
@@ -52,7 +52,7 @@ Todos los registros están como los da una exportación real: el correo como Gma
 
 Los hechos cambian, como en la vida. Primero se dice un importe y luego se corrige, una reunión se cancela y luego se recupera. Más o menos el 40% de los hechos necesitan 2 registros o más. Si 2 registros se contradicen, conté como respuesta el más reciente, y dar un valor antiguo como actual es un error.
 
-Las preguntas las escribió un modelo que solo veía el hecho, nunca el texto del registro, así que las palabras de la pregunta casi no coinciden con el registro. Luego otra llamada añadió erratas, errores de dictado y detalles confundidos, como escribe una persona en un chat. Salieron 3 conjuntos con 90 preguntas con respuesta y 9 sin ella. Además, un conjunto aparte de 20 preguntas cuya respuesta no está en ningún registro.
+Las preguntas las escribió un modelo que solo veía el hecho, nunca el texto del registro, así que las palabras de la pregunta casi no coinciden con el registro. Luego otra llamada añadió erratas, errores de dictado y detalles confundidos, como escribe una persona en un chat. Salieron 3 conjuntos con 90 preguntas con respuesta y 9 sin ella. Además, un conjunto aparte de 18 preguntas cuya respuesta no está en ningún registro.
 
 Donde más tiempo se me fue fue en que los datos no delataran la respuesta. Tres revisiones independientes seguidas rechazaron la versión de prueba del archivo. En los registros con respuesta las fechas tenían una forma que no aparece en ningún otro sitio (tipo "Thu 27th"), y los correos automáticos con un hecho tenían su propio dominio en la cabecera, así que grep encontraba la respuesta por la forma, no por el significado. Un clasificador distinguía los registros con respuesta del ruido, y cuando leí una muestra yo mismo, las conversaciones sonaban poco naturales. Al final reescribí casi todas las conversaciones con modelos de 2 familias, con jueces revisando el resultado, y todos los sistemas trabajaron ya sobre esa versión.
 
@@ -112,13 +112,13 @@ En tiempo, Mem0 es el más rápido aunque llama a la nube por la red, y Basic Me
 
 Si eligiera por estas cifras, lo vería así.
 
-- **qmd** - la precisión más alta, 61 de 90, y primero en el conjunto 2 (11 de 14). Pero con él el agente lee el doble que con WireCat, 106 mil tokens por pregunta contra 47 mil, y es el que menos dice "no lo encontré", 2 de 20.
-- **WireCat** - en el grupo de cabeza, 60 de 90, primero en los conjuntos 1 y 3, y el agente lee más o menos la mitad que con qmd. Su punto débil es el de todos: en las preguntas sin respuesta dice "no lo encontré" solo 4 veces de 20.
+- **qmd** - la precisión más alta, 61 de 90, y primero en el conjunto 2 (11 de 14). Pero con él el agente lee el doble que con WireCat, 106 mil tokens por pregunta contra 47 mil, y es el que menos dice "no lo encontré", 2 de 18.
+- **WireCat** - en el grupo de cabeza, 60 de 90, primero en los conjuntos 1 y 3, y el agente lee más o menos la mitad que con qmd. Su punto débil es el de todos: en las preguntas sin respuesta dice "no lo encontré" solo 4 veces de 18.
 - **Basic Memory** - 56 de 90, dentro del ruido respecto a los líderes, pero el más caro en tokens nuevos, 71 mil por pregunta, y el más lento en el portátil cargado.
 - **Mem0** - el menor gasto de tokens en toda la ejecución y el menor número de llamadas, 3 por pregunta, con 55 de 90. Pero dentro de los conjuntos principales dijo "no lo encontré" solo en 1 caso de 9.
 - **OpenViking** - 54 de 90, a la par de qmd y Basic Memory en el conjunto 1 (25 de 39). Necesita un modelo para los resúmenes de las carpetas, y gasta casi el triple de tokens que WireCat, 41 mil por pregunta.
 - **MemPalace** - barato en tokens, 19 mil tokens nuevos por pregunta, pero por debajo de los cinco primeros en precisión, 49 de 90 (al límite del ruido con una sola ejecución).
-- **Memory Bank** - el mejor diciendo con honestidad "no lo encontré": 8 de 20 en el conjunto aparte y 6 de 9 dentro de los principales, mientras que ningún otro pasa de 4 en ninguno de los dos casos. 49 de 90 respuestas correctas.
+- **Memory Bank** - el mejor diciendo con honestidad "no lo encontré": 7 de 18 en el conjunto aparte y 6 de 9 dentro de los principales, mientras que ningún otro pasa de 4 en ninguno de los dos casos. 49 de 90 respuestas correctas.
 
 Sobre Memory Bank un poco más, porque funciona distinto que los demás. Según su protocolo, el agente recibe sus 100 archivos y al lado la exportación en bruto, y miré de dónde salió la respuesta en cada una de las 119 sesiones. El agente abría primero los archivos de Memory Bank, como un índice, y luego buscaba la respuesta en la exportación en bruto: 1 175 llamadas a la exportación, 303 a los archivos. Según una comprobación estricta, los propios archivos no tenían la respuesta a ninguna de las 90 preguntas, así que en esta prueba Memory Bank funcionó como un mapa del archivo. El protocolo se hizo para código y un proyecto, no para 2 años de mensajes, así que por esta prueba yo no juzgaría cómo funciona en su propia tarea.
 
@@ -126,9 +126,9 @@ Sobre Memory Bank un poco más, porque funciona distinto que los demás. Según 
 
 Revisé los fallos de WireCat y qmd en los 2 primeros conjuntos. De 8 preguntas que qmd acertó y WireCat no, en 3 el registro correcto nunca le apareció a WireCat, en 2 eligió el que no era entre los que encontró (uno más antiguo o sobre un evento cercano), otras 2 fueron errores de la clave o del juez, y en 1 leyó el registro correcto pero empezó la respuesta por el estado antiguo. qmd parece sacar sus preguntas de más leyendo más: páginas de 30-50 resultados y archivos enteros.
 
-Con las preguntas sin respuesta es peor. Hice a propósito 20 preguntas sobre cosas que no están en el archivo: el tema solo aparecía en un proyecto parecido, o se habló de él pero sin ese detalle, etc. O sea, en 12-18 casos de 20 cada sistema da algún valor igualmente. En las respuestas que leí los valores no salen de la nada: casi cada respuesta incorrecta sale de un registro real del archivo sobre un evento, una fecha o una persona cercanos. El juez solo cuenta un "esto no está en los registros" explícito. Otro revisor, también a ciegas, aceptaba además "no hay nada exacto, pero lo más cercano es esto" (eso sí, en 7 de las 180 respuestas que leyó el propio agente nombró la herramienta). Le dio a cada sistema como mucho +2, Memory Bank siguió primero y el centro se movió 1-2 puestos.
+Con las preguntas sin respuesta es peor. Hice a propósito 18 preguntas sobre cosas que no están en el archivo: el tema solo aparecía en un proyecto parecido, o se habló de él pero sin ese detalle, etc. O sea, en 11-16 casos de 18 cada sistema da algún valor igualmente. En las respuestas que leí los valores no salen de la nada: casi cada respuesta incorrecta sale de un registro real del archivo sobre un evento, una fecha o una persona cercanos. El juez solo cuenta un "esto no está en los registros" explícito. Otro revisor, también a ciegas, aceptaba además "no hay nada exacto, pero lo más cercano es esto" (eso sí, en 7 de las 162 respuestas que leyó el propio agente nombró la herramienta). Le dio a cada sistema como mucho +2, Memory Bank siguió primero y el centro se movió 1-2 puestos.
 
-Probé a añadir al prompt de WireCat una línea, "sigue buscando hasta encontrarlo" (solo a él, así que no entra en la clasificación). Las respuestas correctas no subieron (24 contra 26 de 37 en el tercer conjunto), y el "no lo encontré" en las preguntas sin respuesta se multiplicó por 2,5, 10 de 20 contra 4. Pero las llamadas se triplicaron, y en las preguntas sin respuesta hasta la mitad de las sesiones llegaba al límite de 30. El agente no se volvió más preciso, solo admite más a menudo que no encontró nada.
+Probé a añadir al prompt de WireCat una línea, "sigue buscando hasta encontrarlo" (solo a él, así que no entra en la clasificación). Las respuestas correctas no subieron (24 contra 26 de 37 en el tercer conjunto), y el "no lo encontré" en las preguntas sin respuesta se multiplicó por 2,5, 10 de 18 contra 4. Pero las llamadas casi se triplicaron, y en las preguntas sin respuesta más de la mitad de las sesiones llegaba al límite de 30. El agente no se volvió más preciso, solo admite más a menudo que no encontró nada.
 
 ## Lo que corregí por el camino
 

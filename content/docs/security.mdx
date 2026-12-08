@@ -43,6 +43,11 @@ refuse an action. The question comes only in a terminal: over MCP, a change set 
 stop an agent over MCP, set the change to `readonly` or `deny`. You can also restrict recipients and set an hourly send limit. These controls
 are useful for preventing a mistaken send or a loop that sends too many messages.
 
+To stop every change at once, [turn off changes](./configuration.mdx#turn-off-changes-in-one-tool-or-in-every-tool)
+in one tool or in every WireCat tool. An agent can turn this switch off but never back on. When a change is refused
+for a missing right, the message ends with the command that fixes it. You run that command yourself, and the agent
+only shows it to you.
+
 A refusal means the requested action is not allowed by the current settings. Check the recipient
 and permission before retrying. Do not tell an agent to bypass the restriction to make a task finish.
 

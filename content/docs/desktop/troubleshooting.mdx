@@ -175,7 +175,7 @@ error's full text on Logs.
 | `validation_error` | The command or its input is wrong | Read the error's text, it names what is wrong | 2 |
 | `configuration_error` | A setting is missing, or the settings file is broken | The error's text names the command that fixes it. `doctor` checks the settings | 3 |
 | `authentication_error` | The sign-in no longer works: the session expired or the key was revoked | Sign in again on the account's card | 4 |
-| `permission_error` | The account may not do this, or you denied it to agents | Check the account's rights in the service, or the permissions on the service's page in WireCat | 5 |
+| `permission_error` | The account may not do this, the sign-in has no right to change, changes are off, or you denied it to agents | When the message ends with a command, run it yourself. Otherwise check the account's rights in the service, or the permissions and **Allow changes** on the service's page in WireCat | 5 |
 | `not_found` | No such chat, record or profile | Check the name or id, and the account | 6 |
 | `confirmation_required` | The command changes something and waits for you to confirm | Confirm if you agree with the change | 7 |
 | `rate_limited` | The service asks to wait | Wait. A sync goes on by itself | 8 |

@@ -7,7 +7,7 @@ title: "Если что-то не работает"
 что все снова работает.
 
 `gthb doctor` показывает, что настроено, и не подключается к GitHub, а `gthb work session status --check` спрашивает у
-GitHub, чей токен у профиля. Начните с них, если непонятно, что не так.
+GitHub, чей вход у профиля. Начните с них, если непонятно, что не так.
 
 **На этой странице:**
 
@@ -18,10 +18,11 @@ GitHub, чей токен у профиля. Начните с них, если 
 
 ## Что случилось
 
-- **Токен не того вида, или он закончился.** `gthb` принимает только fine-grained токен, а GitHub останавливает его в
-  день окончания срока или когда вы его удаляете.
-- **Токен не видит репозиторий.** Его создали для других репозиториев, для другого владельца или без одного из
-  четырех прав на чтение.
+- **Входа нет, он закончился, или он не того вида.** WireCat App не установлен там, где вы входите, код истек, или
+  срок входа закончился. Токен должен быть fine-grained, а GitHub останавливает его в день окончания срока или когда
+  вы его удаляете.
+- **Вход не видит репозиторий.** Приложению его не дали, или токен создали для других репозиториев, для другого
+  владельца или без одного из пяти прав на чтение.
 - **У команды нет профиля.** Профиль это имя, которое вы выбираете для одного владельца на GitHub, и команда, которой
   нужен аккаунт, никогда его не угадывает.
 - **Копия еще не полная.** Большая первая синхронизация останавливается до своего лимита времени и продолжается при
@@ -35,13 +36,18 @@ GitHub, чей токен у профиля. Начните с них, если 
 | Что вы видите | Что делать |
 | --- | --- |
 | `gthb` не находится | Откройте новый терминал и проверьте, что глобальная папка npm есть в `PATH`. |
-| "name a profile" | Поставьте профиль первым словом, как в `gthb work issues list`, или задайте `GTHB_PROFILE=work`. Новый профиль начинается с `gthb work session start --owner octo-org`. |
-| "no profile named work on this computer" | В этот профиль ни разу не входили. Выполните `gthb work session start --owner octo-org` или возьмите профиль из списка, который печатает ошибка. |
-| "work is not signed in" | Выполните `gthb work session start --owner octo-org` и вставьте токен. |
-| "give the owner whose data the token reads" | Добавьте `--owner` с пользователем или организацией, которых вы выбрали владельцем ресурсов токена. |
-| "this is not a fine-grained personal access token" | Вы вставили классический токен или токен OAuth. [Создайте fine-grained токен только для чтения](./installation.md#make-a-read-only-token) и войдите снова. |
-| GitHub перестал принимать токен, который раньше работал (`authentication_error`) | Срок токена закончился, токен удалили, или организация его отозвала. Создайте новый и снова выполните `gthb work session start --owner octo-org`. |
-| "the organization refuses fine-grained tokens that stay valid longer than its policy allows" (`token.lifetime`) | Откройте страницу токена по ссылке из сообщения, поставьте более раннюю дату окончания срока или создайте новый токен, затем снова выполните `gthb work session start --owner octo-org`. |
+| "name a profile" | Поставьте профиль первым словом, как в `gthb work issues list`, или задайте `GTHB_PROFILE=work`. Новый профиль начинается с `gthb work session start`. |
+| "no profile named work on this computer" | В этот профиль ни разу не входили. Выполните `gthb work session start` или возьмите профиль из списка, который печатает ошибка. |
+| "work is not signed in" | Выполните `gthb work session start` и введите код, который команда покажет, на странице GitHub. |
+| "WireCat App is not installed on …" (`github.app-not-installed`) | [Установите приложение](https://github.com/apps/wirecat-app/installations/new) на этот аккаунт или организацию, выберите его репозитории и снова выполните `session start`. `details.owners` перечисляет, где оно установлено. |
+| "WireCat App reads …; a profile reads one owner" (`github.owner-choice`) | Приложение установлено у нескольких владельцев. Выполните `gthb work session start --owner octo-org` с тем, кого читает этот профиль. |
+| "WireCat App cannot read `octo-org/app`" (`github.repo-not-granted`) | Приложению не дали этот репозиторий. Добавьте его на странице из `details.configure_url` и снова выполните `repos add`. |
+| Код истек, или "the run's time limit ended before the GitHub code was entered" (`oauth.timeout`) | Снова выполните `session start` и введите новый код в течение 15 минут. |
+| Вход закончился, хотя раньше работал (`oauth.expired`) | Срок refresh-токена закончился (6 месяцев), или приложение отозвали или удалили. Снова выполните `gthb work session start`. |
+| "give the owner whose data the token reads" | С `session start token` добавьте `--owner` с пользователем или организацией, которых вы выбрали владельцем ресурсов токена. |
+| "this is not a fine-grained personal access token" | Вы вставили классический токен или токен OAuth. Войдите через `gthb work session start` или [создайте fine-grained токен только для чтения](./installation.md#or-sign-in-with-a-fine-grained-token) и снова выполните `session start token`. |
+| GitHub перестал принимать токен, который раньше работал (`authentication_error`) | Срок токена закончился, токен удалили, или организация его отозвала. Создайте новый и снова выполните `gthb work session start token --owner octo-org`. |
+| "the organization refuses fine-grained tokens that stay valid longer than its policy allows" (`token.lifetime`) | Откройте страницу токена по ссылке из сообщения, поставьте более раннюю дату окончания срока или создайте новый токен, затем снова выполните `gthb work session start token --owner octo-org`. |
 | "`work` reads `octo-org`'s repositories" | Один профиль читает одного владельца. Войдите в другой профиль для другого владельца, как показывает сообщение. |
 | `repos add` говорит, что репозиторий не найден | В имени репозитория опечатка, или у токена нет к нему доступа. Добавьте репозиторий в **Repository access** токена на GitHub. |
 | "moved or was renamed on GitHub" | Выполните `repos add` с новым именем репозитория. |

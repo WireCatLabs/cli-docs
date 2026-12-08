@@ -1,7 +1,5 @@
 {
   "b24": { "id": "bitrix" },
   "mail": { "id": "email" },
-  "slk": { "mcpPort": 8755 },
-  "lnkd": { "mcpPort": 8749 },
   "wcat": { "id": "memo" }
 }

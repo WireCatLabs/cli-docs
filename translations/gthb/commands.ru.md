@@ -56,13 +56,13 @@ gthb commands info [path]
 
 ## `gthb session`
 
-keep this profile's GitHub fine-grained personal access token in the OS keyring
+sign in to GitHub through WireCat App or with a token, and manage the sign-in
 
 ### `gthb session start`
 
-sign this profile in: the GitHub fine-grained personal access token is asked hidden or read from stdin, never taken as an argument, checked with GitHub, and only then kept in the keyring, or in a private file. A fine-grained token, read-only, for one owner's chosen repositories; --owner names that owner.
+sign this profile in to GitHub: enter the code this shows on GitHub's page, from any device; the account is checked before anything is kept, in the keyring or, with --credential-storage file, a private file
 
-**Changes something on this computer only.**
+**Changes something in the service.**
 
 ```sh
 gthb session start [options]
@@ -70,14 +70,34 @@ gthb session start [options]
 
 | Option | What it does |
 |---|---|
+| `--no-browser` | print the page and wait, without offering to open it. |
+| `--credential-storage <storage>` | where the sign-in is kept: keyring, which falls back to a private file by itself, or file. Default: `keyring`. |
+| `--answer-stdin` | with --json and no terminal: print each question as a `needs` line on stderr and read its answer, one line, from stdin. |
+| `--owner <name>` | the user or organization to read, when WireCat App is installed on several. |
+| `--client-id <id>` | your own GitHub App's client ID, used instead of WireCat App. |
+
+**Example:** `gthb personal session start`, `gthb personal session start --no-browser`, `gthb personal session start --json`
+
+#### `gthb session start token`
+
+sign this profile in: the GitHub fine-grained personal access token is asked hidden or read from stdin, never taken as an argument, checked with GitHub, and only then kept in the keyring, or in a private file. A fine-grained token, read-only, for one owner's chosen repositories; --owner names that owner.
+
+**Changes something on this computer only.**
+
+```sh
+gthb session start token [options]
+```
+
+| Option | What it does |
+|---|---|
 | `--credential-storage <storage>` | where the token is kept: keyring, which falls back to a private file by itself, or file. Default: `keyring`. |
 | `--owner <name>` | the user or organization whose data the token reads, as octo-org. |
 
-**Example:** `gthb personal session start --owner octo-org`, `gthb personal session start --credential-storage file`
+**Example:** `gthb personal session start token --owner octo-org`, `gthb personal session start token --owner octo-org --credential-storage file`
 
 ### `gthb session status`
 
-show where this profile's token comes from: GTHB_TOKEN, the keyring or a file, never the token; --check asks GitHub whose token it is
+show how this profile signed in (WireCat App or a token), the owner it reads and when the sign-in ends, never a token; --check asks GitHub whose it is and how many repositories it reads
 
 ```sh
 gthb session status [options]
@@ -85,13 +105,13 @@ gthb session status [options]
 
 | Option | What it does |
 |---|---|
-| `--check` | ask GitHub whether the token still works, and whose it is. |
+| `--check` | ask GitHub whether the sign-in still works, and whose it is. |
 
 **Example:** `gthb personal session status`, `gthb personal session status --check --json`
 
 ### `gthb session end`
 
-forget this profile's token on this computer; the token itself stays valid in GitHub. Delete or shorten it at https://github.com/settings/personal-access-tokens
+forget this profile's sign-in on this computer. On GitHub it stays until you revoke it: WireCat App at https://github.com/settings/apps/authorizations (uninstall it from the owner's Applications settings), a token at https://github.com/settings/personal-access-tokens
 
 **Changes something on this computer only.**
 
@@ -103,7 +123,7 @@ gthb session end
 
 ### `gthb session list`
 
-list the profiles on this computer and whether each has a token; picks none
+list the profiles on this computer, whether each is signed in and how; picks none
 
 ```sh
 gthb session list
@@ -10201,6 +10221,24 @@ gthb api users list-ssh-signing-keys-for-user [options]
 
 **Example:** `gthb personal api users list-ssh-signing-keys-for-user --username <value>`
 
+### `gthb api graphql`
+
+one read-only GraphQL query to GitHub; mutations and code are refused
+
+```sh
+gthb api graphql <query> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | required | the GraphQL query document; a mutation or subscription is refused before sending. |
+
+| Option | What it does |
+|---|---|
+| `--variables <json>` | the query's variables as a JSON object. |
+
+**Example:** `gthb work api graphql 'query { viewer { login } }' --json`, `gthb work api graphql 'query($o: String!, $r: String!) { repository(owner: $o, name: $r) { refs(refPrefix: "refs/heads/", first: 50) { nodes { name target { ... on Commit { committedDate } } } } } }' --variables '{"o":"octo-org","r":"app"}' --json`
+
 ## `gthb repos`
 
 the GitHub repositories this profile copies
@@ -10212,16 +10250,20 @@ choose a repository for sync to copy; one profile reads one owner's repositories
 **Changes something on this computer only.**
 
 ```sh
-gthb repos add <repo>
+gthb repos add <repo> [options]
 ```
 
 | Argument | | What it is |
 |---|---|---|
 | `repo` | required | the repository as owner/name, such as octo-org/app. |
 
+| Option | What it does |
+|---|---|
+| `--pull-requests <which>` | which pull requests its first code sync reads, all or those updated in the last 90 days (recent); without it, a terminal asks when there are many, and a script or an agent reads them all. all on a repository that read the recent ones reads the older ones too. One of: `all`, `recent`. |
+
 **Returns:** github repo — id, name, owner, added, removed; every field: gthb commands info repos add
 
-**Example:** `gthb work repos add octo-org/app`, `gthb work repos add octo-org/app --json`
+**Example:** `gthb work repos add octo-org/app`, `gthb work repos add octo-org/app --pull-requests recent`, `gthb work repos add octo-org/app --json`
 
 ### `gthb repos list`
 
@@ -10268,6 +10310,92 @@ gthb repos remove <repo>
 **Returns:** github repo — id, name, owner, added, removed; every field: gthb commands info repos remove
 
 **Example:** `gthb work repos remove octo-org/app`
+
+### `gthb repos branches`
+
+a repository's branches: last commit, ahead and behind, merged or not, live
+
+```sh
+gthb repos branches <repo> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `repo` | required | the repository as owner/name, such as octo-org/app. |
+
+| Option | What it does |
+|---|---|
+| `--unmerged` | only branches whose work has not reached the default branch, or may not have. |
+| `--before-time <time>` | only branches whose last commit came before this time: 90d, or a date. |
+
+**Returns:** github branches — repo, default_branch, before_time, unmerged_only, counts, branches, untrusted, before_time_local; every field: gthb commands info repos branches
+
+**Example:** `gthb work repos branches octo-org/app --json`, `gthb work repos branches octo-org/app --unmerged --before-time 90d --json`
+
+### `gthb repos force-pushes`
+
+a repository's force pushes and the commits each one dropped, live
+
+```sh
+gthb repos force-pushes <repo> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `repo` | required | the repository as owner/name, such as octo-org/app. |
+
+| Option | What it does |
+|---|---|
+| `--since <time>` | from this time on: 30d, or a date. Default: `90d`. |
+| `--limit <n>` | how many force pushes, newest first, up to 50. Default: `20`. |
+
+**Returns:** github force pushes — repo, since, counts, force_pushes, untrusted, since_local; every field: gthb commands info repos force-pushes
+
+**Example:** `gthb work repos force-pushes octo-org/app --json`, `gthb work repos force-pushes octo-org/app --since 2026-11-01 --limit 5 --json`
+
+### `gthb repos stats`
+
+pull request, review, issue, check and release numbers over a window, live
+
+```sh
+gthb repos stats <repo> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `repo` | required | the repository as owner/name, such as octo-org/app. |
+
+| Option | What it does |
+|---|---|
+| `--since <time>` | from this time on: 30d, or a date. Default: `90d`. |
+
+**Returns:** github repo stats — repo, since, pulls, reviews, issues, checks, releases, untrusted, and 1 more; every field: gthb commands info repos stats
+
+**Example:** `gthb work repos stats octo-org/app --json`, `gthb work repos stats octo-org/app --since 30d --json`
+
+## `gthb people`
+
+people on GitHub, read live
+
+### `gthb people activity`
+
+one person's pull requests, reviews, issues and commits, live
+
+```sh
+gthb people activity <login> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `login` | required | the person's GitHub login, such as octocat. |
+
+| Option | What it does |
+|---|---|
+| `--since <time>` | from this time on: 14d, or a date. Default: `30d`. |
+
+**Returns:** github person activity — login, owner, since, pulls_opened, pulls_merged, pulls_reviewed, issues_opened, commits, and 3 more; every field: gthb commands info people activity
+
+**Example:** `gthb work people activity octocat --json`, `gthb work people activity octocat --since 14d --json`
 
 ## `gthb folders`
 
@@ -11094,7 +11222,6 @@ gthb sync [options]
 | `--rescan` | list everything again, issues and documents, dropping a round in progress; a rescan of the documents starts their walk over each time, so run it once and continue with a plain sync. |
 | `--allow-deletions <count>` | let this run mark deleted up to this many of what its full list no longer has, when the guard holds it. |
 | `--max-pages <pages>` | at most this many requests for the issues in this run, and as many for the documents. |
-| `--embed` | also index new issues, projects and comments and the documents' pending text for meaning search, with a model already downloaded. |
 
 **Returns:** tracker documents sync — provider, account, state, complete, synced, gaps, progress, deletions, and 6 more; every field: gthb commands info sync
 
@@ -11121,9 +11248,9 @@ gthb issues list [query] [options]
 | `--limit <n>` | rows per page, 1–500. Default: `50`. |
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 
-**Returns:** tracker issue — kind, external_id, deleted, key, identifier, title, description, url, and 23 more; every field: gthb commands info issues list
+**Returns:** tracker issue — kind, external_id, deleted, key, identifier, title, description, url, and 25 more; every field: gthb commands info issues list
 
-**Example:** `gthb work issues list type:started`, `gthb work issues list label:Bug assignee:none --json`
+**Example:** `gthb work issues list is:open 'updated>=7d'`, `gthb work issues list label:Bug assignee:none --json`, `gthb work issues list 'repo:"octo-org/app"' 'closed>=2026-11-01'`
 
 ### `gthb issues show`
 
@@ -11143,7 +11270,7 @@ gthb issues show <issue>
 
 ### `gthb issues search`
 
-find issues, projects and comments in the copy by their words, and by meaning once sync --embed built their vectors
+find issues, projects and comments in the copy by their words, and by meaning once sync built their vectors
 
 ```sh
 gthb issues search <words> [options]
@@ -11210,6 +11337,88 @@ gthb issues comments list <issue> [query] [options]
 
 **Example:** `gthb work issues comments list ENG-12`
 
+#### `gthb issues comments create`
+
+add a comment to an issue in the tracker, then store it
+
+**Changes something in the service.**
+
+```sh
+gthb issues comments create <issue> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `issue` | required | the issue's key (ENG-12), id or tracker: ref. |
+
+| Option | What it does |
+|---|---|
+| `--text <text>` | the comment, as it is to read. |
+
+**Returns:** tracker write — operation_id, untrusted, issue, comment, milestone; every field: gthb commands info issues comments create
+
+**Example:** `gthb work issues comments create ENG-12 --text "Example: fixed in the next release"`
+
+### `gthb issues create`
+
+make an issue in the tracker, then store the tracker's copy of it
+
+**Changes something in the service.**
+
+```sh
+gthb issues create [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--title <title>` | the issue's title. |
+| `--description <text>` | the issue's text; an empty value clears it. |
+| `--team <team>` | the team, by its id, key or name; left out, the copy's only team. |
+| `--assignee <user>` | the user, by id, name, handle or e-mail; empty for none; anyone but you checks issues.assign-others. |
+| `--priority <n>` | critical or urgent (1), high (2), medium (3), low (4), none or empty (0), a 0.0–1.0 score or the old 0–4. |
+| `--status <state>` | the workflow state, by its id or a name only one of the team's states has. |
+| `--label <label>` | a label by its id or name; repeat it for each; replaces the issue's labels, and one empty value clears them. Default: ``. |
+| `--project <project>` | the project, by its id, name or a part only it has; empty for none. |
+| `--due <time>` | the day it is due: 2026-12-10, today or 3d from now; empty for none. |
+| `--parent <id>` | the issue this one is part of, by its key or id; empty for none. |
+
+**Returns:** tracker write — operation_id, untrusted, issue, comment, milestone; every field: gthb commands info issues create
+
+**Example:** `gthb work issues create --title "Example: invoices fail for EUR" --team ENG --label Bug`, `gthb work issues create --title "Example: write the guide" --assignee ada@example.com --priority high --due 2026-12-10`
+
+### `gthb issues update`
+
+change an issue in the tracker; what is left out keeps its value; the tracker's copy is stored again
+
+**Changes something in the service.**
+
+```sh
+gthb issues update <issue> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `issue` | required | the issue's key (ENG-12), id or tracker: ref. |
+
+| Option | What it does |
+|---|---|
+| `--title <title>` | the issue's title. |
+| `--description <text>` | the issue's text; an empty value clears it. |
+| `--team <team>` | the team, by its id, key or name; left out, the copy's only team. |
+| `--assignee <user>` | the user, by id, name, handle or e-mail; empty for none; anyone but you checks issues.assign-others. |
+| `--priority <n>` | critical or urgent (1), high (2), medium (3), low (4), none or empty (0), a 0.0–1.0 score or the old 0–4. |
+| `--status <state>` | the workflow state, by its id or a name only one of the team's states has. |
+| `--label <label>` | a label by its id or name; repeat it for each; replaces the issue's labels, and one empty value clears them. Default: ``. |
+| `--project <project>` | the project, by its id, name or a part only it has; empty for none. |
+| `--due <time>` | the day it is due: 2026-12-10, today or 3d from now; empty for none. |
+| `--parent <id>` | the issue this one is part of, by its key or id; empty for none. |
+| `--add-label <label>` | a label to add, keeping the others; repeat it for each. Default: ``. |
+| `--remove-label <label>` | a label to take away; repeat it for each. Default: ``. |
+
+**Returns:** tracker write — operation_id, untrusted, issue, comment, milestone; every field: gthb commands info issues update
+
+**Example:** `gthb work issues update ENG-12 --status "In Progress"`, `gthb work issues update ENG-12 --add-label Bug --due 2026-12-10`
+
 ### `gthb issues context`
 
 one issue with its newest comments, relations and what the copy lacks
@@ -11220,7 +11429,7 @@ gthb issues context <issue>
 
 | Argument | | What it is |
 |---|---|---|
-| `issue` | required | the issue's key (octo-org/app#12), id or tracker: ref. |
+| `issue` | required | the issue's key (octo-org/app#12), number, app#12, web address, id or tracker: ref. |
 
 **Returns:** github issue context — card, comments, relations, missing, truncated; every field: gthb commands info issues context
 
@@ -11351,6 +11560,193 @@ gthb labels list [query] [options]
 
 **Example:** `gthb work labels list`, `gthb work labels list archived:include`
 
+## `gthb pulls`
+
+pulls synced to this computer, read offline
+
+### `gthb pulls search`
+
+find pull requests, their reviews and comments, and releases in the copy by their words; words only, not meaning
+
+```sh
+gthb pulls search <words> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `words` | required | every word must match, in any form and any order; a word of four letters or more finds the words it begins; "a phrase" in quote marks inside the query keeps its words together; a question finds what holds some of its words. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
+
+**Returns:** code hit — kind, ref; every field: gthb commands info pulls search
+
+**Example:** `gthb work pulls search login form`, `gthb work pulls search "why was the cache limited?"`
+
+### `gthb pulls list`
+
+pull requests in the copy, newest change first; run sync to bring them up to date
+
+```sh
+gthb pulls list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
+
+**Returns:** code change — kind, ref; every field: gthb commands info pulls list
+
+**Example:** `gthb work pulls list state:open author:octocat`, `gthb work pulls list 'repo:"octo-org/app"' 'merged>=7d'`
+
+### `gthb pulls show`
+
+one pull request with its reviews and comments as last synced (no diff: the copy keeps none), or a release by its ref
+
+```sh
+gthb pulls show <pull-request>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `pull-request` | required | owner/name#number, or a code: ref of the pull request, of a review or a comment on it, or of a release. |
+
+**Returns:** code change detail — kind, ref; every field: gthb commands info pulls show
+
+**Example:** `gthb work pulls show octo-org/app#431`
+
+### `gthb pulls update`
+
+close or reopen a pull request, or add and take away its labels and assignees; the rest is kept
+
+**Changes something in the service.**
+
+```sh
+gthb pulls update <pull-request> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `pull-request` | required | owner/name#number, or the code: ref of the pull request. |
+
+| Option | What it does |
+|---|---|
+| `--status <state>` | open or closed; a merged pull request takes neither. |
+| `--add-label <label>` | a label to add, by its name; repeat it for each. Default: ``. |
+| `--remove-label <label>` | a label to take away; repeat it for each. Default: ``. |
+| `--add-assignee <login>` | a person to assign, by their login; repeat it for each. Default: ``. |
+| `--remove-assignee <login>` | a person to unassign; repeat it for each. Default: ``. |
+
+**Returns:** code write — operation_id, change, untrusted, comment; every field: gthb commands info pulls update
+
+**Example:** `gthb work pulls update octo-org/app#431 --status closed`, `gthb work pulls update octo-org/app#431 --add-label bug --add-assignee octocat`
+
+### `gthb pulls comments`
+
+comments on pulls, written to the host
+
+#### `gthb pulls comments create`
+
+add a comment to a pull request's conversation
+
+**Changes something in the service.**
+
+```sh
+gthb pulls comments create <pull-request> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `pull-request` | required | owner/name#number, or the code: ref of the pull request. |
+
+| Option | What it does |
+|---|---|
+| `--text <text>` | the comment, as it is to read. |
+
+**Returns:** code write — operation_id, change, untrusted, comment; every field: gthb commands info pulls comments create
+
+**Example:** `gthb work pulls comments create octo-org/app#431 --text "Example: looks good once the tests pass"`
+
+#### `gthb pulls comments reply`
+
+reply in the thread a review comment on a line starts; its id is the external_id pulls show prints
+
+**Changes something in the service.**
+
+```sh
+gthb pulls comments reply <pull-request> <comment> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `pull-request` | required | owner/name#number, or the code: ref of the pull request. |
+| `comment` | required | the first comment of the thread, by its external_id. |
+
+| Option | What it does |
+|---|---|
+| `--text <text>` | the reply, as it is to read. |
+
+**Returns:** code write — operation_id, change, untrusted, comment; every field: gthb commands info pulls comments reply
+
+**Example:** `gthb work pulls comments reply octo-org/app#431 2001 --text "Example: fixed in the next commit"`
+
+## `gthb commits`
+
+commits synced to this computer, read offline
+
+### `gthb commits list`
+
+commits in the copy, newest first; run sync to bring them up to date
+
+```sh
+gthb commits list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
+
+**Returns:** code revision — kind, ref; every field: gthb commands info commits list
+
+**Example:** `gthb work commits list repo:app date>=2026-11-01`, `gthb work commits list author:octocat 'path:"src/auth/"'`
+
+## `gthb releases`
+
+releases synced to this computer, read offline
+
+### `gthb releases list`
+
+releases in the copy, newest first; drafts last
+
+```sh
+gthb releases list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
+
+**Returns:** code release — kind, ref; every field: gthb commands info releases list
+
+**Example:** `gthb work releases list 'repo:"octo-org/app"'`, `gthb work releases list date>=2026-01-01`
+
 ## `gthb doctor`
 
 the state this installation is in, without connecting unless --online
@@ -11410,7 +11806,7 @@ gthb skill show [name] [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `name` | optional | a part of this skill, or a skill shipped for a task: api-users-2, api-users-1, api-teams, api-security-advisories, api-secret-scanning-2, api-secret-scanning-1, api-search, api-repos-7, api-repos-6, api-repos-5, api-repos-4, api-repos-3, api-repos-2, api-repos-1, api-reactions, api-rate-limit, api-pulls-2, api-pulls-1, api-projects-2, api-projects-1, api-packages-2, api-packages-1, api-orgs-4, api-orgs-3, api-orgs-2, api-orgs-1, api-oidc, api-migrations, api-meta, api-licenses, api-issues-3, api-issues-2, api-issues-1, api-interactions, api-hosted-compute, api-gitignore, api-emojis, api-dependency-graph, api-dependabot-2, api-dependabot-1, api-copilot, api-copilot-spaces, api-codespaces-2, api-codespaces-1, api-codes-of-conduct, api-code-security, api-code-scanning-2, api-code-scanning-1, api-code-quality, api-classroom, api-checks, api-campaigns, api-billing, api-apps, api-agents, api-agent-tasks, api-agent-merge, api-agent-automations, api-activity-2, api-activity-1, api-actions-6, api-actions-5, api-actions-4, api-actions-3, api-actions-2, api-actions-1, api. |
+| `name` | optional | a part of this skill, or a skill shipped for a task: writes, lists, api-users-2, api-users-1, api-teams, api-security-advisories, api-secret-scanning-2, api-secret-scanning-1, api-search, api-repos-7, api-repos-6, api-repos-5, api-repos-4, api-repos-3, api-repos-2, api-repos-1, api-reactions, api-rate-limit, api-pulls-2, api-pulls-1, api-projects-2, api-projects-1, api-packages-2, api-packages-1, api-orgs-4, api-orgs-3, api-orgs-2, api-orgs-1, api-oidc, api-migrations, api-meta, api-licenses, api-issues-3, api-issues-2, api-issues-1, api-interactions, api-hosted-compute, api-gitignore, api-emojis, api-dependency-graph, api-dependabot-2, api-dependabot-1, api-copilot, api-copilot-spaces, api-codespaces-2, api-codespaces-1, api-codes-of-conduct, api-code-security, api-code-scanning-2, api-code-scanning-1, api-code-quality, api-classroom, api-checks, api-campaigns, api-billing, api-apps, api-agents, api-agent-tasks, api-agent-merge, api-agent-automations, api-activity-2, api-activity-1, api-actions-6, api-actions-5, api-actions-4, api-actions-3, api-actions-2, api-actions-1, api. |
 
 | Option | What it does |
 |---|---|
@@ -11629,7 +12025,7 @@ gthb config set <setting> <value> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `setting` | required | one of: limit, timeout_ms, color, record, record_input, keep_runs_for_days, keep_successful_runs_for_days, keep_store_runs_for_days, runs_size_limit_mb, permissions, requests_per_minute, search_reranker, embedding_provider, embedding_model, embedding_base_url, embedding_dims, models, update_check, skill_hint, search_stemmers.cyrillic, search_stemmers.latin, owner_languages, crm.<provider>:<account>.links, crm.<provider>:<account>.company-types, crm.<provider>:<account>.scope, crm.<provider>:<account>.unassigned, crm.<provider>:<account>.self, crm.<provider>:<account>.stage-tasks, crm.<provider>:<account>.activities, crm.<provider>:<account>.files.max_files, crm.<provider>:<account>.files.max_file_mb, crm.<provider>:<account>.files.max_run_mb, crm.<provider>:<account>.files.run_minutes, crm.<provider>:<account>.files.days, crm.<provider>:<account>.files.max_total_mb. |
+| `setting` | required | one of: limit, timeout_ms, color, record, record_input, keep_runs_for_days, keep_successful_runs_for_days, keep_store_runs_for_days, runs_size_limit_mb, permissions, requests_per_minute, search_reranker, embedding_provider, embedding_model, embedding_base_url, embedding_dims, models, update_check, skill_hint, search_stemmers.cyrillic, search_stemmers.latin, owner_languages, long_command_timeout, crm.<provider>:<account>.links, crm.<provider>:<account>.company-types, crm.<provider>:<account>.scope, crm.<provider>:<account>.unassigned, crm.<provider>:<account>.self, crm.<provider>:<account>.stage-tasks, crm.<provider>:<account>.activities, crm.<provider>:<account>.files.max_files, crm.<provider>:<account>.files.max_file_mb, crm.<provider>:<account>.files.max_run_mb, crm.<provider>:<account>.files.run_minutes, crm.<provider>:<account>.files.days, crm.<provider>:<account>.files.max_total_mb. |
 | `value` | required | a number, true or false; for a group tg:work,max:Alice,email:me@x. |
 
 | Option | What it does |
@@ -11650,7 +12046,7 @@ gthb config unset <setting> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `setting` | required | one of: limit, timeout_ms, color, record, record_input, keep_runs_for_days, keep_successful_runs_for_days, keep_store_runs_for_days, runs_size_limit_mb, permissions, requests_per_minute, search_reranker, embedding_provider, embedding_model, embedding_base_url, embedding_dims, models, update_check, skill_hint, search_stemmers.cyrillic, search_stemmers.latin, owner_languages, crm.<provider>:<account>.links, crm.<provider>:<account>.company-types, crm.<provider>:<account>.scope, crm.<provider>:<account>.unassigned, crm.<provider>:<account>.self, crm.<provider>:<account>.stage-tasks, crm.<provider>:<account>.activities, crm.<provider>:<account>.files.max_files, crm.<provider>:<account>.files.max_file_mb, crm.<provider>:<account>.files.max_run_mb, crm.<provider>:<account>.files.run_minutes, crm.<provider>:<account>.files.days, crm.<provider>:<account>.files.max_total_mb. |
+| `setting` | required | one of: limit, timeout_ms, color, record, record_input, keep_runs_for_days, keep_successful_runs_for_days, keep_store_runs_for_days, runs_size_limit_mb, permissions, requests_per_minute, search_reranker, embedding_provider, embedding_model, embedding_base_url, embedding_dims, models, update_check, skill_hint, search_stemmers.cyrillic, search_stemmers.latin, owner_languages, long_command_timeout, crm.<provider>:<account>.links, crm.<provider>:<account>.company-types, crm.<provider>:<account>.scope, crm.<provider>:<account>.unassigned, crm.<provider>:<account>.self, crm.<provider>:<account>.stage-tasks, crm.<provider>:<account>.activities, crm.<provider>:<account>.files.max_files, crm.<provider>:<account>.files.max_file_mb, crm.<provider>:<account>.files.max_run_mb, crm.<provider>:<account>.files.run_minutes, crm.<provider>:<account>.files.days, crm.<provider>:<account>.files.max_total_mb. |
 
 | Option | What it does |
 |---|---|

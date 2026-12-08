@@ -1,8 +1,9 @@
 export const githubDescriptions: Record<string, Record<string, string>> = {
   en: {
     compare: "Compare GitHub tools for agents: GitHub's official MCP server, the GitHub CLI and a SQLite archiver.",
-    index: "A read-only GitHub CLI and GitHub MCP server: your issues and READMEs on your computer for your AI agent.",
-    installation: "Install the GitHub CLI for agents with npm, make a read-only token and sign in with it.",
+    index:
+      "A GitHub CLI and GitHub MCP server: your issues, pull requests and READMEs on your computer for your agent.",
+    installation: "Install the GitHub CLI for agents, then sign in with WireCat App or a read-only token.",
     usage: "Choose repositories, find and read issues offline, and connect an agent to gthb by skill or MCP.",
     commands: "Find every gthb command, option and exit code, with GitHub's REST API read operations.",
     configuration: "See and change the gthb settings: permissions, variables, run records and search by meaning.",
@@ -14,8 +15,8 @@ export const githubDescriptions: Record<string, Record<string, string>> = {
   },
   ru: {
     compare: "Сравните инструменты для GitHub: официальный MCP-сервер GitHub, GitHub CLI и архиватор в SQLite.",
-    index: "GitHub CLI и MCP-сервер GitHub только для чтения: тикеты и README на вашем компьютере для ИИ-агента.",
-    installation: "Установите CLI для GitHub из npm, создайте токен только для чтения и войдите с ним.",
+    index: "GitHub CLI и MCP-сервер GitHub: тикеты, pull request и README на вашем компьютере для ИИ-агента.",
+    installation: "Установите CLI для GitHub и войдите через WireCat App или с токеном только для чтения.",
     usage: "Выберите репозитории, ищите и читайте тикеты без интернета и подключите агента к gthb через навык или MCP.",
     commands: "Все команды, параметры и коды выхода gthb, включая операции чтения REST API GitHub.",
     configuration: "Настройки gthb: права, переменные, записи запусков и поиск по смыслу.",
@@ -28,8 +29,8 @@ export const githubDescriptions: Record<string, Record<string, string>> = {
   es: {
     compare: "Compara herramientas de GitHub para agentes: el servidor MCP oficial, la CLI de GitHub y un archivador.",
     index:
-      "Una CLI y un servidor MCP de GitHub de solo lectura: tus incidencias y README en tu ordenador para tu agente.",
-    installation: "Instala la CLI de GitHub para agentes con npm, crea un token de solo lectura e inicia sesión.",
+      "Una CLI y un servidor MCP de GitHub: tus incidencias, pull requests y README en tu ordenador para tu agente.",
+    installation: "Instala la CLI de GitHub para agentes e inicia sesión con WireCat App o un token de solo lectura.",
     usage: "Elige repositorios, busca y lee incidencias sin conexión y conecta un agente a gthb por skill o MCP.",
     commands:
       "Consulta todos los comandos, opciones y códigos de salida de gthb, con las lecturas de la API de GitHub.",

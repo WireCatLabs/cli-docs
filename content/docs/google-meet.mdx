@@ -43,8 +43,8 @@ gcal personal meetings transcript 12
 The first command signs in again with read access to Google Meet. The sync keeps the calls of the last 30 days. The
 list shows them newest first, and `meetings transcript` shows what was said in call 12, line by line.
 
-A new sign-in replaces the permissions the profile had. If you also change events with `gcal`, ask for both at once:
-`gcal personal session start --grant write,meetings`. If you sign in through your own Google app, turn on the
+Signing in again keeps every permission the profile already has, and `gcal` also asks to change events unless you
+add `--access read`. If you sign in through your own Google app, turn on the
 [Google Meet API](https://console.cloud.google.com/apis/library/meet.googleapis.com) in its project first.
 
 ## What your agent tells you
@@ -90,7 +90,8 @@ new file.
 
 ## Add a Meet link or make a room
 
-To give a new event its own Meet link, sign in with `--grant write`; it needs no Meet permission:
+A new event gets its own Meet link with any sign-in that may change events, which is the default. It needs no Meet
+permission. A profile you signed in to read only gets that right after `gcal personal session start` again.
 
 ```sh
 gcal personal events create 3 --title "Sync" --start-time 2026-11-20T10:00 --end-time 2026-11-20T10:30 \
@@ -100,7 +101,7 @@ gcal personal events create 3 --title "Sync" --start-time 2026-11-20T10:00 --end
 An event that already has a link is refused (`event.conference-exists`), so its attendees keep the link they have.
 More on changing events is in [the usage guide](./gcal/usage.md#change-events).
 
-A room is the place with one link that calls happen in. After `session start --grant write,meetings`,
+A room is the place with one link that calls happen in. After `session start --grant meetings` without `--access read`,
 `meetings create` makes a room that starts now, and `meetings update` changes a room `gcal` made:
 
 ```sh
