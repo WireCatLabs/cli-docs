@@ -6,19 +6,15 @@ for (const lang of ["en", "ru", "es"]) {
     test(`${lang}: WhatsApp setup and guides at ${width}px`, async ({ page, request }, testInfo) => {
       await page.setViewportSize({ width, height: 900 })
       await page.goto(lang === "en" ? "/" : `/${lang}`)
-      const menu = page.locator(width === 390 ? ".hero [data-connect]" : ".site-header [data-connect]").first()
-      await menu.locator(":scope > summary").click()
-      await menu.locator(".cli-picker-button").click()
-      await menu.locator('[data-connect-provider="wa"]').click()
-      await expect(menu.locator(".cli-picker-current")).toContainText("WhatsApp")
-      await expect(menu.locator(".agent-prompt")).toContainText("@wirecat/whatsapp-cli")
-      await expect(menu.locator(".agent-prompt")).not.toContainText("@wirecat/wa-cli")
-      await expect(menu.locator(".command [data-copy]")).toHaveAttribute(
-        "data-copy",
-        "npm install -g @wirecat/whatsapp-cli && wa skill install --for all",
-      )
-      await menu.locator(".connect-guide").click()
-      await expect(page).toHaveURL(new RegExp(`/${lang}/docs/installation#wa$`))
+      const start = page.locator(".hub-start")
+      await start.locator("[data-pick] > summary").click()
+      await start.locator('[data-pkg="whatsapp-cli"]').click()
+      await expect(start.locator(".h-pick-cur")).toContainText("WhatsApp")
+      await expect(start.locator("[data-cmd]")).toContainText("@wirecat/whatsapp-cli")
+      await expect(start.locator("[data-copy]")).toHaveAttribute("data-copy", /@wirecat\/whatsapp-cli/)
+      await start.locator("[data-docs-link]").click()
+      await expect(page).toHaveURL(new RegExp(`/${lang}/docs/wa$`))
+      await page.goto(`/${lang}/docs/installation`)
       await page.locator(`main a[href="/${lang}/docs/wa/installation"]`).first().click()
       const header = page.locator("#nd-subnav")
       if (width === 390) {

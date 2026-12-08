@@ -1,26 +1,28 @@
 import { expect, test } from "@playwright/test"
 
 for (const lang of ["en", "ru", "es"] as const) {
-  test(`${lang}: header and page copy buttons share one toast`, async ({ page, context }) => {
+  test(`${lang}: the home's install command copies what it shows and shares the page toast`, async ({
+    page,
+    context,
+  }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"])
     await page.goto(lang === "en" ? "/" : `/${lang}`)
     const toast = page.locator("[data-copy-feedback]")
-    await page.locator("header [data-connect] > summary").click()
-    const headerCopy = page.locator("header .copy-agent")
-    const bodyCopy = page.locator(".setup [data-copy]").first()
-    for (const button of [headerCopy, bodyCopy]) {
-      if (button === bodyCopy) await page.locator(".setup [data-connect] > summary").click()
-      await button.click()
+    const copy = page.locator(".hub-start .h-inst-copy")
+    for (const tool of ["tg", "whatsapp-cli"]) {
+      if (tool !== "tg") {
+        await page.locator(".hub-start [data-pick] > summary").click()
+        await page.locator(`.hub-start [data-pkg="${tool}"]`).click()
+      }
+      await copy.click()
       await expect(toast).toBeVisible()
       await expect(toast).toContainText({ en: "Copied", ru: "Скопировано", es: "Copiado" }[lang])
-      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await button.getAttribute("data-copy"))
+      const copied = await page.evaluate(() => navigator.clipboard.readText())
+      expect(copied).toBe(await copy.getAttribute("data-copy"))
+      await expect(page.locator(".hub-start [data-cmd]")).toHaveText(copied)
       expect(await toast.evaluate((element) => element.getBoundingClientRect().bottom <= innerHeight)).toBe(true)
     }
     await expect(toast).toBeHidden({ timeout: 4500 })
-    await page.goto(`/${lang}/about`)
-    await page.locator("header [data-connect] > summary").click()
-    await page.locator("header .copy-agent").click()
-    await expect(toast).toBeVisible()
   })
 }
 
@@ -33,8 +35,7 @@ test("failed clipboard writes show an error instead of a success toast", async (
       },
     })
   })
-  await page.locator(".setup [data-connect] > summary").click()
-  await page.locator(".setup .copy-agent").click()
+  await page.locator(".hub-start .h-inst-copy").click()
   await expect(page.locator("[data-copy-feedback]")).toContainText("Не удалось скопировать")
-  await expect(page.locator(".setup .copy-agent")).not.toHaveAttribute("data-copied", "")
+  await expect(page.locator(".hub-start .h-inst-copy")).not.toHaveAttribute("data-copied", "")
 })

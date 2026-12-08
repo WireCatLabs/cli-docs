@@ -7,11 +7,12 @@ test("public pages share mobile navigation and close it after navigation", async
   await expect(toggle).toBeVisible()
   await expect(page.locator("header.site-header")).toHaveCount(1)
   await expect(page.locator("footer")).toHaveCount(1)
-  await expect(page.locator('.public-site-menu > a[href="/ru/features"]')).toHaveCount(0)
+  await expect(page.locator('.public-site-menu > a[href="/ru/features"]')).toHaveCount(1)
   await toggle.click()
   await expect(toggle).toHaveAttribute("aria-expanded", "true")
-  await page.locator('.public-site-menu > a[href="/ru/about"]').click()
-  await expect(page).toHaveURL(/\/ru\/about$/)
+  await expect(page.locator(".public-site-menu .header-download")).toBeVisible()
+  await page.locator('.public-site-menu > a[href="/ru/examples"]').click()
+  await expect(page).toHaveURL(/\/ru\/examples$/)
   await expect(toggle).toHaveAttribute("aria-expanded", "false")
   await expect(page.locator("header.site-header")).toHaveCount(1)
   await expect(page.locator("footer")).toHaveCount(1)
@@ -39,10 +40,10 @@ for (const lang of ["en", "ru", "es"]) {
     await page.goto(lang === "en" ? "/" : `/${lang}`)
     const header = page.locator("header.site-header")
     const menu = header.locator(".site-menu-toggle")
-    const connect = header.locator("[data-connect]")
+    const download = header.locator(".header-download")
     await expect(menu).toBeHidden()
     const links = header.locator(".public-site-menu")
-    await expect(links.locator(":scope > a").first()).toHaveCSS("font-size", "18px")
+    await expect(links.locator(":scope > a").first()).toHaveCSS("font-size", "14px")
     const desktopSpacing = await header.evaluate((node) => {
       const brand = node.querySelector(".brand")?.getBoundingClientRect()
       const links = node.querySelector(".public-site-menu")?.getBoundingClientRect()
@@ -50,9 +51,10 @@ for (const lang of ["en", "ru", "es"]) {
       if (!brand || !links || !controls) throw new Error("Missing header navigation")
       return { brandGap: links.left - brand.right, controlsGap: controls.left - links.right }
     })
-    expect(desktopSpacing.brandGap).toBeGreaterThan(desktopSpacing.controlsGap)
-    expect(desktopSpacing.controlsGap).toBeCloseTo(20, 0)
-    for (const selector of [".public-site-menu > a", "main a.text-link", "footer a.animated-text-link"]) {
+    // Links sit next to the logo; the controls keep to the right edge.
+    expect(desktopSpacing.brandGap).toBeLessThan(48)
+    expect(desktopSpacing.controlsGap).toBeGreaterThan(desktopSpacing.brandGap)
+    for (const selector of [".public-site-menu > a.animated-text-link", "footer a.animated-text-link"]) {
       const link = page.locator(`${selector}:visible`).first()
       await link.hover()
       await expect(link).toHaveCSS("text-decoration-line", "none")
@@ -60,22 +62,18 @@ for (const lang of ["en", "ru", "es"]) {
       await link.focus()
       await expect(link).toHaveCSS("text-decoration-line", "none")
     }
-    let compactWithConnect = false
+    let compactWithDownload = false
     for (const width of [980, 900, 850, 800, 760, 720, 680, 640, 600]) {
       await page.setViewportSize({ width, height: 900 })
       await page.waitForTimeout(100)
-      if (
-        (await menu.isVisible()) &&
-        (await header.locator(".public-site-controls [data-connect] > summary").isVisible())
-      ) {
-        compactWithConnect = true
+      if ((await menu.isVisible()) && (await header.locator(".public-site-controls .header-download").isVisible())) {
+        compactWithDownload = true
         break
       }
     }
-    expect(compactWithConnect).toBe(true)
+    expect(compactWithDownload).toBe(true)
     await expect(header.locator(".editorial-language summary")).toBeVisible()
     await expect(header.locator(".theme-switch")).toBeVisible()
-    await expect(header.locator(".public-site-controls [data-connect] > summary")).toBeVisible()
     const positions = await header
       .locator(".brand, .public-site-controls, .site-menu-toggle")
       .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().top))
@@ -84,17 +82,15 @@ for (const lang of ["en", "ru", "es"]) {
       await page.setViewportSize({ width, height: 900 })
       await expect(header.locator(".editorial-language summary")).toBeVisible()
       await expect(header.locator(".theme-switch")).toBeVisible()
-      await expect(header.locator(".public-site-controls [data-connect]")).toHaveCount(0)
+      await expect(header.locator(".public-site-controls .header-download")).toHaveCount(0)
       await menu.click()
-      await expect(connect.locator(":scope > summary")).toBeVisible()
-      await connect.locator(":scope > summary").click()
-      await expect(connect.locator(".connect-panel")).toBeVisible()
+      await expect(download).toBeVisible()
       await page.keyboard.press("Escape")
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
     }
     await page.setViewportSize({ width: 1440, height: 900 })
     await expect(menu).toBeHidden()
-    await expect(header.locator(".public-site-controls [data-connect] > summary")).toBeVisible()
+    await expect(header.locator(".public-site-controls .header-download")).toBeVisible()
   })
 }
 
@@ -110,7 +106,11 @@ for (const lang of ["en", "ru", "es"]) {
     await expect(page.locator('.toast[role="status"]')).toHaveCount(0)
     // Preserve exhaustive homepage hover/focus coverage. Other public routes check their
     // shared shell independently, without replaying this same animation on every link.
-    for (const selector of [".public-site-menu > a", "main a.animated-text-link", "footer a.animated-text-link"]) {
+    for (const selector of [
+      ".public-site-menu > a.animated-text-link",
+      "main a.animated-text-link",
+      "footer a.animated-text-link",
+    ]) {
       for (const link of await page.locator(`${selector}:visible`).all()) {
         await link.hover()
         await expect(link).toHaveCSS("text-decoration-line", "none")

@@ -42,7 +42,7 @@ const shellLinks = (page: Page, html?: string) =>
           : node.textContent?.replace(/\s+/g, " ").trim(),
       }))
     return {
-      header: links(".public-site-menu > a"),
+      header: links(".public-site-menu > a:not(.header-download)"),
       footer: links("footer.site a:not([data-language-switcher] a)"),
     }
   }, html)
@@ -85,8 +85,9 @@ for (const lang of ["en", "ru", "es"]) {
         await expect(installation.locator(".cmd")).toHaveCount(0)
 
         await expect(page.locator(".site-header .editorial-language summary")).toBeVisible()
-        const connect = page.locator(".site-header [data-connect]")
-        await expect(connect).toHaveCount(1)
+        const download = page.locator(".site-header .header-download")
+        await expect(download).toHaveCount(1)
+        await expect(download).toHaveAttribute("href", `/${lang}/download`)
         const theme = page.locator(".site-header .theme-switch")
         await expect(theme).toBeVisible()
         const before = await page.locator("html").getAttribute("class")
@@ -99,15 +100,15 @@ for (const lang of ["en", "ru", "es"]) {
           await menu.click()
           await expect(menu).toHaveAttribute("aria-expanded", "true")
           await expect(page.locator(".public-site-menu > a").first()).toBeVisible()
-          await expect(connect.locator(":scope > summary")).toBeVisible()
+          await expect(download).toBeVisible()
           await page.keyboard.press("Escape")
           await expect(menu).toHaveAttribute("aria-expanded", "false")
           await expect(menu).toBeFocused()
         } else {
           await expect(menu).toBeHidden()
-          await expect(connect.locator(":scope > summary")).toBeVisible()
+          await expect(page.locator(".public-site-controls .header-download")).toBeVisible()
           await expect(page.locator(".public-site-menu > a").first()).toBeVisible()
-          await expect(page.locator(".public-site-menu > a").first()).toHaveCSS("font-size", "18px")
+          await expect(page.locator(".public-site-menu > a").first()).toHaveCSS("font-size", "14px")
           if (route) {
             // Keep route-specific CSS overrides covered once per shared link component.
             // Homepage cases already exercise every matching link exhaustively.

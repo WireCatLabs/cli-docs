@@ -62,20 +62,23 @@ for (const lang of ["en", "ru", "es"] as const) {
   }
 
   for (const tool of ["tg", "max"]) {
-    test(`${lang}/${tool}: installation deep links lead from landing to tool guides`, async ({ page }) => {
+    test(`${lang}/${tool}: the home's start block leads from the install command to the tool guide`, async ({
+      page,
+    }) => {
       await page.goto(lang === "en" ? "/" : `/${lang}`)
-      // MAX is offered at the top of the page only in Russian; the setup section offers it everywhere.
-      const menu = page.locator(tool === "max" ? ".setup [data-connect]" : ".site-header [data-connect]")
-      await menu.locator(":scope > summary").click()
-      await menu.locator(".cli-picker-button").click()
-      await menu.locator(`[data-connect-provider="${tool}"]`).click()
-      await expect(menu.locator(".agent-prompt")).toContainText(`@wirecat/${tool}-cli`)
-      await expect(menu.locator(".command [data-copy]")).toHaveAttribute(
+      const start = page.locator(".hub-start")
+      if (tool !== "tg") {
+        await start.locator("[data-pick] > summary").click()
+        await start.locator(`[data-pkg="${tool}-cli"]`).click()
+      }
+      await expect(start.locator("[data-copy]")).toHaveAttribute(
         "data-copy",
         `npm install -g @wirecat/${tool}-cli && ${tool} skill install --for all`,
       )
-      await menu.locator(".connect-guide").click()
-      await expect(page).toHaveURL(new RegExp(`/${lang}/docs/installation#${tool}$`))
+      await expect(start.locator("[data-cmd]")).toContainText(`@wirecat/${tool}-cli`)
+      await start.locator("[data-docs-link]").click()
+      await expect(page).toHaveURL(new RegExp(`/${lang}/docs/${tool}$`))
+      await page.goto(`/${lang}/docs/installation`)
       await expect(page.locator(`main a#${tool}`)).toHaveCount(1)
       const guide = page.locator(`main a[href="/${lang}/docs/${tool}/installation"]`).first()
       await guide.click()
@@ -86,17 +89,13 @@ for (const lang of ["en", "ru", "es"] as const) {
     })
   }
 
-  test(`${lang}/wcat: the landing copies a command whose first start adds wcat`, async ({ page }) => {
+  test(`${lang}/wcat: the home's start block offers wcat with its guide`, async ({ page }) => {
     await page.goto(lang === "en" ? "/" : `/${lang}`)
-    const menu = page.locator(".setup [data-connect]")
-    await menu.locator(":scope > summary").click()
-    await menu.locator(".cli-picker-button").click()
-    await menu.locator('[data-connect-provider="wcat"]').click()
-    await expect(menu.locator(".command [data-copy]")).toHaveAttribute(
-      "data-copy",
-      "npm install -g @wirecat/wirecat && wcat-wirecat skill install --for all",
-    )
-    await expect(menu.locator(".connect-guide")).toHaveAttribute("href", `/${lang}/docs/installation#wcat`)
+    const start = page.locator(".hub-start")
+    await start.locator("[data-pick] > summary").click()
+    await start.locator('[data-pkg="wirecat"]').click()
+    await expect(start.locator("[data-copy]")).toHaveAttribute("data-copy", "npm i -g @wirecat/wirecat")
+    await expect(start.locator("[data-docs-link]")).toHaveAttribute("href", `/${lang}/docs/wcat`)
   })
 
   for (const tool of ["tg", "max"])

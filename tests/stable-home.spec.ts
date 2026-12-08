@@ -24,8 +24,8 @@ test("English home is published only at /, and English subpages stay under /en",
 
 test("home navigation keeps the URL clean", async ({ page }) => {
   await page.goto("/")
-  await expect(page.locator(".first-job .example")).toBeVisible()
-  await page.locator('.site-header nav a[href="/en/about"]').click()
+  await expect(page.locator(".hub-home .hub")).toBeVisible()
+  await page.locator('.site-header nav a[href="/en/features"]').click()
   await page.locator(".site-header .site-brand").click()
   await expect(page).toHaveURL(/\/$/)
   await page.locator(".site-header .editorial-language summary").click()

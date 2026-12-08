@@ -8,9 +8,9 @@ for (const lang of ["en", "ru", "es"]) {
     })
     await page.goto(lang === "en" ? "/" : `/${lang}`)
     await page.evaluate(() => document.fonts.ready)
-    expect(await page.locator("h1").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Unbounded")
-    expect(await page.locator(".first-job .lede").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Onest")
-    expect(await page.locator(".first-job .example").evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(
+    expect(await page.locator("main h1").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Onest")
+    expect(await page.locator(".hub-home .h-sub").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Inter")
+    expect(await page.locator(".hub-home .h-term").evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(
       "rgb(255, 255, 255)",
     )
     await expect(page.locator("[data-font-switcher],.font-switcher")).toHaveCount(0)
