@@ -6,6 +6,7 @@ import { ArrowRight, ChevronDown, Download, X } from "lucide-react"
 import Link from "next/link"
 import { Fragment, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react"
 import { DesktopGallery } from "@/components/desktop-gallery"
+import { PageIntro } from "@/components/page-shell"
 import { CopyText } from "@/components/text-snippet"
 import {
   type DesktopFile,
@@ -31,7 +32,7 @@ function rich(text: string): ReactNode {
 
 function External({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a className="animated-text-link text-link" href={href} target="_blank" rel="noopener noreferrer">
+    <a className="animated-text-link ps-go" href={href} target="_blank" rel="noopener noreferrer">
       <span className="link-label">{children}</span>
       <ArrowRight aria-hidden="true" />
     </a>
@@ -174,7 +175,7 @@ export function DownloadView({ lang, initial }: { lang: string; initial: Desktop
     return (
       <div className="download-primary" data-platform={platform} key={platform}>
         <a
-          className="button download-button"
+          className="pill pill-primary download-button"
           href={main.url}
           onClick={main.format === "appimage" ? () => setSetupFrom("primary") : undefined}
         >
@@ -197,12 +198,10 @@ export function DownloadView({ lang, initial }: { lang: string; initial: Desktop
   }
 
   return (
-    <main id="main" className="wrap download-page" ref={main}>
-      <header className="download-intro">
-        <h1>{words.title}</h1>
-        <p className="intro">{words.intro}</p>
-        <p className="download-free">{words.free}</p>
-      </header>
+    <main id="main" className="ps-wrap download-page" ref={main}>
+      <PageIntro title={words.title} lead={words.intro}>
+        <p className="ps-note">{words.free}</p>
+      </PageIntro>
 
       <div className="download-top">
         <section className="download-latest" aria-label={words.title}>
@@ -227,7 +226,7 @@ export function DownloadView({ lang, initial }: { lang: string; initial: Desktop
           ) : (
             <div className="download-failed">
               <p>{words.failed}</p>
-              <a className="button" href={releasesPage} target="_blank" rel="noopener noreferrer">
+              <a className="pill pill-secondary" href={releasesPage} target="_blank" rel="noopener noreferrer">
                 {words.openReleases}
               </a>
             </div>
@@ -252,7 +251,7 @@ export function DownloadView({ lang, initial }: { lang: string; initial: Desktop
 
       <DesktopGallery lang={lang} />
 
-      <section className="download-section" aria-labelledby="earlier-versions">
+      <section className="ps-section" aria-labelledby="earlier-versions">
         <Collapsible className="download-earlier">
           <div className="download-earlier-head">
             <h2 id="earlier-versions">{words.earlierTitle}</h2>
@@ -296,7 +295,7 @@ export function DownloadView({ lang, initial }: { lang: string; initial: Desktop
         </Collapsible>
       </section>
 
-      <section id="first-launch" className="download-section" aria-labelledby="first-launch-title">
+      <section id="first-launch" className="ps-section" aria-labelledby="first-launch-title">
         <h2 id="first-launch-title">{words.firstLaunch.title}</h2>
         <p>{rich(words.firstLaunch.intro)}</p>
         <Tabs className="download-tabs" value={firstLaunch} onValueChange={(value) => setFirstLaunch(String(value))}>
@@ -332,7 +331,7 @@ export function DownloadView({ lang, initial }: { lang: string; initial: Desktop
               appimage && (
                 <button
                   type="button"
-                  className="button secondary download-setup-open"
+                  className="pill pill-secondary download-setup-open"
                   onClick={() => setTabSetup(true)}
                 >
                   {words.linux.setup}
@@ -353,14 +352,14 @@ export function DownloadView({ lang, initial }: { lang: string; initial: Desktop
       </section>
 
       <div className="download-pair">
-        <section id="updates" className="download-section" aria-labelledby="updates-title">
+        <section id="updates" className="ps-section" aria-labelledby="updates-title">
           <h2 id="updates-title">{words.updates.title}</h2>
           <p>{rich(words.updates.auto)}</p>
           <p>{rich(words.updates.apt)}</p>
           <p>{rich(words.updates.packages)}</p>
         </section>
 
-        <section id="uninstall" className="download-section" aria-labelledby="uninstall-title">
+        <section id="uninstall" className="ps-section" aria-labelledby="uninstall-title">
           <h2 id="uninstall-title">{words.uninstall.title}</h2>
           <ul>
             {[words.uninstall.macos, words.uninstall.windows, words.uninstall.appimage, words.uninstall.packages].map(
@@ -373,12 +372,12 @@ export function DownloadView({ lang, initial }: { lang: string; initial: Desktop
         </section>
       </div>
 
-      <nav className="download-section download-next" aria-label={words.next.title}>
-        <Link className="animated-text-link text-link" href={`/${lang}/docs/desktop`}>
+      <nav className="ps-section ps-links" aria-label={words.next.title}>
+        <Link className="animated-text-link ps-go" href={`/${lang}/docs/desktop`}>
           <span className="link-label">{words.next.docs}</span>
           <ArrowRight aria-hidden="true" />
         </Link>
-        <Link className="animated-text-link text-link" href={`/${lang}/docs/installation`}>
+        <Link className="animated-text-link ps-go" href={`/${lang}/docs/installation`}>
           <span className="link-label">{words.next.terminal}</span>
           <ArrowRight aria-hidden="true" />
         </Link>

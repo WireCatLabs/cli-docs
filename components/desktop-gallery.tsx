@@ -17,7 +17,7 @@ export function DesktopGallery({ lang }: { lang: string }) {
     return () => controller.abort()
   }, [words])
   return (
-    <section ref={section} className="download-section desktop-gallery" aria-labelledby="desktop-gallery-title">
+    <section ref={section} className="ps-section desktop-gallery" aria-labelledby="desktop-gallery-title">
       <h2 id="desktop-gallery-title">{words.title}</h2>
       <p>{words.intro}</p>
       <ul className="desktop-gallery-grid" data-lightbox="">
