@@ -283,6 +283,8 @@ html.dark .wirecat-editorial .footer-host .theme-moon {
   --h-charcoal: #525252;
   --h-body: #5f5f5f;
   --h-mute: #737373;
+  /* Docs pages put the footer on #f1efed, where --h-mute falls under 4.5:1. */
+  --h-foot-mute: #666;
   --h-canvas: #fff;
   --h-soft: #fafafa;
   --h-hairline: #e5e5e5;
@@ -312,6 +314,7 @@ html.dark .wirecat-editorial {
   --h-charcoal: #d4d4d4;
   --h-body: #a3a3a3;
   --h-mute: #8f8f8f;
+  --h-foot-mute: #8f8f8f;
   --h-canvas: #0a0a0a;
   --h-soft: #151515;
   --h-hairline: #262626;
@@ -393,6 +396,7 @@ html.dark .wirecat-editorial .pill.pill-primary:is(:hover, :focus-visible) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  text-decoration: none;
 }
 .wirecat-editorial .gh-link svg {
   width: 16px;
@@ -675,11 +679,11 @@ html.dark .wirecat-editorial .footer-host a.footer-download-button:is(:hover, :f
   gap: 10px 24px;
   padding: 20px 0 40px;
   border-top: 1px solid var(--h-hairline);
-  color: var(--h-mute);
+  color: var(--h-foot-mute);
   font-size: 13px;
 }
 .wirecat-editorial .footer-host .foot-bottom a {
-  color: var(--h-mute);
+  color: var(--h-foot-mute);
 }
 @media (max-width: 1100px) {
   .wirecat-editorial .footer-host footer.site .foot {
@@ -709,5 +713,12 @@ html.dark .wirecat-editorial .footer-host a.footer-download-button:is(:hover, :f
 @media (max-width: 360px) {
   .wirecat-editorial .footer-host footer.site .foot {
     grid-template-columns: 1fr;
+  }
+  .wirecat-editorial.public-site .site-header.wrap {
+    padding: 0 12px;
+    gap: 6px;
+  }
+  .wirecat-editorial .site-header > .public-site-controls {
+    gap: 4px;
   }
 }

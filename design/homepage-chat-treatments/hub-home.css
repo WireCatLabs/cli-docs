@@ -80,7 +80,8 @@
 .hub-home .h-rows li:first-child { border-top: 1px solid var(--h-hairline); }
 .hub-home .h-rows .h-k { font-weight: 500; }
 .hub-home .h-rows .h-v { color: var(--h-body); }
-.hub-home .h-rows .h-v a { color: var(--h-ink); }
+.hub-home .h-rows .h-v a { color: var(--h-ink); text-decoration: underline; text-decoration-color: var(--h-hairline-strong); text-underline-offset: 3px; }
+.hub-home .h-rows .h-v a:hover { text-decoration-color: currentColor; }
 
 @media (max-width: 1100px) {
   .hub-home .h-hero { grid-template-columns: 1fr; min-height: 0; max-height: none; gap: 40px; padding-bottom: 24px; }

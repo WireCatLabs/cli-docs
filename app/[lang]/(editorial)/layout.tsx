@@ -3,7 +3,6 @@ import { HomeProvider } from "@/components/home-provider"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { blogPaths } from "@/lib/blog"
-import { documentationFonts } from "@/lib/docs-fonts"
 import en from "@/lib/editorial/en.json"
 import es from "@/lib/editorial/es.json"
 import ru from "@/lib/editorial/ru.json"
@@ -23,8 +22,7 @@ export default async function Layout({
   params: Promise<{ lang: string }>
 }) {
   const { lang } = await params
-  for (const font of [...landingFonts(lang), ...documentationFonts(lang)])
-    preload(font, { as: "font", type: "font/woff2", crossOrigin: "anonymous" })
+  for (const font of landingFonts(lang)) preload(font, { as: "font", type: "font/woff2", crossOrigin: "anonymous" })
   const content = { en, ru, es }[lang as "en" | "ru" | "es"] ?? en
   const paths = blogPaths()
   return (
