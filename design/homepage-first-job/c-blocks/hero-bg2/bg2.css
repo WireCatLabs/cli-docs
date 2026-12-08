@@ -1,0 +1,53 @@
+:root { --hbg2-canvas: 255 255 255; --hbg2-tint: 59 59 219; --hbg2-k: 1; }
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) { --hbg2-canvas: 10 10 10; --hbg2-tint: 128 134 255; --hbg2-k: 0.8; }
+}
+html.dark { --hbg2-canvas: 10 10 10; --hbg2-tint: 128 134 255; --hbg2-k: 0.8; }
+
+/* z-index -1 keeps the layer above body's canvas paint and below all content, so menus keep their stacking. */
+.hbg2 {
+  position: absolute; z-index: -1; top: 0; left: 0; width: 100%; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 0, #000 calc(100% - 260px), transparent);
+  mask-image: linear-gradient(#000 0, #000 calc(100% - 260px), transparent);
+}
+.hbg2 > div { position: absolute; inset: 0; }
+.hbg2-stage > canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+.hbg2-stage { opacity: 0; transition: opacity 0.8s ease-out; }
+.hbg2.ready .hbg2-stage { opacity: 1; }
+
+/* A pale static wash under transparent variants (particles) and the fallback when WebGL is missing. */
+.hbg2-wash { display: none; }
+.hbg2[data-wash] .hbg2-wash, .hbg2.fallback .hbg2-wash { display: block; }
+.hbg2-wash i {
+  position: absolute; display: block; width: 62vmax; height: 62vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--hbg2-tint) / calc(0.11 * var(--hbg2-k))), transparent);
+}
+.hbg2-wash i:nth-child(1) { left: 40%; top: -30vmax; }
+.hbg2-wash i:nth-child(2) { left: -22%; top: -14vmax; background: radial-gradient(closest-side, rgb(140 150 200 / calc(0.1 * var(--hbg2-k))), transparent); }
+.hbg2-wash i:nth-child(3) { left: 62%; top: 8vmax; width: 44vmax; height: 44vmax; background: radial-gradient(closest-side, rgb(170 140 230 / calc(0.08 * var(--hbg2-k))), transparent); }
+
+/* Text veils: one soft patch of page colour per text block, so muted text keeps its contrast. */
+.hbg2-veil span {
+  position: absolute; border-radius: 28px;
+  background: rgb(var(--hbg2-canvas) / 0.82); box-shadow: 0 0 28px 18px rgb(var(--hbg2-canvas) / 0.82);
+}
+
+.hbg2-switch {
+  position: fixed; right: 12px; bottom: 12px; z-index: 100; max-width: calc(100vw - 24px);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px 8px;
+  font: 500 12px/1 system-ui, sans-serif; color: #333; background: rgb(255 255 255 / 0.94);
+  border: 1px dashed #999; border-radius: 8px; box-shadow: 0 2px 10px rgb(0 0 0 / 0.12);
+}
+.hbg2-switch span { margin-right: 4px; }
+.hbg2-switch button {
+  min-width: 26px; height: 26px; padding: 0 4px; font: inherit; color: inherit; cursor: pointer;
+  background: #fff; border: 1px solid #ccc; border-radius: 5px;
+}
+.hbg2-switch button[aria-pressed="true"] { background: #3b3bdb; border-color: #3b3bdb; color: #fff; }
+.hbg2-switch button:focus-visible { outline: 2px solid #3b3bdb; outline-offset: 1px; }
+.hbg2-switch output { flex-basis: 100%; color: #666; padding-top: 2px; }
+@media (max-width: 520px) {
+  .hbg2-switch { gap: 3px; padding: 5px 6px; }
+  .hbg2-switch button { min-width: 23px; height: 23px; padding: 0 2px; }
+  .hbg2-switch output { display: none; }
+}
