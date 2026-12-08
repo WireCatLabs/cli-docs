@@ -4,7 +4,7 @@ description: What WireCat is, why its tools run locally, and what works today ac
 date: 2026-10-29
 tags: [ai-agents, cli, release-notes]
 cover: ./cover.jpg
-coverAlt: "WireCat 31-64%, smaller answers for the agent. A dark terminal card, Telegram in about five minutes, and an ink cat in a blue apron waves hello from over its top edge"
+coverAlt: "WireCat 31-64%, smaller answers for the agent. A dark terminal card, Telegram in about five minutes, and an ink cat in a blue apron waves hello next to three mice with a chat bubble, a letter and a note"
 author: viacheslav-ptsarev
 draft: false
 ---

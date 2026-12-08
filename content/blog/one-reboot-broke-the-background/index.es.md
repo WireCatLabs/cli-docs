@@ -4,7 +4,7 @@ description: Mi portátil se reinició de noche, y cada pieza en segundo plano d
 date: 2026-11-02
 tags: [cli, telegram]
 cover: ./cover.jpg
-coverAlt: "Reboot 4, sitios rotos tras un reinicio. Una tarjeta oscura con una terminal, El unit file de serve de tg, y un gato de tinta con delantal azul que está tumbado sobre su borde de arriba"
+coverAlt: "Reboot 4, sitios rotos tras un reinicio. Una tarjeta oscura con una terminal, El unit file de serve de tg, y un gato de tinta con delantal azul que duerme sobre un portátil mientras un ratón gira una llave de cuerda"
 author: viacheslav-ptsarev
 draft: false
 ---

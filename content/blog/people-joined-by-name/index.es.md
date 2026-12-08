@@ -4,7 +4,7 @@ description: "WireCat une por sí solo a las personas con el mismo nombre y apel
 date: 2026-12-06
 tags: [release-notes, ai-agents]
 cover: ./cover.jpg
-coverAlt: "People 2 → 1. Sobre papel lila claro, una terminal con dos contactos unidos en una persona, y un gato de tinta con delantal azul que la señala con un lápiz"
+coverAlt: "People 3 → 1. Sobre papel lila claro, una terminal con contactos unidos en una persona, y un gato de tinta con delantal azul que la señala con un lápiz"
 author: viacheslav-ptsarev
 draft: false
 ---

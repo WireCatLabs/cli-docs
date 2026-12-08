@@ -4,7 +4,7 @@ description: "WireCat joins people with the same first and last name by itself, 
 date: 2026-12-06
 tags: [release-notes, ai-agents]
 cover: ./cover.jpg
-coverAlt: "People 2 → 1. On light lilac paper, a terminal that shows two contacts joined into one person, and an ink cat in a blue apron points up at it with a pencil"
+coverAlt: "People 3 → 1. On light lilac paper, a terminal that shows contacts joined into one person, and an ink cat in a blue apron points up at it with a pencil"
 author: viacheslav-ptsarev
 draft: false
 ---

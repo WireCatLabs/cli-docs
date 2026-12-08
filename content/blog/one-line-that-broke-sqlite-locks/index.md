@@ -4,7 +4,7 @@ description: WAL mode, busy_timeout, no crashes and no disk errors, and still "d
 date: 2026-11-09
 tags: [cli]
 cover: ./cover.jpg
-coverAlt: "SQLite 6 GB, store broken by one line. A dark terminal card, One line, then a broken store, and an ink cat in a blue apron stands below and points at it with a pencil"
+coverAlt: "SQLite 6 GB, store broken by one line. A dark terminal card, One line, then a broken store, and an ink cat in a blue apron stares at a cracked glass jar while two mice tiptoe away"
 author: viacheslav-ptsarev
 draft: false
 ---

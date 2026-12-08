@@ -4,7 +4,7 @@ description: When privacy really matters, where data leaks while you work with A
 date: 2026-11-05
 tags: [security, ai-agents]
 cover: ./cover.jpg
-coverAlt: "Privacy 8, places where data leaks. A dark table card, Real leaks around AI chats, and an ink cat in a blue apron watches from behind its left edge"
+coverAlt: "Privacy 370,000, Grok chats ended up in Google. A dark table card, Real leaks around AI chats, and an ink cat in a blue apron guards a jar of letters while three mice carry letters away"
 author: viacheslav-ptsarev
 draft: false
 ---

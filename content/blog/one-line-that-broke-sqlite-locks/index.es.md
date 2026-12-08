@@ -4,7 +4,7 @@ description: Modo WAL, busy_timeout, sin caídas ni errores de disco, y aun así
 date: 2026-11-09
 tags: [cli]
 cover: ./cover.jpg
-coverAlt: "SQLite 6 GB, una base rota por una línea. Una tarjeta oscura con una terminal, Una línea y luego una base rota, y un gato de tinta con delantal azul que está debajo y la señala con un lápiz"
+coverAlt: "SQLite 6 GB, una base rota por una línea. Una tarjeta oscura con una terminal, Una línea y luego una base rota, y un gato de tinta con delantal azul que mira asustado un frasco agrietado mientras dos ratones se escabullen"
 author: viacheslav-ptsarev
 draft: false
 ---

@@ -4,7 +4,7 @@ description: Cuándo la privacidad importa de verdad, por dónde se escapan los 
 date: 2026-11-05
 tags: [security, ai-agents]
 cover: ./cover.jpg
-coverAlt: "Privacy 8, sitios por donde se filtran datos. Una tarjeta oscura con una tabla, Fugas reales de chats de IA, y un gato de tinta con delantal azul que vigila desde detrás de su borde izquierdo"
+coverAlt: "Privacy 370,000, chats de Grok acabaron en Google. Una tarjeta oscura con una tabla, Fugas reales de chats de IA, y un gato de tinta con delantal azul que vigila un frasco de cartas mientras tres ratones se llevan cartas"
 author: viacheslav-ptsarev
 draft: false
 ---

@@ -4,7 +4,7 @@ description: Qué es WireCat, por qué sus herramientas funcionan en local y qu�
 date: 2026-10-29
 tags: [ai-agents, cli, release-notes]
 cover: ./cover.jpg
-coverAlt: "WireCat 31-64%, respuestas más cortas al agente. Una tarjeta oscura con una terminal, Telegram en unos cinco minutos, y un gato de tinta con delantal azul que saluda asomado por su borde de arriba"
+coverAlt: "WireCat 31-64%, respuestas más cortas al agente. Una tarjeta oscura con una terminal, Telegram en unos cinco minutos, y un gato de tinta con delantal azul que saluda junto a tres ratones con un mensaje, una carta y una nota"
 author: viacheslav-ptsarev
 draft: false
 ---

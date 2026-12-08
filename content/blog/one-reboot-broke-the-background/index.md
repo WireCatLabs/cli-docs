@@ -4,7 +4,7 @@ description: My laptop rebooted at night, and every background piece of a local-
 date: 2026-11-02
 tags: [cli, telegram]
 cover: ./cover.jpg
-coverAlt: "Reboot 4, places broke after one reboot. A dark terminal card, tg's serve unit file, and an ink cat in a blue apron lies lazily along its top edge"
+coverAlt: "Reboot 4, places broke after one reboot. A dark terminal card, tg's serve unit file, and an ink cat in a blue apron sleeps on a laptop while a mouse turns a wind-up key"
 author: viacheslav-ptsarev
 draft: false
 ---

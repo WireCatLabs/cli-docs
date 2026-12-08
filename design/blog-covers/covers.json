@@ -413,7 +413,7 @@
     "slug": "people-joined-by-name",
     "kind": "release",
     "word": "People",
-    "num": "2 → 1",
+    "num": "3 → 1",
     "artefact": {
       "type": "terminal",
       "title": "Joined by name, one undo",
@@ -435,12 +435,12 @@
     },
     "sources": [
       {
-        "line": 18,
-        "text": "wcat had 52 as two different people"
+        "line": 12,
+        "text": "your agent now sees one person, not three"
       },
       {
-        "line": 22,
-        "text": "the new rule joined all 52 people in one pass"
+        "line": 14,
+        "text": "Why there used to be 3 Kates"
       },
       {
         "line": 46,
@@ -468,11 +468,11 @@
       }
     ],
     "coverAlt": {
-      "en": "People 2 → 1. On light lilac paper, a terminal that shows two contacts joined into one person, and an ink cat in a blue apron points up at it with a pencil",
-      "ru": "People 2 → 1. На светло-сиреневой бумаге терминал, где два контакта объединены в одного человека, тушевый кот в синем фартуке показывает на него карандашом",
-      "es": "People 2 → 1. Sobre papel lila claro, una terminal con dos contactos unidos en una persona, y un gato de tinta con delantal azul que la señala con un lápiz"
+      "en": "People 3 → 1. On light lilac paper, a terminal that shows contacts joined into one person, and an ink cat in a blue apron points up at it with a pencil",
+      "ru": "People 3 → 1. На светло-сиреневой бумаге терминал, где контакты объединены в одного человека, тушевый кот в синем фартуке показывает на него карандашом",
+      "es": "People 3 → 1. Sobre papel lila claro, una terminal con contactos unidos en una persona, y un gato de tinta con delantal azul que la señala con un lápiz"
     },
-    "unsure": "ver '2 → 1' kept from the previous cover, it is not literal in the post (two halves of a person joined, lines 18/22). '3 → 1' fits line 12/14 (3 Kates, one person) equally. Kate Morgan and the ids are made-up data per line 43. Line 51 cut before its long dash."
+    "unsure": "3 → 1 is shorthand for the post's main example, Kate Morgan in Telegram, mail and Bitrix24 seen as one person, not three"
   },
   {
     "slug": "reranker-never-saw-the-message",
@@ -1270,11 +1270,11 @@
       ]
     },
     "art": {
-      "src": "rel-point.webp",
+      "src": "art-sqlite-crack.webp",
       "at": "under",
-      "x": 600,
-      "y": 0,
-      "w": 170
+      "x": 360,
+      "y": -6,
+      "w": 360
     },
     "sources": [
       {
@@ -1299,9 +1299,9 @@
       }
     ],
     "coverAlt": {
-      "en": "SQLite 6 GB, store broken by one line. A dark terminal card, One line, then a broken store, and an ink cat in a blue apron stands below and points at it with a pencil",
-      "ru": "SQLite 6 GB, база сломана одной строкой. Темная карточка, терминал «Одна строка, потом сломанная база», и тушевый кот в синем фартуке стоит внизу и показывает на него карандашом",
-      "es": "SQLite 6 GB, una base rota por una línea. Una tarjeta oscura con una terminal, Una línea y luego una base rota, y un gato de tinta con delantal azul que está debajo y la señala con un lápiz"
+      "en": "SQLite 6 GB, store broken by one line. A dark terminal card, One line, then a broken store, and an ink cat in a blue apron stares at a cracked glass jar while two mice tiptoe away",
+      "ru": "SQLite 6 GB, база сломана одной строкой. Темная карточка, терминал «Одна строка, потом сломанная база», и тушевый кот в синем фартуке испуганно смотрит на треснувшую банку, а две мыши крадутся прочь",
+      "es": "SQLite 6 GB, una base rota por una línea. Una tarjeta oscura con una terminal, Una línea y luego una base rota, y un gato de tinta con delantal azul que mira asustado un frasco agrietado mientras dos ratones se escabullen"
     },
     "unsure": "Terminal lines come from different spots of the post (code block line 59, inline code on 37, 26, 67), shown in story order, no $ prompts."
   },
@@ -1338,8 +1338,8 @@
     "kind": "article",
     "sky": "greengrey",
     "word": "Privacy",
-    "num": "8",
-    "sub": "places where data leaks",
+    "num": "370,000",
+    "sub": "Grok chats ended up in Google",
     "artefact": {
       "type": "table",
       "title": "Real leaks around AI chats",
@@ -1359,36 +1359,35 @@
           "Grok share button",
           "370,000",
           "chats",
-          false
+          true
         ],
         [
           "Fake MCP server",
           "1,500",
           "downloads",
-          true
+          false
         ]
       ]
     },
     "art": {
-      "src": "rel-side.webp",
-      "at": "side",
-      "x": -200,
-      "y": -150,
-      "w": 210,
-      "flip": true
+      "src": "art-privacy-jar.webp",
+      "at": "under",
+      "x": 320,
+      "y": -6,
+      "w": 400
     },
     "sources": [
       {
-        "line": 36,
-        "text": "8. **The copy on disk.**"
-      },
-      {
-        "line": 12,
-        "text": "collected AI chats from 8 million people"
+        "line": 31,
+        "text": "thousands of shared ChatGPT chats ended up in Google"
       },
       {
         "line": 31,
         "text": "for Grok there were more than 370,000"
+      },
+      {
+        "line": 12,
+        "text": "collected AI chats from 8 million people"
       },
       {
         "line": 33,
@@ -1396,11 +1395,10 @@
       }
     ],
     "coverAlt": {
-      "en": "Privacy 8, places where data leaks. A dark table card, Real leaks around AI chats, and an ink cat in a blue apron watches from behind its left edge",
-      "ru": "Privacy 8, мест, где утекают данные. Темная карточка, таблица «Настоящие утечки вокруг ИИ-чатов», и тушевый кот в синем фартуке следит из-за ее левого края",
-      "es": "Privacy 8, sitios por donde se filtran datos. Una tarjeta oscura con una tabla, Fugas reales de chats de IA, y un gato de tinta con delantal azul que vigila desde detrás de su borde izquierdo"
-    },
-    "unsure": "num 8 is the count of the numbered list (items 1-8 on lines 29-36), the post never writes \"8 places\". Values are rounded in the post itself (\"more than 370,000\", \"around 1,500 downloads a week\"). The 1,500 is per week."
+      "en": "Privacy 370,000, Grok chats ended up in Google. A dark table card, Real leaks around AI chats, and an ink cat in a blue apron guards a jar of letters while three mice carry letters away",
+      "ru": "Privacy 370,000, чатов Grok попали в Google. Темная карточка, таблица «Настоящие утечки вокруг ИИ-чатов», и тушевый кот в синем фартуке сторожит банку с письмами, а три мыши уносят письма",
+      "es": "Privacy 370,000, chats de Grok acabaron en Google. Una tarjeta oscura con una tabla, Fugas reales de chats de IA, y un gato de tinta con delantal azul que vigila un frasco de cartas mientras tres ratones se llevan cartas"
+    }
   },
   {
     "slug": "wirecat-desktop-0-4",
@@ -1447,11 +1445,11 @@
       ]
     },
     "art": {
-      "src": "rel-lie.webp",
+      "src": "art-reboot-sleep.webp",
       "at": "top",
       "x": 60,
-      "y": 40,
-      "w": 320
+      "y": 14,
+      "w": 300
     },
     "sources": [
       {
@@ -1472,9 +1470,9 @@
       }
     ],
     "coverAlt": {
-      "en": "Reboot 4, places broke after one reboot. A dark terminal card, tg's serve unit file, and an ink cat in a blue apron lies lazily along its top edge",
-      "ru": "Reboot 4, места сломались после перезагрузки. Темная карточка, терминал «Unit-файл serve у tg», и тушевый кот в синем фартуке лениво лежит на ее верхнем краю",
-      "es": "Reboot 4, sitios rotos tras un reinicio. Una tarjeta oscura con una terminal, El unit file de serve de tg, y un gato de tinta con delantal azul que está tumbado sobre su borde de arriba"
+      "en": "Reboot 4, places broke after one reboot. A dark terminal card, tg's serve unit file, and an ink cat in a blue apron sleeps on a laptop while a mouse turns a wind-up key",
+      "ru": "Reboot 4, места сломались после перезагрузки. Темная карточка, терминал «Unit-файл serve у tg», и тушевый кот в синем фартуке спит на ноутбуке, а мышь крутит заводной ключ",
+      "es": "Reboot 4, sitios rotos tras un reinicio. Una tarjeta oscura con una terminal, El unit file de serve de tg, y un gato de tinta con delantal azul que duerme sobre un portátil mientras un ratón gira una llave de cuerda"
     }
   },
   {
@@ -1551,11 +1549,11 @@
       ]
     },
     "art": {
-      "src": "rel-wave.webp",
-      "at": "top",
-      "x": 470,
-      "y": 40,
-      "w": 220
+      "src": "art-hello-wave.webp",
+      "at": "under",
+      "x": 440,
+      "y": -6,
+      "w": 300
     },
     "sources": [
       {
@@ -1576,9 +1574,9 @@
       }
     ],
     "coverAlt": {
-      "en": "WireCat 31-64%, smaller answers for the agent. A dark terminal card, Telegram in about five minutes, and an ink cat in a blue apron waves hello from over its top edge",
-      "ru": "WireCat 31-64%, меньше ответы для агента. Темная карточка, терминал «Telegram примерно за пять минут», и тушевый кот в синем фартуке машет лапой из-за ее верхнего края",
-      "es": "WireCat 31-64%, respuestas más cortas al agente. Una tarjeta oscura con una terminal, Telegram en unos cinco minutos, y un gato de tinta con delantal azul que saluda asomado por su borde de arriba"
+      "en": "WireCat 31-64%, smaller answers for the agent. A dark terminal card, Telegram in about five minutes, and an ink cat in a blue apron waves hello next to three mice with a chat bubble, a letter and a note",
+      "ru": "WireCat 31-64%, меньше ответы для агента. Темная карточка, терминал «Telegram примерно за пять минут», и тушевый кот в синем фартуке машет лапой рядом с тремя мышами с сообщением, письмом и запиской",
+      "es": "WireCat 31-64%, respuestas más cortas al agente. Una tarjeta oscura con una terminal, Telegram en unos cinco minutos, y un gato de tinta con delantal azul que saluda junto a tres ratones con un mensaje, una carta y una nota"
     },
     "unsure": "num shortens \"31% to 64%\" to 31-64% (hyphen, one percent sign). The post's headline count \"Six tools\" is written as a word, so it can't be num. Launch post tagged release-notes, treated as article."
   }
