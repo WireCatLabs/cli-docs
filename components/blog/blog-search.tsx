@@ -2,7 +2,6 @@
 
 import { Search, X } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
-import { blogPath } from "@/lib/blog"
 import { blogWords } from "@/lib/blog-words"
 
 const normalise = (text: string) => text.toLocaleLowerCase().normalize("NFKD").replace(/\p{M}/gu, "")
@@ -77,7 +76,8 @@ export function BlogSearchForm({ lang }: { lang: string }) {
   const words = blogWords(lang)
   return (
     <search className="blog-search">
-      <form action={blogPath(lang)} method="get">
+      {/* Not blogPath from lib/blog: that module compiles every post, and importing it ships them to the browser. */}
+      <form action={`/${lang}/blog`} method="get">
         <label>
           <Search aria-hidden="true" />
           <span className="sr-only">{words.search}</span>
