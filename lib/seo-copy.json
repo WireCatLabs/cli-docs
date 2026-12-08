@@ -2,6 +2,7 @@
   "en": {
     "homeTitle": "WireCat: local-first memory for AI agents via MCP and CLI",
     "homeDescription": "Give Claude Code, Codex or Cursor a memory of your chats, mail, notes, documents and meetings. It all runs on your computer, free and open source.",
+    "desktopSummary": "The app for macOS, Windows and Linux that installs, updates and checks the WireCat tools, connects them to your AI agents and signs you in, with no terminal.",
     "homeLabel": "Home",
     "docsLabel": "Documentation",
     "socialTitle": "Memory for your agent. Connect all your chats, mail and meetings, then find anything.",
@@ -155,6 +156,7 @@
   "ru": {
     "homeTitle": "WireCat: локальная память для ИИ-агента через MCP и CLI",
     "homeDescription": "Память для Claude Code, Codex и Cursor о ваших чатах, почте, заметках, документах и встречах. Работает на вашем компьютере, бесплатно и с открытым кодом.",
+    "desktopSummary": "Приложение для macOS, Windows и Linux, которое устанавливает, обновляет и проверяет инструменты WireCat, подключает их к ИИ-агентам и проводит через вход в аккаунт, без терминала.",
     "homeLabel": "Главная",
     "docsLabel": "Документация",
     "socialTitle": "Память для вашего агента. Подключите все чаты, почту, встречи и найдите все.",
@@ -308,6 +310,7 @@
   "es": {
     "homeTitle": "WireCat: memoria local para agentes de IA con MCP y CLI",
     "homeDescription": "Dale a Claude Code, Codex o Cursor memoria de tus chats, correo, notas, documentos y reuniones. Todo funciona en tu ordenador, gratis y de código abierto.",
+    "desktopSummary": "La aplicación para macOS, Windows y Linux que instala, actualiza y comprueba las herramientas de WireCat, las conecta a tus agentes de IA y te guía al iniciar sesión, sin terminal.",
     "homeLabel": "Inicio",
     "docsLabel": "Documentación",
     "socialTitle": "Memoria para tu agente. Conecta todos tus chats, correo y reuniones y encuéntralo todo.",

@@ -36,6 +36,7 @@ export default async function DownloadPage({ params }: Props) {
           pathname: `/${lang}/download`,
           title: words.title,
           description: words.description,
+          software: true,
           breadcrumbs: [
             { name: seoWords(lang).homeLabel, pathname: homePath(lang) },
             { name: words.title, pathname: `/${lang}/download` },

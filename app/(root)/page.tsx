@@ -13,6 +13,7 @@ export default function Root() {
           pathname: "/",
           title: words.homeTitle,
           description: words.homeDescription,
+          software: true,
         })}
       />
       <Editorial html={en.home} lang="en" />

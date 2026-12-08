@@ -3,6 +3,7 @@ import siteConfig from "../site.config.json"
 import { amoDescriptions } from "./amo-descriptions"
 import { attioDescriptions } from "./attio-descriptions"
 import { b24Descriptions } from "./b24-descriptions"
+import { desktopRepository } from "./desktop-releases"
 import { driveDescriptions } from "./drive-descriptions"
 import { filesDescriptions } from "./files-descriptions"
 import { gcalDescriptions } from "./gcal-descriptions"
@@ -193,6 +194,7 @@ export function pageStructuredData({
   breadcrumbs = [],
   tool,
   aboutProject = false,
+  software = false,
   post,
 }: {
   lang: string
@@ -202,6 +204,8 @@ export function pageStructuredData({
   breadcrumbs?: { name: string; pathname: string }[]
   tool?: (typeof tools)[number]
   aboutProject?: boolean
+  /** The home and the download page describe the two things people install: WireCat Desktop and the wcat CLI. */
+  software?: boolean
   post?: { date: string; updated?: string; image: string; keywords: string[] }
 }) {
   const url = absoluteUrl(pathname)
@@ -275,5 +279,37 @@ export function pageStructuredData({
       url: absoluteUrl(`/${lang}/docs/${tool.name}`),
       version: tool.docsRef,
     })
+  if (software) {
+    const cli = tools.find((candidate) => candidate.name === "wcat")
+    // Facts from the docs: free, Apache-2.0 (both repositories), macOS, Windows and Linux; the CLI runs on Node.js.
+    const shared = {
+      "@type": "SoftwareApplication",
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "macOS, Windows, Linux",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      publisher: { "@id": organizationId },
+    }
+    graph.push({
+      ...shared,
+      "@id": `${siteUrl}/#desktop`,
+      name: "WireCat Desktop",
+      description: seoWords(lang).desktopSummary,
+      url: absoluteUrl(`/${lang}/download`),
+      downloadUrl: absoluteUrl(`/${lang}/download`),
+      license: `https://github.com/${desktopRepository}/blob/main/LICENSE`,
+    })
+    if (cli)
+      graph.push({
+        ...shared,
+        "@id": `${siteUrl}/#cli`,
+        name: "WireCat CLI (wcat)",
+        description: cli.summary[localeOf(lang)],
+        url: absoluteUrl(`/${lang}/docs/installation`),
+        downloadUrl: `https://www.npmjs.com/package/${cli.package}`,
+        softwareRequirements: "Node.js",
+        license: `https://github.com/${cli.repo}/blob/main/LICENSE`,
+      })
+  }
   return { "@context": "https://schema.org", "@graph": graph }
 }

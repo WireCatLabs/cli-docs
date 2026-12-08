@@ -31,6 +31,7 @@ export default async function HomePage({ params }: Props) {
           pathname: `/${lang}`,
           title: words.homeTitle,
           description: words.homeDescription,
+          software: true,
         })}
       />
       <Editorial html={content.home} lang={lang} />
