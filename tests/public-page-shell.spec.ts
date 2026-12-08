@@ -26,8 +26,8 @@ for (const file of readdirSync(directory, { recursive: true }).map(String)) {
 // Until ideas.apiUrl is set, production exports a 404 for every ideas route (lib/ideas/config.ts).
 const siteConfig = JSON.parse(readFileSync(new URL("../site.config.json", import.meta.url), "utf8"))
 if (!siteConfig.ideas?.apiUrl) for (const route of routes) if (/^\/ideas(?:\/|$)/.test(route)) routes.delete(route)
-// Older addresses that only forward to /ideas: the page is gone before the shell can be read.
-for (const route of ["/ideas/new", "/ideas/idea"]) routes.delete(route)
+// Older addresses that only forward elsewhere: the page is gone before the shell can be read.
+for (const route of ["/ideas/new", "/ideas/idea", "/examples"]) routes.delete(route)
 
 /** Compare stable navigation, not the language menu whose destinations follow the current page. */
 const shellLinks = (page: Page, html?: string) =>
@@ -146,4 +146,12 @@ for (const lang of ["en", "ru", "es"]) {
       })
     }
   }
+}
+
+for (const lang of ["en", "ru", "es"]) {
+  test(`${lang}: the old examples address forwards to features`, async ({ page }) => {
+    await page.goto(`/${lang}/examples`)
+    await expect(page).toHaveURL(new RegExp(`/${lang}/features$`))
+    await expect(page.locator("main h1")).toHaveCount(1)
+  })
 }
