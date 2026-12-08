@@ -153,7 +153,7 @@
   grid-template-columns: minmax(80px, 0.45fr) minmax(0, 2fr);
   gap: 16px;
   padding: 8px 0;
-  border-bottom: 1px solid var(--h-hairline);
+  border-top: 1px solid var(--h-hairline);
 }
 .wirecat-download .download-row h3 {
   margin: 12px 0 0;
