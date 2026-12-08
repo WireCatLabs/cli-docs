@@ -412,8 +412,8 @@ Los ejemplos usan nombres de Telegram. Para MAX cambia `tg` por `max`, también 
 | Herramienta | Función |
 |---|---|
 | `tg_tools_search` | Descubre la acción, parámetros y efectos. Busca acciones disponibles, no mensajes. |
-| `tg_read` | Ejecuta una lectura: chats, búsqueda de mensajes, archivos o informes. |
-| `tg_write` | Ejecuta cambios: enviar, guardar texto extraído o gestionar grupos según los permisos. |
+| `tg_read` | Ejecuta una acción que no cambia nada en el mensajero: chats, búsqueda de mensajes, leer o descargar archivos, poner una etiqueta o informes. |
+| `tg_write` | Ejecuta cambios en el mensajero: enviar, reaccionar o gestionar grupos según los permisos. |
 
 ### Qué hace un skill
 
@@ -540,7 +540,7 @@ Consulta sintaxis y disponibilidad MCP en las referencias:
 - [Herramientas y cobertura MCP de Telegram](./tg/mcp.md#tools) · [Comandos de Telegram](./tg/commands.md).
 - [Herramientas y cobertura MCP de MAX](./max/mcp.md#инструменты) · [Comandos de MAX](./max/commands.md).
 
-El catálogo depende del mensajero y del perfil. Pide descubrir la acción: el resultado muestra comando y parámetros. Un perfil de solo lectura excluye cambios. El servidor no tiene un paso de confirmación propio: las confirmaciones las muestra la aplicación, y el servidor no puede comprobar que una persona las aceptó.
+El catálogo depende del mensajero y del perfil. Pide descubrir la acción: el resultado muestra comando y parámetros. Un perfil de solo lectura excluye cambios en el mensajero. El servidor no tiene un paso de confirmación propio: las confirmaciones las muestra la aplicación, y el servidor no puede comprobar que una persona las aceptó.
 
 Después de conectar pide cinco chats recientes. Sigue con [Primeras tareas](./first-tasks.mdx).
 
