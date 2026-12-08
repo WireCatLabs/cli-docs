@@ -5,12 +5,11 @@ describe("selected editorial production snapshots", () => {
   for (const lang of ["en", "ru", "es"]) {
     it(`${lang}: publishes only selected pages with current search commands and native agent resources`, () => {
       const pages = JSON.parse(readFileSync(`lib/editorial/${lang}.json`, "utf8")) as Record<string, string>
-      expect(Object.keys(pages)).toEqual(["home", "features", "examples", "header", "footer"])
+      expect(Object.keys(pages)).toEqual(["home", "features", "header", "footer"])
       const html = Object.values(pages).join("\n")
       expect(html).not.toMatch(/127\.0\.0\.1|localhost|\/block-library|\/studio|\/features-compact/)
       expect(html).not.toMatch(/\b(?:tg|max)(?: personal)? messages search\b/)
-      expect(pages.examples).toMatch(/tg personal search messages/)
-      expect(/max personal search messages/.test(pages.examples)).toBe(lang === "ru")
+      expect(pages.features).toMatch(/tg personal search conversations/)
       expect(pages.home).toContain(`href="/${lang}/docs/agents#`)
       expect(pages.footer).toContain('href="/llms.txt"')
       expect(pages.footer).toContain("<!--email_off-->")
@@ -59,17 +58,17 @@ describe("selected editorial production snapshots", () => {
       expect(home).toContain(`href="/${lang}/docs/browser-apps"`)
       expect(home).toContain(`href="/${lang}/docs/wcat"`)
       expect(pages.header).toContain(`class="pill pill-secondary pill-sm header-download" href="/${lang}/download"`)
-      expect(pages.header).toContain(`href="/${lang}/examples"`)
+      for (const page of ["features", "about", "blog"]) expect(pages.header).toContain(`href="/${lang}/${page}"`)
+      expect(Object.values(pages).join("")).not.toContain("/examples")
       expect(pages.header).toContain('class="brand site-brand wirecat-brand"')
       expect(pages.header).not.toContain("data-connect")
-      expect(pages.footer).toContain(`href="/${lang}/examples"`)
       for (const service of ["github.com/WireCatLabs", "discord.gg/", "www.npmjs.com/org/wirecat"])
         expect(pages.footer).toContain(`class="gh-link" href="https://${service}`)
     })
 
     it(`${lang}: names MAX only on Russian pages`, () => {
       const pages = JSON.parse(readFileSync(`lib/editorial/${lang}.json`, "utf8")) as Record<string, string>
-      for (const kind of ["home", "features", "examples"]) {
+      for (const kind of ["home", "features"]) {
         const visible = pages[kind].replace(/--max-actions/g, "")
         expect(/\bMAX\b|max\.png|\/docs\/max\b|max-cli|\bmax personal\b/.test(visible), kind).toBe(lang === "ru")
       }

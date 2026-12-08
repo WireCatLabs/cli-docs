@@ -42,7 +42,7 @@ connects the AI agent the user already uses (Claude, ChatGPT, Codex…) to their
 meetings, documents, calendar and notes, and keeps them on the user's computer. Messengers lead: they
 are the obvious first use, because nothing else gives an agent easy access to them. Name the
 concrete messengers first (Telegram, WhatsApp), then the other sources. MAX appears only on Russian pages
-(home, features, examples, tool lists and pickers); English and Spanish pages show no MAX name, logo or `max`
+(home, features, tool lists and pickers); English and Spanish pages show no MAX name, logo or `max`
 command (owner, 2026-12-08). The MAX docs stay in every language. "Personal context" may explain what WireCat
 does, but is never a headline or the category name: it is too vague to be understood at a glance.
 
@@ -77,12 +77,13 @@ sets limits (allowed chats, sends per hour, read-only profiles) — a fact, stat
   `design/homepage-archive/2026-12-live/`) is released in English, Russian and Spanish: hero with the agent and
   source hub (MAX only in Russian), Download before the terminal link, a trust strip, three
   questions with one worked answer, the data flow, two Desktop screenshots, the tools in five groups, a start block
-  with a tool picker and the copy command, and a link-out to features and examples. The header carries Docs,
-  Features, Examples, GitHub, the language menu, the theme switch and Download. Source: `design/homepage-first-job/c-blocks/h1-hub`.
-  Behind the hero runs a particle network (tsParticles), static with reduced motion. The features page
-  (`design/homepage-first-job/c-blocks/features`) and the examples page use the same header, footer, width and blocks:
-  features has a one-question comparison, six jobs as tabs, what an answer carries, controls, Desktop screens, a
-  comparison table, bots and groups, and a FAQ.
+  with a tool picker and the copy command, and a link-out to features and first tasks. The header carries Docs,
+  Features, About, Blog, GitHub, the language menu, the theme switch and Download (owner, 2026-12-08). Source:
+  `design/homepage-first-job/c-blocks/h1-hub`. Behind the hero runs a particle network (tsParticles), static with
+  reduced motion. The features page (`design/homepage-first-job/c-blocks/features`) uses the same header, footer,
+  width and blocks: a one-question comparison, six jobs as tabs with links to each tool's scenarios, what an answer
+  carries, controls, Desktop screens, a comparison table, bots and groups, and a FAQ. The examples page was removed
+  (owner, 2026-12-08); `/examples` redirects to features.
 
 ## Brand Commitments
 

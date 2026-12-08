@@ -156,8 +156,8 @@ it("validates released commands from the actual published HTML, including encode
   const source = JSON.stringify(
     {
       home: '<code class="command">tg messages list &quot;Book &amp; club&quot; --limit 5</code>',
-      features: "<code>tg messages <strong>invented</strong></code>",
-      examples: "<code>tg messages list &quot;chat&quot; --unknown</code>",
+      features:
+        "<code>tg messages <strong>invented</strong></code><code>tg messages list &quot;chat&quot; --unknown</code>",
     },
     null,
     2,
@@ -171,6 +171,6 @@ it("validates released commands from the actual published HTML, including encode
   expect(
     extracted.map((example) => validateInvocation(example.text, program, example.executable)?.kind ?? "valid"),
   ).toEqual(["valid", "invalid", "invalid"])
-  expect(extracted.map((example) => example.line)).toEqual([2, 3, 4])
+  expect(extracted.map((example) => example.line)).toEqual([2, 3, 3])
   expect(() => editorialExamples(JSON.stringify({ home: "" }))).toThrow("Missing published editorial page")
 })

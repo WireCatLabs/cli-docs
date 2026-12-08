@@ -16,15 +16,9 @@ const decode = (value) =>
     (c) => ({ "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" })[c],
   )
 const ui = {
-  en: { language: "Language", skip: "Skip to content", title: "WireCat", features: "Features", examples: "Examples" },
-  ru: {
-    language: "Язык",
-    skip: "Перейти к содержимому",
-    title: "WireCat",
-    features: "Возможности",
-    examples: "Примеры",
-  },
-  es: { language: "Idioma", skip: "Ir al contenido", title: "WireCat", features: "Funciones", examples: "Ejemplos" },
+  en: { language: "Language", skip: "Skip to content", title: "WireCat" },
+  ru: { language: "Язык", skip: "Перейти к содержимому", title: "WireCat" },
+  es: { language: "Idioma", skip: "Ir al contenido", title: "WireCat" },
 }
 // Docs headings are slugged in each language; these anchors have no shared id.
 const anchors = {
@@ -101,9 +95,9 @@ for (const lang of ["en", "ru", "es"]) {
       (_, _origin, _locale, path, rest) => `href="/${lang}/${path}${anchors[lang]?.[rest] ?? rest}"`,
     )
     html = html.replace(
-      /href="\/(landing|features-roles|features|examples)([?][^"]*)?"/g,
+      /href="\/(landing|features-roles|features)([?][^"]*)?"/g,
       (_, page, query = "") =>
-        `href="${page === "landing" ? (lang === "en" ? "/" : `/${lang}`) : `/${lang}/${page.startsWith("features") ? "features" : "examples"}`}${query}"`,
+        `href="${page === "landing" ? (lang === "en" ? "/" : `/${lang}`) : `/${lang}/features`}${query}"`,
     )
     html = html.replace('aria-label="WireCat previews"', 'aria-label="WireCat"')
     const suffix = kind === "home" ? "" : `/${kind}`
@@ -197,7 +191,7 @@ for (const lang of ["en", "ru", "es"]) {
       `</div><button type="button" class="site-menu-toggle" aria-expanded="false" aria-controls="public-site-menu" aria-label="${{ en: "Open menu", ru: "Открыть меню", es: "Abrir menú" }[lang]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></header>`,
     )
   pages.footer = pages.home.match(/<footer\b[\s\S]*?<\/footer>/)[0]
-  for (const kind of ["home", "features", "examples"]) {
+  for (const kind of ["home", "features"]) {
     pages[kind] = pages[kind]
       .replace(/<div class="toast"[^>]*><\/div>/, "")
       .replace(/<a class="skip"[\s\S]*?<\/a>/, "")
@@ -227,7 +221,6 @@ const files = [
   "headline-glow.css",
   "hub-home.css",
   "hub-features.css",
-  "hub-examples.css",
 ]
 const combined = postcss.parse(
   (await Promise.all(files.map((name) => readFile(new URL(name, sourceDir), "utf8")))).join("\n"),
@@ -271,4 +264,4 @@ await writeFile(
     combined.toString() +
     extras,
 )
-console.log("Exported selected editorial home, features and examples in en/ru/es.")
+console.log("Exported selected editorial home and features in en/ru/es.")

@@ -329,13 +329,13 @@ html.dark .wirecat-editorial {
   --h-raised: #171717;
   --h-menu-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 24px -6px rgba(0, 0, 0, 0.6);
 }
-html:has(.hub-home, .examples-page) .wirecat-editorial {
+html:has(.hub-home) .wirecat-editorial {
   --bg: var(--h-canvas);
   --paper: var(--h-canvas);
   --line: var(--h-hairline);
   --ink: var(--h-ink);
 }
-html:has(.hub-home, .examples-page) .wirecat-editorial.public-site::before {
+html:has(.hub-home) .wirecat-editorial.public-site::before {
   display: none;
 }
 
@@ -740,4 +740,10 @@ html.dark .wirecat-editorial .footer-host a.footer-download-button:is(:hover, :f
   .wirecat-editorial .site-header > .public-site-controls {
     gap: 4px;
   }
+}
+
+/* The blog is the footer's one link the owner wants found first. */
+.wirecat-editorial footer a[href$="/blog"] {
+  font-weight: 600;
+  color: var(--h-ink);
 }

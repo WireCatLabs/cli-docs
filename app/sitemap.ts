@@ -9,20 +9,12 @@ export const dynamic = "force-static"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return seoLocales.flatMap((lang) => [
-    ...[
-      "",
-      "/about",
-      "/download",
-      "/features",
-      "/examples",
-      "/privacy",
-      "/terms",
-      "/blog",
-      ...(ideasLive ? ["/ideas"] : []),
-    ].map((suffix) => ({
-      url: absoluteUrl(suffix ? `/${lang}${suffix}` : homePath(lang)),
-      alternates: { languages: pageAlternates(lang, suffix).languages },
-    })),
+    ...["", "/about", "/download", "/features", "/privacy", "/terms", "/blog", ...(ideasLive ? ["/ideas"] : [])].map(
+      (suffix) => ({
+        url: absoluteUrl(suffix ? `/${lang}${suffix}` : homePath(lang)),
+        alternates: { languages: pageAlternates(lang, suffix).languages },
+      }),
+    ),
     ...[...docsPages().values()]
       .filter((page) => page.lang === lang)
       .map((page) => {
