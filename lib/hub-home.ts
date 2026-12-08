@@ -270,7 +270,8 @@ function bindHeroBackground(hero: HTMLElement, signal: AbortSignal) {
  * (components/landing/agent-app.tsx). Reduced motion and no script keep the final, static card.
  */
 function bindLiveAnswer(card: HTMLElement, signal: AbortSignal) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)")
+  if (reduce.matches) return
   const question = card.querySelector<HTMLElement>(".h-q")
   const replay = card.querySelector<HTMLButtonElement>("[data-replay]")
   if (!question || !replay) return
@@ -316,17 +317,27 @@ function bindLiveAnswer(card: HTMLElement, signal: AbortSignal) {
       replay.hidden = false
     })
   }
+  const finish = () => {
+    stop()
+    seen.disconnect()
+    show(full.length)
+    for (const node of [...steps, ...chips, ...sources]) node.classList.add("is-on")
+    card.classList.remove("is-live")
+    replay.hidden = false
+  }
   ready()
+  // A ratio threshold never fires when the card is taller than the screen on a phone, so the top edge decides.
   const seen = new IntersectionObserver(
     (entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return
       seen.disconnect()
       play()
     },
-    { threshold: 0.4 },
+    { rootMargin: "0px 0px -30% 0px" },
   )
   seen.observe(card)
-  replay.addEventListener("click", play, { signal })
+  replay.addEventListener("click", () => (reduce.matches ? finish() : play()), { signal })
+  reduce.addEventListener("change", () => reduce.matches && finish(), { signal })
   signal.addEventListener("abort", () => {
     stop()
     seen.disconnect()
