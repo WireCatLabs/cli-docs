@@ -184,7 +184,8 @@
   cursor: pointer;
   transition:
     background-color var(--h-dur) var(--h-ease),
-    border-color var(--h-dur) var(--h-ease);
+    border-color var(--h-dur) var(--h-ease),
+    color var(--h-dur) var(--h-ease);
 }
 .wirecat-blog .blog-topics a:hover,
 .wirecat-blog .blog-topics summary:hover {
@@ -1188,4 +1189,42 @@ html.dark .wirecat-blog .blog-newsletter [role="alert"] {
 }
 .wirecat-blog .blog-confirm > * + * {
   margin-top: 14px;
+}
+
+/* Changing the topic: the pills crossfade, the old list fades out and the new one rises in (blog-list.tsx). */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(.blog-pills) {
+  animation-duration: 200ms;
+}
+::view-transition-group(.blog-swap) {
+  animation-duration: 300ms;
+}
+::view-transition-old(.blog-swap) {
+  animation: blog-swap-out 120ms ease-in both;
+}
+::view-transition-new(.blog-swap) {
+  animation: blog-swap-in 200ms ease-out 100ms both;
+}
+@keyframes blog-swap-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes blog-swap-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(.blog-pills),
+  ::view-transition-group(.blog-swap),
+  ::view-transition-old(.blog-swap),
+  ::view-transition-new(.blog-swap) {
+    animation: none;
+  }
 }

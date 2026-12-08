@@ -1,4 +1,5 @@
 import { Archive, ArrowRight, Rss, Tags, UserRound } from "lucide-react"
+import { ViewTransition } from "react"
 import { PageIntro } from "@/components/page-shell"
 import { type BlogPost, blogAuthor, blogPath, blogTag } from "@/lib/blog"
 import { blogWords } from "@/lib/blog-words"
@@ -63,16 +64,21 @@ export function BlogList({
         <PageIntro title={title} lead={intro} />
         {posts.length > 0 && <BlogListSearch lang={lang} total={posts.length} />}
       </div>
-      <TopicNav lang={lang} active={activeTag} />
+      {/* A topic is its own page, so the pills and the list are new nodes: the browser crossfades the pair. */}
+      <ViewTransition name="blog-topics" share="blog-pills" default="none">
+        <TopicNav lang={lang} active={activeTag} />
+      </ViewTransition>
       {posts.length ? (
         <>
-          <ol className={featured ? "blog-list blog-list-featured" : "blog-list"}>
-            {posts.map((post, index) => (
-              <li key={post.url} data-search={searchText(lang, post)}>
-                <PostCard lang={lang} post={post} variant={featured && index === 0 ? "lead" : "default"} />
-              </li>
-            ))}
-          </ol>
+          <ViewTransition name="blog-posts" share="blog-swap" default="none">
+            <ol className={featured ? "blog-list blog-list-featured" : "blog-list"}>
+              {posts.map((post, index) => (
+                <li key={post.url} data-search={searchText(lang, post)}>
+                  <PostCard lang={lang} post={post} variant={featured && index === 0 ? "lead" : "default"} />
+                </li>
+              ))}
+            </ol>
+          </ViewTransition>
           {!activeTag && <SeriesShelf lang={lang} posts={posts} />}
         </>
       ) : (
