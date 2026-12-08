@@ -76,7 +76,14 @@ export function IdeasPage({ lang }: { lang: string }) {
       className="board"
       aside={
         <aside className="blog-sidebar ideas-sidebar">
-          <IdeasSidebar board={board} />
+          <IdeasSidebar
+            lang={board.lang}
+            all={board.all}
+            tags={board.tags}
+            query={board.query}
+            select={board.select}
+            setQuery={board.setQuery}
+          />
         </aside>
       }
     >
