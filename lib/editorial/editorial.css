@@ -13452,15 +13452,13 @@ html.dark .wirecat-editorial .hub-home .h-trust a:is(:hover, :focus-visible) svg
   font-size: 14.5px;
   font-weight: 500;
   color: var(--h-ink);
-  text-underline-offset: 3px;
+  text-decoration: none;
+  transition: color var(--h-dur) var(--h-ease);
 }
 .wirecat-editorial .hub-home .h-go svg {
   width: 15px;
   height: 15px;
-}
-.wirecat-editorial .hub-home .h-go {
-  text-decoration: none;
-  transition: color var(--h-dur) var(--h-ease);
+  transition: transform var(--h-dur) var(--h-ease);
 }
 .wirecat-editorial .hub-home .h-go:is(:hover, :focus-visible) {
   color: var(--h-brand-ink);
@@ -14589,9 +14587,6 @@ html.dark .wirecat-editorial .hub-home .hub-ring {
 }
 .wirecat-editorial .hub-home .h-more-row a:is(:hover, :focus-visible) svg {
   transform: translateX(2px);
-}
-.wirecat-editorial .hub-home .h-go svg {
-  transition: transform var(--h-dur) var(--h-ease);
 }
 .wirecat-editorial .hub-home .h-flow-last a,
 .wirecat-editorial .hub-home .h-section-link a,

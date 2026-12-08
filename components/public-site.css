@@ -64,7 +64,6 @@ html.dark .wirecat-editorial .footer-host .theme-moon {
 }
 .wirecat-editorial.public-site .site-header > .public-site-menu > a {
   display: inline-flex;
-  font-size: 18px;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -74,13 +73,6 @@ html.dark .wirecat-editorial .footer-host .theme-moon {
   margin-left: 0;
   align-items: center;
   gap: 12px;
-}
-.wirecat-editorial .site-header .connect-dropdown > summary {
-  width: max-content;
-  white-space: nowrap;
-}
-.wirecat-editorial .site-header [data-connect] {
-  margin-left: 0;
 }
 .wirecat-editorial .site-header.text-menu-collapsed .site-menu-toggle {
   display: inline-flex;
@@ -120,11 +112,6 @@ html.dark .wirecat-editorial .footer-host .theme-moon {
 .wirecat-editorial .site-header.text-menu-collapsed > .public-site-controls {
   margin-left: auto;
 }
-.wirecat-editorial .site-header.connect-in-menu > .public-site-menu {
-  width: min(340px, calc(100vw - 48px));
-  max-height: calc(100dvh - 110px);
-  overflow-y: auto;
-}
 .wirecat-editorial .site-header.text-menu-collapsed.menu-open > .public-site-menu {
   opacity: 1;
   visibility: visible;
@@ -135,20 +122,6 @@ html.dark .wirecat-editorial .footer-host .theme-moon {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-}
-.wirecat-editorial .site-header .connect-panel {
-  max-width: calc(100vw - 32px);
-}
-
-.wirecat-editorial .site-header.connect-in-menu [data-connect] {
-  position: static;
-  width: 100%;
-}
-.wirecat-editorial .site-header.connect-in-menu .connect-panel {
-  position: static;
-  width: 100%;
-  max-width: none;
-  margin-top: 12px;
 }
 @media (max-width: 480px) {
   .wirecat-editorial .site-header.wrap {
@@ -358,17 +331,6 @@ html.dark .wirecat-editorial .pill.pill-primary:is(:hover, :focus-visible) {
   border-color: var(--h-ink);
   background: var(--h-canvas);
   color: var(--h-ink);
-}
-/* The older copy buttons on features and examples follow the same hover. */
-.wirecat-editorial .button.secondary.copy-agent:is(:hover, :focus-visible) {
-  border-color: var(--h-ink);
-  background: var(--paper);
-  color: var(--accent);
-}
-html.dark .wirecat-editorial .button.secondary.copy-agent:is(:hover, :focus-visible) {
-  border-color: var(--h-ink);
-  background: transparent;
-  color: color-mix(in srgb, var(--accent) 55%, var(--ink));
 }
 .wirecat-editorial .pill-sm {
   height: 34px;
@@ -626,32 +588,6 @@ html.dark .wirecat-editorial .language-switcher .language-options a[aria-current
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 20px;
-}
-.wirecat-editorial .footer-host a.footer-download-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: var(--h-r-pill);
-  background: var(--h-ink);
-  color: var(--h-canvas);
-  font: 500 14px / 1 var(--h-sans);
-  box-shadow: none;
-  transition:
-    background-color var(--h-dur) var(--h-ease),
-    transform var(--h-dur) var(--h-ease),
-    box-shadow var(--h-dur) var(--h-ease);
-}
-.wirecat-editorial .footer-host a.footer-download-button:is(:hover, :focus-visible) {
-  background: #262626;
-  color: var(--h-canvas);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.45);
-}
-html.dark .wirecat-editorial .footer-host a.footer-download-button:is(:hover, :focus-visible) {
-  background: #d4d4d4;
 }
 .wirecat-editorial .footer-host a.footer-download-button svg {
   width: 16px;
