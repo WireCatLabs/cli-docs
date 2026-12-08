@@ -250,6 +250,7 @@ export function Comments({ board, thread }: { board: Board; thread: Thread }) {
           {words.commentLabel}
         </label>
         <textarea
+          className="ps-input"
           id={fieldId}
           rows={2}
           maxLength={2000}
@@ -269,7 +270,7 @@ export function Comments({ board, thread }: { board: Board; thread: Thread }) {
           )}
           <button
             type="submit"
-            className="board-button board-button-primary"
+            className="pill pill-primary pill-sm"
             disabled={sending || !body.trim() || (!!board.member && !token)}
           >
             {sending ? words.commentSending : board.member === null ? words.signInToComment : words.commentSend}
@@ -313,6 +314,7 @@ export function ComposerFields({
         <div className="board-field">
           <label htmlFor={`${ids}-title`}>{form.titleLabel}</label>
           <input
+            className="ps-input"
             id={`${ids}-title`}
             value={composer.title}
             maxLength={120}
@@ -330,6 +332,7 @@ export function ComposerFields({
           {form.bodyLabel} <span className="board-optional">{form.bodyHint}</span>
         </label>
         <textarea
+          className="ps-input"
           id={`${ids}-body`}
           rows={4}
           maxLength={5000}
@@ -436,13 +439,13 @@ export function ComposerSubmit({
       )}
       <div className="board-submit-row">
         {onCancel && (
-          <button type="button" className="board-button" onClick={onCancel}>
+          <button type="button" className="pill pill-secondary pill-sm" onClick={onCancel}>
             {words.cancel}
           </button>
         )}
         <button
           type="button"
-          className="board-button board-button-primary"
+          className="pill pill-primary pill-sm"
           disabled={composer.sending || (!!board.member && !composer.token)}
           onClick={composer.submit}
         >
@@ -499,7 +502,7 @@ export function SignInBox({ board, compact = false }: { board: Board; compact?: 
       <p className="board-signin-title">{signIn.reason ? reasonText(board.lang, signIn.reason) : words.signInTitle}</p>
       <button
         type="button"
-        className="board-button board-google"
+        className="pill pill-secondary board-google"
         onClick={signIn.google}
         disabled={signIn.state === "waiting"}
       >
@@ -516,6 +519,7 @@ export function SignInBox({ board, compact = false }: { board: Board; compact?: 
           <label htmlFor={fieldId}>{signInWords.emailLabel}</label>
           <div className="board-inline-field">
             <input
+              className="ps-input"
               id={fieldId}
               type="email"
               autoComplete="email"
@@ -524,7 +528,7 @@ export function SignInBox({ board, compact = false }: { board: Board; compact?: 
               value={email}
               onChange={(event) => setEmail(event.target.value)}
             />
-            <button type="submit" className="board-button" disabled={sending || !token}>
+            <button type="submit" className="pill pill-secondary pill-sm" disabled={sending || !token}>
               {sending ? signInWords.sending : signInWords.send}
             </button>
           </div>
@@ -547,7 +551,7 @@ export function ListState({ board, onPost }: { board: Board; onPost?: () => void
       <div className="board-empty" role="alert">
         <p className="board-empty-title">{ideas.down}</p>
         <p>{ideas.downText}</p>
-        <button type="button" className="board-button" onClick={board.retry}>
+        <button type="button" className="pill pill-secondary pill-sm" onClick={board.retry}>
           {ideas.retry}
         </button>
       </div>
@@ -570,12 +574,12 @@ export function ListState({ board, onPost }: { board: Board; onPost?: () => void
         <p>{words.nothingText}</p>
         <div className="board-submit-row">
           {board.filtered && (
-            <button type="button" className="board-button" onClick={board.clear}>
+            <button type="button" className="pill pill-secondary pill-sm" onClick={board.clear}>
               {words.clear}
             </button>
           )}
           {onPost && (
-            <button type="button" className="board-button board-button-primary" onClick={onPost}>
+            <button type="button" className="pill pill-primary pill-sm" onClick={onPost}>
               {words.newIdea}
             </button>
           )}

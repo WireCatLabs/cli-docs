@@ -337,10 +337,6 @@
 .wirecat-download .download-setup .docs-snippet {
   margin-block: 6px 12px;
 }
-.wirecat-download .download-setup .docs-command pre {
-  white-space: pre;
-  overflow-wrap: normal;
-}
 .wirecat-download .download-setup-open {
   margin-block: 4px 16px;
 }

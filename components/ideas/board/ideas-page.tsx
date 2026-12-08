@@ -2,6 +2,7 @@
 
 import { ArrowRight, ChevronRight, Plus, Search, X } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
+import { PageColumns } from "@/components/page-shell"
 import { boardWords } from "@/lib/ideas/board-words"
 import { ideaSorts, ideaStatuses, ideaTools, tagName } from "@/lib/ideas/types"
 import { ideasWords } from "@/lib/ideas/words"
@@ -71,155 +72,157 @@ export function IdeasPage({ lang }: { lang: string }) {
   const listed = board.list?.ideas ?? []
 
   return (
-    <div className="blog-columns board">
-      <div className="blog-main">
-        <header className="ideas-masthead board-masthead">
-          <h1>{ideas.title}</h1>
-          <MemberBar lang={lang} />
-          <p className="blog-standfirst">{words.intro}</p>
-        </header>
+    <PageColumns
+      className="board"
+      aside={
+        <aside className="blog-sidebar ideas-sidebar">
+          <IdeasSidebar board={board} />
+        </aside>
+      }
+    >
+      <header className="ideas-masthead board-masthead">
+        <h1 className="ps-title">{ideas.title}</h1>
+        <MemberBar lang={lang} />
+        <p className="ps-lead">{words.intro}</p>
+      </header>
 
-        <div className="board-ask">
-          <div className="board-ask-box">
-            <Search aria-hidden="true" />
-            <label className="sr-only" htmlFor="board-ask">
-              {words.search}
-            </label>
-            <input
-              id="board-ask"
-              ref={ask}
-              type="search"
-              autoComplete="off"
-              maxLength={120}
-              placeholder={words.ask}
-              value={board.search}
-              onChange={(event) => board.setSearch(event.target.value)}
-            />
-          </div>
-          <button type="button" className="board-button board-button-primary board-new" onClick={startPost}>
-            <Plus aria-hidden="true" />
-            {words.newIdea}
+      <div className="board-ask">
+        <div className="board-ask-box">
+          <Search aria-hidden="true" />
+          <label className="sr-only" htmlFor="board-ask">
+            {words.search}
+          </label>
+          <input
+            id="board-ask"
+            ref={ask}
+            type="search"
+            autoComplete="off"
+            maxLength={120}
+            placeholder={words.ask}
+            value={board.search}
+            onChange={(event) => board.setSearch(event.target.value)}
+          />
+        </div>
+        <button type="button" className="pill pill-primary board-new" onClick={startPost}>
+          <Plus aria-hidden="true" />
+          {words.newIdea}
+        </button>
+      </div>
+
+      <Modal open={composing} onClose={stopPost} label={words.composeTitle} closeLabel={words.cancel}>
+        <form className="board-compose" onSubmit={(event) => event.preventDefault()}>
+          <h2 className="board-modal-title">{words.composeTitle}</h2>
+          <p className="board-quiet">{words.composeIntro}</p>
+          <ComposerFields board={board} composer={composer} />
+          {board.signIn.reason === "post" && <SignInBox board={board} compact />}
+          <ComposerSubmit board={board} composer={composer} onCancel={stopPost} />
+        </form>
+      </Modal>
+
+      <Modal open={!!board.selected} onClose={() => board.select(null)} label={words.idea} closeLabel={words.close}>
+        {board.selected && <IdeaDetail board={board} id={board.selected} />}
+      </Modal>
+
+      {board.signIn.reason && board.signIn.reason !== "post" && (
+        <div className="board-signin-row">
+          <SignInBox board={board} compact />
+          <button type="button" className="board-ask-close" onClick={board.signIn.cancel} aria-label={words.close}>
+            <X aria-hidden="true" />
           </button>
         </div>
+      )}
 
-        <Modal open={composing} onClose={stopPost} label={words.composeTitle} closeLabel={words.cancel}>
-          <form className="board-compose" onSubmit={(event) => event.preventDefault()}>
-            <h2 className="board-modal-title">{words.composeTitle}</h2>
-            <p className="board-quiet">{words.composeIntro}</p>
-            <ComposerFields board={board} composer={composer} />
-            {board.signIn.reason === "post" && <SignInBox board={board} compact />}
-            <ComposerSubmit board={board} composer={composer} onCancel={stopPost} />
-          </form>
-        </Modal>
-
-        <Modal open={!!board.selected} onClose={() => board.select(null)} label={words.idea} closeLabel={words.close}>
-          {board.selected && <IdeaDetail board={board} id={board.selected} />}
-        </Modal>
-
-        {board.signIn.reason && board.signIn.reason !== "post" && (
-          <div className="board-signin-row">
-            <SignInBox board={board} compact />
-            <button type="button" className="board-ask-close" onClick={board.signIn.cancel} aria-label={words.close}>
-              <X aria-hidden="true" />
-            </button>
-          </div>
-        )}
-
-        <div className="board-bar">
-          <nav className="board-sorts" aria-label={ideas.sort}>
-            {ideaSorts.map((sort) => (
-              <button
-                key={sort}
-                type="button"
-                aria-pressed={board.query.sort === sort}
-                onClick={() => board.setQuery({ sort })}
-              >
-                {words.sorts[sort]}
-              </button>
-            ))}
-          </nav>
-          <div className="board-filters">
-            <FilterSelect
-              label={ideas.tool}
-              anyLabel={ideas.allTools}
-              value={board.query.tool}
-              options={ideaTools.map((tool) => ({ value: tool, label: ideas.tools[tool] }))}
-              onChange={(tool) => board.setQuery({ tool })}
-            />
-            <FilterSelect
-              label={ideas.status}
-              anyLabel={ideas.anyStatus}
-              value={board.query.status}
-              options={ideaStatuses.map((status) => ({ value: status, label: ideas.statuses[status] }))}
-              onChange={(status) => board.setQuery({ status })}
-            />
-            <FilterSelect
-              label={words.tag}
-              anyLabel={words.anyTag}
-              value={board.query.tag}
-              options={board.tags.map((tag) => ({ value: tag.slug, label: `#${tagName(tag, lang)}` }))}
-              onChange={(tag) => board.setQuery({ tag })}
-            />
-          </div>
-        </div>
-
-        <div className="board-count">
-          <span aria-live="polite">{board.list ? words.found(board.list.total) : " "}</span>
-          {board.filtered && (
-            <button type="button" className="board-link-button" onClick={board.clear}>
-              {words.clear}
-            </button>
-          )}
-        </div>
-
-        {board.merged && (
-          <p className="ideas-note" role="status">
-            {ideas.mergedNote}
-          </p>
-        )}
-
-        <div className="board-results" aria-busy={board.pending}>
-          <Progress board={board} />
-          {typed.length > 3 && (
+      <div className="board-bar">
+        <nav className="board-sorts" aria-label={ideas.sort}>
+          {ideaSorts.map((sort) => (
             <button
+              key={sort}
               type="button"
-              className="board-post-this"
-              onClick={() => {
-                composer.setTitle(typed)
-                setComposing(true)
-              }}
+              aria-pressed={board.query.sort === sort}
+              onClick={() => board.setQuery({ sort })}
             >
-              <Plus aria-hidden="true" />
-              <span>{words.postThis(typed)}</span>
-              <ArrowRight aria-hidden="true" />
+              {words.sorts[sort]}
             </button>
-          )}
-          <ListState board={board} onPost={startPost} />
-          {listed.length > 0 && (
-            <ol className="board-list" data-pending={board.pending || undefined}>
-              {listed.map((idea) => (
-                <li key={idea.id} className="board-row" data-idea={idea.id}>
-                  <Vote board={board} idea={idea} />
-                  <div className="board-row-text">
-                    <h2>
-                      <IdeaLink board={board} idea={idea} className="board-row-title">
-                        {idea.title}
-                        <ChevronRight className="board-row-arrow" aria-hidden="true" />
-                      </IdeaLink>
-                    </h2>
-                    {idea.body && <p className="board-snippet">{idea.body}</p>}
-                    <IdeaMeta board={board} idea={idea} />
-                  </div>
-                </li>
-              ))}
-            </ol>
-          )}
-          <Pager board={board} />
+          ))}
+        </nav>
+        <div className="board-filters">
+          <FilterSelect
+            label={ideas.tool}
+            anyLabel={ideas.allTools}
+            value={board.query.tool}
+            options={ideaTools.map((tool) => ({ value: tool, label: ideas.tools[tool] }))}
+            onChange={(tool) => board.setQuery({ tool })}
+          />
+          <FilterSelect
+            label={ideas.status}
+            anyLabel={ideas.anyStatus}
+            value={board.query.status}
+            options={ideaStatuses.map((status) => ({ value: status, label: ideas.statuses[status] }))}
+            onChange={(status) => board.setQuery({ status })}
+          />
+          <FilterSelect
+            label={words.tag}
+            anyLabel={words.anyTag}
+            value={board.query.tag}
+            options={board.tags.map((tag) => ({ value: tag.slug, label: `#${tagName(tag, lang)}` }))}
+            onChange={(tag) => board.setQuery({ tag })}
+          />
         </div>
       </div>
-      <aside className="blog-sidebar ideas-sidebar">
-        <IdeasSidebar board={board} />
-      </aside>
-    </div>
+
+      <div className="board-count">
+        <span aria-live="polite">{board.list ? words.found(board.list.total) : " "}</span>
+        {board.filtered && (
+          <button type="button" className="board-link-button" onClick={board.clear}>
+            {words.clear}
+          </button>
+        )}
+      </div>
+
+      {board.merged && (
+        <p className="ideas-note" role="status">
+          {ideas.mergedNote}
+        </p>
+      )}
+
+      <div className="board-results" aria-busy={board.pending}>
+        <Progress board={board} />
+        {typed.length > 3 && (
+          <button
+            type="button"
+            className="board-post-this"
+            onClick={() => {
+              composer.setTitle(typed)
+              setComposing(true)
+            }}
+          >
+            <Plus aria-hidden="true" />
+            <span>{words.postThis(typed)}</span>
+            <ArrowRight aria-hidden="true" />
+          </button>
+        )}
+        <ListState board={board} onPost={startPost} />
+        {listed.length > 0 && (
+          <ol className="board-list" data-pending={board.pending || undefined}>
+            {listed.map((idea) => (
+              <li key={idea.id} className="board-row" data-idea={idea.id}>
+                <Vote board={board} idea={idea} />
+                <div className="board-row-text">
+                  <h2>
+                    <IdeaLink board={board} idea={idea} className="board-row-title">
+                      {idea.title}
+                      <ChevronRight className="board-row-arrow" aria-hidden="true" />
+                    </IdeaLink>
+                  </h2>
+                  {idea.body && <p className="board-snippet">{idea.body}</p>}
+                  <IdeaMeta board={board} idea={idea} />
+                </div>
+              </li>
+            ))}
+          </ol>
+        )}
+        <Pager board={board} />
+      </div>
+    </PageColumns>
   )
 }

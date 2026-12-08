@@ -108,8 +108,7 @@
   padding-top: 0;
   border-top: 0;
 }
-.wirecat-editorial .page-shell .ps-section > h2,
-.wirecat-editorial .page-shell .ps-h2 {
+.wirecat-editorial .page-shell .ps-section > h2 {
   margin-bottom: 14px;
   font-size: 24px;
   line-height: 1.25;
@@ -272,26 +271,6 @@
   font-size: 15px;
   line-height: 1.6;
 }
-.wirecat-editorial .page-shell .ps-rows > :is(li, div) {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 6px 24px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--h-hairline);
-  font-size: 15px;
-}
-.wirecat-editorial .page-shell .ps-rows > :is(li, div):first-child {
-  border-top: 1px solid var(--h-hairline);
-}
-.wirecat-editorial .page-shell .ps-rows :is(dt, .ps-k) {
-  color: var(--h-ink);
-  font-weight: 500;
-}
-.wirecat-editorial .page-shell .ps-rows :is(dd, .ps-v) {
-  margin: 0;
-  color: var(--h-body);
-}
-
 /* Form fields: the pill's height, the home's 6px corner, a border that darkens on hover. */
 .wirecat-editorial .page-shell .ps-label {
   display: block;
@@ -354,12 +333,8 @@
   .wirecat-editorial .page-shell .ps-intro {
     margin-bottom: 32px;
   }
-  .wirecat-editorial .page-shell .ps-section > h2,
-  .wirecat-editorial .page-shell .ps-h2 {
+  .wirecat-editorial .page-shell .ps-section > h2 {
     font-size: 21px;
-  }
-  .wirecat-editorial .page-shell .ps-rows > :is(li, div) {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (prefers-reduced-motion: reduce) {

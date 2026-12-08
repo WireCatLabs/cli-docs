@@ -129,7 +129,7 @@ export function SignInPanel({ lang, next, embedded = false }: { lang: string; ne
           {words.check}
         </Heading>
         <p role="status">{words.checkText(email)}</p>
-        <button type="button" className="ideas-button ideas-button-quiet" onClick={() => setState("idle")}>
+        <button type="button" className="pill pill-secondary" onClick={() => setState("idle")}>
           {words.other}
         </button>
       </section>
@@ -141,10 +141,10 @@ export function SignInPanel({ lang, next, embedded = false }: { lang: string; ne
         <Heading id="sign-in-title">{words.title}</Heading>
         <p className="ideas-sign-in-who">{words.signedIn(maskEmail(member.email))}</p>
         <div className="ideas-actions">
-          <Link className="ideas-button" href={returnTo}>
+          <Link className="pill pill-primary" href={returnTo}>
             {words.continue}
           </Link>
-          <Link className="ideas-button ideas-button-quiet" href={ideasPath(lang, "account")}>
+          <Link className="pill pill-secondary" href={ideasPath(lang, "account")}>
             {account.link}
           </Link>
         </div>
@@ -162,7 +162,7 @@ export function SignInPanel({ lang, next, embedded = false }: { lang: string; ne
       <div className="ideas-sign-in-form" inert={linkStatus}>
         <Heading id="sign-in-title">{state === "expired" ? words.expired : words.title}</Heading>
         <p>{state === "expired" ? words.expiredText : words.intro}</p>
-        <a className="ideas-button ideas-google" href={ideas.googleSignInUrl(locale, returnTo)} onClick={google}>
+        <a className="pill pill-secondary ideas-google" href={ideas.googleSignInUrl(locale, returnTo)} onClick={google}>
           <GoogleIcon />
           {words.google}
         </a>
@@ -172,6 +172,7 @@ export function SignInPanel({ lang, next, embedded = false }: { lang: string; ne
         <form className="ideas-form" onSubmit={send}>
           <label htmlFor="sign-in-email">{words.emailLabel}</label>
           <input
+            className="ps-input"
             id="sign-in-email"
             type="email"
             autoComplete="email"
@@ -181,7 +182,7 @@ export function SignInPanel({ lang, next, embedded = false }: { lang: string; ne
             onChange={(event) => setEmail(event.target.value)}
           />
           <TurnstileField lang={lang} onToken={setToken} resetKey={resetKey} />
-          <button type="submit" className="ideas-button" disabled={state === "sending" || !token}>
+          <button type="submit" className="pill pill-primary" disabled={state === "sending" || !token}>
             {state === "sending" ? words.sending : words.send}
           </button>
           {state === "failed" && (

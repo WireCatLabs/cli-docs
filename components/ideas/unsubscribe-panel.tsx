@@ -46,7 +46,7 @@ export function UnsubscribePanel({ lang }: { lang: string }) {
       <p role="status">{text}</p>
       {state === "done" && <p>{words.unsubscribe.doneText}</p>}
       {state !== "working" && (
-        <Link className="ideas-button ideas-button-quiet" href={ideasPath(lang)}>
+        <Link className="pill pill-secondary" href={ideasPath(lang)}>
           {words.signIn.continue}
         </Link>
       )}
