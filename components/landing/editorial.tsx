@@ -84,6 +84,7 @@ export function Editorial({ html, lang, className }: { html: string; lang: strin
       const parent = moveDownload ? links : controls
       if (download.parentElement !== parent) parent.append(download)
       if (!collapsed) closeMenu()
+      header.dataset.fitted = ""
     }
     const headerObserver = new ResizeObserver(fitHeader)
     if (header && controls && links && download) {

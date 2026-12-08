@@ -509,6 +509,10 @@ html.dark .wirecat-editorial .pill.pill-primary:is(:hover, :focus-visible) {
   }
 }
 @media (max-width: 760px) {
+  /* Until the header is measured, links that may not fit must not show, nor be tapped. */
+  .wirecat-editorial .site-header:not([data-fitted]) > .public-site-menu {
+    visibility: hidden;
+  }
   .wirecat-editorial.public-site .site-header.wrap {
     min-height: 56px;
     padding: 0 18px;
