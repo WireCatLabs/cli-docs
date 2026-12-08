@@ -14965,7 +14965,7 @@ html.dark .wirecat-editorial .hub-home .h-try-grid .h-rows a:is(:hover, :focus-v
     font-size: 12.5px;
     padding: 0 12px;
   }
-  .wirecat-editorial .hub-home .h-inst-copy {
+  .wirecat-editorial .hub-home .h-inst .h-inst-copy {
     height: 44px;
     border-radius: 0 0 calc(var(--h-r-lg) - 1px) 0;
   }
@@ -15228,6 +15228,38 @@ html.dark .wirecat-editorial .hub-home .h-hero h1 strong {
       }
     }
   }
+}
+
+/* Ready first requests in the start block, copied with the same button as the install command. */
+.wirecat-editorial .hub-home .h-prompts {
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+}
+.wirecat-editorial .hub-home .h-prompt {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--h-hairline);
+  border-radius: var(--h-r-lg);
+  background: var(--h-canvas);
+  transition: border-color var(--h-dur) var(--h-ease);
+}
+.wirecat-editorial .hub-home .h-prompt:hover {
+  border-color: var(--h-hairline-strong);
+}
+.wirecat-editorial .hub-home .h-prompt p {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--h-ink);
+}
+.wirecat-editorial .hub-home .h-prompt-tag {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12px;
+  color: var(--h-mute);
 }
 
 /* Features page (design/homepage-first-job/c-blocks/features). Only what the home (hub-home.css) lacks. */

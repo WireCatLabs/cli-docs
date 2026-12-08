@@ -1174,7 +1174,16 @@
     "Mem0 docs, MCP tools": "Документация Mem0, инструменты MCP",
     "Mem0 docs, adding memories": "Документация Mem0, сохранение памяти",
     "Mem0 docs, MCP setup": "Документация Mem0, подключение MCP",
-    "Pages read on 8 December 2026. WireCat rows come from our search and security docs.": "Страницы прочитаны 8 декабря 2026. Строки WireCat взяты из нашей документации про поиск и безопасность."
+    "Pages read on 8 December 2026. WireCat rows come from our search and security docs.": "Страницы прочитаны 8 декабря 2026. Строки WireCat взяты из нашей документации про поиск и безопасность.",
+    "Then ask your agent": "Потом спросите агента",
+    "By topic": "По теме",
+    "By person": "По человеку",
+    "By date": "По дате",
+    "Promises": "Обещания",
+    "What did we agree about the office move? Show the messages.": "О чем мы договорились по переезду офиса? Покажи сообщения.",
+    "What did Anna and I discuss this month, in chats and mail?": "Что мы обсуждали с Анной в этом месяце в чатах и почте?",
+    "What was decided in my work chats last Friday?": "Что решили в рабочих чатах в прошлую пятницу?",
+    "What did people promise me this week that is still open? Link each message.": "Что мне обещали на этой неделе и еще не сделали? Дай ссылку на каждое сообщение."
   },
   "es": {
     "Personal chats": "Chats personales",
@@ -2349,6 +2358,15 @@
     "Mem0 docs, MCP tools": "Documentación de Mem0, herramientas MCP",
     "Mem0 docs, adding memories": "Documentación de Mem0, guardar recuerdos",
     "Mem0 docs, MCP setup": "Documentación de Mem0, conexión MCP",
-    "Pages read on 8 December 2026. WireCat rows come from our search and security docs.": "Páginas leídas el 8 de diciembre de 2026. Las filas de WireCat salen de nuestra documentación de búsqueda y seguridad."
+    "Pages read on 8 December 2026. WireCat rows come from our search and security docs.": "Páginas leídas el 8 de diciembre de 2026. Las filas de WireCat salen de nuestra documentación de búsqueda y seguridad.",
+    "Then ask your agent": "Luego pregunta a tu agente",
+    "By topic": "Por tema",
+    "By person": "Por persona",
+    "By date": "Por fecha",
+    "Promises": "Promesas",
+    "What did we agree about the office move? Show the messages.": "¿Qué acordamos sobre la mudanza de la oficina? Enséñame los mensajes.",
+    "What did Anna and I discuss this month, in chats and mail?": "¿De qué hablamos Ana y yo este mes, en chats y correo?",
+    "What was decided in my work chats last Friday?": "¿Qué se decidió en mis chats de trabajo el viernes pasado?",
+    "What did people promise me this week that is still open? Link each message.": "¿Qué me prometieron esta semana que sigue pendiente? Enlaza cada mensaje."
   }
 }

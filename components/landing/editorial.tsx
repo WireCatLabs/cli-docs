@@ -324,6 +324,9 @@ export function Editorial({ html, lang, className }: { html: string; lang: strin
               copiedInstallationTool(button.dataset.copy) ??
               (button.matches(".copy-agent") ? trackedTool(selectedProvider) : undefined)
             if (tool) trackSiteEvent("installation_command_copy", { tool, locale: lang, surface: surface(button) })
+            // A ready first request searches through WireCat as a whole, not one tool.
+            if (button.matches(".h-prompt-copy"))
+              trackSiteEvent("first_prompt_copy", { tool: "wcat", locale: lang, surface: surface(button) })
           } catch {
             if (!signal.aborted) notifyCopyFeedback(false)
           }

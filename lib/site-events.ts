@@ -1,12 +1,12 @@
 import siteConfig from "@/site.config.json"
 
 export type InstallationEventContext = {
-  tool: "tg" | "max" | "wa" | "desktop"
+  tool: "tg" | "max" | "wa" | "desktop" | "wcat"
   locale: string
   surface: "hero" | "header" | "footer" | "closing" | "installation"
 }
 type SiteEvent = {
-  name: "installation_command_copy" | "setup_guide_open" | "desktop_download_open"
+  name: "installation_command_copy" | "setup_guide_open" | "desktop_download_open" | "first_prompt_copy"
   context: InstallationEventContext
 }
 export type SiteEventSink = {
@@ -38,7 +38,8 @@ export function flushSiteEvents(): void {
 
 export function trackSiteEvent(name: SiteEvent["name"], context: InstallationEventContext): void {
   if (typeof window === "undefined" || window.location.hostname !== productionHostname) return
-  if (!["en", "ru", "es"].includes(context.locale) || !["tg", "max", "wa", "desktop"].includes(context.tool)) return
+  if (!["en", "ru", "es"].includes(context.locale) || !["tg", "max", "wa", "desktop", "wcat"].includes(context.tool))
+    return
   const queue = eventQueue(window as TrackingWindow)
   if (queue.length < 50)
     queue.push({ name, context: { tool: context.tool, locale: context.locale, surface: context.surface } })

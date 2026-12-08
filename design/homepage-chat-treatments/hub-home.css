@@ -503,7 +503,7 @@
   .hub-home .h-pick > summary:focus-visible { border-radius: calc(var(--h-r-lg) - 1px) calc(var(--h-r-lg) - 1px) 0 0; }
   .hub-home .h-pick-list { grid-template-columns: minmax(0, 1fr); width: calc(100% + 2px); max-height: min(420px, 58vh); }
   .hub-home .h-inst-cmd { height: 44px; font-size: 12.5px; padding: 0 12px; }
-  .hub-home .h-inst-copy { height: 44px; border-radius: 0 0 calc(var(--h-r-lg) - 1px) 0; }
+  .hub-home .h-inst .h-inst-copy { height: 44px; border-radius: 0 0 calc(var(--h-r-lg) - 1px) 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -594,3 +594,13 @@ html:not(.dark) .hub-home .h-bg-wash i:nth-child(1) { left: 44%; top: -24vmax; b
     }
   }
 }
+
+/* Ready first requests in the start block, copied with the same button as the install command. */
+.hub-home .h-prompts { margin-top: 10px; display: grid; gap: 8px; }
+.hub-home .h-prompt {
+  display: flex; align-items: stretch; border: 1px solid var(--h-hairline); border-radius: var(--h-r-lg); background: var(--h-canvas);
+  transition: border-color var(--h-dur) var(--h-ease);
+}
+.hub-home .h-prompt:hover { border-color: var(--h-hairline-strong); }
+.hub-home .h-prompt p { flex: 1; min-width: 0; padding: 10px 14px; font-size: 14px; line-height: 1.45; color: var(--h-ink); }
+.hub-home .h-prompt-tag { display: block; margin-bottom: 2px; font-size: 12px; color: var(--h-mute); }
