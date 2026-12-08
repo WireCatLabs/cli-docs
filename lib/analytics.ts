@@ -1,5 +1,6 @@
 import type { PostHog, PostHogConfig } from "posthog-js"
 import siteConfig from "@/site.config.json"
+import { startMetrika, stopMetrika } from "./metrika"
 
 export type ConsentChoice = "granted" | "denied" | "pending"
 
@@ -36,14 +37,18 @@ export const posthogOptions: Partial<PostHogConfig> = {
 }
 
 export function startConsentedFeatures(posthog: PostHog): void {
-  if (posthog.get_explicit_consent_status() === "granted") posthog.startSessionRecording()
+  if (posthog.get_explicit_consent_status() !== "granted") return
+  posthog.startSessionRecording()
+  void startMetrika()
 }
 
 export function applyConsent(posthog: PostHog, accepted: boolean): void {
   if (accepted) {
     posthog.opt_in_capturing({ captureEventName: false })
     posthog.startSessionRecording()
+    void startMetrika()
   } else {
+    stopMetrika()
     posthog.stopSessionRecording()
     posthog.opt_out_capturing()
     forgetSessionWindow()

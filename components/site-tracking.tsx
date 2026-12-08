@@ -1,7 +1,8 @@
 "use client"
 
 import { usePathname } from "next/navigation"
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
+import { metrikaHit } from "@/lib/metrika"
 import {
   copiedInstallationTool,
   installerFile,
@@ -59,6 +60,14 @@ export function SiteTracking({ lang }: { lang: string }) {
       document.removeEventListener("auxclick", onClick, { capture: true })
     }
   }, [lang])
+
+  // The first page view is sent when Metrika starts; later ones on each move to another page.
+  const lastPage = useRef(pathname)
+  useEffect(() => {
+    if (lastPage.current === pathname) return
+    lastPage.current = pathname
+    metrikaHit()
+  }, [pathname])
 
   useEffect(() => {
     if (!docsPath.test(pathname)) return

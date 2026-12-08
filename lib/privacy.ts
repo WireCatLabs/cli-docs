@@ -148,6 +148,7 @@ export const privacyCopy: Record<
         title: "If you accept",
         paragraphs: [
           "PostHog stores a random identifier in a cookie and in your browser's local storage for this site, so a return visit counts as the same visitor.",
+          "Readers in Russia get wirecat.dev from a copy on a Selectel server in Saint Petersburg. On that copy, if you accept, Yandex Metrika also counts your visit: it stores its own identifier in a cookie and sees the pages you open and the links you click. Yandex Metrika does not record sessions there. Yandex handles this data under its own privacy policy.",
           "We also record sessions: page layout, scrolling, clicks and mouse movement. Recordings show the site's own text. Everything typed into fields, and your name and email address on the ideas pages, are masked in your browser before they are sent. Recordings show us which pages are hard to use.",
         ],
       },
@@ -325,6 +326,7 @@ export const privacyCopy: Record<
         title: "Если вы согласились",
         paragraphs: [
           "PostHog сохраняет случайный идентификатор в cookie и в локальном хранилище браузера для этого сайта, чтобы повторный визит считался тем же посетителем.",
+          "Читатели в России получают wirecat.dev с копии на сервере Selectel в Санкт-Петербурге. На этой копии, если вы согласились, визит также считает Яндекс Метрика: она сохраняет свой идентификатор в cookie и видит страницы, которые вы открываете, и ссылки, по которым переходите. Сессии Яндекс Метрика там не записывает. Эти данные Яндекс обрабатывает по своей политике конфиденциальности.",
           "Мы также записываем сессии: расположение элементов, прокрутку, клики и движения мыши. В записи виден текст самого сайта. Все, что вводится в поля, а также ваше имя и адрес почты на страницах идей скрываются в браузере до отправки. Записи показывают, какими страницами неудобно пользоваться.",
         ],
       },
@@ -502,6 +504,7 @@ export const privacyCopy: Record<
         title: "Si aceptas",
         paragraphs: [
           "PostHog guarda un identificador aleatorio en una cookie y en el almacenamiento local de tu navegador para este sitio, de modo que una nueva visita cuenta como el mismo visitante.",
+          "Quien lee desde Rusia recibe wirecat.dev de una copia en un servidor de Selectel en San Petersburgo. En esa copia, si aceptas, Yandex Metrika también cuenta tu visita: guarda su propio identificador en una cookie y ve las páginas que abres y los enlaces que pulsas. Yandex Metrika no graba sesiones allí. Yandex trata estos datos según su propia política de privacidad.",
           "También grabamos sesiones: la disposición de la página, el desplazamiento, los clics y el movimiento del ratón. Las grabaciones muestran el texto del propio sitio. Todo lo que se escribe en los campos, y tu nombre y tu correo en las páginas de ideas, se ocultan en tu navegador antes de enviarse. Las grabaciones nos muestran qué páginas son difíciles de usar.",
         ],
       },
