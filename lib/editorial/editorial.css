@@ -14592,7 +14592,9 @@ html.dark .wirecat-editorial .hub-home .hub-ring {
 .wirecat-editorial .hub-home .h-section-link a,
 .wirecat-editorial .hub-home .h-small-links a,
 .wirecat-editorial .hub-home .h-try-grid .h-rows a {
+  text-decoration-line: underline;
   text-decoration-color: var(--h-hairline-strong);
+  text-underline-offset: 3px;
 }
 .wirecat-editorial .hub-home .h-flow-last a:is(:hover, :focus-visible),
 .wirecat-editorial .hub-home .h-section-link a:is(:hover, :focus-visible),
@@ -15491,7 +15493,7 @@ html.dark .wirecat-editorial .hub-home .h-hero h1 strong {
 .wirecat-editorial .hub-home .h-snip mark {
   background: #fde68a;
   color: inherit;
-  border-radius: 2px;
+  border-radius: var(--h-r-sm);
   padding: 0 1px;
 }
 .wirecat-editorial .hub-home .h-hits-more {
@@ -16280,7 +16282,9 @@ html.dark .wirecat-editorial .hub-home .h-hero h1 strong {
 .wirecat-editorial .hub-home .h-bot-foot a,
 .wirecat-editorial .hub-home .h-qa .h-a a,
 .wirecat-editorial .hub-home .h-start .h-small-links a {
+  text-decoration-line: underline;
   text-decoration-color: var(--h-hairline-strong);
+  text-underline-offset: 3px;
 }
 .wirecat-editorial .hub-home .h-job-body .h-section-link a:is(:hover, :focus-visible),
 .wirecat-editorial .hub-home .h-ctl a:is(:hover, :focus-visible),
@@ -16293,6 +16297,7 @@ html.dark .wirecat-editorial .hub-home .h-hero h1 strong {
 }
 html.dark .wirecat-editorial .hub-home .h-snip mark {
   background: #5a4a10;
+  color: var(--h-ink);
 }
 html.dark .wirecat-editorial .hub-home .h-job-body .h-section-link a:is(:hover, :focus-visible),
 html.dark .wirecat-editorial .hub-home .h-ctl a:is(:hover, :focus-visible),

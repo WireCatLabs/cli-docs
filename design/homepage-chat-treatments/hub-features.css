@@ -40,7 +40,7 @@
 .hub-home .h-av { width: 28px; height: 28px; border-radius: var(--h-r-pill); display: grid; place-items: center; background: var(--h-soft); border: 1px solid var(--h-hairline); font: 500 12px/1 var(--h-sans); color: var(--h-charcoal); }
 .hub-home .h-who-line { font-size: 13px; font-weight: 500; }
 .hub-home .h-snip { font-size: 13.5px; color: var(--h-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hub-home .h-snip mark { background: #fde68a; color: inherit; border-radius: 2px; padding: 0 1px; }
+.hub-home .h-snip mark { background: #fde68a; color: inherit; border-radius: var(--h-r-sm); padding: 0 1px; }
 .hub-home .h-hits-more { margin-top: 8px; font-size: 13px; color: var(--h-mute); }
 .hub-home .h-reply { margin-top: 12px; display: flex; gap: 12px; align-items: baseline; }
 .hub-home .h-reply p { font-size: 14.5px; color: var(--h-charcoal); }
@@ -204,9 +204,9 @@
 .hub-home .h-start .h-small-links a { color: var(--h-charcoal); text-underline-offset: 3px; }
 
 .hub-home .h-fmain a:not(.pill):not(.h-shot-frame) { transition: color var(--h-dur) var(--h-ease), text-decoration-color var(--h-dur) var(--h-ease); }
-.hub-home .h-job-body .h-section-link a, .hub-home .h-ctl a, .hub-home .h-anat a, .hub-home .h-bot-foot a, .hub-home .h-qa .h-a a, .hub-home .h-start .h-small-links a { text-decoration-color: var(--h-hairline-strong); }
+.hub-home .h-job-body .h-section-link a, .hub-home .h-ctl a, .hub-home .h-anat a, .hub-home .h-bot-foot a, .hub-home .h-qa .h-a a, .hub-home .h-start .h-small-links a { text-decoration-line: underline; text-decoration-color: var(--h-hairline-strong); text-underline-offset: 3px; }
 .hub-home .h-job-body .h-section-link a:is(:hover, :focus-visible), .hub-home .h-ctl a:is(:hover, :focus-visible), .hub-home .h-anat a:is(:hover, :focus-visible), .hub-home .h-bot-foot a:is(:hover, :focus-visible), .hub-home .h-qa .h-a a:is(:hover, :focus-visible), .hub-home .h-start .h-small-links a:is(:hover, :focus-visible) { color: var(--h-brand); text-decoration-color: currentColor; }
-  .dark .hub-home .h-snip mark { background: #5a4a10; }
+  .dark .hub-home .h-snip mark { background: #5a4a10; color: var(--h-ink); }
   .dark .hub-home .h-job-body .h-section-link a:is(:hover, :focus-visible), .dark .hub-home .h-ctl a:is(:hover, :focus-visible), .dark .hub-home .h-anat a:is(:hover, :focus-visible), .dark .hub-home .h-bot-foot a:is(:hover, :focus-visible), .dark .hub-home .h-qa .h-a a:is(:hover, :focus-visible), .dark .hub-home .h-start .h-small-links a:is(:hover, :focus-visible), .dark .hub-home .h-fnotes a:is(:hover, :focus-visible) { color: #8f95ff; }
 
 @media (max-width: 1100px) {

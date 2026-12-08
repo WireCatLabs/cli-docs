@@ -400,7 +400,7 @@
 .hub-home .h-more-row a:is(:hover, :focus-visible) { background: var(--h-soft); }
 .hub-home .h-more-row a svg { transition: transform var(--h-dur) var(--h-ease); }
 .hub-home .h-more-row a:is(:hover, :focus-visible) svg { transform: translateX(2px); }
-.hub-home .h-flow-last a, .hub-home .h-section-link a, .hub-home .h-small-links a, .hub-home .h-try-grid .h-rows a { text-decoration-color: var(--h-hairline-strong); }
+.hub-home .h-flow-last a, .hub-home .h-section-link a, .hub-home .h-small-links a, .hub-home .h-try-grid .h-rows a { text-decoration-line: underline; text-decoration-color: var(--h-hairline-strong); text-underline-offset: 3px; }
 .hub-home .h-flow-last a:is(:hover, :focus-visible), .hub-home .h-section-link a:is(:hover, :focus-visible), .hub-home .h-small-links a:is(:hover, :focus-visible), .hub-home .h-try-grid .h-rows a:is(:hover, :focus-visible) { color: var(--h-brand); text-decoration-color: currentColor; }
 .hub-home .h-trows { padding: 0 0 14px; }
 .hub-home .h-trow { padding: 12px 10px; border-radius: var(--h-r-md); transition: background-color var(--h-dur) var(--h-ease); }
