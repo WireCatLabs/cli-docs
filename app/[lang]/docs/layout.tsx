@@ -1,6 +1,6 @@
 import "../../docs.css"
 import { DocsLayout } from "fumadocs-ui/layouts/docs"
-import { type CSSProperties, ViewTransition } from "react"
+import type { CSSProperties } from "react"
 import { preload } from "react-dom"
 import { documentationFonts } from "@/lib/docs-fonts"
 import "@/lib/docs-fonts.css"
@@ -12,6 +12,7 @@ import { DocsSidebarItem } from "@/components/docs-sidebar-item"
 import { DocsSidebarSeparator } from "@/components/docs-sidebar-separator"
 import { DocsSidebarTitle } from "@/components/docs-sidebar-title"
 import { DocsLanguageSwitcher, LanguageSwitcherText } from "@/components/language-switcher"
+import { PageTransition } from "@/components/page-transition"
 import { SiteFooter } from "@/components/site-footer"
 import { unifiedDocsTree } from "@/lib/docs-sidebar-tree"
 import en from "@/lib/editorial/en.json"
@@ -67,9 +68,7 @@ export default async function Layout({
           } as CSSProperties,
         }}
       >
-        <ViewTransition update="page-fade" default="none">
-          {children}
-        </ViewTransition>
+        <PageTransition>{children}</PageTransition>
       </DocsLayout>
       <div className="wirecat-editorial wirecat-docs-footer">
         <div className="wirecat-landing footer-host">
