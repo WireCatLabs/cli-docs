@@ -59,3 +59,48 @@ for (const lang of ["en", "ru"] as const) {
     await expect(page.locator(".hub-lines").first()).toBeHidden()
   })
 }
+
+for (const width of [1440, 390]) {
+  test(`screenshot lightbox at ${width}px: side arrows, close at the top right, keys and focus stay inside`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 860 })
+    await page.goto("/ru/features")
+    const opener = page.locator("button[data-lightbox-item]").first()
+    await opener.click()
+    const dialog = page.locator("dialog.shot-lightbox[open]")
+    await expect(dialog).toBeVisible()
+    const box = async (selector?: string) => {
+      const found = await (selector ? dialog.locator(selector) : dialog).boundingBox()
+      if (!found) throw new Error(`${selector ?? "dialog"} has no box`)
+      return found
+    }
+    const frame = await box(".desktop-shot-frame")
+    const shell = await box()
+    const previous = await box('.shot-lightbox-step[data-step="-1"]')
+    const next = await box('.shot-lightbox-step[data-step="1"]')
+    const close = await box(".shot-lightbox-close")
+    const middle = frame.y + frame.height / 2
+    expect(Math.abs(previous.y + previous.height / 2 - middle)).toBeLessThan(2)
+    expect(Math.abs(next.y + next.height / 2 - middle)).toBeLessThan(2)
+    expect(previous.x - frame.x).toBeLessThan(20)
+    expect(frame.x + frame.width - (next.x + next.width)).toBeLessThan(20)
+    expect(shell.x + shell.width - (close.x + close.width)).toBeLessThan(16)
+    expect(close.y - shell.y).toBeLessThan(16)
+    await expect(dialog).toHaveCSS("border-radius", "8px")
+
+    const position = dialog.locator(".shot-lightbox-position")
+    await expect(position).toHaveText("1 / 5")
+    await page.keyboard.press("ArrowRight")
+    await expect(position).toHaveText("2 / 5")
+    await page.keyboard.press("ArrowLeft")
+    await page.keyboard.press("ArrowLeft")
+    await expect(position).toHaveText("5 / 5")
+    for (let step = 0; step < 4; step++) {
+      await page.keyboard.press("Tab")
+      expect(await page.evaluate(() => !!document.activeElement?.closest("dialog.shot-lightbox"))).toBe(true)
+    }
+    await page.keyboard.press("Escape")
+    await expect(dialog).toHaveCount(0)
+  })
+}

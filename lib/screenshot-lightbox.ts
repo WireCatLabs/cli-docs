@@ -13,13 +13,12 @@ export function bindScreenshotLightbox(root: HTMLElement, words: LightboxWords, 
     if (!items.length) continue
     const dialog = document.createElement("dialog")
     dialog.className = "shot-lightbox"
-    dialog.innerHTML = `<figure class="desktop-shot"><div class="desktop-shot-frame"></div><figcaption><span class="shot-lightbox-caption"></span><span class="shot-lightbox-position" aria-live="polite"></span></figcaption></figure><div class="shot-lightbox-controls"><button type="button" class="shot-lightbox-step" data-step="-1">${icon("m15 18-6-6 6-6")}</button><button type="button" class="shot-lightbox-step" data-step="1">${icon("m9 18 6-6-6-6")}</button><button type="button" class="shot-lightbox-close">${icon("M18 6 6 18M6 6l12 12")}<span></span></button></div>`
+    dialog.innerHTML = `<figure class="desktop-shot"><figcaption><span class="shot-lightbox-caption"></span><span class="shot-lightbox-position" aria-live="polite"></span></figcaption><div class="shot-lightbox-stage"><div class="desktop-shot-frame"></div><button type="button" class="shot-lightbox-step" data-step="-1">${icon("m15 18-6-6 6-6")}</button><button type="button" class="shot-lightbox-step" data-step="1">${icon("m9 18 6-6-6-6")}</button></div></figure><button type="button" class="shot-lightbox-close">${icon("M18 6 6 18M6 6l12 12")}</button>`
     const [previous, next] = dialog.querySelectorAll<HTMLButtonElement>(".shot-lightbox-step")
     previous.setAttribute("aria-label", words.previous)
     next.setAttribute("aria-label", words.next)
     const close = dialog.querySelector<HTMLButtonElement>(".shot-lightbox-close")
-    const closeLabel = close?.querySelector("span")
-    if (closeLabel) closeLabel.textContent = words.close
+    close?.setAttribute("aria-label", words.close)
     if (items.length === 1) for (const button of [previous, next]) button.hidden = true
     group.append(dialog)
     const frame = dialog.querySelector<HTMLElement>(".desktop-shot-frame")
@@ -72,6 +71,15 @@ export function bindScreenshotLightbox(root: HTMLElement, words: LightboxWords, 
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
           event.preventDefault()
           show(current + (event.key === "ArrowLeft" ? -1 : 1))
+        }
+        // A modal dialog lets Tab leave for the browser's own controls; keep it cycling through the dialog's buttons.
+        if (event.key === "Tab") {
+          const buttons = [...dialog.querySelectorAll<HTMLButtonElement>("button:not([hidden])")]
+          const edge = event.shiftKey ? buttons[0] : buttons[buttons.length - 1]
+          if (document.activeElement === edge) {
+            event.preventDefault()
+            buttons[event.shiftKey ? buttons.length - 1 : 0].focus()
+          }
         }
       },
       { signal },
