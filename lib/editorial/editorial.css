@@ -15099,6 +15099,10 @@ html.dark .wirecat-editorial .hub-home .h-try-grid .h-rows a:is(:hover, :focus-v
 }
 
 /* Hero background: variant 9 of design/homepage-first-job/c-blocks/hero-bg2, placed by lib/hub-home.ts. */
+/* The layer is sized in script after a resize settles; until then the page must not scroll sideways. */
+.wirecat-editorial .hub-home {
+  overflow-x: clip;
+}
 .wirecat-editorial .hub-home .h-hero {
   position: relative;
   isolation: isolate;
