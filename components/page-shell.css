@@ -307,10 +307,8 @@
   opacity: 0.55;
   pointer-events: none;
 }
-/* The editorial base gives every <button> 320ms; pills keep the home's timing whatever their element. */
 .wirecat-editorial .page-shell button.pill {
   cursor: pointer;
-  transition-duration: var(--h-dur);
 }
 
 @media (max-width: 1000px) {

@@ -12794,11 +12794,11 @@ html.dark .wirecat-editorial .button.secondary:is(:hover, :focus-visible) {
   }
 }
 
-/* Slower press feedback for buttons; link motion remains unchanged. */
+/* One press timing for buttons across the site; link motion remains unchanged. */
 .wirecat-editorial .button,
 .wirecat-editorial [data-copy],
 .wirecat-editorial button:not(:disabled) {
-  transition-duration: 320ms;
+  transition-duration: 200ms;
 }
 @media (prefers-reduced-motion: reduce) {
   .wirecat-editorial .button,
