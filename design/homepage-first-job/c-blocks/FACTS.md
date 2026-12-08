@@ -22,6 +22,8 @@ label (owner, 2026-10-02).
 ## Data and models
 
 - History is copied to a local store on your computer. `content/docs/security.mdx:58`
+- The tools send nothing to a WireCat server ("Local copy, no WireCat server" on the home).
+  `content/docs/overview.mdx:135`, `content/docs/overview.ru.mdx:135`
 - `wcat search all` searches that copy. Word search in `tg` and `max` also asks the messenger's server by default.
   `content/docs/what-is-indexed.md:23`
 - Search by words needs no model. Search by meaning uses a small model on your computer. A cloud model only if you
@@ -60,6 +62,8 @@ label (owner, 2026-10-02).
 ## Setup per agent
 
 - Set up by the app: Claude Code, Codex, Cursor, Gemini CLI, OpenCode, OpenClaw. `desktop/index.mdx:64-66`
+- Any other agent with command-line access, such as Antigravity, uses a tool through its skill or Markdown docs; an
+  app with MCP settings connects over MCP. `content/docs/agents.mdx:222`, `content/docs/agents.mdx:353`
 - Claude Desktop: add the MCP server to its settings file. `content/docs/agents.mdx` (#cursor-and-claude-desktop)
 - ChatGPT and other browser apps: remote MCP, a Tailscale account with Funnel, the computer kept awake.
   `content/docs/browser-apps.mdx:7, 32-38`
