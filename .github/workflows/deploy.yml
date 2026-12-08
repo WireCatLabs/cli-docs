@@ -241,6 +241,8 @@ jobs:
             echo "::error::NEIROX_DEPLOY_KEY is not set: the Russian copy is not updated"
             exit 1
           fi
+          # Pages is already deployed, so only this copy gets the file that turns on Yandex Metrika (lib/metrika.ts).
+          printf '{"metrika":113377132}\n' > out/mirror.json
           umask 077
           printf '%s\n' "$NEIROX_DEPLOY_KEY" > "$RUNNER_TEMP/neirox.key"
           printf '%s\n' "$NEIROX_HOST_KEY" > "$RUNNER_TEMP/neirox.known_hosts"

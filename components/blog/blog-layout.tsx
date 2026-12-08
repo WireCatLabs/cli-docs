@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import { PageColumns, PageShell } from "@/components/page-shell"
+import { BlogSidebar } from "./blog-sidebar"
 
 /**
  * The blog's page frame: the shared page shell with a sidebar that stacks under the main column on small screens.
@@ -20,7 +21,7 @@ export function BlogLayout({
   return (
     <PageShell className="wirecat-blog" mainClassName={["blog-page", className].filter(Boolean).join(" ")}>
       {margin && <div className="blog-margin">{margin}</div>}
-      {aside ? <PageColumns aside={<aside className="blog-sidebar">{aside}</aside>}>{children}</PageColumns> : children}
+      {aside ? <PageColumns aside={<BlogSidebar>{aside}</BlogSidebar>}>{children}</PageColumns> : children}
     </PageShell>
   )
 }

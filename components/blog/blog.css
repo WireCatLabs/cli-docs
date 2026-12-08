@@ -329,6 +329,12 @@
 .wirecat-blog .blog-card:is(:hover, :focus-within) .blog-card-media {
   border-color: var(--h-ink);
 }
+.wirecat-blog .blog-card-media img {
+  transition: scale 400ms var(--h-ease);
+}
+.wirecat-blog .blog-card:is(:hover, :focus-within) .blog-card-media img {
+  scale: 1.03;
+}
 .wirecat-blog .blog-card-pattern {
   display: flex;
   align-items: end;
@@ -1136,6 +1142,24 @@ html.dark .wirecat-blog .blog-code pre span {
   font-weight: 500;
   line-height: 1.5;
 }
+.wirecat-blog .blog-newsletter [role="status"] {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, #12a150 35%, transparent);
+  border-radius: var(--h-r-md);
+  background: color-mix(in srgb, #12a150 8%, transparent);
+  color: var(--h-ink);
+}
+.wirecat-blog .blog-newsletter [role="status"] > svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: #12a150;
+}
 .wirecat-blog .blog-newsletter [role="alert"] {
   color: #b42318;
 }
@@ -1146,15 +1170,22 @@ html.dark .wirecat-blog .blog-newsletter [role="alert"] {
 @media (prefers-reduced-motion: reduce) {
   .wirecat-blog .blog-topics :is(a, summary),
   .wirecat-blog .blog-card-media,
+  .wirecat-blog .blog-card-media img,
   .wirecat-blog a,
   .wirecat-blog .blog-search :is(label, label > svg, button) {
     transition: none;
   }
 }
 
+.wirecat-editorial .wirecat-blog .blog-sidebar {
+  position: sticky;
+  top: var(--blog-sidebar-top, 88px);
+}
+
 /* Small screens: the sidebar follows the content, the masthead stacks. */
 @media (max-width: 1000px) {
   .wirecat-editorial .wirecat-blog .blog-sidebar {
+    position: static;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   }
 }

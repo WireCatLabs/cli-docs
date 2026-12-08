@@ -57,6 +57,10 @@
   height: 12px;
   flex-shrink: 0;
 }
+/* The trigger changes colour on hover; its chevron stays put. */
+.language-switcher > summary:is(:hover, :focus-visible) > svg.language-chevron:last-child {
+  translate: none;
+}
 .language-switcher[data-language-switcher] > .language-options {
   position: absolute;
   right: 0;
