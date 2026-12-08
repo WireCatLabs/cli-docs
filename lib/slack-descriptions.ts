@@ -24,7 +24,7 @@ export const slackDescriptions: Record<string, Record<string, string>> = {
     commands: "Все команды, параметры и коды выхода Slack CLI, включая каждый метод Slack Web API.",
     configuration: "Настройки Slack CLI: разрешения для каждой записи, режим только для чтения и записи запусков.",
     troubleshooting:
-      "Исправьте пропущенный профиль, нечитаемый файл настроек, открытые права файлов или запрет записи.",
+      "Исправьте в Slack CLI пропущенный профиль, нечитаемый файл настроек, открытые права файлов или запрет записи.",
     security: "Где Slack CLI хранит токен пользователя, что уходит в Slack и что скрывает запись запуска.",
     changelog: "История изменений Slack CLI: новые возможности, изменения и исправления.",
     roadmap: "Что Slack CLI умеет сейчас и чего пока нет, например ответов в ветках во входящих.",
@@ -42,7 +42,7 @@ export const slackDescriptions: Record<string, Record<string, string>> = {
     configuration:
       "Mira y cambia los ajustes de la CLI de Slack: permisos de escritura, modo de solo lectura y registros.",
     troubleshooting:
-      "Arregla un perfil que falta, un archivo de ajustes ilegible, permisos de archivo abiertos o una escritura rechazada.",
+      "Arregla en la CLI de Slack un perfil que falta, un archivo de ajustes ilegible, permisos de archivo abiertos o una escritura rechazada.",
     security: "Dónde guarda la CLI de Slack tu token de usuario, qué llega a Slack y qué oculta un registro.",
     changelog: "Lee las notas de versión de la CLI de Slack: novedades, cambios y correcciones.",
     roadmap: "Mira qué hace ya la CLI de Slack y qué no hace todavía, como las respuestas en hilos de la bandeja.",
