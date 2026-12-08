@@ -90,5 +90,4 @@ rewriting that line in all three languages, or exporting and deleting events aft
 
 Delete the Google Analytics 4 property `G-GKZ1KFCJ0E` and the Yandex Metrika counter `113377132`
 in their own consoles once PostHog shows traffic.
-They hold the only data from before PostHog (2026-10-04 to 2026-10-11); export it first if it matters.
-Reading the data from every tool is in [ANALYTICS.md](ANALYTICS.md).
+They hold the only data from before PostHog, 2026-10-04 to 2026-10-11. Export it first if it matters.
