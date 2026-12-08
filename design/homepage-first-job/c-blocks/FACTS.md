@@ -71,6 +71,13 @@ label (owner, 2026-10-02).
 - Export to NotebookLM: a snapshot on the export date, Telegram Desktop only.
 - Existing Telegram MCP tools: see recent dialogs only (Habr 1071576).
 - Beeper Desktop API: chats only, needs Beeper running.
+- Mem0 over MCP (features comparison, 2026-12-08): the agent saves text or conversations with `add_memory` and
+  finds them with `search_memories`, a semantic search
+  ([mem0-mcp](https://github.com/mem0ai/mem0/blob/main/docs/platform/mem0-mcp.mdx)). By default it stores memories
+  extracted from the messages, not the messages
+  ([client add](https://github.com/mem0ai/mem0/blob/main/skills/mem0/client/node.md)). The hosted server needs a
+  `MEM0_API_KEY` ([Cursor setup](https://github.com/mem0ai/mem0/blob/main/docs/integrations/cursor.mdx)). It does not
+  read chats by itself. No numbers about it.
 
 ## Do not say
 

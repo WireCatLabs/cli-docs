@@ -1163,7 +1163,18 @@
     "WireCat Desktop, Analytics: messages, mail and meeting hours this week, and who you hear from most": "WireCat Desktop, Аналитика: сообщения, письма и часы встреч за неделю и от кого больше всего пишут",
     "Open the full screenshot: Connect ChatGPT": "Открыть снимок целиком: Подключение ChatGPT",
     "WireCat Desktop, connecting ChatGPT in the browser: public address, server, check and test, all done": "WireCat Desktop, подключение ChatGPT в браузере: адрес, сервер, проверка и тест пройдены",
-    "See what your agent can do": "Посмотрите, что умеет ваш агент"
+    "See what your agent can do": "Посмотрите, что умеет ваш агент",
+    "Mem0 memory over MCP": "Память Mem0 через MCP",
+    "No. It keeps what your agent saves to it": "Нет. Хранит то, что в нее сохранил агент",
+    "Yes, search by meaning in what was saved": "Да, поиск по смыслу в сохраненном",
+    "Only what your agent saved after setup": "Только то, что агент сохранил после подключения",
+    "Only what your agent saved": "Только то, что сохранил агент",
+    "No, it keeps short memories taken from the text": "Нет, хранит короткие выжимки из текста",
+    "A Mem0 account and API key": "Нужен аккаунт Mem0 и API-ключ",
+    "Mem0 docs, MCP tools": "Документация Mem0, инструменты MCP",
+    "Mem0 docs, adding memories": "Документация Mem0, сохранение памяти",
+    "Mem0 docs, MCP setup": "Документация Mem0, подключение MCP",
+    "Pages read on 8 December 2026. WireCat rows come from our search and security docs.": "Страницы прочитаны 8 декабря 2026. Строки WireCat взяты из нашей документации про поиск и безопасность."
   },
   "es": {
     "Personal chats": "Chats personales",
@@ -2327,6 +2338,17 @@
     "Two recommendations from different chats": "Dos recomendaciones de distintos chats",
     "Found messages in a Telegram community and a work chat. I’ll check the context of the reviews.": "Encontré mensajes en una comunidad de Telegram y un chat de trabajo. Revisaré el contexto.",
     "Team · learning · Telegram · Oct 2, 2026": "Equipo · formación · Telegram · 2 oct 2026",
-    "See what your agent can do": "Descubre lo que puede hacer tu agente"
+    "See what your agent can do": "Descubre lo que puede hacer tu agente",
+    "Mem0 memory over MCP": "Memoria Mem0 por MCP",
+    "No. It keeps what your agent saves to it": "No. Guarda lo que tu agente le guarda",
+    "Yes, search by meaning in what was saved": "Sí, busca por significado en lo guardado",
+    "Only what your agent saved after setup": "Solo lo que tu agente guardó después de conectarla",
+    "Only what your agent saved": "Solo lo que guardó tu agente",
+    "No, it keeps short memories taken from the text": "No, guarda recuerdos breves sacados del texto",
+    "A Mem0 account and API key": "Hace falta una cuenta de Mem0 y una clave de API",
+    "Mem0 docs, MCP tools": "Documentación de Mem0, herramientas MCP",
+    "Mem0 docs, adding memories": "Documentación de Mem0, guardar recuerdos",
+    "Mem0 docs, MCP setup": "Documentación de Mem0, conexión MCP",
+    "Pages read on 8 December 2026. WireCat rows come from our search and security docs.": "Páginas leídas el 8 de diciembre de 2026. Las filas de WireCat salen de nuestra documentación de búsqueda y seguridad."
   }
 }
