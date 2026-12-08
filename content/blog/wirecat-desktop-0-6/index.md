@@ -4,7 +4,7 @@ description: Anyone can now build a tool for WireCat and add it to the app, with
 date: 2026-11-12
 tags: [release-notes]
 cover: ./cover.jpg
-coverAlt: "WireCat Desktop 0.6 next to the Contacts page in dark mode. A panel says 6 matches wait for you, with a Review matches button, and below it are Add a person and the tabs People, Companies, Newsletters and notifications, Strangers and Unsorted."
+coverAlt: "Desktop 0.6. On light lilac paper, a screenshot of the Contacts page, and an ink cat in a blue apron climbs the left edge with a mouse on its head"
 author: viacheslav-ptsarev
 draft: false
 ---

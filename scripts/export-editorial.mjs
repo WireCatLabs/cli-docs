@@ -1,4 +1,5 @@
 /** Export the owner-selected editorial source. Private variants never enter public/. */
+import { execFileSync } from "node:child_process"
 import { existsSync } from "node:fs"
 import { readFile, writeFile } from "node:fs/promises"
 import postcss from "postcss"
@@ -16,15 +17,30 @@ const decode = (value) =>
     (c) => ({ "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" })[c],
   )
 const ui = {
-  en: { language: "Language", skip: "Skip to content", title: "WireCat", features: "Features", examples: "Examples" },
+  en: { language: "Language", skip: "Skip to content", title: "WireCat" },
+  ru: { language: "Язык", skip: "Перейти к содержимому", title: "WireCat" },
+  es: { language: "Idioma", skip: "Ir al contenido", title: "WireCat" },
+}
+// Docs headings are slugged in each language; these anchors have no shared id.
+const anchors = {
   ru: {
-    language: "Язык",
-    skip: "Перейти к содержимому",
-    title: "WireCat",
-    features: "Возможности",
-    examples: "Примеры",
+    "#where-your-information-goes": "#куда-попадает-информация",
+    "#another-agent": "#другой-агент",
+    "#cursor-and-claude-desktop": "#cursor-и-claude-desktop",
+    "#prompt-injection": "#инъекция-инструкций",
+    "#group-admins": "#администраторам-групп",
+    "#set-up-by-hand": "#настройте-вручную",
+    "#before-connecting": "#перед-подключением",
   },
-  es: { language: "Idioma", skip: "Ir al contenido", title: "WireCat", features: "Funciones", examples: "Ejemplos" },
+  es: {
+    "#where-your-information-goes": "#adónde-va-tu-información",
+    "#another-agent": "#otro-agente",
+    "#cursor-and-claude-desktop": "#cursor-y-claude-desktop",
+    "#prompt-injection": "#inyección-de-instrucciones",
+    "#group-admins": "#administradores-de-grupos",
+    "#set-up-by-hand": "#configura-a-mano",
+    "#before-connecting": "#antes-de-conectar",
+  },
 }
 for (const lang of ["en", "ru", "es"]) {
   const dict = lang === "en" ? {} : locales[lang]
@@ -34,9 +50,11 @@ for (const lang of ["en", "ru", "es"]) {
   }
   const pages = {}
   for (const [kind, original] of Object.entries(source)) {
-    // MAX is offered only to Russian readers at the top of the page; everywhere else it stays.
+    // MAX is named only on Russian pages. Markup whose word order differs per language is kept once per language.
     let html = original
       .replace(/<!--ru-only-->([\s\S]*?)<!--\/ru-only-->/g, (_, kept) => (lang === "ru" ? kept : ""))
+      .replace(/<!--not-ru-->([\s\S]*?)<!--\/not-ru-->/g, (_, kept) => (lang === "ru" ? "" : kept))
+      .replace(/<!--only-(en|ru|es)-->([\s\S]*?)<!--\/only-\1-->/g, (_, only, kept) => (lang === only ? kept : ""))
       .replace(/<nav[^>]*class="[^"]*compact-compare-nav[^>]*>[\s\S]*?<\/nav>/, "")
     const setupPrompt = escapeHtml(wordsFor(lang).onboarding.prompt("tg", "@wirecat/tg-cli"))
     html = html
@@ -79,12 +97,12 @@ for (const lang of ["en", "ru", "es"]) {
       )
     html = html.replace(
       /href="(https:\/\/wirecat\.dev)?\/(en|ru|es)\/([^"#]*)([^"]*)"/g,
-      (_, _origin, _locale, path, rest) => `href="/${lang}/${path}${rest}"`,
+      (_, _origin, _locale, path, rest) => `href="/${lang}/${path}${anchors[lang]?.[rest] ?? rest}"`,
     )
     html = html.replace(
-      /href="\/(landing|features-roles|features|examples)([?][^"]*)?"/g,
+      /href="\/(landing|features-roles|features)([?][^"]*)?"/g,
       (_, page, query = "") =>
-        `href="${page === "landing" ? (lang === "en" ? "/" : `/${lang}`) : `/${lang}/${page.startsWith("features") ? "features" : "examples"}`}${query}"`,
+        `href="${page === "landing" ? (lang === "en" ? "/" : `/${lang}`) : `/${lang}/features`}${query}"`,
     )
     html = html.replace('aria-label="WireCat previews"', 'aria-label="WireCat"')
     const suffix = kind === "home" ? "" : `/${kind}`
@@ -147,26 +165,25 @@ for (const lang of ["en", "ru", "es"]) {
       )
     )
       throw Error(`Private link in ${kind}/${lang}`)
-    // Keep the animated underline on the label, leaving adjacent icons untouched.
-    html = html.replace(/(<a\b[^>]*>)([\s\S]*?)(<\/a>)/g, (_, open, body, close) => {
-      if (/class="[^"]*\b(?:button|brand|wirecat-brand|skip)\b/.test(open)) return open + body + close
-      const label = body.replace(/<svg\b[\s\S]*?<\/svg>/g, "").trim()
-      if (!label || label.includes("<")) return open + body + close
-      const link = /class="/.test(open)
-        ? open.replace('class="', 'class="animated-text-link ')
-        : open.replace("<a", '<a class="animated-text-link"')
-      return link + body.replace(label, `<span class="link-label">${label}</span>`) + close
-    })
+    // Keep the animated underline on the label, leaving adjacent icons untouched. The hub home styles its own links.
+    const underline = (part) =>
+      part.replace(/(<a\b[^>]*>)([\s\S]*?)(<\/a>)/g, (_, open, body, close) => {
+        if (/class="[^"]*\b(?:button|brand|wirecat-brand|skip|pill)\b/.test(open)) return open + body + close
+        const label = body.replace(/<svg\b[\s\S]*?<\/svg>/g, "").trim()
+        if (!label || label.includes("<")) return open + body + close
+        const link = /class="/.test(open)
+          ? open.replace('class="', 'class="animated-text-link ')
+          : open.replace("<a", '<a class="animated-text-link"')
+        return link + body.replace(label, `<span class="link-label">${label}</span>`) + close
+      })
+    const [before, hubHome = "", after = ""] = html.split(/(<main id="main" class="hub-home"[\s\S]*?<\/main>)/)
+    html = underline(before) + hubHome + underline(after)
     pages[kind] = `<a class="skip" href="#main">${ui[lang].skip}</a>${html}`
   }
   pages.header = pages.home
     .match(/<header class="wrap site-header"[\s\S]*?<\/header>/)[0]
-    .replace(/<a\b[^>]*href="\/(?:en|ru|es)\/(?:features|examples)"[^>]*>[\s\S]*?<\/a>/g, "")
-    .replace(
-      '<nav aria-label="Site navigation">',
-      '<nav class="public-site-menu" id="public-site-menu" aria-label="Site navigation">',
-    )
-    .replace('<a class="brand"', '<a class="brand site-brand"')
+    .replace(/<nav aria-label="([^"]*)">/, '<nav class="public-site-menu" id="public-site-menu" aria-label="$1">')
+    .replace('<a class="brand"', '<a class="brand site-brand wirecat-brand"')
     .replace(
       '<details class="language-switcher editorial-language" data-language-switcher>',
       '</nav><div class="public-site-controls"><details class="language-switcher editorial-language" data-language-switcher>',
@@ -176,7 +193,7 @@ for (const lang of ["en", "ru", "es"]) {
       `</div><button type="button" class="site-menu-toggle" aria-expanded="false" aria-controls="public-site-menu" aria-label="${{ en: "Open menu", ru: "Открыть меню", es: "Abrir menú" }[lang]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></header>`,
     )
   pages.footer = pages.home.match(/<footer\b[\s\S]*?<\/footer>/)[0]
-  for (const kind of ["home", "features", "examples"]) {
+  for (const kind of ["home", "features"]) {
     pages[kind] = pages[kind]
       .replace(/<div class="toast"[^>]*><\/div>/, "")
       .replace(/<a class="skip"[\s\S]*?<\/a>/, "")
@@ -188,23 +205,7 @@ for (const lang of ["en", "ru", "es"]) {
   }
   await writeFile(new URL(`../lib/editorial/${lang}.json`, import.meta.url), `${JSON.stringify(pages, null, 2)}\n`)
 }
-const files = [
-  "production-landing.css",
-  "production-theme.css",
-  "production-footer.css",
-  "base.css",
-  "styles.css",
-  "refinement.css",
-  "chat.css",
-  "updates.css",
-  "feature-variants.css",
-  "refinement-3.css",
-  "landing-4.css",
-  "landing-5.css",
-  "interactions.css",
-  "home-lines.css",
-  "headline-glow.css",
-]
+const files = ["hub-base.css", "hub-home.css", "hub-features.css"]
 const combined = postcss.parse(
   (await Promise.all(files.map((name) => readFile(new URL(name, sourceDir), "utf8")))).join("\n"),
 )
@@ -247,4 +248,5 @@ await writeFile(
     combined.toString() +
     extras,
 )
-console.log("Exported selected editorial home, features and examples in en/ru/es.")
+execFileSync("pnpm", ["exec", "biome", "format", "--write", "lib/editorial"], { stdio: "inherit" })
+console.log("Exported selected editorial home and features in en/ru/es.")

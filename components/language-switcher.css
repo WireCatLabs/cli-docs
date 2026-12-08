@@ -12,24 +12,26 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   width: max-content;
-  min-height: 40px;
-  padding: 8px 10px;
-  border: 1px solid var(--line, var(--color-fd-border));
-  border-radius: 999px;
-  background: var(--paper, var(--color-fd-background));
+  min-height: 34px;
+  height: 34px;
+  padding: 0 10px;
+  gap: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
   cursor: pointer;
   list-style: none;
   font-size: 14px;
   line-height: 1;
   transition:
-    background-color 320ms ease-out,
-    color 320ms ease-out;
+    background-color 200ms ease-out,
+    color 200ms ease-out;
 }
-.language-switcher[data-language-switcher] > summary:hover {
-  background: var(--accent-soft, var(--color-fd-accent));
-  color: var(--accent, var(--color-fd-foreground));
+.language-switcher[data-language-switcher] > summary:hover,
+.language-switcher[data-language-switcher][open] > summary {
+  background: var(--color-fd-accent);
+  color: var(--color-fd-foreground);
 }
 .language-switcher[data-language-switcher] > summary::-webkit-details-marker {
   display: none;
@@ -88,10 +90,6 @@
   outline-offset: 3px;
 }
 @media (width < 24rem) {
-  .language-switcher[data-language-switcher] > summary {
-    gap: 4px;
-    padding-inline: 6px;
-  }
   .language-switcher .language-globe {
     width: 14px;
     height: 14px;

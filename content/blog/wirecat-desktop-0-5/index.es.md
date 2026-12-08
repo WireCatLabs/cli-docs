@@ -3,8 +3,8 @@ title: "WireCat Desktop 0.5: un instalador firmado para Windows y una comprobaci
 description: El instalador de Windows ya muestra quién lo publica. Antes de instalar o actualizar una herramienta, WireCat comprueba que tus otras herramientas sigan leyendo tus mensajes y notas guardados, y también las actualiza cuando lo necesitan.
 date: 2026-11-07
 tags: [release-notes, security]
-cover: ./cover.es.jpg
-coverAlt: "WireCat Desktop 0.5 junto a la página Herramientas en modo oscuro. El panel de instalación de Google Drive se detiene en Comprobando requisitos con un aviso de que Google Drive aún no puede abrir tus mensajes y notas guardados, y dos botones, Ahora no e Instalar de todos modos."
+cover: ./cover.jpg
+coverAlt: "Desktop 0.5. Sobre papel lila claro, una captura de un aviso de instalación, y un gato de tinta con delantal azul que está tumbado sobre el borde de arriba"
 author: viacheslav-ptsarev
 draft: false
 ---

@@ -55,14 +55,12 @@ export function TopicNav({ lang, active, pills = 8 }: { lang: string; active?: s
   )
 }
 
-/** Every topic in one block, sized by use; for the index sidebar. */
+/** Every topic in one block, most used first; for the index sidebar. */
 export function TopicCloud({ lang }: { lang: string }) {
-  const counts = blogTagCounts(lang)
-  const most = counts[0]?.count ?? 1
   return (
     <ul className="blog-cloud">
-      {counts.map(({ tag, count }) => (
-        <li key={tag.id} style={{ "--weight": (0.85 + (0.45 * count) / most).toFixed(2) } as React.CSSProperties}>
+      {blogTagCounts(lang).map(({ tag, count }) => (
+        <li key={tag.id}>
           <Link href={blogPath(lang, "tags", tag.id)}>
             {tag.label[lang as BlogLocale]}
             <span className="blog-count">{count}</span>

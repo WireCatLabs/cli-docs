@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>WireCat · Память для вашего агента</title>
+<link rel="icon" href="../../../../public/favicon.svg">
+<link rel="stylesheet" href="../base.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+<header class="wrap nav">
+  <a class="brand" href="/ru" aria-label="WireCat, главная">
+    <picture>
+      <source srcset="../../../logo/wirecat-lockup-dark.svg" media="(prefers-color-scheme: dark)">
+      <img src="../../../logo/wirecat-lockup.svg" alt="WireCat" width="139" height="26">
+    </picture>
+  </a>
+  <nav class="nav-links" aria-label="Основное меню">
+    <a href="/ru/docs">Документация</a>
+    <a href="/ru/features">Возможности</a>
+    <a href="/ru/examples">Примеры</a>
+    <a href="https://github.com/WireCatLabs">GitHub</a>
+  </nav>
+  <div class="nav-right">
+    <a class="lang" href="index.html" hreflang="en" lang="en">EN</a>
+    <a class="pill pill-secondary pill-sm" href="/ru/download">Скачать</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <div>
+      <img class="hero-mark" src="../../../logo/wirecat-mark.svg" alt="" width="52" height="52">
+      <h1><strong>Память для вашего агента.</strong> Подключите все чаты, почту, встречи и найдите все.</h1>
+      <p class="sub">Спросите Claude Code, Codex или Cursor, о чем вы договорились в Telegram, WhatsApp, MAX или почте несколько месяцев назад. Ответ придет со ссылками на сообщения, где это нашлось.</p>
+      <p class="needs">Работает с агентом, который у вас уже есть. Новая подписка на ИИ не нужна.</p>
+      <div class="actions">
+        <a class="pill pill-primary" href="/ru/download">Скачать WireCat Desktop</a>
+        <a class="pill pill-secondary" href="/ru/docs/installation">Установить в терминале</a>
+      </div>
+      <p class="small-links"><a href="https://github.com/WireCatLabs">GitHub</a> · <a href="/ru/docs">Документация</a></p>
+      <p class="local">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+        <span>История копируется на ваш компьютер, и WireCat ищет по этой копии. Агент и его модель видят только то, что он прочитал, чтобы ответить вам.</span>
+      </p>
+    </div>
+
+    <figure class="term" aria-label="Вопрос, поиск, ответ и источники" style="margin:0">
+      <div class="term-bar" aria-hidden="true"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+      <div class="term-body">
+        <div class="ask"><span class="who">Вы</span><p>О какой цене мы договорились с Анной за редизайн?</p></div>
+        <ol class="timeline">
+          <li><span class="tpill search">Ищет</span><code class="tcmd">wcat search all "Анна редизайн цена"</code></li>
+          <li><span class="tpill read">Читает</span><span class="tread">3 источника: <img src="../../../../public/logos/telegram.svg" alt="">Telegram, <img src="../../../logos/gmail.svg" alt="">Gmail, <img src="../../../../public/logos/zoom.svg" alt="">Zoom</span></li>
+          <li><span class="tpill done">Готово</span><p class="answer"><strong>480&nbsp;000&nbsp;₽ двумя платежами.</strong> Анна просила 520&nbsp;000&nbsp;₽ в Telegram 14 марта, на созвоне 20 марта сошлись на 480&nbsp;000&nbsp;₽, а в ее счете от 2 апреля первая часть, 240&nbsp;000&nbsp;₽.</p></li>
+        </ol>
+        <ul class="srcs">
+          <li><img src="../../../../public/logos/telegram.svg" alt="Telegram"><div><p class="meta">Telegram · Анна · 14 мар</p><p class="quote">«За полный редизайн я бы сказала 520, лендинг и экраны приложения.»</p></div></li>
+          <li><img src="../../../../public/logos/zoom.svg" alt="Zoom"><div><p class="meta">Zoom · Созвон с Анной · 20 мар, 00:31:12</p><p class="quote">«Хорошо, тогда 480, половина сейчас и половина после запуска.»</p></div></li>
+          <li><img src="../../../logos/gmail.svg" alt="Gmail"><div><p class="meta">Gmail · Анна · 2 апр</p><p class="quote">«Прикладываю счет №112, первая часть, 240&nbsp;000&nbsp;₽.»</p></div></li>
+        </ul>
+      </div>
+    </figure>
+  </div>
+
+  <link rel="stylesheet" href="blocks.css">
+
+  <!-- Q: Когда я на самом деле буду этим пользоваться, в обычную неделю? | source: research/JTBD.md J4 (утренний разбор, сценарий перегруженного менеджера), J2 (перед созвоном), J1 (о чем договорились) -->
+  <section class="block wk" aria-labelledby="wk-h">
+    <div class="wrap" data-tabs>
+      <h2 id="wk-h">Агент отвечает на вопросы, которые у вас и так возникают каждую неделю</h2>
+      <p class="lead">Пять моментов из обычной недели. Выберите день и посмотрите, что вы спрашиваете и что получаете в ответ.</p>
+
+      <div class="rail" role="tablist" aria-label="Дни недели">
+        <button role="tab" id="t-mon" aria-controls="m-mon"><span class="d">Пн 9:00</span><span class="t">Кто ждет ответа</span></button>
+        <button role="tab" id="t-tue" aria-controls="m-tue"><span class="d">Вт 14:30</span><span class="t">Перед созвоном</span></button>
+        <button role="tab" id="t-wed" aria-controls="m-wed"><span class="d">Ср 11:20</span><span class="t">Голосовое</span></button>
+        <button role="tab" id="t-thu" aria-controls="m-thu"><span class="d">Чт 16:00</span><span class="t">О чем договорились</span></button>
+        <button role="tab" id="t-fri" aria-controls="m-fri"><span class="d">Пт 17:30</span><span class="t">Обещания и долги</span></button>
+      </div>
+
+      <ol class="moments">
+        <li class="moment" id="m-mon" role="tabpanel" aria-labelledby="t-mon">
+          <div>
+            <p class="when"><time>Понедельник, 9:00</time></p>
+            <h3>После выходных 40 непрочитанных чатов, и непонятно, кто из них правда ждет вашего ответа.</h3>
+            <div class="ask"><span class="who">Вы спрашиваете</span><p>Кто ждет моего ответа с пятницы?</p></div>
+            <p class="m-note">Агент проверяет каждый источник отдельно, Telegram, MAX и почту, и собирает ответы в один список.</p>
+            <button class="next" type="button" data-next="m-tue">Дальше: вторник</button>
+          </div>
+          <figure class="term">
+            <div class="term-bar" aria-hidden="true"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+            <div class="term-body">
+              <ol class="timeline">
+                <li><span class="tpill search">Ищет</span><span class="tcmds"><code class="tcmd">tg personal review --unanswered 72h</code><code class="tcmd">max personal review --unanswered 72h</code><code class="tcmd">mail personal review --unanswered 3d</code></span></li>
+                <li><span class="tpill read">Читает</span><span class="tread"><img src="../../../../public/logos/telegram.svg" alt="">Telegram, <img src="../../../../public/logos/max.png" alt="">MAX, <img src="../../../logos/gmail.svg" alt="">Gmail</span></li>
+                <li><span class="tpill done">Готово</span><p class="answer"><strong>Ответа ждут 4 человека.</strong> Павлу и Ирине нужно ответить до вторника.</p></li>
+              </ol>
+              <ul class="srcs">
+                <li><img src="../../../../public/logos/telegram.svg" alt="Telegram"><div><p class="meta">Telegram · Павел · сб 18:40</p><p class="quote">«Подтвердишь бюджет? Тогда я бронирую площадку.»</p></div></li>
+                <li><img src="../../../logos/gmail.svg" alt="Gmail"><div><p class="meta">Gmail · Ирина Соколова · вс 10:12</p><p class="quote">«Сможете подписать NDA до нашей встречи во вторник?»</p></div></li>
+                <li><img src="../../../../public/logos/max.png" alt="MAX"><div><p class="meta">MAX · Родительский чат · пт 19:05</p><p class="quote">«Кто едет с детьми на экскурсию, отпишитесь до понедельника.»</p></div></li>
+              </ul>
+            </div>
+          </figure>
+        </li>
+
+        <li class="moment" id="m-tue" role="tabpanel" aria-labelledby="t-tue">
+          <div>
+            <p class="when"><time>Вторник, 14:30</time></p>
+            <h3>В 15:00 созвон с Марко, а последнее, что вы помните, это черновик договора где-то в почте.</h3>
+            <div class="ask"><span class="who">Вы спрашиваете</span><p>Что у нас открыто с Марко перед созвоном в 15:00?</p></div>
+            <p class="m-note">Инструмент календаря берет вашу ближайшую встречу и собирает, что другие инструменты сохранили про каждого участника: чаты, почту, прошлый созвон.</p>
+            <button class="next" type="button" data-next="m-wed">Дальше: среда</button>
+          </div>
+          <figure class="term">
+            <div class="term-bar" aria-hidden="true"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+            <div class="term-body">
+              <ol class="timeline">
+                <li><span class="tpill search">Ищет</span><code class="tcmd">gcal personal events prepare</code></li>
+                <li><span class="tpill read">Читает</span><span class="tread"><img src="../../../../public/logos/google-calendar.svg" alt="">Календарь, <img src="../../../../public/logos/zoom.svg" alt="">Zoom, <img src="../../../logos/gmail.svg" alt="">Gmail, <img src="../../../../public/logos/telegram.svg" alt="">Telegram</span></li>
+                <li><span class="tpill done">Готово</span><p class="answer"><strong>Открыты два вопроса.</strong> На прошлом созвоне вы обещали Марко новую смету, а он ждет ваших правок к черновику договора.</p></li>
+              </ol>
+              <ul class="srcs">
+                <li><img src="../../../../public/logos/zoom.svg" alt="Zoom"><div><p class="meta">Zoom · Созвон с Марко · 28 ноя, 00:42:10</p><p class="quote">«Пришлю новую смету до пятницы.»</p></div></li>
+                <li><img src="../../../logos/gmail.svg" alt="Gmail"><div><p class="meta">Gmail · Марко · 2 дек</p><p class="quote">«Черновик договора во вложении, жду правок до подписания.»</p></div></li>
+                <li><img src="../../../../public/logos/telegram.svg" alt="Telegram"><div><p class="meta">Telegram · Марко · вчера</p><p class="quote">«Завтра еще обсудим даты на март.»</p></div></li>
+              </ul>
+            </div>
+          </figure>
+        </li>
+
+        <li class="moment" id="m-wed" role="tabpanel" aria-labelledby="t-wed">
+          <div>
+            <p class="when"><time>Среда, 11:20</time></p>
+            <h3>Лена прислала голосовое на четыре минуты, а вы в открытом офисе без наушников.</h3>
+            <div class="ask"><span class="who">Вы спрашиваете</span><p>Что Лена говорит в голосовом?</p></div>
+            <p class="m-note">Запись переводит в текст модель речи на вашем компьютере, сама запись его не покидает. Модель скачивается один раз, когда вы попросите.</p>
+            <button class="next" type="button" data-next="m-thu">Дальше: четверг</button>
+          </div>
+          <figure class="term">
+            <div class="term-bar" aria-hidden="true"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+            <div class="term-body">
+              <ol class="timeline">
+                <li><span class="tpill search">Ищет</span><code class="tcmd">max personal messages transcribe "Лена" 5120</code></li>
+                <li><span class="tpill read">Читает</span><span class="tread"><img src="../../../../public/logos/max.png" alt="">MAX, голосовое 3:58</span></li>
+                <li><span class="tpill done">Готово</span><p class="answer"><strong>Лена не успевает в пятницу.</strong> Предлагает понедельник в 10:00 и просит прислать слайды до вечера воскресенья.</p></li>
+              </ol>
+              <ul class="srcs">
+                <li><img src="../../../../public/logos/max.png" alt="MAX"><div><p class="meta">MAX · Лена · голосовое · 01:12</p><p class="quote">«...в пятницу я никак, давай в понедельник в десять? И скинь слайды до воскресенья, хочу сначала их почитать.»</p></div></li>
+              </ul>
+            </div>
+          </figure>
+        </li>
+
+        <li class="moment" id="m-thu" role="tabpanel" aria-labelledby="t-thu">
+          <div>
+            <p class="when"><time>Четверг, 16:00</time></p>
+            <h3>Клиент говорит, что срок был 15-го. Вы помните 20-е.</h3>
+            <div class="ask"><span class="who">Вы спрашиваете</span><p>Какой срок второго этапа мы согласовали с «Нордлихтом»?</p></div>
+            <p class="m-note">Каждая строка ведет на свое сообщение. Перед ответом клиенту попросите агента открыть сообщения вокруг, там может быть поправка.</p>
+            <button class="next" type="button" data-next="m-fri">Дальше: пятница</button>
+          </div>
+          <figure class="term">
+            <div class="term-bar" aria-hidden="true"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+            <div class="term-body">
+              <ol class="timeline">
+                <li><span class="tpill search">Ищет</span><code class="tcmd">wcat search all "Нордлихт второй этап срок"</code></li>
+                <li><span class="tpill read">Читает</span><span class="tread"><img src="../../../../public/logos/whatsapp.svg" alt="">WhatsApp, <img src="../../../../public/logos/google-meet.svg" alt="">Google Meet, <img src="../../../logos/gmail.svg" alt="">Gmail</span></li>
+                <li><span class="tpill done">Готово</span><p class="answer"><strong>20-е.</strong> Йонас предложил 15-е в WhatsApp 3 ноября, на созвоне 6 ноября вы вместе перенесли срок на 20-е, и в тот же вечер он подтвердил это письмом.</p></li>
+              </ol>
+              <ul class="srcs">
+                <li><img src="../../../../public/logos/whatsapp.svg" alt="WhatsApp"><div><p class="meta">WhatsApp · Йонас, Нордлихт · 3 ноя</p><p class="quote">«Успеете второй этап к 15-му?»</p></div></li>
+                <li><img src="../../../../public/logos/google-meet.svg" alt="Google Meet"><div><p class="meta">Google Meet · Нордлихт, еженедельный · 6 ноя, 00:18:40</p><p class="quote">«С новыми экранами 15-е не успеем, давайте 20-е.»</p></div></li>
+                <li><img src="../../../logos/gmail.svg" alt="Gmail"><div><p class="meta">Gmail · Йонас · 6 ноя</p><p class="quote">«Как договорились, второй этап сдаем 20-го.»</p></div></li>
+              </ul>
+            </div>
+          </figure>
+        </li>
+
+        <li class="moment" id="m-fri" role="tabpanel" aria-labelledby="t-fri">
+          <div>
+            <p class="when"><time>Пятница, 17:30</time></p>
+            <h3>Перед тем как закрыть ноутбук, хочется понять, что еще висит.</h3>
+            <div class="ask"><span class="who">Вы спрашиваете</span><p>Что мне обещали на этой неделе и что я сам еще должен?</p></div>
+            <p class="m-note">Вопросы, на которые вы не ответили, и обещания, которые дали вам, хранятся как задачи, чтобы не потеряться в чатах.</p>
+          </div>
+          <figure class="term">
+            <div class="term-bar" aria-hidden="true"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+            <div class="term-body">
+              <ol class="timeline">
+                <li><span class="tpill search">Ищет</span><span class="tcmds"><code class="tcmd">tg personal tasks agenda</code><code class="tcmd">mail personal review --waiting 7d</code></span></li>
+                <li><span class="tpill read">Читает</span><span class="tread"><img src="../../../../public/logos/telegram.svg" alt="">Telegram, <img src="../../../logos/gmail.svg" alt="">Gmail</span></li>
+                <li><span class="tpill done">Готово</span><p class="answer"><strong>Два обещания просрочены, и один ответ должны вы.</strong> Иван обещал подписанный договор к среде.</p></li>
+              </ol>
+              <ul class="srcs">
+                <li><img src="../../../../public/logos/telegram.svg" alt="Telegram"><div><p class="meta">Telegram · Иван · пн <span class="tag">обещали вам</span></p><p class="quote">«Подписанный договор пришлю к среде.»</p></div></li>
+                <li><img src="../../../logos/gmail.svg" alt="Gmail"><div><p class="meta">Gmail · Типография · 6 дней без ответа <span class="tag">ждете вы</span></p><p class="quote">«Вернемся со сметой в начале недели.»</p></div></li>
+                <li><img src="../../../../public/logos/telegram.svg" alt="Telegram"><div><p class="meta">Telegram · София · вт <span class="tag">должны вы</span></p><p class="quote">«Так какую площадку берем, лофт или старую?»</p></div></li>
+              </ul>
+            </div>
+          </figure>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Q: Подходит ли это мне и что я буду спрашивать по своей работе? | source: research/JTBD.md (J2 фрилансеры и продажи, J3 сообщества, J4 руководители), content/docs/index.ru.mdx:43-69 -->
+  <section class="block roles" aria-labelledby="roles-h">
+    <div class="wrap" data-tabs>
+      <h2 id="roles-h">У каждой работы свои вопросы и свои источники</h2>
+      <p class="lead">Выберите то, что ближе к вашей. У каждого вопроса видно, какие источники он читает.</p>
+
+      <div class="role-tabs" role="tablist" aria-label="Роли">
+        <button role="tab" id="r-lead" aria-controls="p-lead">Руководитель команды</button>
+        <button role="tab" id="r-free" aria-controls="p-free">Фрилансер или консультант</button>
+        <button role="tab" id="r-sales" aria-controls="p-sales">Основатель, который продает</button>
+        <button role="tab" id="r-admin" aria-controls="p-admin">Админ сообщества</button>
+      </div>
+
+      <div class="role-panels">
+        <div class="role" id="p-lead" role="tabpanel" aria-labelledby="r-lead">
+          <div><h3>Руководитель команды</h3><p class="who-line">Команда пишет в чатах и Slack, а решения принимаются на созвонах.</p></div>
+          <ul class="qs">
+            <li><p class="q">Что мы решили про релиз на созвоне во вторник?</p><span class="chips"><span class="chip"><img src="../../../../public/logos/zoom.svg" alt="">Zoom</span><span class="chip"><img src="../../../../public/logos/slack.svg" alt="">Slack</span></span></li>
+            <li><p class="q">Какие задачи взял Павел на прошлом созвоне?</p><span class="chips"><span class="chip"><img src="../../../../public/logos/google-meet.svg" alt="">Google Meet</span></span></li>
+            <li><p class="q">Кто в рабочем чате еще ждет моего ответа?</p><span class="chips"><span class="chip"><img src="../../../../public/logos/telegram.svg" alt="">Telegram</span><span class="chip"><img src="../../../../public/logos/max.png" alt="">MAX</span></span></li>
+            <li><p class="q">Найди документ про роадмап, который скидывала Мария.</p><span class="chips"><span class="chip"><img src="../../../../public/logos/slack.svg" alt="">Slack</span><span class="chip"><img src="../../../../public/logos/google-drive.svg" alt="">Drive</span></span></li>
+            <li><p class="q">Какие тикеты мобильного проекта в Linear еще открыты?</p><span class="chips"><span class="chip"><img src="../../../../public/logos/linear.svg" alt="">Linear</span></span></li>
+          </ul>
+        </div>
+
+        <div class="role" id="p-free" role="tabpanel" aria-labelledby="r-free">
+          <div><h3>Фрилансер или консультант</h3><p class="who-line">Каждый клиент пишет туда, где ему удобно, и договоренности расползаются по всем каналам.</p></div>
+          <ul class="qs">
+            <li><p class="q">Сколько кругов правок мы согласовали с клиентом?</p><span class="chips"><span class="chip"><img src="../../../../public/logos/whatsapp.svg" alt="">WhatsApp</span><span class="chip"><img src="../../../logos/gmail.svg" alt="">Gmail</span></span></li>
+            <li><p class="q">Что у нас открыто с Марко перед созвоном в 15:00?</p><span class="chips"><span class="chip"><img src="../../../../public/logos/google-calendar.svg" alt="">Календарь</span><span class="chip"><img src="../../../../public/logos/telegram.svg" alt="">Telegram</span><span class="chip"><img src="../../../logos/gmail.svg" alt="">Gmail</span></span></li>
+            <li><p class="q">Найди счета, которые я отправил в марте.</p><span class="chips"><span class="chip"><img src="../../../logos/gmail.svg" alt="">Gmail</span></span></li>
+            <li><p class="q">Что клиент сказал про первый вариант макета?</p><span class="chips"><span class="chip"><img src="../../../../public/logos/telegram.svg" alt="">Telegram</span><span class="chip"><img src="../../../../public/logos/zoom.svg" alt="">Zoom</span></span></li>
+            <li><p class="q">Кто познакомил меня с этим клиентом?</p><span class="chips"><span class="chip"><img src="../../../../public/logos/linkedin.svg" alt="">LinkedIn</span><span class="chip"><img src="../../../../public/logos/telegram.svg" alt="">Telegram</span></span></li>
+          </ul>
+        </div>
+
+        <div class="role" id="p-sales" role="tabpanel" aria-labelledby="r-sales">
+          <div><h3>Основатель, который продает</h3><p class="who-line">Лиды пишут в мессенджеры, сделки живут в CRM, а детали всплывают на созвонах.</p></div>
+          <ul class="qs">
+            <li><p class="q">На каком этапе сделка с «Альфой» и что мы писали им последним?</p><span class="chips"><span class="chip"><img src="../../../../public/logos/amocrm.png" alt="">amoCRM</span><span class="chip"><img src="../../../../public/logos/telegram.svg" alt="">Telegram</span></span></li>
+            <li><p class="q">Что спрашивал инвестор на последнем созвоне?</p><span class="chips"><span class="chip"><img src="../../../../public/logos/zoom.svg" alt="">Zoom</span></span></li>
+            <li><p class="q">О чем спрашивал лид с конференции, перед тем как пропал?</p><span class="chips"><span class="chip"><img src="../../../../public/logos/whatsapp.svg" alt="">WhatsApp</span></span></li>
+            <li><p class="q">Подготовь меня к завтрашним встречам.</p><span class="chips"><span class="chip"><img src="../../../../public/logos/google-calendar.svg" alt="">Календарь</span><span class="chip"><img src="../../../../public/logos/telegram.svg" alt="">Telegram</span><span class="chip"><img src="../../../logos/gmail.svg" alt="">Gmail</span></span></li>
+            <li><p class="q">Переведи сделку с «Альфой» на следующий этап.</p><span class="chips"><span class="chip"><img src="../../../../public/logos/bitrix24.svg" alt="">Битрикс24</span></span></li>
+          </ul>
+        </div>
+
+        <div class="role" id="p-admin" role="tabpanel" aria-labelledby="r-admin">
+          <div><h3>Админ сообщества или группы</h3><p class="who-line">Сотни сообщений в день, и каждую неделю одни и те же вопросы.</p></div>
+          <ul class="qs">
+            <li><p class="q">Какие вопросы в группе остались без ответа на этой неделе?</p><span class="chips"><span class="chip"><img src="../../../../public/logos/telegram.svg" alt="">Telegram</span><span class="chip"><img src="../../../../public/logos/max.png" alt="">MAX</span></span></li>
+            <li><p class="q">Кто советовал бухгалтера в чате прошлой весной?</p><span class="chips"><span class="chip"><img src="../../../../public/logos/telegram.svg" alt="">Telegram</span><span class="chip"><img src="../../../../public/logos/whatsapp.svg" alt="">WhatsApp</span></span></li>
+            <li><p class="q">Найди фотографии с октябрьской встречи.</p><span class="chips"><span class="chip"><img src="../../../../public/logos/telegram.svg" alt="">Telegram</span></span></li>
+            <li><p class="q">Что участники писали про перенос встреч на четверг?</p><span class="chips"><span class="chip"><img src="../../../../public/logos/telegram.svg" alt="">Telegram</span><span class="chip"><img src="../../../../public/logos/max.png" alt="">MAX</span></span></li>
+            <li><p class="q">Приветствуй новых участников через бота группы.</p><span class="chips"><span class="chip"><img src="../../../../public/logos/telegram.svg" alt="">Telegram Bot API</span><span class="chip"><img src="../../../../public/logos/max.png" alt="">MAX Bot API</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q: Что он помнит такого, чего не помнят мои приложения? | source: FACTS.md (люди в разных аккаунтах features.mdx:15-19, wcat facts list search.mdx:223, фото what-is-indexed.md:116-126) -->
+  <section class="block mem" aria-labelledby="mem-h">
+    <div class="wrap">
+      <h2 id="mem-h">Люди и решения собраны вместе, из какого бы приложения они ни пришли</h2>
+      <ul class="mem-grid">
+        <li>
+          <h3>Один человек и все его аккаунты</h3>
+          <p class="txt">Ирина в Telegram, ее рабочая почта и ее имя на созвонах в Zoom становятся одним человеком, когда вы подтвердите, что это она. Одно совпадение имени никогда не склеивает двух людей.</p>
+          <div class="mini">
+            <code class="cmd">wcat search people ирина</code>
+            <div class="out">
+              <p><strong>Ирина Соколова</strong></p>
+              <p class="ids"><span class="chip"><img src="../../../../public/logos/telegram.svg" alt="">@irina_s</span><span class="chip"><img src="../../../logos/gmail.svg" alt="">irina@studio.example</span><span class="chip"><img src="../../../../public/logos/zoom.svg" alt="">6 созвонов</span></p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <h3>Решения и обещания вместе с сообщением, где они прозвучали</h3>
+          <p class="txt">Агент может записать решение, когда находит его. Оно ждет вашего подтверждения, и у каждого есть ссылка на доказательство.</p>
+          <div class="mini">
+            <code class="cmd">wcat facts list kind:decision</code>
+            <div class="out">
+              <div><p class="meta">fact:12 · решение · 4 ноя</p><p>Запуск переносим на весну.</p><p class="meta">источник: Telegram, чат продукта</p></div>
+              <div><p class="meta">fact:15 · решение · 6 ноя</p><p>Второй этап для «Нордлихта» сдаем 20-го.</p><p class="meta">источник: Google Meet, Gmail</p></div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <h3>Фотографии находятся по разговору вокруг них</h3>
+          <p class="txt">Вы помните, о чем говорили, когда пришло фото, а не дату. Поиск находит его по подписи и соседним сообщениям.</p>
+          <div class="mini">
+            <code class="cmd">tg personal search conversations "фото из поездки" --chat "Семья"</code>
+            <div class="out">
+              <div><p class="meta">Telegram · Семья · 19 июл</p><p>14 фото, рядом сообщение «вот озеро, до которого мы дошли».</p></div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Q: Работает ли это с моими приложениями и что именно читает в каждом? | source: FACTS.md список инструментов, content/docs/index.ru.mdx:43-69 -->
+  <section class="block all" aria-labelledby="all-h">
+    <div class="wrap">
+      <h2 id="all-h">Отдельный инструмент для каждого источника и один поиск по всем</h2>
+      <p class="lead">21 инструмент. Подключайте только те, которыми пользуетесь. Откройте группу, чтобы увидеть, что читает каждый.</p>
+      <div class="src-groups">
+        <details open>
+          <summary><span class="g-name">Мессенджеры</span><span class="g-toggle" aria-hidden="true"></span><span class="g-count">5 инструментов</span><span class="g-icons" aria-hidden="true"><img src="../../../../public/logos/telegram.svg" alt=""><img src="../../../../public/logos/whatsapp.svg" alt=""><img src="../../../../public/logos/max.png" alt=""><img src="../../../../public/logos/slack.svg" alt=""><img src="../../../../public/logos/linkedin.svg" alt=""></span></summary>
+          <ul class="tools">
+            <li><span class="ic"><img src="../../../../public/logos/telegram.svg" alt=""></span><div><p class="nm">Telegram<code>tg</code></p><p class="rd">Чаты, группы и голосовые, чтобы найти, о чем договорились. Еще умеет работать как бот Telegram.</p></div></li>
+            <li><span class="ic"><img src="../../../../public/logos/max.png" alt=""></span><div><p class="nm">MAX<code>max</code></p><p class="rd">Чаты, группы и голосовые, чтобы найти, о чем договорились. Еще умеет работать как бот MAX.</p></div></li>
+            <li><span class="ic"><img src="../../../../public/logos/whatsapp.svg" alt=""></span><div><p class="nm">WhatsApp<code>wa</code></p><p class="rd">Чаты и группы.</p></div></li>
+            <li><span class="ic"><img src="../../../../public/logos/slack.svg" alt=""></span><div><p class="nm">Slack<code>slk</code></p><p class="rd">Каналы, личные сообщения и ветки, чтобы узнать, что нового, и найти, кто что сказал.</p></div></li>
+            <li><span class="ic"><img src="../../../../public/logos/linkedin.svg" alt=""></span><div><p class="nm">LinkedIn<code>lnkd</code> <span class="tag">бета</span></p><p class="rd">Сообщения и контакты без интернета. Если вы живете в ЕЭЗ или Швейцарии.</p></div></li>
+          </ul>
+        </details>
+        <details>
+          <summary><span class="g-name">Почта и календарь</span><span class="g-toggle" aria-hidden="true"></span><span class="g-count">2 инструмента</span><span class="g-icons" aria-hidden="true"><img src="../../../logos/gmail.svg" alt=""><span class="ic-text">@</span><img src="../../../../public/logos/google-calendar.svg" alt=""></span></summary>
+          <ul class="tools">
+            <li><span class="ic"><img src="../../../logos/gmail.svg" alt=""></span><div><p class="nm">Почта по IMAP<code>mail</code></p><p class="rd">Gmail и другие ящики с IMAP. Найти письмо или вложение, навести порядок в ящике, подготовить ответы.</p></div></li>
+            <li><span class="ic"><img src="../../../../public/logos/google-calendar.svg" alt=""></span><div><p class="nm">Google Календарь и Google Meet<code>gcal</code></p><p class="rd">События, чтобы подготовиться к ближайшим встречам, и звонки Meet с участниками и расшифровкой.</p></div></li>
+          </ul>
+        </details>
+        <details>
+          <summary><span class="g-name">Звонки</span><span class="g-toggle" aria-hidden="true"></span><span class="g-count">2 инструмента</span><span class="g-icons" aria-hidden="true"><img src="../../../../public/logos/zoom.svg" alt=""><span class="ic-text">☎</span></span></summary>
+          <ul class="tools">
+            <li><span class="ic"><img src="../../../../public/logos/zoom.svg" alt=""></span><div><p class="nm">Zoom<code>zm</code></p><p class="rd">Что говорили на звонке, с расшифровкой и записью.</p></div></li>
+            <li><span class="ic"><span class="ic-text">☎</span></span><div><p class="nm">Asterisk и FreePBX<code>pbx</code></p><p class="rd">Записанные звонки вашей АТС, переведенные в текст и доступные для поиска.</p></div></li>
+          </ul>
+        </details>
+        <details>
+          <summary><span class="g-name">Файлы и заметки</span><span class="g-toggle" aria-hidden="true"></span><span class="g-count">4 инструмента</span><span class="g-icons" aria-hidden="true"><img src="../../../../public/logos/google-drive.svg" alt=""><img src="../../../../public/logos/yandex-disk.png" alt=""><img src="../../../../public/logos/notion.svg" alt=""><img class="invert-dark" src="../../../../public/logos/markdown.svg" alt=""></span></summary>
+          <ul class="tools">
+            <li><span class="ic"><img src="../../../../public/logos/google-drive.svg" alt=""></span><div><p class="nm">Google Drive<code>drive</code></p><p class="rd">Google Docs, Sheets и PDF.</p></div></li>
+            <li><span class="ic"><img src="../../../../public/logos/yandex-disk.png" alt=""></span><div><p class="nm">Яндекс Диск<code>ydisk</code></p><p class="rd">Файлы на диске. Еще умеет загружать, перемещать их и делиться ими.</p></div></li>
+            <li><span class="ic"><img src="../../../../public/logos/notion.svg" alt=""></span><div><p class="nm">Notion<code>notion</code></p><p class="rd">Страницы и базы данных.</p></div></li>
+            <li><span class="ic"><img class="invert-dark" src="../../../../public/logos/markdown.svg" alt=""></span><div><p class="nm">Заметки и локальные файлы<code>files</code></p><p class="rd">Заметки в Markdown, хранилище Obsidian и папки, которые вы выберете.</p></div></li>
+          </ul>
+        </details>
+        <details>
+          <summary><span class="g-name">CRM и рабочие инструменты</span><span class="g-toggle" aria-hidden="true"></span><span class="g-count">7 инструментов</span><span class="g-icons" aria-hidden="true"><img src="../../../../public/logos/bitrix24.svg" alt=""><img src="../../../../public/logos/amocrm.png" alt=""><img src="../../../../public/logos/hubspot.png" alt=""><img src="../../../../public/logos/attio.png" alt=""><img src="../../../../public/logos/linear.svg" alt=""><img class="invert-dark" src="../../../../public/logos/github.svg" alt=""><img src="../../../../public/logos/wordpress.svg" alt=""></span></summary>
+          <ul class="tools">
+            <li><span class="ic"><img src="../../../../public/logos/bitrix24.svg" alt=""></span><div><p class="nm">Битрикс24<code>b24</code></p><p class="rd">Сделки, лиды и контакты. Изменение, о котором вы попросите, уходит прямо в CRM.</p></div></li>
+            <li><span class="ic"><img src="../../../../public/logos/amocrm.png" alt=""></span><div><p class="nm">amoCRM и Kommo<code>amo</code></p><p class="rd">Сделки, контакты и компании.</p></div></li>
+            <li><span class="ic"><img src="../../../../public/logos/hubspot.png" alt=""></span><div><p class="nm">HubSpot<code>hubspot</code></p><p class="rd">Сделки, контакты и компании.</p></div></li>
+            <li><span class="ic"><img src="../../../../public/logos/attio.png" alt=""></span><div><p class="nm">Attio<code>attio</code></p><p class="rd">Сделки, люди и компании.</p></div></li>
+            <li><span class="ic"><img src="../../../../public/logos/linear.svg" alt=""></span><div><p class="nm">Linear<code>linear</code></p><p class="rd">Тикеты и проекты без интернета. Еще умеет создавать и менять тикеты.</p></div></li>
+            <li><span class="ic"><img class="invert-dark" src="../../../../public/logos/github.svg" alt=""></span><div><p class="nm">GitHub<code>gthb</code> <span class="tag">бета</span></p><p class="rd">Тикеты и README без интернета, а остальной GitHub только для чтения.</p></div></li>
+            <li><span class="ic"><img src="../../../../public/logos/wordpress.svg" alt=""></span><div><p class="nm">WordPress<code>wordpress</code></p><p class="rd">Читает, пишет и планирует посты вашего сайта.</p></div></li>
+          </ul>
+        </details>
+        <details>
+          <summary><span class="g-name">Поиск по всему сразу</span><span class="g-toggle" aria-hidden="true"></span><span class="g-count">1 инструмент</span><span class="g-icons" aria-hidden="true"><img src="../../../logo/wirecat-mark.svg" alt=""></span></summary>
+          <ul class="tools">
+            <li><span class="ic"><img src="../../../logo/wirecat-mark.svg" alt=""></span><div><p class="nm">Поиск WireCat<code>wcat</code></p><p class="rd">Ищет по всему, что скопировали другие инструменты, сразу: сообщения, почту, заметки, встречи и сделки. Отвечает на вопросы о людях и проектах по всем источникам.</p></div></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q: Когда я решу попробовать, что для этого нужно и с чего начать? | source: FACTS.md Setup per agent, search.mdx:37 (первая синхронизация долгая), PRODUCT.md (не торопить с установкой наверху) -->
+  <section class="block try" aria-labelledby="try-h">
+    <div class="wrap">
+      <h2 id="try-h">Когда захотите попробовать, начните с источника, которым пользуетесь чаще всего</h2>
+      <div class="try-grid">
+        <div>
+          <p class="lead">WireCat Desktop ставит инструменты и настраивает агентов, которых находит на компьютере. Вход в аккаунт не скачивает всю историю. Первая синхронизация большого аккаунта идет долго, так что начните с одного чата или одного месяца.</p>
+          <p class="lead">Модель и подписка на ИИ в комплект не входят. Бесплатно, открытый код под Apache 2.0.</p>
+          <div class="actions">
+            <a class="pill pill-primary" href="/ru/download">Скачать WireCat Desktop</a>
+            <a class="pill pill-secondary" href="/ru/docs/installation">Установить в терминале</a>
+          </div>
+          <p class="small-links"><a href="/ru/docs">Документация</a> · <a href="/ru/docs/security">Безопасность</a> · <a href="https://github.com/WireCatLabs">GitHub</a></p>
+        </div>
+        <div>
+          <h3 class="wh">С какими агентами работает</h3>
+          <ul class="rows">
+            <li><span class="k">Настраивает приложение</span><span class="v"><a href="/ru/docs/agents#claude-code">Claude Code</a>, <a href="/ru/docs/agents#codex">Codex</a>, <a href="/ru/docs/agents#cursor">Cursor</a>, <a href="/ru/docs/agents#gemini-cli">Gemini CLI</a>, <a href="/ru/docs/agents">OpenCode</a>, <a href="/ru/docs/agents#openclaw">OpenClaw</a>.</span></li>
+            <li><span class="k">Один шаг вручную</span><span class="v"><a href="/ru/docs/mcp">Claude Desktop</a>. Добавьте MCP-сервер в его файл настроек.</span></li>
+            <li><span class="k">Нужен публичный адрес</span><span class="v"><a href="/ru/docs/browser-apps">ChatGPT и другие приложения в браузере</a>, через удаленный MCP и аккаунт Tailscale с Funnel. Компьютер должен оставаться включенным.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script src="tabs.js" defer></script>
+
+</main>
+<footer class="site-foot" aria-label="Подвал сайта">
+  <div class="wrap">
+    <div class="site-foot-grid">
+      <div class="site-foot-brand">
+        <a class="site-foot-logo" href="/ru" aria-label="WireCat, главная">
+          <picture>
+            <source srcset="../../../logo/wirecat-lockup-dark.svg" media="(prefers-color-scheme: dark)">
+            <img src="../../../logo/wirecat-lockup.svg" alt="WireCat" width="128" height="24">
+          </picture>
+        </a>
+        <p>Память для вашего агента: чаты, почта, встречи, документы и заметки хранятся на вашем компьютере, и найти в них можно все сразу.</p>
+        <ul class="site-foot-contacts">
+          <li><a href="mailto:hello@wirecat.dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 6 9 7 9-7"></path></svg>hello@wirecat.dev</a></li>
+          <li><a href="https://t.me/wirecatdev" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-7-5 17-5-6-4 3 1-6 10-6-8 8Z"></path></svg>Telegram · @wirecatdev</a></li>
+        </ul>
+      </div>
+      <nav class="site-foot-col" aria-labelledby="sf-docs">
+        <h2 id="sf-docs">Документация</h2>
+        <ul>
+          <li><a href="/ru/docs">Начните здесь</a></li>
+          <li><a href="/ru/docs/installation">Установка</a></li>
+          <li><a href="/ru/docs/first-tasks">Первые задачи</a></li>
+          <li><a href="/ru/docs/desktop">Приложение для компьютера</a></li>
+          <li><a href="/ru/docs/configuration">Настройки</a></li>
+        </ul>
+      </nav>
+      <nav class="site-foot-col" aria-labelledby="sf-guides">
+        <h2 id="sf-guides">Руководства</h2>
+        <ul>
+          <li><a href="/ru/features">Возможности</a></li>
+          <li><a href="/ru/examples">Примеры</a></li>
+          <li><a href="/ru/docs/search">Поиск</a></li>
+          <li><a href="/ru/docs/security">Безопасность</a></li>
+          <li><a href="/ru/docs/roadmap">Планы</a></li>
+        </ul>
+      </nav>
+      <nav class="site-foot-col" aria-labelledby="sf-agents">
+        <h2 id="sf-agents">Для ИИ-агентов</h2>
+        <ul>
+          <li><a href="/ru/docs/agents">Подключить агента</a></li>
+          <li><a href="/ru/docs/prompting">Как формулировать запросы</a></li>
+          <li><a href="/ru/docs/browser-apps">В браузере или на телефоне</a></li>
+          <li><a href="/llms.txt"><code>/llms.txt</code></a></li>
+        </ul>
+      </nav>
+      <nav class="site-foot-col" aria-labelledby="sf-project">
+        <h2 id="sf-project">Проект</h2>
+        <ul>
+          <li><a href="https://github.com/WireCatLabs" target="_blank" rel="noopener noreferrer">Исходный код на GitHub</a></li>
+          <li><a href="https://discord.gg/DebENqbRrJ" target="_blank" rel="noopener noreferrer">Сообщество в Discord</a></li>
+          <li><a href="https://www.npmjs.com/org/wirecat" target="_blank" rel="noopener noreferrer">Пакеты на npm</a></li>
+          <li><a href="/ru/blog">Блог</a></li>
+          <li><a href="/ru/ideas">Идеи</a></li>
+          <li><a href="/ru/about">О проекте</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-foot-install">
+      <p>WireCat Desktop · все инструменты без терминала</p>
+      <div class="site-foot-install-actions">
+        <a class="pill pill-primary" href="/ru/download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"></path></svg>Скачать приложение для компьютера</a>
+        <a class="site-foot-other" href="/ru/download#other-systems">Другие системы</a>
+      </div>
+    </div>
+    <div class="site-foot-bottom">
+      <p>© 2026 WireCat · лицензия Apache 2.0 · Windows, macOS, Linux</p>
+      <ul>
+        <li><a href="/ru/privacy">Конфиденциальность</a></li>
+        <li><a href="/ru/terms">Условия</a></li>
+        <li><a href="index.html" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

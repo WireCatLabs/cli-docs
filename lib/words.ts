@@ -209,9 +209,9 @@ Verify node --version and npm --version, then continue setting up the messenger.
         toolPrompts.en[tool]?.(pkg) ??
         (sessionSignIn.has(tool) ? sessionPrompts.en(tool, pkg) : undefined) ??
         `Install ${tool} with npm install -g ${pkg}.
-Read ${tool} setup --help, explain the steps and allow about five minutes, then help me run ${tool} personal setup (personal is a profile name; any name works).
+Read ${tool} setup --help, explain the steps and allow about five minutes, then help me run ${tool} personal setup (personal is a profile name, any name works).
 Run ${tool} personal doctor and suggest next steps.
-Before installation, check Node.js ${nodeMinimum(tool)}+ (22.x) or 24+ and npm; help me install them if needed.
+Before installation, check Node.js ${nodeMinimum(tool)}+ (22.x) or 24+ and npm. Help me install them if needed.
 At the end, offer to install the ${tool} skill for my agent.`,
     },
   },
@@ -267,9 +267,9 @@ At the end, offer to install the ${tool} skill for my agent.`,
         toolPrompts.ru[tool]?.(pkg) ??
         (sessionSignIn.has(tool) ? sessionPrompts.ru(tool, pkg) : undefined) ??
         `Установи ${tool} через npm install -g ${pkg}.
-Прочитай ${tool} setup --help, предупреди о шагах и что понадобится около пяти минут, затем помоги выполнить ${tool} personal setup (personal — имя профиля, подойдет любое).
+Прочитай ${tool} setup --help, предупреди о шагах и что понадобится около пяти минут, затем помоги выполнить ${tool} personal setup (personal это имя профиля, подойдет любое).
 Выполни ${tool} personal doctor и предложи следующие шаги.
-Перед установкой проверь Node.js ${nodeMinimum(tool)}+ (ветка 22.x) или 24+ и npm; если нужно, помоги их установить.
+Перед установкой проверь Node.js ${nodeMinimum(tool)}+ (ветка 22.x) или 24+ и npm. Если нужно, помоги их установить.
 В конце предложи установить ${tool} skill для моего агента.`,
     },
   },
@@ -325,9 +325,9 @@ Verifica node --version y npm --version y continúa con la configuración del se
         toolPrompts.es[tool]?.(pkg) ??
         (sessionSignIn.has(tool) ? sessionPrompts.es(tool, pkg) : undefined) ??
         `Instala ${tool} con npm install -g ${pkg}.
-Lee ${tool} setup --help, explica los pasos y que harán falta unos cinco minutos, y ayúdame a ejecutar ${tool} personal setup (personal es un nombre de perfil; sirve cualquiera).
+Lee ${tool} setup --help, explica los pasos y que harán falta unos cinco minutos, y ayúdame a ejecutar ${tool} personal setup (personal es un nombre de perfil, sirve cualquiera).
 Ejecuta ${tool} personal doctor y propón los siguientes pasos.
-Antes de instalar, comprueba Node.js ${nodeMinimum(tool)}+ (rama 22.x) o 24+ y npm; ayúdame a instalarlos si hace falta.
+Antes de instalar, comprueba Node.js ${nodeMinimum(tool)}+ (rama 22.x) o 24+ y npm. Ayúdame a instalarlos si hace falta.
 Al terminar, ofrece instalar el skill de ${tool} para mi agente.`,
     },
   },

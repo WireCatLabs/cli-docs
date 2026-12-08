@@ -19,9 +19,13 @@ const config = {
   // memory, most likely, and stalled the deploy at its 50-minute limit.
   // CI keeps no .next/cache between runs: with one page changed a warm cache compiled in 102 s against 108 s cold
   // (2026-12-07), less than restoring and saving its 340 MB would cost, so CI skips writing it.
-  experimental: process.env.CI
-    ? { cpus: 2, staticGenerationMaxConcurrency: 4, turbopackFileSystemCacheForBuild: false }
-    : { cpus: 4 },
+  // The site has two root layouts ((root) and [lang]), so only global-not-found gives every unmatched address one 404.
+  experimental: {
+    globalNotFound: true,
+    ...(process.env.CI
+      ? { cpus: 2, staticGenerationMaxConcurrency: 4, turbopackFileSystemCacheForBuild: false }
+      : { cpus: 4 }),
+  },
 }
 
 // The dev server serves the agent files from route.dev.ts; `next build` leaves those routes out and the deploy copies

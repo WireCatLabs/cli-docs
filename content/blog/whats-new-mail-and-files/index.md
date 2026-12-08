@@ -4,7 +4,7 @@ description: "Search in tg and mail no longer changes your archive, mail counts 
 date: 2026-12-18
 tags: [release-notes, cli]
 cover: ./cover.jpg
-coverAlt: "A closed grey archive box with a brass magnifying glass on its lid, a bundle of envelopes in violet, beige and grey tied with one violet ribbon, and a sheet of paper under translucent tracing paper with a pencil on top"
+coverAlt: "Mail aliases. On light lilac paper, a terminal with the new mail and search commands, and an ink cat in a blue apron waves from over the top edge"
 author: viacheslav-ptsarev
 draft: false
 ---

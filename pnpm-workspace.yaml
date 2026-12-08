@@ -1,5 +1,7 @@
 # pnpm blocks install scripts by default; each package is allowed by name.
 allowBuilds:
+  # Its install script only warns about conflicting old particles packages.
+  '@tsparticles/engine': false
   core-js: false
   esbuild: true
   lefthook: true

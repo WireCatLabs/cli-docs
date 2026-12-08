@@ -4,7 +4,7 @@ description: "One agent with WireCat, qmd, Basic Memory, Mem0, MemPalace, OpenVi
 date: 2026-12-06
 tags: [ai-agents, benchmarks, search]
 cover: ./cover.jpg
-coverAlt: "A WireCat card that reads Memory and 7 × 90, next to a dark terminal window with the results table: qmd 61, WireCat 60, Basic Memory 56, Mem0 55, OpenViking 54, MemPalace 49 and Memory Bank 49 answers of 90, grep 50 as the reference row, with tokens per question beside each."
+coverAlt: "Memory 7 × 90, 7 tools, 90 questions. A dark table card, Answers of 90 and tokens, and an ink cat in a blue apron walks along the card with two mice carrying coins"
 author: viacheslav-ptsarev
 draft: false
 ---

@@ -41,9 +41,10 @@ Running the agent and its tasks is the harness's job (Claude Code, Codex, OpenCl
 connects the AI agent the user already uses (Claude, ChatGPT, Codex…) to their chats, mail,
 meetings, documents, calendar and notes, and keeps them on the user's computer. Messengers lead: they
 are the obvious first use, because nothing else gives an agent easy access to them. Name the
-concrete messengers first (Telegram, WhatsApp; MAX only for Russian readers at the top of the
-landing), then the other sources. "Personal context" may explain what WireCat does, but is never a
-headline or the category name: it is too vague to be understood at a glance.
+concrete messengers first (Telegram, WhatsApp), then the other sources. MAX appears only on Russian pages
+(home, features, tool lists and pickers); English and Spanish pages show no MAX name, logo or `max`
+command (owner, 2026-12-08). The MAX docs stay in every language. "Personal context" may explain what WireCat
+does, but is never a headline or the category name: it is too vague to be understood at a glance.
 
 Your own messenger account, handed to your AI agent with one command: it clears the inbox, tells
 you who is still waiting for an answer, searches years of history offline, turns voice notes into
@@ -72,13 +73,29 @@ sets limits (allowed chats, sends per hour, read-only profiles) — a fact, stat
 - Site languages: English, Russian, Spanish. Tool guides are localized from reviewed releases; the generated Telegram Bot API method appendix retains its English descriptions with an explicit locale-specific notice.
 - Hero headline (implemented, 2026-11-19): "Memory for your agent. Connect all your chats, mail and meetings, then
   find anything." From 2026-11-02 it was "Everything you've said. Ready for your agent.", before that "Memory for
-  your messages. Context for your agent." The selected editorial landing is released in English, Russian and Spanish, with reviewed localized copy. Its open Personal/Bots/Admin capability lists, paper outcomes band, complete conversations, trust strip and editable estimate retain the owner-selected composition.
+  your messages. Context for your agent." The home (owner-approved h1-hub design, 2026-12-08; the previous home is kept in
+  `design/homepage-archive/2026-12-live/`) is released in English, Russian and Spanish: hero with the agent and
+  source hub (MAX only in Russian), Download before the terminal link, a trust strip, three
+  questions with one worked answer that plays once as a live dialog (static with reduced motion), the data flow, two
+  Desktop screenshots, the tools in five groups, a start block, and a link-out to features and first tasks. The start
+  block numbers the stages in the order of the installation guide (install with the tool picker and copy command,
+  connect a source, connect the agent, the MCP server for chat apps only, ask your agent with four first requests to copy,
+  counted as `first_prompt_copy`), and shows the two ways in (CLI for agents with a terminal, MCP for chat apps) with the
+  hub's agents. Each hub card lights its own line by `data-line`, never by position. The header carries Docs,
+  Features, About, Blog, GitHub, the language menu, the theme switch and Download (owner, 2026-12-08). Source:
+  `design/homepage-first-job/c-blocks/h1-hub`. Behind the hero runs a particle network (tsParticles), static with
+  reduced motion. Blocks below the first screen rise in once on scroll (script only, never with reduced motion). The
+  features page (`design/homepage-first-job/c-blocks/features`) uses the same header, footer,
+  width and blocks: a one-question comparison, six jobs as tabs with links to each tool's scenarios, what an answer
+  carries, controls, Desktop screens, a comparison table, bots and groups, and a FAQ. The examples page was removed
+  (owner, 2026-12-08); `/examples` redirects to features.
 
 ## Brand Commitments
 
 - Name **WireCat**; tagline **AI Messaging with CLI tools for agents** (owner, 2026-10-02).
 - tg is described as "a Telegram client" — never "unofficial", "at your own risk", or ban talk.
-- Logo: the purple WireCat monogram and word mark. max's own logo appears only on max's pages.
+- Logo: the purple WireCat monogram and word mark. max's own logo appears only on max's docs pages and on Russian
+  site pages.
 
 ## Evidence on Hand
 

@@ -25,6 +25,24 @@ describe("installation intent measurement", () => {
       { send_instantly: true },
     )
   })
+  it("counts a copied first request from the start block", () => {
+    enableSiteEvents(sink)
+    trackSiteEvent("first_prompt_copy", { tool: "wcat", locale: "ru", surface: "closing" })
+    expect(sink.capture).toHaveBeenCalledExactlyOnceWith(
+      "first_prompt_copy",
+      { tool: "wcat", locale: "ru", surface: "closing" },
+      { send_instantly: true },
+    )
+  })
+  it("counts a desktop download open from the header apart from the hero", () => {
+    enableSiteEvents(sink)
+    trackSiteEvent("desktop_download_open", { tool: "desktop", locale: "ru", surface: "header" })
+    expect(sink.capture).toHaveBeenCalledExactlyOnceWith(
+      "desktop_download_open",
+      { tool: "desktop", locale: "ru", surface: "header" },
+      { send_instantly: true },
+    )
+  })
   it("keeps pending actions out of browser storage, which needs consent", () => {
     trackSiteEvent("installation_command_copy", context)
     expect(browser.sessionStorage.setItem).not.toHaveBeenCalled()

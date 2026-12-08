@@ -1,0 +1,342 @@
+/* Shared page primitives for every public page except the home and the docs, in the h1-hub design.
+   Tokens (--h-*) live in components/public-site.css; components/page-shell.tsx renders the frame. */
+.wirecat-editorial .page-shell {
+  --bg: var(--h-canvas);
+  --paper: var(--h-canvas);
+  --soft: var(--h-soft);
+  --line: var(--h-hairline);
+  --ink: var(--h-ink);
+  --muted: var(--h-body);
+  --accent: var(--h-brand-ink);
+  --accent-soft: var(--h-brand-tint);
+  --display: var(--h-display);
+  --body: var(--h-sans);
+  background: var(--h-canvas);
+  color: var(--h-ink);
+  font: 400 16px / 1.5 var(--h-sans);
+}
+/* (0,1,1) on purpose: wins over the editorial base by load order, loses to any page rule with two classes. */
+.page-shell :is(h1, h2, h3, h4) {
+  color: var(--h-ink);
+  font-family: var(--h-display);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.page-shell :is(p, ul, ol, dl) {
+  max-width: none;
+}
+.wirecat-editorial .page-shell :is(code, kbd, pre) {
+  font-family: var(--h-mono);
+}
+.wirecat-editorial .page-shell :is(a, button, summary, input, select, textarea):focus-visible {
+  outline: 3px solid var(--h-focus);
+  outline-offset: 2px;
+}
+
+/* Frame: the header's 1200px container, the home's 32px gutter and its 88px rhythm between blocks. */
+.wirecat-editorial .page-shell .ps-wrap {
+  box-sizing: border-box;
+  width: auto;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 32px 0;
+}
+.wirecat-editorial .page-shell .ps-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 56px;
+  align-items: start;
+}
+.wirecat-editorial .page-shell .ps-columns-start {
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+.wirecat-editorial .page-shell .ps-columns > aside {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.wirecat-editorial .page-shell .ps-main {
+  min-width: 0;
+}
+
+/* Intro: same h1 as the home hero, without its two-tone split. */
+.wirecat-editorial .page-shell .ps-intro {
+  max-width: 760px;
+  margin-bottom: 48px;
+}
+.wirecat-editorial .page-shell .ps-eyebrow {
+  margin-bottom: 12px;
+  color: var(--h-mute);
+  font: 500 13px / 1.4 var(--h-sans);
+}
+.wirecat-editorial .page-shell .ps-title {
+  max-width: 20em;
+  font-size: 38px;
+  line-height: 1.16;
+}
+.wirecat-editorial .page-shell .ps-lead {
+  max-width: 62ch;
+  margin-top: 16px;
+  color: var(--h-body);
+  font-size: 17px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.wirecat-editorial .page-shell .ps-intro > :is(.ps-actions, .ps-note) {
+  margin-top: 20px;
+}
+.wirecat-editorial .page-shell .ps-note {
+  color: var(--h-ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.wirecat-editorial .page-shell .ps-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Sections: a hairline and the home's section heading scale. */
+.wirecat-editorial .page-shell .ps-section {
+  padding: 40px 0;
+  border-top: 1px solid var(--h-hairline);
+  scroll-margin-top: 24px;
+}
+.wirecat-editorial .page-shell .ps-section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.wirecat-editorial .page-shell .ps-section > h2 {
+  margin-bottom: 14px;
+  font-size: 24px;
+  line-height: 1.25;
+}
+.wirecat-editorial .page-shell .ps-h3 {
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+/* Long text: about 68 characters a line, body colour, underlined links. */
+.wirecat-editorial .page-shell .ps-prose {
+  max-width: 68ch;
+  color: var(--h-body);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.wirecat-editorial .page-shell .ps-prose > * + * {
+  margin-top: 16px;
+}
+.wirecat-editorial .page-shell .ps-prose h2 {
+  margin-top: 40px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+.wirecat-editorial .page-shell .ps-prose h3 {
+  margin-top: 28px;
+  font-size: 18px;
+  line-height: 1.35;
+}
+.wirecat-editorial .page-shell .ps-prose > section > * + * {
+  margin-top: 16px;
+}
+.wirecat-editorial .page-shell .ps-prose :is(h2, h3) + * {
+  margin-top: 10px;
+}
+.wirecat-editorial .page-shell .ps-prose :is(strong, b) {
+  color: var(--h-ink);
+  font-weight: 600;
+}
+.wirecat-editorial .page-shell .ps-prose :is(ul, ol) {
+  padding-left: 1.25em;
+}
+.wirecat-editorial .page-shell .ps-prose li + li {
+  margin-top: 8px;
+}
+.wirecat-editorial .page-shell .ps-prose :not(pre) > code {
+  padding: 1px 6px;
+  border: 1px solid var(--h-hairline);
+  border-radius: var(--h-r-sm);
+  background: var(--h-soft);
+  color: var(--h-ink);
+  font-size: 0.86em;
+}
+.wirecat-editorial .page-shell :is(.ps-prose, .ps-card, .ps-callout) a:not(.pill, .ps-go, .animated-text-link) {
+  color: var(--h-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--h-hairline-strong);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--h-dur) var(--h-ease);
+}
+.wirecat-editorial
+  .page-shell
+  :is(.ps-prose, .ps-card, .ps-callout)
+  a:not(.pill, .ps-go, .animated-text-link):is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+/* Side navigation between sibling pages. */
+.wirecat-editorial .page-shell .ps-nav {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+}
+.wirecat-editorial .page-shell .ps-nav > p {
+  margin-bottom: 8px;
+  color: var(--h-mute);
+  font: 500 13px / 1.4 var(--h-sans);
+}
+.wirecat-editorial .page-shell .ps-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: var(--h-r-md);
+  color: var(--h-charcoal);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    color var(--h-dur) var(--h-ease),
+    background-color var(--h-dur) var(--h-ease);
+}
+.wirecat-editorial .page-shell .ps-nav a:is(:hover, :focus-visible, [aria-current="page"]) {
+  background: var(--h-soft);
+  color: var(--h-ink);
+}
+.wirecat-editorial .page-shell .ps-nav svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* A link with a trailing arrow, as "Read more" on the home. */
+.wirecat-editorial .page-shell .ps-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  color: var(--h-ink);
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--h-dur) var(--h-ease);
+}
+.wirecat-editorial .page-shell .ps-go > svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  transition: transform var(--h-dur) var(--h-ease);
+}
+.wirecat-editorial .page-shell .ps-go:is(:hover, :focus-visible) {
+  color: var(--h-brand-ink);
+}
+.wirecat-editorial .page-shell .ps-go:is(:hover, :focus-visible) > svg {
+  transform: translateX(3px);
+}
+.wirecat-editorial .page-shell .ps-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+/* Card, callout and key/value rows. */
+.wirecat-editorial .page-shell .ps-card {
+  padding: 20px 22px;
+  border: 1px solid var(--h-hairline);
+  border-radius: var(--h-r-lg);
+  background: var(--h-canvas);
+}
+.wirecat-editorial .page-shell .ps-card > h2 {
+  margin-bottom: 8px;
+  font: 600 15px / 1.4 var(--h-sans);
+}
+.wirecat-editorial .page-shell .ps-card > p {
+  color: var(--h-body);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.wirecat-editorial .page-shell .ps-card > :is(.ps-actions, .ps-links) {
+  margin-top: 14px;
+}
+.wirecat-editorial .page-shell .ps-callout {
+  padding: 16px 18px;
+  border: 1px solid var(--h-hairline);
+  border-radius: var(--h-r-lg);
+  background: var(--h-soft);
+  color: var(--h-charcoal);
+  font-size: 15px;
+  line-height: 1.6;
+}
+/* Form fields: the pill's height, the home's 6px corner, a border that darkens on hover. */
+.wirecat-editorial .page-shell .ps-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--h-ink);
+  font: 500 14px / 1.4 var(--h-sans);
+}
+.wirecat-editorial .page-shell .ps-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--h-hairline-strong);
+  border-radius: var(--h-r-md);
+  background: var(--h-canvas);
+  color: var(--h-ink);
+  font: 400 15px / 1.4 var(--h-sans);
+  transition:
+    border-color var(--h-dur) var(--h-ease),
+    box-shadow var(--h-dur) var(--h-ease);
+}
+.wirecat-editorial .page-shell .ps-input::placeholder {
+  color: var(--h-mute);
+}
+.wirecat-editorial .page-shell .ps-input:hover {
+  border-color: var(--h-mute);
+}
+.wirecat-editorial .page-shell .ps-input:focus-visible {
+  border-color: var(--h-ink);
+  outline: 3px solid var(--h-focus);
+  outline-offset: 0;
+}
+.wirecat-editorial .page-shell .pill:disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+.wirecat-editorial .page-shell button.pill {
+  cursor: pointer;
+}
+
+@media (max-width: 1000px) {
+  .wirecat-editorial .page-shell :is(.ps-columns, .ps-columns-start) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+@media (max-width: 760px) {
+  .wirecat-editorial .page-shell .ps-wrap {
+    padding: 32px 18px 0;
+  }
+  .wirecat-editorial .page-shell .ps-title {
+    font-size: 28px;
+    line-height: 1.18;
+  }
+  .wirecat-editorial .page-shell .ps-lead {
+    font-size: 16px;
+  }
+  .wirecat-editorial .page-shell .ps-intro {
+    margin-bottom: 32px;
+  }
+  .wirecat-editorial .page-shell .ps-section > h2 {
+    font-size: 21px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wirecat-editorial .page-shell .ps-go:is(:hover, :focus-visible) > svg {
+    transform: none;
+  }
+}

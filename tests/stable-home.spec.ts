@@ -22,16 +22,10 @@ test("English home is published only at /, and English subpages stay under /en",
   expect((await request.get("/en/about")).status()).toBe(200)
 })
 
-test("demo choices and return-home navigation keep the URL clean", async ({ page }) => {
-  await page.goto("/?scenario=commitments&messenger=wa#search-playground")
-  await expect(page.locator("[data-hero-case=commitments]")).toHaveAttribute("aria-selected", "true")
-  await expect(page.locator('[data-demo-provider="wa"]')).toHaveAttribute("aria-pressed", "true")
-  await expect.poll(() => new URL(page.url()).search).toBe("")
-  expect(new URL(page.url()).hash).toBe("#search-playground")
-  await page.locator("[data-hero-case]").nth(1).click()
-  await page.locator('[data-demo-provider="tg"]').click()
-  expect(new URL(page.url()).search).toBe("")
-  await page.locator('.site-header nav a[href="/en/about"]').click()
+test("home navigation keeps the URL clean", async ({ page }) => {
+  await page.goto("/")
+  await expect(page.locator(".hub-home .hub")).toBeVisible()
+  await page.locator('.site-header nav a[href="/en/features"]').click()
   await page.locator(".site-header .site-brand").click()
   await expect(page).toHaveURL(/\/$/)
   await page.locator(".site-header .editorial-language summary").click()
@@ -41,3 +35,27 @@ test("demo choices and return-home navigation keep the URL clean", async ({ page
   await page.locator('.site-header .editorial-language .language-options a[href="/"]').click()
   await expect(page).toHaveURL(/\/$/)
 })
+
+for (const lang of ["en", "ru"] as const) {
+  test(`${lang}: each hub card lights only its own line and pulse`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(lang === "en" ? "/" : `/${lang}`)
+    const cards = page.locator(".hub-grid :is(.hub-agent, .hub-src)[data-line]")
+    await expect(cards).toHaveCount(11)
+    const lit = () =>
+      page.evaluate(() => {
+        const wide = (path: Element, base: number) => Number.parseFloat(getComputedStyle(path).strokeWidth) > base
+        const paths = [...document.querySelectorAll(".hub-lines path[data-line]")]
+        return {
+          lines: paths.filter((p) => !p.matches(".h-flow") && wide(p, 1.25)).map((p) => p.getAttribute("data-line")),
+          pulses: paths.filter((p) => p.matches(".h-flow") && wide(p, 2.25)).map((p) => p.getAttribute("data-line")),
+        }
+      })
+    for (const name of await cards.evaluateAll((all) => all.map((card) => card.getAttribute("data-line")))) {
+      await page.locator(`.hub-grid [data-line="${name}"]:is(.hub-agent, .hub-src)`).hover()
+      await expect.poll(lit).toEqual({ lines: [name], pulses: [name] })
+    }
+    await page.setViewportSize({ width: 390, height: 900 })
+    await expect(page.locator(".hub-lines").first()).toBeHidden()
+  })
+}

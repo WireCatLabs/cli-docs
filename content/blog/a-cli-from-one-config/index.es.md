@@ -4,7 +4,7 @@ description: En una semana enseñé a la plantilla de WireCat a montar un CLI en
 date: 2026-11-21
 tags: [cli, ai-agents, mcp]
 cover: ./cover.jpg
-coverAlt: "Una tarjeta pequeña sobre una mesa oscura, de la que salen hilos violetas luminosos hacia una consola grande y terminada con interruptores, cajoncitos de fichero y un candado pequeño en uno de los interruptores"
+coverAlt: "Config 3 days, 3 CLI a partir de un solo config. Una tarjeta oscura con una tabla, Líneas por CLI, primera build, y un gato de tinta con delantal azul que tira de un hilo que levanta tres bloques"
 author: viacheslav-ptsarev
 glance:
   - value: "0 líneas"

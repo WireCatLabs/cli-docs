@@ -4,7 +4,7 @@ description: The Windows installer now names its publisher. Before it installs o
 date: 2026-11-07
 tags: [release-notes, security]
 cover: ./cover.jpg
-coverAlt: "WireCat Desktop 0.5 next to the Tools page in dark mode. Google Drive's install panel stops at Checking requirements with a warning that Google Drive can't open your saved messages and notes yet, and two buttons, Not now and Install anyway."
+coverAlt: "Desktop 0.5. On light lilac paper, a screenshot of an install warning, and an ink cat in a blue apron lies stretched along the top edge"
 author: viacheslav-ptsarev
 draft: false
 ---

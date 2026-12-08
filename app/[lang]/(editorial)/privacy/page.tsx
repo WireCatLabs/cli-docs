@@ -22,7 +22,7 @@ export default async function PrivacyPage({ params }: Props) {
   const { email } = siteConfig.contacts
   const googleDisclosure = googleDisclosureFor(lang)
   return (
-    <div className="wirecat-about">
+    <>
       <StructuredData
         data={pageStructuredData({
           lang,
@@ -35,44 +35,37 @@ export default async function PrivacyPage({ params }: Props) {
           ],
         })}
       />
-      <LegalDocumentLayout lang={lang} active="privacy">
-        <header className="about-intro">
-          <h1>{words.title}</h1>
-          <p className="intro">{words.intro}</p>
-          <p>{words.updated}</p>
-        </header>
-        <article className="about-story" aria-label={words.title}>
-          {words.sections.map((section) => (
-            <section id={section.id} key={section.id}>
-              <h2>{section.title}</h2>
-              {section.paragraphs.map((text) => (
-                <p key={text}>{text}</p>
-              ))}
-            </section>
-          ))}
-          <section id="google-limited-use">
-            <h2>{googleDisclosure.title}</h2>
-            <p>{googleDisclosure.text}</p>
-            <p>
-              <a
-                href="https://developers.google.com/terms/api-services-user-data-policy"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {googleDisclosure.policy}
-              </a>
-              {" · "}
-              <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">
-                {googleDisclosure.revoke}
-              </a>
-            </p>
+      <LegalDocumentLayout lang={lang} active="privacy" title={words.title} intro={words.intro} updated={words.updated}>
+        {words.sections.map((section) => (
+          <section id={section.id} key={section.id}>
+            <h2>{section.title}</h2>
+            {section.paragraphs.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
           </section>
+        ))}
+        <section id="google-limited-use">
+          <h2>{googleDisclosure.title}</h2>
+          <p>{googleDisclosure.text}</p>
           <p>
-            {words.contact} <a href={`mailto:${email}`}>{email}</a>
+            <a
+              href="https://developers.google.com/terms/api-services-user-data-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {googleDisclosure.policy}
+            </a>
+            {" · "}
+            <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">
+              {googleDisclosure.revoke}
+            </a>
           </p>
-        </article>
+        </section>
+        <p>
+          {words.contact} <a href={`mailto:${email}`}>{email}</a>
+        </p>
       </LegalDocumentLayout>
-    </div>
+    </>
   )
 }
 

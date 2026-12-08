@@ -26,8 +26,8 @@ for (const file of readdirSync(directory, { recursive: true }).map(String)) {
 // Until ideas.apiUrl is set, production exports a 404 for every ideas route (lib/ideas/config.ts).
 const siteConfig = JSON.parse(readFileSync(new URL("../site.config.json", import.meta.url), "utf8"))
 if (!siteConfig.ideas?.apiUrl) for (const route of routes) if (/^\/ideas(?:\/|$)/.test(route)) routes.delete(route)
-// Older addresses that only forward to /ideas: the page is gone before the shell can be read.
-for (const route of ["/ideas/new", "/ideas/idea"]) routes.delete(route)
+// Older addresses that only forward elsewhere: the page is gone before the shell can be read.
+for (const route of ["/ideas/new", "/ideas/idea", "/examples"]) routes.delete(route)
 
 /** Compare stable navigation, not the language menu whose destinations follow the current page. */
 const shellLinks = (page: Page, html?: string) =>
@@ -42,7 +42,7 @@ const shellLinks = (page: Page, html?: string) =>
           : node.textContent?.replace(/\s+/g, " ").trim(),
       }))
     return {
-      header: links(".public-site-menu > a"),
+      header: links(".public-site-menu > a:not(.header-download)"),
       footer: links("footer.site a:not([data-language-switcher] a)"),
     }
   }, html)
@@ -85,8 +85,9 @@ for (const lang of ["en", "ru", "es"]) {
         await expect(installation.locator(".cmd")).toHaveCount(0)
 
         await expect(page.locator(".site-header .editorial-language summary")).toBeVisible()
-        const connect = page.locator(".site-header [data-connect]")
-        await expect(connect).toHaveCount(1)
+        const download = page.locator(".site-header .header-download")
+        await expect(download).toHaveCount(1)
+        await expect(download).toHaveAttribute("href", `/${lang}/download`)
         const theme = page.locator(".site-header .theme-switch")
         await expect(theme).toBeVisible()
         const before = await page.locator("html").getAttribute("class")
@@ -99,15 +100,15 @@ for (const lang of ["en", "ru", "es"]) {
           await menu.click()
           await expect(menu).toHaveAttribute("aria-expanded", "true")
           await expect(page.locator(".public-site-menu > a").first()).toBeVisible()
-          await expect(connect.locator(":scope > summary")).toBeVisible()
+          await expect(download).toBeVisible()
           await page.keyboard.press("Escape")
           await expect(menu).toHaveAttribute("aria-expanded", "false")
           await expect(menu).toBeFocused()
         } else {
           await expect(menu).toBeHidden()
-          await expect(connect.locator(":scope > summary")).toBeVisible()
+          await expect(page.locator(".public-site-controls .header-download")).toBeVisible()
           await expect(page.locator(".public-site-menu > a").first()).toBeVisible()
-          await expect(page.locator(".public-site-menu > a").first()).toHaveCSS("font-size", "18px")
+          await expect(page.locator(".public-site-menu > a").first()).toHaveCSS("font-size", "14px")
           if (route) {
             // Keep route-specific CSS overrides covered once per shared link component.
             // Homepage cases already exercise every matching link exhaustively.
@@ -145,4 +146,29 @@ for (const lang of ["en", "ru", "es"]) {
       })
     }
   }
+}
+
+for (const lang of ["en", "ru", "es"]) {
+  test(`${lang}: the old examples address forwards to features`, async ({ page }) => {
+    await page.goto(`/${lang}/examples`)
+    await expect(page).toHaveURL(new RegExp(`/${lang}/features$`))
+    await expect(page.locator("main h1")).toHaveCount(1)
+  })
+}
+
+for (const [lang, title] of [
+  ["en", "Page not found"],
+  ["ru", "Страница не найдена"],
+  ["es", "Página no encontrada"],
+]) {
+  test(`${lang}: an unknown address gets the 404 in its language on the page shell`, async ({ page }) => {
+    const response = await page.goto(`/${lang}/no-such-page`)
+    expect(response?.status()).toBe(404)
+    await expect(page.locator("main h1:visible")).toHaveText(title)
+    await expect(page.locator("html")).toHaveAttribute("lang", lang)
+    await expect(page.locator("header.site-header")).toHaveCount(1)
+    await expect(page.locator("footer.site")).toHaveCount(1)
+    await expect(page.locator('.site-header [data-language-switcher] a[href="/ru"]')).toHaveCount(1)
+    await expect(page.locator('a[href*="_not-found"]')).toHaveCount(0)
+  })
 }

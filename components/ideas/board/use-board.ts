@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { flushSync } from "react-dom"
 import { ideas, ideasSample, returnPath } from "@/lib/ideas"
 import { perPage } from "@/lib/ideas/api"
@@ -218,6 +218,10 @@ export function useIdeasBoard(lang: string) {
   }, [])
   const retry = useCallback(() => setAttempt((count) => count + 1), [])
 
+  // Stable arrays let the memoised sidebar skip the keystrokes in the search box.
+  const viewedList = useMemo(() => list && { ...list, ideas: list.ideas.map(view) }, [list, view])
+  const viewedAll = useMemo(() => all.map(view), [all, view])
+
   return {
     lang,
     query,
@@ -226,13 +230,13 @@ export function useIdeasBoard(lang: string) {
     setSearch: setSearchState,
     clear,
     filtered: !!(query.tool || query.status || query.tag || query.q),
-    list: list && { ...list, ideas: list.ideas.map(view) },
+    list: viewedList,
     pages: list ? Math.max(1, Math.ceil(list.total / perPage)) : 1,
     pending,
     failed,
     retry,
     tags,
-    all: all.map(view),
+    all: viewedAll,
     selected,
     select,
     merged,

@@ -1,110 +1,67 @@
-.wirecat-download {
-  background: var(--bg);
-}
-.wirecat-download .download-page {
-  padding-block: clamp(32px, 4vw, 56px) 56px;
-}
-.wirecat-download .download-intro {
-  max-width: 720px;
-  margin-bottom: 28px;
-}
-.wirecat-editorial .wirecat-download .download-page h1 {
-  margin: 0 0 14px;
-  font-size: clamp(24px, 2.4vw, 28px);
-  line-height: 1.25;
-  letter-spacing: -0.03em;
-  text-transform: none;
-}
-.wirecat-download .download-intro .intro {
-  max-width: 62ch;
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--ink);
-  text-wrap: pretty;
-}
-.wirecat-download .download-page .download-free {
-  margin: 10px 0 0;
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 650;
-}
-.wirecat-download .download-page h2 {
-  margin: 0 0 12px;
-  font-size: 19px;
-  line-height: 1.35;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
+/* biome-ignore-all lint/style/noDescendingSpecificity: Sections follow the page from top to bottom; each block is scoped by its own class. */
+/* Download: only what the shared page primitives (components/page-shell.css) do not cover. */
 .wirecat-download .download-page h3 {
-  margin: 0 0 8px;
-  font-size: 15px;
-  font-weight: 700;
+  margin: 0 0 6px;
+  font: 600 15px / 1.4 var(--h-sans);
 }
-.wirecat-download .download-page h4 {
-  margin: 20px 0 8px;
-  font-size: 15px;
-  font-weight: 700;
-}
-.wirecat-download .download-page p,
-.wirecat-download .download-page li {
+.wirecat-download .download-page :is(.ps-section, .download-latest) :is(p, li) {
   max-width: 70ch;
+  color: var(--h-body);
   font-size: 15px;
   line-height: 1.65;
-  color: var(--muted);
 }
-.wirecat-download .download-page p {
-  margin: 0 0 14px;
+.wirecat-download .download-page .ps-section p + :is(p, ol, ul, a, .docs-snippet),
+.wirecat-download .download-page .ps-section :is(ol, ul) + p {
+  margin-top: 12px;
 }
-.wirecat-download .download-page :is(ol, ul) {
-  margin: 0 0 14px;
+.wirecat-download .download-page .ps-section :is(ol, ul) {
   padding-left: 22px;
 }
+.wirecat-download .download-page li + li {
+  margin-top: 6px;
+}
 .wirecat-download .download-page :is(p, li) :is(strong, code) {
-  color: var(--ink);
+  color: var(--h-ink);
 }
 .wirecat-download .download-page code {
-  font-size: 0.9em;
+  font-size: 0.88em;
   overflow-wrap: anywhere;
 }
-.wirecat-download .download-page a:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 5px;
-}
-.wirecat-download .text-link {
-  min-height: 44px;
-  font-size: 14px;
+.wirecat-download .download-page .ps-section > h2 + p {
+  margin-top: 0;
 }
 
+/* The release for this system: one card, the primary pill and the file facts under it. */
 .wirecat-download .download-latest {
-  margin-bottom: 32px;
   padding: 22px 24px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--paper);
-  box-shadow: 0 8px 20px color-mix(in srgb, var(--ink) 4%, transparent);
+  border: 1px solid var(--h-hairline);
+  border-radius: var(--h-r-lg);
+  background: var(--h-canvas);
 }
 .wirecat-download .download-page .download-format {
-  margin: 14px 0 2px;
-  color: var(--ink);
+  margin-top: 14px;
+  color: var(--h-ink);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
 }
-.wirecat-download .download-latest .download-meta {
+.wirecat-download .download-page .download-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0 6px;
-  margin: 0;
+  color: var(--h-mute);
+  font-size: 13px;
+}
+.wirecat-download .download-meta .ps-go {
+  min-height: 0;
   font-size: 13px;
 }
 .wirecat-download .download-more {
   margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  border-top: 1px solid var(--h-hairline);
 }
 .wirecat-download .download-page .download-more > p {
-  margin-bottom: 2px;
   font-size: 13px;
 }
 /* fit-content and start: the hover underline and the click area stop at the words, not the row's edge. */
@@ -117,18 +74,19 @@
   width: fit-content;
   min-height: 44px;
   padding-block: 4px;
-  color: var(--accent);
+  color: var(--h-ink);
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 500;
   text-decoration: none;
 }
 .wirecat-download .download-file > svg {
   width: 16px;
   height: 16px;
+  color: var(--h-charcoal);
 }
 .wirecat-download .download-file-note {
   grid-column: 2;
-  color: var(--muted);
+  color: var(--h-mute);
   font-size: 13px;
   font-weight: 400;
 }
@@ -139,19 +97,15 @@
   margin: 8px 0 16px;
 }
 .wirecat-download .download-card {
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  border-top: 1px solid var(--h-hairline);
 }
-.wirecat-download .download-choose {
-  color: var(--ink);
-  font-weight: 600;
+.wirecat-download .download-page .download-choose {
+  color: var(--h-ink);
+  font-weight: 500;
 }
-.wirecat-download .download-failed .button {
-  margin-top: 6px;
-}
-
-.wirecat-download .download-other {
-  padding-top: 4px;
+.wirecat-download .download-failed .pill {
+  margin-top: 12px;
 }
 
 /* The inline script sets data-os before the first paint; without it every system is shown equally. */
@@ -169,8 +123,8 @@
 .wirecat-download[data-os="mobile"] .download-mobile {
   display: block;
 }
-.wirecat-download[data-os="mobile"] .download-mobile {
-  color: var(--ink);
+.wirecat-download[data-os="mobile"] .download-page .download-mobile {
+  color: var(--h-ink);
 }
 .wirecat-download:is([data-os="macos"], [data-os="windows"], [data-os="linux"]) .download-other {
   display: block;
@@ -181,51 +135,39 @@
   display: none;
 }
 
-.wirecat-download .download-section {
-  padding: 28px 0;
-  border-top: 1px solid var(--line);
-  scroll-margin-top: 100px;
-}
 .wirecat-download .download-top {
-  margin-bottom: 32px;
-}
-.wirecat-download .download-top .download-latest {
-  margin-bottom: 0;
+  margin-bottom: 48px;
 }
 .wirecat-download:is([data-os="macos"], [data-os="windows"], [data-os="linux"]) .download-top {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 24px 48px;
+  gap: 24px 56px;
   align-items: start;
+}
+.wirecat-download .download-other > h2 {
+  margin-bottom: 4px;
+  font-size: 20px;
 }
 .wirecat-download .download-row {
   display: grid;
   grid-template-columns: minmax(80px, 0.45fr) minmax(0, 2fr);
   gap: 16px;
   padding: 8px 0;
-}
-.wirecat-download .download-row + .download-row {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--h-hairline);
 }
 .wirecat-download .download-row h3 {
   margin: 12px 0 0;
 }
 
-.wirecat-download .download-setup-hide svg {
-  width: 18px;
-  height: 18px;
-}
+/* Earlier versions */
 .wirecat-download .download-earlier-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 24px;
 }
-.wirecat-download .download-page .download-earlier-head :is(h2, p) {
-  margin: 0;
-}
-.wirecat-download .download-earlier-head h2 {
-  margin-right: 8px;
+.wirecat-download .download-page .download-earlier-head > h2 {
+  margin: 0 8px 0 0;
 }
 .wirecat-download .download-earlier-toggle {
   display: inline-flex;
@@ -235,23 +177,21 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--accent);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 650;
+  color: var(--h-ink);
+  font: 500 15px / 1.4 var(--h-sans);
   cursor: pointer;
+  transition: color var(--h-dur) var(--h-ease);
+}
+.wirecat-download .download-earlier-toggle:hover {
+  color: var(--h-brand-ink);
 }
 .wirecat-download .download-earlier-toggle svg {
   width: 16px;
   height: 16px;
-  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--h-dur) var(--h-ease);
 }
 .wirecat-download .download-earlier-toggle[data-panel-open] svg {
   transform: rotate(180deg);
-}
-.wirecat-download .download-earlier-toggle:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 4px;
 }
 .wirecat-download .download-earlier-panel {
   overflow: hidden;
@@ -265,7 +205,7 @@
   display: none;
 }
 .wirecat-download .download-page .download-releases {
-  margin: 8px 0 0;
+  margin-top: 8px;
   padding: 0;
   list-style: none;
 }
@@ -277,12 +217,12 @@
   max-width: none;
   margin: 0;
   padding: 2px 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--h-hairline);
   font-size: 14px;
 }
 .wirecat-download .download-release-version {
-  color: var(--ink);
-  font-weight: 650;
+  color: var(--h-ink);
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 .wirecat-download .download-release-date {
@@ -297,26 +237,32 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--accent);
-  font-weight: 650;
+  color: var(--h-ink);
+  font-weight: 500;
   text-decoration: none;
 }
 
 .wirecat-download .download-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 48px;
+  gap: 0 56px;
+}
+.wirecat-download .download-pair > .ps-section:first-child {
+  padding-top: 40px;
+  border-top: 1px solid var(--h-hairline);
 }
 
 /* The shared copy blocks come from the docs, which name their colours with docs variables. */
 .wirecat-download {
-  --color-fd-border: var(--line);
-  --color-fd-card: var(--paper);
-  --color-fd-foreground: var(--ink);
-  --docs-outline: var(--line);
-  --docs-prompt-label: var(--muted);
-  --docs-accent: var(--ink);
+  --color-fd-border: var(--h-hairline);
+  --color-fd-card: var(--h-canvas);
+  --color-fd-foreground: var(--h-ink);
+  --docs-outline: var(--h-hairline);
+  --docs-prompt-label: var(--h-body);
+  --docs-accent: var(--h-ink);
 }
+
+/* AppImage setup guide, opened after the AppImage download starts. */
 .wirecat-download .download-setup {
   display: grid;
   grid-template-rows: 1fr;
@@ -327,7 +273,7 @@
   min-height: 0;
   overflow: hidden;
   padding-top: 14px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--h-hairline);
 }
 @keyframes download-setup-open {
   from {
@@ -343,108 +289,143 @@
 }
 .wirecat-download .download-page .download-setup h3 {
   margin: 4px 0 6px;
-  font-size: 15px;
 }
 .wirecat-download .download-setup-hide {
   display: inline-grid;
   place-items: center;
   flex: none;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   margin: -2px -8px 0 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--h-r-md);
   background: none;
-  color: var(--muted);
+  color: var(--h-charcoal);
   cursor: pointer;
+  transition:
+    color var(--h-dur) var(--h-ease),
+    background-color var(--h-dur) var(--h-ease);
 }
 .wirecat-download .download-setup-hide:hover {
-  background: color-mix(in srgb, var(--ink) 6%, transparent);
-  color: var(--ink);
+  background: var(--h-soft);
+  color: var(--h-ink);
 }
-.wirecat-download .download-setup-hide:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
+.wirecat-download .download-setup-hide svg {
+  width: 18px;
+  height: 18px;
 }
 .wirecat-download .download-page .download-setup :is(p, li) {
   font-size: 14px;
 }
+.wirecat-download .download-page .download-setup :is(p, ol, ul) + :is(p, ol, ul) {
+  margin-top: 8px;
+}
 .wirecat-download .download-page .download-setup-label {
-  margin: 14px 0 0;
-  color: var(--ink);
-  font-weight: 600;
+  margin-top: 14px;
+  color: var(--h-ink);
+  font-weight: 500;
 }
 .wirecat-download .download-page .download-setup-helpers {
-  margin-top: 4px;
   padding-left: 0;
   list-style: none;
 }
 .wirecat-download .download-setup-helpers a {
-  color: var(--accent);
-  font-weight: 650;
+  color: var(--h-ink);
+  font-weight: 500;
   text-decoration: none;
 }
 .wirecat-download .download-setup .docs-snippet {
   margin-block: 6px 12px;
 }
+.wirecat-download .download-setup-open {
+  margin-block: 4px 16px;
+}
 
+/* First launch: tabs underlined like the home's section links. */
 .wirecat-download .download-tabs {
   max-width: 760px;
   margin-top: 20px;
 }
 .wirecat-download .download-tablist {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--h-hairline);
 }
 .wirecat-download .download-tab {
-  min-height: 52px;
-  padding: 10px 12px;
-  border: 0;
-  border-bottom: 3px solid transparent;
+  min-height: 44px;
   margin-bottom: -1px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
   background: none;
-  color: var(--muted);
-  font: inherit;
-  font-size: 16px;
-  font-weight: 650;
+  color: var(--h-charcoal);
+  font: 500 15px / 1 var(--h-sans);
   cursor: pointer;
   transition:
-    color 160ms ease-out,
-    border-color 160ms ease-out,
-    background-color 160ms ease-out;
+    color var(--h-dur) var(--h-ease),
+    border-color var(--h-dur) var(--h-ease);
 }
 .wirecat-download .download-tab:hover {
-  color: var(--ink);
-  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  border-bottom-color: var(--h-hairline-strong);
+  color: var(--h-ink);
 }
 .wirecat-download .download-tab[aria-selected="true"] {
-  border-bottom-color: var(--accent);
-  color: var(--accent);
+  border-bottom-color: var(--h-ink);
+  color: var(--h-ink);
 }
 .wirecat-download .download-tab:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: -2px;
+  outline-offset: -3px;
 }
 .wirecat-download .download-panel {
   padding-top: 20px;
-  scroll-margin-top: 100px;
-}
-.wirecat-download .download-panel:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 4px;
+  scroll-margin-top: 24px;
 }
 .wirecat-download .download-panel[hidden] {
   display: none;
 }
-.wirecat-download .download-next {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-}
 
-.wirecat-download .download-page li + li {
-  margin-top: 6px;
+/* Screens from the app: the home's screenshot frame. */
+.wirecat-download .desktop-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 20px;
+  margin-top: 20px;
+  padding: 0;
+  list-style: none;
+}
+.wirecat-download .desktop-gallery-open {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border-color: var(--h-hairline-strong);
+  border-radius: var(--h-r-lg);
+  box-shadow: none;
+  cursor: zoom-in;
+  transition: border-color var(--h-dur) var(--h-ease);
+}
+.wirecat-download .desktop-gallery-open:is(:hover, :focus-visible) {
+  border-color: var(--h-ink);
+}
+.wirecat-download .desktop-gallery-open > svg {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  border-radius: var(--h-r-md);
+  background: color-mix(in srgb, var(--h-canvas) 88%, transparent);
+  color: var(--h-ink);
+  opacity: 0;
+  transition: opacity var(--h-dur) var(--h-ease);
+}
+.wirecat-download .desktop-gallery-open:is(:hover, :focus-visible) > svg {
+  opacity: 1;
+}
+.wirecat-download .desktop-shot figcaption {
+  color: var(--h-body);
+  font-size: 13.5px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -455,18 +436,18 @@
     animation: none;
   }
 }
-@media (width < 60rem) {
+@media (max-width: 1000px) {
   .wirecat-download:is([data-os="macos"], [data-os="windows"], [data-os="linux"]) .download-top,
   .wirecat-download .download-pair {
     grid-template-columns: minmax(0, 1fr);
   }
+  .wirecat-download .desktop-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
-@media (width < 40rem) {
+@media (max-width: 640px) {
   .wirecat-download .download-latest {
     padding: 18px;
-  }
-  .wirecat-download .download-tab {
-    font-size: 15px;
   }
   .wirecat-download .download-grid,
   .wirecat-download .download-row {
@@ -485,67 +466,8 @@
     justify-content: center;
   }
 }
-.wirecat-download .download-setup .docs-command pre {
-  white-space: pre;
-  overflow-wrap: normal;
-}
-.wirecat-download .download-setup-open {
-  margin-bottom: 16px;
-}
-.wirecat-download .desktop-gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px 24px;
-  margin: 20px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.wirecat-download .desktop-gallery-open {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  cursor: zoom-in;
-  transition:
-    box-shadow 180ms ease-out,
-    translate 180ms ease-out;
-}
-.wirecat-download .desktop-gallery-open:is(:hover, :focus-visible) {
-  translate: 0 -2px;
-}
-.wirecat-download .desktop-gallery-open:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-.wirecat-download .desktop-gallery-open > svg {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  width: 30px;
-  height: 30px;
-  padding: 7px;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  color: var(--ink);
-  opacity: 0;
-  transition: opacity 180ms ease-out;
-}
-.wirecat-download .desktop-gallery-open:is(:hover, :focus-visible) > svg {
-  opacity: 1;
-}
-@media (max-width: 900px) {
-  .wirecat-download .desktop-gallery-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 @media (max-width: 560px) {
   .wirecat-download .desktop-gallery-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .wirecat-download .desktop-gallery-open,
-  .wirecat-download .desktop-gallery-open > svg {
-    transition: none;
   }
 }

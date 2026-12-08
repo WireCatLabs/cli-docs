@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { type ReactNode, Suspense } from "react"
+import { PageColumns, PageShell } from "@/components/page-shell"
 import { i18n } from "@/lib/i18n"
 import { ideasEnabled, ideasSample } from "@/lib/ideas"
 import { ideasWords } from "@/lib/ideas/words"
@@ -42,24 +43,25 @@ export function IdeasFrame({
 }) {
   if (!ideasEnabled) notFound()
   return (
-    <div className="wirecat-blog wirecat-ideas">
-      <main id="main" className="wrap blog-page ideas-page">
-        {ideasSample && <PreviewBar lang={lang} />}
-        <Suspense>
-          <LanguageLinksKeepQuery />
-        </Suspense>
-        <SignInNotice lang={lang} />
-        {columns ? (
-          <div className="blog-columns">
-            <div className="blog-main">{children}</div>
+    <PageShell className="wirecat-blog wirecat-ideas" mainClassName="blog-page ideas-page">
+      {ideasSample && <PreviewBar lang={lang} />}
+      <Suspense>
+        <LanguageLinksKeepQuery />
+      </Suspense>
+      <SignInNotice lang={lang} />
+      {columns ? (
+        <PageColumns
+          aside={
             <aside className="blog-sidebar ideas-sidebar">
               <IdeasAside lang={lang} />
             </aside>
-          </div>
-        ) : (
-          children
-        )}
-      </main>
-    </div>
+          }
+        >
+          {children}
+        </PageColumns>
+      ) : (
+        children
+      )}
+    </PageShell>
   )
 }

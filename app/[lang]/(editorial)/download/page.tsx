@@ -6,6 +6,7 @@ import { downloadWords } from "@/lib/download"
 import { i18n } from "@/lib/i18n"
 import { pageMetadata, pageStructuredData, seoWords } from "@/lib/seo"
 import { homePath } from "@/lib/site-routes"
+import "@/components/page-shell.css"
 import "@/lib/docs-usability.css"
 import "@/lib/landing/download.css"
 
@@ -25,7 +26,8 @@ export default async function DownloadPage({ params }: Props) {
   const words = downloadWords(lang)
   const releases = await buildSnapshot()
   return (
-    <div className="wirecat-download" suppressHydrationWarning>
+    // The page-shell frame is written out here: the detect script must sit directly in the element it marks.
+    <div className="page-shell wirecat-download" suppressHydrationWarning>
       {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed string built from our own function. */}
       <script dangerouslySetInnerHTML={{ __html: detectScript }} />
       <StructuredData

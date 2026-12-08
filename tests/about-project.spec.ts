@@ -54,15 +54,18 @@ for (const lang of ["en", "ru", "es"]) {
           const max = page
             .locator(".about-tool-row")
             .filter({ has: page.locator('a[href="https://github.com/WireCatLabs/max-cli"]') })
-          await expect(max.locator(".about-tool-docs")).toHaveAttribute("href", `/${lang}/docs/max`)
-          await expect(max.locator(".about-tool-source").first()).toHaveAttribute(
-            "href",
-            "https://github.com/WireCatLabs/max-cli",
-          )
-          await expect(max.locator(".about-tool-source").last()).toHaveAttribute(
-            "href",
-            "https://www.npmjs.com/package/@wirecat/max-cli",
-          )
+          // MAX is named only on Russian pages.
+          if (lang === "ru") {
+            await expect(max.locator(".about-tool-docs")).toHaveAttribute("href", `/${lang}/docs/max`)
+            await expect(max.locator(".about-tool-source").first()).toHaveAttribute(
+              "href",
+              "https://github.com/WireCatLabs/max-cli",
+            )
+            await expect(max.locator(".about-tool-source").last()).toHaveAttribute(
+              "href",
+              "https://www.npmjs.com/package/@wirecat/max-cli",
+            )
+          } else await expect(max).toHaveCount(0)
           await expect(page.locator('.about-tool-source[href="https://github.com/WireCatLabs/wirecat"]')).toBeVisible()
         })
         await test.step("Accessibility", async () => {

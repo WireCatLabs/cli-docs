@@ -10,20 +10,16 @@ export function IdeasDown({ lang, onRetry }: { lang: string; onRetry: () => void
       <h2 id="ideas-down">{words.down}</h2>
       <p>{words.downText}</p>
       <div className="ideas-actions">
-        <button type="button" className="ideas-button" onClick={onRetry}>
+        <button type="button" className="pill pill-primary" onClick={onRetry}>
           <RotateCw aria-hidden="true" />
           {words.retry}
         </button>
-        <a className="ideas-button ideas-button-quiet" href={siteConfig.community.discord} rel="noopener noreferrer">
+        <a className="pill pill-secondary" href={siteConfig.community.discord} rel="noopener noreferrer">
           <DiscordIcon />
           Discord
         </a>
         {lang === "ru" && (
-          <a
-            className="ideas-button ideas-button-quiet"
-            href={siteConfig.community.telegramGroup}
-            rel="noopener noreferrer"
-          >
+          <a className="pill pill-secondary" href={siteConfig.community.telegramGroup} rel="noopener noreferrer">
             <TelegramIcon />
             Telegram
           </a>

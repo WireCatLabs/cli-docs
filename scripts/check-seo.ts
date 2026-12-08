@@ -37,9 +37,19 @@ export function seoProblems(out: string, origin: string, locales = ["en", "ru", 
     const noindex = /<meta[^>]+name="robots"[^>]+noindex/i.test(raw)
     // Kept out of the sitemap, so they must say noindex instead: the newsletter confirmation is reached only from its
     // email, an idea's own pages only from the ideas list. The list itself is noindex until the ideas API exists.
-    // A merged or moved docs page leaves a stub that only forwards to its new address.
-    if (/^\/(?:en|ru|es)\/docs\//.test(pathname) && /<meta[^>]+http-equiv="refresh"/i.test(raw)) {
+    // A merged or moved page (a docs page, the old examples page) leaves a stub that only forwards to its new address.
+    const refresh = /<meta[^>]+http-equiv="refresh"[^>]*>/i.exec(raw)?.[0]
+    const home = pathname === "/" || pathname === `/${lang}`
+    if (refresh && !home) {
       if (!noindex) problems.push(`${pathname}: a forwarding page must be noindex`)
+      const forward = /url=(.+)$/i.exec(attributes(refresh).content ?? "")?.[1]
+      const canonical = /<link\b[^>]*rel="canonical"[^>]*>/.exec(raw)?.[0]
+      if (forward && canonical) {
+        const target = new URL(forward.trim(), origin)
+        target.hash = ""
+        if (attributes(canonical).href !== target.href)
+          problems.push(`${pathname}: a forwarding page's canonical must name its new address`)
+      }
       continue
     }
     const keptOut = /^\/(?:en|ru|es)\/(?:newsletter\/confirm|ideas\/[\w-]+)$/.test(pathname)

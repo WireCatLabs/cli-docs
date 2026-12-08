@@ -73,7 +73,7 @@ const en: Words = {
   description:
     "Get the WireCat app for macOS, Windows or Linux. It installs, updates and checks the WireCat tools without a terminal.",
   intro:
-    "WireCat Desktop installs, updates and checks the WireCat command-line tools for you. Connect your AI agent to Telegram, MAX, WhatsApp, Zoom, Google Drive, email and notes without typing npm commands.",
+    "WireCat Desktop installs, updates and checks the WireCat command-line tools for you. Connect your AI agent to Telegram, WhatsApp, Zoom, Google Drive, email and notes without typing npm commands.",
   free: "Free and open source. Runs on your computer.",
   platforms: { macos: "macOS", windows: "Windows", linux: "Linux" },
   downloadFor: { macos: "Download for macOS", windows: "Download for Windows", linux: "Download for Linux" },
@@ -377,7 +377,7 @@ const es: Words = {
   description:
     "La aplicación WireCat para macOS, Windows y Linux. Instala, actualiza y comprueba las herramientas de WireCat sin terminal.",
   intro:
-    "WireCat Desktop instala, actualiza y comprueba por ti las herramientas de línea de comandos de WireCat. Conecta tu agente de IA a Telegram, MAX, WhatsApp, Zoom, Google Drive, el correo y tus notas sin escribir comandos de npm.",
+    "WireCat Desktop instala, actualiza y comprueba por ti las herramientas de línea de comandos de WireCat. Conecta tu agente de IA a Telegram, WhatsApp, Zoom, Google Drive, el correo y tus notas sin escribir comandos de npm.",
   free: "Gratis y de código abierto. Funciona en tu ordenador.",
   platforms: { macos: "macOS", windows: "Windows", linux: "Linux" },
   downloadFor: { macos: "Descargar para macOS", windows: "Descargar para Windows", linux: "Descargar para Linux" },

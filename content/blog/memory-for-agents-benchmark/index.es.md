@@ -4,7 +4,7 @@ description: "Motores de memoria de terceros, WireCat Memo y una simple carpeta 
 date: 2026-11-12
 tags: [ai-agents, benchmarks, search]
 cover: ./cover.jpg
-coverAlt: "Cinco formas de guardar registros sobre una mesa oscura: un fichero de madera, una caja gris sellada, un corcho con hilo rojo, una libreta negra y una carpeta de cartón sencilla en el centro. Delante de cada una hay un montón de tarjetas de preguntas con una marca verde, y los montones más altos son los de la carpeta y el fichero."
+coverAlt: "Memory 50/50, archivos normales, igual que Memo. Una tarjeta oscura con una tabla, OpenClaw, el set más difícil de 50, y un gato de tinta con delantal azul que duerme sobre una carpeta de papel"
 author: viacheslav-ptsarev
 draft: false
 ---

@@ -1,4 +1,6 @@
 import { Archive, ArrowRight, Rss, Tags, UserRound } from "lucide-react"
+import { ViewTransition } from "react"
+import { PageIntro } from "@/components/page-shell"
 import { type BlogPost, blogAuthor, blogPath, blogTag } from "@/lib/blog"
 import { blogWords } from "@/lib/blog-words"
 import { AuthorCard } from "./blog-author"
@@ -58,29 +60,31 @@ export function BlogList({
   )
   return (
     <BlogLayout className="blog-index" aside={posts.length ? aside : undefined}>
-      <header className="blog-masthead">
-        <div>
-          <h1>{title}</h1>
-          <p className="blog-standfirst">{intro}</p>
-        </div>
+      <div className="blog-masthead">
+        <PageIntro title={title} lead={intro} />
         {posts.length > 0 && <BlogListSearch lang={lang} total={posts.length} />}
-      </header>
-      <TopicNav lang={lang} active={activeTag} />
+      </div>
+      {/* A topic is its own page, so the pills and the list are new nodes: the browser crossfades the pair. */}
+      <ViewTransition name="blog-topics" share="blog-pills" default="none">
+        <TopicNav lang={lang} active={activeTag} />
+      </ViewTransition>
       {posts.length ? (
         <>
-          <ol className={featured ? "blog-list blog-list-featured" : "blog-list"}>
-            {posts.map((post, index) => (
-              <li key={post.url} data-search={searchText(lang, post)}>
-                <PostCard lang={lang} post={post} variant={featured && index === 0 ? "lead" : "default"} />
-              </li>
-            ))}
-          </ol>
+          <ViewTransition name="blog-posts" share="blog-swap" default="none">
+            <ol className={featured ? "blog-list blog-list-featured" : "blog-list"}>
+              {posts.map((post, index) => (
+                <li key={post.url} data-search={searchText(lang, post)}>
+                  <PostCard lang={lang} post={post} variant={featured && index === 0 ? "lead" : "default"} />
+                </li>
+              ))}
+            </ol>
+          </ViewTransition>
           {!activeTag && <SeriesShelf lang={lang} posts={posts} />}
         </>
       ) : (
         <section className="blog-empty" aria-label={words.all}>
           <p>{words.empty}</p>
-          <a className="animated-text-link text-link" href={blogPath(lang, "rss.xml")}>
+          <a className="animated-text-link ps-go" href={blogPath(lang, "rss.xml")}>
             <span className="link-label">{words.rss}</span>
             <ArrowRight aria-hidden="true" />
           </a>

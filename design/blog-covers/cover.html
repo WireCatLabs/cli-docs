@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Onest; src: url("../../public/fonts/gNMKW3F-SZuj7xmf-HY.woff2") format("woff2"); font-weight: 400 900; }
+  @font-face { font-family: Onest; src: url("../../public/fonts/gNMKW3F-SZuj7xnx-HY6EQ.woff2") format("woff2"); font-weight: 400 900; unicode-range: U+2190-2199; }
+  @font-face { font-family: Inter; src: url("../../public/fonts/docs-inter/inter-latin.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "JetBrains Mono"; src: url("../../public/fonts/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2") format("woff2"); font-weight: 100 800; }
+  @font-face { font-family: "JetBrains Mono"; src: url("../../public/fonts/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2") format("woff2"); font-weight: 100 800; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  html, body { margin: 0; }
+  body {
+    --sky: #8fa3c4; --accent: #2f37d9; --ink: #1c1b19;
+    width: 1600px; height: 900px; overflow: hidden; position: relative; color: var(--ink);
+    font-family: "Onest", system-ui, sans-serif;
+    background: linear-gradient(to bottom, var(--sky) 0%, color-mix(in srgb, var(--sky) 45%, #f6efe2) 18%, #f6efe2 52%), #f6efe2;
+  }
+  body.indigo { --sky: #26318f; }
+  body.bluegrey { --sky: #8fa3c4; }
+  body.warm { --sky: #f2a77c; --accent: #c2501f; }
+  body.lilac { --sky: #b49ce6; --accent: #6b4fc8; }
+  body.greengrey { --sky: #a7b8a3; --accent: #3f6b4a; }
+  .brand { position: absolute; left: 88px; top: 84px; display: flex; align-items: center; gap: 16px; font-size: 40px; font-weight: 700; }
+  body.indigo .brand { color: #fff; }
+  .brand svg { width: 58px; height: 58px; }
+  .title { position: absolute; left: 88px; top: 430px; line-height: 1; max-width: 640px; }
+  .word { font-size: 84px; font-weight: 700; white-space: nowrap; }
+  .num { font-size: 190px; font-weight: 700; color: var(--accent); margin-top: 14px; letter-spacing: -4px; white-space: nowrap; }
+  .sub { font-size: 34px; font-weight: 500; margin-top: 18px; color: #4a4741; white-space: nowrap; }
+  .card {
+    position: absolute; left: 760px; width: 760px; border-radius: 20px; background: #15161d; color: #e9e9ee;
+    box-shadow: 0 24px 60px rgba(28, 27, 25, .28); font-family: "Inter", system-ui, sans-serif; overflow: hidden;
+  }
+  .bar { display: flex; align-items: center; gap: 10px; padding: 18px 24px; border-bottom: 1px solid #2a2c38; font-size: 22px; color: #9aa0b4; }
+  .bar i { width: 14px; height: 14px; border-radius: 50%; background: #3a3d4c; display: inline-block; }
+  .bar span { margin-left: 10px; white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; font-size: 30px; font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-weight: 500; font-size: 22px; color: #8d93a8; padding: 18px 28px 8px; white-space: nowrap; }
+  td { padding: 14px 28px; border-top: 1px solid #23252f; white-space: nowrap; }
+  td.n, th.n { text-align: right; }
+  tr.hit td { color: #fff; background: color-mix(in srgb, var(--accent) 30%, #15161d); }
+  pre { margin: 0; padding: 22px 28px 26px; font: 24px/1.55 "JetBrains Mono", monospace; color: #c9ccd8; white-space: pre; }
+  pre b { font-weight: 400; color: #fff; }
+  pre b::before { content: "$ "; color: color-mix(in srgb, var(--accent) 55%, #fff); }
+  .shot { position: absolute; left: 600px; width: 920px; border: 2px solid #cbbcef; border-radius: 22px; box-shadow: 0 24px 60px rgba(28, 27, 25, .3); overflow: hidden; }
+  .shot img { display: block; width: 100%; }
+  .art { position: absolute; pointer-events: none; }
+</style>
+</head>
+<body>
+  <div class="brand">
+    <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#2f37d9"/><path d="M7.25 22.25 V9.75 l5 5 3.75 -5 3.75 5 5 -5 v12.5" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    WireCat
+  </div>
+  <div class="title"><div class="word" id="word"></div><div class="num" id="num"></div><div class="sub" id="sub"></div></div>
+  <div id="artefact"></div>
+  <img class="art" id="art" src="">
+</body>
+</html>

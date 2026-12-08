@@ -4,7 +4,7 @@ description: "In Linear the agent creates issues with a due date and a milestone
 date: 2026-12-08
 tags: [release-notes, ai-agents]
 cover: ./cover.jpg
-coverAlt: "Three stacks on a dark table: cards under a brass binder clip, a sheet of paper with translucent tracing paper on top, and a bundle of small notes tied with violet thread, with a brass fountain pen lying in front"
+coverAlt: "Linear 0.9.0. On light lilac paper, a terminal with Linear, Notion and Slack commands, and an ink cat in a blue apron lies stretched along the top edge"
 author: viacheslav-ptsarev
 draft: false
 ---

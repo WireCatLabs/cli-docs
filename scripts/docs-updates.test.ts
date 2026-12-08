@@ -190,10 +190,7 @@ describe("site commands against the newest npm release", () => {
     writeFileSync(join(root, "content/docs/zm/guide.md"), pages)
     for (const lang of ["en", "ru", "es"]) {
       writeFileSync(join(root, `lib/landing/${lang}.json`), JSON.stringify({ sessions: [], maxSessions: [] }))
-      writeFileSync(
-        join(root, `lib/editorial/${lang}.json`),
-        JSON.stringify({ home: html, features: "", examples: "" }),
-      )
+      writeFileSync(join(root, `lib/editorial/${lang}.json`), JSON.stringify({ home: html, features: "" }))
     }
     return root
   }

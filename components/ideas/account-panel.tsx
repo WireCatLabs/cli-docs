@@ -25,7 +25,7 @@ export function AccountPanel({ lang }: { lang: string }) {
         <h1 id="account-title" tabIndex={-1} ref={(heading) => heading?.focus()}>
           {account.done}
         </h1>
-        <Link className="ideas-button ideas-button-quiet" href={ideasPath(lang)}>
+        <Link className="pill pill-secondary" href={ideasPath(lang)}>
           {account.browse}
         </Link>
       </section>
@@ -37,7 +37,7 @@ export function AccountPanel({ lang }: { lang: string }) {
       {member === null && (
         <>
           <p>{account.signInFirst}</p>
-          <Link className="ideas-button" href={signInHref(lang, ideasPath(lang, "account"))}>
+          <Link className="pill pill-primary" href={signInHref(lang, ideasPath(lang, "account"))}>
             {account.signInAction}
           </Link>
         </>
@@ -70,7 +70,7 @@ function Identity({ lang, member }: { lang: string; member: Member }) {
           {words.account.signedInAs} {maskEmail(member.email)}
         </p>
       </div>
-      <button type="button" className="ideas-button ideas-button-quiet" onClick={signOut}>
+      <button type="button" className="pill pill-secondary" onClick={signOut}>
         {words.signIn.signOut}
       </button>
       {failure && (
@@ -145,10 +145,15 @@ function DeleteAccount({ lang, onDeleted }: { lang: string; onDeleted: () => voi
           <h2 id="account-confirm">{account.confirm}</h2>
           <p>{account.confirmText}</p>
           <div className="ideas-actions">
-            <button type="button" className="ideas-button ideas-button-danger" disabled={deleting} onClick={remove}>
+            <button
+              type="button"
+              className="pill pill-primary ideas-danger-button"
+              disabled={deleting}
+              onClick={remove}
+            >
               {deleting ? account.deleting : account.yes}
             </button>
-            <button type="button" className="ideas-button ideas-button-quiet" onClick={() => setConfirming(false)}>
+            <button type="button" className="pill pill-secondary" onClick={() => setConfirming(false)}>
               {account.no}
             </button>
           </div>

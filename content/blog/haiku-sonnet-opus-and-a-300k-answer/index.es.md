@@ -4,7 +4,7 @@ description: "3 modelos de Claude responden las mismas 50 preguntas de LifeBench
 date: 2026-11-29
 tags: [ai-agents, benchmarks, mcp]
 cover: ./cover.jpg
-coverAlt: "Tres lupas de distinto tamaño sobre una mesa oscura, una pequeña, una mediana y una grande. Una cinta de papel muy larga, llena de líneas grises, se desenrolla en rizos por toda la mesa, y la lupa más pequeña está justo encima de ella."
+coverAlt: "Bug 300,000, caracteres en una respuesta. Una tarjeta oscura con una tabla, Correctas de 50 y precio de lista, y un gato de tinta con delantal azul que persigue a un ratón que corre con una bandera roja"
 author: viacheslav-ptsarev
 draft: false
 ---

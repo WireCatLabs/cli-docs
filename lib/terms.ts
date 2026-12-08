@@ -23,7 +23,7 @@ export const termsCopy: Record<
         title: "Your accounts and permissions",
         paragraphs: [
           "Connect only accounts and data you are authorized to use. You remain responsible for following the connected service’s terms, your organization’s rules and applicable law. Do not use the tools to bypass access controls, obtain unauthorized data or harm others.",
-          "Google access requires your browser consent. Gmail access through WireCat’s Google app also needs your browser consent, and mail sends or changes mail only when you, or an agent you connected, give the command. Selected folders control local ingestion; they do not narrow the account-wide OAuth permission. Zoom access requires your approval of the WireCat CLI app on Zoom’s consent screen. Microsoft access requires your approval of WireCat’s app on Microsoft’s consent screen, and a work or school administrator may restrict it. Remote writes require the relevant permission and an explicit command. Review commands, account profiles and agent permissions before allowing changes.",
+          "Google access requires your browser consent. Gmail access through WireCat’s Google app also needs your browser consent, and mail sends or changes mail only when you, or an agent you connected, give the command. Selected folders control local ingestion. They do not narrow the account-wide OAuth permission. Zoom access requires your approval of the WireCat CLI app on Zoom’s consent screen. Microsoft access requires your approval of WireCat’s app on Microsoft’s consent screen, and a work or school administrator may restrict it. Remote writes require the relevant permission and an explicit command. Review commands, account profiles and agent permissions before allowing changes.",
           "Mail, calendars, files and meetings stay at the provider that holds them, such as Microsoft, Google, Zoom or an IMAP mail service. Using them through WireCat tools must follow each provider’s terms, including its limits on automated access and on sending mail. A provider can limit, refuse or end access, and the tools connect to it as is, without any promise that it keeps allowing this. Send mail only as you are allowed to. The same applies to any service WireCat connects later.",
         ],
       },
@@ -47,7 +47,7 @@ export const termsCopy: Record<
         id: "license",
         title: "Software license and limitations",
         paragraphs: [
-          "Each repository’s software license governs copying, modification and redistribution; these website terms do not replace it. The tools are provided under those licenses, including their warranty and liability provisions. Keep backups and test important workflows on a small scope first.",
+          "Each repository’s software license governs copying, modification and redistribution. These website terms do not replace it. The tools are provided under those licenses, including their warranty and liability provisions. Keep backups and test important workflows on a small scope first.",
           "These terms do not exclude rights or liabilities that applicable law does not allow to be excluded. They do not promise the accuracy of imported content or AI output, uninterrupted operation or recovery of data after deletion.",
         ],
       },
@@ -55,7 +55,7 @@ export const termsCopy: Record<
         id: "stopping",
         title: "Stopping use and changes",
         paragraphs: [
-          "You can stop using the website or tools at any time. End each profile’s session and revoke the application in your Google Account, remove the WireCat app in your Microsoft account, or remove the WireCat CLI app in the Zoom App Marketplace, if you want to disconnect; remove local data separately. See the Privacy Policy for the data-handling details.",
+          "You can stop using the website or tools at any time. End each profile’s session and revoke the application in your Google Account, remove the WireCat app in your Microsoft account, or remove the WireCat CLI app in the Zoom App Marketplace, if you want to disconnect. Remove local data separately. See the Privacy Policy for the data-handling details.",
           "We update this page when these terms change and show the date above. Software versions and connected providers can change independently. Review the current terms before enabling a new integration.",
         ],
       },
@@ -72,7 +72,7 @@ export const termsCopy: Record<
         id: "project",
         title: "Проект",
         paragraphs: [
-          "WireCat — независимый проект с открытым исходным кодом, который поддерживает его автор. Эти условия охватывают wirecat.dev и инструменты WireCat, включая WireCat Drive, gcal для Google Календаря, zm — приложение WireCat CLI для Zoom — и mail для почты. WireCat не связан с Google, Microsoft, Zoom или другими подключаемыми сервисами и не утверждает, что они одобряют проект.",
+          "WireCat является независимым проектом с открытым исходным кодом, который поддерживает его автор. Эти условия охватывают wirecat.dev и инструменты WireCat, включая WireCat Drive, gcal для Google Календаря, zm (приложение WireCat CLI для Zoom) и mail для почты. WireCat не связан с Google, Microsoft, Zoom или другими подключаемыми сервисами и не утверждает, что они одобряют проект.",
         ],
       },
       {
@@ -104,7 +104,7 @@ export const termsCopy: Record<
         id: "license",
         title: "Лицензия и ограничения",
         paragraphs: [
-          "Копирование, изменение и распространение регулирует лицензия каждого репозитория; условия сайта ее не заменяют. Инструменты предоставляются по этим лицензиям, включая положения о гарантиях и ответственности. Делайте резервные копии и сначала проверяйте важные сценарии на небольшом объеме данных.",
+          "Копирование, изменение и распространение регулирует лицензия каждого репозитория. Условия сайта ее не заменяют. Инструменты предоставляются по этим лицензиям, включая положения о гарантиях и ответственности. Делайте резервные копии и сначала проверяйте важные сценарии на небольшом объеме данных.",
           "Эти условия не исключают права или ответственность, которые нельзя исключить по применимому закону. Они не обещают точность импортированного содержимого или ИИ-ответов, непрерывную работу или восстановление данных после удаления.",
         ],
       },
@@ -112,7 +112,7 @@ export const termsCopy: Record<
         id: "stopping",
         title: "Прекращение использования и изменения",
         paragraphs: [
-          "Вы можете прекратить использование сайта и инструментов в любой момент. Для отключения завершите сессию каждого профиля и отзовите доступ приложения в аккаунте Google, удалите приложение WireCat в аккаунте Microsoft или удалите приложение WireCat CLI в Zoom App Marketplace; локальные данные удаляются отдельно. Подробности обработки данных приведены в политике конфиденциальности.",
+          "Вы можете прекратить использование сайта и инструментов в любой момент. Для отключения завершите сессию каждого профиля и отзовите доступ приложения в аккаунте Google, удалите приложение WireCat в аккаунте Microsoft или удалите приложение WireCat CLI в Zoom App Marketplace. Локальные данные удаляются отдельно. Подробности обработки данных приведены в политике конфиденциальности.",
           "При изменении условий мы обновляем страницу и дату выше. Версии программ и подключенные провайдеры могут меняться независимо. Прочитайте действующие условия перед включением новой интеграции.",
         ],
       },
@@ -161,7 +161,7 @@ export const termsCopy: Record<
         id: "license",
         title: "Licencia y limitaciones",
         paragraphs: [
-          "La licencia de cada repositorio rige la copia, modificación y redistribución; estos términos del sitio no la sustituyen. Las herramientas se proporcionan bajo esas licencias, incluidas sus disposiciones de garantía y responsabilidad. Mantén copias de seguridad y prueba los flujos importantes con un conjunto pequeño de datos.",
+          "La licencia de cada repositorio rige la copia, modificación y redistribución. Estos términos del sitio no la sustituyen. Las herramientas se proporcionan bajo esas licencias, incluidas sus disposiciones de garantía y responsabilidad. Mantén copias de seguridad y prueba los flujos importantes con un conjunto pequeño de datos.",
           "Estos términos no excluyen derechos ni responsabilidades que la ley aplicable no permita excluir. No prometen la exactitud del contenido importado o de los resultados de IA, un funcionamiento ininterrumpido ni la recuperación de datos eliminados.",
         ],
       },
@@ -169,7 +169,7 @@ export const termsCopy: Record<
         id: "stopping",
         title: "Dejar de usar el servicio y cambios",
         paragraphs: [
-          "Puedes dejar de usar el sitio o las herramientas en cualquier momento. Cierra la sesión de cada perfil y revoca la aplicación en tu cuenta de Google, elimina la aplicación de WireCat en tu cuenta de Microsoft o elimina la aplicación WireCat CLI en Zoom App Marketplace, para desconectarla; elimina los datos locales por separado. Consulta la Política de privacidad para los detalles del tratamiento de datos.",
+          "Puedes dejar de usar el sitio o las herramientas en cualquier momento. Cierra la sesión de cada perfil y revoca la aplicación en tu cuenta de Google, elimina la aplicación de WireCat en tu cuenta de Microsoft o elimina la aplicación WireCat CLI en Zoom App Marketplace, para desconectarla. Elimina los datos locales por separado. Consulta la Política de privacidad para los detalles del tratamiento de datos.",
           "Actualizamos esta página cuando cambian los términos y mostramos la fecha arriba. Las versiones del software y los proveedores conectados pueden cambiar de forma independiente. Revisa los términos actuales antes de activar una nueva integración.",
         ],
       },

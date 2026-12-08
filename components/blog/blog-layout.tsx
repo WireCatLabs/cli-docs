@@ -1,8 +1,10 @@
 import type { ReactNode } from "react"
+import { PageColumns, PageShell } from "@/components/page-shell"
 
 /**
- * The blog's page frame: a main column and a sidebar that stacks under it on small screens. `margin` holds
- * what sits in the page margin on very wide screens only (the post's contents), so it never narrows the text.
+ * The blog's page frame: the shared page shell with a sidebar that stacks under the main column on small screens.
+ * `margin` holds what sits in the page margin on very wide screens only (the post's contents), so it never narrows
+ * the text.
  */
 export function BlogLayout({
   children,
@@ -16,15 +18,10 @@ export function BlogLayout({
   className?: string
 }) {
   return (
-    <div className="wirecat-blog">
-      <main id="main" className={["wrap blog-page", className].filter(Boolean).join(" ")}>
-        {margin && <div className="blog-margin">{margin}</div>}
-        <div className={aside ? "blog-columns" : undefined}>
-          <div className="blog-main">{children}</div>
-          {aside && <aside className="blog-sidebar">{aside}</aside>}
-        </div>
-      </main>
-    </div>
+    <PageShell className="wirecat-blog" mainClassName={["blog-page", className].filter(Boolean).join(" ")}>
+      {margin && <div className="blog-margin">{margin}</div>}
+      {aside ? <PageColumns aside={<aside className="blog-sidebar">{aside}</aside>}>{children}</PageColumns> : children}
+    </PageShell>
   )
 }
 

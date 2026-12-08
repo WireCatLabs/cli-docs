@@ -39,7 +39,7 @@ export function NewsletterConfirm({ lang, apiUrl, blogHref }: { lang: string; ap
 
   if (token === undefined) return null
   return (
-    <div className="blog-confirm">
+    <div className="ps-prose blog-confirm">
       {!token ? (
         <p role="status">{words.missing}</p>
       ) : state === "sending" ? (
@@ -47,7 +47,7 @@ export function NewsletterConfirm({ lang, apiUrl, blogHref }: { lang: string; ap
       ) : state === "failed" ? (
         <>
           <p role="alert">{words.failed}</p>
-          <button type="button" onClick={() => confirm(token)}>
+          <button className="pill pill-primary" type="button" onClick={() => confirm(token)}>
             {words.submit}
           </button>
         </>

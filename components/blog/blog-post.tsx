@@ -99,8 +99,8 @@ export function BlogPostPage({ lang, post }: { lang: string; post: BlogPost }) {
         </ol>
       </nav>
       <header className="blog-post-head">
-        <h1>{post.title}</h1>
-        <p className="blog-standfirst">{post.description}</p>
+        <h1 className="ps-title">{post.title}</h1>
+        <p className="ps-lead">{post.description}</p>
         <div className="blog-post-meta">
           <AuthorByline lang={lang} id={post.author} />
           <BlogMeta lang={lang} post={post} />
@@ -168,8 +168,13 @@ export function BlogPostPage({ lang, post }: { lang: string; post: BlogPost }) {
           </nav>
         )}
         {discussion && (
-          <a className="blog-action" href={discussion.href} target="_blank" rel="noopener noreferrer">
-            <MessagesSquare aria-hidden="true" />
+          <a
+            className="pill pill-secondary blog-discussion"
+            href={discussion.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MessagesSquare aria-hidden="true" size={16} />
             {discussion.label}
           </a>
         )}

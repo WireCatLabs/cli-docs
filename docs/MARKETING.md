@@ -21,23 +21,28 @@ WireCat делает две вещи: копирует данные из зак�
 - RU: Всё, что вы сказали — под рукой у агента.
 - ES: Todo lo que has dicho. Listo para tu agente.
 
-Сначала конкретные мессенджеры (Telegram, WhatsApp; MAX — только для русскоязычных читателей вверху
-страницы), затем почта, встречи, документы, календарь и заметки. «Личный контекст» — только в
-объяснениях, не в заголовке и не как название категории. Позиционирование — в
+Сначала конкретные мессенджеры (Telegram, WhatsApp), затем почта, встречи, документы, календарь и заметки.
+«Личный контекст» — только в объяснениях, не в заголовке и не как название категории. Позиционирование — в
 [PRODUCT.md](../PRODUCT.md).
+
+MAX называем только на русских страницах сайта: главная, возможности, списки инструментов и выбор
+инструмента. На английских и испанских страницах нет ни названия MAX, ни логотипа, ни команд `max` (владелец,
+2026-12-08). Документация MAX остается на всех языках.
 
 ## Прежний вариант — 2026-10-09
 
-Главная страница: компактная редакционная композиция с белым блоком результатов.
-Заголовки:
+Главная страница (дизайн h1-hub, одобрен владельцем 2026-12-08): схема "агент, wcat search all, источники" в
+первом экране, три вопроса с одним разобранным ответом, путь данных, два снимка Desktop, инструменты по группам,
+блок старта с выбором инструмента и ссылки на возможности и первые задачи. Прежняя главная сохранена в
+`design/homepage-archive/2026-12-live/`. Заголовки:
 
-- EN: Memory for your messages. Context for your agent.
-- RU: Память для ваших сообщений. Контекст для вашего агента.
-- ES: Memoria para tus mensajes. Contexto para tu agente.
+- EN: Memory for your agent. Connect all your chats, mail and meetings, then find anything.
+- RU: Память для вашего агента. Подключите все чаты, почту, встречи и найдите все.
+- ES: Memoria para tu agente. Conecta todos tus chats, correo y reuniones y encuéntralo todo.
 
-Главное действие — подключить собственного ИИ-агента к tg/max. Почта через собственный инструмент mail и
+Главное действие: скачать WireCat Desktop или подключить собственного ИИ-агента через терминал. Почта через собственный инструмент mail и
 Markdown/Obsidian могут участвовать в процессе через агента; это не отдельные продукты WireCat.
-Публичные возможности и примеры — отдельные локализованные страницы. Студия и варианты остаются
+Возможности — отдельная локализованная страница; страница примеров удалена (владелец, 2026-12-08), `/examples` ведет на возможности. Студия и варианты остаются
 частными страницами для локального просмотра. Текущий исходник: `lib/editorial/`; все прошлые идеи
 сохранены в `design/` и [индексе ссылок](../design/homepage-chat-treatments/DESIGN-LINKS.md).
 
@@ -134,13 +139,13 @@ Markdown/Obsidian могут участвовать в процессе чере
 
    Identifica dónde hace falta tu decisión, quién espera respuesta y qué se ha acordado. Convierte las preguntas abiertas en un plan claro.
 
-Текущий испанский hero: **Deja de buscar. Solo pregunta.** Короткая версия подчёркивает действие; подключение агента объясняется рядом в подзаголовке.
+Прежний испанский hero: **Deja de buscar. Solo pregunta.** Текущий заголовок указан в начале файла.
 
 
 ## Полный Bot API
 
 - **RU:** Все методы Bot API. Все методы официальных Bot API Telegram и MAX доступны через CLI — вместе с удобными командами для сообщений, файлов и управления чатами.
-- **EN:** All Bot API methods. Every method of the official Telegram and MAX Bot APIs is exposed through the CLI, alongside simple commands for messages, files and chat administration.
-- **ES:** Todos los métodos de la Bot API. Todos los métodos de las Bot API oficiales de Telegram y MAX están disponibles desde la CLI, junto con comandos sencillos para mensajes, archivos y administración de chats.
+- **EN:** All Bot API methods. Every method of the official Telegram Bot API is exposed through the CLI, alongside simple commands for messages, files and chat administration.
+- **ES:** Todos los métodos de la Bot API. Todos los métodos de la Bot API oficial de Telegram están disponibles desde la CLI, junto con comandos sencillos para mensajes, archivos y administración de chats.
 
 Покрытие относится к нативному интерфейсу `tg bot api` / `max bot api`. MCP предоставляет отдельные инструменты для типичных задач. Доступность операций определяется провайдером; полного live-прогона всех методов не заявляем. Текст соответствует опубликованным Telegram CLI 0.25.0 и MAX CLI 0.25.0; общий guide указывает эти минимальные версии.

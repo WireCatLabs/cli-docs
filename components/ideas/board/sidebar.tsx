@@ -1,6 +1,7 @@
 "use client"
 
 import { Mail, Map as MapIcon, Signpost, Tags } from "lucide-react"
+import { memo } from "react"
 import { BlogWidget } from "@/components/blog/blog-layout"
 import { DiscordIcon, GitHubIcon, TelegramIcon } from "@/components/brand-icons"
 import { ideaPath, issuesUrl } from "@/lib/ideas"
@@ -11,6 +12,8 @@ import siteConfig from "@/site.config.json"
 import { StatusIcon } from "../status-label"
 import type { Board } from "./use-board"
 
+type SidebarBoard = Pick<Board, "lang" | "all" | "tags" | "query" | "select" | "setQuery">
+
 const lanes: { status: IdeaStatus; key: "in_progress" | "planned" | "done" }[] = [
   { status: "in_progress", key: "in_progress" },
   { status: "planned", key: "planned" },
@@ -18,7 +21,7 @@ const lanes: { status: IdeaStatus; key: "in_progress" | "planned" | "done" }[] =
 ]
 
 /** Shipped ideas newest first, the rest by votes; three each, with a link to the whole status. */
-function Roadmap({ board }: { board: Board }) {
+function Roadmap({ board }: { board: SidebarBoard }) {
   const words = boardWords(board.lang)
   return (
     <BlogWidget title={words.roadmapTitle} icon={<MapIcon aria-hidden="true" />} className="ideas-roadmap">
@@ -69,7 +72,7 @@ function Roadmap({ board }: { board: Board }) {
   )
 }
 
-function TagFilter({ board }: { board: Board }) {
+function TagFilter({ board }: { board: SidebarBoard }) {
   const words = boardWords(board.lang)
   if (!board.tags.length) return null
   const count = (slug: string) => board.all.filter((idea) => idea.tags.some((tag) => tag.slug === slug)).length
@@ -98,7 +101,7 @@ function TagFilter({ board }: { board: Board }) {
   )
 }
 
-export function IdeasSidebar({ board }: { board: Board }) {
+export const IdeasSidebar = memo(function IdeasSidebar(board: SidebarBoard) {
   const words = ideasWords(board.lang)
   const own = boardWords(board.lang)
   return (
@@ -136,4 +139,4 @@ export function IdeasSidebar({ board }: { board: Board }) {
       </p>
     </>
   )
-}
+})

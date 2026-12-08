@@ -4,7 +4,7 @@ description: "Beeline finds a call by its title and a participant's name, and Bi
 date: 2026-12-12
 tags: [release-notes, search]
 cover: ./cover.jpg
-coverAlt: "A dark WireCat card with the word Calls and the word find in light blue, next to a terminal window with three b24 commands: the list of employees, a search of one employee's calls on the portal over 5 days, and copying one call."
+coverAlt: "Calls find. On light lilac paper, a terminal with call search commands, and an ink cat in a blue apron hangs from the bottom edge"
 author: viacheslav-ptsarev
 draft: false
 ---

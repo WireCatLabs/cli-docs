@@ -4,7 +4,7 @@ description: Modo WAL, busy_timeout, sin caídas ni errores de disco, y aun así
 date: 2026-11-09
 tags: [cli]
 cover: ./cover.jpg
-coverAlt: "Un candado de latón abierto con el cuerpo de vidrio ahumado, dentro unas láminas de vidrio agrietadas y desplazadas, un alfiler de costura que apenas roza su lado, junto a un frasco vacío y otro que se deshace en polvo"
+coverAlt: "SQLite 6 GB, una base rota por una línea. Una tarjeta oscura con una terminal, Una línea y luego una base rota, y un gato de tinta con delantal azul que mira asustado un frasco agrietado mientras dos ratones se escabullen"
 author: viacheslav-ptsarev
 draft: false
 ---

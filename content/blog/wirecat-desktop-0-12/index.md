@@ -4,7 +4,7 @@ description: "Tell WireCat once who you are and which company is yours, and ever
 date: 2026-12-03
 tags: [release-notes, search]
 cover: ./cover.jpg
-coverAlt: "The WireCat Desktop 0.12 card next to a company page in dark mode: the company is merged from 3 sources, and its merge has an Undo merge button."
+coverAlt: "Desktop 0.12. On light lilac paper, a screenshot of the Your data page, and an ink cat in a blue apron sits on the top edge, tail hanging down"
 author: viacheslav-ptsarev
 draft: false
 ---

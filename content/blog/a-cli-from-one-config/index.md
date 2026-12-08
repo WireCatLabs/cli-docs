@@ -4,7 +4,7 @@ description: In a week I taught the WireCat template to build a whole CLI from o
 date: 2026-11-21
 tags: [cli, ai-agents, mcp]
 cover: ./cover.jpg
-coverAlt: "A small card on a dark table, with glowing violet threads running from it to a big finished console with toggle switches, little filing drawers and a small padlock on one switch"
+coverAlt: "Config 3 days, 3 CLIs from one config file. A dark table card, Lines per CLI, first build, and an ink cat in a blue apron pulls one thread that lifts three toy blocks"
 author: viacheslav-ptsarev
 glance:
   - value: "0 lines"

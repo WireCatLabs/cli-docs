@@ -4,7 +4,7 @@ description: "Con la caché fría, una búsqueda de 3 letras en WireCat tardaba 
 date: 2026-12-10
 tags: [search, benchmarks, cli]
 cover: ./cover.jpg
-coverAlt: "Un disco duro abierto con escarcha en los bordes y una larga cinta de papel perforada que sale de él y se amontona. Al lado, una caja de fichero de madera con una llave de latón en la cerradura, sin tocar y con polvo en la tapa."
+coverAlt: "Index 44.8 MB, leídos por búsqueda de 3 letras, en frío. Una tarjeta oscura con una tabla, MB del disco, caché fría, y un gato de tinta con delantal azul que sentado sobre la tarjeta saca una llave de latón de un fichero"
 author: viacheslav-ptsarev
 draft: false
 ---

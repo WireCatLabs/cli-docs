@@ -1,0 +1,13 @@
+/* The 404 page ships every language; the address picks one (app/global-not-found.tsx). */
+.wirecat-editorial .not-found .not-found-text {
+  display: none;
+  padding-bottom: 48px;
+}
+html:not([data-not-found]) .wirecat-editorial .not-found .not-found-text[lang="en"],
+html[data-not-found="ru"] .wirecat-editorial .not-found .not-found-text[lang="ru"],
+html[data-not-found="es"] .wirecat-editorial .not-found .not-found-text[lang="es"] {
+  display: block;
+}
+.wirecat-editorial .not-found .ps-actions {
+  margin-top: 28px;
+}

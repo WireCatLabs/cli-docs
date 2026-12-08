@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>WireCat · Memory for your agent</title>
+<link rel="icon" href="../../../../public/favicon.svg">
+<link rel="stylesheet" href="../base.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap nav">
+  <a class="brand" href="/en" aria-label="WireCat home">
+    <picture>
+      <source srcset="../../../logo/wirecat-lockup-dark.svg" media="(prefers-color-scheme: dark)">
+      <img src="../../../logo/wirecat-lockup.svg" alt="WireCat" width="139" height="26">
+    </picture>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="/en/docs">Docs</a>
+    <a href="/en/features">Features</a>
+    <a href="/en/examples">Examples</a>
+    <a href="https://github.com/WireCatLabs">GitHub</a>
+  </nav>
+  <div class="nav-right">
+    <a class="lang" href="ru.html" hreflang="ru" lang="ru">RU</a>
+    <a class="pill pill-secondary pill-sm" href="/en/download">Download</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <div>
+      <img class="hero-mark" src="../../../logo/wirecat-mark.svg" alt="" width="52" height="52">
+      <h1><strong>Memory for your agent.</strong> Connect all your chats, mail and meetings, then find anything.</h1>
+      <p class="sub">Ask Claude Code, Codex or Cursor what you agreed in Telegram, WhatsApp or mail months ago. The answer comes with links to the messages it found.</p>
+      <p class="needs">Works with the agent you already use. No new AI subscription.</p>
+      <div class="actions">
+        <a class="pill pill-primary" href="/en/download">Download WireCat Desktop</a>
+        <a class="pill pill-secondary" href="/en/docs/installation">Set up in the terminal</a>
+      </div>
+      <p class="small-links"><a href="https://github.com/WireCatLabs">GitHub</a> · <a href="/en/docs">Docs</a></p>
+      <p class="local">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+        <span>Your history is copied to your computer, and WireCat searches that copy. Your agent and its model see only what it reads to answer you.</span>
+      </p>
+    </div>
+
+    <figure class="term" aria-label="Question, search, answer and sources" style="margin:0">
+      <div class="term-bar" aria-hidden="true"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+      <div class="term-body">
+        <div class="ask"><span class="who">You</span><p>What price did we agree with Anna for the redesign?</p></div>
+        <ol class="timeline">
+          <li><span class="tpill search">Searching</span><code class="tcmd">wcat search all "Anna redesign price"</code></li>
+          <li><span class="tpill read">Reading</span><span class="tread">3 sources: <img src="../../../../public/logos/telegram.svg" alt="">Telegram, <img src="../../../logos/gmail.svg" alt="">Gmail, <img src="../../../../public/logos/zoom.svg" alt="">Zoom</span></li>
+          <li><span class="tpill done">Done</span><p class="answer"><strong>€4,800 in two payments.</strong> Anna asked €5,200 in Telegram on 14 March, you settled on €4,800 on the call on 20 March, and her invoice from 2 April bills the first €2,400.</p></li>
+        </ol>
+        <ul class="srcs">
+          <li><img src="../../../../public/logos/telegram.svg" alt="Telegram"><div><p class="meta">Telegram · Anna · 14 Mar</p><p class="quote">"For the full redesign I'd say 5,200, landing and app screens."</p></div></li>
+          <li><img src="../../../../public/logos/zoom.svg" alt="Zoom"><div><p class="meta">Zoom · Call with Anna · 20 Mar, 00:31:12</p><p class="quote">"OK, 4,800 then, half now and half after launch."</p></div></li>
+          <li><img src="../../../logos/gmail.svg" alt="Gmail"><div><p class="meta">Gmail · Anna · 2 Apr</p><p class="quote">"Invoice #112 attached, first part, 2,400 EUR."</p></div></li>
+        </ul>
+      </div>
+    </figure>
+  </div>
+
+  <link rel="stylesheet" href="blocks.css">
+
+  <!-- Q: Why can't I just use Telegram search, or ask my agent as it is? | source: research/COMPETITORS.md B1 (with/without, new for WireCat, Screenpipe uses it), section 1 (Telegram search is keywords only, https://core.telegram.org/api/search), research/JTBD.md J1 (exact words are not remembered) -->
+  <section class="block wrap" aria-labelledby="h-compare">
+    <h2 id="h-compare">Ask the same question three ways. Only one ends with an answer you can check.</h2>
+    <p class="lead">Marco moved the catalogue deadline in a Telegram chat two months ago. He never wrote the word "deadline".</p>
+
+    <div class="compare">
+      <div class="cmp">
+        <h3><img src="../../../../public/logos/telegram.svg" alt="">Telegram search</h3>
+        <div class="term">
+          <div class="term-body">
+            <div class="tgsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>deadline</span></div>
+            <ul class="hits">
+              <li><span class="av" aria-hidden="true">T</span><div><p class="who-line">Team</p><p class="snip">The <mark>deadline</mark> for the Q2 report is Friday</p></div></li>
+              <li><span class="av" aria-hidden="true">P</span><div><p class="who-line">Print shop</p><p class="snip">What's your <mark>deadline</mark> for the proofs?</p></div></li>
+              <li><span class="av" aria-hidden="true">L</span><div><p class="who-line">Lena</p><p class="snip">No <mark>deadline</mark>, whenever you can</p></div></li>
+            </ul>
+            <p class="hits-more">21 more messages with this word</p>
+          </div>
+        </div>
+        <p class="verdict">It finds the word in 24 messages. Marco's message isn't one of them, and there is no answer to read.</p>
+      </div>
+
+      <div class="cmp">
+        <h3>Your agent, without access</h3>
+        <div class="term">
+          <div class="term-body">
+            <div class="ask"><span class="who">You</span><p>When did we agree Marco sends the catalogue layout?</p></div>
+            <div class="reply"><span class="who">Agent</span><p>I can't see your Telegram chats from here. If you paste your conversation with Marco, I'll find the date.</p></div>
+          </div>
+        </div>
+        <p class="verdict">It's right. It just has nothing to read.</p>
+      </div>
+
+      <div class="cmp win">
+        <h3><img src="../../../logo/wirecat-mark.svg" alt="">Your agent with WireCat</h3>
+        <div class="term">
+          <div class="term-body">
+            <div class="ask"><span class="who">You</span><p>When did we agree Marco sends the catalogue layout?</p></div>
+            <ol class="timeline">
+              <li><span class="tpill search">Searching</span><code class="tcmd">tg personal search conversations "Marco catalogue deadline"</code></li>
+              <li><span class="tpill read">Reading</span><span class="tread">2 messages and the replies around them</span></li>
+              <li><span class="tpill done">Done</span><p class="answer"><strong>18 April.</strong> Marco first promised the end of March. On 9 March the print shop moved his slot, and you agreed to the 18th.</p></li>
+            </ol>
+            <ul class="srcs">
+              <li><img src="../../../../public/logos/telegram.svg" alt="Telegram"><div><p class="meta">Telegram · Marco · 2 Mar</p><p class="quote">"I can send the layout by the end of March."</p></div></li>
+              <li><img src="../../../../public/logos/telegram.svg" alt="Telegram"><div><p class="meta">Telegram · Marco · 9 Mar</p><p class="quote">"They moved our print slot, can we say two weeks later?"</p></div></li>
+              <li><img src="../../../../public/logos/telegram.svg" alt="Telegram"><div><p class="meta">Telegram · You · 9 Mar</p><p class="quote">"OK, the 18th then, not later."</p></div></li>
+            </ul>
+          </div>
+        </div>
+        <p class="verdict">The answer comes with the three messages behind it. Open any of them to check.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q: Does it handle the kind of question I have, not just one demo? | source: research/JTBD.md J1-J4 (agreements, who waits for a reply, meeting prep), FACTS.md "What the agent can do" -->
+  <section class="block wrap" aria-labelledby="h-jobs">
+    <h2 id="h-jobs">Each kind of question gets its own search, and every answer ends in the messages.</h2>
+    <p class="lead">Pick a question. You see what you ask, the commands your agent runs, the answer and where it came from.</p>
+
+    <div class="jobs" data-tabs>
+      <div class="tabs" role="tablist" aria-label="Questions" hidden>
+        <button class="tab" role="tab" type="button" id="t-agreed" aria-controls="p-agreed">What we agreed</button>
+        <button class="tab" role="tab" type="button" id="t-waiting" aria-controls="p-waiting">Who is waiting for me</button>
+        <button class="tab" role="tab" type="button" id="t-call" aria-controls="p-call">Before a call</button>
+        <button class="tab" role="tab" type="button" id="t-voice" aria-controls="p-voice">A voice note</button>
+        <button class="tab" role="tab" type="button" id="t-photo" aria-controls="p-photo">A photo</button>
+      </div>
+
+      <div class="panel" id="p-agreed" role="tabpanel" aria-labelledby="t-agreed">
+        <h3>What we agreed</h3>
+        <div class="term">
+          <div class="term-body">
+            <div class="job-trace">
+              <div class="ask"><span class="who">You</span><p>What did we decide about the office move on the ops call?</p></div>
+              <ol class="timeline">
+                <li><span class="tpill search">Searching</span><code class="tcmd">wcat search all "office move"</code></li>
+                <li><span class="tpill read">Reading</span><span class="tread"><img src="../../../../public/logos/zoom.svg" alt="">Zoom, <img src="../../../../public/logos/slack.svg" alt="">Slack, <img src="../../../logos/gmail.svg" alt="">Gmail</span></li>
+                <li><span class="tpill done">Done</span><p class="answer"><strong>Move on 1 June, Lena books the movers.</strong> On the call you picked 1 June over 15 May. Lena confirmed the movers in Slack the next day, and the landlord's mail sets the key handover for 31 May.</p></li>
+              </ol>
+            </div>
+            <div class="job-out">
+              <ul class="srcs">
+                <li><img src="../../../../public/logos/zoom.svg" alt="Zoom"><div><p class="meta">Zoom · Ops weekly · 14 May, 00:12:40</p><p class="quote">"Let's go with June first, May is too tight."</p></div></li>
+                <li><img src="../../../../public/logos/slack.svg" alt="Slack"><div><p class="meta">Slack · #office · Lena · 15 May</p><p class="quote">"Movers booked for 1 June, 8am."</p></div></li>
+                <li><img src="../../../logos/gmail.svg" alt="Gmail"><div><p class="meta">Gmail · Landlord · 16 May</p><p class="quote">"Keys can be collected on 31 May from 10:00."</p></div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="p-waiting" role="tabpanel" aria-labelledby="t-waiting">
+        <h3>Who is waiting for me</h3>
+        <div class="term">
+          <div class="term-body">
+            <div class="job-trace">
+              <div class="ask"><span class="who">You</span><p>Who is waiting for my reply?</p></div>
+              <ol class="timeline">
+                <li><span class="tpill search">Checking</span><code class="tcmd">tg work review --unanswered 24h</code></li>
+                <li><span class="tpill search">Checking</span><code class="tcmd">tg personal review --unanswered 24h</code></li>
+                <li><span class="tpill done">Done</span><p class="answer"><strong>Three people.</strong> At work Priya asked twice for the contract draft, and Tom wants a yes or no on Thursday at 15:00. In your personal account Mum asks if you can drive her on Saturday.</p></li>
+              </ol>
+            </div>
+            <div class="job-out">
+              <ul class="srcs">
+                <li><img src="../../../../public/logos/telegram.svg" alt="Telegram"><div><p class="meta">Telegram, work · Priya · 09:12</p><p class="quote">"Any news on the draft? Legal is asking again."</p></div></li>
+                <li><img src="../../../../public/logos/telegram.svg" alt="Telegram"><div><p class="meta">Telegram, work · Tom · 11:40</p><p class="quote">"Does Thursday 15:00 work for you?"</p></div></li>
+                <li><img src="../../../../public/logos/telegram.svg" alt="Telegram"><div><p class="meta">Telegram, personal · Mum · 18:05</p><p class="quote">"Can you take me to the clinic on Saturday morning?"</p></div></li>
+              </ul>
+              <p class="caveat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Each messenger and each account is checked with its own command. There is no single command across all of them yet.</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="p-call" role="tabpanel" aria-labelledby="t-call">
+        <h3>Before a call</h3>
+        <div class="term">
+          <div class="term-body">
+            <div class="job-trace">
+              <div class="ask"><span class="who">You</span><p>I have a call with Jonas at 15:00. What should I know?</p></div>
+              <ol class="timeline">
+                <li><span class="tpill search">Searching</span><code class="tcmd">gcal personal events list</code></li>
+                <li><span class="tpill search">Searching</span><code class="tcmd">wcat search all "Jonas"</code></li>
+                <li><span class="tpill read">Reading</span><span class="tread"><img src="../../../../public/logos/google-calendar.svg" alt="">Calendar, <img src="../../../logos/gmail.svg" alt="">Gmail, <img src="../../../../public/logos/whatsapp.svg" alt="">WhatsApp</span></li>
+                <li><span class="tpill done">Done</span><p class="answer"><strong>It's about renewing the licence.</strong> Jonas sent a new quote on Monday. On Tuesday he asked in WhatsApp if you still need the second seat, and you haven't answered that yet.</p></li>
+              </ol>
+            </div>
+            <div class="job-out">
+              <ul class="srcs">
+                <li><img src="../../../../public/logos/google-calendar.svg" alt="Google Calendar"><div><p class="meta">Google Calendar · Today, 15:00</p><p class="quote">Licence renewal, Jonas and you, Google Meet</p></div></li>
+                <li><img src="../../../logos/gmail.svg" alt="Gmail"><div><p class="meta">Gmail · Jonas · Mon</p><p class="quote">"Updated quote attached, valid until the 30th."</p></div></li>
+                <li><img src="../../../../public/logos/whatsapp.svg" alt="WhatsApp"><div><p class="meta">WhatsApp · Jonas · Tue</p><p class="quote">"Do you still need the second seat?"</p></div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="p-voice" role="tabpanel" aria-labelledby="t-voice">
+        <h3>A voice note</h3>
+        <div class="term">
+          <div class="term-body">
+            <div class="job-trace">
+              <div class="ask"><span class="who">You</span><p>What did Sasha say in her voice note about the invoice?</p></div>
+              <ol class="timeline">
+                <li><span class="tpill read">Transcribing</span><code class="tcmd">tg personal messages transcribe "Sasha" 812</code></li>
+                <li><span class="tpill search">Searching</span><code class="tcmd">tg personal search messages 'transcript:invoice'</code></li>
+                <li><span class="tpill done">Done</span><p class="answer"><strong>Split invoice 57 in two.</strong> In her 4-minute voice note on 3 March Sasha says the client pays half now and half in April, and asks you to send two invoices.</p></li>
+              </ol>
+            </div>
+            <div class="job-out">
+              <ul class="srcs">
+                <li><img src="../../../../public/logos/telegram.svg" alt="Telegram"><div><p class="meta">Telegram · Sasha · voice note, 4:12 · 3 Mar</p><p class="quote">"...so they pay half now, half in April. Can you split invoice 57 into two?"</p></div></li>
+              </ul>
+              <p class="caveat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>The speech model runs on your computer, so the recording does not leave it. You download the model once, when you ask for it.</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="p-photo" role="tabpanel" aria-labelledby="t-photo">
+        <h3>A photo</h3>
+        <div class="term">
+          <div class="term-body">
+            <div class="job-trace">
+              <div class="ask"><span class="who">You</span><p>Find the photo of the whiteboard from the planning day.</p></div>
+              <ol class="timeline">
+                <li><span class="tpill search">Searching</span><code class="tcmd">tg personal search conversations "whiteboard planning day" --chat "Team"</code></li>
+                <li><span class="tpill read">Reading</span><span class="tread">the caption and the messages around the photo</span></li>
+                <li><span class="tpill done">Done</span><p class="answer"><strong>Lena sent it on 12 February at 17:40.</strong> Two messages earlier she wrote that she was taking a picture of the board before it got wiped.</p></li>
+              </ol>
+            </div>
+            <div class="job-out">
+              <div class="photo" role="img" aria-label="The photo Lena sent"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg>IMG_2231.jpg</span></div>
+              <ul class="srcs">
+                <li><img src="../../../../public/logos/telegram.svg" alt="Telegram"><div><p class="meta">Telegram · Team · Lena · 12 Feb, 17:38</p><p class="quote">"Taking a picture of the board before they wipe it."</p></div></li>
+              </ul>
+              <p class="caveat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>The photo is found by what people said around it, so you describe the moment, not the picture.</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q: How do I know the answer isn't made up, or that it didn't miss something? | source: content/docs/search.mdx:86 (results link back, read nearby messages), :131-135 (missing names what was not searched and the fix), content/docs/wcat/search.md:74, content/docs/security.mdx:61-63 -->
+  <section class="block wrap" aria-labelledby="h-anatomy">
+    <h2 id="h-anatomy">Every result points to its message and says what it didn't search.</h2>
+    <p class="lead">This is what your agent gets back for one hit in the question about Marco, and what you can do with it.</p>
+
+    <div class="anatomy">
+      <figure class="term hitcard" aria-label="One search result with its parts marked">
+        <div class="term-bar" aria-hidden="true"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+        <div class="term-body hit">
+          <div class="row"><span class="mk" aria-hidden="true">1</span><span class="k">ref</span><span class="v">msg:telegram/1/77/42</span></div>
+          <div class="row"><span></span><span class="k">chat</span><span class="v">Marco · 9 Mar, 14:02</span></div>
+          <div class="row"><span></span><span class="k">text</span><span class="v txt">"OK, the 18th then, not later."</span></div>
+          <div class="row"><span class="mk" aria-hidden="true">2</span><span class="k">matched_in</span><span class="v">text</span></div>
+          <div class="row"><span class="mk" aria-hidden="true">3</span><span class="k">missing</span><span class="v">chat "Print shop" is not downloaded</span></div>
+          <div class="row"><span class="mk" aria-hidden="true">4</span><span class="k">next</span><span class="v">tg personal messages sync "Print shop" --since-time 30d</span></div>
+        </div>
+      </figure>
+
+      <ol class="notes">
+        <li><span class="mk" aria-hidden="true">1</span><div><h3>It points to one message</h3><p>Your agent can open it with the messages around it, <code>messages context --before-n 3 --after-n 3</code>, because one line may miss a correction or a later answer. You can open it too.</p></div></li>
+        <li><span class="mk" aria-hidden="true">2</span><div><h3>It says where it matched</h3><p>In the message text, a voice note transcript, a file name or the file itself.</p></div></li>
+        <li><span class="mk" aria-hidden="true">3</span><div><h3>It says what was not searched</h3><p>A chat that isn't downloaded yet is named, so an empty result is not taken as "never said".</p></div></li>
+        <li><span class="mk" aria-hidden="true">4</span><div><h3>It names the step that fixes it</h3><p>Your agent can run it and search again, or ask you first.</p></div></li>
+      </ol>
+    </div>
+    <p class="reads prose lead">Your agent receives the messages it reads for your question. If its model runs online, that provider sees them. A model you run locally keeps that work on your computer.</p>
+  </section>
+
+  <!-- Q: Does it reach the places where my history actually is? | source: tools.json (21 tools), content/docs/index.mdx:40-70 (what each tool reads), research/AUDIT.md (owner: show all integrations in expandable lists) -->
+  <section class="block wrap" aria-labelledby="h-tools">
+    <h2 id="h-tools">21 tools, one for each place your history lives, and wcat to search them together.</h2>
+    <p class="lead">Open a group to see what each tool reads. You connect only the ones you use.</p>
+
+    <div class="toolgroups">
+      <details class="tg">
+        <summary>
+          <span class="tg-name">Messengers<span class="tg-count">5 tools</span></span>
+          <span class="tg-icons" aria-hidden="true">
+            <span class="ic"><img src="../../../../public/logos/telegram.svg" alt=""></span>
+            <span class="ic"><img src="../../../../public/logos/whatsapp.svg" alt=""></span>
+            <span class="ic"><img src="../../../../public/logos/max.png" alt=""></span>
+            <span class="ic"><img src="../../../../public/logos/slack.svg" alt=""></span>
+            <span class="ic"><img src="../../../../public/logos/linkedin.svg" alt=""></span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <ul class="tool-list">
+          <li class="tool"><span class="ic"><img src="../../../../public/logos/telegram.svg" alt=""></span><div><p class="nm">Telegram <code>tg</code></p><p>Find what was agreed in a chat, or run a Telegram bot.</p></div></li>
+          <li class="tool"><span class="ic"><img src="../../../../public/logos/whatsapp.svg" alt=""></span><div><p class="nm">WhatsApp <code>wa</code></p><p>Search your chats and groups.</p></div></li>
+          <li class="tool"><span class="ic"><img src="../../../../public/logos/max.png" alt=""></span><div><p class="nm">MAX <code>max</code></p><p>Find what was agreed in a MAX chat, or run a MAX bot.</p></div></li>
+          <li class="tool"><span class="ic"><img src="../../../../public/logos/slack.svg" alt=""></span><div><p class="nm">Slack <code>slk</code></p><p>Catch up and find what was said in a channel, a DM or a thread.</p></div></li>
+          <li class="tool"><span class="ic"><img src="../../../../public/logos/linkedin.svg" alt=""></span><div><p class="nm">LinkedIn <code>lnkd</code><span class="beta">beta</span></p><p>Your messages and connections, offline. For the EEA and Switzerland.</p></div></li>
+        </ul>
+      </details>
+
+      <details class="tg">
+        <summary>
+          <span class="tg-name">Mail, calendar and calls<span class="tg-count">4 tools</span></span>
+          <span class="tg-icons" aria-hidden="true">
+            <span class="ic txt">IMAP</span>
+            <span class="ic"><img src="../../../../public/logos/google-calendar.svg" alt=""></span>
+            <span class="ic"><img src="../../../../public/logos/zoom.svg" alt=""></span>
+            <span class="ic txt">PBX</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <ul class="tool-list">
+          <li class="tool"><span class="ic txt">IMAP</span><div><p class="nm">Mail <code>mail</code></p><p>Find an email or an attachment, sort the mailbox and draft replies. Any mailbox with IMAP.</p></div></li>
+          <li class="tool"><span class="ic"><img src="../../../../public/logos/google-calendar.svg" alt=""></span><div><p class="nm">Google Calendar and Meet <code>gcal</code></p><p>Prepare for tomorrow's meetings, and keep Meet calls with who joined and the transcript.</p></div></li>
+          <li class="tool"><span class="ic"><img src="../../../../public/logos/zoom.svg" alt=""></span><div><p class="nm">Zoom <code>zm</code></p><p>Read what was said on a call, with its transcript and recording.</p></div></li>
+          <li class="tool"><span class="ic txt">PBX</span><div><p class="nm">Asterisk and FreePBX <code>pbx</code></p><p>Transcribe and search the recorded calls of your phone system.</p></div></li>
+        </ul>
+      </details>
+
+      <details class="tg">
+        <summary>
+          <span class="tg-name">Documents and notes<span class="tg-count">5 tools</span></span>
+          <span class="tg-icons" aria-hidden="true">
+            <span class="ic"><img src="../../../../public/logos/google-drive.svg" alt=""></span>
+            <span class="ic"><img src="../../../../public/logos/notion.svg" alt=""></span>
+            <span class="ic"><img src="../../../../public/logos/yandex-disk.png" alt=""></span>
+            <span class="ic"><img class="invert-dark" src="../../../../public/logos/markdown.svg" alt=""></span>
+            <span class="ic"><img src="../../../../public/logos/wordpress.svg" alt=""></span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <ul class="tool-list">
+          <li class="tool"><span class="ic"><img src="../../../../public/logos/google-drive.svg" alt=""></span><div><p class="nm">Google Drive <code>drive</code></p><p>Answer a question from Docs, Sheets or PDF files.</p></div></li>
+          <li class="tool"><span class="ic"><img src="../../../../public/logos/notion.svg" alt=""></span><div><p class="nm">Notion <code>notion</code></p><p>Answer a question from your pages and databases.</p></div></li>
+          <li class="tool"><span class="ic"><img src="../../../../public/logos/yandex-disk.png" alt=""></span><div><p class="nm">Yandex Disk <code>ydisk</code></p><p>Answer from your files, or upload, move and share them.</p></div></li>
+          <li class="tool"><span class="ic"><img class="invert-dark" src="../../../../public/logos/markdown.svg" alt=""></span><div><p class="nm">Files and notes <code>files</code></p><p>Search your Markdown notes, an Obsidian vault or folders you choose.</p></div></li>
+          <li class="tool"><span class="ic"><img src="../../../../public/logos/wordpress.svg" alt=""></span><div><p class="nm">WordPress <code>wordpress</code></p><p>Read, write and schedule the posts of your site.</p></div></li>
+        </ul>
+      </details>
+
+      <details class="tg">
+        <summary>
+          <span class="tg-name">CRM and work<span class="tg-count">6 tools</span></span>
+          <span class="tg-icons" aria-hidden="true">
+            <span class="ic"><img src="../../../../public/logos/bitrix24.svg" alt=""></span>
+            <span class="ic"><img src="../../../../public/logos/amocrm.png" alt=""></span>
+            <span class="ic"><img src="../../../../public/logos/attio.png" alt=""></span>
+            <span class="ic"><img src="../../../../public/logos/hubspot.png" alt=""></span>
+            <span class="ic"><img src="../../../../public/logos/linear.svg" alt=""></span>
+            <span class="ic"><img class="invert-dark" src="../../../../public/logos/github.svg" alt=""></span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <ul class="tool-list">
+          <li class="tool"><span class="ic"><img src="../../../../public/logos/bitrix24.svg" alt=""></span><div><p class="nm">Bitrix24 <code>b24</code></p><p>Read and change deals, leads and contacts.</p></div></li>
+          <li class="tool"><span class="ic"><img src="../../../../public/logos/amocrm.png" alt=""></span><div><p class="nm">amoCRM and Kommo <code>amo</code></p><p>Read and change deals, contacts and companies.</p></div></li>
+          <li class="tool"><span class="ic"><img src="../../../../public/logos/attio.png" alt=""></span><div><p class="nm">Attio <code>attio</code></p><p>Read and change deals, people and companies.</p></div></li>
+          <li class="tool"><span class="ic"><img src="../../../../public/logos/hubspot.png" alt=""></span><div><p class="nm">HubSpot <code>hubspot</code></p><p>Read and change deals, contacts and companies.</p></div></li>
+          <li class="tool"><span class="ic"><img src="../../../../public/logos/linear.svg" alt=""></span><div><p class="nm">Linear <code>linear</code></p><p>Read issues and projects offline, and create or change issues.</p></div></li>
+          <li class="tool"><span class="ic"><img class="invert-dark" src="../../../../public/logos/github.svg" alt=""></span><div><p class="nm">GitHub <code>gthb</code><span class="beta">beta</span></p><p>Read issues and READMEs offline, and the rest of GitHub without changing it.</p></div></li>
+        </ul>
+      </details>
+
+      <details class="tg">
+        <summary>
+          <span class="tg-name">All of them at once<span class="tg-count">1 tool</span></span>
+          <span class="tg-icons" aria-hidden="true">
+            <span class="ic"><img src="../../../logo/wirecat-mark.svg" alt=""></span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <ul class="tool-list">
+          <li class="tool"><span class="ic"><img src="../../../logo/wirecat-mark.svg" alt=""></span><div><p class="nm">WireCat <code>wcat</code></p><p>Ask about people and projects across every source you connected. It searches the copy the other tools made on your computer.</p></div></li>
+        </ul>
+      </details>
+    </div>
+    <p class="section-link"><a href="/en/docs">What each tool reads, in the docs</a></p>
+  </section>
+
+  <!-- Q: Is it only for searching my own chats, or can it help with my bot and the groups I run? | source: owner's earlier Personal / Bots / Group admins lists (lib/editorial/en.json at HEAD~2), rewritten from FACTS.md, content/docs/bot-api.mdx:10-70, content/docs/group-analytics.mdx:211-266 -->
+  <section class="block wrap" aria-labelledby="h-roles">
+    <h2 id="h-roles">It also works for your bots and the groups you run.</h2>
+    <p class="lead">The same tools that read your chats can run a Telegram or MAX bot and help with a group, within the rights you give them.</p>
+
+    <div class="roles">
+      <details class="role">
+        <summary>
+          <div><h3>Your own chats</h3><p class="sum">Questions about your conversations, mail and calls.</p><p class="open-hint">5 things it does</p></div>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <ul>
+          <li><strong>Find what was agreed</strong>From part of a phrase, or from what the talk was about.</li>
+          <li><strong>See who is waiting for your reply</strong>In each messenger, with links to the messages.</li>
+          <li><strong>Keep loose ends as tasks</strong>Questions you haven't answered and promises others made you, plus today's agenda.</li>
+          <li><strong>Get ready for a call</strong>What was decided on the last one, next to the chats and mail on the same subject.</li>
+          <li><strong>Keep one person together</strong>Their accounts in different messengers, once you confirm they match.</li>
+        </ul>
+        <a class="guide" href="/en/features">Read the guide</a>
+      </details>
+
+      <details class="role">
+        <summary>
+          <div><h3>Bots</h3><p class="sum">Run a Telegram or MAX bot through your agent, with the official Bot API.</p><p class="open-hint">5 things it does</p></div>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <ul>
+          <li><strong>Use the whole Bot API</strong>All 185 Telegram methods and all 33 MAX operations.</li>
+          <li><strong>Send messages, files and buttons</strong>Reply, pin and post to the chats and channels you pick.</li>
+          <li><strong>Search what the bot sent and received</strong>The Telegram Bot API has no call to read old messages. The bot's history is kept on your computer.</li>
+          <li><strong>Limit where it writes</strong>A list of allowed chats, an hourly limit and a log of every send.</li>
+          <li><strong>Keep it running for auto-replies</strong>A single command doesn't start one. Continuous replies need a program that keeps running.</li>
+        </ul>
+        <a class="guide" href="/en/docs/bot-api">Read the guide</a>
+      </details>
+
+      <details class="role">
+        <summary>
+          <div><h3>Group admins</h3><p class="sum">See what needs attention in a group you run.</p><p class="open-hint">4 things it does</p></div>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <ul>
+          <li><strong>Find questions nobody answered</strong>With the messages around them, so you see what was asked.</li>
+          <li><strong>See group activity</strong>Messages, active members and questions answered over the period you choose.</li>
+          <li><strong>Moderate by your rules</strong>Save the rules once. The bot shows what it would do and acts only as the rules allow.</li>
+          <li><strong>Handle members and invitations</strong>A member check with its reasons, join requests and invite links, with the rights you give.</li>
+        </ul>
+        <a class="guide" href="/en/docs/group-analytics#group-admins">Read the guide</a>
+      </details>
+    </div>
+  </section>
+
+  <!-- Q: OK, I'm convinced. What do I need to try it, and does it work with my agent? | source: content/docs/desktop/index.mdx:55-66, content/docs/agents.mdx, content/docs/browser-apps.mdx:7,32-38, content/docs/search.mdx:37 -->
+  <section class="block wrap" aria-labelledby="h-try">
+    <div class="try">
+      <div class="prose">
+        <h2 id="h-try">When you want to try it, start with one source.</h2>
+        <p class="lead">WireCat Desktop installs the tools and sets up the agents it finds on your computer. If you prefer the terminal, install one tool with npm.</p>
+        <p>It's free and open source, Apache 2.0. There is no model or subscription inside, it works with the agent you already use. The first sync of a big account takes a while, and signing in doesn't download all your history.</p>
+        <div class="actions">
+          <a class="pill pill-primary" href="/en/download">Download WireCat Desktop</a>
+          <code class="cmdpill">npm i -g @wirecat/tg-cli</code>
+        </div>
+        <p class="small-links"><a href="/en/docs">Docs</a> · <a href="https://github.com/WireCatLabs">GitHub</a> · <a href="/en/docs/security">Security</a></p>
+      </div>
+
+      <div>
+        <h3>Works with</h3>
+        <ul class="rows">
+          <li><span class="k"><span class="agents" aria-hidden="true"><img src="../../../logos/claude-spark.svg" alt=""><img class="invert-dark" src="../../../logos/openai-blossom.svg" alt=""><img src="../../../logos/cursor-app-icon-light.svg" alt=""><img src="../../../logos/openclaw.svg" alt=""></span>Claude Code, Codex, Cursor, Gemini CLI, OpenCode, OpenClaw</span><span class="v">WireCat Desktop sets each of them up.</span></li>
+          <li><span class="k">Claude Desktop</span><span class="v">Add the MCP server to its settings file. <a href="/en/docs/agents#cursor-and-claude-desktop">How</a></span></li>
+          <li><span class="k">ChatGPT and other browser apps</span><span class="v">A remote MCP server over a Tailscale account with Funnel, and the computer kept awake. <a href="/en/docs/browser-apps">How</a></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.querySelectorAll("[data-tabs]").forEach((root) => {
+      const list = root.querySelector("[role=tablist]")
+      const tabs = [...list.querySelectorAll("[role=tab]")]
+      const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")))
+      const select = (i, focus) => {
+        tabs.forEach((t, j) => {
+          t.setAttribute("aria-selected", String(i === j))
+          t.tabIndex = i === j ? 0 : -1
+          panels[j].hidden = i !== j
+        })
+        if (focus) tabs[i].focus()
+      }
+      list.hidden = false
+      root.classList.add("is-tabs")
+      panels.forEach((p) => { p.tabIndex = 0 })
+      tabs.forEach((t, i) => {
+        t.addEventListener("click", () => select(i, false))
+        t.addEventListener("keydown", (e) => {
+          const n = tabs.length
+          const to = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key]
+          if (to === undefined) return
+          e.preventDefault()
+          select(to, true)
+        })
+      })
+      select(0, false)
+    })
+  </script>
+</main>
+<footer class="site-foot" aria-label="Footer">
+  <div class="wrap">
+    <div class="site-foot-grid">
+      <div class="site-foot-brand">
+        <a class="site-foot-logo" href="/en" aria-label="WireCat home">
+          <picture>
+            <source srcset="../../../logo/wirecat-lockup-dark.svg" media="(prefers-color-scheme: dark)">
+            <img src="../../../logo/wirecat-lockup.svg" alt="WireCat" width="128" height="24">
+          </picture>
+        </a>
+        <p>Memory for your agent: your chats, mail, meetings, documents and notes, kept on your computer and searchable in one place.</p>
+        <ul class="site-foot-contacts">
+          <li><a href="mailto:hello@wirecat.dev"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 6 9 7 9-7"></path></svg>hello@wirecat.dev</a></li>
+        </ul>
+      </div>
+      <nav class="site-foot-col" aria-labelledby="sf-docs">
+        <h2 id="sf-docs">Documentation</h2>
+        <ul>
+          <li><a href="/en/docs">Start here</a></li>
+          <li><a href="/en/docs/installation">Installation</a></li>
+          <li><a href="/en/docs/first-tasks">First tasks</a></li>
+          <li><a href="/en/docs/desktop">Desktop app</a></li>
+          <li><a href="/en/docs/configuration">Configuration</a></li>
+        </ul>
+      </nav>
+      <nav class="site-foot-col" aria-labelledby="sf-guides">
+        <h2 id="sf-guides">Guides</h2>
+        <ul>
+          <li><a href="/en/features">Features</a></li>
+          <li><a href="/en/examples">Examples</a></li>
+          <li><a href="/en/docs/search">Searching</a></li>
+          <li><a href="/en/docs/security">Security</a></li>
+          <li><a href="/en/docs/roadmap">Roadmap</a></li>
+        </ul>
+      </nav>
+      <nav class="site-foot-col" aria-labelledby="sf-agents">
+        <h2 id="sf-agents">For AI agents</h2>
+        <ul>
+          <li><a href="/en/docs/agents">Connect your agent</a></li>
+          <li><a href="/en/docs/prompting">How to phrase requests</a></li>
+          <li><a href="/en/docs/browser-apps">Use from web or mobile</a></li>
+          <li><a href="/llms.txt"><code>/llms.txt</code></a></li>
+        </ul>
+      </nav>
+      <nav class="site-foot-col" aria-labelledby="sf-project">
+        <h2 id="sf-project">Project</h2>
+        <ul>
+          <li><a href="https://github.com/WireCatLabs" target="_blank" rel="noopener noreferrer">Source on GitHub</a></li>
+          <li><a href="https://discord.gg/DebENqbRrJ" target="_blank" rel="noopener noreferrer">Community on Discord</a></li>
+          <li><a href="https://www.npmjs.com/org/wirecat" target="_blank" rel="noopener noreferrer">Packages on npm</a></li>
+          <li><a href="/en/blog">Blog</a></li>
+          <li><a href="/en/ideas">Ideas</a></li>
+          <li><a href="/en/about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-foot-install">
+      <p>WireCat Desktop · every tool, no terminal</p>
+      <div class="site-foot-install-actions">
+        <a class="pill pill-primary" href="/en/download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"></path></svg>Download the desktop app</a>
+        <a class="site-foot-other" href="/en/download#other-systems">Other systems</a>
+      </div>
+    </div>
+    <div class="site-foot-bottom">
+      <p>© 2026 WireCat · Apache 2.0 licence · Windows, macOS, Linux</p>
+      <ul>
+        <li><a href="/en/privacy">Privacy</a></li>
+        <li><a href="/en/terms">Terms</a></li>
+        <li><a href="ru.html" hreflang="ru" lang="ru">Русский</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

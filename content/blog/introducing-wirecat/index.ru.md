@@ -4,7 +4,7 @@ description: Что такое WireCat, почему инструменты ра
 date: 2026-10-29
 tags: [ai-agents, cli, release-notes]
 cover: ./cover.jpg
-coverAlt: "Карточки из Obsidian, Telegram, WhatsApp, Google Calendar, Drive, Gmail, MAX и Zoom об одном договоре, соединённые подписанными связями вроде «тот же человек», «упоминает» и «в повестке»; они ведут в небольшую локальную память, у которой Claude Code спрашивает: «о чём мы договорились с Анной?»"
+coverAlt: "WireCat 31-64%, меньше ответы для агента. Темная карточка, терминал «Telegram примерно за пять минут», и тушевый кот в синем фартуке машет лапой рядом с тремя мышами с сообщением, письмом и запиской"
 author: viacheslav-ptsarev
 draft: false
 ---

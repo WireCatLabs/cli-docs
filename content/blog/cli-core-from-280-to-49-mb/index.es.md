@@ -4,7 +4,7 @@ description: La biblioteca común bajo todos los CLI de WireCat se instalaba en 
 date: 2026-11-29
 tags: [cli, benchmarks]
 cover: ./cover.jpg
-coverAlt: "Una maleta vieja abierta y llena a rebosar de cables, engranajes, un micrófono y gráficos enrollados. Al lado, un maletín oscuro pequeño, hecho y cerrado, y detrás, en un estante, espera una fila de cajitas atadas con cordel violeta."
+coverAlt: "cli-core 48.8 MB, instalación, antes 280.4 MB. Una tarjeta oscura con una tabla, Instalación de cli-core, por pasos, y un gato de tinta con delantal azul que sentado en una maleta pequeña mientras dos ratones se llevan un engranaje"
 author: viacheslav-ptsarev
 draft: false
 ---

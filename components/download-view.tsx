@@ -6,6 +6,7 @@ import { ArrowRight, ChevronDown, Download, X } from "lucide-react"
 import Link from "next/link"
 import { Fragment, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react"
 import { DesktopGallery } from "@/components/desktop-gallery"
+import { PageIntro } from "@/components/page-shell"
 import { CopyText } from "@/components/text-snippet"
 import {
   type DesktopFile,
@@ -31,7 +32,7 @@ function rich(text: string): ReactNode {
 
 function External({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a className="animated-text-link text-link" href={href} target="_blank" rel="noopener noreferrer">
+    <a className="animated-text-link ps-go" href={href} target="_blank" rel="noopener noreferrer">
       <span className="link-label">{children}</span>
       <ArrowRight aria-hidden="true" />
     </a>
@@ -91,33 +92,8 @@ function AppImageSetup({
 
 export function DownloadView({ lang, initial }: { lang: string; initial: DesktopRelease[] }) {
   const words = downloadWords(lang)
-  const links = sourceLinks(lang)
   const [releases, setReleases] = useState(initial)
-  const [firstLaunch, setFirstLaunch] = useState<string>("macos")
   const [setupFrom, setSetupFrom] = useState<SetupFrom | null>(null)
-  const [tabSetup, setTabSetup] = useState(false)
-  const main = useRef<HTMLElement>(null)
-
-  const returnToHash = useRef<Platform | null>(null)
-
-  // The inline script runs only on a full page load; after an in-site link it never runs.
-  useLayoutEffect(() => {
-    const wrapper = main.current?.closest<HTMLElement>(".wirecat-download")
-    if (!wrapper) return
-    if (!wrapper.dataset.os) wrapper.dataset.os = detectOs(navigator)
-    const os = wrapper.dataset.os as Platform
-    // A link to #windows or #linux has already opened its own tab.
-    if (os === "macos" || !platforms.includes(os) || platforms.includes(location.hash.slice(1) as Platform)) return
-    returnToHash.current = os
-    setFirstLaunch(os)
-  }, [])
-
-  // The browser has already scrolled to #updates over the server's macOS panel; a taller panel would push it away.
-  useLayoutEffect(() => {
-    if (returnToHash.current !== firstLaunch) return
-    returnToHash.current = null
-    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
-  }, [firstLaunch])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -134,9 +110,6 @@ export function DownloadView({ lang, initial }: { lang: string; initial: Desktop
   const [latest, ...earlier] = releases
   const filesFor = (release: DesktopRelease, platform: Platform) =>
     release.files.filter((file) => file.platform === platform)
-  const fileName = (format: DesktopFile["format"]) =>
-    latest?.files.find((file) => file.format === format)?.name ?? `*.${format}`
-  const latestDeb = latest?.files.find((file) => file.format === "deb")
 
   const meta = (release: DesktopRelease, file?: DesktopFile) => (
     <p className="download-meta">
@@ -174,7 +147,7 @@ export function DownloadView({ lang, initial }: { lang: string; initial: Desktop
     return (
       <div className="download-primary" data-platform={platform} key={platform}>
         <a
-          className="button download-button"
+          className="pill pill-primary download-button"
           href={main.url}
           onClick={main.format === "appimage" ? () => setSetupFrom("primary") : undefined}
         >
@@ -197,12 +170,10 @@ export function DownloadView({ lang, initial }: { lang: string; initial: Desktop
   }
 
   return (
-    <main id="main" className="wrap download-page" ref={main}>
-      <header className="download-intro">
-        <h1>{words.title}</h1>
-        <p className="intro">{words.intro}</p>
-        <p className="download-free">{words.free}</p>
-      </header>
+    <main id="main" className="ps-wrap download-page">
+      <PageIntro title={words.title} lead={words.intro}>
+        <p className="ps-note">{words.free}</p>
+      </PageIntro>
 
       <div className="download-top">
         <section className="download-latest" aria-label={words.title}>
@@ -227,7 +198,7 @@ export function DownloadView({ lang, initial }: { lang: string; initial: Desktop
           ) : (
             <div className="download-failed">
               <p>{words.failed}</p>
-              <a className="button" href={releasesPage} target="_blank" rel="noopener noreferrer">
+              <a className="pill pill-secondary" href={releasesPage} target="_blank" rel="noopener noreferrer">
                 {words.openReleases}
               </a>
             </div>
@@ -252,7 +223,7 @@ export function DownloadView({ lang, initial }: { lang: string; initial: Desktop
 
       <DesktopGallery lang={lang} />
 
-      <section className="download-section" aria-labelledby="earlier-versions">
+      <section className="ps-section" aria-labelledby="earlier-versions">
         <Collapsible className="download-earlier">
           <div className="download-earlier-head">
             <h2 id="earlier-versions">{words.earlierTitle}</h2>
@@ -296,71 +267,17 @@ export function DownloadView({ lang, initial }: { lang: string; initial: Desktop
         </Collapsible>
       </section>
 
-      <section id="first-launch" className="download-section" aria-labelledby="first-launch-title">
-        <h2 id="first-launch-title">{words.firstLaunch.title}</h2>
-        <p>{rich(words.firstLaunch.intro)}</p>
-        <Tabs className="download-tabs" value={firstLaunch} onValueChange={(value) => setFirstLaunch(String(value))}>
-          <TabsList className="download-tablist" activateOnFocus aria-labelledby="first-launch-title">
-            {platforms.map((platform) => (
-              <TabsTrigger className="download-tab" value={platform} key={platform}>
-                {words.platforms[platform]}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-          <TabsContent className="download-panel" value="macos" id="macos" keepMounted>
-            <ol>
-              {words.firstLaunch.macos.steps.map((step) => (
-                <li key={step}>{rich(step)}</li>
-              ))}
-            </ol>
-          </TabsContent>
-          <TabsContent className="download-panel" value="windows" id="windows" keepMounted>
-            <ol>
-              {words.firstLaunch.windows.steps.map((step) => (
-                <li key={step}>{rich(step)}</li>
-              ))}
-            </ol>
-            <External href={links.smartScreen}>{words.firstLaunch.windows.source}</External>
-            <p>{rich(words.firstLaunch.windows.smartAppControl)}</p>
-            <External href={links.smartAppControl}>{words.firstLaunch.windows.smartAppSource}</External>
-          </TabsContent>
-          <TabsContent className="download-panel" value="linux" id="linux" keepMounted>
-            <p>{words.linux.appimage}</p>
-            {tabSetup && appimage ? (
-              <AppImageSetup lang={lang} file={appimage.name} started={false} onHide={() => setTabSetup(false)} />
-            ) : (
-              appimage && (
-                <button
-                  type="button"
-                  className="button secondary download-setup-open"
-                  onClick={() => setTabSetup(true)}
-                >
-                  {words.linux.setup}
-                </button>
-              )
-            )}
-            <p>{rich(words.linux.fuse)}</p>
-            <External href={links.fuse}>{words.linux.fuseSource}</External>
-            {latestDeb && (
-              <>
-                <p>{rich(words.linux.deb.replace("{url}", latestDeb.url).replaceAll("{deb}", latestDeb.name))}</p>
-                <p>{rich(words.linux.apt)}</p>
-              </>
-            )}
-            <p>{rich(words.linux.rpm.replace("{rpm}", fileName("rpm")))}</p>
-          </TabsContent>
-        </Tabs>
-      </section>
+      <FirstLaunch lang={lang} latest={latest} />
 
       <div className="download-pair">
-        <section id="updates" className="download-section" aria-labelledby="updates-title">
+        <section id="updates" className="ps-section" aria-labelledby="updates-title">
           <h2 id="updates-title">{words.updates.title}</h2>
           <p>{rich(words.updates.auto)}</p>
           <p>{rich(words.updates.apt)}</p>
           <p>{rich(words.updates.packages)}</p>
         </section>
 
-        <section id="uninstall" className="download-section" aria-labelledby="uninstall-title">
+        <section id="uninstall" className="ps-section" aria-labelledby="uninstall-title">
           <h2 id="uninstall-title">{words.uninstall.title}</h2>
           <ul>
             {[words.uninstall.macos, words.uninstall.windows, words.uninstall.appimage, words.uninstall.packages].map(
@@ -373,16 +290,109 @@ export function DownloadView({ lang, initial }: { lang: string; initial: Desktop
         </section>
       </div>
 
-      <nav className="download-section download-next" aria-label={words.next.title}>
-        <Link className="animated-text-link text-link" href={`/${lang}/docs/desktop`}>
+      <nav className="ps-section ps-links" aria-label={words.next.title}>
+        <Link className="animated-text-link ps-go" href={`/${lang}/docs/desktop`}>
           <span className="link-label">{words.next.docs}</span>
           <ArrowRight aria-hidden="true" />
         </Link>
-        <Link className="animated-text-link text-link" href={`/${lang}/docs/installation`}>
+        <Link className="animated-text-link ps-go" href={`/${lang}/docs/installation`}>
           <span className="link-label">{words.next.terminal}</span>
           <ArrowRight aria-hidden="true" />
         </Link>
       </nav>
     </main>
+  )
+}
+
+/** The first-launch tabs keep their own state, so switching the system re-renders only this section. */
+function FirstLaunch({ lang, latest }: { lang: string; latest?: DesktopRelease }) {
+  const words = downloadWords(lang)
+  const links = sourceLinks(lang)
+  const [firstLaunch, setFirstLaunch] = useState<string>("macos")
+  const [tabSetup, setTabSetup] = useState(false)
+  const section = useRef<HTMLElement>(null)
+  const returnToHash = useRef<Platform | null>(null)
+
+  // The inline script runs only on a full page load; after an in-site link it never runs.
+  useLayoutEffect(() => {
+    const wrapper = section.current?.closest<HTMLElement>(".wirecat-download")
+    if (!wrapper) return
+    if (!wrapper.dataset.os) wrapper.dataset.os = detectOs(navigator)
+    const os = wrapper.dataset.os as Platform
+    // A link to #windows or #linux has already opened its own tab.
+    if (os === "macos" || !platforms.includes(os) || platforms.includes(location.hash.slice(1) as Platform)) return
+    returnToHash.current = os
+    setFirstLaunch(os)
+  }, [])
+
+  // The browser has already scrolled to #updates over the server's macOS panel; a taller panel would push it away.
+  useLayoutEffect(() => {
+    if (returnToHash.current !== firstLaunch) return
+    returnToHash.current = null
+    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
+  }, [firstLaunch])
+
+  const fileName = (format: DesktopFile["format"]) =>
+    latest?.files.find((file) => file.format === format)?.name ?? `*.${format}`
+  const latestDeb = latest?.files.find((file) => file.format === "deb")
+  const appimage = latest?.files.find((file) => file.format === "appimage")
+
+  return (
+    <section ref={section} id="first-launch" className="ps-section" aria-labelledby="first-launch-title">
+      <h2 id="first-launch-title">{words.firstLaunch.title}</h2>
+      <p>{rich(words.firstLaunch.intro)}</p>
+      <Tabs className="download-tabs" value={firstLaunch} onValueChange={(value) => setFirstLaunch(String(value))}>
+        <TabsList className="download-tablist" activateOnFocus aria-labelledby="first-launch-title">
+          {platforms.map((platform) => (
+            // The panels keep their platform ids for #macos links, which Base UI's generated aria-controls would miss.
+            <TabsTrigger className="download-tab" value={platform} key={platform} aria-controls={platform}>
+              {words.platforms[platform]}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        <TabsContent className="download-panel" value="macos" id="macos" keepMounted>
+          <ol>
+            {words.firstLaunch.macos.steps.map((step) => (
+              <li key={step}>{rich(step)}</li>
+            ))}
+          </ol>
+        </TabsContent>
+        <TabsContent className="download-panel" value="windows" id="windows" keepMounted>
+          <ol>
+            {words.firstLaunch.windows.steps.map((step) => (
+              <li key={step}>{rich(step)}</li>
+            ))}
+          </ol>
+          <External href={links.smartScreen}>{words.firstLaunch.windows.source}</External>
+          <p>{rich(words.firstLaunch.windows.smartAppControl)}</p>
+          <External href={links.smartAppControl}>{words.firstLaunch.windows.smartAppSource}</External>
+        </TabsContent>
+        <TabsContent className="download-panel" value="linux" id="linux" keepMounted>
+          <p>{words.linux.appimage}</p>
+          {tabSetup && appimage ? (
+            <AppImageSetup lang={lang} file={appimage.name} started={false} onHide={() => setTabSetup(false)} />
+          ) : (
+            appimage && (
+              <button
+                type="button"
+                className="pill pill-secondary download-setup-open"
+                onClick={() => setTabSetup(true)}
+              >
+                {words.linux.setup}
+              </button>
+            )
+          )}
+          <p>{rich(words.linux.fuse)}</p>
+          <External href={links.fuse}>{words.linux.fuseSource}</External>
+          {latestDeb && (
+            <>
+              <p>{rich(words.linux.deb.replace("{url}", latestDeb.url).replaceAll("{deb}", latestDeb.name))}</p>
+              <p>{rich(words.linux.apt)}</p>
+            </>
+          )}
+          <p>{rich(words.linux.rpm.replace("{rpm}", fileName("rpm")))}</p>
+        </TabsContent>
+      </Tabs>
+    </section>
   )
 }

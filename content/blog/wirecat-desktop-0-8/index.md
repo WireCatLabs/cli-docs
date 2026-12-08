@@ -4,7 +4,7 @@ description: See which mail needs an answer, sorted by the AI model you chose, w
 date: 2026-11-25
 tags: [release-notes]
 cover: ./cover.jpg
-coverAlt: "WireCat Desktop 0.8 next to the Inbox tab in dark mode, where a finished run names its model and a cost under a cent, and two threads wait for an answer."
+coverAlt: "Desktop 0.8. On light lilac paper, a screenshot of the Digests inbox, and an ink cat in a blue apron waves from over the top edge"
 author: viacheslav-ptsarev
 draft: false
 ---
