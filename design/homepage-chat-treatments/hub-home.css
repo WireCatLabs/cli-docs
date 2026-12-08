@@ -535,11 +535,11 @@
 }
 
 /* Hero background: variant 9 of design/homepage-first-job/c-blocks/hero-bg2, placed by lib/hub-home.ts. */
-/* The layer is sized in script after a resize settles; until then the page must not scroll sideways. */
+/* The hero background spans the viewport (100vw counts the scrollbar), so the page clips it instead of scrolling. */
 .hub-home { overflow-x: clip; }
 .hub-home .h-hero { position: relative; isolation: isolate; }
 .hub-home .h-bg {
-  position: absolute; z-index: -1; top: 0; overflow: hidden; pointer-events: none;
+  position: absolute; z-index: -1; top: 0; left: calc(50% - 50vw); width: 100vw; overflow: hidden; pointer-events: none;
   -webkit-mask-image: linear-gradient(transparent, #000 56px, #000 calc(100% - 220px), transparent);
   mask-image: linear-gradient(transparent, #000 56px, #000 calc(100% - 220px), transparent);
 }

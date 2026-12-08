@@ -176,12 +176,7 @@ function bindHeroBackground(hero: HTMLElement, signal: AbortSignal) {
   let dark = html.classList.contains("dark")
 
   const measure = () => {
-    const box = hero.getBoundingClientRect()
-    Object.assign(layer.style, {
-      left: `${-box.left}px`,
-      width: `${html.clientWidth}px`,
-      height: `${box.height + 140}px`,
-    })
+    layer.style.height = `${hero.getBoundingClientRect().height + 140}px`
     mobile = html.clientWidth < 760
     const origin = layer.getBoundingClientRect()
     veil.replaceChildren(
