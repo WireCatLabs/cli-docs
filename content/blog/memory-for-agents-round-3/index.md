@@ -11,7 +11,7 @@ draft: false
 
 In the [last post](/en/blog/memory-for-agents-benchmark) a plain folder of files did as well as the memory engines. I said then that I wanted a bigger test, one where I expected files to start losing. Here it is: an open archive covering two years of one person's life, 9,778 records, 7 memory tools and the same agent for all of them.
 
-| Memory | Answered, of 90 | Said "not found", of 20 | Uncached tokens per question, median |
+| Memory | Answered, of 90 | Said "not found", of 18 | Uncached tokens per question, median |
 | --- | ---: | ---: | ---: |
 | qmd | 61 | 2 | 27K |
 | WireCat | 60 | 4 | 14K |
@@ -19,12 +19,12 @@ In the [last post](/en/blog/memory-for-agents-benchmark) a plain folder of files
 | Mem0 | 55 | 4 | 13K |
 | OpenViking | 54 | 3 | 41K |
 | MemPalace | 49 | 4 | 19K |
-| Memory Bank | 49 | 8 | 55K |
+| Memory Bank | 49 | 7 | 55K |
 | Same agent with the raw export (grep) | 50 | 3 | 63K |
 
 WireCat (`wcat`) answered 60 of 90 questions and qmd 61. One question apart is noise. Basic Memory, Mem0 and OpenViking are close behind. MemPalace and Memory Bank got 49 each, and the same agent grepping the raw export got 50. Those three are 10-11 questions below WireCat, but with one run that is borderline noise.
 
-Tokens differ more than accuracy does: with qmd the agent spends about twice what it spends with WireCat, and Mem0 spends the least. On questions whose answer is in no record, nearly every tool answers with the closest similar record, and Memory Bank says "not found" most often, 8 of 20.
+Tokens differ more than accuracy does: with qmd the agent spends about twice what it spends with WireCat, and Mem0 spends the least. On questions whose answer is in no record, nearly every tool answers with the closest similar record, and Memory Bank says "not found" most often, 7 of 18.
 
 And if you just run the same tool a second time, 15-20% of verdicts flip (I measured that on 20 questions for Memory Bank and grep). That is about the size of the gap between most rows in the table.
 
@@ -52,7 +52,7 @@ Every record is stored the way a real export gives it: mail as Gmail Takeout, Wh
 
 Facts change, as in life. An amount is named and then corrected, a meeting gets cancelled and then put back. About 40% of facts need 2 or more records. When 2 records disagree, I counted the latest one as the answer, and an older value given as the current one is wrong.
 
-The questions were written by a model that saw only the fact, never the record's text, so a question's words barely match the record. Another call then added typos, dictation errors and mixed-up details, the way a person types in a chat. That gave 3 sets with 90 questions that have an answer and 9 that don't. Plus a separate set of 20 questions whose answer is in no record.
+The questions were written by a model that saw only the fact, never the record's text, so a question's words barely match the record. Another call then added typos, dictation errors and mixed-up details, the way a person types in a chat. That gave 3 sets with 90 questions that have an answer and 9 that don't. Plus a separate set of 18 questions whose answer is in no record.
 
 Most of my time went into making sure the data does not give the answer away. Three independent reviews in a row turned down the trial version of the archive. Records with an answer had dates in a format that appears nowhere else (like "Thu 27th"), and the automated emails carrying a fact had their own domain in the header, so grep found the answer by format, not by meaning. A classifier could tell answer records from noise, and when I read a sample myself, the conversations sounded unnatural. In the end I rewrote almost all conversations with models from 2 families, with judges checking the result, and every tool ran on that version.
 
@@ -112,13 +112,13 @@ On time, Mem0 is the fastest even though it calls the cloud over the network, an
 
 If I were choosing by these numbers, this is how I would look at it.
 
-- **qmd** - the highest accuracy, 61 of 90, and first on set 2 (11 of 14). But the agent reads twice as much with it as with WireCat, 106K tokens per question against 47K, and it says "not found" least often, 2 of 20.
-- **WireCat** - in the top group, 60 of 90, first on sets 1 and 3, while the agent reads about half of what it reads with qmd. It shares everyone's weak spot: on questions with no answer it says "not found" only 4 times of 20.
+- **qmd** - the highest accuracy, 61 of 90, and first on set 2 (11 of 14). But the agent reads twice as much with it as with WireCat, 106K tokens per question against 47K, and it says "not found" least often, 2 of 18.
+- **WireCat** - in the top group, 60 of 90, first on sets 1 and 3, while the agent reads about half of what it reads with qmd. It shares everyone's weak spot: on questions with no answer it says "not found" only 4 times of 18.
 - **Basic Memory** - 56 of 90, within the noise of the leaders, but the most expensive in new tokens, 71K per question, and the slowest on the loaded laptop.
 - **Mem0** - the fewest tokens over the run and the fewest calls, 3 per question, at 55 of 90. But inside the main sets it said "not found" in only 1 case of 9.
 - **OpenViking** - 54 of 90, level with qmd and Basic Memory on set 1 (25 of 39). It needs a model for the folder summaries, and it uses almost three times WireCat's tokens, 41K per question.
 - **MemPalace** - cheap on tokens, 19K new tokens per question, but below the top five on accuracy, 49 of 90 (borderline noise with one run).
-- **Memory Bank** - the best at honestly saying "not found": 8 of 20 on the separate set and 6 of 9 inside the main sets, while every other tool has 4 at most in both. 49 of 90 right answers.
+- **Memory Bank** - the best at honestly saying "not found": 7 of 18 on the separate set and 6 of 9 inside the main sets, while every other tool has 4 at most in both. 49 of 90 right answers.
 
 More on Memory Bank, because it works differently from the rest. By its protocol the agent gets its 100 files plus the raw export next to them, and I looked at where the answer came from in each of the 119 sessions. The agent opened the Memory Bank files first, like a table of contents, and then searched the raw export for the answer itself: 1,175 calls on the export, 303 on the files. By a strict check the files themselves held the answer to none of the 90 questions, so in this test Memory Bank worked as a map to the archive. The protocol was made for code and a project, not for two years of messages, so I would not judge from this test how it does on its own task.
 
@@ -126,9 +126,9 @@ More on Memory Bank, because it works differently from the rest. By its protocol
 
 I went through the WireCat and qmd misses on the first 2 sets. Of 8 questions that qmd got and WireCat missed, in 3 the right record never came up for WireCat, in 2 it picked the wrong one of the records it found (an older one or one about a nearby event), 2 more were key or judge errors, and in 1 it read the right record but led with the old state. qmd seems to win its extra questions by reading more: pages of 30-50 results and whole files.
 
-Questions with no answer are worse. I made 20 questions on purpose about things that are not in the archive: the topic was only in a look-alike project, or it was discussed without that detail, and so on. In other words, every tool still gives some value in 12-18 cases of 20. In the answers I read the values were not made up out of thin air: almost every wrong answer came from a real record in the archive about a nearby event, date or person. The judge counts only an explicit "this is not in the records". Another blind reader also accepted "nothing exact, but this is the closest" (though in 7 of the 180 answers it read, the agent named the tool itself). It gave each tool at most +2, Memory Bank stayed first and the middle moved by 1-2 places.
+Questions with no answer are worse. I made 18 questions on purpose about things that are not in the archive: the topic was only in a look-alike project, or it was discussed without that detail, and so on. In other words, every tool still gives some value in 11-16 cases of 18. In the answers I read the values were not made up out of thin air: almost every wrong answer came from a real record in the archive about a nearby event, date or person. The judge counts only an explicit "this is not in the records". Another blind reader also accepted "nothing exact, but this is the closest" (though in 7 of the 162 answers it read, the agent named the tool itself). It gave each tool at most +2, Memory Bank stayed first and the middle moved by 1-2 places.
 
-I tried adding one line to WireCat's prompt, "keep digging until you find it" (for WireCat only, so it is not ranked). Right answers did not go up (24 against 26 of 37 on the third set), and "not found" on questions with no answer went up 2.5 times, 10 of 20 against 4. But it took 3 times the calls, and on questions with no answer up to half of the sessions hit the 30-call limit. The agent did not get more accurate, it just admits more often that it found nothing.
+I tried adding one line to WireCat's prompt, "keep digging until you find it" (for WireCat only, so it is not ranked). Right answers did not go up (24 against 26 of 37 on the third set), and "not found" on questions with no answer went up 2.5 times, 10 of 18 against 4. But it took 3 times the calls, and on questions with no answer more than half of the sessions hit the 30-call limit. The agent did not get more accurate, it just admits more often that it found nothing.
 
 ## What I fixed along the way
 

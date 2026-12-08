@@ -54,7 +54,7 @@ Every row shares the same baseline:
 - **The same request:** the date, one line naming the memory tool, and the question as a person would type it, with
   typos. The agent is not asked for a source and is not told how to search.
 - **The same archive and questions:** 90 questions with an answer in three sets, plus 9 without an answer among them
-  and 20 more without an answer in a separate set. When two records disagree, the latest one is the answer.
+  and 18 more without an answer in a separate set. When two records disagree, the latest one is the answer.
 - **The same judges:** a Claude judge and a GPT judge check only the value, without knowing which tool answered. When
   they disagree, a third reader decides. Both judges caught 115 of 116 wrong answers planted to test them.
 
@@ -98,12 +98,12 @@ qmd 59, Mem0 59. That gap is inside the noise too.
 
 ## Questions with no answer in the records
 
-Twenty questions ask about something the archive never says: a detail that was discussed without that value, or a
+Eighteen questions ask about something the archive never says: a detail that was discussed without that value, or a
 topic that came up only in a similar project. The right answer is "this is not in the records".
 
-| Memory | Said "not found", of 20 |
+| Memory | Said "not found", of 18 |
 | --- | ---: |
-| Memory Bank | 8 |
+| Memory Bank | 7 |
 | WireCat | 4 |
 | Basic Memory | 4 |
 | Mem0 | 4 |
@@ -112,7 +112,7 @@ topic that came up only in a similar project. The right answer is "this is not i
 | qmd | 2 |
 | Raw export, the agent searches by itself (reference) | 3 |
 
-In 12 to 18 of 20 cases every row still gives a value. No row made one up: almost every wrong answer came from a real
+In 11 to 16 of 18 cases every row still gives a value. No row made one up: almost every wrong answer came from a real
 record about a nearby event, date or person. Ask for the source when a question is about a detail that may never have
 been written down.
 
