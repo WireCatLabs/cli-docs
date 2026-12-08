@@ -8,16 +8,14 @@ export function PageShell({
   children,
   className,
   mainClassName,
-  mainRef,
 }: {
   children: ReactNode
   className?: string
   mainClassName?: string
-  mainRef?: React.Ref<HTMLElement>
 }) {
   return (
     <div className={classes("page-shell", className)}>
-      <main id="main" ref={mainRef} className={classes("ps-wrap", mainClassName)}>
+      <main id="main" className={classes("ps-wrap", mainClassName)}>
         {children}
       </main>
     </div>
