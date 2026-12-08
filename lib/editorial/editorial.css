@@ -15294,26 +15294,8 @@ html.dark .wirecat-editorial .hub-home .h-hero h1 strong {
 .wirecat-editorial .hub-home .h-replay {
   position: absolute;
   z-index: 1;
-  top: 7px;
-  right: 12px;
-  padding: 2px 8px;
-  border: 1px solid var(--h-hairline);
-  border-radius: var(--h-r-pill);
-  background: var(--h-canvas);
-  font: 500 12px / 1.4 var(--h-sans);
-  color: var(--h-charcoal);
-  cursor: pointer;
-  transition:
-    border-color var(--h-dur) var(--h-ease),
-    color var(--h-dur) var(--h-ease);
-}
-.wirecat-editorial .hub-home .h-replay:is(:hover, :focus-visible) {
-  border-color: var(--h-hairline-strong);
-  color: var(--h-ink);
-}
-.wirecat-editorial .hub-home .h-replay:focus-visible {
-  outline: 3px solid var(--h-focus);
-  outline-offset: 2px;
+  top: 1px;
+  right: 10px;
 }
 .wirecat-editorial .hub-home .h-replay[hidden] {
   display: none;
@@ -15325,9 +15307,14 @@ html.dark .wirecat-editorial .hub-home .h-hero h1 strong {
   .wirecat-editorial .hub-home .h-ask-card .h-term {
     position: static;
   }
+  .wirecat-editorial .hub-home .h-ask-card .h-who {
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+  }
   .wirecat-editorial .hub-home .h-replay {
-    top: 10px;
-    right: 40px;
+    top: 12px;
+    right: 44px;
   }
 }
 

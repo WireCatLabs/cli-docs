@@ -613,16 +613,11 @@ html:not(.dark) .hub-home .h-bg-wash i:nth-child(1) { left: 44%; top: -24vmax; b
 .hub-home .h-ask-card .h-q-rest { color: transparent; }
 /* Placed over the terminal bar, or over the card's first row on phones, so showing it moves nothing. */
 .hub-home .h-ask-card .h-term { position: relative; }
-.hub-home .h-replay {
-  position: absolute; z-index: 1; top: 7px; right: 12px; padding: 2px 8px; border: 1px solid var(--h-hairline); border-radius: var(--h-r-pill); background: var(--h-canvas);
-  font: 500 12px/1.4 var(--h-sans); color: var(--h-charcoal); cursor: pointer;
-  transition: border-color var(--h-dur) var(--h-ease), color var(--h-dur) var(--h-ease);
-}
-.hub-home .h-replay:is(:hover, :focus-visible) { border-color: var(--h-hairline-strong); color: var(--h-ink); }
-.hub-home .h-replay:focus-visible { outline: 3px solid var(--h-focus); outline-offset: 2px; }
+.hub-home .h-replay { position: absolute; z-index: 1; top: 1px; right: 10px; }
 .hub-home .h-replay[hidden] { display: none; }
 @media (max-width: 760px) {
   .hub-home .h-ask-card { position: relative; }
   .hub-home .h-ask-card .h-term { position: static; }
-  .hub-home .h-replay { top: 10px; right: 40px; }
+  .hub-home .h-ask-card .h-who { min-height: 34px; display: flex; align-items: center; }
+  .hub-home .h-replay { top: 12px; right: 44px; }
 }
