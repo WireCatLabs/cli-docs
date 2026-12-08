@@ -1,86 +1,49 @@
 "use client"
 
-import type { Node } from "fumadocs-core/page-tree"
 import { useI18n } from "fumadocs-ui/contexts/i18n"
-import { useTreeContext } from "fumadocs-ui/contexts/tree"
 import { useDocsLayout } from "fumadocs-ui/layouts/docs"
-import { Menu } from "lucide-react"
-import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
-import { type ComponentProps, useEffect } from "react"
+import { PanelLeft } from "lucide-react"
+import { usePathname } from "next/navigation"
+import { type ComponentProps, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import { createPortal } from "react-dom"
+import { useHeaderHtml } from "@/components/docs-provider"
 import { DocsSearchTrigger } from "@/components/docs-search-trigger"
-import { LanguageSwitcher } from "@/components/language-switcher"
-import { ThemeSwitch } from "@/components/theme-switch"
-import { WirecatLogo } from "@/components/wirecat-logo"
-import { isGettingStarted, messengerHref } from "@/lib/docs-navigation"
-import { homePath } from "@/lib/site-routes"
+import { Editorial } from "@/components/landing/editorial"
+import { languageSwitcherHtml } from "@/lib/language-switcher"
 import { wordsFor } from "@/lib/words"
 
-const pageUrls = (nodes: readonly Node[]): string[] =>
-  nodes.flatMap((node) => {
-    if (node.type === "page") return [node.url]
-    if (node.type === "folder") return [...(node.index ? [node.index.url] : []), ...pageUrls(node.children)]
-    return []
-  })
-
-export function MessengerSwitch({ lang, pages }: { lang: string; pages: string[] }) {
-  const pathname = usePathname()
-  const router = useRouter()
-  const messengers = [
-    { name: "tg", label: "Telegram" },
-    { name: "wa", label: "WhatsApp" },
-    { name: "max", label: "MAX" },
-  ]
-  const selected = messengers.find(
-    (tool) => pathname === `/${lang}/docs/${tool.name}` || pathname.startsWith(`/${lang}/docs/${tool.name}/`),
-  )
-  return (
-    <nav
-      aria-label={wordsFor(lang).navigation.messenger}
-      className="flex items-center gap-0 rounded-lg border p-0.5 min-[24rem]:gap-1 min-[24rem]:p-1"
-    >
-      <select
-        aria-label={wordsFor(lang).navigation.messenger}
-        value={selected?.name ?? ""}
-        onChange={(event) => router.push(messengerHref(pathname, lang, event.target.value, pages))}
-        className="max-w-24 rounded-md bg-fd-background px-1 py-1 text-xs sm:hidden"
-      >
-        <option value="" disabled>
-          {wordsFor(lang).navigation.messenger}
-        </option>
-        {messengers.map((tool) => (
-          <option key={tool.name} value={tool.name}>
-            {tool.label}
-          </option>
-        ))}
-      </select>
-      <div className="hidden sm:flex">
-        {messengers.map((tool) => {
-          const active = pathname === `/${lang}/docs/${tool.name}` || pathname.startsWith(`/${lang}/docs/${tool.name}/`)
-          return (
-            <Link
-              key={tool.name}
-              href={messengerHref(pathname, lang, tool.name, pages)}
-              aria-current={active ? "page" : undefined}
-              className={`rounded-md px-1 py-1 text-xs font-medium transition-colors min-[24rem]:px-2 sm:px-3 sm:text-sm ${active ? "bg-fd-primary text-fd-primary-foreground" : "text-fd-muted-foreground hover:bg-fd-accent hover:text-fd-foreground"}`}
-            >
-              {tool.label}
-            </Link>
-          )
-        })}
-      </div>
-    </nav>
-  )
+/** The public header with Docs marked current and a place for the search before the language menu. */
+function docsHeaderHtml(header: string, lang: string, pathname: string) {
+  return header
+    .replace(
+      /<details class="language-switcher editorial-language"[\s\S]*?<\/details>/,
+      languageSwitcherHtml(lang, pathname),
+    )
+    .replace(
+      `<a class="animated-text-link" href="/${lang}/docs">`,
+      `<a class="animated-text-link" href="/${lang}/docs" aria-current="page">`,
+    )
+    .replace(
+      '<div class="public-site-controls">',
+      '<div class="public-site-controls"><span class="docs-header-search"></span>',
+    )
 }
 
 export function DocsHeader(props: ComponentProps<"header">) {
   const { slots } = useDocsLayout()
-  const { full: tree } = useTreeContext()
   const { locale } = useI18n()
   const lang = locale ?? "en"
   const ui = wordsFor(lang).navigation
   const pathname = usePathname()
-  const startActive = isGettingStarted(pathname)
+  const header = useHeaderHtml()
+  const html = useMemo(() => docsHeaderHtml(header, lang, pathname), [header, lang, pathname])
+  const host = useRef<HTMLDivElement>(null)
+  const [searchSlot, setSearchSlot] = useState<HTMLElement | null>(null)
+  // The header markup is replaced on every route, and the search slot with it.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `html` is what replaces the slot.
+  useLayoutEffect(() => {
+    setSearchSlot(host.current?.querySelector<HTMLElement>(".docs-header-search") ?? null)
+  }, [html])
   useEffect(() => {
     const dismiss = (event: KeyboardEvent) => {
       if (
@@ -103,32 +66,20 @@ export function DocsHeader(props: ComponentProps<"header">) {
   }, [])
 
   return (
-    <header
-      {...props}
+    <div
+      {...(props as ComponentProps<"div">)}
       id="nd-subnav"
-      className="sticky top-0 z-40 flex h-14 items-center gap-1 border-b bg-fd-background/95 px-2 backdrop-blur-sm [grid-area:header] min-[24rem]:gap-2 min-[24rem]:px-3 sm:gap-4 sm:px-5"
+      className="wirecat-docs-header sticky top-0 z-40 flex h-14 items-center border-b bg-fd-background/95 backdrop-blur-sm [grid-area:header]"
     >
-      <Link href={homePath(lang)} className="wirecat-brand shrink-0 max-[24rem]:me-1">
-        <WirecatLogo />
-      </Link>
-      <MessengerSwitch lang={lang} pages={pageUrls(tree.children).map((url) => url.slice(`/${lang}/docs/`.length))} />
-      <Link
-        href={`/${lang}/docs`}
-        aria-current={startActive ? "location" : undefined}
-        className={`hidden rounded-md px-3 py-2 text-sm transition-colors lg:block ${startActive ? "bg-fd-primary/10 font-medium text-fd-primary" : "text-fd-muted-foreground hover:bg-fd-accent hover:text-fd-foreground"}`}
-      >
-        {ui.start}
-      </Link>
-      <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
-        <DocsSearchTrigger full className="hidden w-44 md:flex" />
-        <LanguageSwitcher lang={lang} />
-        <ThemeSwitch lang={lang} />
-        {slots.sidebar && (
-          <slots.sidebar.trigger aria-label={ui.menu} className="rounded-md p-2 hover:bg-fd-accent md:hidden">
-            <Menu className="size-4" />
-          </slots.sidebar.trigger>
-        )}
+      <div ref={host} className="contents">
+        <Editorial key={pathname} html={html} lang={lang} className="public-site docs-site-header" />
       </div>
-    </header>
+      {searchSlot && createPortal(<DocsSearchTrigger full className="flex w-44" />, searchSlot)}
+      {slots.sidebar && (
+        <slots.sidebar.trigger aria-label={ui.menu} className="docs-sidebar-trigger md:hidden">
+          <PanelLeft aria-hidden="true" />
+        </slots.sidebar.trigger>
+      )}
+    </div>
   )
 }

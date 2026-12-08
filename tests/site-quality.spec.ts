@@ -51,7 +51,7 @@ test("documentation search loads on demand and mobile navigation dismisses with 
   await page.keyboard.press("Escape")
   await expect(menu).toHaveAttribute("aria-expanded", "false")
   await expect(menu).toBeFocused()
-  // Mobile search lives in the drawer so language, theme and messenger controls fit.
+  // Mobile search lives in the drawer so the site menu, language and theme controls fit.
   await menu.click()
   const search = page.locator('#nd-sidebar-mobile button[aria-haspopup="dialog"]:visible')
   await expect(search).toHaveCount(1)

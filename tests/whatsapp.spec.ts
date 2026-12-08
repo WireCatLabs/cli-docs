@@ -16,19 +16,11 @@ for (const lang of ["en", "ru", "es"]) {
       await expect(page).toHaveURL(new RegExp(`/${lang}/docs/wa$`))
       await page.goto(`/${lang}/docs/installation`)
       await page.locator(`main a[href="/${lang}/docs/wa/installation"]`).first().click()
-      const header = page.locator("#nd-subnav")
-      if (width === 390) {
-        const messenger = header.getByRole("combobox")
-        await expect(messenger).toHaveValue("wa")
-        await messenger.selectOption("tg")
-        await expect(page).toHaveURL(new RegExp(`/${lang}/docs/tg/installation$`))
-        await messenger.selectOption("wa")
-        await expect(page).toHaveURL(new RegExp(`/${lang}/docs/wa/installation$`))
-      } else
-        await expect(header.getByRole("link", { name: "WhatsApp", exact: true })).toHaveAttribute(
-          "aria-current",
-          "page",
-        )
+      await expect(page).toHaveURL(new RegExp(`/${lang}/docs/wa/installation$`))
+      await expect(page.locator(`#nd-subnav .public-site-menu a[href="/${lang}/docs"]`)).toHaveAttribute(
+        "aria-current",
+        "page",
+      )
       await expect(page.locator(".site-footer-docs .footer-download-button")).toHaveAttribute(
         "href",
         `/${lang}/download`,

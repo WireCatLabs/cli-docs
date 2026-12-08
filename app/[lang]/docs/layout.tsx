@@ -39,7 +39,7 @@ export default async function Layout({
   const options = baseOptions(lang)
   const content = { en, es, ru }[lang as "en" | "es" | "ru"] ?? en
   return (
-    <DocsProvider lang={lang}>
+    <DocsProvider lang={lang} header={content.header}>
       <DocsLayout
         {...options}
         tree={unifiedDocsTree(source.getPageTree(lang), lang)}

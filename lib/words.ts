@@ -6,7 +6,6 @@ export type Words = {
   install: string
   inLanguage: (language: string) => string
   navigation: {
-    start: string
     installation: string
     agents: string
     firstTasks: string
@@ -21,7 +20,6 @@ export type Words = {
     crm: string
     trackers: string
     sites: string
-    messenger: string
     language: string
     menu: string
     installGuide: string
@@ -167,7 +165,6 @@ export const words: Record<string, Words> = {
     install: "Install",
     inLanguage: (language) => `This page is in ${languageName.en?.[language] ?? language}.`,
     navigation: {
-      start: "Start here",
       installation: "Install and connect",
       agents: "Connect your AI agent",
       firstTasks: "First tasks",
@@ -182,7 +179,6 @@ export const words: Record<string, Words> = {
       crm: "CRM",
       trackers: "Issue trackers",
       sites: "Sites and blogs",
-      messenger: "Choose a messenger",
       language: "Choose a language",
       menu: "Open documentation menu",
       installGuide: "Install with your agent",
@@ -224,7 +220,6 @@ At the end, offer to install the ${tool} skill for my agent.`,
     install: "Установка",
     inLanguage: (language) => `Эта страница на ${languageName.ru?.[language] ?? language} языке.`,
     navigation: {
-      start: "Начните здесь",
       installation: "Установка и подключение",
       agents: "Подключение ИИ-агента",
       firstTasks: "Первые задачи",
@@ -239,7 +234,6 @@ At the end, offer to install the ${tool} skill for my agent.`,
       crm: "CRM",
       trackers: "Трекеры задач",
       sites: "Сайты и блоги",
-      messenger: "Выбрать мессенджер",
       language: "Выбрать язык",
       menu: "Открыть меню документации",
       installGuide: "Установить с помощью агента",
@@ -282,7 +276,6 @@ At the end, offer to install the ${tool} skill for my agent.`,
     install: "Instalar",
     inLanguage: (language) => `Esta página está en ${languageName.es?.[language] ?? language}.`,
     navigation: {
-      start: "Empieza aquí",
       installation: "Instalar y conectar",
       agents: "Conectar tu agente de IA",
       firstTasks: "Primeras tareas",
@@ -297,7 +290,6 @@ At the end, offer to install the ${tool} skill for my agent.`,
       crm: "CRM",
       trackers: "Gestores de incidencias",
       sites: "Sitios y blogs",
-      messenger: "Elegir servicio de mensajería",
       language: "Elegir idioma",
       menu: "Abrir el menú de documentación",
       installGuide: "Instalar con tu agente",
