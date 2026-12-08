@@ -190,6 +190,18 @@ describe("production SEO guard", () => {
       "/ru/examples: a forwarding page's canonical must name its new address",
     ])
   })
+  it("does not take a home page that redirects for a forwarding page", () => {
+    write(
+      "ru.html",
+      '<html lang="ru"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/"></html>',
+    )
+    expect(seoProblems(out, "https://example.test", ["en", "ru"])).not.toContain(
+      "/ru: a forwarding page must be noindex",
+    )
+    expect(seoProblems(out, "https://example.test", ["en", "ru"])).toContain(
+      "/ru: public sitemap pages must be indexable",
+    )
+  })
   it("lets the ideas pages stay out of the sitemap while they are noindex", () => {
     write("en/ideas.html", '<html lang="en"><meta name="robots" content="noindex"></html>')
     write("en/ideas/idea.html", '<html lang="en"><meta name="robots" content="noindex, nofollow"></html>')

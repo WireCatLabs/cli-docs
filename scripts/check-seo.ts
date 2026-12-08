@@ -39,7 +39,8 @@ export function seoProblems(out: string, origin: string, locales = ["en", "ru", 
     // email, an idea's own pages only from the ideas list. The list itself is noindex until the ideas API exists.
     // A merged or moved page (a docs page, the old examples page) leaves a stub that only forwards to its new address.
     const refresh = /<meta[^>]+http-equiv="refresh"[^>]*>/i.exec(raw)?.[0]
-    if (refresh) {
+    const home = pathname === "/" || pathname === `/${lang}`
+    if (refresh && !home) {
       if (!noindex) problems.push(`${pathname}: a forwarding page must be noindex`)
       const forward = /url=(.+)$/i.exec(attributes(refresh).content ?? "")?.[1]
       const canonical = /<link\b[^>]*rel="canonical"[^>]*>/.exec(raw)?.[0]
