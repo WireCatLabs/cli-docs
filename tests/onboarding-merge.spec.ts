@@ -71,7 +71,7 @@ for (const lang of ["en", "ru", "es"] as const) {
         await start.locator("[data-pick] > summary").click()
         await start.locator(`[data-pkg="${tool}-cli"]`).click()
       }
-      await expect(start.locator("[data-copy]")).toHaveAttribute(
+      await expect(start.locator(".h-inst [data-copy]")).toHaveAttribute(
         "data-copy",
         `npm install -g @wirecat/${tool}-cli && ${tool} skill install --for all`,
       )
@@ -94,7 +94,7 @@ for (const lang of ["en", "ru", "es"] as const) {
     const start = page.locator(".hub-start")
     await start.locator("[data-pick] > summary").click()
     await start.locator('[data-pkg="wirecat"]').click()
-    await expect(start.locator("[data-copy]")).toHaveAttribute("data-copy", "npm i -g @wirecat/wirecat")
+    await expect(start.locator(".h-inst [data-copy]")).toHaveAttribute("data-copy", "npm i -g @wirecat/wirecat")
     await expect(start.locator("[data-docs-link]")).toHaveAttribute("href", `/${lang}/docs/wcat`)
   })
 

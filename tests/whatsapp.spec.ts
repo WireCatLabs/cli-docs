@@ -11,7 +11,7 @@ for (const lang of ["en", "ru", "es"]) {
       await start.locator('[data-pkg="whatsapp-cli"]').click()
       await expect(start.locator(".h-pick-cur")).toContainText("WhatsApp")
       await expect(start.locator("[data-cmd]")).toContainText("@wirecat/whatsapp-cli")
-      await expect(start.locator("[data-copy]")).toHaveAttribute("data-copy", /@wirecat\/whatsapp-cli/)
+      await expect(start.locator(".h-inst [data-copy]")).toHaveAttribute("data-copy", /@wirecat\/whatsapp-cli/)
       await start.locator("[data-docs-link]").click()
       await expect(page).toHaveURL(new RegExp(`/${lang}/docs/wa$`))
       await page.goto(`/${lang}/docs/installation`)
