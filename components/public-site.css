@@ -207,8 +207,6 @@ html.dark .wirecat-editorial .footer-host .theme-moon {
   border: 0;
   background: none;
   font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
   cursor: pointer;
 }
 .wirecat-editorial .footer-host .foot-consent[hidden] {
@@ -732,12 +730,6 @@ html.dark .wirecat-editorial .language-switcher .language-options a[aria-current
   .wirecat-editorial .site-header > .public-site-controls {
     gap: 4px;
   }
-}
-
-/* The blog is the footer's one link the owner wants found first. */
-.wirecat-editorial footer a[href$="/blog"] {
-  font-weight: 600;
-  color: var(--h-ink);
 }
 
 /* Moving between pages: the page content crossfades on its own; the header, sidebar and footer sit in the root

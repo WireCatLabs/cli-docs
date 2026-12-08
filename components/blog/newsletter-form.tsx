@@ -73,7 +73,12 @@ export function NewsletterForm({
       {titled && <h2 id="blog-newsletter">{words.title}</h2>}
       <p>{words.text}</p>
       {state === "done" ? (
-        <p role="status">{words.done}</p>
+        <p role="status">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          {words.done}
+        </p>
       ) : (
         <form onSubmit={submit}>
           <label className="ps-label" htmlFor="blog-newsletter-email">
