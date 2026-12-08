@@ -180,6 +180,16 @@ describe("production SEO guard", () => {
       "/en/docs/profiles: a forwarding page must be noindex",
     ])
   })
+  it("lets a moved page outside the docs forward when it is noindex and its canonical names the new address", () => {
+    const stub = (canonical: string) =>
+      `<html lang="ru"><head><meta name="robots" content="noindex, follow"><link rel="canonical" href="${canonical}"><meta http-equiv="refresh" content="0;url=/ru/features"></head></html>`
+    write("ru/examples.html", stub("https://example.test/ru/features"))
+    expect(seoProblems(out, "https://example.test", ["en", "ru"])).toEqual([])
+    write("ru/examples.html", stub("https://example.test/ru/examples"))
+    expect(seoProblems(out, "https://example.test", ["en", "ru"])).toEqual([
+      "/ru/examples: a forwarding page's canonical must name its new address",
+    ])
+  })
   it("lets the ideas pages stay out of the sitemap while they are noindex", () => {
     write("en/ideas.html", '<html lang="en"><meta name="robots" content="noindex"></html>')
     write("en/ideas/idea.html", '<html lang="en"><meta name="robots" content="noindex, nofollow"></html>')
