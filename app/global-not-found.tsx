@@ -6,8 +6,8 @@ import { homePath } from "@/lib/site-routes"
 import "@/components/not-found.css"
 
 // The export writes one 404.html for every language, so all three texts ship and the script below shows the one the
-// address asks for. It sets an attribute on <html>, which React leaves alone (suppressHydrationWarning).
-const pickLanguage = `var l=location.pathname.split("/")[1];if(l==="ru"||l==="es")document.documentElement.dataset.notFound=l`
+// address asks for. It sets attributes on <html>, which React leaves alone (suppressHydrationWarning).
+const pickLanguage = `var l=location.pathname.split("/")[1],h=document.documentElement;if(l==="ru"||l==="es"){h.dataset.notFound=l;h.lang=l}`
 
 const words = {
   en: {

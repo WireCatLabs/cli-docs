@@ -155,3 +155,18 @@ for (const lang of ["en", "ru", "es"]) {
     await expect(page.locator("main h1")).toHaveCount(1)
   })
 }
+
+for (const [lang, title] of [
+  ["en", "Page not found"],
+  ["ru", "Страница не найдена"],
+  ["es", "Página no encontrada"],
+]) {
+  test(`${lang}: an unknown address gets the 404 in its language on the page shell`, async ({ page }) => {
+    const response = await page.goto(`/${lang}/no-such-page`)
+    expect(response?.status()).toBe(404)
+    await expect(page.locator("main h1:visible")).toHaveText(title)
+    await expect(page.locator("html")).toHaveAttribute("lang", lang)
+    await expect(page.locator("header.site-header")).toHaveCount(1)
+    await expect(page.locator("footer.site")).toHaveCount(1)
+  })
+}
