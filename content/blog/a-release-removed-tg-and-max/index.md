@@ -1,6 +1,8 @@
 ---
 title: How a release removed tg and max from my computer, and why nobody heard about it
 description: A night release reinstalled max through pnpm, npm answered 404, and both max and tg vanished from the global folder. In the same week the daily digest failed 3 more times for other reasons and said nothing. What I changed so that such failures show up at once.
+seoTitle: How a release deleted tg and max, and why no alert fired
+seoDescription: A night release reinstalled max through pnpm, npm answered 404, and tg and max vanished from the global folder. How I made such failures show up at once.
 date: 2026-11-27
 tags: [cli, telegram]
 cover: ./cover.jpg

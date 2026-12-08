@@ -1,6 +1,8 @@
 ---
 title: "Encuentra una llamada por su título, un participante o un empleado, y recibe las reuniones de Attio con transcripción"
 description: "Beeline encuentra una llamada por su título y el nombre de un participante, y Bitrix24 busca en el portal las llamadas de cualquier empleado por fecha y duración y copia solo la que eliges. Las reuniones de Attio llegan con su transcripción y se ven en la negociación, y Asterisk ahora sigue el ajuste compartido de transcripción."
+seoTitle: Busca llamadas por título o participante en Bitrix24 y más
+seoDescription: Beeline encuentra una llamada por título o participante, Bitrix24 busca las llamadas de cualquier empleado y las reuniones de Attio llegan con su transcripción.
 date: 2026-12-12
 tags: [release-notes, search]
 cover: ./cover.jpg

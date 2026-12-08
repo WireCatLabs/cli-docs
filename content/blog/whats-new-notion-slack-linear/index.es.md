@@ -1,6 +1,8 @@
 ---
 title: "Tu agente crea tareas en Linear, edita páginas en Notion y responde en Slack"
 description: "En Linear el agente crea tareas con fecha límite e hito y escribe documentos, en Notion edita partes de una página sin pisar los cambios de otros y mueve páginas, y en Slack responde en hilos y pone reacciones. Qué puede hacer solo y cómo limitarlo."
+seoTitle: Tu agente de IA ahora trabaja en Linear, Notion y Slack
+seoDescription: En Linear el agente crea tareas con fecha límite, en Notion edita partes de una página sin pisar cambios ajenos y en Slack responde en hilos. Cómo limitarlo.
 date: 2026-12-08
 tags: [release-notes, ai-agents]
 cover: ./cover.jpg

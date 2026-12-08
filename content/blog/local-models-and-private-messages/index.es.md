@@ -1,6 +1,8 @@
 ---
 title: "WireCat con modelos locales: qué funciona dónde, cómo configurarlo y cuánto cuesta"
 description: Qué es WireCat, qué funciones necesitan un modelo de IA, cómo pasarlas todas a un modelo en tu propio ordenador y cuánto cuesta en velocidad y memoria. Con cifras de nuestras mediciones y los sitios por donde los datos aún salen.
+seoTitle: "WireCat con modelos locales: configuración y coste real"
+seoDescription: Cómo pasar a un modelo local en tu ordenador cada función de WireCat que usa IA, cuánto cuesta en velocidad y memoria, y por dónde aún salen los datos.
 date: 2026-11-10
 tags: [ai-agents, search, benchmarks]
 cover: ./cover.jpg

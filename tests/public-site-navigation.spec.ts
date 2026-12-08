@@ -26,7 +26,7 @@ test("public pages share mobile navigation and close it after navigation", async
 test("documentation has a working theme control in the mobile header", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/ru/docs/installation")
-  const toggle = page.locator('#nd-subnav button[title*="тем"]')
+  const toggle = page.locator("#nd-subnav .theme-switch")
   await expect(toggle).toBeVisible()
   const before = await page.locator("html").getAttribute("class")
   await toggle.click()

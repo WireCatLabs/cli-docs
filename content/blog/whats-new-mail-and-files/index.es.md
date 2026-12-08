@@ -1,6 +1,8 @@
 ---
 title: "La búsqueda solo lee, y el correo conoce todas tus direcciones"
 description: "Buscar en tg y en el correo ya no cambia tu archivo, el correo cuenta como tuyas todas tus direcciones, y los archivos de Word y Excel en Google Drive se editan en su sitio con historial."
+seoTitle: La búsqueda solo lee y el correo reconoce tus direcciones
+seoDescription: Buscar en Telegram y en el correo ya no cambia tu archivo, el correo reconoce todas tus direcciones y Word y Excel en Google Drive se editan con historial.
 date: 2026-12-18
 tags: [release-notes, cli]
 cover: ./cover.jpg

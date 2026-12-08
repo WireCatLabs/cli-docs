@@ -1,6 +1,8 @@
 ---
 title: Qué necesita un servicio en segundo plano para sobrevivir al reinicio del portátil
 description: Mi portátil se reinició de noche, y cada pieza en segundo plano de un CLI local-first falló a su manera. Lo que tuve que arreglar para que el servicio y las tareas programadas en un escritorio sobrevivan a un reinicio y a un keyring bloqueado.
+seoTitle: Un servicio en segundo plano que sobrevive a un reinicio
+seoDescription: Mi portátil se reinició de noche y cada pieza en segundo plano de un CLI falló. Qué arreglé para que el servicio y las tareas programadas aguanten un reinicio.
 date: 2026-11-02
 tags: [cli, telegram]
 cover: ./cover.jpg

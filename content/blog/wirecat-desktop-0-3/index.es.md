@@ -1,6 +1,7 @@
 ---
 title: "WireCat Desktop 0.3: una búsqueda que aguanta datos reales"
 description: La búsqueda ya funciona con chats y correo reales, y puede escribir la consulta a partir de tus palabras. Tareas y Memoria comparten una barra de filtros, las guías usan tu mensajería y las instrucciones de los agentes se mantienen al día.
+seoDescription: La búsqueda de WireCat Desktop ya funciona con chats y correo reales y escribe la consulta a partir de tus palabras. Tareas y Memoria comparten filtros.
 date: 2026-11-02
 tags: [release-notes, search, ai-agents]
 cover: ./cover.jpg

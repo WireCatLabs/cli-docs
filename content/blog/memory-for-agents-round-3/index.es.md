@@ -1,6 +1,8 @@
 ---
 title: Memoria para agentes sobre 2 años de la vida de una persona - 7 sistemas, 90 preguntas y cuánto cuesta en tokens
 description: "El mismo agente con WireCat, qmd, Basic Memory, Mem0, MemPalace, OpenViking y Memory Bank sobre un archivo abierto de 2 años que cualquiera puede repetir. Cuántas respuestas acertó cada uno, cuánto cuesta en tokens, para quién sirve cada sistema y qué hacen todos con las preguntas que no tienen respuesta."
+seoTitle: "Memoria para agentes de IA: 7 sistemas y 90 preguntas"
+seoDescription: WireCat, qmd, Basic Memory, Mem0, MemPalace, OpenViking y Memory Bank sobre 2 años de la vida de una persona. Cuántas acierta cada uno y su coste en tokens.
 date: 2026-12-06
 tags: [ai-agents, benchmarks, search]
 cover: ./cover.jpg

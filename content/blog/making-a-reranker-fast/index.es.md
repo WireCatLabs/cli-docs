@@ -1,6 +1,7 @@
 ---
 title: Cómo hice más rápido un reranker en mi propio ordenador
 description: Cuando activé el reranker por defecto, la búsqueda por significado de WireCat pasó de 1.9 a 5.1 segundos. Los lotes casi no ayudaron y cambiaron las puntuaciones, ONNX Runtime nativo puntuó 2 veces más rápido, no 10, y la DLL para Windows solo estaba dentro de un archivo npm.
+seoDescription: Con el reranker activado, la búsqueda de WireCat pasó de 1.9 a 5.1 segundos. Cómo lo aceleré en local con ONNX Runtime nativo, 2 veces, y qué no sirvió.
 date: 2026-11-18
 tags: [search, benchmarks, cli]
 cover: ./cover.jpg

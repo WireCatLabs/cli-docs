@@ -427,7 +427,92 @@ html.dark .wirecat-editorial .pill.pill-primary:is(:hover, :focus-visible) {
   align-self: stretch;
   justify-content: center;
 }
+/* The page the reader is in keeps its link underlined. */
+.wirecat-editorial.public-site .site-header > .public-site-menu > a[aria-current="page"] {
+  color: var(--h-ink);
+}
+.wirecat-editorial .site-header .animated-text-link[aria-current="page"] > .link-label {
+  background-size: 100% var(--link-underline-width);
+}
+
+/* Docs: the public header spans the docs grid, with the search before the language menu (docs-header.tsx). */
+.wirecat-editorial.docs-site-header {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: transparent;
+  z-index: 30;
+}
+.wirecat-editorial.docs-site-header .site-header.wrap {
+  max-width: none;
+  min-height: 56px;
+  padding: 0 20px;
+}
+.wirecat-editorial.docs-site-header .docs-header-search {
+  display: none;
+}
+/* From 768px the sidebar is open and its search hidden, so the header holds the only search. */
+@media (min-width: 768px) {
+  .wirecat-editorial.docs-site-header .docs-header-search {
+    display: flex;
+  }
+}
+.wirecat-editorial.docs-site-header .docs-header-search > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 200px;
+  height: 34px;
+  padding: 0 6px 0 10px;
+  border: 1px solid var(--h-hairline-strong);
+  border-radius: var(--h-r-md);
+  background: transparent;
+  color: var(--h-charcoal);
+  font: 400 14px / 1 var(--h-sans);
+  transition: border-color var(--h-dur) var(--h-ease);
+}
+.wirecat-editorial.docs-site-header .docs-header-search > button:is(:hover, :focus-visible) {
+  border-color: var(--h-ink);
+  background: transparent;
+  color: var(--h-ink);
+}
+.wirecat-editorial.docs-site-header .docs-header-search kbd {
+  padding: 2px 5px;
+  border: 1px solid var(--h-hairline);
+  border-radius: var(--h-r-sm);
+  font: 11px / 1 var(--h-mono, ui-monospace, monospace);
+}
+.wirecat-docs-header .docs-sidebar-trigger {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: 18px;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 10px;
+  background: var(--color-fd-card);
+  color: var(--color-fd-foreground);
+  transition: border-color 0.2s ease-out;
+}
+.wirecat-docs-header .docs-sidebar-trigger:is(:hover, :focus-visible) {
+  border-color: var(--color-fd-foreground);
+}
+.wirecat-docs-header .docs-sidebar-trigger svg {
+  width: 18px;
+  height: 18px;
+}
+@media (min-width: 768px) {
+  .wirecat-docs-header .docs-sidebar-trigger {
+    display: none;
+  }
+}
 @media (max-width: 760px) {
+  /* Until the header is measured, links that may not fit must not show, nor be tapped. */
+  .wirecat-editorial .site-header:not([data-fitted]) > .public-site-menu {
+    visibility: hidden;
+  }
   .wirecat-editorial.public-site .site-header.wrap {
     min-height: 56px;
     padding: 0 18px;
@@ -653,4 +738,39 @@ html.dark .wirecat-editorial .language-switcher .language-options a[aria-current
 .wirecat-editorial footer a[href$="/blog"] {
   font-weight: 600;
   color: var(--h-ink);
+}
+
+/* Moving between pages: the page content crossfades on its own; the header, sidebar and footer sit in the root
+   snapshot, where unchanged pixels show no change (both layouts). */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(.page-fade) {
+  animation-duration: 200ms;
+}
+::view-transition-old(.page-fade) {
+  animation: page-fade-out 120ms ease-in both;
+}
+::view-transition-new(.page-fade) {
+  animation: page-fade-in 200ms ease-out 60ms both;
+}
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(.page-fade),
+  ::view-transition-old(.page-fade),
+  ::view-transition-new(.page-fade) {
+    animation: none;
+  }
 }

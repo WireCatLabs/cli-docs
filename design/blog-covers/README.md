@@ -2,7 +2,8 @@
 
 Every post has one 1600×900 JPEG cover next to it (`content/blog/<slug>/cover.jpg`), at most 100 KB. The text on it
 is English, and every language's frontmatter points to the same file (`cover: ./cover.jpg`) with a `coverAlt` in its
-own language.
+own language. Beside it, `cover-800.webp` is an 800px copy that phones load through `srcset`; `render.mjs` writes both.
+The cover is also the post's link preview image (`og:image`).
 
 ```sh
 node design/blog-covers/render.mjs                      # every post in covers.json

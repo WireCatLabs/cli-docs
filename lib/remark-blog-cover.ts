@@ -15,6 +15,11 @@ export function remarkBlogCover() {
     const relative = cover.startsWith("./") ? cover : `./${cover}`
     if (!file.dirname || !existsSync(join(file.dirname, relative)))
       throw new Error(`${file.path}: cover "${cover}" is not a file beside the post`)
+    // Phones load the 800px copy that design/blog-covers/render.mjs writes beside the cover.
+    const small = relative.replace(/\.\w+$/, "-800.webp")
+    const imports = [{ source: relative, name: "__blogCover", exported: "cover" }]
+    if (existsSync(join(file.dirname, small)))
+      imports.push({ source: small, name: "__blogCoverSmall", exported: "coverSmall" })
     tree.children.unshift({
       type: "mdxjsEsm",
       value: "",
@@ -22,11 +27,11 @@ export function remarkBlogCover() {
         estree: {
           type: "Program",
           sourceType: "module",
-          body: [
+          body: imports.flatMap(({ source, name, exported }) => [
             {
               type: "ImportDeclaration",
-              source: { type: "Literal", value: relative },
-              specifiers: [{ type: "ImportDefaultSpecifier", local: { type: "Identifier", name: "__blogCover" } }],
+              source: { type: "Literal", value: source },
+              specifiers: [{ type: "ImportDefaultSpecifier", local: { type: "Identifier", name } }],
             },
             {
               type: "ExportNamedDeclaration",
@@ -38,13 +43,13 @@ export function remarkBlogCover() {
                 declarations: [
                   {
                     type: "VariableDeclarator",
-                    id: { type: "Identifier", name: "cover" },
-                    init: { type: "Identifier", name: "__blogCover" },
+                    id: { type: "Identifier", name: exported },
+                    init: { type: "Identifier", name },
                   },
                 ],
               },
             },
-          ],
+          ]),
         },
       },
     })

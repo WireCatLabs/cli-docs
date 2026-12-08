@@ -1,6 +1,7 @@
 ---
 title: A CLI for your own service from one config file
 description: In a week I taught the WireCat template to build a whole CLI from one file, wirecat.config.ts. That's how attio, linear and wordpress came out in 3 days, with a sync into a local copy, an MCP server and tests. Here's how much code was hand-written, what broke on a real WordPress, and whether it fits your CRM.
+seoDescription: Build a whole CLI for your own service from one wirecat.config.ts file. attio, linear and wordpress came out in 3 days, with sync, an MCP server and tests.
 date: 2026-11-21
 tags: [cli, ai-agents, mcp]
 cover: ./cover.jpg

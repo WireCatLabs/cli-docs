@@ -1,6 +1,7 @@
 ---
 title: "Privacy and AI agents: where your data goes while the agent works"
 description: When privacy really matters, where data leaks while you work with AI agents and what you can do about it. With real leaks and how we handle this in WireCat.
+seoTitle: "Privacy and AI agents: where your data goes while they work"
 date: 2026-11-05
 tags: [security, ai-agents]
 cover: ./cover.jpg

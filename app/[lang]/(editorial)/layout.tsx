@@ -1,5 +1,6 @@
 import { preload } from "react-dom"
 import { HomeProvider } from "@/components/home-provider"
+import { PageTransition } from "@/components/page-transition"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { blogPaths } from "@/lib/blog"
@@ -31,7 +32,7 @@ export default async function Layout({
           {lang === "ru" ? "Перейти к содержимому" : lang === "es" ? "Ir al contenido" : "Skip to content"}
         </a>
         <SiteHeader lang={lang} html={content.header} blogPaths={paths} />
-        {children}
+        <PageTransition>{children}</PageTransition>
         <div className="wirecat-landing footer-host">
           <SiteFooter html={content.footer} blogPaths={paths} />
         </div>

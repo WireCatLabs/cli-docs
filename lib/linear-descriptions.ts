@@ -25,7 +25,7 @@ export const linearDescriptions: Record<string, Record<string, string>> = {
     commands: "Все команды, параметры и коды выхода Linear CLI, включая 493 операции API Linear.",
     configuration: "Настройки Linear CLI: разрешения для каждой записи, режим только для чтения и записи запусков.",
     troubleshooting:
-      "Исправьте пропущенный профиль, нечитаемый файл настроек, открытые права файлов или запрет записи.",
+      "Исправьте в Linear CLI пропущенный профиль, нечитаемый файл настроек, открытые права файлов или запрет записи.",
     security: "Где Linear CLI хранит персональный API-ключ, что уходит в Linear и что скрывает запись запуска.",
     changelog: "История изменений Linear CLI: новые возможности, изменения и исправления.",
     roadmap: "Что Linear CLI умеет сейчас и чего пока нет, например входа через браузер.",
@@ -44,7 +44,7 @@ export const linearDescriptions: Record<string, Record<string, string>> = {
     configuration:
       "Mira y cambia los ajustes de la CLI de Linear: permisos de escritura, modo de solo lectura y registros.",
     troubleshooting:
-      "Arregla un perfil que falta, un archivo de ajustes ilegible, permisos de archivo abiertos o una escritura rechazada.",
+      "Arregla en la CLI de Linear un perfil que falta, un archivo de ajustes ilegible, permisos de archivo abiertos o una escritura rechazada.",
     security: "Dónde guarda la CLI de Linear tu clave de API personal, qué llega a Linear y qué oculta un registro.",
     changelog: "Lee las notas de versión de la CLI de Linear: novedades, cambios y correcciones.",
     roadmap: "Mira qué hace ya la CLI de Linear y qué no hace todavía, como iniciar sesión en el navegador.",

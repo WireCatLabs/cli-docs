@@ -57,10 +57,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const metadata = pageMetadata({
     lang,
     suffix: `/blog/${post.slug}`,
-    title: post.title,
-    description: post.description,
+    title: post.seoTitle ?? post.title,
+    description: post.seoDescription ?? post.description,
     available: blogPostLocales(post.slug),
-    socialImage: { pathname: blogSocialImage(post), alt: post.title },
+    socialImage: { ...blogSocialImage(post), alt: post.coverImage ? (post.coverAlt ?? post.title) : post.title },
     canonical: post.canonical,
     published: { date: post.date, updated: post.updated, tags: post.tags },
   })
@@ -88,9 +88,14 @@ export default async function BlogPage({ params }: Props) {
             lang,
             pathname: post.url,
             title: post.title,
-            description: post.description,
+            description: post.seoDescription ?? post.description,
             breadcrumbs: [home, blogCrumb, { name: post.title, pathname: post.url }],
-            post: { date: post.date, updated: post.updated, image: blogSocialImage(post), keywords: post.tags },
+            post: {
+              date: post.date,
+              updated: post.updated,
+              image: blogSocialImage(post).pathname,
+              keywords: post.tags,
+            },
           })}
         />
         <BlogPostPage lang={lang} post={post} />

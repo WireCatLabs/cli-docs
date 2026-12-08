@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { type BlogPost, blogTag } from "@/lib/blog"
+import { type BlogPost, blogTag, coverSources } from "@/lib/blog"
 import { BlogMeta, BlogTags } from "./blog-meta"
 
 /**
@@ -26,6 +26,7 @@ export function PostCard({
           // biome-ignore lint/performance/noImgElement: The static export has no image optimisation server.
           <img
             src={post.coverImage.src}
+            {...coverSources(post.coverImage, variant === "compact" ? "72px" : "(max-width: 44rem) 100vw, 720px")}
             width={post.coverImage.width}
             height={post.coverImage.height}
             alt=""

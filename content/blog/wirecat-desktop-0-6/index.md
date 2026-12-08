@@ -1,6 +1,8 @@
 ---
 title: "WireCat Desktop 0.6: add any tool, keep your AI model at home, and see who is who"
 description: Anyone can now build a tool for WireCat and add it to the app, with a review before it installs. You can choose an AI model that runs on your own computer. You can also see everyone you talk to in one list, move CRM deals on a board, get a digest every morning, and decide what your agents remember with the source in front of you.
+seoTitle: "WireCat Desktop 0.6: add any tool and use a local AI model"
+seoDescription: Build a tool for WireCat and add it after a review, pick an AI model that runs on your own computer, and see everyone you talk to in one list.
 date: 2026-11-12
 tags: [release-notes]
 cover: ./cover.jpg

@@ -1,6 +1,7 @@
 ---
 title: "WireCat: tus mensajes y notas, en tu ordenador, para el agente que ya usas"
 description: Qué es WireCat, por qué sus herramientas funcionan en local y qué funciona hoy en Telegram, MAX, WhatsApp, notas, correo, Zoom y Google Drive.
+seoTitle: "WireCat: tus mensajes y notas en local para tu agente de IA"
 date: 2026-10-29
 tags: [ai-agents, cli, release-notes]
 cover: ./cover.jpg

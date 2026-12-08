@@ -58,7 +58,7 @@ export function InstallTool({
           kind="prompt"
           lang={lang}
           text={request ?? ui.prompt(tool.name, tool.package)}
-          tracking={{ tool: tool.name as "tg" | "max" | "wa", locale: lang, surface: "installation" }}
+          tracking={{ tool: tool.name, locale: lang, surface: "installation" }}
         />
         <Link href={`/${lang}/docs/agents`} className="inline-block text-sm">
           {words.navigation.agents} →
@@ -76,7 +76,7 @@ export function InstallTool({
               <CopyText
                 lang={lang}
                 text={`npm install -g ${tool.package} && ${tool.command ?? tool.name} skill install --for all`}
-                tracking={{ tool: tool.name as "tg" | "max" | "wa", locale: lang, surface: "installation" }}
+                tracking={{ tool: tool.name, locale: lang, surface: "installation" }}
               />
               <p className="text-sm font-medium">{ui.login}</p>
               <CopyText lang={lang} text={`${tool.command ?? tool.name} personal setup`} />

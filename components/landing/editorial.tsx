@@ -69,11 +69,14 @@ export function Editorial({ html, lang, className }: { html: string; lang: strin
         linkGap * Math.max(0, anchors.length - 1) +
         inline(links)
       const brandWidth = width(header.querySelector(".brand"))
-      const languageWidth = width(controls.querySelector(".editorial-language summary"))
-      const themeWidth = width(controls.querySelector(".theme-switch"))
-      const downloadWidth = width(download)
+      // Every control but Download, wherever Download sits now; the docs header adds its search here.
+      const others = [...controls.children].filter((control) => control !== download)
+      const othersWidth = others.reduce(
+        (sum, control) => sum + width(control.matches("details") ? control.querySelector("summary") : control),
+        0,
+      )
       const available = header.clientWidth - inline(header)
-      const controlsWidth = languageWidth + themeWidth + downloadWidth + controlGap * 2
+      const controlsWidth = othersWidth + width(download) + controlGap * others.filter((c) => width(c) > 0).length
       const collapsed = brandWidth + linkWidth + controlsWidth + gap * 2 > available
       header.classList.toggle("text-menu-collapsed", collapsed)
       const moveDownload = collapsed && brandWidth + controlsWidth + 44 + gap * 2 > available
@@ -81,10 +84,13 @@ export function Editorial({ html, lang, className }: { html: string; lang: strin
       const parent = moveDownload ? links : controls
       if (download.parentElement !== parent) parent.append(download)
       if (!collapsed) closeMenu()
+      header.dataset.fitted = ""
     }
     const headerObserver = new ResizeObserver(fitHeader)
     if (header && controls && links && download) {
       headerObserver.observe(header)
+      // The docs search mounts into the controls after this runs.
+      headerObserver.observe(controls)
       fitHeader()
       document.fonts.ready.then(() => {
         if (!signal.aborted) fitHeader()

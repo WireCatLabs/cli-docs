@@ -8,7 +8,11 @@ export const dynamic = "force-static"
 export function generateStaticParams() {
   return [
     ...seoLocales.map((lang) => ({ image: `${lang}.png` })),
-    ...blogLocales.flatMap((lang) => blogPosts(lang).map((post) => ({ image: `blog-${lang}-${post.slug}.png` }))),
+    ...blogLocales.flatMap((lang) =>
+      blogPosts(lang)
+        .filter((post) => !post.coverImage)
+        .map((post) => ({ image: `blog-${lang}-${post.slug}.png` })),
+    ),
   ]
 }
 

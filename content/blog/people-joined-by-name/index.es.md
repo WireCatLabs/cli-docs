@@ -1,6 +1,8 @@
 ---
 title: "Un contacto de Telegram, un remitente de correo y un cliente del CRM ahora son una sola persona"
 description: "WireCat une por sí solo a las personas con el mismo nombre y apellido, aunque el nombre esté abreviado, en otro alfabeto o en otro orden. Cómo ver esa unión, cómo deshacerla y qué nunca se une."
+seoTitle: Contactos de Telegram, correo y CRM unidos en una persona
+seoDescription: WireCat une a las personas con el mismo nombre y apellido, aunque esté abreviado, en otro alfabeto o en otro orden. Cómo ver esa unión y cómo deshacerla.
 date: 2026-12-06
 tags: [release-notes, ai-agents]
 cover: ./cover.jpg

@@ -1,6 +1,7 @@
 ---
 title: "Load almost any of your data into WireCat"
 description: "LinkedIn and WhatsApp exports, your own tables, folders of documents and so on now load into WireCat with one command, and loading again adds no duplicates. Your agent searches them together with your chats and mail."
+seoDescription: "Load LinkedIn and WhatsApp exports, tables and document folders into WireCat with one command, no duplicates. Your agent searches them with your chats and mail."
 date: 2026-12-01
 tags: [release-notes, cli]
 cover: ./cover.jpg

@@ -1,6 +1,7 @@
 ---
 title: The reranker never saw the message it was scoring
 description: On one of my chats, in 18 of 119 pairs with a reply, the reranker scored the message being replied to instead of the message it found. I cut that message to 300 characters, every answer stayed in place, and the search now uses about 40% less CPU time.
+seoDescription: In 18 of 119 pairs the reranker scored the quoted message, not the found one. Cutting it to 300 characters kept every answer and cut CPU time by about 40%.
 date: 2026-12-05
 tags: [search, benchmarks]
 cover: ./cover.jpg

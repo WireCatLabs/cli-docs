@@ -8,7 +8,7 @@ export const privacyCopy: Record<
     title: "Privacy Policy",
     intro:
       "How WireCat handles Google, Microsoft, Zoom and email account data, local documents, optional AI processing, WireCat Desktop's update and news checks and bug reports, and visits to wirecat.dev. Learn what is shared and how to disconnect or delete your local copy.",
-    updated: "Last updated: 18 November 2026",
+    updated: "Last updated: 8 December 2026",
     contact: "Questions and requests about your data:",
     sections: [
       {
@@ -139,7 +139,7 @@ export const privacyCopy: Record<
         id: "without-consent",
         title: "If you decline or do not answer",
         paragraphs: [
-          "We count page views and two actions: copying an installation command and opening a setup guide. For these actions we record only the tool, the site language and the part of the page, never the copied text. Each record also holds the page address, the previous page and general browser and device details.",
+          "We count page views and a few actions: copying an installation command or a ready first request, opening a setup guide or the download page, downloading a Desktop installer, following a link to GitHub, npm, Discord or Telegram, and reading a documentation page for 30 seconds. For these actions we record only the tool, the site language, the part of the page, the installer type, the link’s destination and how far down the page you scrolled, never the copied text. Each record also holds the page address, the previous page and general browser and device details.",
           "Nothing is stored in your browser apart from your answer, if you gave one: no cookies and no identifiers. To count unique visitors, PostHog's servers combine your IP address and browser details with a random value that changes every day and is then deleted, and keep only the result. This count cannot follow you from one day to the next.",
         ],
       },
@@ -185,7 +185,7 @@ export const privacyCopy: Record<
     title: "Политика конфиденциальности",
     intro:
       "Как WireCat обрабатывает данные аккаунтов Google, Microsoft, Zoom и почты, локальные документы, дополнительные ИИ-запросы, проверку обновлений и новостей и отчеты об ошибках в WireCat Desktop и посещения wirecat.dev. Узнайте, что передается и как отключить доступ или удалить локальную копию.",
-    updated: "Обновлено: 18 ноября 2026 г.",
+    updated: "Обновлено: 8 декабря 2026 г.",
     contact: "Вопросы и запросы о ваших данных:",
     sections: [
       {
@@ -316,7 +316,7 @@ export const privacyCopy: Record<
         id: "without-consent",
         title: "Если вы отказались или не ответили",
         paragraphs: [
-          "Мы считаем просмотры страниц и два действия: копирование команды установки и открытие руководства по настройке. Для этих действий записываются только инструмент, язык сайта и часть страницы, но не скопированный текст. В каждой записи также есть адрес страницы, предыдущая страница и общие сведения о браузере и устройстве.",
+          "Мы считаем просмотры страниц и несколько действий: копирование команды установки или готового первого запроса, открытие руководства по настройке или страницы загрузки, скачивание установщика Desktop, переход по ссылке на GitHub, npm, Discord или Telegram и чтение страницы документации в течение 30 секунд. Для этих действий записываются только инструмент, язык сайта, часть страницы, тип установщика, куда ведет ссылка и насколько далеко вы прокрутили страницу, но не скопированный текст. В каждой записи также есть адрес страницы, предыдущая страница и общие сведения о браузере и устройстве.",
           "В браузере ничего не сохраняется, кроме вашего ответа, если вы его дали: ни cookie, ни идентификаторов. Чтобы считать уникальных посетителей, серверы PostHog объединяют ваш IP-адрес и сведения о браузере со случайным значением, которое меняется каждый день и затем удаляется, и сохраняют только результат. Такой подсчет не связывает ваши визиты в разные дни.",
         ],
       },
@@ -362,7 +362,7 @@ export const privacyCopy: Record<
     title: "Política de privacidad",
     intro:
       "Cómo WireCat trata los datos de cuentas de Google, Microsoft, Zoom y correo, los documentos locales, el procesamiento opcional con IA, las comprobaciones de actualizaciones y novedades y los informes de errores de WireCat Desktop, y las visitas a wirecat.dev. Conoce qué se comparte y cómo desconectar o borrar tu copia local.",
-    updated: "Última actualización: 18 de noviembre de 2026",
+    updated: "Última actualización: 8 de diciembre de 2026",
     contact: "Preguntas y solicitudes sobre tus datos:",
     sections: [
       {
@@ -493,7 +493,7 @@ export const privacyCopy: Record<
         id: "without-consent",
         title: "Si rechazas o no respondes",
         paragraphs: [
-          "Contamos las páginas vistas y dos acciones: copiar un comando de instalación y abrir una guía de configuración. De estas acciones registramos solo la herramienta, el idioma del sitio y la parte de la página, nunca el texto copiado. Cada registro incluye también la dirección de la página, la página anterior y datos generales del navegador y del dispositivo.",
+          "Contamos las páginas vistas y algunas acciones: copiar un comando de instalación o una primera petición lista, abrir una guía de configuración o la página de descarga, descargar un instalador de Desktop, seguir un enlace a GitHub, npm, Discord o Telegram y leer una página de la documentación durante 30 segundos. De estas acciones registramos solo la herramienta, el idioma del sitio, la parte de la página, el tipo de instalador, el destino del enlace y hasta dónde bajaste en la página, nunca el texto copiado. Cada registro incluye también la dirección de la página, la página anterior y datos generales del navegador y del dispositivo.",
           "No se guarda nada en tu navegador salvo tu respuesta, si la diste: ni cookies ni identificadores. Para contar visitantes únicos, los servidores de PostHog combinan tu dirección IP y los datos del navegador con un valor aleatorio que cambia cada día y después se elimina, y guardan solo el resultado. Este recuento no puede seguirte de un día a otro.",
         ],
       },

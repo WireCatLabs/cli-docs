@@ -1,6 +1,7 @@
 ---
 title: Одна строка сняла все локи SQLite, и база на 6 ГБ сломалась
 description: WAL, busy_timeout, никаких падений и ошибок диска, а база все равно "database disk image is malformed". Причина была в одном writeFileSync перед каждым открытием. Как я это нашел через /proc/locks, воспроизвел на пустом файле и почему восстановление говорило, что ничего не потеряно.
+seoDescription: База SQLite на 6 ГБ сломалась при WAL и busy_timeout. Виноват один writeFileSync перед каждым открытием. Как я нашел его через /proc/locks и воспроизвел.
 date: 2026-11-09
 tags: [cli]
 cover: ./cover.jpg

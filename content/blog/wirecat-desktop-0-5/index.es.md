@@ -1,6 +1,8 @@
 ---
 title: "WireCat Desktop 0.5: un instalador firmado para Windows y una comprobación antes de cada actualización"
 description: El instalador de Windows ya muestra quién lo publica. Antes de instalar o actualizar una herramienta, WireCat comprueba que tus otras herramientas sigan leyendo tus mensajes y notas guardados, y también las actualiza cuando lo necesitan.
+seoTitle: "WireCat Desktop 0.5: instalador firmado para Windows"
+seoDescription: El instalador de Windows ya muestra quién lo publica. Antes de cada actualización, WireCat comprueba que tus otras herramientas sigan leyendo tus datos.
 date: 2026-11-07
 tags: [release-notes, security]
 cover: ./cover.jpg

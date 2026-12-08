@@ -35,6 +35,9 @@ export type BlogGlance = { value: string; label: string; href?: string }
 export type BlogFrontmatter = {
   title: string
   description: string
+  /** Shorter title and description for search results and link previews; the page still shows the full ones. */
+  seoTitle?: string
+  seoDescription?: string
   date: string
   updated?: string
   tags: string[]
@@ -123,6 +126,8 @@ export function frontmatterProblems(data: unknown): { value?: BlogFrontmatter; p
   const value: BlogFrontmatter = {
     title: text("title", true) ?? "",
     description: text("description", true) ?? "",
+    seoTitle: text("seoTitle", false),
+    seoDescription: text("seoDescription", false),
     date: day("date", true) ?? "",
     updated: day("updated", false),
     tags: [],
@@ -164,6 +169,11 @@ export function frontmatterProblems(data: unknown): { value?: BlogFrontmatter; p
   if (!value.draft && !value.cover) problems.push(noCover)
   if (value.cover && !value.coverAlt)
     problems.push(`"coverAlt" is required with "cover": describe the picture, see design/blog-covers/README.md`)
+  // Search results cut a title near 60 characters and a description near 160.
+  if ((value.seoTitle ?? value.title).length > 60)
+    problems.push(`a title over 60 characters needs "seoTitle" of at most 60 for search results`)
+  if ((value.seoDescription ?? value.description).length > 160)
+    problems.push(`a description over 160 characters needs "seoDescription" of at most 160 for search results`)
   if (value.canonical && !/^https:\/\//.test(value.canonical)) problems.push(`"canonical" must be an https URL`)
   return problems.length ? { problems } : { value, problems }
 }

@@ -1,6 +1,8 @@
 ---
 title: "After a call, its summary lands in your CRM, Notion or notes folder by itself"
 description: "WireCat's recording rules now run. A new call or meeting recording goes through your prompt, and the summary and tasks go out as a CRM comment, a Notion page or a file in a folder. WireCat Desktop has a Recordings page for it, and where calls are transcribed is now one shared setting, which Zoom, Beeline and Bitrix24 already follow."
+seoTitle: "Call summaries land in your CRM, Notion or notes folder"
+seoDescription: "After a call or meeting, WireCat runs the recording through your prompt and sends the summary and tasks to your CRM, Notion or a notes folder by itself."
 date: 2026-12-04
 tags: [release-notes, ai-agents]
 cover: ./cover.jpg

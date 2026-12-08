@@ -4,44 +4,10 @@ import { Mail, PhoneCall } from "lucide-react"
 import type { ReactElement } from "react"
 import { describe, expect, it } from "vitest"
 import { ServiceLogo } from "../components/brand-icons"
-import { isGettingStarted, messengerHref } from "../lib/docs-navigation"
 import { sidebarIcons, unifiedDocsTree, withCommunityGroup, withFoldingSections } from "../lib/docs-sidebar-tree"
 import { toolSidebarTitle } from "../lib/tool-sidebar-titles"
 import { registryProblems } from "./desktop-registry"
 import { type Tool, toolProblems } from "./sync"
-
-const pages = ["tg", "tg/installation", "tg/mcp", "max", "max/installation", "max/mcp", "max/bot"]
-
-describe("switching documentation messengers", () => {
-  it("keeps a section shared by both tools in the current language", () => {
-    expect(messengerHref("/ru/docs/tg/installation", "ru", "max", pages)).toBe("/ru/docs/max/installation")
-    expect(messengerHref("/es/docs/max/mcp", "es", "tg", pages)).toBe("/es/docs/tg/mcp")
-  })
-
-  it("falls back to the target overview for a tool-specific section", () => {
-    expect(messengerHref("/en/docs/max/bot", "en", "tg", pages)).toBe("/en/docs/tg")
-  })
-
-  it("opens the chosen messenger from a shared guide or the docs index", () => {
-    expect(messengerHref("/en/docs/agents", "en", "max", pages)).toBe("/en/docs/max")
-    expect(messengerHref("/ru/docs", "ru", "tg", pages)).toBe("/ru/docs/tg")
-  })
-})
-
-describe("getting-started navigation state", () => {
-  it("selects Getting started for every shared guide and locale", () => {
-    for (const lang of ["en", "ru", "es"]) {
-      for (const section of ["", "/installation", "/agents", "/first-tasks", "/features", "/prompting"]) {
-        expect(isGettingStarted(`/${lang}/docs${section}`)).toBe(true)
-        expect(isGettingStarted(`/${lang}/docs${section}/`)).toBe(true)
-      }
-    }
-  })
-  it("does not select Getting started for messenger guides or other routes", () => {
-    for (const path of ["/ru/docs/tg/installation", "/en/docs/max/mcp", "/en/about", "/ru/docs/installation-extra"])
-      expect(isGettingStarted(path)).toBe(false)
-  })
-})
 
 describe("one persistent documentation sidebar", () => {
   const original: Root = {
@@ -317,12 +283,7 @@ it("links every current tool's roadmap from each global roadmap", () => {
   }
 })
 
-it("keeps the current section when switching to or from WhatsApp", () => {
-  expect(messengerHref("/ru/docs/wa/installation", "ru", "tg", ["tg/installation"])).toBe("/ru/docs/tg/installation")
-  expect(messengerHref("/es/docs/tg/usage", "es", "wa", ["wa/usage"])).toBe("/es/docs/wa/usage")
-})
-
-it("includes every released messenger in the full navigation used by the switcher", () => {
+it("includes every released messenger in the full documentation navigation", () => {
   for (const suffix of ["", ".ru", ".es"]) {
     const meta = JSON.parse(readFileSync(`content/docs/meta${suffix}.json`, "utf8")) as { pages: string[] }
     for (const tool of ["tg", "max", "wa"]) expect(meta.pages).toContain(tool)

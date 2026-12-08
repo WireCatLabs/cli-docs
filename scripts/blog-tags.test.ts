@@ -64,6 +64,16 @@ describe("blog tag registry", () => {
     ])
   })
 
+  it("asks for a short search title and description when the visible ones are too long", () => {
+    const long = { ...post, tags: ["cli"], title: "T".repeat(61), description: "D".repeat(161) }
+    expect(frontmatterProblems(long).problems).toEqual([
+      'a title over 60 characters needs "seoTitle" of at most 60 for search results',
+      'a description over 160 characters needs "seoDescription" of at most 160 for search results',
+    ])
+    expect(
+      frontmatterProblems({ ...long, seoTitle: "T".repeat(60), seoDescription: "D".repeat(160) }).problems,
+    ).toEqual([])
+  })
   it("refuses a published post with no cover, and a cover file that is not there", () => {
     const published = { ...post, tags: ["cli"], draft: false }
     expect(frontmatterProblems({ ...post, tags: ["cli"] }).problems).toEqual([])

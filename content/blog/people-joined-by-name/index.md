@@ -1,6 +1,8 @@
 ---
 title: "A Telegram contact, a mail sender and a CRM client are now one person"
 description: "WireCat joins people with the same first and last name by itself, even when the first name is short, in another alphabet or in another order. How to see such a join, how to undo it and what never joins."
+seoTitle: "One person across Telegram, mail and CRM, joined by name"
+seoDescription: "WireCat joins a Telegram contact, a mail sender and a CRM client with the same name into one person, even across alphabets. How to see and undo such a join."
 date: 2026-12-06
 tags: [release-notes, ai-agents]
 cover: ./cover.jpg

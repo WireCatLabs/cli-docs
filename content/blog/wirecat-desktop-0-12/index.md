@@ -1,6 +1,8 @@
 ---
 title: "WireCat Desktop 0.12: your data, a page for every company, and search from any window"
 description: "Tell WireCat once who you are and which company is yours, and every agent reads it before it writes for you. Every company now has its own page, and one company from different imports becomes one record. Search over your messages and mail opens from any program, memo is now called wcat, and tools take much less disk space."
+seoTitle: "WireCat Desktop 0.12: company pages, search from any window"
+seoDescription: "Tell WireCat once who you are and your company, and every agent reads it. Each company gets one page, and search over your messages and mail opens anywhere."
 date: 2026-12-03
 tags: [release-notes, search]
 cover: ./cover.jpg

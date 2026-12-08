@@ -1,6 +1,8 @@
 ---
 title: Comparé memorias para agentes de IA y los archivos normales no lo hicieron peor
 description: "Motores de memoria de terceros, WireCat Memo y una simple carpeta con archivos sobre las mismas preguntas. Qué responde el agente, qué registro cita y cuánto cuesta, más el LifeBench público."
+seoTitle: Memoria para agentes de IA comparada con archivos normales
+seoDescription: Comparé motores de memoria para agentes de IA, WireCat Memo y una carpeta con archivos en las mismas preguntas y en LifeBench. Qué acierta cada uno y su coste.
 date: 2026-11-12
 tags: [ai-agents, benchmarks, search]
 cover: ./cover.jpg

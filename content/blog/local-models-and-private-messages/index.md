@@ -1,6 +1,8 @@
 ---
 title: "WireCat on local models: what runs where, how to set it up and what it costs"
 description: What WireCat is, which of its features need an AI model, how to move all of them to a model on your own computer and what that costs in speed and memory. With numbers from our measurements and the places where data still goes out.
+seoTitle: "WireCat on local models: setup, speed and memory cost"
+seoDescription: Which WireCat features need an AI model, how to move them to local models on your own computer, what it costs in speed and memory and where data still goes out.
 date: 2026-11-10
 tags: [ai-agents, search, benchmarks]
 cover: ./cover.jpg

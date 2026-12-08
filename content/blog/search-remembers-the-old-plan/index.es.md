@@ -1,6 +1,7 @@
 ---
 title: La búsqueda recuerda el plan viejo mejor que el nuevo
 description: "Cuando un plan cambiaba, la búsqueda de WireCat ponía primero la versión vieja en 13 de 20 preguntas. Por qué pasa, por qué no ordené por fecha, cómo la corrección ahora aparece justo debajo del registro viejo y qué hizo falta para las preguntas que nombran a una persona."
+seoDescription: Cuando un plan cambiaba, la búsqueda de WireCat ponía primero la versión vieja en 13 de 20 preguntas. Por qué pasa y cómo la corrección ahora sale justo debajo.
 date: 2026-12-05
 tags: [search, benchmarks, ai-agents]
 cover: ./cover.jpg

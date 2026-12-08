@@ -1,6 +1,7 @@
 ---
 title: "Search only reads, and mail knows all your addresses"
 description: "Search in tg and mail no longer changes your archive, mail counts all your own addresses as yours, and Word and Excel files in Google Drive can be edited in place with history."
+seoDescription: "Search in tg and mail no longer changes your archive, mail counts all your addresses as yours, and Word and Excel files in Google Drive edit in place."
 date: 2026-12-18
 tags: [release-notes, cli]
 cover: ./cover.jpg

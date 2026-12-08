@@ -72,12 +72,12 @@ export const commandGroupCopy = {
     admin: "Управление группами и каналами",
     setup: "Настройка и обслуживание",
     descriptions: {
-      personal: "Чаты, сообщения, контакты, поиск, файлы, отправка и автоответы в своем аккаунте.",
-      bot: "Подключение бота, сообщения, события и полный Bot API.",
+      personal: "Чаты, сообщения, контакты, поиск, файлы, отправка и автоответы в своем аккаунте {messenger}.",
+      bot: "Подключение бота {messenger}, сообщения, события и полный Bot API.",
       admin:
-        "Участники, приглашения, права, модерация, темы форумов и статистика групп и каналов. Изменения требуют соответствующих прав.",
+        "Участники, приглашения, права, модерация, темы форумов и статистика групп и каналов {messenger}. Изменения требуют соответствующих прав.",
       setup:
-        "Вход, профили, настройки, фоновый сервер, локальное хранилище, диагностика, подключение агента и обновления.",
+        "Вход в {messenger}, профили, настройки, фоновый сервер, локальное хранилище, диагностика, подключение агента и обновления.",
     },
     all: "Полный справочник в Markdown",
     options: "Общие параметры",
@@ -91,12 +91,12 @@ export const commandGroupCopy = {
     admin: "Group and channel administration",
     setup: "Setup and maintenance",
     descriptions: {
-      personal: "Chats, messages, contacts, search, files, sending and auto-replies in your own account.",
-      bot: "Bot connection, messages, updates and the full Bot API.",
+      personal: "Chats, messages, contacts, search, files, sending and auto-replies in your own {messenger} account.",
+      bot: "{messenger} bot connection, messages, updates and the full Bot API.",
       admin:
-        "Members, invitations, permissions, moderation, forum topics and statistics for groups and channels. Changes require the relevant permissions.",
+        "Members, invitations, permissions, moderation, forum topics and statistics for {messenger} groups and channels. Changes require the relevant permissions.",
       setup:
-        "Login, profiles, configuration, the background server, the local store, diagnostics, agent connection and updates.",
+        "{messenger} login, profiles, configuration, the background server, the local store, diagnostics, agent connection and updates.",
     },
     all: "Full reference in Markdown",
     options: "Global options",
@@ -110,21 +110,32 @@ export const commandGroupCopy = {
     admin: "Administración de grupos y canales",
     setup: "Configuración y mantenimiento",
     descriptions: {
-      personal: "Chats, mensajes, contactos, búsqueda, archivos, envío y respuestas automáticas en tu cuenta.",
-      bot: "Conexión del bot, mensajes, eventos y Bot API completa.",
+      personal:
+        "Chats, mensajes, contactos, búsqueda, archivos, envío y respuestas automáticas en tu cuenta de {messenger}.",
+      bot: "Conexión del bot de {messenger}, mensajes, eventos y Bot API completa.",
       admin:
-        "Miembros, invitaciones, permisos, moderación, temas de foro y estadísticas de grupos y canales. Los cambios requieren los permisos pertinentes.",
+        "Miembros, invitaciones, permisos, moderación, temas de foro y estadísticas de grupos y canales de {messenger}. Los cambios requieren los permisos pertinentes.",
       setup:
-        "Acceso, perfiles, configuración, servidor en segundo plano, almacén local, diagnóstico, conexión del agente y actualizaciones.",
+        "Acceso a {messenger}, perfiles, configuración, servidor en segundo plano, almacén local, diagnóstico, conexión del agente y actualizaciones.",
     },
     all: "Referencia completa en Markdown",
     options: "Opciones globales",
     task: "Primeras tareas",
   },
 }
+const messengers: Record<string, string> = { tg: "Telegram", max: "MAX", wa: "WhatsApp" }
+
+/** Each messenger's group pages name it, so tg and max pages do not share one search description. */
 export function commandCopy(tool: string, lang: string) {
   const locale = commandLanguage(lang)
-  const base = commandGroupCopy[locale]
+  const named = commandGroupCopy[locale]
+  const messenger = messengers[tool] ?? tool
+  const base = {
+    ...named,
+    descriptions: Object.fromEntries(
+      Object.entries(named.descriptions).map(([group, text]) => [group, text.replaceAll("{messenger}", messenger)]),
+    ) as typeof named.descriptions,
+  }
   if (tool !== "wa") return base
   const descriptions = {
     en: {

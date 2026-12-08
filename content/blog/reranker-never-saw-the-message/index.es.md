@@ -1,6 +1,7 @@
 ---
 title: El reranker nunca vio el mensaje que estaba puntuando
 description: En uno de mis chats, en 18 de 119 pares con respuesta, el reranker puntuaba el mensaje al que se respondía y no el mensaje encontrado. Recorté ese mensaje a 300 caracteres, todas las respuestas siguieron en su sitio y la búsqueda ahora gasta alrededor de un 40% menos de tiempo de CPU.
+seoDescription: En 18 de 119 pares, el reranker puntuaba el mensaje respondido y no el encontrado. Recortarlo a 300 caracteres ahorró un 40% de CPU sin perder respuestas.
 date: 2026-12-05
 tags: [search, benchmarks]
 cover: ./cover.jpg

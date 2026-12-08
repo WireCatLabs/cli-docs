@@ -1,6 +1,8 @@
 ---
 title: "WireCat Desktop 0.7: llamadas y reuniones junto a tus chats y tu CRM"
 description: Ve tus reuniones, llamadas y eventos del calendario en una página, y las llamadas de una negociación de Bitrix24 en su propia ficha, con la grabación a un clic. Notion viene incluido, una bóveda de Obsidian se conecta con un clic y la página Herramientas instala y actualiza todo de una vez.
+seoTitle: "WireCat Desktop 0.7: llamadas y reuniones junto a tus chats"
+seoDescription: Tus reuniones, llamadas y eventos del calendario en una página, y las llamadas de Bitrix24 en la ficha de la negociación. Y Obsidian con un clic.
 date: 2026-11-17
 tags: [release-notes]
 cover: ./cover.jpg
