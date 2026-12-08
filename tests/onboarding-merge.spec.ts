@@ -61,7 +61,8 @@ for (const lang of ["en", "ru", "es"] as const) {
     }
   }
 
-  for (const tool of ["tg", "max"]) {
+  // The home offers MAX only on Russian pages.
+  for (const tool of lang === "ru" ? ["tg", "max"] : ["tg"]) {
     test(`${lang}/${tool}: the home's start block leads from the install command to the tool guide`, async ({
       page,
     }) => {
