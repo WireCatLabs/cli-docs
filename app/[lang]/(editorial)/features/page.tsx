@@ -5,11 +5,15 @@ import es from "@/lib/editorial/es.json"
 import ru from "@/lib/editorial/ru.json"
 import { pageMetadata, pageStructuredData } from "@/lib/seo"
 
-const titles = { en: "Features · WireCat", ru: "Возможности · WireCat", es: "Funciones · WireCat" }
+const titles = {
+  en: "WireCat features: your AI agent answers from chats and mail",
+  ru: "Возможности WireCat: ИИ-агент отвечает по чатам и почте",
+  es: "Funciones de WireCat: tu agente de IA responde con tus chats",
+}
 const descriptions = {
-  en: "Search, catch up, draft replies and manage bots and groups with your AI agent.",
-  ru: "Ищите, узнавайте о важном, готовьте ответы и управляйте ботами и группами с ИИ-агентом.",
-  es: "Busca, ponte al día, redacta respuestas y gestiona bots y grupos con tu agente de IA.",
+  en: "Your AI agent finds what was said in your chats, mail and calls, and links each answer to the messages it used. Everything stays on your computer.",
+  ru: "Ваш ИИ-агент находит, что было сказано в чатах, почте и звонках, и показывает сообщения, из которых взял ответ. Все хранится на вашем компьютере.",
+  es: "Tu agente de IA encuentra lo que se dijo en tus chats, correo y llamadas, y enlaza cada respuesta a los mensajes que usó. Todo se queda en tu ordenador.",
 }
 type Props = { params: Promise<{ lang: string }> }
 export default async function Page({ params }: Props) {
