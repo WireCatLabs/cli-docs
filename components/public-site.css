@@ -451,7 +451,8 @@ html.dark .wirecat-editorial .pill.pill-primary:is(:hover, :focus-visible) {
 .wirecat-editorial.docs-site-header .docs-header-search {
   display: none;
 }
-@media (min-width: 1024px) {
+/* From 768px the sidebar is open and its search hidden, so the header holds the only search. */
+@media (min-width: 768px) {
   .wirecat-editorial.docs-site-header .docs-header-search {
     display: flex;
   }
