@@ -184,6 +184,59 @@ level is refused at startup, so to allow more, change the profile's permissions.
 may show its own confirmation. To keep the agent from changing data, give the profile `readonly` or `deny`, for
 example `tg work config set permissions.messages readonly`. [Browser setup](./browser-apps.mdx) explains the full connection.
 
+### Turn off changes in one tool or in every tool
+
+Two switches stand above the permissions of every profile. While one is off, the tool only reads, for you, your
+scripts and your agents alike.
+
+```sh
+drive config set writes off
+drive config set writes.all off
+```
+
+The first command stops changes in Google Drive only. The second stops changes in every WireCat tool, the same as
+answering "read only" at the first start. `config show` lists both switches.
+
+Anyone can turn a switch off, an agent too. Only you turn it back on, with `on` instead of `off`, at a terminal or in
+WireCat Desktop. An agent's request to turn it on is refused. In Desktop, each tool's settings have an **Allow
+changes** switch, and **Settings** has one for every tool.
+
+wcat and Zoom keep their own settings and have no switch for the tool alone yet. `writes.all` still stops their
+changes.
+
+### What a Google sign-in allows
+
+The Google Drive and Google Calendar tools ask Google for the right to read and to change when you sign in. `drive`
+asks for the
+`drive` scope, to read and change your files. `gcal` asks for `calendar.events`, to change events, and never for full
+control of your calendars. Before
+the browser opens, `session start` prints what it asks for. To sign in to read only, add `--access read`:
+
+```sh
+drive work session start --access read
+gcal work session start --access read
+```
+
+Signing in again keeps the extra rights the profile already has, such as Drive activity or Google Meet. With
+`--access read` the profile loses the right to change, and `gcal` also drops calendar sharing.
+
+A profile that signed in to read only before keeps that access. To let it change things, sign in again, or select
+**Reconnect** in WireCat Desktop:
+
+```sh
+drive work session start
+gcal work session start
+```
+
+`session status` shows what the sign-in allows in `access.provider`: `read-write`, `read` or `unknown`. It also says
+whether WireCat changes are on. `doctor` shows the same in its `writes` field.
+
+### When a change is refused
+
+A change refused for a missing right ends with exit code 5 and one `permission_error`. Its message ends with the exact
+command that fixes it, with your profile name, such as `drive work session start`. You run that command yourself, at a
+terminal or in WireCat Desktop. An agent shows you the command and does not run it.
+
 ### Lock a whole run to reading
 
 Each tool also reads a variable in its environment that refuses changes for the whole run, whatever

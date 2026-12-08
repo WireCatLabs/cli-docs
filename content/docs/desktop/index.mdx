@@ -106,7 +106,7 @@ The ways in, by tool:
 | MAX | A QR code, or a token copied from the web version of MAX |
 | WhatsApp | A QR code, or your phone number and a code you type on the phone |
 | Zoom | Your browser. The first time, a checklist walks you through making your own Zoom app |
-| Google Drive, Google Calendar | Your browser |
+| Google Drive, Google Calendar | Your browser. **Allow changes** is on by default. Turn it off to sign in to read only |
 | Email | Your mail address first. Gmail signs in with Google (**Sign in with Google**, recommended), with no Google Cloud setup of your own. A Microsoft account opens Microsoft's sign-in. Other mail servers, and Gmail under **Other ways**, use an app password, a password made only for this program, with guided steps. [Prepare the mailbox](../mail/providers.md) shows how each provider makes one |
 | Bitrix24 | An incoming webhook or a local application from your portal. See [Bitrix24: a webhook or a local application](#bitrix24-a-webhook-or-a-local-application) |
 | amoCRM, Kommo | The account's address and a long-lived token from a private integration. See [amoCRM: a private integration](#amocrm-a-private-integration) |
@@ -238,6 +238,8 @@ such as Zoom, is left out of the check.
 - **Permissions:** what agents may do with each group of commands, set per profile: **Allow**, **Ask first**,
   **Read only** or **Block**. **Ask first** asks only in a terminal. An agent connected over MCP is not asked: its
   change runs. To stop it, choose **Read only** or **Block**.
+- **Allow changes:** a switch for the whole tool. Off, the tool only reads, whatever the permissions say. See
+  [Turn off changes](../configuration.mdx#turn-off-changes-in-one-tool-or-in-every-tool).
 - **Background service** (Telegram, MAX and WhatsApp): the tool gets new messages only while its service runs.
   Each account shows whether it runs and whether it starts when you log in. **Start and keep running** starts it
   and sets it to start at login, **Stop** stops it, and **Stop starting at login**, shown when it starts at login,
@@ -482,6 +484,8 @@ From the top, the page has:
   sends data now. See [Only this computer](./ai-model.mdx#only-this-computer).
 - **Reading pictures:** whether your coding agent may read the text of a picture you choose. See
   [Reading pictures](./ai-model.mdx#reading-pictures).
+- **Changes in every tool:** one switch for every WireCat tool. Off, no tool sends, changes or deletes anything. Only
+  you can turn it on, here or at a terminal.
 - **Tool settings**, the page's second tab: the settings of each tool and of WireCat itself, as a list or as **JSON**. The app reads them from the
   tool and saves them through the tool's own `config` command, so the tool checks every value before it is written.
 - **Your data**, the page's third tab: your name, a few lines about you and your company, your files and folders, so

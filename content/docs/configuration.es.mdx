@@ -182,6 +182,60 @@ del perfil se rechaza al iniciar, así que para permitir más cambia los permiso
 de IA puede mostrar su propia confirmación. Para que el agente no cambie datos, da al perfil `readonly` o `deny`,
 por ejemplo `tg work config set permissions.messages readonly`. Consulta [la conexión web](./browser-apps.mdx).
 
+### Desactivar los cambios en una herramienta o en todas
+
+Dos interruptores están por encima de los permisos de cada perfil. Mientras uno está desactivado, la herramienta solo
+lee, igual para ti, tus scripts y tus agentes.
+
+```sh
+drive config set writes off
+drive config set writes.all off
+```
+
+El primer comando desactiva los cambios solo en Google Drive. El segundo los desactiva en todas las herramientas de
+WireCat, igual que responder "read only" en el primer inicio. `config show` muestra los dos interruptores.
+
+Cualquiera puede desactivar un interruptor, también un agente. Solo tú lo vuelves a activar, con `on` en lugar de
+`off`, en un terminal o en WireCat Desktop. Si un agente pide activarlo, la herramienta lo rechaza. En Desktop, los
+ajustes de cada herramienta tienen el interruptor **Permitir cambios**, y **Ajustes** tiene uno para todas las
+herramientas.
+
+wcat y Zoom tienen sus propios ajustes y todavía no tienen un interruptor solo para ellos. `writes.all` también
+detiene sus cambios.
+
+### Qué permite el inicio de sesión en Google
+
+Las herramientas de Google Drive y Google Calendar piden a Google permiso para leer y para cambiar al iniciar sesión.
+`drive` pide el ámbito `drive`, para leer y cambiar tus archivos. `gcal` pide `calendar.events`, para cambiar eventos,
+y nunca el control total de tus calendarios. Antes de abrir el navegador, `session start` muestra lo que pide. Para
+iniciar sesión solo para leer, añade `--access read`:
+
+```sh
+drive work session start --access read
+gcal work session start --access read
+```
+
+Volver a iniciar sesión conserva los permisos extra que ya tiene el perfil, como la actividad de Drive o Google Meet.
+Con `--access read` el perfil pierde el permiso para cambiar, y `gcal` también pierde el de cambiar quién ve tus
+calendarios.
+
+Un perfil que inició sesión antes solo para leer conserva ese acceso. Para que pueda cambiar cosas, vuelve a iniciar
+sesión o elige **Reconectar** en WireCat Desktop:
+
+```sh
+drive work session start
+gcal work session start
+```
+
+`session status` muestra lo que permite el inicio de sesión en `access.provider`: `read-write`, `read` o `unknown`.
+También dice si los cambios de WireCat están activados. `doctor` muestra lo mismo en su campo `writes`.
+
+### Cuando se rechaza un cambio
+
+Un cambio rechazado por falta de permiso sale con el código 5 y un solo `permission_error`. Su mensaje termina con el
+comando exacto que lo arregla, con el nombre de tu perfil, como `drive work session start`. Ese comando lo ejecutas
+tú, en un terminal o en WireCat Desktop. Un agente te muestra el comando y no lo ejecuta.
+
 ### Bloquear toda una ejecución en solo lectura
 
 Cada herramienta lee además una variable de entorno que rechaza los cambios durante toda la ejecución,

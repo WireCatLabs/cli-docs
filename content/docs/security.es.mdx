@@ -43,6 +43,12 @@ rechazar una acción. La pregunta solo llega en una terminal: por MCP, un cambio
 Para detener a un agente por MCP, pon ese cambio en `readonly` o `deny`. También puedes limitar destinatarios y envíos por hora. Estos controles
 ayudan a evitar un envío equivocado o un bucle que envía demasiados mensajes.
 
+Para detener todos los cambios a la vez,
+[desactiva los cambios](./configuration.mdx#desactivar-los-cambios-en-una-herramienta-o-en-todas) en una herramienta
+o en todas las de WireCat. Un agente puede desactivar este interruptor, pero nunca volver a activarlo. Cuando se
+rechaza un cambio por falta de permiso, el mensaje termina con el comando que lo arregla. Ese comando lo ejecutas tú,
+y el agente solo te lo muestra.
+
 Un rechazo significa que los ajustes actuales no permiten esa acción. Comprueba el destinatario
 y los permisos antes de repetirla. No pidas al agente que evite la restricción para terminar la tarea.
 Para respuestas importantes, pide un borrador y revisa destinatario y texto. Leer no marca los
