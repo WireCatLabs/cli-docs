@@ -1,6 +1,8 @@
 ---
 title: "Find a call by its title, a participant or an employee, and get Attio meetings with transcripts"
 description: "Beeline finds a call by its title and a participant's name, and Bitrix24 searches the portal for any employee's calls by date and length and copies only the one you pick. Attio meetings come with their transcripts and show on the deal, and Asterisk now follows the shared transcription setting."
+seoTitle: "Call search by title or person, and Attio transcripts"
+seoDescription: "Find a Beeline call by title or participant, search Bitrix24 calls of any employee by date and length, and see Attio meetings with transcripts on the deal."
 date: 2026-12-12
 tags: [release-notes, search]
 cover: ./cover.jpg

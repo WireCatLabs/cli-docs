@@ -1,6 +1,8 @@
 ---
 title: "Después de una llamada, el resumen llega solo a tu CRM, a Notion o a tu carpeta de notas"
 description: "Las reglas de grabaciones de WireCat ya se ejecutan. Una grabación nueva de una llamada o reunión pasa por tu prompt, y el resumen y las tareas salen como comentario en el CRM, página de Notion o archivo en una carpeta. WireCat Desktop tiene una página Grabaciones para ello, y dónde se transcriben las llamadas es ahora un solo ajuste compartido, que Zoom, Beeline y Bitrix24 ya siguen."
+seoTitle: El resumen de cada llamada llega solo a tu CRM o a Notion
+seoDescription: Cada grabación de una llamada o reunión pasa por tu prompt, y el resumen y las tareas llegan al CRM, a Notion o a una carpeta. Funciona con Zoom y Bitrix24.
 date: 2026-12-04
 tags: [release-notes, ai-agents]
 cover: ./cover.jpg

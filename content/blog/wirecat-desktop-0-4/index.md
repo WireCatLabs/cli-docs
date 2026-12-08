@@ -1,6 +1,7 @@
 ---
 title: "WireCat Desktop 0.4: see what you keep, and change your mind"
 description: A new Analytics page shows what WireCat keeps and how you use it. Approved memories can be edited or taken back, installs show real progress, and settings repairs never leave your computer.
+seoDescription: WireCat Desktop 0.4 adds an Analytics page that shows what WireCat keeps. Approved memories can be edited or taken back, and installs show real progress.
 date: 2026-11-04
 tags: [release-notes, ai-agents, security]
 cover: ./cover.jpg

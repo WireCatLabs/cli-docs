@@ -1,6 +1,8 @@
 ---
 title: "El índice que SQLite no quería usar: por qué una búsqueda de 3 letras leía 45 MB del disco"
 description: "Con la caché fría, una búsqueda de 3 letras en WireCat tardaba casi un segundo, y la de personas hasta 11 segundos. El tiempo en mi portátil mentía, así que medí los bytes leídos del disco, encontré con un bisect un solo commit y aprendí que SQLite nunca elige por sí mismo un índice que empieza por el rowid."
+seoTitle: "SQLite no usaba el índice: 45 MB de disco para 3 letras"
+seoDescription: Una búsqueda de 3 letras en WireCat tardaba casi un segundo con la caché fría. Medí los bytes leídos y encontré con bisect por qué SQLite ignoraba el índice.
 date: 2026-12-10
 tags: [search, benchmarks, cli]
 cover: ./cover.jpg

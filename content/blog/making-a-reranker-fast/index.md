@@ -1,6 +1,7 @@
 ---
 title: How I made a reranker faster on my own machine
 description: When I turned the reranker on by default, WireCat's meaning search went from 1.9 to 5.1 seconds. Batching barely helped and changed the scores, native ONNX Runtime made scoring 2x faster, not 10x, and the Windows DLL I needed was only inside an npm tarball.
+seoDescription: Turning the reranker on made WireCat search go from 1.9 to 5.1 seconds. Batching barely helped, and native ONNX Runtime made scoring 2x faster on my machine.
 date: 2026-11-18
 tags: [search, benchmarks, cli]
 cover: ./cover.jpg

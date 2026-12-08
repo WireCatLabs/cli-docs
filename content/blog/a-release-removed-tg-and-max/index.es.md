@@ -1,6 +1,8 @@
 ---
 title: Cómo una versión borró tg y max de mi ordenador, y por qué nadie se enteró
 description: Una versión publicada de noche reinstaló max con pnpm, npm respondió 404, y max y tg desaparecieron de la carpeta global. En la misma semana el resumen diario falló 3 veces más por otras causas sin avisar. Qué cambié para que estos fallos se vean al momento.
+seoTitle: Cómo una versión con pnpm borró mis CLI tg y max sin avisar
+seoDescription: Una versión nocturna reinstaló max con pnpm, npm respondió 404 y tg y max desaparecieron. Cómo hacer que una tarea de systemd que falla avise sola.
 date: 2026-11-27
 tags: [cli, telegram]
 cover: ./cover.jpg

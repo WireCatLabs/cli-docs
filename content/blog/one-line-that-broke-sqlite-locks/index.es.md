@@ -1,6 +1,8 @@
 ---
 title: Una línea quitó todos los bloqueos de SQLite y rompió una base de 6 GB
 description: Modo WAL, busy_timeout, sin caídas ni errores de disco, y aun así "database disk image is malformed". La causa fue un writeFileSync antes de cada apertura. Cómo lo encontré con /proc/locks, lo reproduje en un archivo vacío y por qué la recuperación decía que no se había perdido nada.
+seoTitle: Una línea rompió los bloqueos de SQLite y una base de 6 GB
+seoDescription: Modo WAL y busy_timeout, y aun así la base de SQLite salió corrupta. La causa fue un writeFileSync antes de cada apertura. Cómo lo encontré con /proc/locks.
 date: 2026-11-09
 tags: [cli]
 cover: ./cover.jpg

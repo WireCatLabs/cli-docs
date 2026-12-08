@@ -1,6 +1,8 @@
 ---
 title: One line dropped every SQLite lock, and a 6 GB database broke
 description: WAL mode, busy_timeout, no crashes and no disk errors, and still "database disk image is malformed". The cause was one writeFileSync before every open. How I found it through /proc/locks, reproduced it on an empty file, and why the recovery said nothing was lost.
+seoTitle: One line dropped every SQLite lock and broke a 6 GB database
+seoDescription: WAL mode and busy_timeout were on, yet SQLite reported a malformed 6 GB database. One writeFileSync before every open dropped the locks. How I found it.
 date: 2026-11-09
 tags: [cli]
 cover: ./cover.jpg

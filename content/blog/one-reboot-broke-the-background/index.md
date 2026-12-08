@@ -1,6 +1,7 @@
 ---
 title: What a background service needs to survive a laptop reboot
 description: My laptop rebooted at night, and every background piece of a local-first CLI failed in its own way. What I had to fix so the service and the schedules on a desktop survive a reboot and a locked keyring.
+seoDescription: A night reboot broke every background piece of a local-first CLI. What a desktop service and its schedules need to survive a reboot and a locked keyring.
 date: 2026-11-02
 tags: [cli, telegram]
 cover: ./cover.jpg

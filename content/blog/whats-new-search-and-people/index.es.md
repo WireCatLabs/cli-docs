@@ -1,6 +1,7 @@
 ---
 title: "La búsqueda te dice qué meses le faltan, y encuentra más"
 description: "La búsqueda de WireCat muestra qué meses de tus chats y tu correo están sincronizados, lee una consulta igual en el correo, las notas y los recuerdos, deja de contar los bots como gente a la que responder y ya no intenta enviar telemetría a Microsoft."
+seoDescription: La búsqueda de WireCat muestra qué meses de tus chats y tu correo están sincronizados, deja de contar a los bots y ya no intenta enviar telemetría a Microsoft.
 date: 2026-12-14
 tags: [release-notes, search, security]
 cover: ./cover.jpg

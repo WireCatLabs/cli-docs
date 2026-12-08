@@ -1,6 +1,8 @@
 ---
 title: I benchmarked memory for AI agents, and plain files did just as well
 description: "Third-party memory engines, WireCat Memo and a plain folder of files on the same questions. What the agent answers, which record it cites and what it costs, plus the public LifeBench."
+seoTitle: "AI agent memory benchmark: plain files did just as well"
+seoDescription: "Memory engines, WireCat Memo and a plain folder of files on the same questions and LifeBench. What the AI agent answers, what it cites and what it costs."
 date: 2026-11-12
 tags: [ai-agents, benchmarks, search]
 cover: ./cover.jpg

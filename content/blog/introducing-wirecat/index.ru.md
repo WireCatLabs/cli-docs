@@ -1,6 +1,7 @@
 ---
 title: "WireCat: переписки, заметки и созвоны для вашего ИИ-агента, на вашем компьютере"
 description: Что такое WireCat, почему инструменты работают локально и что уже можно попробовать в Telegram, MAX, WhatsApp, заметках, почте, Zoom и Google Drive.
+seoTitle: "WireCat: локальная память для ИИ-агента из ваших переписок"
 date: 2026-10-29
 tags: [ai-agents, cli, release-notes]
 cover: ./cover.jpg

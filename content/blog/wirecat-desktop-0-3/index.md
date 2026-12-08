@@ -1,6 +1,7 @@
 ---
 title: "WireCat Desktop 0.3: search that holds up on real data"
 description: Search now works on real chats and mail, and it can write the query from plain words. Tasks and Memory share one filter bar, guides use the messenger you have, and agent instructions stay current.
+seoDescription: Search in WireCat Desktop 0.3 works on real chats and mail and can write the query from plain words. Tasks and Memory now share one filter bar.
 date: 2026-11-02
 tags: [release-notes, search, ai-agents]
 cover: ./cover.jpg

@@ -1,6 +1,7 @@
 ---
 title: CLI для своего сервиса из одного конфига
 description: За неделю я научил шаблон WireCat собирать целый CLI из одного файла wirecat.config.ts. Так за 3 дня вышли attio, linear и wordpress, с синком в локальную копию, MCP-сервером и тестами. Рассказываю, сколько там кода руками, что сломалось на настоящем WordPress и подойдет ли это вашей CRM.
+seoDescription: Как шаблон WireCat собирает целый CLI из одного конфига. За 3 дня вышли attio, linear и wordpress с MCP-сервером и тестами. Сколько кода руками и что сломалось.
 date: 2026-11-21
 tags: [cli, ai-agents, mcp]
 cover: ./cover.jpg

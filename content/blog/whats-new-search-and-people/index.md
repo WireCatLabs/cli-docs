@@ -1,6 +1,7 @@
 ---
 title: "Search tells you which months it is missing, and finds more"
 description: "WireCat search shows which months of your chats and mail are synced, reads a query the same way in mail, notes and memories, stops counting bots as people to answer, and no longer tries to send telemetry to Microsoft."
+seoDescription: "WireCat search shows which months of your chats and mail are synced, reads a query the same way everywhere and stops counting bots as people to answer."
 date: 2026-12-14
 tags: [release-notes, search, security]
 cover: ./cover.jpg

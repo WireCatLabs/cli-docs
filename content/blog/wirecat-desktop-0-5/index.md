@@ -1,6 +1,8 @@
 ---
 title: "WireCat Desktop 0.5: a signed Windows installer, and a check before every update"
 description: The Windows installer now names its publisher. Before it installs or updates a tool, WireCat checks that your other tools can still read your saved messages and notes, and updates them too when they need it.
+seoTitle: "WireCat Desktop 0.5: signed Windows installer, update checks"
+seoDescription: The WireCat Windows installer now names its publisher. Before a tool update, WireCat checks that your other tools can still read your saved messages and notes.
 date: 2026-11-07
 tags: [release-notes, security]
 cover: ./cover.jpg

@@ -1,6 +1,8 @@
 ---
 title: Memory for AI agents on two years of one person's life - 7 tools, 90 questions, and what it costs in tokens
 description: "One agent with WireCat, qmd, Basic Memory, Mem0, MemPalace, OpenViking and Memory Bank on an open two-year archive anyone can rerun. How many answers each got, what it costs in tokens, which tool fits whom, and what they all do with questions that have no answer."
+seoTitle: "AI agent memory benchmark: 7 tools, 90 questions, token cost"
+seoDescription: "7 AI agent memory tools, Mem0 and qmd among them, on a public two-year archive and 90 questions. Correct answers, token cost and which tool fits whom."
 date: 2026-12-06
 tags: [ai-agents, benchmarks, search]
 cover: ./cover.jpg

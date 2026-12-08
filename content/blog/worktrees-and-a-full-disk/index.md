@@ -1,6 +1,8 @@
 ---
 title: "323 worktrees and a full disk: agents don't clean up after themselves"
 description: "WireCat is written by many agents at once, every task gets its own git worktree, and no agent removes its own. On 1 December they took about 130 GB, /home hit 100%, and releases stopped. What helped, what didn't, and what follows from it."
+seoTitle: "323 git worktrees filled the disk: AI agents don't clean up"
+seoDescription: "Many AI agents write WireCat, each task gets a git worktree, and none removes its own. 323 worktrees took about 130 GB and stopped releases. What helped."
 date: 2026-12-16
 tags: [ai-agents, cli]
 cover: ./cover.jpg

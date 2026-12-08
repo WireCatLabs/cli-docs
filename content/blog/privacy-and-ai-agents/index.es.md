@@ -1,6 +1,8 @@
 ---
 title: "Privacidad y agentes de IA: adónde van tus datos mientras trabaja el agente"
 description: Cuándo la privacidad importa de verdad, por dónde se escapan los datos cuando trabajas con agentes de IA y qué puedes hacer. Con filtraciones reales y cómo lo resolvemos en WireCat.
+seoTitle: "Privacidad y agentes de IA: adónde van tus datos"
+seoDescription: Cuándo importa la privacidad, por dónde se escapan los datos con agentes de IA y qué puedes hacer. Con filtraciones reales y la solución de WireCat.
 date: 2026-11-05
 tags: [security, ai-agents]
 cover: ./cover.jpg

@@ -1,6 +1,8 @@
 ---
 title: "WireCat Desktop 0.4: ver lo que guarda y poder cambiar de opinión"
 description: Una página nueva, Analítica, muestra lo que guarda WireCat y cómo lo usas. Las memorias aprobadas se pueden editar o retirar, las instalaciones muestran el progreso real y las reparaciones de ajustes nunca salen de tu ordenador.
+seoTitle: "WireCat Desktop 0.4: ver lo que guarda y cambiar de opinión"
+seoDescription: La página Analítica muestra lo que guarda WireCat y cómo lo usas. Las memorias aprobadas se editan o se retiran y las reparaciones no salen de tu ordenador.
 date: 2026-11-04
 tags: [release-notes, ai-agents, security]
 cover: ./cover.jpg

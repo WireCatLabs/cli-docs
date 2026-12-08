@@ -1,6 +1,7 @@
 ---
 title: "Carga en WireCat casi cualquier dato tuyo"
 description: "Las exportaciones de LinkedIn y WhatsApp, tus propias tablas, carpetas de documentos y demás ahora se cargan en WireCat con un solo comando, y cargarlas otra vez no crea duplicados. Tu agente busca en ellas junto con tus chats y tu correo."
+seoDescription: Carga en WireCat exportaciones de LinkedIn y WhatsApp, tablas y carpetas de documentos con un comando, sin duplicados. Tu agente busca en ellas y en tus chats.
 date: 2026-12-01
 tags: [release-notes, cli]
 cover: ./cover.jpg

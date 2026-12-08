@@ -1,6 +1,7 @@
 ---
 title: "WireCat Desktop 0.8: your mail sorted by your AI model"
 description: See which mail needs an answer, sorted by the AI model you chose, with the price of each run. Decide faster who is one person, undo what an agent joined, sign in to your own tools in the window, and get Linux updates from apt.
+seoDescription: WireCat Desktop 0.8 shows which mail needs an answer, sorted by the AI model you chose, with the price of each run. Linux updates now come from apt.
 date: 2026-11-25
 tags: [release-notes]
 cover: ./cover.jpg

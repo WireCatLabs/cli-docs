@@ -1,6 +1,8 @@
 ---
 title: "Your agent files issues in Linear, edits pages in Notion and replies in Slack"
 description: "In Linear the agent creates issues with a due date and a milestone and writes documents, in Notion it edits parts of a page without overwriting other people's edits and moves pages, and in Slack it replies in threads and adds reactions. What it can do by itself and how to limit it."
+seoTitle: "Your AI agent files Linear issues and replies in Slack"
+seoDescription: "Your AI agent creates Linear issues with due dates, edits parts of Notion pages without overwriting others and replies in Slack threads. How to limit it."
 date: 2026-12-08
 tags: [release-notes, ai-agents]
 cover: ./cover.jpg

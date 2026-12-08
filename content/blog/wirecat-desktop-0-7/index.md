@@ -1,6 +1,8 @@
 ---
 title: "WireCat Desktop 0.7: calls and meetings next to your chats and your CRM"
 description: See your meetings, calls and calendar events on one page, and the calls of a Bitrix24 deal right on its card, with the recording a click away. Notion is built in now, an Obsidian vault connects in one click, and the Tools page installs and updates everything at once.
+seoTitle: "WireCat Desktop 0.7: calls and meetings next to your CRM"
+seoDescription: See meetings, calls and calendar events on one page, and Bitrix24 deal calls on the deal card. Notion is built in and an Obsidian vault connects in one click.
 date: 2026-11-17
 tags: [release-notes]
 cover: ./cover.jpg

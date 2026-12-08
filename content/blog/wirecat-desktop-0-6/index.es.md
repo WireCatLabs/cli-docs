@@ -1,6 +1,8 @@
 ---
 title: "WireCat Desktop 0.6: añade cualquier herramienta, deja tu modelo de IA en casa y ve quién es quién"
 description: Ahora cualquiera puede crear una herramienta para WireCat y añadirla a la app, con una revisión antes de instalarla. Puedes elegir un modelo de IA que funciona en tu propio ordenador. También puedes ver a todas las personas con las que hablas en una lista, mover negociaciones del CRM en un tablero, recibir un resumen cada mañana y decidir qué recuerdan tus agentes con la fuente delante.
+seoTitle: "WireCat Desktop 0.6: tus herramientas y modelo de IA local"
+seoDescription: Crea tu propia herramienta para WireCat y añádela con una revisión previa. Usa un modelo de IA local y recibe un resumen cada mañana.
 date: 2026-11-12
 tags: [release-notes]
 cover: ./cover.jpg

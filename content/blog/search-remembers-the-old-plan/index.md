@@ -1,6 +1,7 @@
 ---
 title: Search remembers the old plan better than the new one
 description: "When a plan changed, WireCat search put the old version first in 13 of 20 questions. Why that happens, why I did not sort by date, how the correction now sits right under the old record, and what it took for questions that name a person."
+seoDescription: "When a plan changed, WireCat search put the old version first in 13 of 20 questions. Why it happens, why I did not sort by date and how the correction shows up."
 date: 2026-12-05
 tags: [search, benchmarks, ai-agents]
 cover: ./cover.jpg
