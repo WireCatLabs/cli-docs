@@ -388,6 +388,17 @@ html.dark .wirecat-editorial .pill.pill-primary:is(:hover, :focus-visible) {
 .wirecat-editorial .pill.pill-secondary:is(:hover, :focus-visible) {
   border-color: var(--h-ink);
 }
+/* The older copy buttons on features and examples follow the same hover. */
+.wirecat-editorial .button.secondary.copy-agent:is(:hover, :focus-visible) {
+  border-color: var(--h-ink);
+  background: var(--paper);
+  color: var(--accent);
+}
+html.dark .wirecat-editorial .button.secondary.copy-agent:is(:hover, :focus-visible) {
+  border-color: var(--h-ink);
+  background: transparent;
+  color: color-mix(in srgb, var(--accent) 55%, var(--ink));
+}
 .wirecat-editorial .pill-sm {
   height: 34px;
   padding: 0 16px;
