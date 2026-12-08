@@ -116,10 +116,8 @@ for (const lang of ["en", "ru", "es"]) {
   }
 }
 
-test("documentation preloads its licensed font without adding it to landing downloads", async ({ request }) => {
+test("documentation preloads its licensed font for each locale", async ({ request }) => {
   for (const lang of ["en", "ru", "es"]) {
-    const home = await (await request.get(lang === "en" ? "/" : `/${lang}`)).text()
-    expect(home).not.toMatch(/<link[^>]+href="\/fonts\/docs-inter\/[^>]+as="font"/)
     const docs = await (await request.get(`/${lang}/docs/tg/commands`)).text()
     expect(docs).toMatch(/<link[^>]+href="\/fonts\/docs-inter\/inter-latin\.woff2"[^>]+as="font"/)
     if (lang === "ru") expect(docs).toMatch(/<link[^>]+href="\/fonts\/docs-inter\/inter-cyrillic\.woff2"[^>]+as="font"/)
@@ -136,6 +134,8 @@ test("landing fonts are discoverable in initial HTML and match each locale", asy
     expect(preloads).toContain("/fonts/gNMKW3F-SZuj7xmf-HY.woff2")
     expect(preloads.some((font) => font.includes("/heading-lab/"))).toBe(false)
     expect(preloads.includes("/fonts/gNMKW3F-SZuj7xmb-HY6EQ.woff2")).toBe(lang === "ru")
+    expect(preloads).toContain("/fonts/docs-inter/inter-latin.woff2")
+    expect(preloads.includes("/fonts/docs-inter/inter-cyrillic.woff2")).toBe(lang === "ru")
     for (const font of preloads) {
       const response = await request.get(font)
       expect(response.status()).toBe(200)
