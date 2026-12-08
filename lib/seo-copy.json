@@ -42,6 +42,7 @@
       "scenarios": "Common {messenger} CLI tasks step by step: the commands in order, why each one runs and what to look at."
     },
     "toolTitles": {
+      "beeline": "Beeline Cloud PBX calls (guide in Russian)",
       "tg": "Telegram MCP server and CLI for your own account",
       "max": "MAX messenger MCP server, CLI and Bot API",
       "wcat": "wcat: one search over your mail, chats, meetings and notes",
@@ -141,6 +142,7 @@
       "mail/email": "Email in wcat: your mail beside notes and chats"
     },
     "pageDescriptions": {
+      "beeline": "Beeline Cloud PBX call recordings as a manager and client dialogue on your computer: setup, transcription, search and AI agent access. The guide is in Russian.",
       "ydisk/compare": "Compare ydisk with the Yandex Disk MCP server, rclone, Yandex Disk for Linux and yandex-disk-mcp by the job you want done, with sources and a date.",
       "gcal": "Google Calendar MCP server and CLI. Keep your events on your computer, search them offline and let your AI agent read your schedule before it plans.",
       "b24": "Bitrix24 MCP server and CLI. Your AI agent reads and updates deals, leads, contacts and companies, and a local copy lets you search the CRM offline.",
@@ -350,6 +352,7 @@
       "scenarios": "Tareas habituales de la CLI de {messenger} paso a paso: los comandos en orden, para qué sirve cada uno y qué mirar."
     },
     "toolTitles": {
+      "beeline": "Centralita en la nube de Beeline (guía en ruso)",
       "tg": "Servidor MCP y CLI de Telegram para tu cuenta",
       "max": "Servidor MCP y CLI de MAX Messenger",
       "wcat": "wcat: una búsqueda en tu correo, chats, reuniones y notas",
@@ -447,6 +450,7 @@
       "mail/email": "Correo en wcat: tus correos junto a notas y chats"
     },
     "pageDescriptions": {
+      "beeline": "Llamadas grabadas de la centralita en la nube de Beeline como diálogo entre gestor y cliente en tu ordenador: instalación, transcripción y búsqueda. En ruso.",
       "ydisk/compare": "Compara ydisk con el servidor MCP de Yandex Disk, rclone, Yandex Disk para Linux y yandex-disk-mcp según el trabajo que quieres hacer, con fuentes y fecha.",
       "gcal": "Servidor MCP y CLI para Google Calendar. Guarda tus eventos en el ordenador, búscalos sin conexión y deja que tu agente de IA consulte tu agenda antes de planificar.",
       "b24": "Servidor MCP y CLI para Bitrix24. Tu agente de IA lee y actualiza negocios, prospectos, contactos y empresas, y una copia local permite buscar en el CRM sin conexión.",

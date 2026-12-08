@@ -100,8 +100,9 @@ export function pageMetadata({
 
 export function documentationTitle(lang: string, slugs: string[], authored: string): string {
   const tool = tools.find((candidate) => candidate.name === slugs[0])
-  if (!tool) return authored
   const words = seoWords(lang)
+  // A site page with a title per language here, such as the Russian-only Beeline guide on /en and /es.
+  if (!tool) return (words.toolTitles as Record<string, string>)[slugs.join("/")] ?? authored
   if (slugs.length === 1) return words.toolTitles[tool.name as "tg" | "max" | "wcat"] ?? tool.displayName ?? authored
   const guide = readerGuide(slugs, lang)
   // Search titles lead with what people type ("Telegram MCP server", "Install the Telegram CLI"); an empty entry keeps
