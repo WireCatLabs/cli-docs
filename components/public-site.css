@@ -476,6 +476,14 @@ html.dark .wirecat-editorial .button.secondary.copy-agent:is(:hover, :focus-visi
   background: var(--h-soft);
   color: var(--h-ink);
 }
+/* Header controls show a ring only for keyboard focus, the same ring as the pills; a click leaves none. */
+.wirecat-editorial .site-header :is(.theme-switch, .language-switcher > summary):focus:not(:focus-visible) {
+  outline: none;
+}
+.wirecat-editorial .site-header :is(.theme-switch, .language-switcher > summary):focus-visible {
+  outline: 3px solid var(--h-focus);
+  outline-offset: 2px;
+}
 .wirecat-editorial .site-header.text-menu-collapsed > .public-site-menu {
   margin-left: 0;
   background: var(--h-raised);
