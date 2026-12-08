@@ -15262,6 +15262,75 @@ html.dark .wirecat-editorial .hub-home .h-hero h1 strong {
   color: var(--h-mute);
 }
 
+/* The worked answer plays as a dialog (lib/hub-home.ts). Steps only fade, so the card keeps its final height. */
+.wirecat-editorial .hub-home .h-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition:
+    opacity 0.3s var(--h-ease),
+    filter 0.3s var(--h-ease);
+}
+.wirecat-editorial .hub-home .h-ask-card.is-live :is(.h-timeline > li, .h-srcs > li) {
+  transition:
+    opacity 0.3s var(--h-ease),
+    translate 0.3s var(--h-ease);
+}
+.wirecat-editorial .hub-home .h-ask-card.is-live :is(.h-timeline > li, .h-srcs > li):not(.is-on) {
+  opacity: 0;
+  translate: 0 4px;
+}
+.wirecat-editorial .hub-home .h-ask-card.is-live .h-chip:not(.is-on) {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+.wirecat-editorial .hub-home .h-ask-card .h-q-rest {
+  color: transparent;
+}
+/* Placed over the terminal bar, or over the card's first row on phones, so showing it moves nothing. */
+.wirecat-editorial .hub-home .h-ask-card .h-term {
+  position: relative;
+}
+.wirecat-editorial .hub-home .h-replay {
+  position: absolute;
+  z-index: 1;
+  top: 7px;
+  right: 12px;
+  padding: 2px 8px;
+  border: 1px solid var(--h-hairline);
+  border-radius: var(--h-r-pill);
+  background: var(--h-canvas);
+  font: 500 12px / 1.4 var(--h-sans);
+  color: var(--h-charcoal);
+  cursor: pointer;
+  transition:
+    border-color var(--h-dur) var(--h-ease),
+    color var(--h-dur) var(--h-ease);
+}
+.wirecat-editorial .hub-home .h-replay:is(:hover, :focus-visible) {
+  border-color: var(--h-hairline-strong);
+  color: var(--h-ink);
+}
+.wirecat-editorial .hub-home .h-replay:focus-visible {
+  outline: 3px solid var(--h-focus);
+  outline-offset: 2px;
+}
+.wirecat-editorial .hub-home .h-replay[hidden] {
+  display: none;
+}
+@media (max-width: 760px) {
+  .wirecat-editorial .hub-home .h-ask-card {
+    position: relative;
+  }
+  .wirecat-editorial .hub-home .h-ask-card .h-term {
+    position: static;
+  }
+  .wirecat-editorial .hub-home .h-replay {
+    top: 10px;
+    right: 40px;
+  }
+}
+
 /* Features page (design/homepage-first-job/c-blocks/features). Only what the home (hub-home.css) lacks. */
 .wirecat-editorial .hub-home .h-ask {
   display: flex;

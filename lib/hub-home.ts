@@ -264,12 +264,84 @@ function bindHeroBackground(hero: HTMLElement, signal: AbortSignal) {
   })
 }
 
+/**
+ * The worked answer on the home plays once as a dialog when it scrolls into view: the question types in, the agent
+ * searches, the sources light up, the answer and its messages appear. Same pacing as the previous home's agent window
+ * (components/landing/agent-app.tsx). Reduced motion and no script keep the final, static card.
+ */
+function bindLiveAnswer(card: HTMLElement, signal: AbortSignal) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+  const question = card.querySelector<HTMLElement>(".h-q")
+  const replay = card.querySelector<HTMLButtonElement>("[data-replay]")
+  if (!question || !replay) return
+  const steps = [...card.querySelectorAll<HTMLElement>(".h-timeline > li")]
+  const chips = [...card.querySelectorAll<HTMLElement>(".h-chip")]
+  const sources = [...card.querySelectorAll<HTMLElement>(".h-srcs > li")]
+  const full = question.textContent ?? ""
+  const typed = document.createElement("span")
+  const rest = document.createElement("span")
+  rest.className = "h-q-rest"
+  question.replaceChildren(typed, rest)
+  let timers: number[] = []
+  const show = (count: number) => {
+    typed.textContent = full.slice(0, count)
+    rest.textContent = full.slice(count)
+  }
+  const stop = () => {
+    for (const timer of timers) clearTimeout(timer)
+    timers = []
+  }
+  const ready = () => {
+    stop()
+    show(0)
+    for (const node of [...steps, ...chips, ...sources]) node.classList.remove("is-on")
+    card.classList.add("is-live")
+    replay.hidden = true
+  }
+  const play = () => {
+    ready()
+    let at = 300
+    const later = (delay: number, act: () => void) => {
+      at += delay
+      timers.push(window.setTimeout(act, at))
+    }
+    for (let count = 1; count <= full.length; count++) later(28, () => show(count))
+    later(500, () => steps[0]?.classList.add("is-on"))
+    later(600, () => steps[1]?.classList.add("is-on"))
+    for (const chip of chips) later(250, () => chip.classList.add("is-on"))
+    later(900, () => steps[2]?.classList.add("is-on"))
+    for (const source of sources) later(150, () => source.classList.add("is-on"))
+    later(300, () => {
+      card.classList.remove("is-live")
+      replay.hidden = false
+    })
+  }
+  ready()
+  const seen = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return
+      seen.disconnect()
+      play()
+    },
+    { threshold: 0.4 },
+  )
+  seen.observe(card)
+  replay.addEventListener("click", play, { signal })
+  signal.addEventListener("abort", () => {
+    stop()
+    seen.disconnect()
+    card.classList.remove("is-live")
+    question.textContent = full
+  })
+}
+
 /** Behaviour of the h1-hub home and the features page that their static HTML cannot carry. */
 export function bindHubHome(root: HTMLElement, signal: AbortSignal) {
   for (const inst of root.querySelectorAll<HTMLElement>("[data-inst]")) bindToolPicker(inst, signal)
   for (const jobs of root.querySelectorAll<HTMLElement>("[data-jobs]")) bindJobs(jobs, root, signal)
   for (const toc of root.querySelectorAll<HTMLElement>(".h-toc")) bindToc(toc, root, signal)
   for (const hero of root.querySelectorAll<HTMLElement>(".hub-home .h-hero")) bindHeroBackground(hero, signal)
+  for (const card of root.querySelectorAll<HTMLElement>(".hub-home [data-live]")) bindLiveAnswer(card, signal)
   // A source group in the hub opens its list of tools below before the page jumps to it.
   for (const link of root.querySelectorAll<HTMLAnchorElement>('.hub-src[href^="#"]'))
     link.addEventListener(

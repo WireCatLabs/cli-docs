@@ -1183,7 +1183,8 @@
     "What did we agree about the office move? Show the messages.": "О чем мы договорились по переезду офиса? Покажи сообщения.",
     "What did Anna and I discuss this month, in chats and mail?": "Что мы обсуждали с Анной в этом месяце в чатах и почте?",
     "What was decided in my work chats last Friday?": "Что решили в рабочих чатах в прошлую пятницу?",
-    "What did people promise me this week that is still open? Link each message.": "Что мне обещали на этой неделе и еще не сделали? Дай ссылку на каждое сообщение."
+    "What did people promise me this week that is still open? Link each message.": "Что мне обещали на этой неделе и еще не сделали? Дай ссылку на каждое сообщение.",
+    "Replay": "Повторить"
   },
   "es": {
     "Personal chats": "Chats personales",
@@ -2367,6 +2368,7 @@
     "What did we agree about the office move? Show the messages.": "¿Qué acordamos sobre la mudanza de la oficina? Enséñame los mensajes.",
     "What did Anna and I discuss this month, in chats and mail?": "¿De qué hablamos Ana y yo este mes, en chats y correo?",
     "What was decided in my work chats last Friday?": "¿Qué se decidió en mis chats de trabajo el viernes pasado?",
-    "What did people promise me this week that is still open? Link each message.": "¿Qué me prometieron esta semana que sigue pendiente? Enlaza cada mensaje."
+    "What did people promise me this week that is still open? Link each message.": "¿Qué me prometieron esta semana que sigue pendiente? Enlaza cada mensaje.",
+    "Replay": "Repetir"
   }
 }

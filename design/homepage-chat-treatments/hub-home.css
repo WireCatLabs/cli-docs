@@ -604,3 +604,25 @@ html:not(.dark) .hub-home .h-bg-wash i:nth-child(1) { left: 44%; top: -24vmax; b
 .hub-home .h-prompt:hover { border-color: var(--h-hairline-strong); }
 .hub-home .h-prompt p { flex: 1; min-width: 0; padding: 10px 14px; font-size: 14px; line-height: 1.45; color: var(--h-ink); }
 .hub-home .h-prompt-tag { display: block; margin-bottom: 2px; font-size: 12px; color: var(--h-mute); }
+
+/* The worked answer plays as a dialog (lib/hub-home.ts). Steps only fade, so the card keeps its final height. */
+.hub-home .h-chip { display: inline-flex; align-items: center; gap: 6px; transition: opacity .3s var(--h-ease), filter .3s var(--h-ease); }
+.hub-home .h-ask-card.is-live :is(.h-timeline > li, .h-srcs > li) { transition: opacity .3s var(--h-ease), translate .3s var(--h-ease); }
+.hub-home .h-ask-card.is-live :is(.h-timeline > li, .h-srcs > li):not(.is-on) { opacity: 0; translate: 0 4px; }
+.hub-home .h-ask-card.is-live .h-chip:not(.is-on) { opacity: .35; filter: grayscale(1); }
+.hub-home .h-ask-card .h-q-rest { color: transparent; }
+/* Placed over the terminal bar, or over the card's first row on phones, so showing it moves nothing. */
+.hub-home .h-ask-card .h-term { position: relative; }
+.hub-home .h-replay {
+  position: absolute; z-index: 1; top: 7px; right: 12px; padding: 2px 8px; border: 1px solid var(--h-hairline); border-radius: var(--h-r-pill); background: var(--h-canvas);
+  font: 500 12px/1.4 var(--h-sans); color: var(--h-charcoal); cursor: pointer;
+  transition: border-color var(--h-dur) var(--h-ease), color var(--h-dur) var(--h-ease);
+}
+.hub-home .h-replay:is(:hover, :focus-visible) { border-color: var(--h-hairline-strong); color: var(--h-ink); }
+.hub-home .h-replay:focus-visible { outline: 3px solid var(--h-focus); outline-offset: 2px; }
+.hub-home .h-replay[hidden] { display: none; }
+@media (max-width: 760px) {
+  .hub-home .h-ask-card { position: relative; }
+  .hub-home .h-ask-card .h-term { position: static; }
+  .hub-home .h-replay { top: 10px; right: 40px; }
+}
