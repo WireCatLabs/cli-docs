@@ -1,0 +1,1585 @@
+[
+  {
+    "slug": "whats-new-mail-and-files",
+    "kind": "release",
+    "word": "Mail",
+    "num": "aliases",
+    "artefact": {
+      "type": "terminal",
+      "title": "Search only reads, mail knows you",
+      "lines": [
+        "$ tg work messages sync --query 'vacation'",
+        "$ mail personal sync --query 'november …",
+        "$ mail personal config set aliases …",
+        "$ drive personal changes --since 1d"
+      ]
+    },
+    "art": {
+      "src": "rel-wave.webp",
+      "at": "top",
+      "x": 650,
+      "y": 40,
+      "w": 220
+    },
+    "sources": [
+      {
+        "line": 32,
+        "text": "mail personal config set aliases"
+      },
+      {
+        "line": 21,
+        "text": "tg work messages sync --query 'vacation'"
+      },
+      {
+        "line": 22,
+        "text": "mail personal sync --query 'november"
+      },
+      {
+        "line": 48,
+        "text": "drive personal changes --since 1d"
+      }
+    ],
+    "coverAlt": {
+      "en": "Mail aliases. On light lilac paper, a terminal with the new mail and search commands, and an ink cat in a blue apron waves from over the top edge",
+      "ru": "Mail aliases. На светло-сиреневой бумаге терминал с новыми командами почты и поиска, тушевый кот в синем фартуке машет лапой из-за верхнего края",
+      "es": "Mail aliases. Sobre papel lila claro, una terminal con los nuevos comandos de correo y búsqueda, y un gato de tinta con delantal azul que saluda asomado por el borde de arriba"
+    },
+    "unsure": "Post has 3 equal headlines (search only reads, mail aliases, Drive edits). Picked Mail/aliases. Aliases line cut before the example addresses on purpose."
+  },
+  {
+    "slug": "worktrees-and-a-full-disk",
+    "kind": "article",
+    "sky": "warm",
+    "word": "Worktrees",
+    "num": "323",
+    "sub": "130 GB, /home at 100%",
+    "artefact": {
+      "type": "table",
+      "title": "Worktrees on one disk",
+      "head": [
+        "",
+        "Count",
+        "Size"
+      ],
+      "rows": [
+        [
+          "All",
+          "323",
+          "130 GB",
+          false
+        ],
+        [
+          "Safe to remove",
+          "35",
+          "18 GB",
+          true
+        ],
+        [
+          "Unsaved work",
+          "286",
+          "114 GB",
+          false
+        ]
+      ]
+    },
+    "art": {
+      "src": "worktrees-sweep.webp",
+      "at": "under",
+      "x": 400,
+      "y": -40,
+      "w": 300
+    },
+    "sources": [
+      {
+        "line": 12,
+        "text": "the /home partition on my computer hit 100%"
+      },
+      {
+        "line": 26,
+        "text": "There were 323 of them, about 130 GB."
+      },
+      {
+        "line": 40,
+        "text": "That came to 35, 18 GB."
+      },
+      {
+        "line": 42,
+        "text": "Another 286, 114 GB"
+      }
+    ],
+    "coverAlt": {
+      "en": "Worktrees 323, 130 GB, /home at 100%. A dark table card, Worktrees on one disk, and an ink cat in a blue apron sweeps three small boxes away with a broom",
+      "ru": "Worktrees 323, 130 ГБ, /home на 100%. Темная карточка, таблица «Worktree на одном диске», и тушевый кот в синем фартуке выметает метлой три коробки",
+      "es": "Worktrees 323, 130 GB, /home al 100%. Una tarjeta oscura con una tabla, Worktrees en un disco, y un gato de tinta con delantal azul que barre tres cajas con una escoba"
+    }
+  },
+  {
+    "slug": "whats-new-search-and-people",
+    "kind": "release",
+    "word": "Search",
+    "num": "2024-03",
+    "sub": "which months are synced",
+    "artefact": {
+      "type": "terminal",
+      "title": "Which months are synced",
+      "lines": [
+        "$ wcat search all 'invoice date:2024-03'",
+        "$ tg work messages sync --all --since-time …",
+        "$ wcat people list kind:stranger"
+      ]
+    },
+    "art": {
+      "src": "rel-sit.webp",
+      "at": "top",
+      "x": 600,
+      "y": 150,
+      "w": 150
+    },
+    "sources": [
+      {
+        "line": 19,
+        "text": "wcat search all 'invoice date:2024-03'"
+      },
+      {
+        "line": 20,
+        "text": "tg work messages sync --all --since-time"
+      },
+      {
+        "line": 51,
+        "text": "wcat people list kind:stranger"
+      }
+    ],
+    "coverAlt": {
+      "en": "Search 2024-03, which months are synced. On light lilac paper, a terminal with a search by month, and an ink cat in a blue apron sits on the top edge, tail hanging down",
+      "ru": "Search 2024-03, which months are synced. На светло-сиреневой бумаге терминал с поиском по месяцу, тушевый кот в синем фартуке сидит на верхнем краю, хвост свисает",
+      "es": "Search 2024-03, which months are synced. Sobre papel lila claro, una terminal con una búsqueda por mes, y un gato de tinta con delantal azul que está sentado en el borde de arriba con la cola colgando"
+    }
+  },
+  {
+    "slug": "whats-new-call-search",
+    "kind": "release",
+    "word": "Calls",
+    "num": "find",
+    "artefact": {
+      "type": "terminal",
+      "title": "Find a call by title or employee",
+      "lines": [
+        "$ beeline work search meetings \"delivery\"",
+        "$ b24 work users list",
+        "$ b24 work meetings list --backend server …",
+        "$ b24 work meetings sync --meeting 85746065432"
+      ]
+    },
+    "art": {
+      "src": "rel-hang.webp",
+      "at": "under",
+      "x": 640,
+      "y": -40,
+      "w": 170
+    },
+    "sources": [
+      {
+        "line": 2,
+        "text": "Find a call"
+      },
+      {
+        "line": 21,
+        "text": "beeline work search meetings \"delivery\""
+      },
+      {
+        "line": 41,
+        "text": "b24 work users list"
+      },
+      {
+        "line": 42,
+        "text": "b24 work meetings list --backend server"
+      },
+      {
+        "line": 43,
+        "text": "b24 work meetings sync --meeting 85746065432"
+      }
+    ],
+    "coverAlt": {
+      "en": "Calls find. On light lilac paper, a terminal with call search commands, and an ink cat in a blue apron hangs from the bottom edge",
+      "ru": "Calls find. На светло-сиреневой бумаге терминал с командами поиска звонков, тушевый кот в синем фартуке висит на нижнем краю",
+      "es": "Calls find. Sobre papel lila claro, una terminal con comandos para buscar llamadas, y un gato de tinta con delantal azul que cuelga del borde de abajo"
+    },
+    "unsure": "ver 'find' kept from the previous cover, it is in the title as 'Find' (capital F)."
+  },
+  {
+    "slug": "the-index-sqlite-would-not-use",
+    "kind": "article",
+    "sky": "warm",
+    "word": "Index",
+    "num": "44.8 MB",
+    "sub": "read per cold 3-letter search",
+    "artefact": {
+      "type": "table",
+      "title": "MB from disk, cold cache",
+      "head": [
+        "",
+        "Before",
+        "After"
+      ],
+      "rows": [
+        [
+          "Whole search",
+          "44.8",
+          "20.2",
+          false
+        ],
+        [
+          "Messages",
+          "12.5",
+          "5.0",
+          false
+        ],
+        [
+          "Mail",
+          "28.3",
+          "9.1",
+          false
+        ],
+        [
+          "People",
+          "38.0",
+          "1.4",
+          true
+        ]
+      ]
+    },
+    "art": {
+      "src": "art-index-key.webp",
+      "at": "top",
+      "x": 30,
+      "y": 14,
+      "w": 250
+    },
+    "sources": [
+      {
+        "line": 96,
+        "text": "| whole search | 44.8 → 20.2 |"
+      },
+      {
+        "line": 99,
+        "text": "| messages | 12.5 → 5.0 |"
+      },
+      {
+        "line": 100,
+        "text": "| mail | 28.3 → 9.1 |"
+      },
+      {
+        "line": 101,
+        "text": "| people | 38.0 → 1.4 |"
+      }
+    ],
+    "coverAlt": {
+      "en": "Index 44.8 MB, read per cold 3-letter search. A dark table card, MB from disk, cold cache, and an ink cat in a blue apron sits on the card and pulls a brass key out of a card index drawer",
+      "ru": "Index 44.8 MB, чтения на поиск с 3 букв, холодный кеш. Темная карточка, таблица «МБ с диска, холодный кеш», и тушевый кот в синем фартуке сидит на карточке и тянет латунный ключ из ящика картотеки",
+      "es": "Index 44.8 MB, leídos por búsqueda de 3 letras, en frío. Una tarjeta oscura con una tabla, MB del disco, caché fría, y un gato de tinta con delantal azul que sentado sobre la tarjeta saca una llave de latón de un fichero"
+    },
+    "unsure": "The post title says 45 MB, the body's exact median is 44.8 MB (line 96), so num uses 44.8 MB."
+  },
+  {
+    "slug": "whats-new-notion-slack-linear",
+    "kind": "release",
+    "word": "Linear",
+    "num": "0.9.0",
+    "artefact": {
+      "type": "terminal",
+      "title": "Files issues, edits pages, replies",
+      "lines": [
+        "$ lnr work issues create --title \"Write the …",
+        "$ lnr work issues list milestone:\"Beta\" due:…",
+        "$ notion personal changes --since 1d",
+        "$ slk personal messages send \"#general\" \"Shi…"
+      ]
+    },
+    "art": {
+      "src": "rel-lie.webp",
+      "at": "top",
+      "x": 560,
+      "y": 40,
+      "w": 320
+    },
+    "sources": [
+      {
+        "line": 14,
+        "text": "Linear, which got version 0.9.0"
+      },
+      {
+        "line": 21,
+        "text": "lnr work issues create --title \"Write the"
+      },
+      {
+        "line": 23,
+        "text": "lnr work issues list milestone:\"Beta\" due:"
+      },
+      {
+        "line": 62,
+        "text": "notion personal changes --since 1d"
+      },
+      {
+        "line": 84,
+        "text": "slk personal messages send \"#general\" \"Shi"
+      }
+    ],
+    "coverAlt": {
+      "en": "Linear 0.9.0. On light lilac paper, a terminal with Linear, Notion and Slack commands, and an ink cat in a blue apron lies stretched along the top edge",
+      "ru": "Linear 0.9.0. На светло-сиреневой бумаге терминал с командами Linear, Notion и Slack, тушевый кот в синем фартуке лежит, вытянувшись, на верхнем краю",
+      "es": "Linear 0.9.0. Sobre papel lila claro, una terminal con comandos de Linear, Notion y Slack, y un gato de tinta con delantal azul que está tumbado sobre el borde de arriba"
+    },
+    "unsure": "Post covers Linear, Notion and Slack. Word Linear + 0.9.0 because most of the news is there (line 14). Alternative word: Agents."
+  },
+  {
+    "slug": "memory-for-agents-round-3",
+    "kind": "article",
+    "sky": "indigo",
+    "word": "Memory",
+    "num": "7 × 90",
+    "sub": "7 tools, 90 questions",
+    "artefact": {
+      "type": "table",
+      "title": "Answers of 90 and tokens",
+      "head": [
+        "",
+        "Of 90",
+        "Tokens"
+      ],
+      "rows": [
+        [
+          "qmd",
+          "61",
+          "27K",
+          false
+        ],
+        [
+          "WireCat",
+          "60",
+          "14K",
+          true
+        ],
+        [
+          "Mem0",
+          "55",
+          "13K",
+          false
+        ],
+        [
+          "grep (reference)",
+          "50",
+          "63K",
+          false
+        ]
+      ]
+    },
+    "art": {
+      "src": "art-round3-coins.webp",
+      "at": "top",
+      "x": 360,
+      "y": 14,
+      "w": 360
+    },
+    "sources": [
+      {
+        "line": 2,
+        "text": "7 tools, 90 questions"
+      },
+      {
+        "line": 16,
+        "text": "| qmd | 61 | 2 | 27K |"
+      },
+      {
+        "line": 17,
+        "text": "| WireCat | 60 | 4 | 14K |"
+      },
+      {
+        "line": 19,
+        "text": "| Mem0 | 55 | 4 | 13K |"
+      },
+      {
+        "line": 23,
+        "text": "| Same agent with the raw export (grep) | 50 | 3 | 63K |"
+      }
+    ],
+    "coverAlt": {
+      "en": "Memory 7 × 90, 7 tools, 90 questions. A dark table card, Answers of 90 and tokens, and an ink cat in a blue apron walks along the card with two mice carrying coins",
+      "ru": "Memory 7 × 90, 7 систем, 90 вопросов. Темная карточка, таблица «Ответы из 90 и токены», и тушевый кот в синем фартуке идет по карточке, за ним две мыши несут монеты",
+      "es": "Memory 7 × 90, 7 sistemas, 90 preguntas. Una tarjeta oscura con una tabla, Respuestas de 90 y tokens, y un gato de tinta con delantal azul que camina sobre la tarjeta con dos ratones que llevan monedas"
+    },
+    "unsure": "Tokens column is uncached input per question, median (line 14 header). Table shows 4 of 8 rows."
+  },
+  {
+    "slug": "people-joined-by-name",
+    "kind": "release",
+    "word": "People",
+    "num": "2 → 1",
+    "artefact": {
+      "type": "terminal",
+      "title": "Joined by name, one undo",
+      "lines": [
+        "$ wcat people show telegram:\"Kate Morgan\"",
+        "person:41 Katherine Morgan",
+        "  telegram:5820193377  Kate Morgan",
+        "  merged: merge:41-57 (person:57) by rule vi…",
+        "  joined by name only: person:57 may be some…",
+        "$ wcat people unmerge merge:41-57"
+      ]
+    },
+    "art": {
+      "src": "rel-point.webp",
+      "at": "under",
+      "x": 760,
+      "y": -40,
+      "w": 180
+    },
+    "sources": [
+      {
+        "line": 18,
+        "text": "wcat had 52 as two different people"
+      },
+      {
+        "line": 22,
+        "text": "the new rule joined all 52 people in one pass"
+      },
+      {
+        "line": 46,
+        "text": "$ wcat people show telegram:\"Kate Morgan\""
+      },
+      {
+        "line": 47,
+        "text": "person:41 Katherine Morgan"
+      },
+      {
+        "line": 48,
+        "text": "  telegram:5820193377  Kate Morgan"
+      },
+      {
+        "line": 50,
+        "text": "  merged: merge:41-57 (person:57) by rule vi"
+      },
+      {
+        "line": 51,
+        "text": "  joined by name only: person:57 may be some"
+      },
+      {
+        "line": 59,
+        "text": "wcat people unmerge merge:41-57"
+      }
+    ],
+    "coverAlt": {
+      "en": "People 2 → 1. On light lilac paper, a terminal that shows two contacts joined into one person, and an ink cat in a blue apron points up at it with a pencil",
+      "ru": "People 2 → 1. На светло-сиреневой бумаге терминал, где два контакта объединены в одного человека, тушевый кот в синем фартуке показывает на него карандашом",
+      "es": "People 2 → 1. Sobre papel lila claro, una terminal con dos contactos unidos en una persona, y un gato de tinta con delantal azul que la señala con un lápiz"
+    },
+    "unsure": "ver '2 → 1' kept from the previous cover, it is not literal in the post (two halves of a person joined, lines 18/22). '3 → 1' fits line 12/14 (3 Kates, one person) equally. Kate Morgan and the ids are made-up data per line 43. Line 51 cut before its long dash."
+  },
+  {
+    "slug": "reranker-never-saw-the-message",
+    "kind": "article",
+    "sky": "indigo",
+    "word": "Reranker",
+    "num": "40%",
+    "sub": "less CPU time per search",
+    "artefact": {
+      "type": "table",
+      "title": "Answers in top 5, CPU per call",
+      "head": [
+        "",
+        "Top 5",
+        "CPU"
+      ],
+      "rows": [
+        [
+          "Before, 512 tokens",
+          "6 of 6",
+          "27.1 s",
+          false
+        ],
+        [
+          "Cut at 256 tokens",
+          "6 of 6",
+          "16.3 s",
+          false
+        ],
+        [
+          "Reply to 300 chars",
+          "6 of 6",
+          "16.0 s",
+          true
+        ],
+        [
+          "No replied-to",
+          "5 of 6",
+          "14.9 s",
+          false
+        ]
+      ]
+    },
+    "art": {
+      "src": "art-note-peek.webp",
+      "at": "top",
+      "x": 400,
+      "y": 12,
+      "w": 330
+    },
+    "sources": [
+      {
+        "line": 13,
+        "text": "with about 40% less CPU time"
+      },
+      {
+        "line": 37,
+        "text": "| 6 of 6 | 27.1 s |"
+      },
+      {
+        "line": 38,
+        "text": "| Cut at 256 tokens | 6 of 6 | 16.3 s |"
+      },
+      {
+        "line": 41,
+        "text": "**6 of 6** | **16.0 s**"
+      },
+      {
+        "line": 42,
+        "text": "| No replied-to message | 5 of 6 | 14.9 s |"
+      }
+    ],
+    "coverAlt": {
+      "en": "Reranker 40%, less CPU time per search. A dark table card, Answers in top 5, CPU per call, and an ink cat in a blue apron lies on the card and looks at a note a mouse holds up",
+      "ru": "Reranker 40%, меньше процессорного времени. Темная карточка, таблица «Ответы в первой пятерке, процессор», и тушевый кот в синем фартуке лежит на карточке и смотрит на записку в лапах мыши",
+      "es": "Reranker 40%, menos tiempo de CPU. Una tarjeta oscura con una tabla, Respuestas en top 5, CPU, y un gato de tinta con delantal azul que tumbado sobre la tarjeta mira una nota que sostiene un ratón"
+    },
+    "unsure": "Post says 'about 40% less', num drops the 'about'."
+  },
+  {
+    "slug": "search-remembers-the-old-plan",
+    "kind": "article",
+    "sky": "bluegrey",
+    "word": "Search",
+    "num": "13 of 20",
+    "sub": "questions put the old plan first",
+    "artefact": {
+      "type": "table",
+      "title": "20 questions about changed facts",
+      "head": [
+        "",
+        "Top 10",
+        "Top 5"
+      ],
+      "rows": [
+        [
+          "Old plan higher",
+          "13",
+          "13",
+          true
+        ],
+        [
+          "New plan first",
+          "3",
+          "2",
+          false
+        ]
+      ]
+    },
+    "art": {
+      "src": "art-oldplan-clip.webp",
+      "at": "under",
+      "x": 540,
+      "y": -10,
+      "w": 210
+    },
+    "sources": [
+      {
+        "line": 45,
+        "text": "So in 13 of 20 the old fact sits above the new one or alone, and the new one is first in only 3. In the top 5 it's the same, 13 against 2."
+      }
+    ],
+    "coverAlt": {
+      "en": "Search 13 of 20, questions put the old plan first. A dark table card, 20 questions about changed facts, and an ink cat in a blue apron holds a big paperclip next to a mouse with a magnifying glass",
+      "ru": "Search 13 of 20, вопросов, где старый план первым. Темная карточка, таблица «20 вопросов об изменившихся фактах», и тушевый кот в синем фартуке держит большую скрепку рядом с мышью с лупой",
+      "es": "Search 13 of 20, preguntas con el plan viejo primero. Una tarjeta oscura con una tabla, 20 preguntas sobre datos cambiados, y un gato de tinta con delantal azul que sostiene un clip grande junto a un ratón con una lupa"
+    },
+    "unsure": "Table is built from the prose summary on line 45 (top 10 vs top 5), not from the 5-row table on lines 39-43, which has a single column."
+  },
+  {
+    "slug": "whats-new-calls",
+    "kind": "release",
+    "word": "Calls",
+    "num": "→ CRM",
+    "shot": {
+      "file": "content/blog/whats-new-calls/recordings.webp"
+    },
+    "art": {
+      "src": "release-peek.webp",
+      "at": "top",
+      "x": 680,
+      "y": 40,
+      "w": 190
+    },
+    "sources": [
+      {
+        "line": 2,
+        "text": "its summary lands in your CRM"
+      }
+    ],
+    "coverAlt": {
+      "en": "Calls → CRM. On light lilac paper, a screenshot of the call recordings page, and an ink cat in a blue apron peeks over the top edge",
+      "ru": "Calls → CRM. На светло-сиреневой бумаге скриншот страницы записей звонков, тушевый кот в синем фартуке выглядывает из-за верхнего края",
+      "es": "Calls → CRM. Sobre papel lila claro, una captura de la página de grabaciones, y un gato de tinta con delantal azul que se asoma por el borde de arriba"
+    },
+    "unsure": "ver kept from the previous cover, not literal (title says 'lands in your CRM'). rules.webp is the alternative shot."
+  },
+  {
+    "slug": "wirecat-desktop-0-12",
+    "kind": "release",
+    "word": "Desktop",
+    "num": "0.12",
+    "shot": {
+      "file": "content/blog/wirecat-desktop-0-12/your-data-en.webp",
+      "box": [
+        0,
+        0,
+        1040,
+        460
+      ]
+    },
+    "art": {
+      "src": "rel-sit.webp",
+      "at": "top",
+      "x": 90,
+      "y": 150,
+      "w": 150
+    },
+    "sources": [
+      {
+        "line": 2,
+        "text": "WireCat Desktop 0.12"
+      }
+    ],
+    "coverAlt": {
+      "en": "Desktop 0.12. On light lilac paper, a screenshot of the Your data page, and an ink cat in a blue apron sits on the top edge, tail hanging down",
+      "ru": "Desktop 0.12. На светло-сиреневой бумаге скриншот страницы «Ваши данные», тушевый кот в синем фартуке сидит на верхнем краю, хвост свисает",
+      "es": "Desktop 0.12. Sobre papel lila claro, una captura de la página Tus datos, y un gato de tinta con delantal azul que está sentado en el borde de arriba con la cola colgando"
+    },
+    "unsure": "Your data is first in the title and section 1, but line 16 says the work was mostly on companies. company-merged.webp (Merged from 3 sources, Undo merge) is the strong alternative and was the previous cover. Both show only made-up names."
+  },
+  {
+    "slug": "load-your-data",
+    "kind": "release",
+    "word": "Load",
+    "num": "17",
+    "sub": "templates for your tables",
+    "artefact": {
+      "type": "terminal",
+      "title": "LinkedIn export in one command",
+      "lines": [
+        "$ wcat records check Basic_LinkedInDataExpor…",
+        "$ wcat records import Basic_LinkedInDataExpo…",
+        "$ wcat records templates show person > peopl…",
+        "$ wcat search all 'harbour drawings' --sourc…"
+      ]
+    },
+    "art": {
+      "src": "rel-climb.webp",
+      "at": "side",
+      "x": -220,
+      "y": -200,
+      "w": 230,
+      "flip": true
+    },
+    "sources": [
+      {
+        "line": 85,
+        "text": "There are 17 templates"
+      }
+    ],
+    "coverAlt": {
+      "en": "Load 17, templates for your tables. On light lilac paper, a terminal that imports a LinkedIn export, and an ink cat in a blue apron climbs the left edge with a mouse on its head",
+      "ru": "Load 17, templates for your tables. На светло-сиреневой бумаге терминал, который загружает выгрузку LinkedIn, тушевый кот в синем фартуке лезет по левому краю, на голове мышь",
+      "es": "Load 17, templates for your tables. Sobre papel lila claro, una terminal que importa una exportación de LinkedIn, y un gato de tinta con delantal azul que trepa por el borde izquierdo con un ratón en la cabeza"
+    },
+    "unsure": "17 is the number of record templates, one of several facts in the post. The headline word Load is the post's own verb."
+  },
+  {
+    "slug": "cli-core-from-280-to-49-mb",
+    "kind": "article",
+    "sky": "warm",
+    "word": "cli-core",
+    "num": "48.8 MB",
+    "sub": "install size, was 280.4 MB",
+    "artefact": {
+      "type": "table",
+      "title": "cli-core install, step by step",
+      "head": [
+        "",
+        "Size"
+      ],
+      "rows": [
+        [
+          "Before the start",
+          "280.4 MB",
+          false
+        ],
+        [
+          "Charts in bundle",
+          "178.3 MB",
+          false
+        ],
+        [
+          "First-use engines",
+          "58.0 MB",
+          false
+        ],
+        [
+          "SQLite per system",
+          "48.8 MB",
+          true
+        ]
+      ]
+    },
+    "art": {
+      "src": "art-clicore-gear.webp",
+      "at": "under",
+      "x": 400,
+      "y": -6,
+      "w": 330
+    },
+    "sources": [
+      {
+        "line": 37,
+        "text": "| Before the start | 280.4 MB |"
+      },
+      {
+        "line": 38,
+        "text": "| 178.3 MB |"
+      },
+      {
+        "line": 40,
+        "text": "| 58.0 MB |"
+      },
+      {
+        "line": 41,
+        "text": "| SQLite only for your own system | 48.8 MB |"
+      }
+    ],
+    "coverAlt": {
+      "en": "cli-core 48.8 MB, install size, was 280.4 MB. A dark table card, cli-core install, step by step, and an ink cat in a blue apron sits on a small suitcase while two mice carry a heavy gear away",
+      "ru": "cli-core 48.8 MB, размер установки, было 280.4 МБ. Темная карточка, таблица «Установка cli-core по шагам», и тушевый кот в синем фартуке сидит на маленьком чемодане, а две мыши уносят тяжелую шестеренку",
+      "es": "cli-core 48.8 MB, instalación, antes 280.4 MB. Una tarjeta oscura con una tabla, Instalación de cli-core, por pasos, y un gato de tinta con delantal azul que sentado en una maleta pequeña mientras dos ratones se llevan un engranaje"
+    },
+    "unsure": "Title rounds to 49 MB, num uses the exact 48.8 MB. Table has one value column (head has 2 entries) and skips the 152.6 MB step (line 39). Row labels are shortened."
+  },
+  {
+    "slug": "haiku-sonnet-opus-and-a-300k-answer",
+    "kind": "article",
+    "sky": "indigo",
+    "word": "Bug",
+    "num": "300,000",
+    "sub": "characters in one answer",
+    "artefact": {
+      "type": "table",
+      "title": "Correct of 50 and list price",
+      "head": [
+        "",
+        "Correct",
+        "Price"
+      ],
+      "rows": [
+        [
+          "Haiku 5.5",
+          "43 of 50",
+          "$0.35",
+          true
+        ],
+        [
+          "Sonnet 5.5",
+          "43 of 50",
+          "$4.75",
+          false
+        ],
+        [
+          "Opus 5.5",
+          "48 of 50",
+          "$8.83",
+          false
+        ]
+      ]
+    },
+    "art": {
+      "src": "haiku-chase.webp",
+      "at": "under",
+      "x": 300,
+      "y": -4,
+      "w": 400
+    },
+    "sources": [
+      {
+        "line": 17,
+        "text": "a 300,000-character answer"
+      },
+      {
+        "line": 41,
+        "text": "| Haiku 5.5 | 43 of 50 | 0.79 | $0.35 |"
+      },
+      {
+        "line": 42,
+        "text": "| Sonnet 5.5 | 43 of 50 | 0.78 | $4.75 |"
+      },
+      {
+        "line": 43,
+        "text": "| Opus 5.5 | 48 of 50 | 0.89 | $8.83 |"
+      }
+    ],
+    "coverAlt": {
+      "en": "Bug 300,000, characters in one answer. A dark table card, Correct of 50 and list price, and an ink cat in a blue apron chases a mouse that runs with a red flag",
+      "ru": "Bug 300,000, символов в одном ответе. Темная карточка, таблица «Верных из 50 и цена по прайсу», и тушевый кот в синем фартуке гонится за мышью с красным флажком",
+      "es": "Bug 300,000, caracteres en una respuesta. Una tarjeta oscura con una tabla, Correctas de 50 y precio de lista, y un gato de tinta con delantal azul que persigue a un ratón que corre con una bandera roja"
+    },
+    "unsure": "The measured size was 306,384 characters (line 61), the post itself rounds it to 300,000."
+  },
+  {
+    "slug": "a-release-removed-tg-and-max",
+    "kind": "article",
+    "sky": "warm",
+    "word": "Release",
+    "num": "404",
+    "sub": "and both max and tg vanished",
+    "artefact": {
+      "type": "terminal",
+      "title": "A night release of max-cli",
+      "lines": [
+        "$ pnpm add -g @wirecat/max-cli@0.129.2",
+        "Packages: +6 -5",
+        " ERR_PNPM_FETCH_404  GET https://registry.npm…",
+        "MODULE_NOT_FOUND"
+      ]
+    },
+    "art": {
+      "src": "art-release-empty.webp",
+      "at": "top",
+      "x": 470,
+      "y": 14,
+      "w": 260
+    },
+    "sources": [
+      {
+        "line": 39,
+        "text": "ERR_PNPM_FETCH_404  GET https://registry.npmjs.org/@wirecat/max-cli/-/max-cli-0.129.2.tgz: Not Found - 404"
+      },
+      {
+        "line": 27,
+        "text": "`max` and `tg` vanished"
+      },
+      {
+        "line": 35,
+        "text": "`pnpm add -g @wirecat/max-cli@0.129.2`"
+      },
+      {
+        "line": 38,
+        "text": "Packages: +6 -5"
+      },
+      {
+        "line": 44,
+        "text": "`MODULE_NOT_FOUND`"
+      }
+    ],
+    "coverAlt": {
+      "en": "Release 404, and both max and tg vanished. A dark terminal card, A night release of max-cli, and an ink cat in a blue apron shakes an empty box while a mouse scratches its head",
+      "ru": "Release 404, и пропали и max, и tg. Темная карточка, терминал «Ночной релиз max-cli», и тушевый кот в синем фартуке трясет пустую коробку, мышь чешет затылок",
+      "es": "Release 404, y desaparecieron max y tg. Una tarjeta oscura con una terminal, Una versión nocturna de max-cli, y un gato de tinta con delantal azul que sacude una caja vacía mientras un ratón se rasca la cabeza"
+    },
+    "unsure": "Terminal mixes the code block (lines 38-39) with inline code from lines 35 and 44, the last line is the next nightly sync's error, not the same command's output."
+  },
+  {
+    "slug": "wirecat-desktop-0-8",
+    "kind": "release",
+    "word": "Desktop",
+    "num": "0.8",
+    "shot": {
+      "file": "content/blog/wirecat-desktop-0-8/inbox-en.webp"
+    },
+    "art": {
+      "src": "rel-wave.webp",
+      "at": "top",
+      "x": 40,
+      "y": 40,
+      "w": 210,
+      "flip": true
+    },
+    "sources": [
+      {
+        "line": 2,
+        "text": "WireCat Desktop 0.8"
+      }
+    ],
+    "coverAlt": {
+      "en": "Desktop 0.8. On light lilac paper, a screenshot of the Digests inbox, and an ink cat in a blue apron waves from over the top edge",
+      "ru": "Desktop 0.8. На светло-сиреневой бумаге скриншот входящих в дайджестах, тушевый кот в синем фартуке машет лапой из-за верхнего края",
+      "es": "Desktop 0.8. Sobre papel lila claro, una captura de la bandeja de resúmenes, y un gato de tinta con delantal azul que saluda asomado por el borde de arriba"
+    }
+  },
+  {
+    "slug": "a-cli-from-one-config",
+    "kind": "article",
+    "sky": "warm",
+    "word": "Config",
+    "num": "3 days",
+    "sub": "3 CLIs from one config file",
+    "artefact": {
+      "type": "table",
+      "title": "Lines per CLI, first build",
+      "head": [
+        "",
+        "Config",
+        "By hand"
+      ],
+      "rows": [
+        [
+          "attio-cli",
+          "64",
+          "42",
+          false
+        ],
+        [
+          "linear-cli",
+          "102",
+          "7",
+          true
+        ],
+        [
+          "wordpress-cli",
+          "117",
+          "81",
+          false
+        ]
+      ]
+    },
+    "art": {
+      "src": "art-config-thread.webp",
+      "at": "top",
+      "x": 20,
+      "y": 14,
+      "w": 340
+    },
+    "sources": [
+      {
+        "line": 66,
+        "text": "3 CLIs in 3 days"
+      },
+      {
+        "line": 76,
+        "text": "| Config lines | 64 | 102 | 117 |"
+      },
+      {
+        "line": 78,
+        "text": "| Hand-written code after `new`, hooks included | 42 | 7 | 81 |"
+      }
+    ],
+    "coverAlt": {
+      "en": "Config 3 days, 3 CLIs from one config file. A dark table card, Lines per CLI, first build, and an ink cat in a blue apron pulls one thread that lifts three toy blocks",
+      "ru": "Config 3 days, 3 CLI из одного конфига. Темная карточка, таблица «Строк на CLI, первая сборка», и тушевый кот в синем фартуке тянет одну нить, и на ней поднимаются три кубика",
+      "es": "Config 3 days, 3 CLI a partir de un solo config. Una tarjeta oscura con una tabla, Líneas por CLI, primera build, y un gato de tinta con delantal azul que tira de un hilo que levanta tres bloques"
+    }
+  },
+  {
+    "slug": "making-a-reranker-fast",
+    "kind": "article",
+    "sky": "indigo",
+    "word": "Reranker",
+    "num": "2x",
+    "sub": "faster scoring, not 10x",
+    "artefact": {
+      "type": "table",
+      "title": "WebAssembly vs native, seconds",
+      "head": [
+        "",
+        "WASM",
+        "Native"
+      ],
+      "rows": [
+        [
+          "50 synthetic pairs",
+          "0.60",
+          "0.25-0.30",
+          false
+        ],
+        [
+          "--discover",
+          "4.58",
+          "3.20",
+          true
+        ],
+        [
+          "max 0.81.0",
+          "4.10",
+          "2.91",
+          false
+        ]
+      ]
+    },
+    "art": {
+      "src": "art-reranker-stopwatch.webp",
+      "at": "top",
+      "x": 330,
+      "y": 20,
+      "w": 360
+    },
+    "sources": [
+      {
+        "line": 45,
+        "text": "Native made scoring 2x faster, not 10x"
+      },
+      {
+        "line": 47,
+        "text": "it was 0.25-0.30 seconds against 0.60, so 2-2.4x"
+      },
+      {
+        "line": 49,
+        "text": "the whole `--discover` went from 4.58 to 3.20 seconds (median of 18 calls)"
+      },
+      {
+        "line": 53,
+        "text": "`--discover` in max 0.81.0 took 2.91 seconds natively and 4.10 through WebAssembly"
+      }
+    ],
+    "coverAlt": {
+      "en": "Reranker 2x, faster scoring, not 10x. A dark table card, WebAssembly vs native, seconds, and an ink cat in a blue apron runs with a stopwatch, a mouse riding on its back",
+      "ru": "Reranker 2x, оценка быстрее в 2 раза, а не в 10. Темная карточка, таблица «WebAssembly и натив, секунды», и тушевый кот в синем фартуке бежит с секундомером, на спине едет мышь",
+      "es": "Reranker 2x, puntúa 2 veces más rápido, no 10. Una tarjeta oscura con una tabla, WebAssembly o nativo, segundos, y un gato de tinta con delantal azul que corre con un cronómetro y un ratón en la espalda"
+    },
+    "unsure": "Row 1 compares 50 synthetic pairs, rows 2-3 a real archive."
+  },
+  {
+    "slug": "wirecat-desktop-0-7",
+    "kind": "release",
+    "word": "Desktop",
+    "num": "0.7",
+    "shot": {
+      "file": "content/blog/wirecat-desktop-0-7/meetings-en.webp"
+    },
+    "art": {
+      "src": "release-peek.webp",
+      "at": "top",
+      "x": 700,
+      "y": 40,
+      "w": 190
+    },
+    "sources": [
+      {
+        "line": 2,
+        "text": "WireCat Desktop 0.7"
+      }
+    ],
+    "coverAlt": {
+      "en": "Desktop 0.7. On light lilac paper, a screenshot of the Meetings calendar, and an ink cat in a blue apron peeks over the top edge",
+      "ru": "Desktop 0.7. На светло-сиреневой бумаге скриншот календаря встреч, тушевый кот в синем фартуке выглядывает из-за верхнего края",
+      "es": "Desktop 0.7. Sobre papel lila claro, una captura del calendario de reuniones, y un gato de tinta con delantal azul que se asoma por el borde de arriba"
+    }
+  },
+  {
+    "slug": "memory-for-agents-benchmark",
+    "kind": "article",
+    "sky": "indigo",
+    "word": "Memory",
+    "num": "50/50",
+    "sub": "plain files, same as Memo",
+    "artefact": {
+      "type": "table",
+      "title": "OpenClaw, hardest set of 50",
+      "head": [
+        "",
+        "Correct",
+        "Cited"
+      ],
+      "rows": [
+        [
+          "Plain files",
+          "50",
+          "47",
+          true
+        ],
+        [
+          "WireCat Memo",
+          "50",
+          "46",
+          false
+        ],
+        [
+          "Honcho",
+          "50",
+          "4",
+          false
+        ],
+        [
+          "Supermemory",
+          "19",
+          "4",
+          false
+        ]
+      ]
+    },
+    "art": {
+      "src": "art-memo-folder.webp",
+      "at": "top",
+      "x": 420,
+      "y": 14,
+      "w": 290
+    },
+    "sources": [
+      {
+        "line": 27,
+        "text": "with files it was also 50 out of 50 with 47 citations"
+      },
+      {
+        "line": 77,
+        "text": "| OpenClaw + WireCat Memo | 50 | 46 | $1.92 |"
+      },
+      {
+        "line": 78,
+        "text": "| OpenClaw, files | 50 | 47 | $2.19 |"
+      },
+      {
+        "line": 79,
+        "text": "| OpenClaw + Honcho | 50 | 4 | $2.29 |"
+      },
+      {
+        "line": 85,
+        "text": "| OpenClaw + Supermemory | 19 | 4 | $1.71 |"
+      }
+    ],
+    "coverAlt": {
+      "en": "Memory 50/50, plain files, same as Memo. A dark table card, OpenClaw, hardest set of 50, and an ink cat in a blue apron sleeps on a plain paper folder",
+      "ru": "Memory 50/50, обычные файлы, как и Memo. Темная карточка, таблица «OpenClaw, сложный набор из 50», и тушевый кот в синем фартуке спит на простой бумажной папке",
+      "es": "Memory 50/50, archivos normales, igual que Memo. Una tarjeta oscura con una tabla, OpenClaw, el set más difícil de 50, y un gato de tinta con delantal azul que duerme sobre una carpeta de papel"
+    },
+    "unsure": "num written 50/50, the post says \"50 out of 50\". \"Cited\" is the post's \"With the right source\" column."
+  },
+  {
+    "slug": "wirecat-desktop-0-6",
+    "kind": "release",
+    "word": "Desktop",
+    "num": "0.6",
+    "shot": {
+      "file": "content/blog/wirecat-desktop-0-6/contacts-en.webp"
+    },
+    "art": {
+      "src": "rel-climb.webp",
+      "at": "side",
+      "x": -190,
+      "y": 0,
+      "w": 190,
+      "flip": true
+    },
+    "sources": [
+      {
+        "line": 2,
+        "text": "WireCat Desktop 0.6"
+      }
+    ],
+    "coverAlt": {
+      "en": "Desktop 0.6. On light lilac paper, a screenshot of the Contacts page, and an ink cat in a blue apron climbs the left edge with a mouse on its head",
+      "ru": "Desktop 0.6. На светло-сиреневой бумаге скриншот страницы контактов, тушевый кот в синем фартуке лезет по левому краю, на голове мышь",
+      "es": "Desktop 0.6. Sobre papel lila claro, una captura de la página de contactos, y un gato de tinta con delantal azul que trepa por el borde izquierdo con un ratón en la cabeza"
+    },
+    "unsure": "The title leads with 'add any tool', which has no screenshot. contacts-en.webp shows the third title item (see who is who)."
+  },
+  {
+    "slug": "local-models-and-private-messages",
+    "kind": "article",
+    "sky": "bluegrey",
+    "word": "Local",
+    "num": "25 s",
+    "sub": "per question on a local CPU",
+    "artefact": {
+      "type": "table",
+      "title": "Search harder, per question",
+      "head": [
+        "",
+        "v3",
+        "Time"
+      ],
+      "rows": [
+        [
+          "Nothing",
+          "0.94",
+          "0",
+          false
+        ],
+        [
+          "qwen3.5:9b, CPU",
+          "0.94",
+          "25 s",
+          true
+        ],
+        [
+          "Claude Haiku 5.5",
+          "0.94",
+          "about 1 s",
+          false
+        ]
+      ]
+    },
+    "art": {
+      "src": "art-local-hug.webp",
+      "at": "under",
+      "x": 540,
+      "y": 6,
+      "w": 220
+    },
+    "sources": [
+      {
+        "line": 83,
+        "text": "| qwen3.5:9b in Ollama, on the CPU | 0.94 | didn't run | 25 s | 7.7 GB the model itself | 0 |"
+      },
+      {
+        "line": 86,
+        "text": "in 25 seconds per question instead of one"
+      },
+      {
+        "line": 81,
+        "text": "| Nothing | 0.94 | 0.47 | 0 | | 0 |"
+      },
+      {
+        "line": 84,
+        "text": "| Claude Haiku 5.5, cloud | 0.94 | 0.55 | about 1 s | | about $0.0004 |"
+      }
+    ],
+    "coverAlt": {
+      "en": "Local 25 s, per question on a local CPU. A dark table card, Search harder, per question, and an ink cat in a blue apron hugs a closed laptop with a mouse on its shoulder, the cable unplugged",
+      "ru": "Local 25 s, на вопрос, локально на CPU. Темная карточка, таблица «Искать тщательнее, на вопрос», и тушевый кот в синем фартуке обнимает закрытый ноутбук, мышь на плече, кабель выдернут",
+      "es": "Local 25 s, por pregunta, en una CPU local. Una tarjeta oscura con una tabla, Buscar a fondo, por pregunta, y un gato de tinta con delantal azul que abraza un portátil cerrado con un ratón en el hombro y el cable suelto"
+    }
+  },
+  {
+    "slug": "one-line-that-broke-sqlite-locks",
+    "kind": "article",
+    "sky": "warm",
+    "word": "SQLite",
+    "num": "6 GB",
+    "sub": "store broken by one line",
+    "artefact": {
+      "type": "terminal",
+      "title": "One line, then a broken store",
+      "lines": [
+        "writeFileSync(path, \"\", { flag: \"a\" })",
+        "wirecat.db-wal (deleted)",
+        "wirecat.db-shm (deleted)",
+        "fts5: corruption",
+        "Tree 3 page 3 cell 0: invalid page number 2904"
+      ]
+    },
+    "art": {
+      "src": "rel-point.webp",
+      "at": "under",
+      "x": 600,
+      "y": 0,
+      "w": 170
+    },
+    "sources": [
+      {
+        "line": 12,
+        "text": "mine is 6 GB"
+      },
+      {
+        "line": 59,
+        "text": "writeFileSync(path, \"\", { flag: \"a\" })"
+      },
+      {
+        "line": 37,
+        "text": "`wirecat.db-wal (deleted)` and `wirecat.db-shm (deleted)`"
+      },
+      {
+        "line": 26,
+        "text": "`fts5: corruption`"
+      },
+      {
+        "line": 67,
+        "text": "`Tree 3 page 3 cell 0: invalid page number 2904`"
+      }
+    ],
+    "coverAlt": {
+      "en": "SQLite 6 GB, store broken by one line. A dark terminal card, One line, then a broken store, and an ink cat in a blue apron stands below and points at it with a pencil",
+      "ru": "SQLite 6 GB, база сломана одной строкой. Темная карточка, терминал «Одна строка, потом сломанная база», и тушевый кот в синем фартуке стоит внизу и показывает на него карандашом",
+      "es": "SQLite 6 GB, una base rota por una línea. Una tarjeta oscura con una terminal, Una línea y luego una base rota, y un gato de tinta con delantal azul que está debajo y la señala con un lápiz"
+    },
+    "unsure": "Terminal lines come from different spots of the post (code block line 59, inline code on 37, 26, 67), shown in story order, no $ prompts."
+  },
+  {
+    "slug": "wirecat-desktop-0-5",
+    "kind": "release",
+    "word": "Desktop",
+    "num": "0.5",
+    "shot": {
+      "file": "content/blog/wirecat-desktop-0-5/warning-en.webp"
+    },
+    "art": {
+      "src": "rel-lie.webp",
+      "at": "top",
+      "x": 520,
+      "y": 40,
+      "w": 320
+    },
+    "sources": [
+      {
+        "line": 2,
+        "text": "WireCat Desktop 0.5"
+      }
+    ],
+    "coverAlt": {
+      "en": "Desktop 0.5. On light lilac paper, a screenshot of an install warning, and an ink cat in a blue apron lies stretched along the top edge",
+      "ru": "Desktop 0.5. На светло-сиреневой бумаге скриншот предупреждения при установке, тушевый кот в синем фартуке лежит, вытянувшись, на верхнем краю",
+      "es": "Desktop 0.5. Sobre papel lila claro, una captura de un aviso de instalación, y un gato de tinta con delantal azul que está tumbado sobre el borde de arriba"
+    },
+    "unsure": "The signed installer (first title item) has no screenshot. warning-en.webp shows the check before an update. also-update-en.webp is the alternative."
+  },
+  {
+    "slug": "privacy-and-ai-agents",
+    "kind": "article",
+    "sky": "greengrey",
+    "word": "Privacy",
+    "num": "8",
+    "sub": "places where data leaks",
+    "artefact": {
+      "type": "table",
+      "title": "Real leaks around AI chats",
+      "head": [
+        "",
+        "How many",
+        "What"
+      ],
+      "rows": [
+        [
+          "VPN extensions",
+          "8 million",
+          "people",
+          false
+        ],
+        [
+          "Grok share button",
+          "370,000",
+          "chats",
+          false
+        ],
+        [
+          "Fake MCP server",
+          "1,500",
+          "downloads",
+          true
+        ]
+      ]
+    },
+    "art": {
+      "src": "rel-side.webp",
+      "at": "side",
+      "x": -200,
+      "y": -150,
+      "w": 210,
+      "flip": true
+    },
+    "sources": [
+      {
+        "line": 36,
+        "text": "8. **The copy on disk.**"
+      },
+      {
+        "line": 12,
+        "text": "collected AI chats from 8 million people"
+      },
+      {
+        "line": 31,
+        "text": "for Grok there were more than 370,000"
+      },
+      {
+        "line": 33,
+        "text": "it had around 1,500 downloads a week"
+      }
+    ],
+    "coverAlt": {
+      "en": "Privacy 8, places where data leaks. A dark table card, Real leaks around AI chats, and an ink cat in a blue apron watches from behind its left edge",
+      "ru": "Privacy 8, мест, где утекают данные. Темная карточка, таблица «Настоящие утечки вокруг ИИ-чатов», и тушевый кот в синем фартуке следит из-за ее левого края",
+      "es": "Privacy 8, sitios por donde se filtran datos. Una tarjeta oscura con una tabla, Fugas reales de chats de IA, y un gato de tinta con delantal azul que vigila desde detrás de su borde izquierdo"
+    },
+    "unsure": "num 8 is the count of the numbered list (items 1-8 on lines 29-36), the post never writes \"8 places\". Values are rounded in the post itself (\"more than 370,000\", \"around 1,500 downloads a week\"). The 1,500 is per week."
+  },
+  {
+    "slug": "wirecat-desktop-0-4",
+    "kind": "release",
+    "word": "Desktop",
+    "num": "0.4",
+    "shot": {
+      "file": "design/blog-covers/shots/wirecat-desktop-0-4.webp"
+    },
+    "art": {
+      "src": "rel-sit.webp",
+      "at": "top",
+      "x": 380,
+      "y": 150,
+      "w": 160
+    },
+    "sources": [
+      {
+        "line": 2,
+        "text": "WireCat Desktop 0.4"
+      }
+    ],
+    "coverAlt": {
+      "en": "Desktop 0.4. On light lilac paper, a strip of usage numbers from the Analytics page, and an ink cat in a blue apron sits on the top edge, tail hanging down",
+      "ru": "Desktop 0.4. На светло-сиреневой бумаге полоса цифр со страницы аналитики, тушевый кот в синем фартуке сидит на верхнем краю, хвост свисает",
+      "es": "Desktop 0.4. Sobre papel lila claro, una franja de cifras de la página de analítica, y un gato de tinta con delantal azul que está sentado en el borde de arriba con la cola colgando"
+    },
+    "unsure": "No images in the folder and no code block in the post: only inline `zm review` and `memo review` (lines 79, 84), too few for a 3-line terminal, so terminal is null. Headline is the Analytics page. A repo screenshot exists: /home/leemour/Projects/AI/cli-docs-wt-landing/public/screenshots/desktop/analytics-dark-en.webp (current app, not 0.4)."
+  },
+  {
+    "slug": "one-reboot-broke-the-background",
+    "kind": "article",
+    "sky": "warm",
+    "word": "Reboot",
+    "num": "4",
+    "sub": "places broke after one reboot",
+    "artefact": {
+      "type": "terminal",
+      "title": "tg's serve unit file",
+      "lines": [
+        "Restart=on-failure",
+        "RestartSec=30",
+        "RestartPreventExitStatus=4"
+      ]
+    },
+    "art": {
+      "src": "rel-lie.webp",
+      "at": "top",
+      "x": 60,
+      "y": 40,
+      "w": 320
+    },
+    "sources": [
+      {
+        "line": 14,
+        "text": "that night 4 different places broke"
+      },
+      {
+        "line": 53,
+        "text": "Restart=on-failure"
+      },
+      {
+        "line": 54,
+        "text": "RestartSec=30"
+      },
+      {
+        "line": 55,
+        "text": "RestartPreventExitStatus=4"
+      }
+    ],
+    "coverAlt": {
+      "en": "Reboot 4, places broke after one reboot. A dark terminal card, tg's serve unit file, and an ink cat in a blue apron lies lazily along its top edge",
+      "ru": "Reboot 4, места сломались после перезагрузки. Темная карточка, терминал «Unit-файл serve у tg», и тушевый кот в синем фартуке лениво лежит на ее верхнем краю",
+      "es": "Reboot 4, sitios rotos tras un reinicio. Una tarjeta oscura con una terminal, El unit file de serve de tg, y un gato de tinta con delantal azul que está tumbado sobre su borde de arriba"
+    }
+  },
+  {
+    "slug": "wirecat-desktop-0-3",
+    "kind": "release",
+    "word": "Desktop",
+    "num": "0.3",
+    "shot": {
+      "file": "content/blog/wirecat-desktop-0-3/search-en.webp"
+    },
+    "art": {
+      "src": "rel-side.webp",
+      "at": "side",
+      "x": -170,
+      "y": -170,
+      "w": 170,
+      "flip": true
+    },
+    "sources": [
+      {
+        "line": 2,
+        "text": "WireCat Desktop 0.3"
+      }
+    ],
+    "coverAlt": {
+      "en": "Desktop 0.3. On light lilac paper, a screenshot of the Search page, and an ink cat in a blue apron peeks from behind the left edge",
+      "ru": "Desktop 0.3. На светло-сиреневой бумаге скриншот страницы поиска, тушевый кот в синем фартуке выглядывает из-за левого края",
+      "es": "Desktop 0.3. Sobre papel lila claro, una captura de la página de búsqueda, y un gato de tinta con delantal azul que se asoma por el borde izquierdo"
+    },
+    "unsure": "search-hit-en.webp (an opened result, 'search on real data') is the alternative. search-en.webp shows Write the query."
+  },
+  {
+    "slug": "wirecat-desktop-0-2",
+    "kind": "release",
+    "word": "Desktop",
+    "num": "0.2",
+    "shot": {
+      "file": "design/blog-covers/shots/wirecat-desktop-0-2.webp"
+    },
+    "art": {
+      "src": "rel-point.webp",
+      "at": "under",
+      "x": 700,
+      "y": -90,
+      "w": 180
+    },
+    "sources": [
+      {
+        "line": 2,
+        "text": "WireCat Desktop 0.2"
+      }
+    ],
+    "coverAlt": {
+      "en": "Desktop 0.2. On light lilac paper, a screenshot of the Memory page, and an ink cat in a blue apron points up at it with a pencil",
+      "ru": "Desktop 0.2. На светло-сиреневой бумаге скриншот страницы памяти, тушевый кот в синем фартуке показывает на него карандашом",
+      "es": "Desktop 0.2. Sobre papel lila claro, una captura de la página de memoria, y un gato de tinta con delantal azul que la señala con un lápiz"
+    },
+    "unsure": "No images in the folder and no code block in the post (only inline `npm install -g`, line 13), so terminal is null. Headline is the Memory page. A repo screenshot exists: /home/leemour/Projects/AI/cli-docs-wt-landing/public/screenshots/desktop/memory-dark-en.webp (current app, not 0.2)."
+  },
+  {
+    "slug": "introducing-wirecat",
+    "kind": "article",
+    "sky": "bluegrey",
+    "word": "WireCat",
+    "num": "31-64%",
+    "sub": "smaller answers for the agent",
+    "artefact": {
+      "type": "terminal",
+      "title": "Telegram in about five minutes",
+      "lines": [
+        "$ npm install -g @wirecat/tg-cli",
+        "$ tg personal setup",
+        "$ tg personal inbox"
+      ]
+    },
+    "art": {
+      "src": "rel-wave.webp",
+      "at": "top",
+      "x": 470,
+      "y": 40,
+      "w": 220
+    },
+    "sources": [
+      {
+        "line": 97,
+        "text": "made answers [31% to 64%"
+      },
+      {
+        "line": 124,
+        "text": "npm install -g @wirecat/tg-cli"
+      },
+      {
+        "line": 125,
+        "text": "tg personal setup"
+      },
+      {
+        "line": 126,
+        "text": "tg personal inbox"
+      }
+    ],
+    "coverAlt": {
+      "en": "WireCat 31-64%, smaller answers for the agent. A dark terminal card, Telegram in about five minutes, and an ink cat in a blue apron waves hello from over its top edge",
+      "ru": "WireCat 31-64%, меньше ответы для агента. Темная карточка, терминал «Telegram примерно за пять минут», и тушевый кот в синем фартуке машет лапой из-за ее верхнего края",
+      "es": "WireCat 31-64%, respuestas más cortas al agente. Una tarjeta oscura con una terminal, Telegram en unos cinco minutos, y un gato de tinta con delantal azul que saluda asomado por su borde de arriba"
+    },
+    "unsure": "num shortens \"31% to 64%\" to 31-64% (hyphen, one percent sign). The post's headline count \"Six tools\" is written as a word, so it can't be num. Launch post tagged release-notes, treated as article."
+  }
+]

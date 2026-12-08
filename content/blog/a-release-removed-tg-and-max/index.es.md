@@ -4,7 +4,7 @@ description: Una versión publicada de noche reinstaló max con pnpm, npm respon
 date: 2026-11-27
 tags: [cli, telegram]
 cover: ./cover.jpg
-coverAlt: "Un soporte de madera oscura con herramientas finas de latón, con dos huecos vacíos en el medio. A la derecha, un timbre de mesa de latón con su badajo suelto sobre la mesa, y un hilo violeta que llega hasta él desde los huecos vacíos"
+coverAlt: "Release 404, y desaparecieron max y tg. Una tarjeta oscura con una terminal, Una versión nocturna de max-cli, y un gato de tinta con delantal azul que sacude una caja vacía mientras un ratón se rasca la cabeza"
 author: viacheslav-ptsarev
 draft: false
 ---

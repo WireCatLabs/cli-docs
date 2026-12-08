@@ -3,8 +3,8 @@ title: "Un contacto de Telegram, un remitente de correo y un cliente del CRM aho
 description: "WireCat une por sí solo a las personas con el mismo nombre y apellido, aunque el nombre esté abreviado, en otro alfabeto o en otro orden. Cómo ver esa unión, cómo deshacerla y qué nunca se une."
 date: 2026-12-06
 tags: [release-notes, ai-agents]
-cover: ./cover.es.jpg
-coverAlt: "Una tarjeta oscura de WireCat con la palabra Personas y 2 → 1 en ámbar, junto a una ventana de terminal con la salida de wcat people show: una persona con una cuenta de Telegram y una dirección de correo, una línea merged y una línea joined by name only con el comando wcat people unmerge."
+cover: ./cover.jpg
+coverAlt: "People 2 → 1. Sobre papel lila claro, una terminal con dos contactos unidos en una persona, y un gato de tinta con delantal azul que la señala con un lápiz"
 author: viacheslav-ptsarev
 draft: false
 ---

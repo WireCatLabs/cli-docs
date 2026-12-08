@@ -4,7 +4,7 @@ description: A night release reinstalled max through pnpm, npm answered 404, and
 date: 2026-11-27
 tags: [cli, telegram]
 cover: ./cover.jpg
-coverAlt: "A dark wooden stand with thin brass tools, two slots in the middle empty. On the right a brass desk bell, its clapper lying apart on the table, and a violet thread running to it from the empty slots"
+coverAlt: "Release 404, and both max and tg vanished. A dark terminal card, A night release of max-cli, and an ink cat in a blue apron shakes an empty box while a mouse scratches its head"
 author: viacheslav-ptsarev
 draft: false
 ---

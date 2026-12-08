@@ -4,7 +4,7 @@ description: "La búsqueda de WireCat muestra qué meses de tus chats y tu corre
 date: 2026-12-14
 tags: [release-notes, search, security]
 cover: ./cover.jpg
-coverAlt: "Un mueble largo de madera con una fila de cajones de fichero. Casi todos están llenos de fichas, pero los dos primeros de la izquierda están abiertos y vacíos. Delante, un pequeño robot de hojalata está apartado de un montón de cartas escritas a mano."
+coverAlt: "Search 2024-03, which months are synced. Sobre papel lila claro, una terminal con una búsqueda por mes, y un gato de tinta con delantal azul que está sentado en el borde de arriba con la cola colgando"
 author: viacheslav-ptsarev
 draft: false
 ---

@@ -4,7 +4,7 @@ description: "Third-party memory engines, WireCat Memo and a plain folder of fil
 date: 2026-11-12
 tags: [ai-agents, benchmarks, search]
 cover: ./cover.jpg
-coverAlt: "Five ways to keep records on a dark desk: a wooden card index box, a sealed grey box, a cork board with red thread, a black notebook and a plain manila folder in the middle. In front of each lies a stack of question cards with a green tick, and the stacks by the folder and the card index are the tallest."
+coverAlt: "Memory 50/50, plain files, same as Memo. A dark table card, OpenClaw, hardest set of 50, and an ink cat in a blue apron sleeps on a plain paper folder"
 author: viacheslav-ptsarev
 draft: false
 ---

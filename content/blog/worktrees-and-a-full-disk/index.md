@@ -4,7 +4,7 @@ description: "WireCat is written by many agents at once, every task gets its own
 date: 2026-12-16
 tags: [ai-agents, cli]
 cover: ./cover.jpg
-coverAlt: "A small dark cabinet crammed with dozens of identical tiny bonsai trees in pots. Its doors no longer close, more pots crowd the table in front and its top, and a brass gauge on its side has the needle pinned to the right."
+coverAlt: "Worktrees 323, 130 GB, /home at 100%. A dark table card, Worktrees on one disk, and an ink cat in a blue apron sweeps three small boxes away with a broom"
 author: viacheslav-ptsarev
 draft: false
 ---

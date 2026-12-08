@@ -4,7 +4,7 @@ description: When I turned the reranker on by default, WireCat's meaning search 
 date: 2026-11-18
 tags: [search, benchmarks, cli]
 cover: ./cover.jpg
-coverAlt: "A stack of 50 printed messages banded as top 50, one read under a loupe, 5 laid out in order with the first marked green, a stopwatch at 3.2 seconds"
+coverAlt: "Reranker 2x, faster scoring, not 10x. A dark table card, WebAssembly vs native, seconds, and an ink cat in a blue apron runs with a stopwatch, a mouse riding on its back"
 author: viacheslav-ptsarev
 series: laptop-search
 glance:

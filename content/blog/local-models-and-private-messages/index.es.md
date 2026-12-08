@@ -4,7 +4,7 @@ description: Qué es WireCat, qué funciones necesitan un modelo de IA, cómo pa
 date: 2026-11-10
 tags: [ai-agents, search, benchmarks]
 cover: ./cover.jpg
-coverAlt: "Un pequeño ordenador doméstico negro con una luz verde en una mesa oscura, rodeado de lo que lee: tarjetas de mensajes, una carta abierta, fotos antiguas bajo una lupa de latón y una grabadora de casete. A su lado hay un cable de red enrollado, sin conectar."
+coverAlt: "Local 25 s, por pregunta, en una CPU local. Una tarjeta oscura con una tabla, Buscar a fondo, por pregunta, y un gato de tinta con delantal azul que abraza un portátil cerrado con un ratón en el hombro y el cable suelto"
 author: viacheslav-ptsarev
 draft: false
 ---

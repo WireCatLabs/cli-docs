@@ -4,7 +4,7 @@ description: "With a cold cache, a 3-letter search in WireCat took about a secon
 date: 2026-12-10
 tags: [search, benchmarks, cli]
 cover: ./cover.jpg
-coverAlt: "An opened hard disk with frost on its edges and a long perforated paper tape pulled out of it in a heap. Next to it a neat wooden card index box with a brass key in the lock stands untouched, with dust on its lid."
+coverAlt: "Index 44.8 MB, read per cold 3-letter search. A dark table card, MB from disk, cold cache, and an ink cat in a blue apron sits on the card and pulls a brass key out of a card index drawer"
 author: viacheslav-ptsarev
 draft: false
 ---

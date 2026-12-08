@@ -4,7 +4,7 @@ description: What WireCat is, why its tools run locally, and what works today ac
 date: 2026-10-29
 tags: [ai-agents, cli, release-notes]
 cover: ./cover.jpg
-coverAlt: "Cards from Obsidian, Telegram, WhatsApp, Google Calendar, Drive, Gmail, MAX and Zoom about one contract, joined by labelled links such as same person, mentions and on the agenda; they feed a small local memory, which Claude Code asks: what did we agree with Anna?"
+coverAlt: "WireCat 31-64%, smaller answers for the agent. A dark terminal card, Telegram in about five minutes, and an ink cat in a blue apron waves hello from over its top edge"
 author: viacheslav-ptsarev
 draft: false
 ---

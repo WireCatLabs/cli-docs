@@ -4,7 +4,7 @@ description: The desktop app now has Search, Memory, Tasks and Guides pages, so 
 date: 2026-11-01
 tags: [ai-agents, release-notes]
 cover: ./cover.jpg
-coverAlt: "WireCat Desktop 0.2 next to the Memory page in dark mode. The Review tab lists what agents saved, grouped by project and person, such as a decision about Northbridge Bench and Kai Sato's preference for calls on Friday afternoons, each with Reject and Approve buttons."
+coverAlt: "Desktop 0.2. On light lilac paper, a screenshot of the Memory page, and an ink cat in a blue apron points up at it with a pencil"
 author: viacheslav-ptsarev
 draft: false
 ---

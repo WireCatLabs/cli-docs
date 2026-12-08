@@ -4,7 +4,7 @@ description: "3 Claude models answer the same 50 LifeBench questions through Wir
 date: 2026-11-29
 tags: [ai-agents, benchmarks, mcp]
 cover: ./cover.jpg
-coverAlt: "Three magnifying glasses of different sizes on a dark table, small, medium and large. A very long paper tape covered in grey lines unrolls across the table in loose curls, and the smallest glass lies right on it."
+coverAlt: "Bug 300,000, characters in one answer. A dark table card, Correct of 50 and list price, and an ink cat in a blue apron chases a mouse that runs with a red flag"
 author: viacheslav-ptsarev
 draft: false
 ---

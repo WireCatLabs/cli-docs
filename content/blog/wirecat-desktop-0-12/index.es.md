@@ -3,8 +3,8 @@ title: "WireCat Desktop 0.12: tus datos, una página para cada empresa y búsque
 description: "Cuéntale a WireCat una vez quién eres y cuál es tu empresa, y cada agente lo lee antes de escribir por ti. Cada empresa tiene ahora su propia página, y una misma empresa de distintas importaciones pasa a ser un solo registro. La búsqueda en tus mensajes y correo se abre desde cualquier programa, memo ahora se llama wcat, y las herramientas ocupan mucho menos espacio."
 date: 2026-12-03
 tags: [release-notes, search]
-cover: ./cover.es.jpg
-coverAlt: "La tarjeta de WireCat Desktop 0.12 junto a la página de una empresa en modo oscuro: la empresa se unió desde 3 fuentes, y su unión tiene un botón Deshacer unión."
+cover: ./cover.jpg
+coverAlt: "Desktop 0.12. Sobre papel lila claro, una captura de la página Tus datos, y un gato de tinta con delantal azul que está sentado en el borde de arriba con la cola colgando"
 author: viacheslav-ptsarev
 draft: false
 ---

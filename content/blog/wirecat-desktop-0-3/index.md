@@ -4,7 +4,7 @@ description: Search now works on real chats and mail, and it can write the query
 date: 2026-11-02
 tags: [release-notes, search, ai-agents]
 cover: ./cover.jpg
-coverAlt: "WireCat Desktop 0.3 next to the Search page in dark mode. The words photos Ana sent last week about the flat sit above a Write the query button, and the results list Telegram messages about a trip to Lisbon."
+coverAlt: "Desktop 0.3. On light lilac paper, a screenshot of the Search page, and an ink cat in a blue apron peeks from behind the left edge"
 author: viacheslav-ptsarev
 draft: false
 ---

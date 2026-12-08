@@ -4,7 +4,7 @@ description: What WireCat is, which of its features need an AI model, how to mov
 date: 2026-11-10
 tags: [ai-agents, search, benchmarks]
 cover: ./cover.jpg
-coverAlt: "A small black home computer with a green light on a dark desk, surrounded by what it reads: chat message cards, an opened letter, old photos under a brass loupe and a cassette voice recorder. A network cable lies coiled beside it, unplugged."
+coverAlt: "Local 25 s, per question on a local CPU. A dark table card, Search harder, per question, and an ink cat in a blue apron hugs a closed laptop with a mouse on its shoulder, the cable unplugged"
 author: viacheslav-ptsarev
 draft: false
 ---

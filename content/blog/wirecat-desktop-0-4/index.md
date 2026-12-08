@@ -4,7 +4,7 @@ description: A new Analytics page shows what WireCat keeps and how you use it. A
 date: 2026-11-04
 tags: [release-notes, ai-agents, security]
 cover: ./cover.jpg
-coverAlt: "WireCat Desktop 0.4 next to four tiles from the Analytics page in dark mode: 544 messages received, 5% more than the same days last week, an emails received count that stays empty until a Memo update, 2.4 meeting hours, and tasks made and closed."
+coverAlt: "Desktop 0.4. On light lilac paper, a strip of usage numbers from the Analytics page, and an ink cat in a blue apron sits on the top edge, tail hanging down"
 author: viacheslav-ptsarev
 draft: false
 ---

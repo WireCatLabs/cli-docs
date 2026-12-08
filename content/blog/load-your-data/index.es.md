@@ -4,7 +4,7 @@ description: "Las exportaciones de LinkedIn y WhatsApp, tus propias tablas, carp
 date: 2026-12-01
 tags: [release-notes, cli]
 cover: ./cover.jpg
-coverAlt: "Un pequeño cajón de fichero de madera en el centro de una mesa oscura, al que llegan hilos violetas luminosos desde una caja de archivo con cartas, una carpeta de anillas, una hoja de cálculo doblada, tarjetas de mensajes, tarjetas de visita y una cinta de casete"
+coverAlt: "Load 17, templates for your tables. Sobre papel lila claro, una terminal que importa una exportación de LinkedIn, y un gato de tinta con delantal azul que trepa por el borde izquierdo con un ratón en la cabeza"
 author: viacheslav-ptsarev
 draft: false
 ---

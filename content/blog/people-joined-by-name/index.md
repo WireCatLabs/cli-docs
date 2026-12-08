@@ -4,7 +4,7 @@ description: "WireCat joins people with the same first and last name by itself, 
 date: 2026-12-06
 tags: [release-notes, ai-agents]
 cover: ./cover.jpg
-coverAlt: "A dark WireCat card with the word People and 2 → 1 in amber, next to a terminal window with wcat people show output: a person with a Telegram account and a mail address, a merged line and a joined by name only line with the wcat people unmerge command."
+coverAlt: "People 2 → 1. On light lilac paper, a terminal that shows two contacts joined into one person, and an ink cat in a blue apron points up at it with a pencil"
 author: viacheslav-ptsarev
 draft: false
 ---

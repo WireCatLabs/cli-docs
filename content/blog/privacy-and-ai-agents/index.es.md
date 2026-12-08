@@ -4,7 +4,7 @@ description: Cuándo la privacidad importa de verdad, por dónde se escapan los 
 date: 2026-11-05
 tags: [security, ai-agents]
 cover: ./cover.jpg
-coverAlt: "Un fajo de cartas atado con cordel y dos cuadernos bajo una campana de cristal en una mesa oscura, con una pequeña llave de latón al lado. Fuera de la campana, cartas y tarjetas de mensajes sueltas se dispersan hacia los bordes oscuros, enganchadas en hilos rojos."
+coverAlt: "Privacy 8, sitios por donde se filtran datos. Una tarjeta oscura con una tabla, Fugas reales de chats de IA, y un gato de tinta con delantal azul que vigila desde detrás de su borde izquierdo"
 author: viacheslav-ptsarev
 draft: false
 ---

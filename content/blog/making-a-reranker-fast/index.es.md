@@ -4,7 +4,7 @@ description: Cuando activé el reranker por defecto, la búsqueda por significad
 date: 2026-11-18
 tags: [search, benchmarks, cli]
 cover: ./cover.jpg
-coverAlt: "Un montón de 50 mensajes impresos con la etiqueta top 50, uno leído con una lupa, 5 ordenados con el primero marcado en verde, un cronómetro en 3.2 segundos"
+coverAlt: "Reranker 2x, puntúa 2 veces más rápido, no 10. Una tarjeta oscura con una tabla, WebAssembly o nativo, segundos, y un gato de tinta con delantal azul que corre con un cronómetro y un ratón en la espalda"
 author: viacheslav-ptsarev
 series: laptop-search
 glance:

@@ -4,7 +4,7 @@ description: "When a plan changed, WireCat search put the old version first in 1
 date: 2026-12-05
 tags: [search, benchmarks, ai-agents]
 cover: ./cover.jpg
-coverAlt: "An old paper ticket torn across, with a new violet ticket clipped right under it by a paperclip and tied to it with a violet thread. A brass magnifying glass hangs over the old ticket."
+coverAlt: "Search 13 of 20, questions put the old plan first. A dark table card, 20 questions about changed facts, and an ink cat in a blue apron holds a big paperclip next to a mouse with a magnifying glass"
 author: viacheslav-ptsarev
 draft: false
 ---

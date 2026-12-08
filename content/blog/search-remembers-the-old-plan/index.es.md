@@ -4,7 +4,7 @@ description: "Cuando un plan cambiaba, la búsqueda de WireCat ponía primero la
 date: 2026-12-05
 tags: [search, benchmarks, ai-agents]
 cover: ./cover.jpg
-coverAlt: "Un billete de papel viejo rasgado de lado a lado, con un billete nuevo violeta sujeto justo debajo con un clip y atado a él con un hilo violeta. Una lupa de latón sobre el billete viejo."
+coverAlt: "Search 13 of 20, preguntas con el plan viejo primero. Una tarjeta oscura con una tabla, 20 preguntas sobre datos cambiados, y un gato de tinta con delantal azul que sostiene un clip grande junto a un ratón con una lupa"
 author: viacheslav-ptsarev
 draft: false
 ---

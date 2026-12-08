@@ -4,7 +4,7 @@ description: "WireCat lo escriben muchos agentes a la vez, cada tarea tiene su p
 date: 2026-12-16
 tags: [ai-agents, cli]
 cover: ./cover.jpg
-coverAlt: "Un pequeño armario oscuro abarrotado de decenas de bonsáis diminutos e idénticos en macetas. Las puertas ya no cierran, hay más macetas apiñadas en la mesa delante y encima del armario, y la aguja de un manómetro de latón en el lateral está al tope a la derecha."
+coverAlt: "Worktrees 323, 130 GB, /home al 100%. Una tarjeta oscura con una tabla, Worktrees en un disco, y un gato de tinta con delantal azul que barre tres cajas con una escoba"
 author: viacheslav-ptsarev
 draft: false
 ---

@@ -4,7 +4,7 @@ description: When privacy really matters, where data leaks while you work with A
 date: 2026-11-05
 tags: [security, ai-agents]
 cover: ./cover.jpg
-coverAlt: "A stack of handwritten letters tied with string and two notebooks under a glass bell jar on a dark desk, a small brass key next to it. Outside the jar, loose letters and chat message cards are scattered toward the dark edges, caught on red threads."
+coverAlt: "Privacy 8, places where data leaks. A dark table card, Real leaks around AI chats, and an ink cat in a blue apron watches from behind its left edge"
 author: viacheslav-ptsarev
 draft: false
 ---

@@ -4,7 +4,7 @@ description: "Buscar en tg y en el correo ya no cambia tu archivo, el correo cue
 date: 2026-12-18
 tags: [release-notes, cli]
 cover: ./cover.jpg
-coverAlt: "Una caja de archivo gris cerrada con una lupa de latón sobre la tapa, un fajo de sobres de varios colores atado con una sola cinta violeta y una hoja de papel bajo un papel de calco translúcido con un lápiz encima"
+coverAlt: "Mail aliases. Sobre papel lila claro, una terminal con los nuevos comandos de correo y búsqueda, y un gato de tinta con delantal azul que saluda asomado por el borde de arriba"
 author: viacheslav-ptsarev
 draft: false
 ---

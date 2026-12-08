@@ -3,8 +3,8 @@ title: "Encuentra una llamada por su título, un participante o un empleado, y r
 description: "Beeline encuentra una llamada por su título y el nombre de un participante, y Bitrix24 busca en el portal las llamadas de cualquier empleado por fecha y duración y copia solo la que eliges. Las reuniones de Attio llegan con su transcripción y se ven en la negociación, y Asterisk ahora sigue el ajuste compartido de transcripción."
 date: 2026-12-12
 tags: [release-notes, search]
-cover: ./cover.es.jpg
-coverAlt: "Una tarjeta oscura de WireCat con la palabra Llamadas y la palabra buscar en azul claro, junto a una ventana de terminal con tres comandos de b24: la lista de empleados, una búsqueda de las llamadas de un empleado en el portal durante 5 días y la copia de una llamada."
+cover: ./cover.jpg
+coverAlt: "Calls find. Sobre papel lila claro, una terminal con comandos para buscar llamadas, y un gato de tinta con delantal azul que cuelga del borde de abajo"
 author: viacheslav-ptsarev
 draft: false
 ---

@@ -4,7 +4,7 @@ description: WAL mode, busy_timeout, no crashes and no disk errors, and still "d
 date: 2026-11-09
 tags: [cli]
 cover: ./cover.jpg
-coverAlt: "An open brass padlock with a smoked glass body, cracked and shifted glass sheets inside, a sewing pin barely touching its side, next to an empty jar and a second jar crumbling into dust"
+coverAlt: "SQLite 6 GB, store broken by one line. A dark terminal card, One line, then a broken store, and an ink cat in a blue apron stands below and points at it with a pencil"
 author: viacheslav-ptsarev
 draft: false
 ---

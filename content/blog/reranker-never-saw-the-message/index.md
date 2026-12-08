@@ -4,7 +4,7 @@ description: On one of my chats, in 18 of 119 pairs with a reply, the reranker s
 date: 2026-12-05
 tags: [search, benchmarks]
 cover: ./cover.jpg
-coverAlt: "A printed chat under a black reading mask labelled 512 tokens. The window shows only one long message under a loupe, while a green note with the short reply sits half hidden below the mask"
+coverAlt: "Reranker 40%, less CPU time per search. A dark table card, Answers in top 5, CPU per call, and an ink cat in a blue apron lies on the card and looks at a note a mouse holds up"
 author: viacheslav-ptsarev
 series: laptop-search
 draft: false

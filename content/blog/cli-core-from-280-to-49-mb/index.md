@@ -4,7 +4,7 @@ description: The shared library under every WireCat CLI used to install at 280.4
 date: 2026-11-29
 tags: [cli, benchmarks]
 cover: ./cover.jpg
-coverAlt: "An old suitcase stands open and overstuffed with cables, gears, a microphone and rolled-up charts. Next to it a small dark case is packed and closed, and behind them a row of small boxes tied with violet string waits on a shelf."
+coverAlt: "cli-core 48.8 MB, install size, was 280.4 MB. A dark table card, cli-core install, step by step, and an ink cat in a blue apron sits on a small suitcase while two mice carry a heavy gear away"
 author: viacheslav-ptsarev
 draft: false
 ---

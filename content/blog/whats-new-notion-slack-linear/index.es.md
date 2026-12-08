@@ -4,7 +4,7 @@ description: "En Linear el agente crea tareas con fecha límite e hito y escribe
 date: 2026-12-08
 tags: [release-notes, ai-agents]
 cover: ./cover.jpg
-coverAlt: "Tres montones sobre una mesa oscura: tarjetas bajo una pinza de latón, una hoja de papel con papel de calco translúcido encima y un fajo de notas pequeñas atado con hilo violeta, con una pluma estilográfica de latón delante"
+coverAlt: "Linear 0.9.0. Sobre papel lila claro, una terminal con comandos de Linear, Notion y Slack, y un gato de tinta con delantal azul que está tumbado sobre el borde de arriba"
 author: viacheslav-ptsarev
 draft: false
 ---

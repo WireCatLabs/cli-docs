@@ -4,7 +4,7 @@ description: En uno de mis chats, en 18 de 119 pares con respuesta, el reranker 
 date: 2026-12-05
 tags: [search, benchmarks]
 cover: ./cover.jpg
-coverAlt: "Un chat impreso bajo una máscara negra con la etiqueta 512 tokens. La ventana solo muestra un mensaje largo bajo una lupa, y una nota verde con la respuesta corta queda medio oculta bajo la máscara"
+coverAlt: "Reranker 40%, menos tiempo de CPU. Una tarjeta oscura con una tabla, Respuestas en top 5, CPU, y un gato de tinta con delantal azul que tumbado sobre la tarjeta mira una nota que sostiene un ratón"
 author: viacheslav-ptsarev
 series: laptop-search
 draft: false

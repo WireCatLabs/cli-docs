@@ -4,7 +4,7 @@ description: "WireCat search shows which months of your chats and mail are synce
 date: 2026-12-14
 tags: [release-notes, search, security]
 cover: ./cover.jpg
-coverAlt: "A long wooden cabinet with a row of card index drawers. Most are full of cards, but the first two on the left are open and empty. In front, a small tin toy robot sits apart from a stack of handwritten letters."
+coverAlt: "Search 2024-03, which months are synced. On light lilac paper, a terminal with a search by month, and an ink cat in a blue apron sits on the top edge, tail hanging down"
 author: viacheslav-ptsarev
 draft: false
 ---

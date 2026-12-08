@@ -3,8 +3,8 @@ title: Память для агентов на 2 годах жизни одно�
 description: "Тот же агент с WireCat, qmd, Basic Memory, Mem0, MemPalace, OpenViking и Memory Bank на открытом архиве за 2 года, который любой может прогнать сам. Кто сколько ответил, сколько это стоит в токенах, кому какая система подходит и что все делают с вопросами, на которые ответа нет."
 date: 2026-12-06
 tags: [ai-agents, benchmarks, search]
-cover: ./cover.ru.jpg
-coverAlt: "Карточка WireCat с надписью Память и 7 × 90 рядом с темным окном терминала с таблицей результатов: qmd 61, WireCat 60, Basic Memory 56, Mem0 55, OpenViking 54, MemPalace 49 и Memory Bank 49 ответов из 90, греп 50 для сравнения, и рядом с каждой строкой токены на вопрос."
+cover: ./cover.jpg
+coverAlt: "Memory 7 × 90, 7 систем, 90 вопросов. Темная карточка, таблица «Ответы из 90 и токены», и тушевый кот в синем фартуке идет по карточке, за ним две мыши несут монеты"
 author: viacheslav-ptsarev
 draft: false
 ---

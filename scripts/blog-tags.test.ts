@@ -69,7 +69,7 @@ describe("blog tag registry", () => {
     expect(frontmatterProblems({ ...post, tags: ["cli"] }).problems).toEqual([])
     expect(frontmatterProblems(published).problems).toEqual([
       'a published post needs a cover: add "cover: ./cover.jpg" and "coverAlt" and put cover.jpg next to the post ' +
-        "(a release card also needs cover.ru.jpg and cover.es.jpg), see design/blog-covers/README.md",
+        "(one image for every language), see design/blog-covers/README.md",
     ])
     expect(frontmatterProblems({ ...published, cover: "./cover.jpg", coverAlt: "A" }).problems).toEqual([])
 

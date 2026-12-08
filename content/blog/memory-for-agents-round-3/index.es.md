@@ -3,8 +3,8 @@ title: Memoria para agentes sobre 2 años de la vida de una persona - 7 sistemas
 description: "El mismo agente con WireCat, qmd, Basic Memory, Mem0, MemPalace, OpenViking y Memory Bank sobre un archivo abierto de 2 años que cualquiera puede repetir. Cuántas respuestas acertó cada uno, cuánto cuesta en tokens, para quién sirve cada sistema y qué hacen todos con las preguntas que no tienen respuesta."
 date: 2026-12-06
 tags: [ai-agents, benchmarks, search]
-cover: ./cover.es.jpg
-coverAlt: "Una tarjeta de WireCat que dice Memoria y 7 × 90, junto a una ventana de terminal oscura con la tabla de resultados: qmd 61, WireCat 60, Basic Memory 56, Mem0 55, OpenViking 54, MemPalace 49 y Memory Bank 49 respuestas de 90, grep 50 como referencia, con los tokens por pregunta al lado de cada fila."
+cover: ./cover.jpg
+coverAlt: "Memory 7 × 90, 7 sistemas, 90 preguntas. Una tarjeta oscura con una tabla, Respuestas de 90 y tokens, y un gato de tinta con delantal azul que camina sobre la tarjeta con dos ratones que llevan monedas"
 author: viacheslav-ptsarev
 draft: false
 ---

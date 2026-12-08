@@ -4,7 +4,7 @@ description: "LinkedIn and WhatsApp exports, your own tables, folders of documen
 date: 2026-12-01
 tags: [release-notes, cli]
 cover: ./cover.jpg
-coverAlt: "A small wooden card index drawer in the middle of a dark table, with glowing violet threads running into it from an archive box of letters, a binder of documents, a folded spreadsheet, chat message cards, business cards and a cassette tape"
+coverAlt: "Load 17, templates for your tables. On light lilac paper, a terminal that imports a LinkedIn export, and an ink cat in a blue apron climbs the left edge with a mouse on its head"
 author: viacheslav-ptsarev
 draft: false
 ---

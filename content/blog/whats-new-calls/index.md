@@ -4,7 +4,7 @@ description: "WireCat's recording rules now run. A new call or meeting recording
 date: 2026-12-04
 tags: [release-notes, ai-agents]
 cover: ./cover.jpg
-coverAlt: "A green WireCat card that reads Calls, an arrow and CRM, next to one call on the Recordings page in dark mode: the call with Dana Ortiz went through the summary and todo steps, and the summary was sent to WireCat."
+coverAlt: "Calls → CRM. On light lilac paper, a screenshot of the call recordings page, and an ink cat in a blue apron peeks over the top edge"
 author: viacheslav-ptsarev
 draft: false
 ---

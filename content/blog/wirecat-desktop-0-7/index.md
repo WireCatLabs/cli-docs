@@ -4,7 +4,7 @@ description: See your meetings, calls and calendar events on one page, and the c
 date: 2026-11-17
 tags: [release-notes]
 cover: ./cover.jpg
-coverAlt: "WireCat Desktop 0.7 next to the Meetings page in dark mode, showing one week with standups, a design review, a vendor call, a board review and two phone calls in the grid."
+coverAlt: "Desktop 0.7. On light lilac paper, a screenshot of the Meetings calendar, and an ink cat in a blue apron peeks over the top edge"
 author: viacheslav-ptsarev
 draft: false
 ---
