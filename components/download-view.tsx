@@ -344,7 +344,8 @@ function FirstLaunch({ lang, latest }: { lang: string; latest?: DesktopRelease }
       <Tabs className="download-tabs" value={firstLaunch} onValueChange={(value) => setFirstLaunch(String(value))}>
         <TabsList className="download-tablist" activateOnFocus aria-labelledby="first-launch-title">
           {platforms.map((platform) => (
-            <TabsTrigger className="download-tab" value={platform} key={platform}>
+            // The panels keep their platform ids for #macos links, which Base UI's generated aria-controls would miss.
+            <TabsTrigger className="download-tab" value={platform} key={platform} aria-controls={platform}>
               {words.platforms[platform]}
             </TabsTrigger>
           ))}
