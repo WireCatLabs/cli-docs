@@ -134,8 +134,7 @@ test("landing fonts are discoverable in initial HTML and match each locale", asy
     const html = await (await request.get(lang === "en" ? "/" : `/${lang}`)).text()
     const preloads = [...html.matchAll(/<link[^>]+href="([^"]+)"[^>]+as="font"[^>]*>/g)].map((match) => match[1])
     expect(preloads).toContain("/fonts/gNMKW3F-SZuj7xmf-HY.woff2")
-    expect(preloads).toContain("/fonts/heading-lab/unbounded-latin.woff2")
-    expect(preloads.includes("/fonts/heading-lab/unbounded-cyrillic.woff2")).toBe(lang === "ru")
+    expect(preloads.some((font) => font.includes("/heading-lab/"))).toBe(false)
     expect(preloads.includes("/fonts/gNMKW3F-SZuj7xmb-HY6EQ.woff2")).toBe(lang === "ru")
     for (const font of preloads) {
       const response = await request.get(font)
