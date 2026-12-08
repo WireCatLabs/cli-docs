@@ -1,4 +1,5 @@
 /** Export the owner-selected editorial source. Private variants never enter public/. */
+import { execFileSync } from "node:child_process"
 import { existsSync } from "node:fs"
 import { readFile, writeFile } from "node:fs/promises"
 import postcss from "postcss"
@@ -264,4 +265,5 @@ await writeFile(
     combined.toString() +
     extras,
 )
+execFileSync("pnpm", ["exec", "biome", "format", "--write", "lib/editorial"], { stdio: "inherit" })
 console.log("Exported selected editorial home and features in en/ru/es.")
