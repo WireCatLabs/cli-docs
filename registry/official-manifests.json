@@ -1,7 +1,7 @@
 {
   "amo": {
-    "version": "0.9.0",
-    "manifestSha256": "f8d4ecc400978e6c6d6d6fe96ffa162a5bb924c2de8d8b00b22cfb1900442378",
+    "version": "0.10.0",
+    "manifestSha256": "23431b025482510b7c3fd97dff20f6f525682867c2dcc83f951eab5a5527e369",
     "bin": "wcat-amo",
     "bins": ["amo", "wcat-amo"],
     "desktop": {
@@ -79,8 +79,8 @@
     }
   },
   "attio": {
-    "version": "0.11.5",
-    "manifestSha256": "7f9eeae3f4a69de08ef5d28cfd86227358db2e947fb57c8eb1edff547833580c",
+    "version": "0.12.0",
+    "manifestSha256": "5e104591f9e1782e2e179cecf8a4fa836db9b55568e6fc3ebbf7cb7ee8946172",
     "bin": "wcat-attio",
     "bins": ["attio", "wcat-attio"],
     "desktop": {
@@ -97,8 +97,8 @@
       "search": null,
       "setup": ["{profile}", "session", "start"],
       "signIn": {
-        "gives": "Lets your agent read your Attio deals, people and companies and call the Attio API.",
-        "asks": "An access token: in Attio, Workspace settings → Developers → New access token, with read access to records, object configuration and user management. Only a workspace admin can make one.",
+        "gives": "Lets your agent read and change your Attio deals, people and companies and call the Attio API.",
+        "asks": "An access token: in Attio, Workspace settings → Developers → New access token, with read-write on records, notes and tasks and read on object configuration and user management. Only an admin can make one. For read only, give read scopes alone or turn writes off.",
         "methods": [
           {
             "id": "token",
@@ -244,7 +244,7 @@
     }
   },
   "drive": {
-    "version": "0.85.0",
+    "version": "0.85.1",
     "manifestSha256": "0dc67371925b9131b428200488ec22f81f681f25ae756f0a07e9d091509c4ead",
     "bin": "wcat-drive",
     "bins": ["drive", "wcat-drive"],
@@ -376,8 +376,8 @@
     }
   },
   "gcal": {
-    "version": "0.46.0",
-    "manifestSha256": "972ca5a6e206cd7931fb2bdf941c784849940a0dfd73ef88702ed6d5b48f1151",
+    "version": "0.47.0",
+    "manifestSha256": "7d9cdef1107cc360807993d357ef72d50a09f39dce40c247629057babdc6455b",
     "bin": "wcat-gcal",
     "bins": ["gcal", "wcat-gcal"],
     "desktop": {
@@ -394,8 +394,8 @@
       "search": null,
       "setup": ["{profile}", "session", "start"],
       "signIn": {
-        "gives": "Lets your agent read your Google calendars and create, change and delete events; read-only is an option.",
-        "asks": "Google asks you to sign in and allow reading your calendars and changing their events, or reading only.",
+        "gives": "Lets your agent read your Google calendars, create, change and delete events, share a calendar's free/busy times, and read and make Google Meet calls; read-only is an option.",
+        "asks": "Google asks you to sign in and allow reading your calendars, changing their events, sharing them and Google Meet, or reading your calendars only.",
         "methods": [
           {
             "id": "browser",
@@ -456,8 +456,8 @@
     }
   },
   "gthb": {
-    "version": "0.3.0",
-    "manifestSha256": "64e6f2d252349e8e4eab68e678763af751ab38bb7b7da61011b431cb2f702808",
+    "version": "0.4.0",
+    "manifestSha256": "724a3a07f5f9941e7ccf9a382e375cf6d50559bb06a6989221f18ae5bf3a127e",
     "bin": "wcat-gthb",
     "bins": ["gthb", "wcat-github", "wcat-gthb"],
     "desktop": {
@@ -532,15 +532,21 @@
       "settings": null,
       "accountRemove": {
         "signOut": ["{profile}", "session", "end", "--record", "--json"],
-        "remove": null,
+        "remove": {
+          "minVersion": "0.0.0",
+          "keepData": ["{profile}", "account", "remove", "--keep-data", "--record", "--json"],
+          "deleteData": ["{profile}", "account", "remove", "--delete-data", "--record", "--json"],
+          "dryRun": "--dry-run",
+          "confirm": "--yes"
+        },
         "removes": ["signIn"],
         "keeps": ["settings", "data", "listed"]
       }
     }
   },
   "hubspot": {
-    "version": "0.12.3",
-    "manifestSha256": "0963de24a4e2be200172955c378159ea9a80750347fc68099d965cb64898b5ea",
+    "version": "0.13.0",
+    "manifestSha256": "53a10f46efda8a1b8e75b70c729d435e98ce0c0381a32cb1a7f2eafe45b4eb0c",
     "bin": "wcat-hubspot",
     "bins": ["hubspot", "wcat-hubspot"],
     "desktop": {
@@ -557,8 +563,8 @@
       "search": null,
       "setup": ["{profile}", "setup"],
       "signIn": {
-        "gives": "Lets your agent read the account's CRM, and change it if you give the key the write scopes.",
-        "asks": "A service key or a legacy private app's access token from your HubSpot account, with read scopes, and write scopes if you want changes.",
+        "gives": "Lets your agent read and change the account's CRM. Turn writes off to keep it read only.",
+        "asks": "A service key or a legacy private app's access token from your HubSpot account, with read and write scopes.",
         "methods": [
           {
             "id": "token",
@@ -618,8 +624,8 @@
     }
   },
   "linear": {
-    "version": "0.11.2",
-    "manifestSha256": "8360d53cd0f4c1c726e04d132aac25706fe4bd1a6e24d71e47ebb50d2c0049bd",
+    "version": "0.12.0",
+    "manifestSha256": "248d95b18582078cc9720d2392e443dba7c383c285de1b7a192c7ecc4ec4aee3",
     "bin": "wcat-lnr",
     "bins": ["lnr", "wcat-linear", "wcat-lnr"],
     "desktop": {
@@ -637,7 +643,7 @@
       "setup": ["{profile}", "session", "start"],
       "signIn": {
         "gives": "Lets your agent read your Linear issues, projects and comments, and change them when you allow it.",
-        "asks": "A personal API key from Linear's Settings → Account → Security & access.",
+        "asks": "A personal API key with Read and Write access, from Linear's Settings → Account → Security & access.",
         "methods": [
           {
             "id": "token",
@@ -683,7 +689,13 @@
       "settings": null,
       "accountRemove": {
         "signOut": ["{profile}", "session", "end", "--record", "--json"],
-        "remove": null,
+        "remove": {
+          "minVersion": "0.0.0",
+          "keepData": ["{profile}", "account", "remove", "--keep-data", "--record", "--json"],
+          "deleteData": ["{profile}", "account", "remove", "--delete-data", "--record", "--json"],
+          "dryRun": "--dry-run",
+          "confirm": "--yes"
+        },
         "removes": ["signIn"],
         "keeps": ["settings", "data", "listed"]
       }
@@ -953,8 +965,8 @@
     }
   },
   "notion": {
-    "version": "0.17.1",
-    "manifestSha256": "e50eb891503697aaf212060a200269149d6ba7688b856c5107a579114395db06",
+    "version": "0.18.0",
+    "manifestSha256": "d7895fe23f9c455b6c688b38c5a6cea028a58234fd544e62f44b92c10a75d9db",
     "bin": "wcat-notion",
     "bins": ["notion", "wcat-notion"],
     "desktop": {
@@ -971,8 +983,8 @@
       "search": null,
       "setup": ["{profile}", "session", "start"],
       "signIn": {
-        "gives": "Lets your agent read the Notion pages and databases your token can see.",
-        "asks": "A Notion personal access token, or the token of an internal connection you made in Notion.",
+        "gives": "Lets your agent read and change the Notion pages and databases your token can see.",
+        "asks": "A Notion personal access token, or the token of an internal connection you made in Notion with Read, Update and Insert content turned on.",
         "methods": [
           {
             "id": "token",
@@ -1200,7 +1212,7 @@
     }
   },
   "tg": {
-    "version": "0.147.1",
+    "version": "0.147.3",
     "manifestSha256": "e23e6caceb8a117b0d0fcd461f7af3ad0f02b78d7b2f34a3353302877c4a872f",
     "bin": "wcat-tg",
     "bins": ["tg", "wcat-tg"],
@@ -1363,7 +1375,7 @@
     }
   },
   "wcat": {
-    "version": "3.12.1",
+    "version": "3.12.4",
     "manifestSha256": "c73bf4ed9dab260b478d5be78ceab4b60a5c787e1aaa69034c05e4c1b6b7f380",
     "bin": "wcat-wirecat",
     "bins": ["wcat-wirecat"],
@@ -1415,8 +1427,8 @@
     }
   },
   "wordpress": {
-    "version": "0.8.3",
-    "manifestSha256": "cb4bd08e17e7080b9012bfa69e78a2b9ef2c0553d48de8d719897108be6a8f00",
+    "version": "0.9.0",
+    "manifestSha256": "6d696ef2517fc86c14b0d632448a46d99e582d8c4ee8fbb40b628a402c3e78cf",
     "bin": "wcat-wordpress",
     "bins": ["wcat-wordpress", "wordpress"],
     "desktop": {
@@ -1482,7 +1494,13 @@
       "settings": null,
       "accountRemove": {
         "signOut": ["{profile}", "session", "end", "--record", "--json"],
-        "remove": null,
+        "remove": {
+          "minVersion": "0.0.0",
+          "keepData": ["{profile}", "account", "remove", "--keep-data", "--record", "--json"],
+          "deleteData": ["{profile}", "account", "remove", "--delete-data", "--record", "--json"],
+          "dryRun": "--dry-run",
+          "confirm": "--yes"
+        },
         "removes": ["signIn"],
         "keeps": ["settings", "data", "listed"]
       }
@@ -1568,8 +1586,8 @@
     }
   },
   "zm": {
-    "version": "0.89.0",
-    "manifestSha256": "d99e35ba70b7b56dfb34e409e158fe380418d7416d2db64928521f0b67d7f2d1",
+    "version": "0.90.0",
+    "manifestSha256": "8ce1386b8b3fed05c64604945ffe19f82a3891d08e4967e055e2dafeed67948f",
     "bin": "wcat-zm",
     "bins": ["wcat-zm", "zm"],
     "desktop": {
@@ -1586,7 +1604,7 @@
       "search": null,
       "setup": ["{profile}", "session", "start"],
       "signIn": {
-        "gives": "Lets your agent find your Zoom meetings and read their transcripts and summaries.",
+        "gives": "Lets your agent find your Zoom meetings, read their transcripts and summaries, and create, change or cancel meetings.",
         "asks": "Your browser opens Zoom to approve access. Zoom first needs an app of your own, made once in the Zoom App Marketplace.",
         "methods": [
           {
