@@ -9,6 +9,7 @@ import {
   posthogOptions,
   startConsentedFeatures,
 } from "@/lib/analytics"
+import { mirrorCounter, startMetrika } from "@/lib/metrika"
 import { enableSiteEvents } from "@/lib/site-events"
 import siteConfig from "@/site.config.json"
 import styles from "./site-analytics.module.css"
@@ -46,6 +47,12 @@ export function SiteAnalytics({ lang }: { lang: string }) {
     let cancelled = false
     const load = async () => {
       try {
+        const metrika = await mirrorCounter()
+        if (cancelled) return
+        if (metrika !== undefined) {
+          startMetrika(metrika)
+          return
+        }
         const { default: client } = await import("posthog-js")
         if (cancelled) return
         client.init(siteConfig.analytics.posthogKey, posthogOptions)
