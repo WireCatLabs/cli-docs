@@ -1,6 +1,6 @@
 ---
 title: "Telegram: empieza aquí"
-description: "Tu agente lee tu Telegram, te dice quién espera respuesta y encuentra cualquier mensaje sin conexión. Nada se marca como leído ni se envía sin que lo pidas."
+description: "Conecta tu propia cuenta de Telegram con Claude Code, Codex o Cursor mediante la CLI tg o su servidor MCP. Encuentra cualquier mensaje sin conexión."
 ---
 
 Ves quién te espera sin recorrer los chats. `tg` conecta tu propia cuenta de Telegram con el agente de IA que ya
@@ -10,6 +10,10 @@ de historial, incluso sin conexión.
 Tu agente te dice qué chats esperan respuesta, qué prometiste esta semana y dónde te mandó Alicia el PDF del alquiler.
 Responde con los mensajes que encontró y prepara un borrador que puedes enviar o cambiar. La configuración lleva unos
 cinco minutos.
+
+Para empezar, ejecuta `npm install -g @wirecat/tg-cli` y después `tg personal setup`, o pega [una
+petición](#empieza-en-cinco-minutos) en tu agente. Una app sin terminal, como Claude Desktop, se conecta mediante el
+[servidor MCP de Telegram](./mcp.md).
 
 **En esta página:**
 

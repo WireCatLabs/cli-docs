@@ -6,7 +6,8 @@ type TaskSection = ReportTask
 const copy = {
   en: {
     intro:
-      "Gather context for a decision: what changed, which materials you need and whom to answer. Choose a task, substitute your chats and send the request to your agent. First tasks offers a short starting request; these tasks combine several messages.",
+      "Ask your AI agent about your {product} chats in plain words: what changed while you were away, which files you need and whom to answer. Each task here is a ready request. Put in your own chats and send it to your agent.",
+    start: ["Not set up yet? {cli} connects your {product} account to Claude Code, Codex or Cursor.", "Install {cli}"],
     reference: "Exact commands and advanced details",
     usage: [
       [
@@ -69,7 +70,11 @@ const copy = {
   },
   ru: {
     intro:
-      "Соберите контекст для конкретного решения: что изменилось, какие материалы нужны и кому ответить. Выберите задачу, подставьте свои чаты и отправьте запрос агенту. Для первого короткого запроса откройте «Первые задачи»; здесь — задачи, в которых нужно сопоставить несколько сообщений.",
+      "Спрашивайте ИИ-агента о своих чатах {product} обычными словами: что изменилось, пока вас не было, какие файлы нужны и кому ответить. Каждая задача на этой странице дает готовый запрос. Подставьте свои чаты и отправьте его агенту.",
+    start: [
+      "Еще не настроили? {cli} подключает ваш аккаунт {product} к Claude Code, Codex или Cursor.",
+      "Установка {cli}",
+    ],
     reference: "Точные команды и дополнительные настройки",
     usage: [
       [
@@ -132,7 +137,11 @@ const copy = {
   },
   es: {
     intro:
-      "Reúne contexto para decidir: qué cambió, qué materiales necesitas y a quién responder. Elige una tarea, sustituye los chats y envía la petición. Primeras tareas ofrece un inicio breve; aquí se combinan varios mensajes.",
+      "Pregunta a tu agente de IA por tus chats de {product} con tus propias palabras: qué cambió mientras no estabas, qué archivos necesitas y a quién responder. Cada tarea de esta página es una petición lista. Pon tus propios chats y envíasela a tu agente.",
+    start: [
+      "¿Aún no lo has configurado? {cli} conecta tu cuenta de {product} con Claude Code, Codex o Cursor.",
+      "Instalar {cli}",
+    ],
     reference: "Comandos exactos y detalles avanzados",
     usage: [
       [
@@ -226,26 +235,34 @@ export function readerGuide(slugs: string[], lang: string) {
   }
   const descriptions = {
     en: [
-      "Read conversations, find agreements, collect documents and prepare replies with your connected messenger.",
+      "Ask your AI agent about your {product} chats: what changed, which files you need and whom to answer. Ready requests to copy, and how to install the CLI.",
       "Find questions needing attention and check the report’s sources and missing history before drawing conclusions.",
     ],
     ru: [
-      "Читайте переписку, находите договоренности, собирайте документы и готовьте ответы с подключенным мессенджером.",
+      "Спросите ИИ-агента о своих чатах {product}: что изменилось, какие файлы нужны и кому ответить. Готовые запросы и установка CLI.",
       "Найдите вопросы, которым нужно внимание, и проверьте источники отчета и пробелы истории перед выводами.",
     ],
     es: [
-      "Lee conversaciones, encuentra acuerdos, reúne documentos y prepara respuestas con tu mensajero conectado.",
+      "Pregunta a tu agente de IA por tus chats de {product}: qué cambió, qué archivos necesitas y a quién responder. Peticiones listas y cómo instalar la CLI.",
       "Encuentra preguntas pendientes y comprueba fuentes e historial ausente antes de sacar conclusiones.",
     ],
   }
+  const product = slugs[0] === "wa" ? "WhatsApp" : slugs[0] === "tg" ? "Telegram" : "MAX"
+  const usage = slugs[1] === "usage"
+  const fill = (text: string) => text.replaceAll("{product}", product).replaceAll("{cli}", slugs[0])
   return {
     title: role?.title ?? (rankings ? titles[locale][1] : roles.usage),
-    description: `${slugs[0] === "wa" ? "WhatsApp" : slugs[0] === "tg" ? "Telegram" : "MAX"}: ${role?.description ?? descriptions[locale][rankings ? 1 : 0]}`,
+    description: usage
+      ? fill(descriptions[locale][0])
+      : `${product}: ${role?.description ?? descriptions[locale][rankings ? 1 : 0]}`,
+    start: usage
+      ? { text: fill(words.start[0]), label: fill(words.start[1]), page: `${slugs[0]}/installation` }
+      : undefined,
     intro:
       role?.intro ??
       (rankings
         ? `${words.rankingintro} ${{ ru: "В командах ниже подставьте свои названия чатов, имена и даты.", en: "Replace chat names, people and dates in the commands below with your own.", es: "Sustituye nombres, chats y fechas en los comandos por los tuyos." }[locale]}`
-        : words.intro),
+        : fill(words.intro)),
     sections: role?.sections ?? sections,
     setup: slugs[1] === "bot" ? botOnboarding(slugs[0], lang) : undefined,
     showRoleNavigation: slugs[1] !== "bot",
@@ -292,7 +309,7 @@ export function readerGuideMarkdown(slugs: string[], lang: string) {
     if (section.commands) result += `\`\`\`sh\n${section.commands.join("\n")}\n\`\`\`\n\n`
     return `${result}[${section.link}](/${lang}/docs/${section.page})\n\n`
   }
-  let text = `${guide.intro}\n\n${guide.showRoleNavigation ? guide.roleNavigation.links.map((link) => `[${link.label}](/${lang}/docs/${link.page})`).join(" · ") : ""}\n\n`
+  let text = `${guide.intro}\n\n${guide.start ? `${guide.start.text} [${guide.start.label}](/${lang}/docs/${guide.start.page})\n\n` : ""}${guide.showRoleNavigation ? guide.roleNavigation.links.map((link) => `[${link.label}](/${lang}/docs/${link.page})`).join(" · ") : ""}\n\n`
   if (guide.setup)
     text += `## ${guide.setup.title}\n\n[${guide.setup.create}](${guide.setup.url})\n\n${guide.setup.creationDetails ? `**${guide.setup.creationDetails.title}**\n\n${guide.setup.creationDetails.steps.map((step, i) => `${i + 1}. ${step}`).join("\n")}\n\n` : ""}[${guide.setup.install}](/${lang}/docs/installation)\n\n${guide.setup.steps.map((step, i) => `${i + 1}. ${step}`).join("\n")}\n\n\`\`\`sh\n${guide.setup.commands.join("\n")}\n\`\`\`\n\n${guide.setup.result}\n\n`
   for (const section of guide.sections.slice(0, guide.fixture ? 1 : undefined)) text += sectionMarkdown(section)

@@ -592,5 +592,80 @@
         }
       ]
     }
+  },
+  {
+    "tool": "max",
+    "slug": "replies",
+    "reason": "Readers arrive here from ChatGPT asking how to let an AI answer in MAX (2026-12-09). The opening names the ai block and links Installation, so a reader without max finds the first step on the first screen. Drop when max-cli's own page says this.",
+    "replacements": {
+      "ru": [
+        {
+          "before": "\n**На этой странице:**\n",
+          "after": "\nОтвет может написать и ИИ-модель, если добавить в шаблон блок `ai`: [Шаблоны Liquid и модель](#шаблоны-liquid-и-модель).\nЕсли `max` еще не установлен, начните с [установки](./installation.md).\n\n**На этой странице:**\n"
+        }
+      ],
+      "en": [
+        {
+          "before": "\n**On this page:**\n",
+          "after": "\nAn AI model can write the reply too, when you add an `ai` block to the template: [Liquid templates and AI replies](#шаблоны-liquid-и-модель).\nIf `max` is not installed yet, start with [Installation](./installation.md).\n\n**On this page:**\n"
+        }
+      ],
+      "es": [
+        {
+          "before": "\n**En esta página:**\n",
+          "after": "\nLa respuesta también puede escribirla un modelo de IA si añades un bloque `ai` a la plantilla: [Plantillas Liquid y modelos](#шаблоны-liquid-и-модель).\nSi aún no tienes `max` instalado, empieza por la [instalación](./installation.md).\n\n**En esta página:**\n"
+        }
+      ]
+    }
+  },
+  {
+    "tool": "max",
+    "slug": "sessions",
+    "reason": "Readers arrive here from ChatGPT before max is installed (2026-12-09). The opening links Installation on the first screen. Drop when max-cli's own page says this.",
+    "replacements": {
+      "ru": [
+        {
+          "before": "\n**На этой странице:**\n",
+          "after": "\nЕсли `max` еще не установлен, начните с [установки](./installation.md).\n\n**На этой странице:**\n"
+        }
+      ],
+      "en": [
+        {
+          "before": "\n**On this page:**\n",
+          "after": "\nIf `max` is not installed yet, start with [Installation](./installation.md).\n\n**On this page:**\n"
+        }
+      ],
+      "es": [
+        {
+          "before": "\n**En esta página:**\n",
+          "after": "\nSi aún no tienes `max` instalado, empieza por la [instalación](./installation.md).\n\n**En esta página:**\n"
+        }
+      ]
+    }
+  },
+  {
+    "tool": "tg",
+    "slug": "mcp",
+    "reason": "Search shows this page for \"telegram mcp server\" with no clicks (Search Console, 90 days to 2026-12-09). The opening says what the reader connects and gets instead of \"This page helps when\". Drop when tg-cli's own page opens this way.",
+    "replacements": {
+      "en": [
+        {
+          "before": "This page helps when you want an AI app without a terminal to work with your Telegram, for example\nClaude Desktop or the chat in Cursor. It also helps when you want the app itself, not `tg`, to ask you\nbefore each action. After reading it, you can connect the app to your account, choose what the agent may\ndo, and use ready prompts and chat mentions.\n",
+          "after": "Connect Claude Desktop, the chat in Cursor or another AI app without a terminal to your Telegram account\nthrough the Telegram MCP server. You choose what the agent may do, the app itself can ask you before each\naction, and ready prompts and chat mentions work inside it.\n"
+        }
+      ],
+      "ru": [
+        {
+          "before": "Эта страница полезна, если вы хотите, чтобы приложение агента без терминала работало с вашим Telegram, например Claude Desktop или чат в Cursor. Это также помогает, когда вы хотите, чтобы перед каждым действием вас спрашивало само приложение, а не `tg`. Прочитав эту страницу, вы сможете подключить приложение к своему аккаунту, выбирать, что может делать агент, а также использовать готовые запросы и упоминания в чате.\n",
+          "after": "Подключите Claude Desktop, чат в Cursor или другое ИИ-приложение без терминала к своему аккаунту Telegram через MCP-сервер Telegram. Вы выбираете, что может делать агент, само приложение может спрашивать вас перед каждым действием, а готовые запросы и упоминания чатов работают прямо в нем.\n"
+        }
+      ],
+      "es": [
+        {
+          "before": "Esta página le ayuda cuando desea que una aplicación de IA sin terminal funcione con su Telegram, por ejemplo Claude Desktop o el chat en Cursor. También ayuda cuando quieres que sea la propia aplicación, no `tg`, la que te pregunte antes de cada acción. Después de leerlo, puede conectar la aplicación a su cuenta, elegir lo que puede hacer el agente y usar indicaciones listas y menciones de chat.\n",
+          "after": "Conecta Claude Desktop, el chat de Cursor u otra app de IA sin terminal a tu cuenta de Telegram mediante el servidor MCP de Telegram. Tú eliges lo que puede hacer el agente, la propia app puede preguntarte antes de cada acción, y las peticiones listas y las menciones de chats funcionan dentro de ella.\n"
+        }
+      ]
+    }
   }
 ]

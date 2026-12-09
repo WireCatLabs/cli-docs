@@ -1,6 +1,6 @@
 ---
 title: "MAX: empieza aquí"
-description: "Tu agente lee tus chats de MAX, encuentra cualquier mensaje sin conexión y pasa las notas de voz a texto. Los bots usan la Bot API oficial."
+description: "Conecta tu cuenta de MAX o tu bot con Claude Code, Codex o Cursor mediante la CLI max o su servidor MCP. Encuentra cualquier mensaje sin conexión."
 ---
 
 Te pones al día en MAX en un minuto, sin revisar chat por chat. `max` conecta tu cuenta de MAX, o tu bot, con el agente de
@@ -10,6 +10,10 @@ busca en todo el historial, incluso sin conexión.
 Tu agente te dice quién espera tu respuesta, qué prometiste esta semana y qué dijo Alicia en una nota de voz. Responde
 con los mensajes que encontró y prepara una respuesta que envías tú. La configuración lleva unos cinco minutos y un
 código QR.
+
+Para empezar, ejecuta `npm install -g @wirecat/max-cli` y después `max personal setup`, o pega [una
+petición](#empieza-en-cinco-minutos) en tu agente. Una app sin terminal, como Claude Desktop, se conecta mediante el
+[servidor MCP de MAX](./mcp.md).
 
 **En esta página:**
 
