@@ -157,8 +157,8 @@
     }
   },
   "b24": {
-    "version": "0.38.0",
-    "manifestSha256": "2ad57faa70d3cff04afea91181d07261bc2bc26f5e1b405589d502f95ef74530",
+    "version": "0.39.0",
+    "manifestSha256": "2185ebdd2d05121d1a0f02a5c571c30f0ab043eb4dd7fe79962aca0fb76759fb",
     "bin": "wcat-b24",
     "bins": ["b24", "wcat-b24"],
     "desktop": {
@@ -244,8 +244,8 @@
     }
   },
   "drive": {
-    "version": "0.84.0",
-    "manifestSha256": "7123d53419135865a6485985bbf5ef126c93cb443b9113a87a7aebdbd9458ffe",
+    "version": "0.85.0",
+    "manifestSha256": "0dc67371925b9131b428200488ec22f81f681f25ae756f0a07e9d091509c4ead",
     "bin": "wcat-drive",
     "bins": ["drive", "wcat-drive"],
     "desktop": {
@@ -269,7 +269,9 @@
             "id": "browser",
             "label": "Browser",
             "words": ["{profile}", "session", "start", "--json"],
-            "clientFile": "--client-file"
+            "clientFile": "--client-file",
+            "readOnly": ["--access", "read"],
+            "readOnlyMinVersion": "0.82.0"
           }
         ]
       },
@@ -374,8 +376,8 @@
     }
   },
   "gcal": {
-    "version": "0.45.0",
-    "manifestSha256": "279253ad8da46f4b7df18c035d64d9abc4900855a6a80b0d08c120ccb6c2e1a4",
+    "version": "0.46.0",
+    "manifestSha256": "972ca5a6e206cd7931fb2bdf941c784849940a0dfd73ef88702ed6d5b48f1151",
     "bin": "wcat-gcal",
     "bins": ["gcal", "wcat-gcal"],
     "desktop": {
@@ -399,7 +401,9 @@
             "id": "browser",
             "label": "Browser",
             "words": ["{profile}", "session", "start", "--json"],
-            "clientFile": "--client-file"
+            "clientFile": "--client-file",
+            "readOnly": ["--access", "read"],
+            "readOnlyMinVersion": "0.42.0"
           }
         ]
       },
@@ -452,8 +456,8 @@
     }
   },
   "gthb": {
-    "version": "0.2.9",
-    "manifestSha256": "f999d3c7f4c198e081db902066a74edcd43ec860bcd8ba45f9eaccfa6eb8bee5",
+    "version": "0.3.0",
+    "manifestSha256": "64e6f2d252349e8e4eab68e678763af751ab38bb7b7da61011b431cb2f702808",
     "bin": "wcat-gthb",
     "bins": ["gthb", "wcat-github", "wcat-gthb"],
     "desktop": {
@@ -523,7 +527,7 @@
       "storeReset": null,
       "storage": {
         "app": "github-cli",
-        "env": "GTHB"
+        "env": "WCGTHB"
       },
       "settings": null,
       "accountRemove": {
@@ -686,8 +690,8 @@
     }
   },
   "lnkd": {
-    "version": "0.2.0",
-    "manifestSha256": "a119737f26ce0f34fafca36d70c3d208a6b78042c90a1d11021ce3b07a02245e",
+    "version": "0.3.0",
+    "manifestSha256": "24004e9663c4cb57072bdfbb47160677209daa7b2251d4e319ecc1f0377f83c6",
     "bin": "wcat-lnkd",
     "bins": ["lnkd", "wcat-linkedin", "wcat-lnkd"],
     "desktop": {
@@ -862,8 +866,8 @@
     }
   },
   "max": {
-    "version": "0.132.1",
-    "manifestSha256": "f1e96b9fca03764502f047b8219cb3e383633c8f6c66b855941874dde60bbac4",
+    "version": "0.133.0",
+    "manifestSha256": "04b1b5154fbcff5a1e1264984f8b83be18c99ed555de54ff1d1bd9f6ebca7777",
     "bin": "wcat-max",
     "bins": ["max", "wcat-max"],
     "desktop": {
@@ -1028,8 +1032,8 @@
     }
   },
   "pbx": {
-    "version": "0.19.0",
-    "manifestSha256": "3bfccc2ad89e88b0f032a9c5dde4e966abdcc4b3e5b2df0b3ca7a4117ba1e356",
+    "version": "0.20.0",
+    "manifestSha256": "8864e89d1ca20e698449bca72bd61bbd0172882b2e73ef4c64b0bea1a4aaf70b",
     "bin": "wcat-pbx",
     "bins": ["pbx", "wcat-pbx"],
     "desktop": {
@@ -1196,7 +1200,7 @@
     }
   },
   "tg": {
-    "version": "0.147.0",
+    "version": "0.147.1",
     "manifestSha256": "e23e6caceb8a117b0d0fcd461f7af3ad0f02b78d7b2f34a3353302877c4a872f",
     "bin": "wcat-tg",
     "bins": ["tg", "wcat-tg"],
@@ -1283,8 +1287,8 @@
     }
   },
   "wa": {
-    "version": "0.58.0",
-    "manifestSha256": "f93ecb6ebb8c3bae9cf3a377917b0719c8e9bfb55f7534e90e18b8cb0dfcee97",
+    "version": "0.59.0",
+    "manifestSha256": "2019ac6ce9c370fe312d8a369eb9eab5c1c983be72a81b94397b4967c26338b3",
     "bin": "wcat-wa",
     "bins": ["wa", "wcat-wa"],
     "desktop": {
@@ -1359,8 +1363,8 @@
     }
   },
   "wcat": {
-    "version": "3.11.0",
-    "manifestSha256": "ed1d80f57f681f8a6bd318176eb2ebc72b694d1a234e11c5b4477c0baedd66d8",
+    "version": "3.12.1",
+    "manifestSha256": "c73bf4ed9dab260b478d5be78ceab4b60a5c787e1aaa69034c05e4c1b6b7f380",
     "bin": "wcat-wirecat",
     "bins": ["wcat-wirecat"],
     "desktop": {
