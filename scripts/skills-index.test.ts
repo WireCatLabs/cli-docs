@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto"
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { unzipSync } from "fflate"
 import { afterEach, describe, expect, it } from "vitest"
 import {
   AGENT_SKILLS_DIR,
+  isInternalSkill,
   publishSkills,
   SKILLS_DIR,
   skillEntry,
@@ -51,6 +52,16 @@ describe("skillEntry", () => {
   })
 })
 
+describe("isInternalSkill", () => {
+  it("reads metadata.internal the way skills.sh does", () => {
+    const marked = (value: string) => skill("x").replace("\n---\n", `\nmetadata:\n  internal: ${value}\n---\n`)
+    for (const value of ["true", '"true"', '"1"', "'1'"]) expect(isInternalSkill(marked(value)), value).toBe(true)
+    expect(isInternalSkill(marked("false"))).toBe(false)
+    expect(isInternalSkill(skill("x"))).toBe(false)
+    expect(isInternalSkill("# no frontmatter")).toBe(false)
+  })
+})
+
 describe("publishSkills and writeSkillsIndex", () => {
   it("publishes each tool's SKILL.md stamped with its release and lists every published skill", () => {
     const root = folder()
@@ -82,6 +93,26 @@ describe("publishSkills and writeSkillsIndex", () => {
     rmSync(join(root, SKILLS_DIR, "tg-cli", "SKILL.md"))
     expect(skillIndexProblems(out)).toEqual([".well-known/skills/tg-cli/SKILL.md: missing"])
     expect(skillIndexProblems(folder())).toEqual([".well-known/skills/index.json: missing from the export"])
+  })
+
+  it("leaves out a skill marked internal and drops its copy from an earlier sync", () => {
+    const root = folder()
+    const checkout = folder()
+    for (const name of ["wcat", "mail-triage"]) mkdirSync(join(checkout, "skills", name), { recursive: true })
+    writeFileSync(join(checkout, "skills", "wcat", "SKILL.md"), skill("wcat"))
+    writeFileSync(join(checkout, "skills", "mail-triage", "SKILL.md"), skill("mail-triage"))
+    publishSkills(checkout, root, "3.12.1")
+    expect(existsSync(join(root, SKILLS_DIR, "mail-triage"))).toBe(true)
+
+    writeFileSync(
+      join(checkout, "skills", "mail-triage", "SKILL.md"),
+      skill("mail-triage").replace("\n---\n", "\nmetadata:\n  internal: true\n---\n"),
+    )
+    expect(publishSkills(checkout, root, "3.12.2")).toEqual(["wcat"])
+    expect(existsSync(join(root, SKILLS_DIR, "mail-triage"))).toBe(false)
+    writeSkillsIndex(root)
+    const index = JSON.parse(readFileSync(join(root, SKILLS_DIR, "index.json"), "utf8"))
+    expect(index.skills.map((entry: { name: string }) => entry.name)).toEqual(["wcat"])
   })
 
   it("publishes the same skills in the v0.2.0 shape, each digest the sha256 of the served bytes", () => {

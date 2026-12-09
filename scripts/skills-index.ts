@@ -54,6 +54,16 @@ export const skillEntry = (folder: string, skill: string, files = ["SKILL.md"]):
   return { name, description: description.trim(), files }
 }
 
+/**
+ * Whether a SKILL.md sets `metadata.internal` (true, "true" or "1", as skills.sh reads it): a skill for the tool's own
+ * runs, such as wcat's scheduled mail-triage, that would give an agent in a chat the wrong instructions.
+ */
+export const isInternalSkill = (skill: string): boolean => {
+  const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(skill)?.[1]
+  const internal = (parse(frontmatter ?? "") as { metadata?: { internal?: unknown } } | null)?.metadata?.internal
+  return internal === true || internal === "true" || internal === "1"
+}
+
 type MarkdownNode = { type: string; url?: string; children?: MarkdownNode[] }
 
 /**
@@ -81,18 +91,21 @@ export const skillLinkProblems = (dir: string, files: string[]): string[] =>
 
 /**
  * Copies each of a tool's `skills/<name>/` folders, SKILL.md stamped with the release version the way `skill install`
- * stamps it; throws when a relative link in them leads outside what is copied.
+ * stamps it, and leaves out internal ones; throws when a relative link in them leads outside what is copied.
  */
 export const publishSkills = (checkout: string, root: string, version: string): string[] => {
   const source = join(checkout, "skills")
-  const names = readdirSync(source, { withFileTypes: true })
+  const folders = readdirSync(source, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
-  for (const name of names) {
+  const names: string[] = []
+  for (const name of folders) {
     const skill = withVersion(readFileSync(join(source, name, "SKILL.md"), "utf8"), version)
     skillEntry(name, skill)
     const destination = join(root, SKILLS_DIR, name)
     rmSync(destination, { recursive: true, force: true })
+    if (isInternalSkill(skill)) continue
+    names.push(name)
     cpSync(join(source, name), destination, { recursive: true })
     writeFileSync(join(destination, "SKILL.md"), skill)
     const problems = skillLinkProblems(destination, skillFiles(destination))
