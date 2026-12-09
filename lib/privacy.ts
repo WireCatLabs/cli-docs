@@ -155,7 +155,7 @@ export const privacyCopy: Record<
         id: "russia",
         title: "Readers in Russia",
         paragraphs: [
-          "Readers in Russia get wirecat.dev from a copy on a Selectel server in Saint Petersburg. That copy runs Yandex Metrika instead of PostHog, for every visit and without a banner. Metrika stores its own identifier in cookies and sees the pages you open, the links you click and the site’s own events, such as an installer download. It does not record sessions. Yandex handles this data under its own privacy policy. Everyone else gets the Cloudflare copy, which runs PostHog only, as described above.",
+          "Readers in Russia get wirecat.dev from a copy on a Selectel server in Saint Petersburg. That copy runs Yandex Metrika instead of PostHog, from the first visit. A banner says so, and Turn off stops it in your browser. Metrika stores its own identifier in cookies and sees the pages you open, the links you click and the site’s own events, such as an installer download. It does not record sessions. Yandex handles this data under its own privacy policy. Everyone else gets the Cloudflare copy, which runs PostHog only, as described above.",
         ],
       },
       {
@@ -339,7 +339,7 @@ export const privacyCopy: Record<
         id: "russia",
         title: "Читатели в России",
         paragraphs: [
-          "Читатели в России получают wirecat.dev с копии на сервере Selectel в Санкт-Петербурге. На этой копии вместо PostHog работает Яндекс Метрика, для каждого визита и без баннера. Метрика сохраняет свой идентификатор в cookie и видит страницы, которые вы открываете, ссылки, по которым переходите, и события сайта, например скачивание установщика. Сессии она не записывает. Эти данные Яндекс обрабатывает по своей политике конфиденциальности. Остальные читатели получают копию с Cloudflare, где работает только PostHog, как описано выше.",
+          "Читатели в России получают wirecat.dev с копии на сервере Selectel в Санкт-Петербурге. На этой копии вместо PostHog работает Яндекс Метрика, с первого визита. Баннер говорит об этом, и кнопка «Отключить» выключает ее в вашем браузере. Метрика сохраняет свой идентификатор в cookie и видит страницы, которые вы открываете, ссылки, по которым переходите, и события сайта, например скачивание установщика. Сессии она не записывает. Эти данные Яндекс обрабатывает по своей политике конфиденциальности. Остальные читатели получают копию с Cloudflare, где работает только PostHog, как описано выше.",
         ],
       },
       {
@@ -523,7 +523,7 @@ export const privacyCopy: Record<
         id: "russia",
         title: "Lectores en Rusia",
         paragraphs: [
-          "Quien lee desde Rusia recibe wirecat.dev de una copia en un servidor de Selectel en San Petersburgo. Esa copia usa Yandex Metrika en lugar de PostHog, en cada visita y sin banner. Metrika guarda su propio identificador en cookies y ve las páginas que abres, los enlaces que pulsas y los eventos del propio sitio, como la descarga de un instalador. No graba sesiones. Yandex trata estos datos según su propia política de privacidad. Los demás lectores reciben la copia de Cloudflare, que solo usa PostHog, como se describe arriba.",
+          "Quien lee desde Rusia recibe wirecat.dev de una copia en un servidor de Selectel en San Petersburgo. Esa copia usa Yandex Metrika en lugar de PostHog, desde la primera visita. Un banner lo indica, y Desactivar la detiene en tu navegador. Metrika guarda su propio identificador en cookies y ve las páginas que abres, los enlaces que pulsas y los eventos del propio sitio, como la descarga de un instalador. No graba sesiones. Yandex trata estos datos según su propia política de privacidad. Los demás lectores reciben la copia de Cloudflare, que solo usa PostHog, como se describe arriba.",
         ],
       },
       {
