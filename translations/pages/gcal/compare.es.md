@@ -89,7 +89,7 @@ Notas sobre la columna de `gcal`:
   `events create --text "Lunch with Ana tomorrow 1pm"` pasa una línea a la adición rápida de Google, que lee el día, la
   hora y el lugar. En un evento periódico, un cambio o un borrado afecta a una repetición, a toda la serie
   o a esta y todas las siguientes (`--following`). `events move --to-calendar` mueve un evento, con su id, a otro
-  calendario de la misma cuenta. `--grant sharing` añade quién puede ver un calendario.
+  calendario de la misma cuenta.
 - **Qué cambió.** `events list changed_at>=<date>` muestra las reuniones guardadas por primera vez, movidas o
   canceladas desde esa fecha, con la hora anterior de cada una que se movió. Lee la copia de tu ordenador, así que ve
   lo que trajeron las sincronizaciones.
@@ -165,12 +165,11 @@ Notas sobre la columna de `gcal`:
   otras personas, y con `--duration-minutes` da los huecos libres que comparten dentro del horario laboral.
 - **Un agente no puede cambiar tu calendario si no lo permites.** Sin `--grant write`, el propio inicio de sesión es el
   límite. Después, añadir, cambiar, mover y responder se hacen sin preguntar; un borrado o una importación pregunta
-  antes en una terminal. Por MCP no hay nadie a quien preguntar, así que un agente también borra e importa eventos y,
-  con `--grant sharing`,
-  comparte el calendario sin preguntar. Enviar correos a los asistentes, borrar una serie entera, y borrar un
+  antes en una terminal. Por MCP no hay nadie a quien preguntar, así que un agente también borra e importa eventos
+  sin preguntar. Enviar correos a los asistentes, borrar una serie entera, y borrar un
   calendario entero o dárselo a otra cuenta siguen rechazados hasta que los permitas. Para que te pregunte o para
   impedir escrituras, pon los permisos del perfil en `ask`, `deny`
-  o `readonly` (por ejemplo `permissions.events.create ask` o `permissions.api.calendar.acl deny`), o inicia el
+  o `readonly` (por ejemplo `permissions.events.create ask` o `permissions.events.delete deny`), o inicia el
   servidor con `mcp serve --permission` para endurecer una clave solo en ese servidor. Los
   métodos de eventos del `api` en bruto responden a las mismas claves `events`, así que una clave que niegas tampoco se
   alcanza con `api`.

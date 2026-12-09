@@ -83,7 +83,7 @@ Notes on the `gcal` column:
   `respond`), and imports an `.ics` file (`events import`). `events create --text "Lunch with Ana tomorrow 1pm"` hands
   one line to Google's quick add, which reads the day, time and place. On a repeating event a change or delete covers one occurrence, the whole series, or this and all
   following occurrences (`--following`). `events move --to-calendar` moves an event, with its id, to another calendar
-  of the same account. `--grant sharing` adds who can see a calendar.
+  of the same account.
 - **What changed.** `events list changed_at>=<date>` lists the meetings first saved, moved or cancelled since that
   date, with each moved one's old time. It reads the copy on your computer, so it sees what the syncs brought in.
 - **Meetings that clash.** `events list overlapping:true` keeps the meetings whose time overlaps another, each with
@@ -153,12 +153,11 @@ Notes on the `gcal` column:
   `--duration-minutes` gives the free stretches they share within working hours.
 - **An agent cannot change your calendar unless you allow it.** Without `--grant write` the sign-in itself is the
   limit. After it, adding, changing, moving and answering go ahead without a question; a delete or an import asks
-  first at a terminal. Over MCP no one is there to ask, so an agent also deletes and imports events, and with
-  `--grant sharing` shares the
-  calendar, without a question. Mailing attendees, deleting a whole series, and deleting a whole calendar or giving
+  first at a terminal. Over MCP no one is there to ask, so an agent also deletes and imports events
+  without a question. Mailing attendees, deleting a whole series, and deleting a whole calendar or giving
   it to another account stay refused until you allow them. To be asked, or to stop writes, set the profile's
   permissions to `ask`, `deny` or `readonly` (for example
-  `permissions.events.create ask` or `permissions.api.calendar.acl deny`), or start the server with
+  `permissions.events.create ask` or `permissions.events.delete deny`), or start the server with
   `mcp serve --permission` to make one key stricter for that server. The raw `api` methods for events
   answer to the same `events` keys, so a key you deny cannot be reached through `api` either.
 - **Text from invitations.** Anyone can send you an invitation, so its title, notes and place are someone else's
