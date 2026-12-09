@@ -126,13 +126,14 @@ beeline skill install
 AI-приложение пользуется инструментами на вашем компьютере. Для Claude Code и Codex есть готовая команда:
 
 ```sh
-beeline office mcp add claude-code --allow-writes
+beeline office mcp add claude-code
 beeline office mcp check
 ```
 
 Сервер предлагает агенту и команды, которые меняют данные, например `meetings transcribe`, `models download` и
-`config set`. Поэтому без флага `--allow-writes` команда `mcp add` останавливается. Для других приложений `beeline office mcp config` печатает настройку, которую нужно
-вставить в приложение.
+`config set`. Команда `mcp add` сообщает, сколько инструментов могут менять данные. Выключить изменения можно
+командой `beeline config set writes off`. Для других приложений `beeline office mcp config` печатает настройку,
+которую нужно вставить в приложение.
 
 После этого можно просто спросить агента:
 
