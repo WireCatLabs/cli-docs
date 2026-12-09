@@ -10,7 +10,7 @@ const command = process.argv[5] ?? "tg"
 assert.ok(["tg", "max"].includes(command), "CLI must be tg or max")
 const packageName = command === "max" ? "max-cli" : "tg-cli"
 const provider = command === "max" ? "max" : "telegram"
-const envPrefix = command === "max" ? "MAX" : "TG"
+const envPrefix = command === "max" ? "WCMAX" : "WCTG"
 const runtime = resolve(process.argv[2] ?? "/tmp/wirecat-agent-eval-023")
 const output = resolve(process.argv[3] ?? "/tmp/wirecat-cold-real-023")
 const here = dirname(fileURLToPath(import.meta.url))

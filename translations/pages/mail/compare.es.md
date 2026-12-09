@@ -124,7 +124,7 @@ activado en el buzón. Outlook.com además necesita IMAP activado en su configur
 necesitar tu propia aplicación de Google (nota 8).
 
 ¹⁰ Por MCP, `mail` ofrece todos los comandos, y los permisos del perfil deciden cuáles se ejecutan. Un agente por MCP escribe solo a ti hasta que el propietario fije `permissions.messages.send.others`,
-y no puede cambiar los servidores de correo, el inicio de sesión ni esa clave. `MAIL_READ_ONLY=1` rechaza todo cambio.
+y no puede cambiar los servidores de correo, el inicio de sesión ni esa clave. `WCMAIL_READ_ONLY=1` rechaza todo cambio.
 
 ¹¹ Una eliminación, borrar una carpeta y un cambio de muchos mensajes preguntan por defecto, y `deny` los prohíbe. Sin
 `--yes` responden con una vista previa y el comando para repetir. Por MCP no hay nadie que responda a un `ask`, así que

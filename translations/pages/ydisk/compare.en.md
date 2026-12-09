@@ -178,7 +178,7 @@ sides at once, and refuses with nothing written when either side changed since.
 
 ²⁵ `rclone lsjson` and other commands answer in JSON, but there is no skill for agents.
 
-²⁶ The MCP server offers every command that changes the Disk, and a permission set to `ask` runs without asking over MCP. For a read-only agent, set `YDISK_READ_ONLY=1` or set the permissions to `deny`. `mcp add` asks for `--allow-writes` before it connects an agent.
+²⁶ The MCP server offers every command that changes the Disk, and a permission set to `ask` runs without asking over MCP. For a read-only agent, set `WCYDISK_READ_ONLY=1` or set the permissions to `deny`. `mcp add` asks for `--allow-writes` before it connects an agent.
 
 ²⁷ By default the agent asks you before each change, including deletes and public links.
 

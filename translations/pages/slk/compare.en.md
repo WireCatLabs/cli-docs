@@ -89,7 +89,7 @@ Notes on the `slk` column:
 - **The api group.** `slk <profile> api` has one command for each method of the Slack Web API, each with its own flags
   and help. `slk api list` names them all.
 - **Allow, ask or refuse.** Each command and each API method has its key, set to `allow`, `ask`, `readonly` or `deny`
-  per profile in [the settings](./configuration.md#permissions). `SLACK_READ_ONLY=1` refuses every write.
+  per profile in [the settings](./configuration.md#permissions). `WCSLACK_READ_ONLY=1` refuses every write.
 - **Over MCP.** Nobody is there to answer `ask`, so `ask` lets the agent go ahead. Each write an agent made is kept in
   `runs list`. To stop writes, set `permissions.api` to `readonly`, or one method to `deny`.
 - **Dry run.** `--dry-run` shows what a write would send to Slack, and sends nothing.

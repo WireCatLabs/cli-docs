@@ -30,9 +30,9 @@ const env = {
   XDG_CONFIG_HOME: join(scratch, "xdg-config"),
   XDG_STATE_HOME: join(scratch, "xdg-state"),
   XDG_CACHE_HOME: join(scratch, "xdg-cache"),
-  TG_CONFIG_DIR: join(scratch, "config"),
-  TG_STATE_DIR: join(scratch, "state"),
-  TG_CACHE_DIR: join(scratch, "cache"),
+  WCTG_CONFIG_DIR: join(scratch, "config"),
+  WCTG_STATE_DIR: join(scratch, "state"),
+  WCTG_CACHE_DIR: join(scratch, "cache"),
   MESSAGING_STORE: join(scratch, "messages.db"),
   AGENT_EVAL_NETWORK_LOG: networkLog,
   NO_COLOR: "1",
@@ -103,8 +103,8 @@ try {
     assert.match(result.stderr, /nothing recorded/)
   })
   // This is the CLI's remembered account ID, NOT a Telegram session/token/credential.
-  await mkdir(join(env.TG_STATE_DIR, "accounts"), { recursive: true })
-  await writeFile(join(env.TG_STATE_DIR, "accounts/default.json"), `${JSON.stringify({ account: key.account })}\n`, {
+  await mkdir(join(env.WCTG_STATE_DIR, "accounts"), { recursive: true })
+  await writeFile(join(env.WCTG_STATE_DIR, "accounts/default.json"), `${JSON.stringify({ account: key.account })}\n`, {
     mode: 0o600,
   })
   await withStore(async (store) => {

@@ -86,7 +86,7 @@ Notas sobre la columna de `b24`:
 - **Inicio de sesión.** Un webhook entrante actúa como el empleado que lo creó. Una aplicación local actúa como el
   empleado que inicia sesión en el navegador, y `b24` renueva sus tokens solo. Los dos se guardan en el llavero del
   sistema, o en un archivo privado en un ordenador sin llavero. Consulta el [inicio de sesión](./installation.md#sign-in).
-- **Solo lectura.** `B24_READ_ONLY=1` niega toda escritura, digan lo que digan los ajustes. El nivel `readonly` hace
+- **Solo lectura.** `WCB24_READ_ONLY=1` niega toda escritura, digan lo que digan los ajustes. El nivel `readonly` hace
   lo mismo para una clave. Sin ninguno de los dos, un perfil nuevo deja a un agente crear, cambiar, mover y cerrar
   negociaciones y prospectos.
 - **Permitir, preguntar o negar.** Cada comando tiene su clave de permiso, como `deals.delete` o `leads.move`, con el

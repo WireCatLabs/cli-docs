@@ -89,7 +89,7 @@ Notas sobre la columna de `amo`:
   que lo creó. Iniciar sesión con tu propia integración en el navegador actúa como el usuario que entra, y `amo`
   renueva los tokens por sí mismo. Los dos se guardan en el llavero del sistema, o en un archivo privado en un
   ordenador sin llavero. Mira [úsalo](./usage.md#sign-in).
-- **Solo lectura.** `AMO_READ_ONLY=1` rechaza todas las escrituras, digan lo que digan los ajustes. El nivel
+- **Solo lectura.** `WCAMO_READ_ONLY=1` rechaza todas las escrituras, digan lo que digan los ajustes. El nivel
   `readonly` hace lo mismo para una clave. Sin ninguno de los dos, un perfil nuevo deja que un agente cree, cambie,
   mueva y cierre negociaciones, y cree y cambie contactos y empresas.
 - **Permitir, preguntar o negar.** Cada comando y cada operación de la API tiene su clave, como `deals.update` o

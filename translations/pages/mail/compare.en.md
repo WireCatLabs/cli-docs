@@ -117,7 +117,7 @@ Outlook.com also needs IMAP turned on in its settings. Gmail over OAuth may need
 
 ¹⁰ Over MCP, `mail` offers every command, and the profile's permissions decide which ones run. An agent over MCP
 mails only you until the owner sets `permissions.messages.send.others`, and it
-cannot change the mail servers, the login or that key. `MAIL_READ_ONLY=1` refuses every change.
+cannot change the mail servers, the login or that key. `WCMAIL_READ_ONLY=1` refuses every change.
 
 ¹¹ A deletion, deleting a folder and a change of many messages ask by default, and `deny` forbids them. Without `--yes`
 they answer with a preview and the command to repeat. Over MCP there is no one to answer an `ask`, so `ask` lets the

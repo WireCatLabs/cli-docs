@@ -84,7 +84,7 @@ Notes on the `amo` column:
   Signing in through your own integration in the browser acts as the user who signs in, and `amo` renews the tokens by
   itself. Either is kept in the system keyring, or in a private file on a computer without one. See
   [usage](./usage.md#sign-in).
-- **Read-only.** `AMO_READ_ONLY=1` refuses every write, whatever the settings say. The `readonly` level does the same
+- **Read-only.** `WCAMO_READ_ONLY=1` refuses every write, whatever the settings say. The `readonly` level does the same
   for one key. Without either, a new profile lets an agent create, update, move and close deals, and create and update
   contacts and companies.
 - **Allow, ask or refuse.** Each command and each API operation has its key, such as `deals.update` or

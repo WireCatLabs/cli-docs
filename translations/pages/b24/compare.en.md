@@ -82,7 +82,7 @@ Notes on the `b24` column:
 - **Sign-in.** An incoming webhook acts as the employee who made it. A local application acts as the employee who
   signs in through the browser, and `b24` renews its tokens by itself. Either is kept in the system keyring, or in a
   private file on a computer without one. See [sign in](./installation.md#sign-in).
-- **Read-only.** `B24_READ_ONLY=1` refuses every write, whatever the settings say. The `readonly` level does the
+- **Read-only.** `WCB24_READ_ONLY=1` refuses every write, whatever the settings say. The `readonly` level does the
   same for one key. Without either, a new profile lets an agent create, update, move and close deals and leads.
 - **Allow, ask or refuse.** Each command has its permission key, such as `deals.delete` or `leads.move`, set to
   `allow`, `ask`, `readonly` or `deny` in [the settings](./configuration.md#permissions). `mcp serve --permission`
