@@ -33,8 +33,9 @@ rsyncs the same `out/` to neirox. The copy has to follow every deploy: the signe
   is limited to `command="/usr/bin/rrsync /home/kulibin/wirecat-site/public",restrict`: it can only rsync into that
   folder. Its comment is `wirecat-site deploy (GitHub Actions)`.
 - The host key is pinned in the workflow.
-- Before the rsync the job writes `mirror.json` with the Yandex Metrika counter into `out/`. Pages is already
-  deployed by then, so Metrika runs only on this copy, after the visitor accepts ([`lib/metrika.ts`](../../lib/metrika.ts)).
+- Before the rsync the job writes `mirror.json` with the Yandex Metrika counter into `out/` (Pages gets the build's
+  `{}`). The site reads that file first: here it runs Metrika for every visit and never loads PostHog, everywhere else
+  only PostHog ([`lib/metrika.ts`](../../lib/metrika.ts)).
 - No `--delay-updates`: the disk has a few GB free and a second copy of the changed files does not fit.
 
 To replace the key: make a new one, put its public half in `authorized_keys` with the same restriction (remove the old

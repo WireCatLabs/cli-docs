@@ -1,3 +1,5 @@
+import { enableSiteEvents } from "./site-events"
+
 type Ym = ((id: number, method: string, ...args: unknown[]) => void) & { a?: unknown[][]; l?: number }
 
 declare global {
@@ -6,30 +8,31 @@ declare global {
   }
 }
 
-/** Written into the Russian copy by the deploy (services/ru-mirror); Cloudflare Pages has no such file. */
+/**
+ * `{}` on Cloudflare Pages; the deploy writes the Metrika counter into the Russian copy's file
+ * (services/ru-mirror). The copy decides which analytics runs: Metrika there, PostHog everywhere else.
+ */
 export const mirrorFile = "/mirror.json"
 
 let counter: number | undefined
 
-/**
- * Yandex Metrika runs only on the Russian copy (Selectel) and only after the visitor accepts. No session recording.
- * Page views are sent by `metrikaHit`, since client-side navigation loads no new page.
- */
-export async function startMetrika(): Promise<void> {
-  if (counter !== undefined) {
-    // A visitor who declined and then accepts again turns the counter back on.
-    Reflect.set(window, `disableYaCounter${counter}`, false)
-    return
-  }
-  let id: unknown
+export async function mirrorCounter(): Promise<number | undefined> {
   try {
     const response = await fetch(mirrorFile, { cache: "no-store" })
-    if (!response.ok) return
-    id = ((await response.json()) as { metrika?: unknown }).metrika
+    if (!response.ok) return undefined
+    const id = ((await response.json()) as { metrika?: unknown }).metrika
+    return typeof id === "number" ? id : undefined
   } catch {
-    return
+    return undefined
   }
-  if (typeof id !== "number" || counter !== undefined) return
+}
+
+/**
+ * Runs for every visitor of the Russian copy, without session recording. Page views go through `metrikaHit`,
+ * since moving between pages loads no new page, and the site's own events become Metrika goals.
+ */
+export function startMetrika(id: number): void {
+  if (counter !== undefined) return
   counter = id
   const queue: Ym = (...args) => {
     queue.a ??= []
@@ -43,10 +46,7 @@ export async function startMetrika(): Promise<void> {
   document.head.append(script)
   window.ym(id, "init", { defer: true, webvisor: false, clickmap: true, trackLinks: true, accurateTrackBounce: true })
   window.ym(id, "hit", window.location.href, { referer: document.referrer })
-}
-
-export function stopMetrika(): void {
-  if (counter !== undefined) Reflect.set(window, `disableYaCounter${counter}`, true)
+  enableSiteEvents({ capture: (name, properties) => window.ym?.(id, "reachGoal", name, properties) })
 }
 
 export function metrikaHit(): void {

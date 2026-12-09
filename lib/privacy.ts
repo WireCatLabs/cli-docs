@@ -8,7 +8,7 @@ export const privacyCopy: Record<
     title: "Privacy Policy",
     intro:
       "How WireCat handles Google, Microsoft, Zoom and email account data, local documents, optional AI processing, WireCat Desktop's update and news checks and bug reports, and visits to wirecat.dev. Learn what is shared and how to disconnect or delete your local copy.",
-    updated: "Last updated: 8 December 2026",
+    updated: "Last updated: 9 December 2026",
     contact: "Questions and requests about your data:",
     sections: [
       {
@@ -148,8 +148,14 @@ export const privacyCopy: Record<
         title: "If you accept",
         paragraphs: [
           "PostHog stores a random identifier in a cookie and in your browser's local storage for this site, so a return visit counts as the same visitor.",
-          "Readers in Russia get wirecat.dev from a copy on a Selectel server in Saint Petersburg. On that copy, if you accept, Yandex Metrika also counts your visit: it stores its own identifier in a cookie and sees the pages you open and the links you click. Yandex Metrika does not record sessions there. Yandex handles this data under its own privacy policy.",
           "We also record sessions: page layout, scrolling, clicks and mouse movement. Recordings show the site's own text. Everything typed into fields, and your name and email address on the ideas pages, are masked in your browser before they are sent. Recordings show us which pages are hard to use.",
+        ],
+      },
+      {
+        id: "russia",
+        title: "Readers in Russia",
+        paragraphs: [
+          "Readers in Russia get wirecat.dev from a copy on a Selectel server in Saint Petersburg. That copy runs Yandex Metrika instead of PostHog, for every visit and without a banner. Metrika stores its own identifier in cookies and sees the pages you open, the links you click and the site’s own events, such as an installer download. It does not record sessions. Yandex handles this data under its own privacy policy. Everyone else gets the Cloudflare copy, which runs PostHog only, as described above.",
         ],
       },
       {
@@ -186,7 +192,7 @@ export const privacyCopy: Record<
     title: "Политика конфиденциальности",
     intro:
       "Как WireCat обрабатывает данные аккаунтов Google, Microsoft, Zoom и почты, локальные документы, дополнительные ИИ-запросы, проверку обновлений и новостей и отчеты об ошибках в WireCat Desktop и посещения wirecat.dev. Узнайте, что передается и как отключить доступ или удалить локальную копию.",
-    updated: "Обновлено: 8 декабря 2026 г.",
+    updated: "Обновлено: 9 декабря 2026 г.",
     contact: "Вопросы и запросы о ваших данных:",
     sections: [
       {
@@ -326,8 +332,14 @@ export const privacyCopy: Record<
         title: "Если вы согласились",
         paragraphs: [
           "PostHog сохраняет случайный идентификатор в cookie и в локальном хранилище браузера для этого сайта, чтобы повторный визит считался тем же посетителем.",
-          "Читатели в России получают wirecat.dev с копии на сервере Selectel в Санкт-Петербурге. На этой копии, если вы согласились, визит также считает Яндекс Метрика: она сохраняет свой идентификатор в cookie и видит страницы, которые вы открываете, и ссылки, по которым переходите. Сессии Яндекс Метрика там не записывает. Эти данные Яндекс обрабатывает по своей политике конфиденциальности.",
           "Мы также записываем сессии: расположение элементов, прокрутку, клики и движения мыши. В записи виден текст самого сайта. Все, что вводится в поля, а также ваше имя и адрес почты на страницах идей скрываются в браузере до отправки. Записи показывают, какими страницами неудобно пользоваться.",
+        ],
+      },
+      {
+        id: "russia",
+        title: "Читатели в России",
+        paragraphs: [
+          "Читатели в России получают wirecat.dev с копии на сервере Selectel в Санкт-Петербурге. На этой копии вместо PostHog работает Яндекс Метрика, для каждого визита и без баннера. Метрика сохраняет свой идентификатор в cookie и видит страницы, которые вы открываете, ссылки, по которым переходите, и события сайта, например скачивание установщика. Сессии она не записывает. Эти данные Яндекс обрабатывает по своей политике конфиденциальности. Остальные читатели получают копию с Cloudflare, где работает только PostHog, как описано выше.",
         ],
       },
       {
@@ -364,7 +376,7 @@ export const privacyCopy: Record<
     title: "Política de privacidad",
     intro:
       "Cómo WireCat trata los datos de cuentas de Google, Microsoft, Zoom y correo, los documentos locales, el procesamiento opcional con IA, las comprobaciones de actualizaciones y novedades y los informes de errores de WireCat Desktop, y las visitas a wirecat.dev. Conoce qué se comparte y cómo desconectar o borrar tu copia local.",
-    updated: "Última actualización: 8 de diciembre de 2026",
+    updated: "Última actualización: 9 de diciembre de 2026",
     contact: "Preguntas y solicitudes sobre tus datos:",
     sections: [
       {
@@ -504,8 +516,14 @@ export const privacyCopy: Record<
         title: "Si aceptas",
         paragraphs: [
           "PostHog guarda un identificador aleatorio en una cookie y en el almacenamiento local de tu navegador para este sitio, de modo que una nueva visita cuenta como el mismo visitante.",
-          "Quien lee desde Rusia recibe wirecat.dev de una copia en un servidor de Selectel en San Petersburgo. En esa copia, si aceptas, Yandex Metrika también cuenta tu visita: guarda su propio identificador en una cookie y ve las páginas que abres y los enlaces que pulsas. Yandex Metrika no graba sesiones allí. Yandex trata estos datos según su propia política de privacidad.",
           "También grabamos sesiones: la disposición de la página, el desplazamiento, los clics y el movimiento del ratón. Las grabaciones muestran el texto del propio sitio. Todo lo que se escribe en los campos, y tu nombre y tu correo en las páginas de ideas, se ocultan en tu navegador antes de enviarse. Las grabaciones nos muestran qué páginas son difíciles de usar.",
+        ],
+      },
+      {
+        id: "russia",
+        title: "Lectores en Rusia",
+        paragraphs: [
+          "Quien lee desde Rusia recibe wirecat.dev de una copia en un servidor de Selectel en San Petersburgo. Esa copia usa Yandex Metrika en lugar de PostHog, en cada visita y sin banner. Metrika guarda su propio identificador en cookies y ve las páginas que abres, los enlaces que pulsas y los eventos del propio sitio, como la descarga de un instalador. No graba sesiones. Yandex trata estos datos según su propia política de privacidad. Los demás lectores reciben la copia de Cloudflare, que solo usa PostHog, como se describe arriba.",
         ],
       },
       {
