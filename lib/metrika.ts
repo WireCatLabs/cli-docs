@@ -49,6 +49,28 @@ export function startMetrika(id: number): void {
   enableSiteEvents({ capture: (name, properties) => window.ym?.(id, "reachGoal", name, properties) })
 }
 
+const choiceKey = "wirecat-metrika"
+
+export type MetrikaChoice = "granted" | "denied" | "pending"
+
+/** Metrika runs until the visitor turns it off; the banner only asks once. */
+export function metrikaChoice(): MetrikaChoice {
+  try {
+    const saved = window.localStorage.getItem(choiceKey)
+    return saved === "granted" || saved === "denied" ? saved : "pending"
+  } catch {
+    return "pending"
+  }
+}
+
+export function chooseMetrika(id: number, accepted: boolean): void {
+  try {
+    window.localStorage.setItem(choiceKey, accepted ? "granted" : "denied")
+  } catch {}
+  Reflect.set(window, `disableYaCounter${id}`, !accepted)
+  if (accepted) startMetrika(id)
+}
+
 export function metrikaHit(): void {
   if (counter !== undefined && window.ym) window.ym(counter, "hit", window.location.href)
 }

@@ -60,4 +60,22 @@ describe("Yandex Metrika on the Russian copy", () => {
     metrika.startMetrika(113377132)
     expect(appended).toHaveLength(1)
   })
+  it("asks once, and Turn off stops the counter until the visitor turns it back on", async () => {
+    const { window, appended } = page(Response.json({}))
+    const store = new Map<string, string>()
+    window.localStorage = {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => store.set(key, value),
+    }
+    const { metrika } = await load()
+    expect(metrika.metrikaChoice()).toBe("pending")
+    metrika.chooseMetrika(113377132, false)
+    expect(metrika.metrikaChoice()).toBe("denied")
+    expect(window.disableYaCounter113377132).toBe(true)
+    expect(appended).toEqual([])
+    metrika.chooseMetrika(113377132, true)
+    expect(metrika.metrikaChoice()).toBe("granted")
+    expect(window.disableYaCounter113377132).toBe(false)
+    expect(appended).toHaveLength(1)
+  })
 })
