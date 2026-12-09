@@ -108,7 +108,11 @@ export function documentationTitle(lang: string, slugs: string[], authored: stri
   // Search titles lead with what people type ("Telegram MCP server", "Install the Telegram CLI"); an empty entry keeps
   // the page's own title.
   const templates: Record<string, string> = words.pageTitles
-  const template = guide || slugs.length !== 2 ? undefined : (templates[slugs.join("/")] ?? templates[slugs[1]])
+  // The usage page is the reader's way in from search, so it keeps its search title over the role label.
+  const template =
+    slugs.length !== 2 || (guide && slugs[1] !== "usage")
+      ? undefined
+      : (templates[slugs.join("/")] ?? templates[slugs[1]])
   const product = (words.products as Record<string, string>)[tool.name] ?? tool.displayName ?? tool.name
   if (template) return capitalize(template.replaceAll("{product}", product))
   // People search for the product, not the command: "Telegram: People", not "People — tg". `products` is worded to

@@ -9,6 +9,11 @@ export function ReaderGuide({ slugs, lang }: { slugs: string[]; lang: string }) 
   return (
     <div data-reader-guide lang={lang}>
       <p>{guide.intro}</p>
+      {guide.start && (
+        <p data-reader-start>
+          {guide.start.text} <Link href={`/${lang}/docs/${guide.start.page}`}>{guide.start.label}</Link>
+        </p>
+      )}
       {guide.showRoleNavigation && (
         <nav aria-label={guide.roleNavigation.label} className="not-prose my-5 flex flex-wrap gap-2" data-reader-roles>
           {guide.roleNavigation.links.map((link) => (

@@ -1,6 +1,6 @@
 ---
 title: "MAX: start here"
-description: "Your agent reads your MAX chats, finds any message offline and turns voice notes into text. Bots work through the official Bot API."
+description: "Connect your MAX account or bot to Claude Code, Codex or Cursor with the max CLI or MCP server. Find any message offline and read voice notes as text."
 ---
 
 You catch up on MAX in a minute instead of scrolling every chat. `max` connects your MAX account, or your bot, to the AI
@@ -10,6 +10,10 @@ agent searches the whole history, even offline.
 Your agent tells you who is waiting for your answer, what you promised this week and what Alice said in a voice
 message. It answers with the messages it found and drafts a reply for you to send. Setup takes about five minutes and
 a QR code.
+
+To start, run `npm install -g @wirecat/max-cli`, then `max personal setup`, or paste [one
+request](#start-in-five-minutes) into your agent. An app without a terminal, such as Claude Desktop, connects through
+the [MAX MCP server](./mcp.md).
 
 **On this page:**
 

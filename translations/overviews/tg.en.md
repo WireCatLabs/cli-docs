@@ -1,6 +1,6 @@
 ---
 title: "Telegram: start here"
-description: "Your agent reads your Telegram, tells you who is waiting for an answer and finds any message offline. Nothing is marked read or sent unless you ask."
+description: "Connect your own Telegram account to Claude Code, Codex or Cursor with the tg CLI or MCP server. Find any message offline and see who waits for your answer."
 ---
 
 You see who is waiting for you without scrolling through chats. `tg` connects your own Telegram account to the AI agent
@@ -9,6 +9,10 @@ can search years of history, even offline.
 
 Your agent tells you which chats need an answer, what you promised this week and where Alice sent the lease PDF. It
 answers with the messages it found, and it drafts a reply you can send or change. Setup takes about five minutes.
+
+To start, run `npm install -g @wirecat/tg-cli`, then `tg personal setup`, or paste [one request](#start-in-five-minutes)
+into your agent. An app without a terminal, such as Claude Desktop, connects through the [Telegram MCP
+server](./mcp.md).
 
 **On this page:**
 
