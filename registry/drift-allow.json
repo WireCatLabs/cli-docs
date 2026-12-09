@@ -234,6 +234,12 @@
     "until": "2027-02-28"
   },
   {
+    "tool": "drive",
+    "key": "signIn.gives",
+    "why": "Desktop's catalog hedges for old installs (\"with a current version of the tool\", wirecat-desktop #550). A manifest ships inside the version it describes, so the hedge would be wrong there. Desktop shows its own words (wirecat-desktop #476).",
+    "until": "2027-02-28"
+  },
+  {
     "tool": "gcal",
     "key": "signIn.gives",
     "why": "Desktop shows its own words and never takes texts from the CLI (wirecat-desktop #476). Which wording wins is the owner's open call (wirecat-desktop journal FIND-282).",

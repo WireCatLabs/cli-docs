@@ -1,7 +1,7 @@
 {
   "amo": {
-    "version": "0.8.5",
-    "manifestSha256": "9b43f77a6aace54a8a57c62c2cff3d7861d1028251bcce70a522f9c23e465ebe",
+    "version": "0.9.0",
+    "manifestSha256": "f8d4ecc400978e6c6d6d6fe96ffa162a5bb924c2de8d8b00b22cfb1900442378",
     "bin": "wcat-amo",
     "bins": ["amo", "wcat-amo"],
     "desktop": {
@@ -61,7 +61,7 @@
       "storeReset": null,
       "storage": {
         "app": "amo-cli",
-        "env": "AMO"
+        "env": "WCAMO"
       },
       "settings": null,
       "accountRemove": {
@@ -79,8 +79,8 @@
     }
   },
   "attio": {
-    "version": "0.11.4",
-    "manifestSha256": "a7419d9a96842dd4bc5e7f7af3ecc49a32207c152a1abc974392542c32a905e0",
+    "version": "0.11.5",
+    "manifestSha256": "7f9eeae3f4a69de08ef5d28cfd86227358db2e947fb57c8eb1edff547833580c",
     "bin": "wcat-attio",
     "bins": ["attio", "wcat-attio"],
     "desktop": {
@@ -157,8 +157,8 @@
     }
   },
   "b24": {
-    "version": "0.36.9",
-    "manifestSha256": "ed128f26104bbce2a5dde7f3cd136325bc618d9fc2363f9cfac4fc11c37b196d",
+    "version": "0.38.0",
+    "manifestSha256": "2ad57faa70d3cff04afea91181d07261bc2bc26f5e1b405589d502f95ef74530",
     "bin": "wcat-b24",
     "bins": ["b24", "wcat-b24"],
     "desktop": {
@@ -226,7 +226,7 @@
       "storeReset": null,
       "storage": {
         "app": "bitrix24-cli",
-        "env": "B24"
+        "env": "WCB24"
       },
       "settings": null,
       "accountRemove": {
@@ -244,8 +244,8 @@
     }
   },
   "drive": {
-    "version": "0.82.0",
-    "manifestSha256": "6aad3fb7fd89fcc8b1d7b6357bf4f5bf653d6b5838cdf3804833204fd82befc8",
+    "version": "0.84.0",
+    "manifestSha256": "7123d53419135865a6485985bbf5ef126c93cb443b9113a87a7aebdbd9458ffe",
     "bin": "wcat-drive",
     "bins": ["drive", "wcat-drive"],
     "desktop": {
@@ -304,7 +304,7 @@
       "storeReset": null,
       "storage": {
         "app": "drive-cli",
-        "env": "DRIVE"
+        "env": "WCDRIVE"
       },
       "settings": null,
       "accountRemove": {
@@ -322,8 +322,8 @@
     }
   },
   "files": {
-    "version": "0.7.0",
-    "manifestSha256": "4a953c77bfceead38889598f25dc0324f9d53467b9c7966387384af9b84aa922",
+    "version": "0.9.0",
+    "manifestSha256": "cefe8289d992c85a9b80281cd48975032f2807d8e111ffefee4da79966613593",
     "bin": "wcat-files",
     "bins": ["files", "wcat-files"],
     "desktop": {
@@ -368,14 +368,14 @@
       "storeReset": null,
       "storage": {
         "app": "files-cli",
-        "env": "FILES"
+        "env": "WCFILES"
       },
       "settings": null
     }
   },
   "gcal": {
-    "version": "0.42.0",
-    "manifestSha256": "6da64830eca9894e46bc076953cf36d46d51c8f64aa74eb05951cfff79d1b03d",
+    "version": "0.45.0",
+    "manifestSha256": "279253ad8da46f4b7df18c035d64d9abc4900855a6a80b0d08c120ccb6c2e1a4",
     "bin": "wcat-gcal",
     "bins": ["gcal", "wcat-gcal"],
     "desktop": {
@@ -434,7 +434,7 @@
       "storeReset": null,
       "storage": {
         "app": "gcal-cli",
-        "env": "GCAL"
+        "env": "WCGCAL"
       },
       "settings": null,
       "accountRemove": {
@@ -452,7 +452,7 @@
     }
   },
   "gthb": {
-    "version": "0.2.8",
+    "version": "0.2.9",
     "manifestSha256": "f999d3c7f4c198e081db902066a74edcd43ec860bcd8ba45f9eaccfa6eb8bee5",
     "bin": "wcat-gthb",
     "bins": ["gthb", "wcat-github", "wcat-gthb"],
@@ -535,8 +535,8 @@
     }
   },
   "hubspot": {
-    "version": "0.12.2",
-    "manifestSha256": "63e79ef58b9519369d0d4dd4cef6ac6d51391cc70078ba1af9f2b996c7133f7d",
+    "version": "0.12.3",
+    "manifestSha256": "0963de24a4e2be200172955c378159ea9a80750347fc68099d965cb64898b5ea",
     "bin": "wcat-hubspot",
     "bins": ["hubspot", "wcat-hubspot"],
     "desktop": {
@@ -614,8 +614,8 @@
     }
   },
   "linear": {
-    "version": "0.11.1",
-    "manifestSha256": "ac9d1d452dffc411208964c3215840203ea1b5dc224270eae5999072e1d8e132",
+    "version": "0.11.2",
+    "manifestSha256": "8360d53cd0f4c1c726e04d132aac25706fe4bd1a6e24d71e47ebb50d2c0049bd",
     "bin": "wcat-lnr",
     "bins": ["lnr", "wcat-linear", "wcat-lnr"],
     "desktop": {
@@ -686,8 +686,8 @@
     }
   },
   "lnkd": {
-    "version": "0.1.1",
-    "manifestSha256": "17abbe4cb0525d382211d6086ca30c5117401936e2e2b726b1be537c12978931",
+    "version": "0.2.0",
+    "manifestSha256": "a119737f26ce0f34fafca36d70c3d208a6b78042c90a1d11021ce3b07a02245e",
     "bin": "wcat-lnkd",
     "bins": ["lnkd", "wcat-linkedin", "wcat-lnkd"],
     "desktop": {
@@ -746,7 +746,7 @@
       "storeReset": null,
       "storage": {
         "app": "linkedin-cli",
-        "env": "LNKD"
+        "env": "WCLNKD"
       },
       "settings": null,
       "accountRemove": {
@@ -764,8 +764,8 @@
     }
   },
   "mail": {
-    "version": "0.44.0",
-    "manifestSha256": "e5db11c399b6e2d2d3b5a2fb20c427f7af171321e0ee6e45f82ba0a7eb45c0aa",
+    "version": "0.46.0",
+    "manifestSha256": "3a5ece628a369e157a6d68e3e59291c1ec5c1bc23bbebc77014c46f418cec51f",
     "bin": "wcat-mail",
     "bins": ["mail", "wcat-mail"],
     "desktop": {
@@ -844,7 +844,7 @@
       "storeReset": null,
       "storage": {
         "app": "mail-cli",
-        "env": "MAIL"
+        "env": "WCMAIL"
       },
       "settings": null,
       "accountRemove": {
@@ -862,8 +862,8 @@
     }
   },
   "max": {
-    "version": "0.130.1",
-    "manifestSha256": "c677c4bae2f77cc9cf4212f030287dc3843b4355952b0655bd34044341e7e89c",
+    "version": "0.132.1",
+    "manifestSha256": "f1e96b9fca03764502f047b8219cb3e383633c8f6c66b855941874dde60bbac4",
     "bin": "wcat-max",
     "bins": ["max", "wcat-max"],
     "desktop": {
@@ -931,7 +931,7 @@
       "storeReset": null,
       "storage": {
         "app": "max-cli",
-        "env": "MAX"
+        "env": "WCMAX"
       },
       "settings": null,
       "accountRemove": {
@@ -949,8 +949,8 @@
     }
   },
   "notion": {
-    "version": "0.16.3",
-    "manifestSha256": "8a911984b9a8b0867d095ce242a588744f70cc43b0f6fa48f66192ad4fa71eb1",
+    "version": "0.17.1",
+    "manifestSha256": "e50eb891503697aaf212060a200269149d6ba7688b856c5107a579114395db06",
     "bin": "wcat-notion",
     "bins": ["notion", "wcat-notion"],
     "desktop": {
@@ -1028,8 +1028,8 @@
     }
   },
   "pbx": {
-    "version": "0.17.1",
-    "manifestSha256": "c54792d7bef9f53cab048f58d85b87c51d2dd188027379d73ba441b78c21727b",
+    "version": "0.19.0",
+    "manifestSha256": "3bfccc2ad89e88b0f032a9c5dde4e966abdcc4b3e5b2df0b3ca7a4117ba1e356",
     "bin": "wcat-pbx",
     "bins": ["pbx", "wcat-pbx"],
     "desktop": {
@@ -1100,7 +1100,7 @@
       "storeReset": null,
       "storage": {
         "app": "asterisk-cli",
-        "env": "PBX"
+        "env": "WCPBX"
       },
       "settings": null,
       "accountRemove": {
@@ -1123,8 +1123,8 @@
     }
   },
   "slk": {
-    "version": "0.8.5",
-    "manifestSha256": "ff9ae246b7b40305999da4f95c895e5f10b2b4ca7d498a4559b4b11ea348886a",
+    "version": "0.10.1",
+    "manifestSha256": "592e1cd3f715cab21249bb3b2526c49fff3ad7450369518a2ce05a43c96de43d",
     "bin": "wcat-slk",
     "bins": ["slk", "wcat-slk"],
     "desktop": {
@@ -1178,7 +1178,7 @@
       "storeReset": null,
       "storage": {
         "app": "slack-cli",
-        "env": "SLACK"
+        "env": "WCSLACK"
       },
       "settings": null,
       "accountRemove": {
@@ -1196,8 +1196,8 @@
     }
   },
   "tg": {
-    "version": "0.144.9",
-    "manifestSha256": "429bf8368d0eafed0c404c3217ed5e45f5cc1d8d9dfaad478c7c80e80699314c",
+    "version": "0.147.0",
+    "manifestSha256": "e23e6caceb8a117b0d0fcd461f7af3ad0f02b78d7b2f34a3353302877c4a872f",
     "bin": "wcat-tg",
     "bins": ["tg", "wcat-tg"],
     "desktop": {
@@ -1265,7 +1265,7 @@
       "storeReset": null,
       "storage": {
         "app": "tg-cli",
-        "env": "TG"
+        "env": "WCTG"
       },
       "settings": null,
       "accountRemove": {
@@ -1283,8 +1283,8 @@
     }
   },
   "wa": {
-    "version": "0.56.0",
-    "manifestSha256": "4e80b26151d0d2045640bdb0bb53de5ebd78d84baf8134039156ce5424af7f06",
+    "version": "0.58.0",
+    "manifestSha256": "f93ecb6ebb8c3bae9cf3a377917b0719c8e9bfb55f7534e90e18b8cb0dfcee97",
     "bin": "wcat-wa",
     "bins": ["wa", "wcat-wa"],
     "desktop": {
@@ -1341,7 +1341,7 @@
       "storeReset": null,
       "storage": {
         "app": "whatsapp-cli",
-        "env": "WA"
+        "env": "WCWA"
       },
       "settings": null,
       "accountRemove": {
@@ -1359,7 +1359,7 @@
     }
   },
   "wcat": {
-    "version": "3.10.50",
+    "version": "3.11.0",
     "manifestSha256": "ed1d80f57f681f8a6bd318176eb2ebc72b694d1a234e11c5b4477c0baedd66d8",
     "bin": "wcat-wirecat",
     "bins": ["wcat-wirecat"],
@@ -1411,8 +1411,8 @@
     }
   },
   "wordpress": {
-    "version": "0.8.2",
-    "manifestSha256": "d98b4c79258dd18fbe1a33a0f6663cc3ce82992397472d4c69aac56393fe9697",
+    "version": "0.8.3",
+    "manifestSha256": "cb4bd08e17e7080b9012bfa69e78a2b9ef2c0553d48de8d719897108be6a8f00",
     "bin": "wcat-wordpress",
     "bins": ["wcat-wordpress", "wordpress"],
     "desktop": {
@@ -1485,8 +1485,8 @@
     }
   },
   "ydisk": {
-    "version": "0.12.5",
-    "manifestSha256": "a18f578b7cbd6acfc1ad98a691640c4c44514060a9432e67fee2fe4c47f84ddf",
+    "version": "0.14.1",
+    "manifestSha256": "d4da718d393010e10728d772940d9dcbd656f72e4e1be420107e8729d6a84f3b",
     "bin": "wcat-ydisk",
     "bins": ["wcat-ydisk", "ydisk"],
     "desktop": {
@@ -1511,7 +1511,7 @@
             "label": "Yandex OAuth token",
             "words": ["{profile}", "session", "start", "--json"],
             "stdin": true,
-            "password": "YDISK_TOKEN"
+            "password": "WCYDISK_TOKEN"
           }
         ]
       },
@@ -1546,7 +1546,7 @@
       "storeReset": null,
       "storage": {
         "app": "yandex-disk-cli",
-        "env": "YDISK"
+        "env": "WCYDISK"
       },
       "settings": null,
       "accountRemove": {
@@ -1564,8 +1564,8 @@
     }
   },
   "zm": {
-    "version": "0.87.1",
-    "manifestSha256": "c934a3de0cf1249580c0ec02d033b2bd4d85912e93b455e5033e63da87b5616b",
+    "version": "0.89.0",
+    "manifestSha256": "d99e35ba70b7b56dfb34e409e158fe380418d7416d2db64928521f0b67d7f2d1",
     "bin": "wcat-zm",
     "bins": ["wcat-zm", "zm"],
     "desktop": {
@@ -1623,7 +1623,7 @@
       "storeReset": null,
       "storage": {
         "app": "zoom-cli",
-        "env": "ZM"
+        "env": "WCZM"
       },
       "settings": null,
       "accountRemove": {
