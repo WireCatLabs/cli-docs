@@ -475,7 +475,7 @@ tg personal mcp add claude-code
 claude mcp list
 ```
 
-Вручную то же делает `claude mcp add --scope user tg -- tg personal mcp serve`. Если профиль дает инструменты записи, setup просит сначала проверить его [разрешения](./configuration.mdx#права) и повторить с `--allow-writes`. Флаг только подтверждает установку; разрешения он не меняет.
+Вручную то же делает `claude mcp add --scope user tg -- tg personal mcp serve`. Setup подключает и профиль, инструменты которого могут менять данные. Он сообщает, сколько из них могут менять данные и как [выключить изменения](./configuration.mdx#выключить-изменения-в-одном-инструменте-или-во-всех), например командой `tg config set writes off`. Чтобы решить, что агенту можно менять, настройте [разрешения](./configuration.mdx#права) профиля.
 
 В сессии проверьте состояние через `/mcp`. Для полных путей используйте значения из `mcp config`.
 [Официальная инструкция Claude Code MCP](https://code.claude.com/docs/en/mcp).

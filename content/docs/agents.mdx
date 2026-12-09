@@ -457,7 +457,7 @@ tg personal mcp add claude-code
 claude mcp list
 ```
 
-By hand, the equivalent is `claude mcp add --scope user tg -- tg personal mcp serve`. If the profile exposes write tools, setup asks you to check its [permissions](./configuration.mdx#permissions) first and then repeat with `--allow-writes`. That flag only confirms the installation; it does not change the permissions.
+By hand, the equivalent is `claude mcp add --scope user tg -- tg personal mcp serve`. Setup also connects a profile whose tools can change data. It says how many of them can and how to [turn changes off](./configuration.mdx#turn-off-changes-in-one-tool-or-in-every-tool), for example `tg config set writes off`. To choose what the agent may change, set the profile's [permissions](./configuration.mdx#permissions).
 
 Use `/mcp` in a session to check status. For full paths, use the values from `mcp config`.
 [Official Claude Code MCP guide](https://code.claude.com/docs/en/mcp).
