@@ -1,5 +1,54 @@
 [
   {
+    "slug": "what-the-agent-sees",
+    "kind": "article",
+    "sky": "indigo",
+    "word": "Fold",
+    "num": "0 of 7",
+    "sub": "sessions ran the +N more command",
+    "artefact": {
+      "type": "table",
+      "title": "Answer on the page, 65 questions",
+      "head": ["", "Shown"],
+      "rows": [
+        ["Fold, 3 per chat", "50", false],
+        ["10 in rank order", "46", false],
+        ["20 in rank order", "53", true]
+      ]
+    },
+    "art": {
+      "src": "release-peek.webp",
+      "at": "top",
+      "x": 640,
+      "y": 40,
+      "w": 200
+    },
+    "sources": [
+      {
+        "line": 18,
+        "text": "агент не открыл ни разу за 7 сессий"
+      },
+      {
+        "line": 73,
+        "text": "| свертка: 3 на чат, лучший чат 5 | 50 |"
+      },
+      {
+        "line": 74,
+        "text": "| без свертки, 10 по порядку | 46 |"
+      },
+      {
+        "line": 75,
+        "text": "| **без свертки, 20 по порядку** | **53** |"
+      }
+    ],
+    "coverAlt": {
+      "en": "Fold 0 of 7, sessions ran the +N more command. A dark table card, answer on the page for 65 questions, and an ink cat in a blue apron peeks over its edge",
+      "ru": "Fold 0 of 7, сессий запустили команду +N more. Темная карточка с таблицей, ответ на странице на 65 вопросах, и тушевый кот в синем фартуке выглядывает из-за ее края",
+      "es": "Fold 0 of 7, sesiones ejecutaron el comando +N more. Una tarjeta oscura con una tabla, la respuesta en la página en 65 preguntas, y un gato de tinta con delantal azul asoma por su borde"
+    },
+    "unsure": "Sources point at lines of index.ru.md: the English index.md is written after the Russian draft is approved, so the lines move to it then. The drawing reuses release-peek.webp (a dedicated one is a paid image call, not made)."
+  },
+  {
     "slug": "whats-new-mail-and-files",
     "kind": "release",
     "word": "Mail",
