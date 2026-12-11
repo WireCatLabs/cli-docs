@@ -1,6 +1,6 @@
 ---
 title: "Notion: start here"
-description: "Copy your Notion pages and databases to your computer, so your AI agent can search them offline and use them as context."
+description: "Notion MCP server and CLI: copy your pages and databases to your computer, so your AI agent searches them offline and uses them as context."
 ---
 
 Ask your AI agent about anything you wrote in Notion and get the answer with a link to the page. Plans, meeting

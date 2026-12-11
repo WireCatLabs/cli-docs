@@ -1,6 +1,6 @@
 ---
 title: "Google Drive: start here"
-description: "Copy the Google Drive folders you choose to your computer, so your AI agent searches your Docs, Sheets and PDFs offline and quotes the source."
+description: "Google Drive MCP server: copy the folders you choose to your computer, so your AI agent searches your Docs, Sheets and PDFs offline and quotes the source."
 ---
 
 Ask your AI agent where a decision was written down, and get the exact passage with a link to the Google document. Your

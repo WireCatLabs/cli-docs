@@ -1,6 +1,6 @@
 ---
 title: "Correo: empieza aquí"
-description: "Tu agente busca en tu correo sin conexión, te dice qué correos debes responder y prepara borradores que apruebas. Mover y borrar se puede deshacer."
+description: "Tu agente busca en Gmail o en cualquier buzón IMAP sin conexión, te dice qué correos debes responder y prepara borradores que apruebas."
 ---
 
 Encuentras la factura de la primavera pasada, o el hilo donde se acordó un precio, con solo preguntar. `mail` guarda una
