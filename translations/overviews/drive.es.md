@@ -1,6 +1,6 @@
 ---
 title: "Google Drive: empieza aquí"
-description: "Copia en tu ordenador las carpetas de Google Drive que elijas, para que tu agente de IA busque en tus Docs, Sheets y PDF sin conexión y cite la fuente."
+description: "Servidor MCP de Google Drive: copia en tu ordenador las carpetas que elijas para que tu agente de IA busque en Docs, Sheets y PDF sin conexión."
 ---
 
 Pregunta a tu agente de IA dónde se escribió una decisión y obtén el pasaje exacto con un enlace al documento de Google.

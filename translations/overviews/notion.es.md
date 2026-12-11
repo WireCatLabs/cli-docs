@@ -1,6 +1,6 @@
 ---
 title: "Notion: empieza aquí"
-description: "Copia tus páginas y bases de datos de Notion a tu ordenador para que tu agente de IA las busque sin conexión y las use como contexto."
+description: "Servidor MCP y CLI de Notion: copia tus páginas y bases de datos a tu ordenador para que tu agente de IA las busque sin conexión."
 ---
 
 Pregunta a tu agente de IA por cualquier cosa que escribiste en Notion y recibe la respuesta con el enlace a la

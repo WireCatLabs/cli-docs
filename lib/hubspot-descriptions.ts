@@ -2,7 +2,8 @@ export const hubspotDescriptions: Record<string, Record<string, string>> = {
   en: {
     compare:
       "Compare HubSpot tools for agents, HubSpot's own MCP server among them: offline deals, permissions, setup.",
-    index: "Copy your HubSpot deals, contacts and companies to your computer, so your AI agent reads them offline.",
+    index:
+      "HubSpot MCP server and CLI: copy your deals, contacts and companies to your computer, so your AI agent reads them offline and changes a deal when you ask.",
     installation: "Install the HubSpot CLI with npm, make a service key with the right scopes and sign in with it.",
     usage: "Read and change deals, see the pipeline, copy activities, get a morning digest and call the HubSpot API.",
     mcp: "Connect an agent to the HubSpot CLI over MCP, see what it is offered and keep its writes yours.",
@@ -16,7 +17,8 @@ export const hubspotDescriptions: Record<string, Record<string, string>> = {
   },
   ru: {
     compare: "Сравните инструменты для HubSpot, включая его собственный MCP-сервер: сделки без сети, права агента.",
-    index: "Скопируйте сделки, контакты и компании HubSpot на компьютер, чтобы ИИ-агент читал их без интернета.",
+    index:
+      "MCP-сервер и CLI для HubSpot: сделки, контакты и компании на вашем компьютере, ИИ-агент читает их без интернета и меняет сделку по вашей просьбе.",
     installation: "Установите CLI для HubSpot из npm, создайте сервисный ключ с нужными правами и войдите с ним.",
     usage: "Читайте и меняйте сделки, смотрите воронку, копируйте активности, получайте утреннюю сводку и API HubSpot.",
     mcp: "Подключите агента к CLI для HubSpot через MCP, посмотрите, что ему доступно, и оставьте запись за собой.",
@@ -31,7 +33,8 @@ export const hubspotDescriptions: Record<string, Record<string, string>> = {
   es: {
     compare:
       "Compara herramientas para HubSpot, su propio servidor MCP incluido: negociaciones sin conexión y permisos.",
-    index: "Copia tus negociaciones, contactos y empresas de HubSpot a tu ordenador para que tu agente de IA los lea.",
+    index:
+      "Servidor MCP y CLI de HubSpot: copia tus negociaciones, contactos y empresas a tu ordenador para que tu agente de IA los lea sin conexión.",
     installation:
       "Instala la CLI de HubSpot con npm, crea una clave de servicio con los scopes justos e inicia sesión.",
     usage:

@@ -1,6 +1,7 @@
 ---
-title: "Markdown y Obsidian"
-description: "Dale a tu agente de IA tu carpeta de notas o tu bóveda de Obsidian: las busca en tu ordenador, junto a tus chats, correo y reuniones."
+title: "Servidor MCP de Obsidian para tu bóveda y notas Markdown"
+sidebarTitle: "Markdown y Obsidian"
+description: "Dale a tu agente de IA tu bóveda de Obsidian o tus notas Markdown con un servidor MCP o una CLI. Las busca en tu ordenador, junto a tus chats y tu correo."
 ---
 
 Tus notas ya guardan tus planes, actas de reuniones y decisiones. Añade tu carpeta de notas o tu bóveda de Obsidian a
@@ -13,16 +14,19 @@ notas como archivos Markdown.
 
 No hay una herramienta aparte para Markdown: `files` lee carpetas de notas. Necesitas `files` instalado
 ([instalación](./files/installation.md)). No necesita cuenta ni inicio de sesión: tus notas ya están en tu ordenador.
+Una aplicación que no ejecuta comandos en la terminal, como Claude Desktop, llega a tus notas con el servidor MCP de
+`files`.
 
 **En esta página:**
 
 1. [Versión corta](#versión-corta)
-2. [Carpeta Markdown o bóveda de Obsidian](#carpeta-markdown-o-bóveda-de-obsidian)
-3. [Qué te dice tu agente](#qué-te-dice-tu-agente)
-4. [Archivos que Files puede leer](#archivos-que-files-puede-leer)
-5. [Mantén tus notas al día](#mantén-tus-notas-al-día)
-6. [Escribe notas y guárdalas como archivos](#escribe-notas-y-guárdalas-como-archivos)
-7. [Si falta una nota](#si-falta-una-nota)
+2. [Conectar como servidor MCP](#conectar-como-servidor-mcp)
+3. [Carpeta Markdown o bóveda de Obsidian](#carpeta-markdown-o-bóveda-de-obsidian)
+4. [Qué te dice tu agente](#qué-te-dice-tu-agente)
+5. [Archivos que Files puede leer](#archivos-que-files-puede-leer)
+6. [Mantén tus notas al día](#mantén-tus-notas-al-día)
+7. [Escribe notas y guárdalas como archivos](#escribe-notas-y-guárdalas-como-archivos)
+8. [Si falta una nota](#si-falta-una-nota)
 
 ## Versión corta
 
@@ -47,6 +51,20 @@ O pídeselo a tu agente:
 Usa files CLI para añadir mi carpeta de notas ~/Notes e importarla.
 Dime cuántas notas encontró y qué archivos no pudo leer.
 ```
+
+## Conectar como servidor MCP
+
+MCP (Model Context Protocol) es la forma en que aplicaciones como Claude Desktop, Claude Code y Cursor llaman a una
+herramienta externa. `files` ofrece sus comandos como servidor MCP, así que la aplicación busca en tu bóveda y tus
+carpetas de notas sin terminal. Para añadirlo a Claude Code:
+
+```sh
+claude mcp add files -- files personal mcp serve
+```
+
+`personal` es el perfil, un nombre que eliges tú. Los permisos del perfil deciden qué comandos puede ejecutar la
+aplicación. Otras aplicaciones y la configuración para ChatGPT en el navegador están en
+[uso de Files](./files/usage.md#agentes).
 
 ## Carpeta Markdown o bóveda de Obsidian
 

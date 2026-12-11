@@ -1,6 +1,6 @@
 ---
 title: "Mail: start here"
-description: "Your agent searches your mail offline, tells you which emails you owe an answer and drafts replies you approve. Moves and deletions can be undone."
+description: "Your agent searches your Gmail or any IMAP mailbox offline, tells you which emails you owe an answer and drafts replies you approve."
 ---
 
 You find the invoice from last spring, or the thread where a price was agreed, by asking. `mail` keeps a copy of your

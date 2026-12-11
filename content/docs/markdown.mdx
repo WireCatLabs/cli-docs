@@ -1,6 +1,7 @@
 ---
-title: "Markdown and Obsidian"
-description: "Give your AI agent your notes folder or Obsidian vault: it searches them on your computer, next to your chats, mail and meetings."
+title: "Obsidian MCP server for your vault and Markdown notes"
+sidebarTitle: "Markdown and Obsidian"
+description: "Give your AI agent your Obsidian vault or Markdown notes through an MCP server or a CLI. It searches them on your computer, next to your chats and mail."
 ---
 
 Your notes already hold your plans, meeting records and decisions. Add your notes folder or Obsidian vault to Files,
@@ -13,16 +14,18 @@ Markdown files again.
 
 There is no separate Markdown tool: `files` reads folders of notes. You need `files` installed
 ([installation](./files/installation.md)). It needs no account and no sign-in: your notes are already on your computer.
+An app that runs no terminal commands, such as Claude Desktop, reaches your notes through the `files` MCP server.
 
 **On this page:**
 
 1. [Short version](#short-version)
-2. [Markdown folder or Obsidian vault](#markdown-folder-or-obsidian-vault)
-3. [What your agent tells you](#what-your-agent-tells-you)
-4. [What Files can read](#what-files-can-read)
-5. [Keep your notes up to date](#keep-your-notes-up-to-date)
-6. [Write notes and save them as files](#write-notes-and-save-them-as-files)
-7. [If a note is missing](#if-a-note-is-missing)
+2. [Connect as an MCP server](#connect-as-an-mcp-server)
+3. [Markdown folder or Obsidian vault](#markdown-folder-or-obsidian-vault)
+4. [What your agent tells you](#what-your-agent-tells-you)
+5. [What Files can read](#what-files-can-read)
+6. [Keep your notes up to date](#keep-your-notes-up-to-date)
+7. [Write notes and save them as files](#write-notes-and-save-them-as-files)
+8. [If a note is missing](#if-a-note-is-missing)
 
 ## Short version
 
@@ -47,6 +50,19 @@ Or ask your agent:
 Use files CLI to add my notes folder at ~/Notes and import it.
 Tell me how many notes it found and which files it could not read.
 ```
+
+## Connect as an MCP server
+
+MCP (Model Context Protocol) is how apps such as Claude Desktop, Claude Code and Cursor call an outside tool. `files`
+serves its commands as an MCP server, so the app searches your vault and notes folders without a terminal. To add it to
+Claude Code:
+
+```sh
+claude mcp add files -- files personal mcp serve
+```
+
+`personal` is the profile, a name you choose. The profile's permissions decide which commands the app may run. Other
+apps and the setup for ChatGPT in the browser are in [Files usage](./files/usage.md#agents).
 
 ## Markdown folder or Obsidian vault
 
