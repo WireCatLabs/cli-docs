@@ -9,7 +9,7 @@
       "ru": "MAX в терминале: боты через официальный Bot API и ваш личный аккаунт.",
       "es": "MAX Messenger desde la terminal: bots con la Bot API oficial y tu cuenta personal."
     },
-    "docsRef": "v0.129.3"
+    "docsRef": "v0.133.1"
   },
   {
     "name": "tg",
@@ -21,7 +21,7 @@
       "ru": "Клиент Telegram для терминала и ИИ-агентов, с вашим собственным аккаунтом.",
       "es": "Un cliente de Telegram para la terminal y para agentes de IA, con tu propia cuenta."
     },
-    "docsRef": "v0.144.7"
+    "docsRef": "v0.148.2"
   },
   {
     "name": "wa",
@@ -29,7 +29,7 @@
     "repo": "WireCatLabs/whatsapp-cli",
     "package": "@wirecat/whatsapp-cli",
     "lang": "en",
-    "docsRef": "v0.55.2",
+    "docsRef": "v0.59.1",
     "summary": {
       "en": "Your WhatsApp chats, files and group context from the terminal and through your AI agent.",
       "ru": "Ваши чаты WhatsApp, файлы и контекст групп — в терминале и через ИИ-агента.",
@@ -42,7 +42,7 @@
     "repo": "WireCatLabs/slack-cli",
     "package": "@wirecat/slack-cli",
     "lang": "en",
-    "docsRef": "v0.8.5",
+    "docsRef": "v0.11.0",
     "summary": {
       "en": "Your Slack channels, DMs and threads for your AI agent: it reads and searches them as you, with a Slack app of your own.",
       "ru": "Каналы, личные сообщения и ветки Slack для вашего ИИ-агента: он читает и ищет их от вашего имени, через ваше собственное приложение Slack.",
@@ -55,7 +55,7 @@
     "repo": "WireCatLabs/drive-cli",
     "package": "@wirecat/drive-cli",
     "lang": "en",
-    "docsRef": "v0.81.6",
+    "docsRef": "v0.85.2",
     "summary": {
       "en": "Search the Google Drive folders you choose on your computer, with a link to each document, and let your AI agent change a Doc or a Sheet when you allow it.",
       "ru": "Ищите по выбранным папкам Google Drive на своем компьютере, со ссылкой на каждый документ, а ИИ-агент поправит документ или таблицу Google, когда вы разрешите.",
@@ -68,7 +68,7 @@
     "repo": "WireCatLabs/ydisk-cli",
     "package": "@wirecat/yandex-disk-cli",
     "lang": "en",
-    "docsRef": "v0.12.5",
+    "docsRef": "v0.14.1",
     "summary": {
       "en": "Search the text of your Yandex Disk folders on your computer, and let your AI agent read, edit, file and share documents there.",
       "ru": "Ищите по тексту папок Яндекс Диска на своём компьютере и поручайте ИИ-агенту читать, править, раскладывать и отправлять документы.",
@@ -81,7 +81,7 @@
     "repo": "WireCatLabs/notion-cli",
     "package": "@wirecat/notion-cli",
     "lang": "en",
-    "docsRef": "v0.16.3",
+    "docsRef": "v0.18.2",
     "summary": {
       "en": "Keep your Notion pages and databases on your computer, search them offline and give your AI agent the context.",
       "ru": "Храните страницы и базы данных Notion на своём компьютере, ищите по ним без интернета и давайте ИИ-агенту контекст.",
@@ -94,7 +94,7 @@
     "repo": "WireCatLabs/gcal-cli",
     "package": "@wirecat/gcal-cli",
     "lang": "en",
-    "docsRef": "v0.41.2",
+    "docsRef": "v0.47.1",
     "summary": {
       "en": "Keep your Google Calendar on your computer, search meetings offline and know who the attendees are in your other chats.",
       "ru": "Храните Google Календарь на своём компьютере, ищите встречи без интернета и узнавайте участников из других ваших чатов.",
@@ -107,7 +107,7 @@
     "repo": "WireCatLabs/mail-cli",
     "package": "@wirecat/mail-cli",
     "lang": "en",
-    "docsRef": "v0.43.4",
+    "docsRef": "v0.46.0",
     "summary": {
       "en": "Sync your mailbox over IMAP into the shared WireCat store, search it offline, and organise it on the server (flags, moves, Trash with undo, folders), keep drafts, and send mail over SMTP.",
       "ru": "Синхронизируйте почтовый ящик по IMAP в общее хранилище WireCat, ищите по нему без интернета и наводите порядок на сервере: флаги, перемещение, корзина с отменой, папки, храните черновики и отправляйте письма по SMTP.",
@@ -120,7 +120,7 @@
     "repo": "WireCatLabs/zoom-cli",
     "package": "@wirecat/zoom-cli",
     "lang": "en",
-    "docsRef": "v0.86.10",
+    "docsRef": "v0.90.0",
     "summary": {
       "en": "Keep Zoom transcripts and recordings, search meeting evidence and give your agent context for the next call.",
       "ru": "Сохраняйте расшифровки и записи Zoom, ищите обсуждения и давайте агенту контекст для следующего созвона.",
@@ -138,7 +138,7 @@
       "ru": "Почта, сообщения, встречи и заметки в одном месте для вашего ИИ-агента: поиск, люди, задачи и память, на вашем компьютере.",
       "es": "Tu correo, mensajes, reuniones y notas en un solo lugar para tu agente de IA: búsqueda, personas, tareas y recuerdos, en tu ordenador."
     },
-    "docsRef": "v3.10.38",
+    "docsRef": "v3.13.1",
     "profile": false
   },
   {
@@ -152,7 +152,7 @@
       "ru": "Папки заметок, хранилища Obsidian, файлы PDF и Word в одном месте для вашего ИИ-агента: поиск по словам и по смыслу, на вашем компьютере.",
       "es": "Tus carpetas de notas, bóvedas de Obsidian y archivos PDF y Word en un solo lugar para tu agente de IA: búscalos por palabras y por significado, en tu ordenador."
     },
-    "docsRef": "v0.6.10",
+    "docsRef": "v0.9.0",
     "profile": false
   },
   {
@@ -161,7 +161,7 @@
     "repo": "WireCatLabs/bitrix24-cli",
     "package": "@wirecat/bitrix24-cli",
     "lang": "en",
-    "docsRef": "v0.36.6",
+    "docsRef": "v0.39.1",
     "tier": "extra",
     "category": "crm",
     "summary": {
@@ -176,7 +176,7 @@
     "repo": "WireCatLabs/amo-cli",
     "package": "@wirecat/amo-cli",
     "lang": "en",
-    "docsRef": "v0.8.5",
+    "docsRef": "v0.10.0",
     "tier": "extra",
     "category": "crm",
     "summary": {
@@ -191,7 +191,7 @@
     "repo": "WireCatLabs/attio-cli",
     "package": "@wirecat/attio-cli",
     "lang": "en",
-    "docsRef": "v0.11.4",
+    "docsRef": "v0.12.1",
     "tier": "extra",
     "category": "crm",
     "summary": {
@@ -206,7 +206,7 @@
     "repo": "WireCatLabs/hubspot-cli",
     "package": "@wirecat/hubspot-cli",
     "lang": "en",
-    "docsRef": "v0.12.2",
+    "docsRef": "v0.13.1",
     "tier": "extra",
     "category": "crm",
     "summary": {
@@ -221,7 +221,7 @@
     "repo": "WireCatLabs/asterisk-cli",
     "package": "@wirecat/asterisk-cli",
     "lang": "en",
-    "docsRef": "v0.17.1",
+    "docsRef": "v0.20.0",
     "tier": "extra",
     "category": "calls",
     "summary": {
@@ -236,7 +236,7 @@
     "repo": "WireCatLabs/wordpress-cli",
     "package": "@wirecat/wordpress-cli",
     "lang": "en",
-    "docsRef": "v0.8.2",
+    "docsRef": "v0.9.1",
     "category": "content",
     "summary": {
       "en": "Read and write your self-hosted WordPress site from the terminal or your AI agent: posts, pages, tags and drafts, with a local copy to search offline.",
@@ -251,7 +251,7 @@
     "repo": "WireCatLabs/linear-cli",
     "package": "@wirecat/linear-cli",
     "lang": "en",
-    "docsRef": "v0.11.0",
+    "docsRef": "v0.12.1",
     "category": "tracker",
     "summary": {
       "en": "Your Linear issues, projects and comments on your computer, so your AI agent reads them offline, turns an issue into your task and calls any operation of the Linear API.",
@@ -265,7 +265,7 @@
     "repo": "WireCatLabs/github-cli",
     "package": "@wirecat/github-cli",
     "lang": "en",
-    "docsRef": "v0.2.6",
+    "docsRef": "v0.4.2",
     "category": "tracker",
     "summary": {
       "en": "Your GitHub issues, pull requests, commits and READMEs on your computer, so your AI agent reads them offline, and writes to GitHub only what you turn on.",
@@ -279,7 +279,7 @@
     "repo": "WireCatLabs/linkedin-cli",
     "package": "@wirecat/linkedin-cli",
     "lang": "en",
-    "docsRef": "v0.1.0",
+    "docsRef": "v0.4.0",
     "summary": {
       "en": "Your LinkedIn messages, connections, invitations and profile on your computer, so your AI agent finds them next to your mail and chats, through LinkedIn's official API for members in the EEA and Switzerland.",
       "ru": "Сообщения, контакты, приглашения и профиль из LinkedIn на вашем компьютере: ИИ-агент находит их рядом с почтой и чатами. Через официальный API LinkedIn для участников из ЕЭЗ и Швейцарии.",
