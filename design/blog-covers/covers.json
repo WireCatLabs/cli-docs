@@ -1,5 +1,36 @@
 [
   {
+    "slug": "sentence-as-the-query",
+    "kind": "article",
+    "sky": "bluegrey",
+    "word": "Words",
+    "num": "33 → 1",
+    "sub": "questions where word search found nothing",
+    "artefact": {
+      "type": "table",
+      "title": "65 questions, answer in the top 10",
+      "head": ["", "Merged", "Words"],
+      "rows": [
+        ["Before", "45", "9", false],
+        ["Sentence as a question", "47", "26", false],
+        ["Plus the other alphabet", "48", "28", true]
+      ]
+    },
+    "art": { "src": "art-memo-folder.webp", "at": "top", "x": 380, "y": 16, "w": 300 },
+    "sources": [
+      { "line": 19, "text": "Word search returned no message at all for 33 of them" },
+      { "line": 68, "text": "| before | 45 | 9 | 16 | 33 | 22 s |" },
+      { "line": 69, "text": "| sentence as a question, stems, votes added | 47 | 26 | 40 | 1 | 9 s |" },
+      { "line": 70, "text": "| plus the other alphabet | 48 | 28 | 40 | 1 | - |" }
+    ],
+    "coverAlt": {
+      "en": "Words 33 → 1, questions where word search found nothing. A dark card with a table by step, and an ink cat in a blue apron sleeps on a folder at its edge",
+      "ru": "Words 33 → 1, вопросов, где поиск по словам не нашел ничего. Темная карточка с таблицей по шагам, и нарисованный тушью кот в синем фартуке спит на папке на ее краю",
+      "es": "Words 33 → 1, preguntas en las que la búsqueda por palabras no encontró nada. Una tarjeta oscura con una tabla por pasos, y un gato de tinta con delantal azul que duerme sobre una carpeta en su borde"
+    },
+    "unsure": "The 33 → 1 and the table are on the branch builds of the retrieval check, not the published wcat. The drawing reuses art-memo-folder.webp (a dedicated one is a paid image call, not made)."
+  },
+  {
     "slug": "whats-new-mail-and-files",
     "kind": "release",
     "word": "Mail",
