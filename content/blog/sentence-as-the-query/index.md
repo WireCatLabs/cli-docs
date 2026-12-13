@@ -57,7 +57,7 @@ The cause was how wcat decided whether a text is a question. A question was a te
 
 ## A sentence is read as a question
 
-There are 3 changes, all in [cli-core #3918](https://github.com/WireCatLabs/cli-core/pull/3918):
+There are 3 changes, all in [cli-core #3918](https://github.com/WireCatLabs/cli-core/pull/3918). Every number below, how it was measured and the scripts are on [retrieval-lanes](https://github.com/WireCatLabs/cli-testing/blob/main/performance/agents/retrieval-lanes/README.md).
 
 1. A text of 4 or more content words is now read as a question, with or without a question mark. 3 words or fewer stay a keyword search, as do quoted queries, queries with operators and `--exact`.
 2. Stop words no longer take part in the search, and candidates are ranked by the stems' bm25. A message with one matching "this" no longer climbs to the top.

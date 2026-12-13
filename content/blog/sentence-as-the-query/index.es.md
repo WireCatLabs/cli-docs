@@ -57,7 +57,7 @@ La causa estaba en cómo decidía wcat si un texto es una pregunta. Era pregunta
 
 ## Una frase se lee como pregunta
 
-Son 3 cambios, todos en [cli-core #3918](https://github.com/WireCatLabs/cli-core/pull/3918):
+Son 3 cambios, todos en [cli-core #3918](https://github.com/WireCatLabs/cli-core/pull/3918). Todas las cifras de abajo, cómo se midieron y los scripts están en [retrieval-lanes](https://github.com/WireCatLabs/cli-testing/blob/main/performance/agents/retrieval-lanes/README.md).
 
 1. Un texto de 4 o más palabras con contenido ahora se lee como pregunta, con o sin signo de interrogación. 3 palabras o menos siguen siendo búsqueda por palabras clave, igual que las consultas entre comillas, con operadores o con `--exact`.
 2. Las palabras vacías ya no participan en la búsqueda, y los candidatos se ordenan por el bm25 de las raíces. Un mensaje con un solo "esto" que coincide ya no sube arriba.
