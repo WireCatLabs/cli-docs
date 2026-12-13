@@ -106,6 +106,6 @@ Otras 4 preguntas no las encuentra ninguna lista, ni el mejor trozo de conversac
 - Datos de otras personas y otras fuentes. Una persona, solo Telegram.
 - Mensajes sin texto. 3 mensajes con respuesta no tienen texto, y ninguna lista los encontrará.
 
-Todo esto ya está en la rama principal de cli-core y sale con la próxima versión de cli-core, y llega a wcat con la próxima versión de wcat. Si también tienes una búsqueda híbrida para agentes, yo la comprobaría igual: apaga la parte de significado y mira qué devuelven las palabras con una pregunta entera.
+Todo esto ya está publicado, en wcat 3.14.0. Si también tienes una búsqueda híbrida para agentes, yo la comprobaría igual: apaga la parte de significado y mira qué devuelven las palabras con una pregunta entera.
 
 Si lo pruebas con tu propia búsqueda, escríbeme con los números que te salgan.

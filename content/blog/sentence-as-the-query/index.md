@@ -106,6 +106,6 @@ Then I let the chunks only fill gaps, that is, add messages that were in no list
 - Other people's data and other sources. One person, Telegram only.
 - Messages without text. 3 answer messages have no text, and no list will find them.
 
-All of this is already in cli-core's main branch and ships with the next cli-core release, and reaches wcat with wcat's next release. If you also run hybrid search for agents, I'd check it the same way: turn the meaning part off and look at what the words return for a whole question.
+All of this is already out, in wcat 3.14.0. If you also run hybrid search for agents, I'd check it the same way: turn the meaning part off and look at what the words return for a whole question.
 
 If you run this on your own search, write to me with the numbers you got.
