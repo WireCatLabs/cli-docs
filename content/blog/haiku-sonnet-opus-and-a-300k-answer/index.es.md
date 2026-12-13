@@ -5,6 +5,7 @@ seoTitle: Haiku, Sonnet y Opus sobre datos personales en LifeBench
 seoDescription: 3 modelos de Claude responden 50 preguntas de LifeBench con WireCat Memo. Haiku iguala a Sonnet por 14 veces menos y encontró un bug que Opus pasó por alto.
 date: 2026-11-29
 tags: [ai-agents, benchmarks, mcp]
+series: model-choice
 cover: ./cover.jpg
 coverAlt: "Bug 300,000, caracteres en una respuesta. Una tarjeta oscura con una tabla, Correctas de 50 y precio de lista, y un gato de tinta con delantal azul que persigue a un ratón que corre con una bandera roja"
 author: viacheslav-ptsarev

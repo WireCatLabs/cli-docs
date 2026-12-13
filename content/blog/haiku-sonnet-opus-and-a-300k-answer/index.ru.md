@@ -5,6 +5,7 @@ seoTitle: "Haiku, Sonnet и Opus на личных данных: 50 вопрос
 seoDescription: "Haiku, Sonnet и Opus отвечают по личным данным через WireCat Memo. Haiku не хуже Sonnet и в 14 раз дешевле, а еще она нашла в ядре ответ на 300 тысяч символов."
 date: 2026-11-29
 tags: [ai-agents, benchmarks, mcp]
+series: model-choice
 cover: ./cover.jpg
 coverAlt: "Bug 300,000, символов в одном ответе. Темная карточка, таблица «Верных из 50 и цена по прайсу», и тушевый кот в синем фартуке гонится за мышью с красным флажком"
 author: viacheslav-ptsarev

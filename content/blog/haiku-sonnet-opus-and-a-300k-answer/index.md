@@ -5,6 +5,7 @@ seoTitle: "Haiku, Sonnet and Opus on personal data, and a 300K-char bug"
 seoDescription: "3 Claude models answer 50 LifeBench questions from personal data. Haiku matches Sonnet at a fourteenth of the price, Opus wins, and Haiku found a core bug."
 date: 2026-11-29
 tags: [ai-agents, benchmarks, mcp]
+series: model-choice
 cover: ./cover.jpg
 coverAlt: "Bug 300,000, characters in one answer. A dark table card, Correct of 50 and list price, and an ink cat in a blue apron chases a mouse that runs with a red flag"
 author: viacheslav-ptsarev
