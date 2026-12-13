@@ -1,0 +1,206 @@
+---
+title: Run your tools on another computer
+description: "Install, sign in and sync WireCat tools on a home server or an office computer you reach over SSH, and manage them from WireCat Desktop on your laptop: SSH keys, the keyring after a restart and the current limits."
+---
+
+Keep your Telegram chats, mail and other accounts syncing while your laptop is closed. A computer that stays on, such
+as a home server, a mini PC or a computer at the office, can run the WireCat tools for you, and you manage them from
+WireCat Desktop on your laptop.
+
+You install tools on that computer, sign in to your accounts and start syncs from the **Tools** page, as you do on your
+own computer. Syncs on a schedule keep running there while your laptop is off, and your sign-ins stay in that
+computer's keyring. The copied messages stay on that computer too: AI agents on your laptop do not reach them yet, as
+[What does not work yet](#what-does-not-work-yet) explains.
+
+WireCat Desktop is installed on both computers. On the laptop it is the window you work in. On the other computer, the
+remote computer, it opens no window: the laptop starts it over SSH, a secure way to run commands on another computer,
+each time it connects. The remote computer can be any Linux computer; WireCat is tested on Debian on ARM (arm64) and
+on ordinary 64-bit PCs (x86_64). The one prerequisite: `ssh` on your laptop logs in to it with a key, with no password
+prompt.
+
+**On this page:**
+
+1. [Log in with an SSH key](#log-in-with-an-ssh-key)
+2. [Install WireCat Desktop on the remote computer](#install-wirecat-desktop-on-the-remote-computer)
+3. [Prepare the keyring once](#prepare-the-keyring-once)
+4. [Connect from your laptop](#connect-from-your-laptop)
+5. [Install tools and sign in there](#install-tools-and-sign-in-there)
+6. [After a restart, unlock the keyring](#after-a-restart-unlock-the-keyring)
+7. [The remote computer's state and Wi-Fi](#the-remote-computers-state-and-wi-fi)
+8. [What does not work yet](#what-does-not-work-yet)
+
+## Log in with an SSH key
+
+WireCat runs the `ssh` command of your laptop and never asks for a password. So `ssh` must log in by itself, with a
+key. In the examples the remote computer is called `home-server` and its user is `anna`: use your own names.
+
+In a terminal on your laptop, make a key if you have none, copy it to the remote computer and try it:
+
+```sh
+ssh-keygen -t ed25519
+ssh-copy-id anna@home-server
+ssh anna@home-server true
+```
+
+`ssh-copy-id` asks for Anna's password on the remote computer one last time. The last command must end without any
+question. On the first connection `ssh` asks whether you trust the computer; answer `yes`. WireCat cannot answer that
+question in its window, so do it once in a terminal. On Windows there is no `ssh-copy-id`: in PowerShell, run
+`type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh anna@home-server "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"`.
+
+Any address that `ssh` reaches works: a name on your home network (`anna@home-server.local`), an IP address, or a
+Tailscale name, so you also reach the computer away from home. A short name from your `~/.ssh/config` works too; put a
+port other than 22 there, since the address in WireCat takes no port.
+
+## Install WireCat Desktop on the remote computer
+
+Install WireCat from its apt repository, which serves both ordinary PCs and ARM computers and picks the right package
+by itself. Log in with `ssh anna@home-server` and run:
+
+```sh
+sudo wget -qO /usr/share/keyrings/wirecat-archive-keyring.gpg https://apt.wirecat.dev/wirecat-archive-keyring.gpg && sudo wget -qO /etc/apt/sources.list.d/wirecat.sources https://apt.wirecat.dev/wirecat.sources && sudo apt update && sudo apt install wirecat
+```
+
+The [download page](/en/download#first-launch) shows the same line for Linux, with the key's fingerprint. Later,
+`sudo apt update && sudo apt upgrade` on that computer installs new versions of WireCat with its other updates.
+
+The .deb puts the `wirecat-desktop` command in `/usr/bin`, where `ssh anna@home-server wirecat-desktop` finds it. An
+AppImage does not work on the remote computer: `ssh` does not find it. You do not open WireCat there; the laptop starts
+it when it connects.
+
+## Prepare the keyring once
+
+The tools keep your sign-ins in the system keyring of the remote computer, the store for passwords and tokens that
+Linux calls Secret Service. On the remote computer it has a password and is locked after each restart, so a sign-in
+never ends up in a file that a program on that computer could read. WireCat expects four things there:
+
+- a keyring (gnome-keyring) that the tools reach when you connect over SSH;
+- a command that unlocks it, `~/.local/bin/keyring-unlock`, because WireCat shows exactly that command when the keyring
+  is locked;
+- lingering for your user, so your keyring and timers keep running when nobody is connected;
+- `WIRECAT_CREDENTIAL_STORAGE=keyring` for timers, so a sync on a schedule keeps its sign-in in the keyring too.
+
+Log in with `ssh anna@home-server` and run this once on a Debian or Ubuntu computer:
+
+```sh
+sudo apt install gnome-keyring libsecret-tools dbus-user-session
+systemctl --user enable --now gnome-keyring-daemon.socket
+sudo loginctl enable-linger "$USER"
+mkdir -p ~/.config/environment.d
+echo WIRECAT_CREDENTIAL_STORAGE=keyring >> ~/.config/environment.d/50-wirecat.conf
+systemctl --user set-environment WIRECAT_CREDENTIAL_STORAGE=keyring
+mkdir -p ~/.local/bin
+cat > ~/.local/bin/keyring-unlock <<'EOF'
+#!/bin/bash
+# Unlocks the login keyring after a restart; the first run creates it with the password typed here.
+read -rsp "Keyring password: " password; echo
+printf '%s' "$password" | gnome-keyring-daemon --unlock >/dev/null
+printf 'check' | secret-tool store --label=wirecat-check service wirecat-check account check &&
+  secret-tool lookup service wirecat-check account check >/dev/null &&
+  secret-tool clear service wirecat-check account check &&
+  echo "Keyring unlocked."
+EOF
+chmod 755 ~/.local/bin/keyring-unlock
+```
+
+Then, back on your laptop, create the keyring and choose its password:
+
+```sh
+ssh -t anna@home-server .local/bin/keyring-unlock
+```
+
+The command ends with "Keyring unlocked." Choose a password of its own and keep it: you type it after each restart of
+the remote computer. It goes to the remote computer only, never through WireCat.
+
+## Connect from your laptop
+
+There are two ways, and both keep the address for later.
+
+**In the first setup.** The **Welcome** step asks **Where WireCat runs**. Choose **On another computer (over SSH)**,
+type the address, such as `anna@home-server`, in **SSH address** and press **Look**. When WireCat reaches the
+computer, the main button reads **Open Tools on anna@home-server**. It ends the setup and opens the **Tools** page on
+that computer.
+
+**Later, in Settings.** The card **WireCat on another computer** takes the **SSH address**. **Look** connects and lists
+the WireCat tools installed there with their versions, and **Check** runs a tool's check on that computer. The card
+only reads. To work on that computer, open **Tools**: a **Computer** switch now stands at the top, with **This
+computer** and the address. Choose the address.
+
+The page then says that installs, sign-ins and syncs run on that computer, and shows the WireCat version there. **How
+to set this up** opens this page. When you leave the **Tools** page, the window turns back to **This computer**.
+
+If the connection fails, the window says why:
+
+- "Could not reach anna@home-server over SSH": the address, the key or the trust question. Run
+  `ssh anna@home-server true` in a terminal until it ends with no question, as in
+  [Log in with an SSH key](#log-in-with-an-ssh-key).
+- "WireCat Desktop is not installed on anna@home-server": install the .deb there, as in
+  [Install WireCat Desktop on the remote computer](#install-wirecat-desktop-on-the-remote-computer).
+- "does not answer as a server" or "update WireCat on both computers": WireCat on the remote computer is older than on
+  your laptop. Update it there, or on both computers, as the message says.
+
+## Install tools and sign in there
+
+With the **Computer** switch on the address, the **Tools** page works as it does on your own computer, only on the
+remote one:
+
+- **Install**, **Update to** a version, **Install all** and **Update all** install the tools there. When Node.js is
+  missing there, the page offers to set it up, also there.
+- **Sign in here** signs in on the remote computer. A QR code shows in the window: scan it with your phone, as for a
+  sign-in on your laptop. A code that arrives by SMS or in the app, or a cloud password, you type in the window, and
+  it goes to the remote computer only.
+- A sign-in that opens a page in your browser, such as Google Calendar or Google Drive, opens it on your laptop. WireCat
+  forwards that page's answer to the remote computer over SSH for as long as the sign-in lasts.
+- **Sync now** syncs there, and **Sync on a schedule** turns on a timer on the remote computer. Thanks to lingering, the
+  timer runs while your laptop is off.
+
+What the tools copy stays on the remote computer. A sign-in through **Open terminal** does not work on the remote
+computer yet; use **Sign in here**.
+
+## After a restart, unlock the keyring
+
+After the remote computer restarts, its keyring is locked, and the tools cannot read their sign-ins. The **Tools**
+page then says "The keyring on the remote computer is locked, so its tools cannot read their sign-ins." with this
+command and **Copy the command**:
+
+```sh
+ssh -t anna@home-server .local/bin/keyring-unlock
+```
+
+Run it in a terminal on your laptop and type the keyring password. Then press **Check again**. The keyring stays
+unlocked until the next restart, for every connection and every timer.
+
+While the keyring is locked, an account shows no sign-in state rather than "not signed in", and a failed sync points
+to the keyring, not to signing in again. Your sign-ins are not lost; unlocking is enough.
+
+If the page says "The remote computer has no keyring yet", run the same command: it creates the keyring. When the
+command is not found, first run the steps in [Prepare the keyring once](#prepare-the-keyring-once).
+
+The page also warns when timers miss a setting. "its timers do not get WIRECAT_CREDENTIAL_STORAGE=keyring" or "The
+remote computer's timers stop when nobody is connected to it" come with a command to copy and run once on your laptop;
+until then, new schedules there stay off.
+
+## The remote computer's state and Wi-Fi
+
+The **Remote computer** panel above the tools shows how that computer is doing: **CPU temperature**, **Memory** and
+**Disk** with the free space, **Running for**, **Wi-Fi**, **Tailscale**, **Keyring** and **System updates**, the
+packages waiting as of the computer's last package list refresh. **Refresh** reads them again. A value the computer
+cannot report, for example Wi-Fi on a computer without NetworkManager, reads "unknown".
+
+**Wi-Fi networks near the remote computer** lists the networks it sees, with the signal and whether one needs a
+password. **Join** stays off for now: over SSH, the computer's NetworkManager asks for a password nobody can type there,
+and a setup package that allows it is coming later. The panel says so.
+
+## What does not work yet
+
+- **No pairing or search.** WireCat does not find the remote computer by itself; you type its address.
+- **Only the WireCat window on a laptop or desktop.** There is no browser or phone version yet.
+- **SSH keys by hand.** WireCat does not create or copy keys and never asks for a password.
+- **AI agents on your laptop do not reach the remote computer's data.** Giving agents the tools' skills, the MCP server
+  and connecting an AI app work on this computer only, with the tools and messages on this computer.
+- **A timed sync that failed while the keyring was locked** can show as a sign-in problem after you unlock it. Press
+  **Sync now** to check: if it passes, no new sign-in is needed.
+- **Only the Tools page works on the remote computer.** Removing a tool, the MCP server, connecting an AI app,
+  Tailscale Funnel and Cloudflare tunnel setup, storage and backups, and every page except **Tools** work on this
+  computer only. While the **Tools** page shows the remote computer, these say so instead of running there.
+
+What each service asks for when you sign in is in [Sign in to a tool](./index.mdx#sign-in-to-a-tool).

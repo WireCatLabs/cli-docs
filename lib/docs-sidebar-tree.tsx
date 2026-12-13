@@ -66,6 +66,7 @@ import {
   ScrollText,
   Search,
   Server,
+  ServerCog,
   Settings2,
   ShieldCheck,
   SlidersHorizontal,
@@ -207,6 +208,7 @@ export const sidebarIcons = {
   "ai-model": BrainCircuit,
   "own-tools": PackagePlus,
   "local-models": Cpu,
+  "remote-computer": ServerCog,
 }
 
 const folderIcons = {

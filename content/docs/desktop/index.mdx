@@ -49,7 +49,9 @@ sidebar opens it again at the step you reached.
 
 1. **Welcome:** a short note on what WireCat does. The tools keep your messages, mail, meetings and files
    in storage on this computer, not in a WireCat cloud. Each tool is an open command-line tool from npm;
-   the app installs it and runs its own commands. **Get started** begins.
+   the app installs it and runs its own commands. **Where WireCat runs** asks whether the tools go on this computer
+   or on another computer you reach over SSH, such as a home server: see
+   [Run your tools on another computer](./remote-computer.mdx). **Get started** begins.
 2. **Your computer:** the app checks the system, Node.js and npm. **Check again** repeats the check after
    you fix something.
 3. **Choose tools:** tick the services your agent should reach, such as Telegram, your mail or your CRM. You can add
@@ -197,7 +199,9 @@ The tools stand in groups: **Built-in tools**, **Additional WireCat tools**, **C
 has not checked**. An empty group is not shown. **Install all** installs every built-in tool that is not installed
 yet, and **Update all** updates every installed tool that has a newer version, one after another. Each row shows its
 own progress. **Update all** leaves your own tools out, because each of their updates goes through its review.
-**Add your own tool** is under the list: see [Add your own tool](#add-your-own-tool).
+**Add your own tool** is under the list: see [Add your own tool](#add-your-own-tool). Once Settings keeps the address
+of another computer, a **Computer** switch at the top turns this page to that computer: see
+[Run your tools on another computer](./remote-computer.mdx).
 
 All tools keep your messages and notes in one shared storage, and a new version of a tool can move it to a newer
 format. Before **Install** or **Update to**, the app checks this. When another installed tool needs its own new
@@ -475,6 +479,8 @@ app, and Ctrl and 0 resets it (Cmd on macOS). Tool names, commands and what the 
 From the top, the page has:
 
 - **Enable community tools** and **Allow tools WireCat has not checked**: see [Add your own tool](#add-your-own-tool).
+- **WireCat on another computer:** the SSH address of a home server or an office computer whose tools you manage from
+  here. See [Run your tools on another computer](./remote-computer.mdx).
 - **AI model** and **Reading for facts**: one model and key for the features that need one. See
   [AI model and better search](./ai-model.mdx), and [Run WireCat on local models](./local-models.mdx) to keep it on
   your computer.
