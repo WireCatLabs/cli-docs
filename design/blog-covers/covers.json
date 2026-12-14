@@ -475,6 +475,51 @@
     "unsure": "3 → 1 is shorthand for the post's main example, Kate Morgan in Telegram, mail and Bitrix24 seen as one person, not three"
   },
   {
+    "slug": "the-merge-undid-the-reranker",
+    "kind": "article",
+    "sky": "indigo",
+    "word": "Reranker",
+    "num": "35 of 38",
+    "sub": "sessions both judges called correct",
+    "artefact": {
+      "type": "table",
+      "title": "Agent on 19 questions, both judges correct",
+      "head": ["", "Correct"],
+      "rows": [
+        ["No reranker", "14 of 21", false],
+        ["Keep top 3", "32 of 38", false],
+        ["Carry cosines", "35 of 38", true]
+      ]
+    },
+    "art": {
+      "src": "art-config-thread.webp",
+      "at": "top",
+      "x": 300,
+      "y": 14,
+      "w": 340
+    },
+    "sources": [
+      {
+        "line": 100,
+        "text": "| без реранкера | 21 | 14 (67%) |"
+      },
+      {
+        "line": 101,
+        "text": "| первые 3 в десятке | 38 | 32 (84%) |"
+      },
+      {
+        "line": 102,
+        "text": "| **перенос косинусов** | 38 | **35 (92%)** |"
+      }
+    ],
+    "coverAlt": {
+      "en": "Reranker 35 of 38, sessions both judges called correct. A dark table card, agent on 19 questions, and an ink cat in a blue apron pulls a red thread with boxes tied along it",
+      "ru": "Reranker 35 of 38, сессий, где оба судьи сказали верно. Темная карточка с таблицей, агент на 19 вопросах, и тушевый кот в синем фартуке тянет красную нитку с привязанными коробками",
+      "es": "Reranker 35 of 38, sesiones que los dos jueces dieron por correctas. Una tarjeta oscura con una tabla, el agente en 19 preguntas, y un gato de tinta con delantal azul tira de un hilo rojo con cajas atadas"
+    },
+    "unsure": "Sources point at lines of index.ru.md: the English index.md is written after the Russian draft is approved, so the lines move to it then. The drawing reuses art-config-thread.webp (a dedicated one is a paid image call, not made). The 19 questions were picked where the arms differ, so 35 of 38 is not overall accuracy; the post says so under its table."
+  },
+  {
     "slug": "reranker-never-saw-the-message",
     "kind": "article",
     "sky": "indigo",
