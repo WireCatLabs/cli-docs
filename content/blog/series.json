@@ -6,6 +6,6 @@
       "ru": "Поиск по архиву мессенджера на ноутбуке",
       "es": "Buscar en un archivo de mensajería en un portátil"
     },
-    "parts": ["making-a-reranker-fast", "reranker-never-saw-the-message"]
+    "parts": ["making-a-reranker-fast", "reranker-never-saw-the-message", "the-merge-undid-the-reranker"]
   }
 ]
