@@ -9,6 +9,7 @@
     "ai-model",
     "local-models",
     "own-tools",
+    "remote-computer",
     "logs",
     "troubleshooting",
     "tailscale-funnel"

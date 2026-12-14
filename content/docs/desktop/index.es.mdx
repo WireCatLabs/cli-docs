@@ -52,7 +52,9 @@ configuración; **Terminar la configuración** en la barra lateral la abre de nu
 1. **Bienvenida:** una nota breve sobre lo que hace WireCat. Las herramientas guardan tus mensajes, correo,
    reuniones y archivos en un almacenamiento de este ordenador, no en una nube de WireCat. Cada herramienta es
    una herramienta abierta de línea de comandos desde npm; la aplicación la instala y ejecuta sus propios
-   comandos. **Empezar** inicia la configuración.
+   comandos. **Dónde funciona WireCat** pregunta si las herramientas van en este ordenador o en otro al que llegas
+   por SSH, como un servidor en casa: mira [Tus herramientas en otro ordenador](./remote-computer.mdx).
+   **Empezar** inicia la configuración.
 2. **Tu ordenador:** la aplicación comprueba el sistema, Node.js y npm. **Comprobar de nuevo** repite la
    comprobación cuando arreglas algo.
 3. **Herramientas:** marca los servicios a los que debe llegar tu agente, como Telegram, tu correo o tu CRM. Puedes
@@ -213,6 +215,8 @@ instala todas las herramientas incluidas que aún no están instaladas, y **Actu
 herramientas instaladas que tienen una versión nueva, una tras otra. Cada fila muestra su propio progreso.
 **Actualizar todo** deja fuera tus propias herramientas, porque cada actualización suya pasa por su revisión.
 **Añadir tu propia herramienta** está debajo de la lista: mira [Añadir tu propia herramienta](#añadir-tu-propia-herramienta).
+Cuando Ajustes guarda la dirección de otro ordenador, un selector **Ordenador** arriba pasa esta página a ese
+ordenador: mira [Tus herramientas en otro ordenador](./remote-computer.mdx).
 
 Todas las herramientas guardan tus mensajes y notas en un almacenamiento compartido, y una versión nueva de una
 herramienta puede pasarlo a un formato más nuevo. Antes de **Instalar** o **Actualizar a**, la aplicación lo
@@ -501,6 +505,8 @@ comandos y lo que imprimen las herramientas no se traducen. De arriba abajo, la 
 
 - **Activar herramientas de la comunidad** y **Permitir herramientas que WireCat no ha revisado**: mira
   [Añadir tu propia herramienta](#añadir-tu-propia-herramienta).
+- **WireCat en otro ordenador:** la dirección SSH de un servidor en casa o un ordenador de la oficina cuyas
+  herramientas gestionas desde aquí. Mira [Tus herramientas en otro ordenador](./remote-computer.mdx).
 - **Modelo de IA** y **Lectura de hechos**: un modelo y una clave para las funciones que los necesitan. Mira
   [Modelo de IA y mejor búsqueda](./ai-model.mdx), y [Usar WireCat con modelos locales](./local-models.mdx) para que
   todo se quede en tu ordenador.

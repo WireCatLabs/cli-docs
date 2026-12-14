@@ -1,0 +1,217 @@
+---
+title: Tus herramientas en otro ordenador
+description: "Instala, inicia sesión y sincroniza las herramientas de WireCat en un servidor de casa o un ordenador de la oficina al que llegas por SSH, y gestiónalas desde WireCat Desktop en tu portátil: claves SSH, el llavero después de reiniciar y los límites actuales."
+---
+
+Mantén tus chats de Telegram, tu correo y otras cuentas sincronizándose aunque tu portátil esté cerrado. Un ordenador
+que siempre está encendido, como un servidor en casa, un mini PC o un ordenador en la oficina, puede ejecutar las
+herramientas de WireCat por ti, y tú las gestionas desde WireCat Desktop en tu portátil.
+
+Instalas herramientas en ese ordenador, inicias sesión en tus cuentas y sincronizas desde la página **Herramientas**,
+igual que en tu propio ordenador. Las sincronizaciones con horario siguen funcionando allí con el portátil apagado, y
+tus sesiones se quedan en el llavero de ese ordenador. Los mensajes copiados también se quedan allí: los agentes de IA
+de tu portátil aún no llegan a ellos, como explica [Lo que aún no funciona](#lo-que-aún-no-funciona).
+
+WireCat Desktop se instala en los dos ordenadores. En el portátil es la ventana en la que trabajas. En el otro
+ordenador, el ordenador remoto, no abre ninguna ventana: el portátil lo inicia por SSH, una forma segura de ejecutar
+comandos en otro ordenador, cada vez que se conecta. El ordenador remoto puede ser cualquier ordenador con Linux; WireCat
+está probado en Debian para ARM (arm64) y en PC normales de 64 bits (x86_64). El único requisito: `ssh` en tu portátil
+entra en él con una clave, sin pedir contraseña.
+
+**En esta página:**
+
+1. [Entrar con una clave SSH](#entrar-con-una-clave-ssh)
+2. [Instalar WireCat Desktop en el ordenador remoto](#instalar-wirecat-desktop-en-el-ordenador-remoto)
+3. [Preparar el llavero una vez](#preparar-el-llavero-una-vez)
+4. [Conectar desde tu portátil](#conectar-desde-tu-portátil)
+5. [Instalar herramientas e iniciar sesión allí](#instalar-herramientas-e-iniciar-sesión-allí)
+6. [Después de reiniciar, desbloquea el llavero](#después-de-reiniciar-desbloquea-el-llavero)
+7. [El estado del ordenador remoto y el Wi-Fi](#el-estado-del-ordenador-remoto-y-el-wi-fi)
+8. [Lo que aún no funciona](#lo-que-aún-no-funciona)
+
+## Entrar con una clave SSH
+
+WireCat ejecuta el comando `ssh` de tu portátil y nunca pide una contraseña. Así que `ssh` tiene que entrar solo, con
+una clave. En los ejemplos el ordenador remoto se llama `home-server` y su usuaria es `anna`: usa tus propios nombres.
+
+En un terminal de tu portátil, crea una clave si no tienes ninguna, cópiala al ordenador remoto y pruébala:
+
+```sh
+ssh-keygen -t ed25519
+ssh-copy-id anna@home-server
+ssh anna@home-server true
+```
+
+`ssh-copy-id` pide la contraseña de Anna en el ordenador remoto una última vez. El último comando debe terminar sin
+ninguna pregunta. En la primera conexión `ssh` pregunta si confías en ese ordenador; responde `yes`. WireCat no puede
+responder a esa pregunta en su ventana, así que hazlo una vez en un terminal. En Windows no hay `ssh-copy-id`: en
+PowerShell, ejecuta
+`type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh anna@home-server "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"`.
+
+Sirve cualquier dirección a la que llegue `ssh`: un nombre en tu red de casa (`anna@home-server.local`), una dirección
+IP o un nombre de Tailscale, con el que también llegas al ordenador fuera de casa. Un nombre corto de tu
+`~/.ssh/config` también funciona; pon allí un puerto distinto del 22, porque la dirección en WireCat no lleva puerto.
+
+## Instalar WireCat Desktop en el ordenador remoto
+
+Instala WireCat desde su repositorio apt, que sirve tanto a PC normales como a ordenadores ARM y elige el paquete
+correcto por sí solo. Entra con `ssh anna@home-server` y ejecuta:
+
+```sh
+sudo wget -qO /usr/share/keyrings/wirecat-archive-keyring.gpg https://apt.wirecat.dev/wirecat-archive-keyring.gpg && sudo wget -qO /etc/apt/sources.list.d/wirecat.sources https://apt.wirecat.dev/wirecat.sources && sudo apt update && sudo apt install wirecat
+```
+
+La [página de descarga](/es/download#first-launch) muestra el mismo comando para Linux, con la huella de la clave.
+Después, `sudo apt update && sudo apt upgrade` en ese ordenador instala las versiones nuevas de WireCat con sus demás
+actualizaciones.
+
+El .deb pone el comando `wirecat-desktop` en `/usr/bin`, donde lo encuentra `ssh anna@home-server wirecat-desktop`. Una
+AppImage no sirve en el ordenador remoto: `ssh` no la encuentra. No hace falta abrir WireCat allí; el portátil lo
+inicia al conectarse.
+
+## Preparar el llavero una vez
+
+Las herramientas guardan tus sesiones en el llavero del sistema del ordenador remoto, el almacén de contraseñas y
+tokens que Linux llama Secret Service. En el ordenador remoto tiene una contraseña y se bloquea después de cada
+reinicio, así que una sesión nunca acaba en un archivo que un programa de ese ordenador pueda leer. WireCat espera allí
+cuatro cosas:
+
+- un llavero (gnome-keyring) al que las herramientas llegan cuando te conectas por SSH;
+- un comando que lo desbloquea, `~/.local/bin/keyring-unlock`, porque WireCat muestra justo ese comando cuando el llavero
+  está bloqueado;
+- lingering para tu usuario, para que el llavero y los temporizadores sigan funcionando cuando nadie está conectado;
+- `WIRECAT_CREDENTIAL_STORAGE=keyring` para los temporizadores, para que una sincronización con horario también guarde
+  su sesión en el llavero.
+
+Entra con `ssh anna@home-server` y ejecuta esto una vez en un ordenador con Debian o Ubuntu:
+
+```sh
+sudo apt install gnome-keyring libsecret-tools dbus-user-session
+systemctl --user enable --now gnome-keyring-daemon.socket
+sudo loginctl enable-linger "$USER"
+mkdir -p ~/.config/environment.d
+echo WIRECAT_CREDENTIAL_STORAGE=keyring >> ~/.config/environment.d/50-wirecat.conf
+systemctl --user set-environment WIRECAT_CREDENTIAL_STORAGE=keyring
+mkdir -p ~/.local/bin
+cat > ~/.local/bin/keyring-unlock <<'EOF'
+#!/bin/bash
+# Unlocks the login keyring after a restart; the first run creates it with the password typed here.
+read -rsp "Keyring password: " password; echo
+printf '%s' "$password" | gnome-keyring-daemon --unlock >/dev/null
+printf 'check' | secret-tool store --label=wirecat-check service wirecat-check account check &&
+  secret-tool lookup service wirecat-check account check >/dev/null &&
+  secret-tool clear service wirecat-check account check &&
+  echo "Keyring unlocked."
+EOF
+chmod 755 ~/.local/bin/keyring-unlock
+```
+
+Después, en tu portátil, crea el llavero y elige su contraseña:
+
+```sh
+ssh -t anna@home-server .local/bin/keyring-unlock
+```
+
+El comando termina con "Keyring unlocked." Elige una contraseña propia para el llavero y guárdala: la escribirás después
+de cada reinicio del ordenador remoto. Va solo al ordenador remoto, nunca a través de WireCat.
+
+## Conectar desde tu portátil
+
+Hay dos formas, y las dos guardan la dirección para después.
+
+**En la primera configuración.** El paso **Bienvenida** pregunta **Dónde funciona WireCat**. Elige **En otro ordenador
+(por SSH)**, escribe la dirección, por ejemplo `anna@home-server`, en **Dirección SSH** y pulsa **Ver**. Cuando WireCat
+llega al ordenador, el botón principal dice **Abrir Herramientas en anna@home-server**. Termina la configuración y abre
+la página **Herramientas** en ese ordenador.
+
+**Después, en Ajustes.** La tarjeta **WireCat en otro ordenador** recibe la **Dirección SSH**. **Ver** se conecta y
+muestra las herramientas de WireCat instaladas allí con sus versiones, y **Comprobar** ejecuta la comprobación de una
+herramienta en ese ordenador. La tarjeta solo lee. Para trabajar en ese ordenador, abre **Herramientas**: arriba hay
+ahora un selector **Ordenador** con **Este ordenador** y la dirección. Elige la dirección.
+
+La página dice entonces que las instalaciones, los inicios de sesión y las sincronizaciones se hacen en ese ordenador,
+y muestra la versión de WireCat que hay allí. **Cómo configurarlo** abre esta página. Cuando sales de la página
+**Herramientas**, la ventana vuelve a **Este ordenador**.
+
+Si la conexión falla, la ventana dice por qué:
+
+- "Could not reach anna@home-server over SSH": la dirección, la clave o la pregunta de confianza. Ejecuta
+  `ssh anna@home-server true` en un terminal hasta que termine sin preguntas, como en
+  [Entrar con una clave SSH](#entrar-con-una-clave-ssh).
+- "WireCat Desktop is not installed on anna@home-server": instala allí el .deb, como en
+  [Instalar WireCat Desktop en el ordenador remoto](#instalar-wirecat-desktop-en-el-ordenador-remoto).
+- "does not answer as a server" o "update WireCat on both computers": WireCat en el ordenador remoto es más antiguo
+  que en tu portátil. Actualízalo allí, o en los dos ordenadores, como dice el mensaje.
+
+## Instalar herramientas e iniciar sesión allí
+
+Con el selector **Ordenador** en la dirección, la página **Herramientas** funciona como en tu propio ordenador, solo
+que en el remoto:
+
+- **Instalar**, **Actualizar a** una versión, **Instalar todo** y **Actualizar todo** instalan las herramientas allí.
+  Si allí falta Node.js, la página ofrece instalarlo, también allí.
+- **Iniciar sesión aquí** inicia sesión en el ordenador remoto. Un código QR aparece en la ventana: escanéalo con tu
+  teléfono, como en un inicio de sesión en tu portátil. Un código que llega por SMS o en la aplicación, o una contraseña
+  en la nube, lo escribes en la ventana, y va solo al ordenador remoto.
+- Un inicio de sesión que abre una página en el navegador, como Google Calendar o Google Drive, la abre en tu portátil. WireCat
+  reenvía la respuesta de esa página al ordenador remoto por SSH mientras dura el inicio de sesión.
+- **Sincronizar ahora** sincroniza allí, y **Sincronizar con horario** activa un temporizador en el ordenador remoto.
+  Gracias a lingering, el temporizador funciona con tu portátil apagado.
+
+Lo que copian las herramientas se queda en el ordenador remoto. Un inicio de sesión con **Abrir terminal** todavía no
+funciona en el ordenador remoto; usa **Iniciar sesión aquí**.
+
+## Después de reiniciar, desbloquea el llavero
+
+Después de reiniciar el ordenador remoto, su llavero está bloqueado y las herramientas no pueden leer sus sesiones. La
+página **Herramientas** dice entonces "El llavero del ordenador remoto está bloqueado, así que sus herramientas no
+pueden leer sus sesiones." con este comando y **Copiar el comando**:
+
+```sh
+ssh -t anna@home-server .local/bin/keyring-unlock
+```
+
+Ejecútalo en un terminal de tu portátil y escribe la contraseña del llavero. Después pulsa **Comprobar de nuevo**. El
+llavero sigue desbloqueado hasta el siguiente reinicio, para todas las conexiones y todos los temporizadores.
+
+Mientras el llavero está bloqueado, una cuenta no aparece como "sin sesión", y una sincronización fallida señala el
+llavero, no un nuevo inicio de sesión. Tus sesiones no se pierden; basta con desbloquearlo.
+
+Si la página dice "El ordenador remoto aún no tiene llavero", ejecuta el mismo comando: crea el llavero. Si el comando no
+se encuentra, sigue primero los pasos de [Preparar el llavero una vez](#preparar-el-llavero-una-vez).
+
+La página también avisa cuando a los temporizadores les falta un ajuste. "sus temporizadores no reciben
+WIRECAT_CREDENTIAL_STORAGE=keyring" o "Los temporizadores del ordenador remoto se detienen cuando nadie está conectado"
+llegan con un comando que copias y ejecutas una vez en tu portátil; hasta entonces, los horarios nuevos allí siguen
+desactivados.
+
+## El estado del ordenador remoto y el Wi-Fi
+
+El panel **Ordenador remoto**, encima de las herramientas, muestra cómo está ese ordenador: **Temperatura de la CPU**,
+**Memoria** y **Disco** con el espacio libre, **Encendido desde hace**, **Wi-Fi**, **Tailscale**, **Llavero** y
+**Actualizaciones del sistema**, los paquetes pendientes según la última lista de paquetes del ordenador.
+**Actualizar** los lee de nuevo. Un valor que el ordenador no puede dar, por ejemplo el Wi-Fi en un ordenador sin
+NetworkManager, aparece como "desconocido".
+
+**Redes Wi-Fi cerca del ordenador remoto** muestra las redes que ve, con la señal y si piden contraseña. **Unirse**
+sigue desactivado por ahora: por SSH, el NetworkManager de ese ordenador pide una contraseña que allí nadie puede
+escribir, y un paquete de configuración que lo permita llegará más adelante. El panel lo dice.
+
+## Lo que aún no funciona
+
+- **Sin emparejamiento ni búsqueda.** WireCat no encuentra el ordenador remoto por sí solo; escribes su dirección.
+- **Solo la ventana de WireCat en un portátil o un ordenador de escritorio.** Aún no hay versión para el navegador ni
+  para el teléfono.
+- **Las claves SSH, a mano.** WireCat no crea ni copia claves y nunca pide una contraseña.
+- **Los agentes de IA de tu portátil no llegan a los datos del ordenador remoto.** Dar a los agentes las skills de las
+  herramientas, el servidor MCP y conectar una aplicación de IA funcionan solo en este ordenador, con sus herramientas
+  y sus mensajes.
+- **Una sincronización con horario que falló con el llavero bloqueado** puede aparecer como un problema de sesión
+  después de desbloquearlo. Pulsa **Sincronizar ahora** para comprobarlo: si funciona, no hace falta iniciar sesión de
+  nuevo.
+- **En el ordenador remoto solo funciona la página Herramientas.** Quitar una herramienta, el servidor MCP, conectar
+  una aplicación de IA, la configuración de Tailscale Funnel y del túnel de Cloudflare, el almacenamiento y las copias
+  de seguridad, y todas las páginas salvo **Herramientas** funcionan solo en este ordenador. Mientras la página
+  **Herramientas** muestra el ordenador remoto, lo dicen en lugar de ejecutarse allí.
+
+Lo que pide cada servicio para iniciar sesión está en [Iniciar sesión en una herramienta](./index.mdx#iniciar-sesión-en-una-herramienta).
