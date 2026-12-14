@@ -41,7 +41,8 @@ const v011 = [
 describe("desktop release files", () => {
   it("keeps only the files a person installs, whatever their case", () => {
     expect(v010.map(classify).filter(Boolean)).toHaveLength(5)
-    expect(classify("wirecat_0.1.1_amd64.AppImage")).toEqual({ format: "appimage", platform: "linux" })
+    expect(classify("wirecat_0.1.1_amd64.AppImage")).toEqual({ format: "appimage", platform: "linux", arch: "x64" })
+    expect(classify("wirecat_0.13.0_arm64.deb")).toEqual({ format: "deb", platform: "linux", arch: "arm64" })
     expect(classify("WireCat_0.1.0_amd64.AppImage.sig")).toBeUndefined()
     expect(classify("WireCat_0.1.0_universal.app.tar.gz")).toBeUndefined()
   })
@@ -56,6 +57,32 @@ describe("desktop release files", () => {
     ])
     expect(releases.map((r) => r.version)).toEqual(["0.1.1", "0.1.0"])
     expect(releases[0].files.map((file) => file.format)).toEqual(["dmg", "exe", "appimage", "deb", "rpm"])
+  })
+
+  it("marks the ARM64 Linux files and puts the x64 one first in each format", () => {
+    const v0130 = [
+      "latest.json",
+      "wirecat-0.13.0-1.aarch64.rpm",
+      "wirecat-0.13.0-1.x86_64.rpm",
+      "wirecat_0.13.0_aarch64.AppImage",
+      "wirecat_0.13.0_amd64.AppImage",
+      "wirecat_0.13.0_amd64.deb",
+      "wirecat_0.13.0_arm64.deb",
+      "WireCat_0.13.0_universal.dmg",
+      "WireCat_0.13.0_x64-setup.exe",
+    ]
+    const [latest] = toReleases([release("v0.13.0", "2026-12-14T00:00:00Z", v0130)])
+    expect(latest.files.map((file) => file.name)).toEqual([
+      "WireCat_0.13.0_universal.dmg",
+      "WireCat_0.13.0_x64-setup.exe",
+      "wirecat_0.13.0_amd64.AppImage",
+      "wirecat_0.13.0_aarch64.AppImage",
+      "wirecat_0.13.0_amd64.deb",
+      "wirecat_0.13.0_arm64.deb",
+      "wirecat-0.13.0-1.x86_64.rpm",
+      "wirecat-0.13.0-1.aarch64.rpm",
+    ])
+    expect(latest.files.filter((file) => file.arch === "arm64")).toHaveLength(3)
   })
 })
 

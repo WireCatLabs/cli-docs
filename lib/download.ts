@@ -38,7 +38,17 @@ type Words = {
     macos: { steps: string[] }
     windows: { steps: string[]; source: string; smartAppControl: string; smartAppSource: string }
   }
-  linux: { appimage: string; setup: string; fuse: string; fuseSource: string; deb: string; apt: string; rpm: string }
+  linux: {
+    appimage: string
+    setup: string
+    fuse: string
+    fuseSource: string
+    deb: string
+    apt: string
+    rpm: string
+    arch: string
+    archCommands: string
+  }
   appimageSetup: {
     title: string
     started: string
@@ -126,6 +136,9 @@ const en: Words = {
     deb: "Install the .deb package from a terminal: `wget -O ~/Downloads/{deb} {url} && sudo install -m 644 ~/Downloads/{deb} /var/cache/apt/archives/ && sudo apt install /var/cache/apt/archives/{deb}`. The package is copied into apt's own folder, which only the system can write to: apt then reads it without a notice, and no other user of the computer can swap the file. The install ends with what to do next.",
     apt: `The package also adds WireCat's apt repository, so new versions arrive in **Software Updater** with your other updates. You can also add the repository yourself and install from it: \`${aptAdd}\`. The repository is signed with the key "WireCat Packages", fingerprint \`${aptFingerprint}\`.`,
     rpm: "Install the .rpm package: `sudo dnf install ./{rpm}`. If you installed version 0.1.0 from an .rpm, remove it first: `sudo dnf remove wire-cat`.",
+    arch: "Files marked **ARM64** are for ARM computers, such as a Raspberry Pi. To check yours, run `uname -m` in a terminal: `aarch64` needs the ARM64 files, `x86_64` the other ones.",
+    archCommands:
+      "The commands above are for `x86_64`. On ARM64, use the ARM64 file name, or add the apt repository, which serves both.",
   },
   appimageSetup: {
     title: "Set up the AppImage",
@@ -281,6 +294,9 @@ const ru: Words = {
     deb: "Установите пакет .deb из терминала: `wget -O ~/Downloads/{deb} {url} && sudo install -m 644 ~/Downloads/{deb} /var/cache/apt/archives/ && sudo apt install /var/cache/apt/archives/{deb}`. Пакет копируется в собственную папку apt, куда может писать только система: apt читает его без предупреждения, и другой пользователь компьютера не может подменить файл. В конце установки появится подсказка, что делать дальше.",
     apt: `Пакет также добавляет apt-репозиторий WireCat, и новые версии приходят в программу **Обновление приложений** вместе с другими обновлениями. Можно и самим добавить репозиторий и установить WireCat из него: \`${aptAdd}\`. Репозиторий подписан ключом "WireCat Packages", отпечаток \`${aptFingerprint}\`.`,
     rpm: "Установите пакет .rpm: `sudo dnf install ./{rpm}`. Если раньше вы ставили версию 0.1.0 из .rpm, сначала удалите ее: `sudo dnf remove wire-cat`.",
+    arch: "Файлы с пометкой **ARM64** для компьютеров на ARM, например Raspberry Pi. Чтобы проверить свой, выполните `uname -m` в терминале: для `aarch64` нужны файлы ARM64, для `x86_64` остальные.",
+    archCommands:
+      "Команды выше для `x86_64`. На ARM64 подставьте имя файла ARM64 или добавьте репозиторий apt, в нем есть оба варианта.",
   },
   appimageSetup: {
     title: "Настройте AppImage",
@@ -430,6 +446,9 @@ const es: Words = {
     deb: "Instala el paquete .deb desde una terminal: `wget -O ~/Downloads/{deb} {url} && sudo install -m 644 ~/Downloads/{deb} /var/cache/apt/archives/ && sudo apt install /var/cache/apt/archives/{deb}`. El paquete se copia en la carpeta propia de apt, donde solo escribe el sistema: apt lo lee sin avisos y ningún otro usuario del equipo puede cambiar el archivo. Al terminar, la instalación indica los siguientes pasos.",
     apt: `El paquete también añade el repositorio apt de WireCat, así que las versiones nuevas llegan al **Actualizador de software** con el resto de actualizaciones. También puedes añadir el repositorio tú mismo e instalar desde él: \`${aptAdd}\`. El repositorio está firmado con la clave "WireCat Packages", huella \`${aptFingerprint}\`.`,
     rpm: "Instala el paquete .rpm: `sudo dnf install ./{rpm}`. Si instalaste la versión 0.1.0 desde un .rpm, quítala primero: `sudo dnf remove wire-cat`.",
+    arch: "Los archivos marcados **ARM64** son para equipos ARM, como una Raspberry Pi. Para saber cuál es el tuyo, ejecuta `uname -m` en una terminal: `aarch64` necesita los archivos ARM64, `x86_64` los demás.",
+    archCommands:
+      "Los comandos de arriba son para `x86_64`. En ARM64, usa el nombre del archivo ARM64 o añade el repositorio apt, que tiene los dos.",
   },
   appimageSetup: {
     title: "Prepara el AppImage",

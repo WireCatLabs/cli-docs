@@ -93,7 +93,8 @@ function AppImageSetup({
 export function DownloadView({ lang, initial }: { lang: string; initial: DesktopRelease[] }) {
   const words = downloadWords(lang)
   const [releases, setReleases] = useState(initial)
-  const [setupFrom, setSetupFrom] = useState<SetupFrom | null>(null)
+  const [opened, setOpened] = useState<{ from: SetupFrom; file: string } | null>(null)
+  const setupFrom = opened?.from
 
   useEffect(() => {
     const controller = new AbortController()
@@ -119,25 +120,26 @@ export function DownloadView({ lang, initial }: { lang: string; initial: Desktop
     </p>
   )
 
+  const label = (file: DesktopFile) =>
+    file.arch === "arm64" ? `${words.formats[file.format].label} ARM64` : words.formats[file.format].label
+  const openSetup = (file: DesktopFile, from?: SetupFrom) =>
+    from && file.format === "appimage" ? () => setOpened({ from, file: file.name }) : undefined
+  const archHint = (platform: Platform) =>
+    platform === "linux" && <p className="download-file-note">{rich(words.linux.arch)}</p>
+
   // The download itself goes on; the guide only appears once the AppImage has been asked for.
   const fileLink = (file: DesktopFile, from?: SetupFrom) => (
-    <a
-      className="download-file animated-text-link"
-      href={file.url}
-      key={file.name}
-      onClick={from && file.format === "appimage" ? () => setSetupFrom(from) : undefined}
-    >
+    <a className="download-file animated-text-link" href={file.url} key={file.name} onClick={openSetup(file, from)}>
       <Download aria-hidden="true" />
-      <span className="link-label">{words.formats[file.format].label}</span>
+      <span className="link-label">{label(file)}</span>
       <span className="download-file-note">
         {words.formats[file.format].note} · {size(file.size)}
       </span>
     </a>
   )
 
-  const appimage = latest?.files.find((file) => file.format === "appimage")
-  const setup = appimage && (
-    <AppImageSetup lang={lang} file={appimage.name} started onHide={() => setSetupFrom(null)} key="setup" />
+  const setup = opened && (
+    <AppImageSetup lang={lang} file={opened.file} started onHide={() => setOpened(null)} key="setup" />
   )
 
   const primary = (platform: Platform) => {
@@ -146,23 +148,20 @@ export function DownloadView({ lang, initial }: { lang: string; initial: Desktop
     if (!main) return null
     return (
       <div className="download-primary" data-platform={platform} key={platform}>
-        <a
-          className="pill pill-primary download-button"
-          href={main.url}
-          onClick={main.format === "appimage" ? () => setSetupFrom("primary") : undefined}
-        >
+        <a className="pill pill-primary download-button" href={main.url} onClick={openSetup(main, "primary")}>
           <Download aria-hidden="true" />
           {words.downloadFor[platform]}
         </a>
         <p className="download-format">
-          {words.formats[main.format].label} · {words.formats[main.format].note}
+          {label(main)} · {words.formats[main.format].note}
         </p>
         {meta(latest, main)}
-        {setupFrom === "primary" && main.format === "appimage" && setup}
+        {setupFrom === "primary" && setup}
         {more.length > 0 && (
           <div className="download-more">
             <p>{words.linuxMore}</p>
             {more.map((file) => fileLink(file, "primary"))}
+            {archHint(platform)}
           </div>
         )}
       </div>
@@ -188,6 +187,7 @@ export function DownloadView({ lang, initial }: { lang: string; initial: Desktop
                     <section className="download-card" key={platform} aria-label={words.platforms[platform]}>
                       <h2>{words.platforms[platform]}</h2>
                       {filesFor(latest, platform).map((file) => fileLink(file, "choice"))}
+                      {archHint(platform)}
                     </section>
                   ))}
                 </div>
@@ -213,6 +213,7 @@ export function DownloadView({ lang, initial }: { lang: string; initial: Desktop
                 <h3>{words.platforms[platform]}</h3>
                 <div>
                   {filesFor(latest, platform).map((file) => fileLink(file, "other"))}
+                  {archHint(platform)}
                   {platform === "linux" && setupFrom === "other" && setup}
                 </div>
               </div>
@@ -250,10 +251,11 @@ export function DownloadView({ lang, initial }: { lang: string; initial: Desktop
                           className="animated-text-link"
                           href={file.url}
                           key={file.name}
-                          aria-label={`${words.formats[file.format].label}, ${size(file.size)}, ${words.version(release.version)}`}
+                          aria-label={`${label(file)}, ${size(file.size)}, ${words.version(release.version)}`}
                         >
                           <span className="link-label">
                             {file.format === "appimage" ? "AppImage" : `.${file.format}`}
+                            {file.arch === "arm64" && " ARM64"}
                           </span>
                         </a>
                       ))}
@@ -332,10 +334,10 @@ function FirstLaunch({ lang, latest }: { lang: string; latest?: DesktopRelease }
     if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
   }, [firstLaunch])
 
-  const fileName = (format: DesktopFile["format"]) =>
-    latest?.files.find((file) => file.format === format)?.name ?? `*.${format}`
-  const latestDeb = latest?.files.find((file) => file.format === "deb")
-  const appimage = latest?.files.find((file) => file.format === "appimage")
+  const x64 = (format: DesktopFile["format"]) =>
+    latest?.files.find((file) => file.format === format && file.arch === "x64")
+  const latestDeb = x64("deb")
+  const appimage = x64("appimage")
 
   return (
     <section ref={section} id="first-launch" className="ps-section" aria-labelledby="first-launch-title">
@@ -390,7 +392,8 @@ function FirstLaunch({ lang, latest }: { lang: string; latest?: DesktopRelease }
               <p>{rich(words.linux.apt)}</p>
             </>
           )}
-          <p>{rich(words.linux.rpm.replace("{rpm}", fileName("rpm")))}</p>
+          <p>{rich(words.linux.rpm.replace("{rpm}", x64("rpm")?.name ?? "*.rpm"))}</p>
+          <p>{rich(`${words.linux.arch} ${words.linux.archCommands}`)}</p>
         </TabsContent>
       </Tabs>
     </section>
