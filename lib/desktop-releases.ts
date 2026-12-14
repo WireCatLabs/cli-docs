@@ -4,7 +4,8 @@ export const releasesApi = `https://api.github.com/repos/${desktopRepository}/re
 
 export type Platform = "macos" | "windows" | "linux"
 export type Format = "dmg" | "exe" | "appimage" | "deb" | "rpm"
-export type DesktopFile = { format: Format; platform: Platform; name: string; url: string; size: number }
+export type Arch = "x64" | "arm64"
+export type DesktopFile = { format: Format; platform: Platform; arch: Arch; name: string; url: string; size: number }
 export type DesktopRelease = { version: string; date: string; notes: string; files: DesktopFile[] }
 
 type ApiAsset = { name: string; size: number; browser_download_url: string }
@@ -30,8 +31,12 @@ const order: Format[] = ["dmg", "exe", "appimage", "deb", "rpm"]
 export function classify(name: string): Omit<DesktopFile, "name" | "url" | "size"> | undefined {
   const lower = name.toLowerCase()
   const match = formats.find(({ suffix }) => lower.endsWith(suffix))
-  return match && { format: match.format, platform: match.platform }
+  const arch: Arch = /aarch64|arm64/.test(lower) ? "arm64" : "x64"
+  return match && { format: match.format, platform: match.platform, arch }
 }
+
+// x64 first, so the main button and the install commands give a regular PC its own file.
+const rank = (file: DesktopFile) => order.indexOf(file.format) * 2 + (file.arch === "arm64" ? 1 : 0)
 
 export function toReleases(data: unknown): DesktopRelease[] {
   if (!Array.isArray(data)) throw new Error("GitHub returned no release list")
@@ -46,7 +51,7 @@ export function toReleases(data: unknown): DesktopRelease[] {
           const kind = classify(asset.name)
           return kind ? [{ ...kind, name: asset.name, url: asset.browser_download_url, size: asset.size }] : []
         })
-        .sort((a, b) => order.indexOf(a.format) - order.indexOf(b.format)),
+        .sort((a, b) => rank(a) - rank(b)),
     }))
     .filter((release) => release.files.length > 0)
     .sort((a, b) => b.date.localeCompare(a.date))
