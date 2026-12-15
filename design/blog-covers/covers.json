@@ -1,5 +1,36 @@
 [
   {
+    "slug": "lancedb-vs-sqlite-vec",
+    "kind": "article",
+    "sky": "bluegrey",
+    "word": "LanceDB",
+    "num": "7.2 GB",
+    "sub": "for 1.1 M vectors, and no faster",
+    "artefact": {
+      "type": "table",
+      "title": "What the 7.2 GB held",
+      "head": ["", "Size"],
+      "rows": [
+        ["Vectors searched", "3.46 GB", false],
+        ["Copy before compaction", "3.53 GB", true],
+        ["IVF_PQ index", "63 MB", false],
+        ["B-tree indexes", "28 MB", false]
+      ]
+    },
+    "art": { "src": "rel-lie.webp", "at": "top", "x": 420, "y": 120, "w": 320 },
+    "sources": [
+      { "line": 52, "text": "А папка с копией весила 7.2 ГБ." },
+      { "line": 64, "text": "| Векторы, которые реально ищутся | 3.46 ГБ |" },
+      { "line": 66, "text": "| IVF_PQ индекс (48 байт на вектор) | 63 МБ |" },
+      { "line": 67, "text": "| B-tree индексы по фильтрам | 28 МБ |" },
+      { "line": 68, "text": "| Копия данных до сжатия | 3.53 ГБ |" }
+    ],
+    "coverAlt": {
+      "ru": "LanceDB 7.2 GB на 1.1 млн векторов. Темная карточка, таблица «Что лежало в 7.2 ГБ», и тушевый кот в синем фартуке лежит, вытянувшись, на верхнем краю карточки"
+    },
+    "unsure": "The post is in Russian only, so the sources are lines of index.ru.md, not index.md. 1.1 M is from line 23 of index.ru.md (около 1.1 млн векторов); \"no faster\" is the title."
+  },
+  {
     "slug": "whats-new-mail-and-files",
     "kind": "release",
     "word": "Mail",
