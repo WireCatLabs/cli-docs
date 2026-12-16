@@ -19,16 +19,18 @@
     },
     "art": { "src": "rel-lie.webp", "at": "top", "x": 420, "y": 120, "w": 320 },
     "sources": [
-      { "line": 52, "text": "А папка с копией весила 7.2 ГБ." },
-      { "line": 64, "text": "| Векторы, которые реально ищутся | 3.46 ГБ |" },
-      { "line": 66, "text": "| IVF_PQ индекс (48 байт на вектор) | 63 МБ |" },
-      { "line": 67, "text": "| B-tree индексы по фильтрам | 28 МБ |" },
-      { "line": 68, "text": "| Копия данных до сжатия | 3.53 ГБ |" }
+      { "line": 52, "text": "And the folder with the copy weighed 7.2 GB." },
+      { "line": 64, "text": "| Vectors that are actually searched | 3.46 GB |" },
+      { "line": 66, "text": "| IVF_PQ index (48 bytes per vector) | 63 MB |" },
+      { "line": 67, "text": "| B-tree indexes on filters | 28 MB |" },
+      { "line": 68, "text": "| Copy of the data from before compaction | 3.53 GB |" }
     ],
     "coverAlt": {
-      "ru": "LanceDB 7.2 GB на 1.1 млн векторов. Темная карточка, таблица «Что лежало в 7.2 ГБ», и тушевый кот в синем фартуке лежит, вытянувшись, на верхнем краю карточки"
+      "en": "LanceDB 7.2 GB for 1.1 M vectors. A dark card with a table, What the 7.2 GB held, and an ink cat in a blue apron lies stretched out along the top edge of the card",
+      "ru": "LanceDB 7.2 GB на 1.1 млн векторов. Темная карточка, таблица «Что лежало в 7.2 ГБ», и тушевый кот в синем фартуке лежит, вытянувшись, на верхнем краю карточки",
+      "es": "LanceDB 7.2 GB para 1.1 M de vectores. Una tarjeta oscura con una tabla, Qué había en los 7.2 GB, y un gato de tinta con delantal azul tumbado a lo largo del borde superior de la tarjeta"
     },
-    "unsure": "The post is in Russian only, so the sources are lines of index.ru.md, not index.md. 1.1 M is from line 23 of index.ru.md (около 1.1 млн векторов); \"no faster\" is the title."
+    "unsure": "1.1 M is from line 23 of index.md (about 1.1 M vectors in all), \"no faster\" is the title."
   },
   {
     "slug": "whats-new-mail-and-files",
