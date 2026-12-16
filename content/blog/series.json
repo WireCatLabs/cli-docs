@@ -7,5 +7,14 @@
       "es": "Buscar en un archivo de mensajería en un portátil"
     },
     "parts": ["making-a-reranker-fast", "reranker-never-saw-the-message"]
+  },
+  {
+    "id": "model-choice",
+    "title": {
+      "en": "Which model and agent to use with personal data",
+      "ru": "Какую модель и агента брать для личных данных",
+      "es": "Qué modelo y qué agente usar con datos personales"
+    },
+    "parts": ["haiku-sonnet-opus-and-a-300k-answer", "claude-code-codex-kimi-personal-memory"]
   }
 ]
