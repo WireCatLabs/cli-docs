@@ -156,8 +156,15 @@ Abre de nuevo la terminal o reinicia un agente que ya estuviera ejecutándose si
 ### No hay scripts de instalación que permitir
 
 Telegram, WhatsApp, MAX y wcat se instalan sin ejecutar ningún script, así que ni pnpm ni npm te piden
-aprobar nada. Las versiones antiguas mostraban `install scripts not yet covered by allowScripts` con
+aprobar un script. Las versiones antiguas mostraban `install scripts not yet covered by allowScripts` con
 npm, o `Ignored build scripts` con pnpm. Actualiza la herramienta y el aviso desaparece.
+
+pnpm 12 puede terminar la instalación con `Packages awaiting approval` y un paquete de WireCat marcado `skills`. No es
+un script: pnpm encontró en el paquete las instrucciones para agentes y solo las enlaza cuando lo apruebas. La
+instalación ya terminó bien y aprobar es opcional, porque `tg skill install` (o el paso del agente en la
+configuración) instala las instrucciones sin pnpm. Para que pnpm las enlace, nombra el paquete:
+`pnpm approve -g @wirecat/tg-cli`. Un `pnpm approve` sin más abre una lista interactiva que un agente no puede
+responder.
 
 Para wcat, ejecuta una vez `wcat-wirecat skill install --for all` tras la instalación: ese primer
 arranque añade el comando `wcat` y da a tus agentes sus instrucciones.
