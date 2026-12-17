@@ -63,9 +63,17 @@ curl -fsSL https://claude.ai/install.sh | bash && claude auth login
 
 `hermes auth add openai-codex` входит кодом, который подтверждаешь на ноутбуке, это удобно на сервере без браузера. Модель по умолчанию у Hermes оказалась `anthropic/claude-opus-4.6`, и с подпиской ChatGPT он падает с HTTP 400, так что модель надо выбрать явно, я брал `gpt-5.6-terra`.
 
-Токен подписки Claude вставлять в сторонний инструмент нельзя. Зато есть официальный плагин Nous `claude-subscription-directsdk`, который запускает обычный неизмененный Claude Code с вашим собственным входом, и так делать разрешено. Поэтому я поставил сам Claude Code и вошел в нем. [Название плагина уточнить: в прогоне стоял `claude-subscription-directsdk-experimental`. Команда, которой он включается, тоже уточнить.]
+Токен подписки Claude вставлять в сторонний инструмент нельзя. Зато есть официальный плагин Nous `claude-subscription-directsdk`, который запускает обычный неизмененный Claude Code с вашим собственным входом, и так делать разрешено. Поэтому я поставил сам Claude Code, вошел в нем и добавил плагин в Hermes:
 
-Модель я задавал прямо в команде, например `hermes -z "<задача>" --provider openai-codex -m gpt-5.6-terra` или `-m claude-sonnet-5-5` для Claude через тот же плагин. В тесте Hermes работал с `--yolo`, т.е. ничего не спрашивал перед командами, а входы в аккаунты на этом сервере лежат в файле.
+```sh
+hermes plugins install claude-subscription-directsdk
+```
+
+В командах Hermes он потом называется `claude-subscription-directsdk-experimental`, это имя и надо передавать в `--provider`.
+
+Чтобы Hermes знал про tg и wcat, им надо поставить навыки, `tg skill install --for hermes` и `wcat skill install --for hermes`. Hermes свои навыки держит в `~/.hermes/skills`, а эта команда кладет навык в общую папку `~/.agents/skills` и прописывает ее Hermes в настройки.
+
+Модель я задавал прямо в команде, например `hermes -z "<задача>" --provider openai-codex -m gpt-5.6-terra` или `--provider claude-subscription-directsdk-experimental -m claude-sonnet-5-5` для Claude. В тесте Hermes работал с `--yolo`, т.е. ничего не спрашивал перед командами, а входы в аккаунты на этом сервере лежат в файле.
 
 ## Чтобы все поднималось само после перезагрузки
 
