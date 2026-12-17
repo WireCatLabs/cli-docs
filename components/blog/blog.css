@@ -1016,9 +1016,11 @@ html.dark .wirecat-blog .blog-code pre span {
 }
 
 /* Links inside the text are underlined: colour alone fails WCAG 1.4.1 (axe "link-in-text-block"). */
+/* Links in a post stand out in the brand colour: in plain ink with a hairline underline readers missed them. */
 .wirecat-blog .blog-prose a {
+  color: var(--h-brand-ink);
   text-decoration: underline;
-  text-decoration-color: var(--h-hairline-strong);
+  text-decoration-color: color-mix(in srgb, var(--h-brand-ink) 45%, transparent);
   text-decoration-thickness: 1px;
 }
 .wirecat-blog .blog-prose a:is(:hover, :focus-visible) {
