@@ -3,10 +3,12 @@ title: "Hermes Agent en tu propio servidor: cuánta memoria hace falta y cómo c
 description: Monté WireCat y Hermes Agent en un servidor en la nube con 2 GB de memoria, conecté Telegram y WhatsApp y miré cuánta memoria se va cuando el agente trabaja con los chats, qué se rompió en la instalación y si serve arranca solo después de reiniciar.
 seoTitle: "Hermes Agent en un VPS de 2 GB con Telegram y WhatsApp"
 seoDescription: "Hermes Agent en un VPS con Telegram y WhatsApp a través de WireCat: cuánta memoria hace falta, qué falla al instalar y cómo sobrevivir a un reinicio."
-date: 2026-12-17
+date: 2026-12-18
 tags: [ai-agents, telegram, benchmarks]
+cover: ./cover.jpg
+coverAlt: "VPS de 2 GB, pico de 1.48 GB con Hermes y dos mensajeros. Una tarjeta oscura con una tabla, adónde va la memoria, y un gato de tinta con delantal azul tumbado encima de la tarjeta"
 author: viacheslav-ptsarev
-draft: true
+draft: false
 ---
 
 Quise comprobar cuál es el servidor mínimo que sirve para un agente asistente que vive en la nube y ve tus mensajeros. Justo en el chat preguntaron si un VPS barato lo aguanta, y en lugar de responder a ojo monté uno de prueba con 1 núcleo y 2 GB de memoria.
