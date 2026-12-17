@@ -1690,5 +1690,38 @@
       "es": "WireCat 31-64%, respuestas más cortas al agente. Una tarjeta oscura con una terminal, Telegram en unos cinco minutos, y un gato de tinta con delantal azul que saluda junto a tres ratones con un mensaje, una carta y una nota"
     },
     "unsure": "num shortens \"31% to 64%\" to 31-64% (hyphen, one percent sign). The post's headline count \"Six tools\" is written as a word, so it can't be num. Launch post tagged release-notes, treated as article."
+  },
+  {
+    "slug": "wirecat-on-a-vps",
+    "kind": "article",
+    "sky": "indigo",
+    "word": "2 GB VPS",
+    "num": "1.48 GB",
+    "sub": "peak with Hermes and two messengers",
+    "artefact": {
+      "type": "table",
+      "title": "Where the memory goes",
+      "head": ["", "MB"],
+      "rows": [
+        ["System, idle", "576", false],
+        ["tg serve", "230-310", false],
+        ["Hermes during a task", "380-570", true],
+        ["Command the agent called", "180-275", false]
+      ]
+    },
+    "art": { "src": "rel-lie.webp", "at": "top", "x": 420, "y": 120, "w": 320 },
+    "sources": [
+      { "line": 16, "text": "At the peak 1.48 GB of 1.9 was in use" },
+      { "line": 152, "text": "| System, everything installed, nothing running | 576 |" },
+      { "line": 153, "text": "| tg serve | 230-310 |" },
+      { "line": 155, "text": "| Hermes during a task | 380-570 |" },
+      { "line": 156, "text": "| A tg or wcat command the agent called | 180-275 |" }
+    ],
+    "coverAlt": {
+      "en": "2 GB VPS, 1.48 GB peak with Hermes and two messengers. A dark card with a table, where the memory goes, and an ink cat in a blue apron asleep on top of the card",
+      "ru": "VPS с 2 ГБ, пик 1.48 ГБ с Hermes и двумя мессенджерами. Темная карточка с таблицей, куда уходит память, и тушевый кот в синем фартуке спит на ее верхнем краю",
+      "es": "VPS de 2 GB, pico de 1.48 GB con Hermes y dos mensajeros. Una tarjeta oscura con una tabla, adónde va la memoria, y un gato de tinta con delantal azul dormido encima de la tarjeta"
+    },
+    "unsure": "The row labels are shortened from the post's table. The art is reused from another post."
   }
 ]
