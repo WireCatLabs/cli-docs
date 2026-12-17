@@ -155,9 +155,15 @@ pnpm setup
 
 ### Разрешать скрипты установки не нужно
 
-Telegram, WhatsApp, MAX и wcat ставятся без скриптов установки, поэтому ни pnpm, ни npm не просят ничего
-разрешить. Старые версии писали `install scripts not yet covered by allowScripts` в npm или
+Telegram, WhatsApp, MAX и wcat ставятся без скриптов установки, поэтому ни pnpm, ни npm не просят
+разрешить скрипт. Старые версии писали `install scripts not yet covered by allowScripts` в npm или
 `Ignored build scripts` в pnpm. Обновите инструмент, и предупреждение исчезнет.
+
+pnpm 12 может закончить установку строкой `Packages awaiting approval` и пакетом WireCat с пометкой `skills`. Это не
+скрипт: pnpm нашел в пакете инструкции для агентов и подключит их только после вашего разрешения. Установка уже
+прошла, а разрешение не обязательно: `tg skill install` (или шаг агента в настройке) ставит инструкции без pnpm.
+Чтобы pnpm подключил их сам, назовите пакет: `pnpm approve -g @wirecat/tg-cli`. Просто `pnpm approve` открывает
+интерактивный список, на который агент ответить не может.
 
 Для wcat один раз выполните после установки `wcat-wirecat skill install --for all`: первый запуск
 добавит команду `wcat` и поставит агентам инструкции.
